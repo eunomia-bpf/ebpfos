@@ -34,6 +34,9 @@ def render(name, data):
             if metric in progress:writer.writerow(['partial compilation',metric,progress[metric],'functions','progress.json.gz'])
         control=data.get('evidence-control.json.gz')
         if control:writer.writerow(['host regression diagnostics','tests_passed',control['tests_passed'],'tests','evidence-control.json.gz'])
+        if control:
+            for metric,value in control.get('archive_metadata',{}).items():
+                writer.writerow(['host archive metadata control',metric,value,'observations','evidence-control.json.gz'])
         writer.writerow(['incomplete run','stock_admission_complete',False,'boolean','no summary.json.gz'])
         checkpoint=data.get('compiler-checkpoint.json.gz')
         if checkpoint:
@@ -60,6 +63,8 @@ def render(name, data):
         if failure:
             text+='The compressed failure record retains the actual interruption: '+json.dumps(failure.get('failure',failure),sort_keys=True)+'.\n\n'
         if control:text+=f'The retained host regression log reports {control["tests_passed"]} tests passed. These include mocked orchestration controls and establish no KVM execution or admission.\n\n'
+        if control and control.get('archive_metadata'):
+            text+='A host archive control lost three metadata fields before repair, including the host-test CSV row. After repair, live and archived analysis/CSV agree exactly. `archive-metadata-before.json.gz`, `archive-metadata-after.json.gz` and the compressed reproduction script retain this diagnostic; it is not a stock load.\n\n'
         text+='Raw logs and generated payloads remain until a completed or explicitly abandoned checkpoint is published.\n'
         return text,output.getvalue()
     summary = data['summary.json.gz']
@@ -81,6 +86,9 @@ def render(name, data):
     timing = data.get('single-pass-timing.json.gz')
     control = data.get('evidence-control.json.gz')
     if control:row('host regression diagnostics','tests_passed',control['tests_passed'],'tests','evidence-control.json.gz')
+    if control:
+        for metric,value in control.get('archive_metadata',{}).items():
+            row('host archive metadata control',metric,value,'observations','evidence-control.json.gz')
     if timing:
         row('completed single-plugin comparison','elapsed',timing['elapsed_seconds'],'seconds','single-pass-timing.json.gz')
         for metric,value in timing.get('phase_seconds',{}).items():row('single-plugin phase',metric,value,'seconds','single-pass-timing.json.gz')
@@ -123,6 +131,8 @@ def render(name, data):
     else:
         text += 'No completed single-plugin end-to-end timing is recorded for this run.\n\n'
     if control:text+=f'An adjacent host regression log records {control["tests_passed"]} tests passed; mocked orchestration tests are diagnostics, separate from this batch\'s actual stock KVM evidence.\n\n'
+    if control and control.get('archive_metadata'):
+        text+='A host metadata archive control now preserves the live analysis/CSV exactly; its before/after observations remain beside this batch.\n\n'
     text += ('The analysis and CSV are committed and pushed before retention removes '
         'generated objects/units or ages out full raw logs. The newest two complete '
         'raw runs and compact historical comparisons remain.\n')

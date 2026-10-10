@@ -7,11 +7,31 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from evidence import render
-from retention import prune
+from evidence import metadata, render
+from retention import preserve_metadata, prune
 
 
 class Evidence(unittest.TestCase):
+    def test_archived_publication_retains_live_control_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            results=Path(tmp);live=results/'wk-host-control';live.mkdir()
+            history=results/'wk-history';history.mkdir()
+            data={'summary.json.gz':dict(diagnostic=False,denominator=1,
+                compiled=1,admitted=1,closure_complete=1),
+                'evidence-control.json.gz':dict(tests_passed=84),
+                'compiler-checkpoint.json.gz':dict(scope='compilation only'),
+                'progress.json.gz':dict(attempted=1),
+                'batch-failure.json.gz':dict(failure='actual retained interruption'),
+                'single-pass-interrupted.json.gz':dict(complete=False)}
+            for name,value in data.items():
+                (live/name).write_bytes(gzip.compress(json.dumps(value).encode()))
+            (live/'per-function.jsonl.gz').write_bytes(gzip.compress(b'{}\n'))
+            before=metadata(results,live)
+            preserve_metadata(live,history)
+            after=metadata(results,results/(live.name+'.tar.gz'))
+            self.assertEqual(before,after)
+            self.assertEqual(render(live.name,before),render(live.name,after))
+
     def test_failed_data_publication_preserves_old_raw_and_generated_objects(self):
         with tempfile.TemporaryDirectory() as tmp:
             results=Path(tmp)

@@ -2,7 +2,10 @@ scope,metric,value,unit,raw_source
 partial compilation,attempted,17300,functions,progress.json.gz
 partial compilation,compiled,11337,functions,progress.json.gz
 partial compilation,inventory,21322,functions,progress.json.gz
-host regression diagnostics,tests_passed,84,tests,evidence-control.json.gz
+host regression diagnostics,tests_passed,85,tests,evidence-control.json.gz
+host archive metadata control,before_missing_fields,3,observations,evidence-control.json.gz
+host archive metadata control,after_missing_fields,0,observations,evidence-control.json.gz
+host archive metadata control,after_equal_extracts,True,observations,evidence-control.json.gz
 incomplete run,stock_admission_complete,False,boolean,no summary.json.gz
 completed compilation only,compiled_originals,13875,functions,compiler-checkpoint.json.gz
 completed compilation only,compiled_auxiliary,226,functions,compiler-checkpoint.json.gz

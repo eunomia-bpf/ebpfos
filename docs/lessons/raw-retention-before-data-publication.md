@@ -29,6 +29,8 @@ Raw tests and the current progress snapshot are under
 `results/wk-20261010T035509Z/`, cited in its
 [analysis and CSV](../history/wk-runs/wk-20261010T035509Z.md).
 
+The next host retention control used the active `035509` compiler checkpoint and host-test metadata with a fixture completed summary. Its compact archive dropped `progress.json.gz`, `compiler-checkpoint.json.gz` and `evidence-control.json.gz`; regenerating the publication then dropped the host-test CSV row. The existing metadata preservation list now carries those records, including retained interruption records. The repaired control preserves live and archived analysis/CSV exactly, and 85 WK host tests passed. Before/after observations, the compressed reproduction script and the new test log remain under `results/wk-20261010T035509Z/`, cited in its analysis/CSV. These are host diagnostics, not new stock measurements. The earlier 84-test log remains retained separately.
+
 ## Root cause
 
 The successful run's status-publication path and the automatic raw-retention path did not implement the analysis/CSV ordering that the manual interrupted-trial cleanup used. Raw availability could therefore change without the required committed data record. The source repair and refused-publication host control support this diagnosis; this lesson does not claim that an unrecorded KVM run was replayed.
