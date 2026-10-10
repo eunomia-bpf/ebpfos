@@ -10,13 +10,19 @@ The 2026-10-07 [M2 model history](../history/m2-closure-measurement-rounds.md), 
 
 The 2026-10-10 native KVM [rearming rollback report](../../experiments/proto/rearming-work-rollback/README.md), committed in [a0c636c5](https://github.com/eunomia-bpf/ebpfos/commit/a0c636c5), supplies a further negative control: restoring an early snapshot and resuming duplicated one effect although the final counter was 64. A separate effect record caught the duplicate in `results/px1-rearming-rollback-20261010a/console.log.gz`. This is bounded native evidence, not external I/O recovery or compiled switching proof; this lane did not rerun it.
 
+The October 1 [whole G report in 3999b1f6](https://github.com/eunomia-bpf/ebpfos/blob/3999b1f6/experiments/g-migrate/README.md) records injected loader exit 42 for eventfd (`results/g-migrate-20261001T120910Z/`) and pipe (`...T120928Z/`) in four-vCPU KVM; both retained native data on abort. It separately says the provider-success path had not executed because the Z providers were not loadable. Reverse migration from mutated provider state to native was absent: the wired success path would close routed FDs instead of switching back to stale native state. This is an earlier retention control and missing reverse protocol, not observed stale-snapshot data loss or completed round-trip switching.
+
 ## Root cause
 
 Inference: update transaction state was confused with ordinary ongoing kernel state. A saved checkpoint is not authoritative after real work has completed.
 
+Inference from [G's explicit missing reverse path](https://github.com/eunomia-bpf/ebpfos/blob/3999b1f6/experiments/g-migrate/README.md): retaining native state on a prepublication failure differs from reconstructing current native state after a provider has executed. The former has no new-provider effects to migrate back.
+
 ## Options and trade-offs
 
 Restoring a whole snapshot is easy but loses Linux-visible progress. Logging only update-owned unpublished changes or staging new storage costs memory and journal effort, preserving current old state on abort. Draining and serializing arrivals avoids torn versions but needs liveness and context proof. Inverse migrations must refuse information-losing reversals or use justified defaults. This fits P4/P5; performance requires measured drain latency.
+
+Closing the donor/routed object avoided pretending that stale native bytes were current, but did not provide Linux-visible live reversal. Keeping a donor snapshot supports the observed prepublication abort at state/storage cost; it cannot recover later provider mutations. A reverse migration needs current field/pointer correspondence, callback and lifetime handling, with additional compiler/runtime effort and measured switching latency. The [G record](https://github.com/eunomia-bpf/ebpfos/blob/3999b1f6/experiments/g-migrate/README.md) supplies no successful stock-admitted provider, reverse execution or latency result; today the full protocol must run as compiled code under [Design Safety rollback](../design.md).
 
 ## Decision and rule location
 
@@ -25,6 +31,8 @@ Restoring a whole snapshot is easy but loses Linux-visible progress. Logging onl
 ## Notice it early
 
 Inject aborts after completed calls and during new arrivals. Compare operation multiplicity, queues and abstract state, not just the binding pointer.
+
+Separate abort before publication, abort after publication and reversal after successful new-provider calls. Record whether current state was converted, the old binding merely resumed, or the object closed. Exercise provider mutation before any round-trip claim. [Whole G report](https://github.com/eunomia-bpf/ebpfos/blob/3999b1f6/experiments/g-migrate/README.md).
 
 ## Related lessons
 
