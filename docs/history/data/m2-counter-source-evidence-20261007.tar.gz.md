@@ -23,7 +23,7 @@ The original source control covers `__file_ref_put`, `__file_ref_put_badval`: 2 
 | `m2-counter-source-evidence-20261007/writes.tsv` | `numeric_float_summary.bytes.count` | 2 |
 | `m2-counter-source-evidence-20261007/writes.tsv` | `numeric_float_summary.count.count` | 2 |
 
-[Key extract](m2-counter-source-evidence-20261007.tar.gz.key.csv): 396 rows, 40,604 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-counter-source-evidence-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
