@@ -1,0 +1,31 @@
+# A GEP index was treated as a byte displacement
+
+LLVM's getelementptr index counts elements of its source type, while a BPF memory instruction's offset counts bytes. A compiler relation that copies one integer between those descriptions without using the type/layout can describe a different address. The August implementation contains this missing scale check; the consequence for a non-byte input is inferred from source, not a recovered guest miscompilation. [Initial pass](https://github.com/eunomia-bpf/ebpfos/commit/68104f10e616034779e40db9e69ba7e6f36c7f6b), [later discovery/reconstruction](https://github.com/eunomia-bpf/ebpfos/commit/69ba8a47a6053184f195f16bacb2640f1112dab9).
+
+## What happened
+
+On 2026-08-29 [68104f10](https://github.com/eunomia-bpf/ebpfos/commit/68104f10e616034779e40db9e69ba7e6f36c7f6b) introduced a C++ LLVM sidecar producer. It searches printed GEP text for a caller-supplied signed integer, then records that integer as `canonical_access_offset` and its negation as `projection_offset`. The regex checks the integer operand width but not the GEP source element type, full index path or byte displacement. Its [whole 107-line fixture](https://github.com/eunomia-bpf/ebpfos/blob/68104f10e616034779e40db9e69ba7e6f36c7f6b/tests/target-upstream-jit-request/test_pointer_provenance.py) uses only `getelementptr i8, ... -152` for the producer. Its separate authored instruction test verifies that the request consumer changes a BPF memory offset from -152 to zero; it does not establish equivalence of the source address.
+
+Later that day [69ba8a47](https://github.com/eunomia-bpf/ebpfos/commit/69ba8a47a6053184f195f16bacb2640f1112dab9) replaced supplied function/offset selection with discovery of a negative constant-index, two-operand GEP rooted in a pointer PHI. It uses `LLVMConstIntGetSExtValue` as the displacement and reconstructs the enclosing base/next field with newly built **i8** GEPs. That discovery predicate checks the GEP opcode and operand shape but still does not require the original source element type to be i8 or compute its scaled byte offset. The [changed host fixture](https://github.com/eunomia-bpf/ebpfos/blob/69ba8a47a6053184f195f16bacb2640f1112dab9/tests/target-upstream-jit-request/test_pointer_provenance.py) compiles a C `char *` container subtraction and checks generated calls/relocations, so it exercises the byte case. Neither patch supplies a non-byte scale negative or a retained KVM address comparison.
+
+For example, in the recorded 64-bit layout, a one-index `getelementptr i64, ... -152` has a byte displacement of -1,216 rather than -152. This is an explanatory calculation, not a compiler invocation or claim that the retained kernel contained that selected shape. Other recognition conditions may refuse a particular input; the identified predicate itself supplies no scale premise. [Discovery and i8 reconstruction source](https://github.com/eunomia-bpf/ebpfos/blob/69ba8a47a6053184f195f16bacb2640f1112dab9/tools/component-gen/ebpfos_pointer_provenance_pass.cpp).
+
+## Root cause
+
+Inference: the initial container-of example's byte index was promoted into a general displacement description. Structured opcode discovery removed one text-matching dependency but retained the unstated unit assumption. Sidecar names, integer width and equal/opposite index values cannot establish equality of the actual source and emitted addresses. [Initial selection](https://github.com/eunomia-bpf/ebpfos/blob/68104f10e616034779e40db9e69ba7e6f36c7f6b/tools/component-gen/ebpfos_pointer_provenance_pass.cpp), [subsequent predicate](https://github.com/eunomia-bpf/ebpfos/commit/69ba8a47a6053184f195f16bacb2640f1112dab9).
+
+## Options and trade-offs
+
+Restricting this rule to a proven byte GEP is inexpensive and preserves the supported container subtraction, but leaves other source shapes untranslated. Computing the complete constant offset with the actual LLVM data layout covers scaled and aggregate GEPs at additional analysis effort. Dynamic indices also require the actual index width, sign extension and modular arithmetic; independently clamping logical indices would change some source addresses. Keeping the original operation preserves Linux while leaving its stock pointer barrier unresolved. None of these address calculations creates live-object authority or justifies a private verifier/projection. These are design options, with no measured runtime or admission gain in the two patches. [Source predicates](https://github.com/eunomia-bpf/ebpfos/commit/69ba8a47a6053184f195f16bacb2640f1112dab9), [later modular-address lesson](nested-table-modular-addresses.md), [Design P2/P3/P4](../design.md).
+
+## Decision and rule location
+
+The August implementation moved to LLVM discovery and explicit stock kfunc calls, but the scoped repair did not supply the missing original-GEP scale check. The non-byte consequence remains a historical source-inferred obligation, not a newly observed failure. Today's [Design Compilation and P4](../design.md) requires generic source-faithful C++ lowering; the [constant-table idiom](../idioms/constant-tables.md) records exact offset/index arithmetic for its own supported address transformations. That current rule is not evidence that the old compiler was repaired or that a pointer chain is admitted.
+
+## Notice it early
+
+Write the units beside each recorded offset: source element index, byte displacement, or final BPF instruction offset. Compare byte, multi-byte and aggregate GEP cases with the same numeric index; retain signed/index-width behavior and any refusal. Inspect the source type before replacing a GEP with an i8 reconstruction. A positive byte fixture and LLVM validity do not test this distinction. [Historical fixture and missing premise](https://github.com/eunomia-bpf/ebpfos/commit/68104f10e616034779e40db9e69ba7e6f36c7f6b), [reconstruction change](https://github.com/eunomia-bpf/ebpfos/commit/69ba8a47a6053184f195f16bacb2640f1112dab9).
+
+## Related lessons
+
+[Nested modular addresses](nested-table-modular-addresses.md), [array views versus allocation bounds](array-member-bounds-versus-allocation.md), [numeric displacements versus pointer reconstruction](narrowed-alignment-displacement.md), [loaded pointer authority](loaded-pointer-is-scalar.md).

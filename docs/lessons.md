@@ -50,6 +50,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A GEP index was treated as a byte displacement](lessons/gep-index-is-not-byte-displacement.md) — Pointer relation discovery copied an element index into byte-offset metadata without checking its scale.
 - [A per-CPU callsite slot did not provide storage for each active call](lessons/percpu-callsite-storage-versus-call-activations.md) — Variadic frames moved off the stack, but portal and callsite identity did not establish recursion or interruption safety.
 - [An incomplete JIT relocation export looked complete](lessons/incomplete-jit-relocation-export.md) — Missing-record paths made explicit; allocation-failure/overflow execution controls remain **open historically**, and the private placement route is retired.
 - [Repeated component analysis rebuilt shared facts](lessons/repeated-component-analysis-scans.md) — Historical indexing and scoped caches; build benefit unmeasured, full-kernel efficiency remains an objective.
