@@ -1,0 +1,12 @@
+source,directory,file,function,instruction,line,arm,read_field_status,member,name,prototype,record
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/drivers/base/property.c,fwnode_full_name_string,35,679,before,no retained field,,,,
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/drivers/base/property.c,fwnode_full_name_string,35,679,after,retained,11,struct fwnode_operations.get_name_prefix,966,41818
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/drivers/base/property.c,fwnode_full_name_string,35,679,after,retained,11,struct fwnode_operations.get_name_prefix,8238,41819
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/drivers/base/property.c,fwnode_full_name_string,50,666,before,no retained field,,,,
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/drivers/base/property.c,fwnode_full_name_string,50,666,after,retained,10,struct fwnode_operations.get_name,966,41818
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/drivers/base/property.c,fwnode_full_name_string,50,666,after,retained,10,struct fwnode_operations.get_name,8238,41819
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/include/linux/property.h,fwnode_full_name_string,76,226,before,no retained field,,,,
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/include/linux/property.h,fwnode_full_name_string,76,226,after,retained,1,struct fwnode_operations.put,949,41818
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/include/linux/property.h,fwnode_full_name_string,76,226,after,retained,1,struct fwnode_operations.put,8222,41819
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/time/timekeeping.c,ktime_get_with_offset,65,299,before,retained,0,struct clocksource.read,,35921
+canonical-final.jsonl,/workspaces/repository/.build/m2-canonical-de109,kernel-src/kernel/time/timekeeping.c,ktime_get_with_offset,65,299,after,retained,0,struct clocksource.read,3433,35921

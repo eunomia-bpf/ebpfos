@@ -1,43 +1,13 @@
-# sc-read-alternatives-20261010.tar.gz
+# Callback read dependencies through pointer merges
 
-Recorded 2026-10-10 from `results/sc-read-alternatives-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-read-alternatives-20261010.tar.gz`. LLVM 18.1.3 builds/verifies the C++ product plugin and a scoped query over canonical October 6 `2d3e88d9f` IR/BTF. Saved check revision is `dd32e881`. No image batch or KVM run occurs; this is host compiler evidence for callback read discovery.
 
-The existing committed document records experiment context and inputs:
+The [read-field extract](sc-read-alternatives-20261010.tar.gz.read-fields.csv) preserves actual BTF record/member/prototype alternatives at the queried source instructions. The `fwnode_full_name_string` calls recover both compatible `fwnode_operations` read fields through merged pointers. The `ktime_get_with_offset` clocksource query retains its prior field. These are read dependencies, not new nominal pointer identity or write authority.
 
-From [experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md](../../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md):
+The [compiler controls](sc-read-alternatives-20261010.tar.gz.controls.csv) retain producer unions, mismatch/unknown/overrun refusals, unchanged discovery IR and unresolved-call metadata when representation is unavailable. A prototype-refusal false in the compatible control is expected; the mismatched control records its refusal. Initial CSV publication used CRLF and failed whitespace review; the saved final observation reports LF with unchanged parsed records. The [existing CSV lesson](../../lessons/csv-writer-git-whitespace.md) owns that toolchain fact.
 
-> Key data.
-> Raw: `results/sc-read-alternatives-20261010.tar.gz` (canonical query,
-> existing-control reports, C++ query source, commands, build/check logs).
-> Canonical IR/BTF were read from `/workspaces/canonical/20261006-2d3e88d9f/`.
+Current assessment: retaining compatible read alternatives fixes loss of dependency information; unknown writers still keep the firmware calls open. The owner [analysis](../../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md) and [extract](../../../experiments/sc-static-calls/read-alternatives-20261010.csv) credit no newly admitted functions. This source rule needs a subsequent completed WK run for admission/closure attribution and supplies no execution or pointer-merge safety proof.
 
-Recorded command/input/tool observations:
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `sc-read-alternatives-20261010/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-
-Observed results (source statements, including failed attempts):
-
-- `sc-read-alternatives-20261010/csv-whitespace.log`: +existing_compiler_control,mismatch,,0,2,1,True,,,pass
-- `sc-read-alternatives-20261010/build-final.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
-- `sc-read-alternatives-20261010/build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:
-- `sc-read-alternatives-20261010/canonical-command.json`: elapsed_seconds=34.59754836279899
-- `sc-read-alternatives-20261010/object_copy_prototype_fixture-discovery.json`: unattributed_writes[0].reason=opaque_indirect_memory_effect
-- `sc-read-alternatives-20261010/object_copy_prototype_fixture-final.json`: unattributed_writes[0].reason=opaque_indirect_memory_effect
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 41 regular files and read 28 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [sc-read-alternatives-20261010.tar.gz.001.csv](sc-read-alternatives-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
