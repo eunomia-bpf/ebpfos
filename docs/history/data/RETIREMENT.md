@@ -1,6 +1,6 @@
 # Published-data retirement continuation
 
-The [retirement CSV](retirement.csv) records retirement of published standalone
+The [retirement CSV](retirement.csv) records its audit time, retirement of published standalone
 logs and JSON reports, and the reasons for retaining older raw. The
 [inventory](INDEX.md) keeps each run's analysis, extracts and current raw status.
 
