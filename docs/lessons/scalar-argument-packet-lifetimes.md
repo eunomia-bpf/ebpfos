@@ -19,6 +19,8 @@ a retained `summary.json`; original-body admission and execution await WK.
 The later `bpf_is_state_visited` negative and its distinct measurement trap
 are recorded in [module packet counts versus one frame](module-packet-count-versus-frame.md).
 
+The later WK `033216` trial still used the frozen packet plugin (`c9720afb`), so its two stack failures did not test the repair. A two-body host replay with active `035509`’s actual rebuilt recipe (`32997c40` packet plugin) emits both original cached bodies with the same 384/80-byte stack offsets. This is integration/code-generation evidence only; admission and source execution remain unmeasured. Commands, identities and diagnostics: `results/u-packet-wk-integration-20261010.tar.gz`, retained `summary.json`; [two-row extract](../../experiments/u-imports/packet-wk-integration-20261010.csv). Check the actual compiler snapshot before calling a later trial a regression.
+
 ## Root cause
 
 The packets contained only scalar copies, were read-only/noncaptured by the packed callee and loaded at callee entry, yet lacked the lifetime information that would allow sequential stack reuse. This is distinct from allocating a fixed temporary at a dynamic callsite.
