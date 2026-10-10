@@ -1,39 +1,13 @@
-# px3-xchg-memory-implicit-lock-20261010-02
+# Unprefixed memory XCHG retains indivisible exchange semantics
 
-Recorded 2026-10-10 from `results/px3-xchg-memory-implicit-lock-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xchg-memory-implicit-lock-20261010-02/`. GCC 13.3.0 builds a native module against frozen `b809cfaaf37b` headers. Four-vCPU KVM with QEMU 8.2.2 runs the existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC image, built with GCC 13.3.0/GNU ld 2.42. The guest reports AMD EPYC 7R12. No BPF compiler, verifier or JIT executes; the [producer report](../../../experiments/proto/xchg-memory-implicit-lock/README.md) retains setup and code disassembly.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xchg memory implicit lock 20261010 02. The commands, tables and diagnostics below define the recoverable scope.
+Four pinned workers exchange distinct tokens with an aligned shared word, at narrow and wide widths, while neighboring guards and context are checked. Controls use unprefixed memory XCHG, explicit LOCK XCHG, or separate MOV accesses with MFENCE. The split control deliberately rendezvous after all reads and before writes, constructing a conflicting schedule rather than measuring spontaneous race frequency. Workers publish observations before the coordinator resets shared storage and are joined before removal.
 
-Recorded command/input/tool observations:
+The [semantic records](px3-xchg-memory-implicit-lock-20261010-02.records.csv) preserve complete returned values, final memory, context, guards, elapsed values and verdicts. The [independent audit](px3-xchg-memory-implicit-lock-20261010-02.audit.csv) checks every possible serial worker order. Both XCHG forms fit complete exchange chains. The fenced split returns the initial value to every worker and cannot fit any serial exchange order, despite ending with a valid token. Narrow exchange returns clear the register's upper half while retaining memory's upper half. Flags were not captured and cannot be claimed as tested.
 
-- `px3-xchg-memory-implicit-lock-20261010-02/linux-console.log.gz`: Booting from ROM...[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xchg-memory-implicit-lock-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: memory operand form carries implicit atomicity even without an explicit LOCK prefix; ordering separate accesses does not combine them into an exchange. The [atomicity lesson](../../lessons/memory-xchg-is-atomic-without-lock-prefix.md) applies. This bounded aligned ordinary-RAM observation establishes no general concurrency proof, fault/MMIO/unaligned behavior, hard-IRQ entry or compiled replacement. Timings include clocks, contention and the split control's extra rendezvous; they establish no instruction-cycle or prefix performance advantage, native/BPF overhead or WK gain.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `px3-xchg-memory-implicit-lock-20261010-02/audit-summary.json.gz`: totals.failures=0
-- `px3-xchg-memory-implicit-lock-20261010-02/probe-disassembly.log.gz`: 4af: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xchg-memory-implicit-lock-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xchg-memory-implicit-lock-20261010-02/audit-summary.json.gz`: totals.cases=768
-- `px3-xchg-memory-implicit-lock-20261010-02/audit-summary.json.gz`: totals.atomic_cases=512
-- `px3-xchg-memory-implicit-lock-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.508330] x86/mm: Checked W+X mappings: passed, no W+X pages found.
-- `px3-xchg-memory-implicit-lock-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.510685] busybox (70) used greatest stack depth: 13848 bytes left
-- `px3-xchg-memory-implicit-lock-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.570465] PX3_XCHGMEM_RESULT cases=768 atomic_cases=512 split_cases=256 operations=3072 zero_returns=1536 failures=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xchg-memory-implicit-lock-20261010-02.001.csv](px3-xchg-memory-implicit-lock-20261010-02.001.csv), [px3-xchg-memory-implicit-lock-20261010-02.002.csv](px3-xchg-memory-implicit-lock-20261010-02.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
