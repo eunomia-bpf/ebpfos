@@ -1,0 +1,22 @@
+source,diagnostic
+source-controls.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_source_direction.py"", line 58, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File ""/workspaces/repository/tools/componentizer/plan/test_asm_source_direction.py"", line 55, in main
+    assert 'declare fastcc i64 @leaf()' in ir
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"
+source-controls-final.log,"PASS 8 extracted source ABI/DF controls; no KVM execution
+"
+144.log,"DF_LOST	__emulate_vsyscall	call warn_bad_vsyscall
+DF_LOST	__emulate_vsyscall	call __do_trace_emulate_vsyscall
+P_X86_LOWER changed=0 unmapped=3
+"
+3118.log,"DF_LOST	__x64_sys_capget	call cap_validate_magic
+P_X86_LOWER changed=7 unmapped=15
+"
+3120.log,"DF_LOST	__x64_sys_capset	call cap_validate_magic
+P_X86_LOWER changed=0 unmapped=3
+"

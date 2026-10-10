@@ -1,29 +1,9 @@
-# p-source-df-20261010
+# Extraction checks retain a source C direction-flag ABI
 
-Recorded 2026-10-10 from `results/p-source-df-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/p-source-df-20261010/` during active P compiler work. The [source scope](p-source-df-20261010.source-scope.csv) identifies the parent revision, owned C++ overlays, canonical inputs read in place and diagnostic-only scope. The candidate retains a proved C direction-flag contract through unit extraction; non-C, custom calling convention, naked/register-ABI, missing-debug and explicitly set-state inputs remain distinct from normal C or restored clear state.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p source df 20261010. The commands, tables and diagnostics below define the recoverable scope.
+[Diagnostics](p-source-df-20261010.diagnostics.csv) preserve an initial control assertion requiring an exact printed declaration, then corrected extracted-source controls that accept LLVM's additional declaration attributes while checking fastcc. The initial failure is test text matching, not a measured DF-value failure. Selected real vsyscall/capability bodies still report lost DF knowledge across named source calls and unmapped assembly. No stock load, native/eBPF differential execution or gain is printed here. Current assessment: the [machine-flags lesson](../../lessons/machine-flags-and-atomicity.md) still requires source machine state, not just returned integers. The producer's full transformation, terminal compilation and stock assessment remain pending; raw is held.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `p-source-df-20261010/source-controls-final.log`: PASS 8 extracted source ABI/DF controls; no KVM execution
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 13 regular files and read 14 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [p-source-df-20261010.001.csv](p-source-df-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

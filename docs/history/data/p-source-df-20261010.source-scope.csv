@@ -1,0 +1,2 @@
+parent,owned_overlays,canonical_inputs,diagnostics_only
+88e4e882a973a271fd06df45ebb6a171ae92d50f,"[""tools/componentizer/plan/asm_direction_abi.h"", ""tools/componentizer/plan/asm_direction_flag.h"", ""tools/componentizer/plan/test_asm_source_direction.cpp"", ""tools/componentizer/plan/test_asm_source_direction.py"", ""tools/componentizer/whole_kernel/batch_units.cpp""]",/workspaces/canonical/20261006-2d3e88d9f,True
