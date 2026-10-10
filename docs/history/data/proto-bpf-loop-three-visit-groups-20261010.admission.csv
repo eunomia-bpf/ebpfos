@@ -1,0 +1,43 @@
+entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+p34_guard_inline,p34,34,64,2,first,pointer,,,-fno-strict-overflow,guard,inline,0,22,,745,4271,727,948671,1000000,51,27567,774,0
+p35_guard_inline,p35,35,64,2,first,pointer,,,-fno-strict-overflow,guard,inline,0,22,,745,4271,727,948671,1000000,51,27567,774,0
+p36_guard_inline,p36,36,64,2,first,pointer,,,-fno-strict-overflow,guard,inline,-7,7,"148: (16) if w1 == 0x0 goto pc-91     ; R1=1
+149: (b4) w7 = 255                    ; R7=255
+150: (05) goto pc-93
+;  @ entries.c:0
+58: (79) r1 = *(u64 *)(r10 -16)       ; R1=scalar(id=89479) R10=fp0 fp-16=scalar(id=89479)
+59: (0f) r6 += r1                     ; R1=scalar(id=89479) R6=scalar()
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:29
+60: (0c) w7 += w8
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 48 total_states 29205 peak_states 738 mark_read 0",,,,1000001,1000000,48,29205,738,0
+t34_guard_inline,t34,34,64,3,first,pointer,,,-fno-strict-overflow,guard,inline,-13,13,"228: (85) call pc+28
+Func#1 ('inline_rec1') is global and assumed valid.
+229: R0=scalar()
+229: (05) goto pc+18
+; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+248: (79) r1 = *(u64 *)(r10 -8)       ; R1=map_value(ks=4,vs=6424,imm=6422) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6422)
+249: (71) r1 = *(u8 *)(r1 +2)
+invalid access to map value, value_size=6424 off=6424 size=1
+R1 min value is outside of the allowed memory range
+processed 7502 insns (limit 1000000) max_states_per_insn 4 total_states 120 peak_states 120 mark_read 0",,,,7502,1000000,4,120,120,0
+t35_guard_inline,t35,35,64,3,first,pointer,,,-fno-strict-overflow,guard,inline,-13,13,"228: (85) call pc+28
+Func#1 ('inline_rec1') is global and assumed valid.
+229: R0=scalar()
+229: (05) goto pc+18
+; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+248: (79) r1 = *(u64 *)(r10 -8)       ; R1=map_value(ks=4,vs=6424,imm=6422) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6422)
+249: (71) r1 = *(u8 *)(r1 +2)
+invalid access to map value, value_size=6424 off=6424 size=1
+R1 min value is outside of the allowed memory range
+processed 7502 insns (limit 1000000) max_states_per_insn 4 total_states 120 peak_states 120 mark_read 0",,,,7502,1000000,4,120,120,0
+t36_guard_inline,t36,36,64,3,first,pointer,,,-fno-strict-overflow,guard,inline,-13,13,"228: (85) call pc+28
+Func#1 ('inline_rec1') is global and assumed valid.
+229: R0=scalar()
+229: (05) goto pc+18
+; unsigned reverse = COMMAND_BYTE(command) & 1; @ entries.c:28
+248: (79) r1 = *(u64 *)(r10 -8)       ; R1=map_value(ks=4,vs=6424,imm=6422) R10=fp0 fp-8=map_value(ks=4,vs=6424,imm=6422)
+249: (71) r1 = *(u8 *)(r1 +2)
+invalid access to map value, value_size=6424 off=6424 size=1
+R1 min value is outside of the allowed memory range
+processed 7502 insns (limit 1000000) max_states_per_insn 4 total_states 120 peak_states 120 mark_read 0",,,,7502,1000000,4,120,120,0
