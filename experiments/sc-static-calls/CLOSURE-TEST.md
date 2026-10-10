@@ -1,5 +1,9 @@
 # Static-call closure test
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 **Both target selections pass stock KVM admission; 1,024 native/eBPF cases
 match, with zero differences.** This is a synthetic compiler fixture, adding
 zero configured-image source admissions. The static-call measurement remains
@@ -29,56 +33,10 @@ that unit. No missing body is supplied by extraction. An eBPF driver calls
 admitted program. No native source implementation, native call import,
 trampoline body, text patch or rewritten BPF object is used by that program.
 
-For each selection the stock verifier's loaded function information contains
-`static_call_driver`, `caller`, `target_add` and `target_xor`; the JIT length
-is 179 bytes. Fresh admission of those exact objects in the canonical image
-reports 27 analyzed instructions, unchanged 1,000,000 limit, maximum states
-per instruction 1, total states 2 and peak states 2, for each selection.
-These are verifier measurements of the fixture, not proof of arbitrary
-kernel caller contexts.
+## Open problems and evidence
 
-The differential run uses separate four-vCPU KVM guests. Native Linux runs
-the original fixture source and its C binding oracle support separately;
-no eBPF is loaded there. The eBPF guest runs the translated closure through
-`BPF_PROG_TEST_RUN` with a compiled eBPF test driver. Inputs are all integers
-from -256 through 255 for each selection. All four observation words
-(input, caller result, add result, xor result) match in every case. Independent
-report arithmetic also checks both target results and the selected caller
-result on every input.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Real image identities are retained in `images.json`, compiler version logs and the serial logs:
-execution guests identify as Linux `7.1.8+ #9`, built 2026-10-07 01:15:52 UTC;
-the canonical admission guest identifies as Linux `7.1.8 #10`, built
-2026-10-06 18:08:32 UTC. LLVM/Clang is 18.1.3. The execution test bed is
-`.build/u-endstate-kernel/arch/x86/boot/bzImage`; canonical admission uses
-`/workspaces/canonical/20261006-2d3e88d9f/image.bzImage`. The changed persistent
-canonical `vmlinux` is not used. LLVM emits different source/driver target
-triple and data-layout warnings when linking the x86 source IR to the BPF
-driver IR; this scalar fixture does not exercise source pointer layouts.
-Libbpf also reports skipping `.eh_frame` and its relocation section. Raw logs
-preserve these diagnostics.
+Recorded raw evidence: `results/sc-static-fields-kvm-20261007`, `results/sc-static-fields-kvm-20261007/`, `results/sc-static-fields-20261007/controls/`.
 
-The binding registry is compiler IR. The test loader retires the first fixture
-object after all synchronous calls return, then loads the separately compiled
-second selection. **Live runtime rebinding is not implemented or tested.** The
-missing code is the compiled runtime that admits a candidate, closes affected
-caller/updater entries, drains old calls, publishes direct relocations,
-serializes source updates and rolls back from the drained state. No concurrent
-switch, per-process kernel view, effect-ledger rebind or runtime handover is
-claimed. Building a native switch route would violate the repository design;
-this pilot does not supply one.
-
-Reproduce:
-
-```sh
-python3 experiments/sc-static-calls/run-closure.py \
-  --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --out results/sc-static-fields-kvm-20261007
-```
-
-Raw: `results/sc-static-fields-kvm-20261007/`: commands, compiler logs,
-binding selections, product-extracted units, BPF objects, native oracle,
-three serial logs, four raw verifier logs and summary.
-Host field-flow controls: `results/sc-static-fields-20261007/controls/`.
-[Discovery](DISCOVERY.md), [measurement](MEASUREMENT.md),
-[compiler](../../tools/componentizer/static_calls/README.md).
+[Full technical record and rounds](../../docs/history/2026-10-10-sc-static-calls-rounds.md#closure-test).

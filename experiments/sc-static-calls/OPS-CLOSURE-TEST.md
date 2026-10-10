@@ -1,5 +1,9 @@
 # Ops-table closure test
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 **Stock KVM admission succeeds; 7,168 separate native/eBPF cases match with
 zero differences.** This synthetic source closure adds zero configured-image
 admissions. No pipe subsystem closure or live component switch is claimed.
@@ -23,87 +27,10 @@ initializers, the helper store and Clang's full-width pointer-to-integer
 stack store. Its closed set is exactly both methods plus NULL; a different
 record with the same prototype remains separate.
 
-The C++ pass encodes stored function values and compiles the method call as
-a switch with direct calls to both methods. It encodes three private callback
-parameters, including the constructor and forwarding helper, with all their
-actual producer arguments. Both copied fields use the same identities, and
-their load/store positions and ordering remain. The field registry records its
-prototype, target code, store writers, initializer objects, readers and
-dispatch code. The eBPF
-driver, caller, dispatch and targets are extracted with product
-`whole_kernel/split --closure`. LLVM internalization and dead-code elimination
-retain referenced source data. The existing component-subprogram pass marks
-helpers private in BTF so the stock verifier checks them in caller context.
-No function body is supplied by extraction or by a native call import.
+## Open problems and evidence
 
-Both loaded programs report these twenty executable bodies through kernel
-function information: `ops_driver`, `get_operations`,
-`get_mutable_operations`, `stack_ops_caller`, `ops_caller`,
-`store_callback`, `callback_caller`, `callback_relay`, `callback_invoke`,
-`get_copied_operations`, `copy_forward`, `copy_back`, `copy_ops_caller`,
-`copy_object`, `object_copy_caller`,
-`__ebpfos_dispatch_0`, `__ebpfos_dispatch_1`, `__ebpfos_dispatch_2`,
-`target_add` and `target_xor`. JIT length is 1,167 bytes.
-Both verifier logs report 311 processed instructions, unchanged 1,000,000
-limit, maximum states per instruction 2, total states 36 and peak states 36.
-The selector and every target belong to the same admitted closure.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Native Linux runs the original C fixture in a separate four-vCPU KVM guest.
-Another guest runs the compiled eBPF driver through `BPF_PROG_TEST_RUN`.
-For each integer -256 through 255, fourteen cases exercise immutable add, xor
-and NULL; source-stored add, xor and NULL; stack-initialized xor; and
-forwarded callback arguments selecting add, xor and NULL; and callbacks
-copied through both fields selecting add, xor and NULL; and a copy from the
-named add object. All
-four observation words (input, caller result and both method results) match.
-Report arithmetic independently checks those results. Ordinary source stores
-selecting the two already-compiled methods execute in one admitted program;
-they are not live publication of a new component or target.
+Recorded raw evidence: `results/sc-object-effects-kvm-20261007`, `results/sc-object-effects-kvm-20261007/`, `results/sc-object-effects-20261007/`, `results/sc-field-effects-kvm-final-20261007/`.
 
-LLVM/Clang is 18.1.3. Execution guests identify as Linux `7.1.8+ #9`, built
-2026-10-07 01:15:52 UTC; fresh admission of the exact object in the saved
-canonical image identifies as Linux `7.1.8 #10`, built 2026-10-06 18:08:32 UTC.
-`images.json` retains image paths and hashes. Source and driver IR have
-different target triples/data layouts; link warnings are preserved. This
-fixture's pointers and longs are 64 bits and its method slot is eight bytes.
-The run does not establish general source/BPF layout compatibility. Libbpf's
-skipped `.eh_frame` diagnostics are retained as well.
-
-Earlier raw failures remain under `results/`: `sc-ops-kvm-20261007` exposed
-missing mutable source data after function-only extraction;
-`sc-ops-kvm-data-20261007` rejected unnamed dispatch BTF parameters;
-`sc-ops-kvm-parameters-20261007` had no loadable program after extraction
-lost the entry section; `sc-ops-kvm-entry-20261007` rejected a pointer-returning
-helper described as a global BTF function. The final path retains source
-data and entry sections, emits named dispatch parameters and uses the
-existing private helper compilation rule. Stock verifier semantics and
-budgets are unchanged.
-
-Canonical fields remain open because alias/span effects, unknown callback
-values and registration effects are unresolved. The typed registry supplies
-compiler publication dependencies. A compiled runtime that admits and
-republishes affected code together, drains old calls, preserves object/view
-ownership and rolls back is not implemented or tested here. Stable entry
-identities across live versions and retirement of saved callable values
-remain obligations of that runtime.
-
-Reproduce:
-
-```sh
-python3 experiments/sc-static-calls/run-ops.py \
-  --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --out results/sc-object-effects-kvm-20261007
-```
-
-Raw: `results/sc-object-effects-kvm-20261007/`: build commands, compiler logs,
-product closure units, BPF object, separate native oracle, three KVM serial
-logs, typed publication dependencies, two verifier logs and summary. Compiler controls and canonical discovery:
-`results/sc-object-effects-20261007/`. The earlier thirteen-case run remains
-under `results/sc-field-effects-kvm-final-20261007/` (6,656 matches, eighteen
-bodies, 296 verifier instructions). The earlier ten-case run remains under
-`results/sc-source-effects-kvm-20261007/` (5,120 matches, thirteen bodies,
-220 verifier instructions). The earlier seven-case run remains
-under `results/sc-ops-kvm-publication-20261007/` (3,584 matches, eight bodies,
-151 verifier instructions).
-[Discovery](INDIRECT.md), [M2 measurement](INDIRECT-MEASUREMENT.md),
-[compiler argument](../../docs/idioms/function-pointer-calls.md).
+[Full technical record and rounds](../../docs/history/2026-10-10-sc-static-calls-rounds.md#ops-closure-test).
