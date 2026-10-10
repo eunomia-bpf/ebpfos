@@ -9,3 +9,6 @@ The CSV preserves compilation/lifting/code-generation, native, guest and admissi
 CSV: [p-xadd-kop-kvm-20261009.tar.gz.001.csv](p-xadd-kop-kvm-20261009.tar.gz.001.csv).
 
 The existing extraction streams selected logs in full, retains original source coordinates and repetition counts, and stores structured fields beside build/artifact diagnostics. Identical repetitions are aggregated; their order is not retained. Images, IR, BTF and objects were not copied. Missing observations remain missing; no raw result was rerun.
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `382f80ff`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
