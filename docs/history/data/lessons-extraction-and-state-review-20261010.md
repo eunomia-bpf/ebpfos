@@ -1,38 +1,11 @@
-# lessons-extraction-and-state-review-20261010
+# LS extraction and state review retains its source boundaries
 
-Recorded 2026-10-10 from `results/lessons-extraction-and-state-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/lessons-extraction-and-state-review-20261010/`. Compressed source membership, commit bodies, changed DA analyses, selected primary documents/patches and publication supplements support the [producer review](../2026-10-10-lessons-extraction-and-state-followup.md). The [reading-scope extract](lessons-extraction-and-state-review-20261010.reading-scope.csv) preserves named source/publication boundaries, selected paths and later index-only readings. Catalog membership is distinct from newly reading every document; previous broad history coverage is inherited from the linked predecessor chain.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is lessons extraction and state review 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The review separates SC registration pairing from target closure, withdrawn scalar memory-bit admission from source equivalence, native control-state observations from KOperation proof, and WK extraction/early named checks from full-run gains. Supplemental occupied-pipe readings preserve duplicate-key recovery and the surviving lesson consolidation. It reviews other lanes' evidence and documentation checks; LS ran no compiler, verifier or guest and deletes no raw.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: these scoped documentation findings remain useful with their fixed source boundaries. Later work and producer execution remain separate. The producer's adjacent CSV records completed document checks when published; no runtime, admission or Linux-equivalence result follows from reading membership. Storage and all linked extracts remain recorded in the inventory.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `lessons-extraction-and-state-review-20261010/full-delta-commit-bodies.txt.gz`: docs: trace arena binding from request slot to verified map object
-- `lessons-extraction-and-state-review-20261010/full-delta-commit-bodies.txt.gz`: docs: distinguish physical result types and differential input words
-- `lessons-extraction-and-state-review-20261010/full-delta-commit-bodies.txt.gz`: docs: distinguish copy helper execution from full pass integration
-- `lessons-extraction-and-state-review-20261010/full-delta-commit-bodies.txt.gz`: docs(history): record complete import-result evidence review
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lessons-extraction-and-state-review-20261010/primary-reading-and-patches.json.gz: scalar scoped_patch[9].text too large for a key-data record
-- lessons-extraction-and-state-review-20261010/primary-reading-and-patches.json.gz: scalar chronological_delta[0].text too large for a key-data record
-- lessons-extraction-and-state-review-20261010/primary-reading-and-patches.json.gz: scalar index_catalog_delta_retained_not_freshly_read_by_eye too large for a key-data record
-
-CSV extracts: [lessons-extraction-and-state-review-20261010.001.csv](lessons-extraction-and-state-review-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

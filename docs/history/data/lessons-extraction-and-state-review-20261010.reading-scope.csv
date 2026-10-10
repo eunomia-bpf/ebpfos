@@ -1,0 +1,210 @@
+source,category,reference,read_kind
+primary-reading-and-patches.json.gz,source,5130ffb45510a3beaf1c2a2108cb90192a710625,snapshot boundary
+primary-reading-and-patches.json.gz,primary,experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,docs/history/wk-runs/wk-20261010T162136Z-early-gains.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,docs/history/wk-runs/wk-20261010T162136Z-extraction-window.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/proto/xgetbv-control-state/README.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/proto/xsetbv-feature-dependencies/README.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/proto/pipe-ring-resize-cache/README.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/proto/pipe-ring-resize-cache/analysis.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/proto/bpf-private-continuation-shared-map-loads/README.md,scoped selected reading
+primary-reading-and-patches.json.gz,primary,experiments/proto/bpf-private-continuation-timing-phases/README.md,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/whole_kernel/scalar_test_driver.cpp,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/whole_kernel/test_scalar_result_driver.py,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,experiments/v-verifier/run-scalar-differential.py,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,experiments/wk-whole-kernel/run.py,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,experiments/wk-whole-kernel/test_batch.py,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/static_calls/README.md,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/static_calls/indirect_calls.h,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/static_calls/paired_field_fixture.c,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/static_calls/test.py,scoped selected reading
+primary-reading-and-patches.json.gz,scoped_patch,tools/componentizer/static_calls/pass.cpp,scoped selected reading
+primary-reading-and-patches.json.gz,chronological_delta,docs/history/before-2026-10-reading.md,scoped selected reading
+primary-reading-and-patches.json.gz,chronological_delta,docs/history/before-2026-10-problems.md,scoped selected reading
+primary-reading-and-patches.json.gz,chronological_delta,docs/history/2026-10-01-to-06-reading.md,scoped selected reading
+primary-reading-and-patches.json.gz,chronological_delta,docs/history/2026-10-01-to-06-problems.md,scoped selected reading
+primary-reading-and-patches.json.gz,chronological_delta,docs/history/2026-10-06-to-now-problems.md,scoped selected reading
+primary-reading-and-patches.json.gz,chronological_delta,docs/history/2026-10-10-m2-busybox-set-rounds.md,scoped selected reading
+publication-and-index-supplement.json.gz,publication_source,80ed9e3e744fbbed4afb2677ce874cd328f19494,snapshot boundary
+publication-and-index-supplement.json.gz,missing,docs/lessons/px2-group-reversal-does-not-select-argument-order.md,membership/reference
+publication-and-index-supplement.json.gz,missing,docs/lessons/vmalloc-page-lookup-needs-mm-header.md,membership/reference
+publication-and-index-supplement.json.gz,missing,docs/lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md,membership/reference
+publication-and-index-supplement.json.gz,missing,docs/lessons/xsave-zero-mask-still-needs-header-memory.md,membership/reference
+publication-and-index-supplement.json.gz,later_index_only_bodies,docs/lessons/px2-group-reversal-does-not-select-argument-order.md,index body only
+publication-and-index-supplement.json.gz,later_index_only_bodies,docs/lessons/vmalloc-page-lookup-needs-mm-header.md,index body only
+publication-and-index-supplement.json.gz,later_index_only_bodies,docs/lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md,index body only
+publication-and-index-supplement.json.gz,later_index_only_bodies,docs/lessons/xsave-zero-mask-still-needs-header-memory.md,index body only
+publication-and-index-supplement.json.gz,supplemental_primary,experiments/proto/pipe-ring-shrink-rejection/README.md,scoped selected reading
+publication-and-index-supplement.json.gz,supplemental_primary,experiments/proto/pipe-ring-shrink-rejection/analysis.md,scoped selected reading
+changed-data-analyses.json.gz,base,60ba6245403cd2a1b9049c9210621e55051517f6,snapshot boundary
+changed-data-analyses.json.gz,cut,5130ffb45510a3beaf1c2a2108cb90192a710625,snapshot boundary
+changed-data-analyses.json.gz,paths,docs/history/2026-10-01-to-06-problems.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/2026-10-01-to-06-reading.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/2026-10-06-to-now-problems.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/2026-10-10-lessons-physical-abi-and-live-state-followup.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/2026-10-10-lessons-physical-abi-and-live-state-followup.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/2026-10-10-m2-busybox-set-rounds.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/before-2026-10-problems.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/before-2026-10-reading.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/INDEX.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/RETIREMENT.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/inventory-002.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/inventory.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lessons-physical-abi-and-live-state-review-20261010.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lessons-physical-abi-and-live-state-review-20261010.document-checks.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lessons-physical-abi-and-live-state-review-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lessons-physical-abi-and-live-state-review-20261010.review-scope.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-export-layout-20261005.tar.gz.expected-returns.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-export-layout-20261005.tar.gz.host-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-export-layout-20261005.tar.gz.interface-plans.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-export-layout-20261005.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-export-layout-20261005.tar.gz.scope-outcomes.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-export-layout-20261005.tar.gz.stock-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.expected-returns.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.host-attempts.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.host-differentials.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.plans.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.scope-outcomes.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/lk-import-results-20261005.tar.gz.stock-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.key.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.recovered.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.recovered.002.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.recovered.003.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.recovered.004.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.recovered.005.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-cache-mc-20261008.tar.gz.recovered.006.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-configured-handoff-20261010.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-configured-handoff-20261010.build-context.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-configured-handoff-20261010.compiler-stages.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-configured-handoff-20261010.configuration.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-configured-handoff-20261010.host-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-configured-handoff-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-core-20261009.tar.gz.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-core-20261009.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-fault-bounds-20261009.tar.gz.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-fault-bounds-20261009.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-sha-inline-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-sha-inline-20261010.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/p-sha-inline-20261010.tar.gz.trial-outcomes.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-repeated-loads-20261010.load-cycles.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-repeated-loads-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-repeated-loads-20261010.native-gap.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-repeated-loads-20261010.paired-cycles.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-repeated-loads-20261010.paired-load-change.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.admission.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.baselines.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.checks.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.functions.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.load-cycles.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.maps.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.native-gap.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.order-cycles.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.paired-cycles.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.paired-load-change.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.paired-order-change.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.samples-1.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.samples-2.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.admission.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.baselines.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.checks.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.maps.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.samples-1.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.samples-2.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.samples-3.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.samples-4.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-resize-cache-20261010a.cases.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-resize-cache-20261010a.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.002.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.003.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.field-schema.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.guest-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.serial-insertions.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xgetbv-control-state-20261010-01.cases.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xgetbv-control-state-20261010-01.grouped-audit.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xgetbv-control-state-20261010-01.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xsetbv-feature-dependencies-20261010-01.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xsetbv-feature-dependencies-20261010-01.audit-groups.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xsetbv-feature-dependencies-20261010-01.cases.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/px3-xsetbv-feature-dependencies-20261010-01.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/retirement.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-core-write-provenance-20261009.commit.json.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-core-write-provenance-20261009.commit.json.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-core-write-provenance-20261009.tar.audit.json.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-core-write-provenance-20261009.tar.audit.json.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-core-write-provenance-20261009.tar.gz.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-core-write-provenance-20261009.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-optimized-local-storage-20261009.tar.gz.inspection.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.002.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.003.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.004.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.005.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.006.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.007.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.008.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.009.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.010.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.011.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.012.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.013.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.014.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.015.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.016.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.017.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.018.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.019.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.020.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.021.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.control-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.control-summary.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/sc-registration-pairs-20261010.tar.gz.source-pairs.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.001.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.comparison-domain.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.guest-and-failure-observations.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.restricted-pairs.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.scope-outcomes.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/data/v-singleword-bounds-20261010.tar.gz.stock-and-preparation.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/wk-runs/wk-20261010T162136Z-early-gains.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/wk-runs/wk-20261010T162136Z-early-gains.md,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/wk-runs/wk-20261010T162136Z-extraction-window.csv,membership/reference
+changed-data-analyses.json.gz,paths,docs/history/wk-runs/wk-20261010T162136Z-extraction-window.md,membership/reference
+changed-data-analyses.json.gz,data,docs/history/data/lessons-physical-abi-and-live-state-review-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/lk-export-layout-20261005.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/lk-import-results-20261005.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/p-cache-mc-20261008.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/p-configured-handoff-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/p-core-20261009.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/p-fault-bounds-20261009.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/p-sha-inline-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/p-sha-inline-20261010.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/proto-bpf-private-continuation-repeated-loads-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/proto-bpf-private-continuation-shared-map-loads-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/proto-bpf-private-continuation-timing-phases-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/px1-pipe-ring-resize-cache-20261010a.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/px1-pipe-ring-shrink-rejection-20261010a.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/px3-xgetbv-control-state-20261010-01.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/px3-xsetbv-feature-dependencies-20261010-01.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/sc-core-write-provenance-20261009.commit.json.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/sc-core-write-provenance-20261009.tar.audit.json.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/sc-core-write-provenance-20261009.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/sc-optimized-local-storage-20261009.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/sc-registration-pairs-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/sc-registration-pairs-20261010.tar.gz.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/v-singleword-bounds-20261010.md,scoped selected reading
+changed-data-analyses.json.gz,data,docs/history/data/v-singleword-bounds-20261010.tar.gz.md,scoped selected reading
