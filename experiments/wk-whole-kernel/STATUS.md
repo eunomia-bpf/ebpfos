@@ -6,7 +6,9 @@ Delta from previous full run on the same IR/BTF/guest image: compiled +36 (36 ga
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 7185.3s before reporting/audit; 14021 reused stock loads, 54 new KVM loads. Cached raw logs undergo the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 25.34 minutes including reporting/audit; compiled/admitted/closure deltas +0/+5/-1; 13696 reused stock loads, 379 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
+Content-addressed canonical rerun: 7185.3s before reporting/audit; final 7,493.10s includes one-time unit-context cache migration. 14021 reused stock loads, 54 new KVM loads; cached raw logs undergo the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 25.34 minutes including reporting/audit; compiled/admitted/closure deltas +0/+5/-1; 13696 reused stock loads, 379 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
+
+The few-minute target remains unmet. [Completed frozen-input replay/CSV](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md): 13,932 compiled / 2,909 admitted / 2,695 closed, deltas +0/+5/-1 versus the canonical counts above. Six admission gains; `tk_xtime_add` loses admission/closure (infinite loop at insn 35). This changes one plugin containing two passes, not an isolated heuristic. [Input-drift repair/CSV](../../docs/history/wk-runs/wk-20261010T152947Z-prepared-input-repair.md) freezes the actual derived input. U’s typed-store rule is withdrawn; stock/L1 pairing awaits its corrected landing. [Current-source rerun/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-start.md) is running.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|

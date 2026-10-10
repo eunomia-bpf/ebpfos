@@ -1,0 +1,22 @@
+scope,metric,value,unit,raw
+active current-source invocation,scope,current-source whole-inventory invocation; compiler and stock results pending,record,current-start.json.gz
+active current-source invocation,run,results/wk-20261010T162136Z,record,current-start.json.gz
+active current-source invocation,observed_utc,2026-10-10T16:25:27.252194+00:00,record,current-start.json.gz
+active current-source invocation,baseline,results/wk-20261010T132432Z,record,current-start.json.gz
+active current-source invocation,source_key,f546addfb2415b33f0bb52a6242a17b3a493e1516248a7b4722fdc06e5d16ce1,record,current-start.json.gz
+active current-source invocation,git,482b7191594bdb3e92f65ae72b1784434c1a2be8,record,current-start.json.gz
+active current-source invocation,changed_canonical_inputs,[],record,current-start.json.gz
+active current-source invocation,changed_compiler_artifacts,"[""abi.so"", ""asm-files.so"", ""assembly.so"", ""bindings.so"", ""offsets.so"", ""units""]",record,current-start.json.gz
+active current-source invocation,compiler_snapshot,,record,current-start.json.gz
+active current-source invocation,kernel_build,,record,current-start.json.gz
+active current-source invocation,parent_pid,1002526,record,current-start.json.gz
+active current-source invocation,parent_alive,True,record,current-start.json.gz
+active current-source invocation,argv,"[""/usr/bin/python3"", ""/workspaces/repository/experiments/wk-whole-kernel/run.py"", ""--jobs"", ""16"", ""--batch-size"", ""128"", ""--watch"", ""--load-jobs"", ""6""]",record,current-start.json.gz
+active current-source invocation,complete,False,record,current-start.json.gz
+active current-source invocation,canonical_counts,"{""compiled"": 13932, ""admitted"": 2904, ""closure_complete"": 2696, ""denominator"": 20965}",record,current-start.json.gz
+changed compiler artifact,abi.so,f7db67d355ca6370aa62e161dcc10c9be4aeda07a6aca15b31321c657d43d081,sha256,identity.json.gz
+changed compiler artifact,asm-files.so,eebb7812996baf5e09d315082574bd5295e37e8cb861dfe3173565e9abeb341b,sha256,identity.json.gz
+changed compiler artifact,assembly.so,3c0e8e8e973660bd2549cd3073d1c6c049ec6181201a3b011927da811bf5bf13,sha256,identity.json.gz
+changed compiler artifact,bindings.so,5caaffbc49d242b7bb37586d8237b69e6deac45ecf6c468415f9fe8072a030ef,sha256,identity.json.gz
+changed compiler artifact,offsets.so,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e,sha256,identity.json.gz
+changed compiler artifact,units,b577df71a173b53a0edf6d3a71ac1eca6521deeeacca4927350479726a117b74,sha256,identity.json.gz
