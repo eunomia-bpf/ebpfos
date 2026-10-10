@@ -109,7 +109,7 @@ def record(batch_size, jobs, cleanup_after_batch=False):
     pending = [row for row in records.read_inventory() if not row["analysis"]]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
             list(pool.map(inspect_one, batch))
         records.analyze([row["run"] for row in batch])
         paths = Path("/tmp/ebpfos-da-created-paths.txt").read_text().splitlines()
@@ -135,7 +135,7 @@ def refresh(batch_size, jobs):
                and "Reader inspection version: 7." not in (ROOT / row["analysis"]).read_text()]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
-        with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
             list(pool.map(inspect_one, batch))
         records.analyze([row["run"] for row in batch], refresh=True)
         paths = Path("/tmp/ebpfos-da-created-paths.txt").read_text().splitlines()
