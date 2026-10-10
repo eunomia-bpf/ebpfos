@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T12:22:35.148782+00:00. 2843 entries.
+Inventory updated 2026-10-10T12:22:56.499086+00:00. 2843 entries.
 
-Recorded retained storage: 29,026,729,984 allocated bytes (27.033 GiB). Raw storage freed and recorded in this inventory: 54,371,950,592 allocated bytes (50.638 GiB).
+Recorded retained storage: 29,026,725,888 allocated bytes (27.033 GiB). Raw storage freed and recorded in this inventory: 54,371,954,688 allocated bytes (50.638 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -2074,7 +2074,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-local-memory-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-local-memory-20261009 | [u-local-memory-20261009.tar.gz.md](../../../docs/history/data/u-local-memory-20261009.tar.gz.md) | [u-local-memory-20261009.tar.gz.001.csv](../../../docs/history/data/u-local-memory-20261009.tar.gz.001.csv) | retained archive |
 | u-loop-max-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-loop-max-20261009 | [u-loop-max-20261009.tar.gz.md](../../../docs/history/data/u-loop-max-20261009.tar.gz.md) | [u-loop-max-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-max-20261009.tar.gz.001.csv) | deleted after analysis/extract push 81bf371a |
 | u-loop-normalization-20261009.tar.gz | 102,400 | 2026-10-09 | U: u-loop-normalization-20261009 | [u-loop-normalization-20261009.tar.gz.md](../../../docs/history/data/u-loop-normalization-20261009.tar.gz.md) | [u-loop-normalization-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-normalization-20261009.tar.gz.001.csv) | retained archive |
-| u-loop-probe-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-loop-probe-20261009 | [u-loop-probe-20261009.tar.gz.md](../../../docs/history/data/u-loop-probe-20261009.tar.gz.md) | [u-loop-probe-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-probe-20261009.tar.gz.001.csv) | retained archive |
+| u-loop-probe-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-loop-probe-20261009 | [u-loop-probe-20261009.tar.gz.md](../../../docs/history/data/u-loop-probe-20261009.tar.gz.md) | [u-loop-probe-20261009.tar.gz.001.csv](../../../docs/history/data/u-loop-probe-20261009.tar.gz.001.csv) | deleted after analysis/extract push 3f194751 |
 | u-matched-image-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-matched-image-20261009 | [u-matched-image-20261009.tar.gz.md](../../../docs/history/data/u-matched-image-20261009.tar.gz.md) | [u-matched-image-20261009.tar.gz.001.csv](../../../docs/history/data/u-matched-image-20261009.tar.gz.001.csv) | retained archive |
 | u-matched-wk-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-matched-wk-20261009 | [u-matched-wk-20261009.tar.gz.md](../../../docs/history/data/u-matched-wk-20261009.tar.gz.md) | [u-matched-wk-20261009.tar.gz.001.csv](../../../docs/history/data/u-matched-wk-20261009.tar.gz.001.csv) | retained archive |
 | u-memory-equality-20261009.tar.gz | 20,480 | 2026-10-09 | U: u-memory-equality-20261009 | [u-memory-equality-20261009.tar.gz.md](../../../docs/history/data/u-memory-equality-20261009.tar.gz.md) | [u-memory-equality-20261009.tar.gz.001.csv](../../../docs/history/data/u-memory-equality-20261009.tar.gz.001.csv) | deleted after analysis/extract push 1dad7bea |
