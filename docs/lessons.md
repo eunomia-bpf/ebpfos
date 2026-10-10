@@ -110,7 +110,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Offset-zero freelist writes destroyed constructor payload; object bytes, inuse and aligned stride required distinct source-derived layout.
 - [A cold-state pattern left three source constructors uninitialized](lessons/cold-state-pattern-missed-source-constructors.md) — Source-derived finite writes repaired initial bytes; host comparisons did not execute the eBPF allocator.
 - [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
-- [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Termination within a time slice does not establish completion of a Linux traversal.
+- [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Counter throughput and a completed finite fixture do not establish completion of every Linux traversal.
 - [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred relocation records described missing bindings; a placeholder later executed as a self-call and a constant-return repair was withdrawn.
 - [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout/result liveness broke a counted lookup; actual reads and saved request identity narrow the repair claim.
 - [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Callback syntax left canonical memset with an unconstrained length.
@@ -954,7 +954,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Isolated test snapshots omitted runtime dependencies](lessons/test-snapshot-runtime-fixtures.md) — Isolated functions and C++ include snapshots missed runtime globals or fixture files.
 - [A declaration placed at its own checked use hid the real bug](lessons/dominance-self-use-control.md) — An unrelated LLVM value-availability refusal prevented a compiler control from exercising the intended omission.
 - [Importing the CLI module duplicated its live orchestration state](lessons/python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.
-- [A probe’s unsequenced counter update changed its branch target](lessons/probe-backedge-sequencing.md) — The generated backedge reset the visit counter instead of entering the loop body.
+- [A probe’s unsequenced counter update changed its branch target](lessons/probe-backedge-sequencing.md) — Two generated backedges reset the visit counter; the same latent index dependency was removed from the minimal probe.
 - [An arena probe cast a map immediate instead of its mapped address](lessons/arena-probe-address-origin.md) — The wrong input address made a coherence failure uninterpretable.
 - [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
 - [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
