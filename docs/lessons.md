@@ -415,6 +415,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A fixed wait slot did not identify every Linux wait queue](lessons/fixed-wait-slot-versus-queue-identity.md) — A wait marker's fixed slot left actual queue identity, variants and condition/wake protocols unresolved.
 - [A legacy replacement fixture failed in both control and candidate](lessons/legacy-replacement-fixture-shared-failure.md) — A same-image control failed too; unavailable debug exit explains the later timeout, not replacement EIO.
 - [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
+- [Hashing an object’s address needed its original numeric value](lessons/pointer-address-hash-versus-storage-pointer.md) — A relocated storage capability did not preserve Linux wait-bucket identity or authorize integer arithmetic.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
 - [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map/arena substitutions changed source addresses; scalar-class progress and an incorrect physical-address calculation supplied no value proof.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
