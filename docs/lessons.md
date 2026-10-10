@@ -214,6 +214,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
+- [Short native batches retained effects of prior target history](lessons/px2-native-call-history.md) — Fixed code and storage still had short-batch timing differences after other call targets.
 - [Fixed instructions still had different scratch-access costs](lessons/px2-native-scratch-access-boundaries.md) — Unaligned boundary-crossing accesses changed native loop costs without changing code or its addresses.
 - [Coarse CPU ticks and pending releases mismeasured daemon work](lessons/daemon-resource-window.md) — A short resource window can miss a daemon’s CPU time in coarse process ticks, omit callbacks and exclude deferred releases.
 - [The analyzer required states the workload never forced readers to see](lessons/scheduled-state-coverage.md) — A finite history can be complete and correct yet miss the state classes needed by its experiment.
@@ -289,6 +291,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Internal data-map lookup accepted the ELF section name](lessons/internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
 - [An interrupted incremental build left unusable kernel products](lessons/interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
 - [The guest PATH selected a wrapper instead of the tested executable](lessons/runtime-path-resolved-wrapper.md) — A command name can resolve to a different implementation inside the guest.
 - [Pretty-printed JSON objects violated the line-record format](lessons/pretty-json-in-jsonl.md) — A parser that accepts a stream of JSON values can hide a writer’s violation of a one-object-per-line contract.
