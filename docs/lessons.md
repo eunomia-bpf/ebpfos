@@ -28,7 +28,11 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-followup.md) extends the source review through `b1302b2c`: NMI exception-return nesting, file owners across exit and exec, helper-placement measurements, count-range reformation and capped evidence extracts, with its adjacent CSV and retained compressed checks.
 
+The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-owners-followup.md) extends the source review through `b0e8b468`: observed callback-value ABI, recursive graph preparation, stock NMI work suppression, failed exec and queued-file ownership, and scoped helper measurements, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
+
+- [A stack byval argument was bound as a GP register](lessons/asm-stack-byval-register-slots.md) — An aggregate stack argument did not consume a scalar register slot, so unsupported attributes had to remain explicit.
 
 - [A later dereference did not make every machine result a pointer](lessons/koperation-result-width-versus-pointer-use.md) — Void/narrow result ABIs needed producer-based classification; pointer-sized bits still supplied no authority.
 - [An overwritten register kept its old pointer alias](lessons/overwritten-register-kept-pointer-alias.md) — Move transfer rules attributed a later dereference to a value that had already been replaced.
@@ -224,6 +228,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 ## Verification model
 
+- [Private subprogram frames survive bounded task-to-NMI overlap](lessons/private-stack-subprogram-nmi.md) — Distinct private frames preserved caller and callee words in the scoped control while same-program entry still suppressed nested work.
+
 - [The stock private-stack guard skipped every same-program NMI call](lessons/private-stack-nmi-work-suppression.md) — Intact outer storage accompanied omitted nested work in the shared-program control, so preservation alone did not establish faithful entry.
 
 - [An exception return admitted another NMI onto a live IST stack](lessons/nmi-exception-return-live-stack.md) — Exception return allowed nesting before outer NMI completion, corrupting a reused IST stack in the fixed-top control.
@@ -369,6 +375,9 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Components and switching
+
+- [SCM_RIGHTS descriptor exhaustion retains the installed prefix](lessons/px1-scm-rights-partial-install.md) — Ancillary truncation released uninstalled queued references without undoing descriptors already published.
+- [Peeking at a queued file can create owners without consuming the message](lessons/px1-scm-rights-peek-owners.md) — Non-consuming receives installed independent file owners that outlived later queue removal.
 
 - [A socket queue can retain a file with no installed descriptor or active call](lessons/px1-scm-rights-queued-file.md) — Queued ancillary references preserved an open file description after its last installed descriptor closed.
 
@@ -525,6 +534,9 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Measurement
+
+- [Holding group width equal changed the apparent sharing threshold](lessons/px2-eight-step-sharing-break-even.md) — A matched-width comparison separated helper-sharing cost from the text savings of narrower groups.
+- [Group width changed repeated caller text and verifier state counts](lessons/px2-group-width-reuse.md) — Shorter shared bodies and caller tails reduced text without determining explored states or runtime speed.
 
 - [Smaller shared loop groups saved text without a consistent BPF timing gain](lessons/px2-loop-shared-group-width.md) — Eight-step groups reduced measured JIT text while mixed-input BPF timing spanned zero and native timings worsened.
 
@@ -712,6 +724,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Infrastructure
+
+- [A loaded probe module read a kernel member at the wrong offset](lessons/probe-module-image-member-offsets.md) — A later structure member differed between observer headers and the boot image despite matching earlier offsets.
 
 - [Concatenated JIT bytes lost the functions’ address layout](lessons/concatenated-jit-export-lost-function-layout.md) — Native byte offsets did not preserve gaps between actual compiler-guest function allocations.
 - [Preparation cache hits still repeated large recursive source walks](lessons/repeated-recursive-source-closure-walks.md) — Shared recursive-group closures preserved complete graph facts while reducing scoped host traversal time.
