@@ -712,6 +712,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Compressed tables inside archives missed the complete table reader](lessons/nested-compressed-table-extraction.md) — Streaming nested gzip tables through the full parser retained row and outcome accounting without on-disk expansion.
 - [Public BPF call dumps used a different operand layout](lessons/px2-public-call-dump.md) — Reading a dump's subprogram ID as a relative call offset invented targets after successful KVM execution.
 - [Repeated compiler diagnostics made a key-data extract larger than the raw](lessons/repeated-diagnostic-extract-growth.md) — Per-member exact-text counts retained repeated failure evidence without hundreds of megabytes of duplicate CSV rows.
+- [Result metadata preceded completion of its payloads](lessons/result-manifest-before-payload-completion.md) — A parallel host readback started while derived-unit compression was still running.
 - [An empty extract missed a completed host-test summary](lessons/host-test-summary-extraction.md) — Rereading retained raw recovered unittest and bounded-model summaries while preserving their host-only scope.
 - [Target-named preparation logs were skipped as binary artifacts](lessons/target-named-build-log-selection.md) — Gzip payloads named for build targets contain saved commands and a real host compiler failure.
 - [The public translated dump represents map loads with map IDs](lessons/px2-map-load-dump.md) — Full byte inequality at real map relocations remained explicit while nonrelocated bytes matched.

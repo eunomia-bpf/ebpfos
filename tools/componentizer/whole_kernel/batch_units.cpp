@@ -22,6 +22,7 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/CommandLine.h"
+#include "llvm/Support/Error.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
@@ -39,6 +40,13 @@ static cl::list<unsigned> Select("select", cl::CommaSeparated,
     cl::desc("Extract only these stable inventory IDs"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
+static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
+    cl::desc("Read only selected extraction bodies; preparation stays eager"));
+
+static void materializeBody(Function &function) {
+  ExitOnError exit("cannot materialize function " + function.getName().str() + ": ");
+  exit(function.materialize());
+}
 
 class References : public ValueMaterializer {
   Module &unit;
@@ -47,6 +55,9 @@ public:
   explicit References(Module &m) : unit(m) {}
   Value *materialize(Value *value) override {
     if (auto *f = dyn_cast<Function>(value)) {
+      // Source result/prototype descriptions can depend on the real body or
+      // its debug attachments, even though the extracted callee is a declaration.
+      materializeBody(*f);
       auto *copy = Function::Create(f->getFunctionType(), GlobalValue::ExternalLinkage,
           f->getAddressSpace(), f->getName(), &unit);
       copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
@@ -121,8 +132,19 @@ int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   if (!Shards || Shard >= Shards) return 2;
   LLVMContext context; SMDiagnostic error;
-  auto source = parseIRFile(Input, error, context);
+  bool lazy = LazyInput && !Prepare && !Inventory;
+  auto source = lazy ? getLazyIRFileModule(Input, error, context)
+                     : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  // RAUW of a function alias must also update references in unread bodies.
+  // Preserve the existing eager canonicalization for such modules. Prepared
+  // image inputs have already had these aliases canonicalized.
+  if (lazy && llvm::any_of(source->aliases(), [](GlobalAlias &alias) {
+        return isa<Function>(alias.getAliaseeObject());
+      })) {
+    ExitOnError exit("cannot materialize function-alias input: ");
+    exit(source->materializeAll());
+  }
   // LTO compile units retain hundreds of thousands of unrelated type nodes.
   // Drop only debug inventories; types reachable from signatures, source
   // variables, locations and live globals remain intact.
@@ -198,6 +220,7 @@ int main(int argc, char **argv) {
     unsigned index = id++;
     if ((Limit && index >= Limit) || index < Start || (Count && index - Start >= Count) || index % Shards != Shard) continue;
     if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
+    materializeBody(root);
     std::set<std::string> calls; unsigned indirect = 0, assembly = 0;
     for (Instruction &i : instructions(root)) if (auto *c = dyn_cast<CallBase>(&i)) {
       if (c->isInlineAsm()) { ++assembly; continue; }

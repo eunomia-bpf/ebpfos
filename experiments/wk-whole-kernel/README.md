@@ -46,6 +46,14 @@ recorded; unavailable body verdicts remain unmeasured. Allocation and incomplete
 transport outcomes are retried. The cache does not turn log saturation into a
 body rejection or a successful whole-program load.
 
+Selected-unit extraction uses the lazy bitcode reader, materializing selected
+roots and referenced callee source contracts before cloning. Preparation and
+inventory stay eager, as do function-alias inputs before alias replacement.
+`--lazy-input=false` on the C++ `units` tool retains the eager comparison;
+text IR remains supported. The [two-shard host comparison and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md)
+retain exact unit/manifest equality and extraction clocks. The active frozen
+batch is unchanged; whole-image latency after adoption remains unmeasured.
+
 Terminal per-function compilation records reuse the actual object, typed unit,
 instruction count and original stage logs without restoring each intermediate
 stage or repeating symbol inspection. Keys include the input IR and reached
