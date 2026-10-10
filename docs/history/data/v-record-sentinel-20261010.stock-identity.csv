@@ -1,0 +1,4 @@
+source,line,text
+kvm/0.serial.gz,1,"{""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-smp"", ""2"", ""-m"", ""4096"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/results/v-record-sentinel-20261010/compiler/guest-0/initramfs.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""rc"": 0}"
+kvm/0.serial.gz,11,c[?7l[2JLinux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+kvm/0.serial.gz,12,WK_CPUS=2

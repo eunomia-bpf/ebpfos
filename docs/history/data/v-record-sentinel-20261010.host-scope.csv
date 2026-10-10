@@ -1,0 +1,21 @@
+source,field,value
+host-zero/summary.json,host_pairs,66
+host-zero/summary.json,differences,0
+host-zero/summary.json,positive,"[""zero_i8_1"", ""zero_i8_3"", ""zero_i16_1"", ""zero_i16_3"", ""zero_i32_1"", ""zero_i32_3"", ""zero_i64_1"", ""zero_i64_3"", ""zero_ptr_1"", ""zero_ptr_3"", ""live_null""]"
+host-zero/summary.json,exclusions,"[""keep_mutable"", ""keep_weak"", ""keep_external_init"", ""keep_tls"", ""keep_volatile"", ""keep_atomic"", ""keep_missing"", ""keep_middle"", ""keep_skip"", ""keep_reverse"", ""keep_poison"", ""keep_undef"", ""keep_weak_address""]"
+host-zero/summary.json,live_payload_preserved,True
+host-zero/summary.json,native_unchanged,True
+host-zero/summary.json,repeat_stable,True
+host-records/summary.json,exact_non_power_of_two_record_walk,True
+host-records/summary.json,original_atomic_updates_preserved,True
+host-records/summary.json,host_comparisons,969
+host-records/summary.json,readonly_nested_predicate_outlined,True
+host-records/summary.json,writes_and_ssa_outputs_not_outlined,True
+host-records/summary.json,latch_sentinel_and_interior_terminator,True
+host-records/summary.json,no_terminator_and_middle_start_excluded,True
+host-records/summary.json,skipped_read_wrap_excluded,True
+host-records/summary.json,non_unit_and_reverse_steps_excluded,True
+host-records/summary.json,mutable_interposable_atomic_volatile_and_poison_fields_excluded,True
+host-records/summary.json,native_unchanged,True
+host-records/summary.json,idempotent,True
+host-records/summary.json,stock_admission_claim,False

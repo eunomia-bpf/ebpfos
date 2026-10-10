@@ -1,30 +1,13 @@
-# v-record-sentinel-20261010
+# Sentinel-record candidate retains stock rejections and a failed guest invocation
 
-Recorded 2026-10-10 from `results/v-record-sentinel-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-record-sentinel-20261010/` while V prepares zero-sentinel and record-walk rules. [Commands](v-record-sentinel-20261010.commands.csv) preserve the C++ linker/driver extraction of actual `regs_query_register_offset` with its compiled `strcmp` edge, from prepared WK compiler snapshot 181917, using canonical BTF in place. [Host scope](v-record-sentinel-20261010.host-scope.csv) retains zero-integer/pointer predicates, immutable record walks, readonly nested predicate outlining, original atomic updates, repeat/native preservation and explicit exclusions for missing terminators, middle starts, non-unit/reverse/wrapping walks and unsafe mutable/interposable/volatile/poison fields. These are host diagnostics.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v record sentinel 20261010. The commands, tables and diagnostics below define the recoverable scope.
+[Stock verdicts](v-record-sentinel-20261010.stock-verdicts.csv) retain both scoped object load failures with their actual work and unchanged instruction limit. One reaches an out-of-bounds next-record access against the map value; the other reaches the remaining `strcmp` infinite-loop rejection. The [stock identity](v-record-sentinel-20261010.stock-identity.csv) records actual canonical Linux 7.1.8 #10, two-vCPU/4-GiB KVM. No newly admitted actual source body follows from these failures.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The first guest attempt ([v-record-sentinel-20261010.first-guest-attempt-1.csv](v-record-sentinel-20261010.first-guest-attempt-1.csv), [v-record-sentinel-20261010.first-guest-attempt-2.csv](v-record-sentinel-20261010.first-guest-attempt-2.csv), [v-record-sentinel-20261010.first-guest-attempt-3.csv](v-record-sentinel-20261010.first-guest-attempt-3.csv), [v-record-sentinel-20261010.first-guest-attempt-4.csv](v-record-sentinel-20261010.first-guest-attempt-4.csv), [v-record-sentinel-20261010.first-guest-attempt-5.csv](v-record-sentinel-20261010.first-guest-attempt-5.csv)) separates native control observations from the failed BPF invocation. Separate four-vCPU/1-GiB KVM guests use native Linux #10 and BPF execution image #108. The synthetic record-lookup object admits, but the execution runner then reports `MISSING_GLOBAL_ROOT zero_record_lookup` and guest status 1; it produces no paired BPF outcomes. The native guest reaches status 0. QEMU's orchestrator return code 0 after a marker does not erase the BPF guest failure. This is a preparation/entry-lookup failure after admission, not a rejected object or successful execution comparison. The extract preserves raw case lines without assigning undocumented positional meanings.
 
-Observed results (source statements, including failed attempts):
+Current assessment: host controls support bounded source transformations, and scoped failures expose remaining record and string-loop barriers. They establish no whole-image gain, successful paired execution or semantic proof. The existing [source-completion lesson](../../lessons/loop-caps-short-io.md) still requires original termination semantics; an arbitrary loop cap would not resolve these failures. Final corrected invocation, source-rule assessment and WK attribution remain with the active producer. Raw stays held; missing terminal comparison is not reconstructed from preparation commands.
 
-- `v-record-sentinel-20261010/differential/bpf-kvm.log`: ADMITTED btf=13 functions=3 globals=3 instructions=138
-- `v-record-sentinel-20261010/differential/stock-verifier.log`: processed 192 insns (limit 1000000) max_states_per_insn 4 total_states 20 peak_states 18 mark_read 0
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 124 regular files and read 44 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-record-sentinel-20261010.001.csv](v-record-sentinel-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
