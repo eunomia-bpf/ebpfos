@@ -10,4 +10,4 @@ The standalone execution log is empty. Reading the entire file resolves the earl
 
 ## Retention
 
-The analysis and extract are ready for publication. The empty raw log will be removed only after both are pushed. Its original path remains above as a historical identifier.
+Raw removed after this analysis and its CSV were pushed (commit `8509c584`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
