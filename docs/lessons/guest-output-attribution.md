@@ -36,8 +36,6 @@ On 2026-10-02 [b2aaf841](https://github.com/eunomia-bpf/ebpfos/commit/b2aaf841) 
 
 On 10-03 [f0683884](https://github.com/eunomia-bpf/ebpfos/commit/f0683884) caught a substring test accepting `GUEST_LINUX_RC=01` (exit one) as zero. [c237b3de](https://github.com/eunomia-bpf/ebpfos/commit/c237b3de) also found first-match parsing could accept a concatenated earlier passing exit or ignore later fallback batches. Its four negative controls required the authoritative run's complete exit and every relevant dispatch record. The historical per-run evidence gate was later dropped, as [the differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) explains; exact current-run parsing remains a measurement obligation, not a product admission/provenance policy.
 
-## Root cause
-
 The 2026-10-10 U copy regression control completed all 512 compiled outputs and
 its success marker, but a poweroff printk interrupted one base64 line in the
 verifier-log archive. Removing exactly that observed message recovered the
@@ -45,6 +43,9 @@ archive with valid gzip CRC and all expected tar members. The original serial
 stream and recovery record remain in `results/u-copy-regression-20261010.tar.gz`;
 the reproducer suppresses printk during transfer. This is transport recovery,
 not a missing or inferred verifier verdict.
+Commit `9d4e5e8a739449578d9b2b327e8dd9753792cd11` and the [original-body control](../../tests/record-copy-regression/README.md) record this exact recovery.
+
+## Root cause
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
 
