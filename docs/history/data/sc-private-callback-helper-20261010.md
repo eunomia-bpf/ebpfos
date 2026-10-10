@@ -9,3 +9,5 @@ Current assessment: no new closed callback set, stock admission, source equivale
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
 Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
+
+The completed [archive review](sc-private-callback-helper-20261010.tar.gz.md) now records the final producer assessment and named outcome extracts. Its analysis and extracts are pushed. The earlier assessment-pending hold is resolved; this original capture remains subject to the ordinary age and active-use limits. No final outcome is attributed to the earlier preparation snapshot.
