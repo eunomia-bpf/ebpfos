@@ -13,6 +13,17 @@ every path. Overlapping pointer/integer members cannot become guessed
 pointers. Integer union reads preserve their storage-width bit patterns and
 establish no pointer provenance. General scalar-union recovery is unproven.
 
+Clang may already represent a complete small integer record argument as one
+LLVM integer. The scalar argument buffer can carry that existing value when
+the source record and physical integer widths agree (at most 64 bits), and
+every member is integer, enum or another such record/array. Structs, unions
+and bitfields retain their logical source descriptions on definitions and
+extracted declarations; packet fields retain their original layouts. This
+transports the same bits, including padding, without selecting a union member
+or rewriting a field access. Pointer/float payloads, incomplete records and
+multiword aggregates remain outside this rule. See
+[the ABI result/CSV](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md).
+
 Bitfields retain source storage-unit loads, endian offsets, masks, shifts,
 signedness and extensions. BTF and LLVM bitfield layouts must agree.
 Preserve volatile widths and tearing; do not split atomic/packed loads.

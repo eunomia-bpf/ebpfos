@@ -37,6 +37,47 @@ __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input
   p->result = code_accumulator;
   return 0;
 }
+#elif defined(SCALAR_RECORD_CONTROL)
+typedef struct { u64 bits; } scalar_record;
+typedef union { u64 bits; struct { unsigned low, high; } halves; } scalar_union;
+typedef struct { u64 enabled:9, mode:7, page:48; } scalar_fields;
+static volatile u64 allocation_cells[32];
+static volatile u64 allocation_observed;
+__attribute__((noinline)) void v_record_configure(u64 seed) {
+#pragma clang loop unroll(full)
+  for (unsigned i = 0; i < 32; ++i) allocation_cells[i] = seed ^ (i * 65537ULL);
+  allocation_observed = seed;
+}
+__attribute__((noinline)) u64 v_record_mix(u64 a, u64 b, u64 c, u64 d,
+    scalar_record protection, scalar_union value, scalar_fields fields) {
+  return a ^ (b * 3) ^ (c * 5) ^ d ^ protection.bits ^ value.bits ^
+      fields.enabled ^ (fields.mode << 9) ^ fields.page;
+}
+__attribute__((noinline)) u64 v_record_present(const void *value) {
+  return value != (const void *)0;
+}
+// Each source-valid request below has at least eight available bytes. This
+// static allocator control isolates argument transport, not heap ownership.
+__attribute__((noinline, alloc_size(1))) static void *v_record_allocate(u64 size,
+    u64 alignment, u64 start, u64 end, u64 flags, scalar_record protection, u64 salt) {
+  allocation_observed ^= size ^ alignment ^ start ^ end ^ flags ^ protection.bits ^ salt;
+  return (void *)&allocation_cells[(protection.bits ^ salt) & 7];
+}
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  v_record_configure(p->argument[2]);
+  scalar_record protection = { p->argument[0] };
+  scalar_union value = { .bits = p->argument[1] };
+  scalar_fields fields = { .enabled = p->argument[2] & 511,
+      .mode = (p->argument[1] >> 9) & 127, .page = p->argument[0] >> 16 };
+  p->result = v_record_mix(p->argument[0], p->argument[1], p->argument[2],
+      p->argument[3], protection, value, fields);
+  p->argument[3] = v_record_present(v_record_allocate(8 + ((p->argument[0] & 3) * 8),
+      p->argument[1], p->argument[2], p->argument[3], p->argument[4],
+      protection, p->result));
+  p->argument[4] = v_record_mix(p->argument[4], p->argument[3], p->argument[2],
+      p->result, protection, value, fields) ^ allocation_observed;
+  return 0;
+}
 #elif defined(COMPOUND_BOUNDS_CONTROL)
 static volatile u64 guarded_table[32][4];
 __attribute__((noinline)) void v_guard_configure(u64 seed) {

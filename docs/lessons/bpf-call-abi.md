@@ -85,6 +85,22 @@ source with expected outputs would not. These controls measure no latency,
 arbitrary block count or whole-image gain. [Original-source scope and actual
 objects](../../experiments/u-imports/sha-source-control-20261010.md).
 
+## Scalarized records and allocator size attributes
+
+The 2026-10-10 allocation ABI check found that the scalar packer excluded
+`alloc_size` functions and rejected a native integer-coerced `pgprot_t` tail
+argument. Reordering pointer registers also changes the indices named by
+`alloc_size`: the source size argument 0 became physical argument 1 in the
+real vmalloc declaration. The compiler now remaps retained integer factors
+and removes the optimization hint if a factor moves into storage. Exact
+integer-record bits and logical struct/union/bitfield types survive packing
+and extraction; the linker rejects a changed bitfield layout despite equal
+machine words. Two real callers lose the argument-count failure but still
+fail the required assembly check. The separate control matches 4,096 KVM
+pairs; no new Linux admission is claimed. [Analysis/CSV](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md),
+raw `results/v-allocation-abi-20261010/`: `linux-commands.json`,
+`host-records/`, `generic-published/`.
+
 ## Related lessons
 
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).

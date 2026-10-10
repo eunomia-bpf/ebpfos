@@ -4,6 +4,7 @@
 #include "../component_link/parameter_debug.h"
 #include "address_value_arguments.h"
 #include "scalar_index_arguments.h"
+#include "scalar_source_bits.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -86,26 +87,31 @@ std::string tailABI(FunctionType *type, AttributeList attributes) {
   }
   return result;
 }
-uint64_t sourceWidth(DIType *type) {
-  while (auto *derived = dyn_cast_or_null<DIDerivedType>(type)) {
-    if (derived->getTag() != dwarf::DW_TAG_typedef &&
-        derived->getTag() != dwarf::DW_TAG_const_type &&
-        derived->getTag() != dwarf::DW_TAG_volatile_type &&
-        derived->getTag() != dwarf::DW_TAG_restrict_type) return 0;
-    type = derived->getBaseType();
-  }
-  if (auto *basic = dyn_cast_or_null<DIBasicType>(type)) return basic->getSizeInBits();
-  if (auto *record = dyn_cast_or_null<DICompositeType>(type))
-    if (record->getTag() == dwarf::DW_TAG_enumeration_type) return record->getSizeInBits();
-  return 0;
-}
+
 AttributeList packedAttributes(LLVMContext &context, AttributeList old, FunctionType *type) {
   SmallVector<AttributeSet, 5> parameters;
   for (unsigned i : shape(type, old).registers) parameters.push_back(old.getParamAttrs(i));
   AttrBuilder packet(context);
   packet.addAttribute(Attribute::ReadOnly).addAttribute(Attribute::NoCapture);
   parameters.push_back(AttributeSet::get(context, packet));
-  return AttributeList::get(context, old.getFnAttrs(), old.getRetAttrs(), parameters);
+  AttrBuilder function(context, old.getFnAttrs());
+  if (auto allocation = old.getFnAttr(Attribute::AllocSize); allocation.isValid()) {
+    auto [size, count] = allocation.getAllocSizeArgs();
+    const auto registers = shape(type, old).registers;
+    auto remap = [&](unsigned index) -> std::optional<unsigned> {
+      auto position = llvm::find(registers, index);
+      if (position == registers.end()) return std::nullopt;
+      return unsigned(position - registers.begin());
+    };
+    auto physicalSize = remap(size);
+    auto physicalCount = count ? remap(*count) : std::optional<unsigned>();
+    // alloc_size names physical integer parameters. Retain it only when
+    // both factors still have register slots; packet fields cannot be named.
+    function.removeAttribute(Attribute::AllocSize);
+    if (physicalSize && (!count || physicalCount))
+      function.addAllocSizeAttr(*physicalSize, physicalCount);
+  }
+  return AttributeList::get(context, AttributeSet::get(context, function), old.getRetAttrs(), parameters);
 }
 void describePacket(Function &function, FunctionType *original, const Shape &plan) {
   auto *scope = function.getSubprogram();
@@ -117,7 +123,7 @@ void describePacket(Function &function, FunctionType *original, const Shape &pla
   SmallVector<Metadata *, 8> members;
   for (unsigned i = 0; i < count; ++i) {
     auto *source = cast<DIType>(signature[plan.tail[i] + 1]);
-    auto width = sourceWidth(source);
+    auto width = ebpfos::scalarSourceWidth(source);
     auto offset = 64 * i + (function.getParent()->getDataLayout().isLittleEndian() ? 0 : 64 - width);
     // The full word is initialized, with the source value in its low bytes.
     // Describe those bytes and their padding accurately, retaining scalar
@@ -201,7 +207,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
     SmallPtrSet<FunctionType *, 8> badPrototypeTypes;
     for (Function &f : module) {
       auto *scope = f.getSubprogram();
-      if (f.hasFnAttribute(Attribute::AllocSize) || f.hasFnAttribute(Attribute::Naked))
+      if (f.hasFnAttribute(Attribute::Naked))
         excluded.insert(f.getFunctionType());
       bool bad = scope && (!scope->getType() ||
           scope->getType()->getTypeArray().size() != f.arg_size() + 1);
@@ -215,7 +221,7 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
                   argument.getType(), module.getDataLayout()))
             bad = true;
         for (unsigned i : shape(f.getFunctionType(), f.getAttributes()).tail)
-          if (sourceWidth(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i + 1])) !=
+          if (ebpfos::scalarSourceWidth(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[i + 1])) !=
               ((f.getArg(i)->getType()->getIntegerBitWidth() + 7) / 8) * 8)
             bad = true;
       }
@@ -269,6 +275,9 @@ struct ScalarPackets : PassInfoMixin<ScalarPackets> {
       next->copyAttributesFrom(old);
       if (auto *source = old->getMetadata("ebpfos.source.value-abi"))
         next->setMetadata("ebpfos.source.value-abi", source);
+      else if (auto *scope = old->getSubprogram(); scope && scope->getType())
+        next->setMetadata("ebpfos.source.value-abi",
+            MDNode::get(module.getContext(), {scope->getType()}));
       next->setAttributes(packedAttributes(module.getContext(), old->getAttributes(), original));
       next->addFnAttr(Attribute::get(module.getContext(), "ebpfos.scalar-tail",
           tailABI(old->getFunctionType(), old->getAttributes())));

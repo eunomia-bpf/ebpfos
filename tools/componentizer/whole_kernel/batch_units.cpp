@@ -8,6 +8,7 @@
 #include "../idioms/percpu_sources.h"
 #include "../idioms/address_value_arguments.h"
 #include "../idioms/scalar_index_arguments.h"
+#include "../idioms/scalar_source_bits.h"
 #include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
 #include "../idioms/byval_arguments.h"
@@ -53,6 +54,9 @@ public:
       // A physical scalar ABI still carries the callable's logical source
       // types for component linking. Keep both on extracted declarations.
       auto *original = f->getMetadata("ebpfos.source.value-abi");
+      if (!original)
+        if (auto *logical = ebpfos::sourceScalarRecordABI(*f))
+          original = MDNode::get(unit.getContext(), {logical});
       // A real image body returning address bits keeps its logical result on
       // the declaration. An unavailable extern's pointer spelling is not a
       // compiled scalar-result contract.
