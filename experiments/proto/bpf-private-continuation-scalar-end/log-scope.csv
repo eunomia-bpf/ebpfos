@@ -1,0 +1,9 @@
+entry,admitted,log_bytes,log_lines,memory_failures,work_limits
+stack1,1,177,2,,0
+arg1,1,177,2,,0
+stack4,1,177,2,,0
+arg4,1,177,2,,0
+stack16,0,333290,3321,,1
+arg16,1,178,2,,0
+stack40,0,516483,5298,,1
+arg40,0,117837,1505,,1

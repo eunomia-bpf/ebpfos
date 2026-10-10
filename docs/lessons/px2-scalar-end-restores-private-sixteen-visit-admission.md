@@ -1,0 +1,48 @@
+# A scalar end argument restores private sixteen-visit admission
+
+A bound loaded from private continuation state and the same bound passed as a
+scalar can lead to different stock verification work. Equal step instruction
+counts and stack frames do not establish equal admission.
+
+The [scalar-end prototype](../../experiments/proto/bpf-private-continuation-scalar-end/README.md)
+compares cursor-return steps at sizes 1/4/16/40. Both callers capture
+`end=records & 255`, initialize a 24-byte private continuation and compare the
+returned cursor against the captured end. Direct static call ceilings remain
+255/64/16/7, with early completion. The argument form passes end explicitly
+instead of reading the private volatile field; the final published end remains.
+LLVM 18.1.3/BPF v3 ran in one stock Linux 7.1.8 #10 KVM guest, budgets unchanged.
+
+At sixteen visits the stack form stops at 1,000,001 processed instructions;
+the argument form admits at 160,559, with 4,456 total and 406 peak states.
+Both forty-visit forms still exhaust work. The argument adds 134 processed
+instructions at one visit and saves 1,421 at four visits. These are completed
+comparisons only; a budget-stopped prefix is not eventual work. The rejected
+sixteen-visit form has a lower peak-state count (126) than the admitted form.
+
+The additional four-byte scalar survives in both optimized LLVM signatures
+and BTF; both keep the private pointer and static linkage. Argument entries
+grow from 31 to 32 BPF slots. Larger steps remain 56 slots with 24-byte local
+frames, but their register allocation and spill locations change. The caller
+copies its captured end into the second argument register. The step eliminates
+the field read and retains end through a different spill. Dispatchers have
+identical object bytes within each pair. This is not an isolated load-opcode
+measurement or an identified verifier pruning mechanism: successful level-one
+logs retain aggregates, not detailed paths. All three failures report work
+limits during contextual checking before independent global recurrence
+validation, with no memory rejection.
+
+All 32,768 native and 20,480 admitted BPF final comparisons match across counts
+0–255, two recurrence cohorts, two target distributions and four command
+patterns. Failed BPF forms never execute. The report and 13 adjacent CSVs cite
+compressed raw at `results/proto-bpf-private-continuation-scalar-end-20261010/`.
+No timings were collected.
+
+The useful lesson is to measure bound transport and actual emitted value flow
+across private calls, even when code size barely changes. This synthetic
+final-state comparison does not justify removing a Linux volatile read or
+establish read/write history, faults, concurrency, lock/IRQ/RCU continuation
+safety, independent pointer authority, a compiler rule or WK admission credit.
+[Design Execution and Verification](../design.md) retain those obligations.
+
+Related: [cursor returns](px2-returned-cursor-shrinks-code-but-loses-sixteen-visit-admission.md),
+[returned completion](px2-returned-completion-admits-private-sixteen-visit-steps.md).
