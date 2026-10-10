@@ -1,0 +1,301 @@
+member,line_in_preview,record,key,value
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,25
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/lessons-contracts-and-pending-state-review-20261010.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,5
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/p-asm-lifter-20261004.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,15
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/p-indexed-gs-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,8
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/p-locked-bits-align-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,9
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/p-module-source-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,9
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/p-valued-goto-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/p-valued-goto-kvm-setcc-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/p-vector-phis-20261010.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,8
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/proto-bpf-loop-record-nullable-callee-20261010.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/proto-bpf-loop-record-pointer-remainder-boundary-20261010.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/proto-bpf-loop-record-pointer-smaller-bounds-20261010.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,8
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/px1-completion-old-producer-20261010a.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/px1-completion-state-transfer-20261010a.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/px1-wait-transfer-pending-wake-20261010b.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,8
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/px3-bextr-start-length-domain-20261010-01.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/px3-bzhi-index-domain-20261010-01.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/px3-mulx-overlapping-registers-20261010-01.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/sc-guarded-objects-20261010.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/sc-read-alternatives-20261010.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,6
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/sc-varargs-effects-20261009-archive-audit.json.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/sc-varargs-effects-20261009-commit.json.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/sc-varargs-effects-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].paragraphs,7
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].paragraphs,8
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/v-record-fragments-20261010.tar.gz.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].paragraphs,8
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].path,docs/history/data/v-result-projections-20261010.md
+lessons-merges-and-delivery-review-20261010/changed-analysis-scope.json.gz,0,json,paths[24].paragraphs,6
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.source,f92017066aa8152615da341dd6edc55edebd2605
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.base,e12f6f9a02e01f459ebcdd96a27c92565ff589ba
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,78
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7448
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4390
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13128
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3485
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6275164728
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,143
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,records.length,13160
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,chronology.length,7448
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,78
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],ff6e04065818bcdc4954b98a59a15c94ff351368 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-loop-record-pointer-smaller-bounds-20261010
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],a945b1cc935624d9a452bdbb3790f3e3aba62064 2026-10-10 docs(data): preserve measured outcomes for px1-wait-transfer-pending-wake-20261010b
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],068ab533de2894cf96a1c99b7a9e4d1e058fd1f1 2026-10-10 docs(data): preserve measured outcomes for px3-mulx-overlapping-registers-20261010-01
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],053a705e1b00ad629a6dbffb5e9b258592ee8ca3 2026-10-10 wk: verify newly compiled nonleaf roots with real callee bodies
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],3cdadde1f13593aa854b6844eebcdf0884bfc5e2 2026-10-10 docs: qualify August arena ownership and pointer access projections
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],eafe40c20dc32ab3f46f415fad7b8706daca327d 2026-10-10 proto: compare pointer and index verification at smaller bounds
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],064e9189f61b9c3b921f58173fbcc4902dcf5d1b 2026-10-10 wk: retire published nonleaf checkpoint generated payloads
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],e2f9629bba67a7cb48e8578784732aca82ddcddf 2026-10-10 proto: retain counted and persistent completion state
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],60c42d02467cd1b4d175be775dda4a030319a714 2026-10-10 docs(data): resolve October 4 assembly archive tables and stage outcomes
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],36ec729259f1fcc819f1f670a9e42058fb3fb327 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],1f5360a5a75bd27f7b16546c6880ae439d161a4a 2026-10-10 docs: checkpoint August source address and writable ownership history audit
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],bf7d69f6c36679bdcf2df8db84a43fea4341c346 2026-10-10 docs: separate assembly input lifetime and callback merge contracts
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],c3bf9f358125857071f390032c05eb054cf10971 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],5cdaa49a6f7c8255c95e30e31202ea45fe43f68a 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],afdfb11582be1a3c6c39071ef22b24dbeb08bacf 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],c87ef9cbcbb5ade4e056faef347f3a773580027e 2026-10-10 wk: normalize published CSV records and retain failed check evidence
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],e7201ed747befe7a9dd1928d155bc7246a396a31 2026-10-10 docs: complete global nonnull and static specialization lessons
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],2f4a6c4d94ccb9ac95eb5d0cc478c9c3b55b5d21 2026-10-10 compiler: preserve padded integer record results and register fragments
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],6ffc41e91f68a11461ce684638b1ec53f390d4ad 2026-10-10 compiler: pack SIMD register state into qword SSA slots
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],9c947db787c95f6a9d614e4a4cd2d8b4dd46f239 2026-10-10 docs(data): preserve bounded-writer contracts under actual source schema
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],36125f87ad40fdc2ce072bcdbd1f3c437aede911 2026-10-10 docs: complete full-product and overlapping-register multiply lessons
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],6bdf26821912e23abcda2af22888fa712630654c 2026-10-10 docs(data): index bounded-writer contract evidence and age hold
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],45a353d2741801e30bb1a8fbb963c9230714a464 2026-10-10 docs: complete cross-component drain and pending-wake lessons
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],5f3be84c92006b603e328c90b17ec6c65d0266e5 2026-10-10 Prototype BZHI index boundaries against a native shift mask
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],4edc12cab2368425767fb78f07c2ddbea05ef188 2026-10-10 docs(data): preserve measured outcomes for lessons-contracts-and-pending-state-review-20261010
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],1eed919313b7ae77efbf1bb143624a9c2271ecc6 2026-10-10 docs(data): preserve measured outcomes for px1-completion-state-transfer-20261010a
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],12d01656535e75deb349a3107cebc7bf0ee1aec8 2026-10-10 docs(data): preserve measured outcomes for px3-bzhi-index-domain-20261010-01
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],cf5146e30b48bb64999ab0c2f49728749d4496ca 2026-10-10 docs(lessons): retain native BZHI count and flag trap
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],416c36bd0ceeb4463dcf5eb6db5cf03f24e3eaf3 2026-10-10 docs(data): preserve measured outcomes for sc-guarded-objects-20261010.tar.gz
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],eeac2c5107abefc15ed7759b3f4274cf732fd1bc 2026-10-10 docs(data): preserve measured outcomes for v-record-fragments-20261010.tar.gz
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],033210de2002e083d47ce50f52562a67ad9e9104 2026-10-10 docs: split assembly recovery obligations and scope compilation checkpoint
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],2113da5b7639f6af94e6fddda0fc0e9c87336ac8 2026-10-10 docs(data): link published pointer-work and record-layout lessons
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],0c1499fdf9e022fa9ff13dda72a5560428bffade 2026-10-10 docs(data): record cleanup of 4 published raw entries
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],64255a3c8e6b7dc051126e669ed13e9b5e0ae99a 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],6eefb8e799636f633f165c8ce26c46e06a7ec34d 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],145a713cacf5fc567a3d270e02d351fdf7381c48 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],f98e7f46d4e6f1d1ec1c92ac3d53ce0549efe1a3 2026-10-10 docs: link callback merge lesson and retain shared-index staging recurrence
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],08d51ac49038ec8b08739fdacd5476b6f0571606 2026-10-10 docs: distinguish assembly-stage gains and retained stock refusals
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],9b443e4cdc5d0f2792c7527f05b67e7498f942c0 2026-10-10 docs: trace August nested pointer budgets to incomplete source work
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],d4ac7ec81c602d0f1e9377d703724de3b311bcaa 2026-10-10 docs(data): condense valued-goto records and preserve native oracle failure
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],0be84a11674ce392f311b9e3334ca97c725728c4 2026-10-10 docs(lessons): correct valued-goto compiler source link
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],56f5b13cb0ff904a51cdc836bff25454eb1839cc 2026-10-10 docs: keep one BZHI lesson and redirect the data analysis
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],9800e8ff82c9422119319085904ee21d613521df 2026-10-10 proto: measure record-pointer loop remainder admission boundary
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],73f1dcc24ca4daba5abadc7375f6f1ac4af4fefb 2026-10-10 docs(data): condense varargs effects and publication records
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],cb6ce06e9df2718102c67d008575b269a435b94c 2026-10-10 docs: distinguish arena propagation guards from cleanup preservation
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],927fe2bc8a6595f9a3af0f024177374a66263ea5 2026-10-10 docs: record October assembly archive problem coverage
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],8b48e086cf8ac281a8e0f6de15a8b1f458ef0057 2026-10-10 docs(data): preserve measured outcomes for p-vector-phis-20261010.tar.gz
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],efcfe803e39fa931c9713915a1a4487a7d149476 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-loop-record-pointer-remainder-boundary-20261010
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],a6a5e02374ad81b0c67ea4e23e52a801f2ba52a7 2026-10-10 docs(data): preserve measured outcomes for px1-completion-old-producer-20261010a
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],3f0f713f212adec33c283f4f0933adb2fba7418c 2026-10-10 docs(lessons): record saved producer boundary after completion copy
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],85a443642029b07b167c47bbd6dfae392603ceb9 2026-10-10 docs(data): preserve measured outcomes for sc-read-alternatives-20261010
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],c5a5e15f9b205e4712fdc9cb4df230c607de91c0 2026-10-10 docs(data): record completed vector archive and active SC query hold
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],a37f18174ee0dbcc13aaf5d61494865f97d90cbd 2026-10-10 proto: measure completion delivery from saved old producers
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],4b4d823b228f1cc807f1c3ff6cc6844b30cc11f2 2026-10-10 docs(m2): record contract recovery and newly aged data handoff
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],ee3ec6126a5d8804f1fb9ae102f5928fb6e8d318 2026-10-10 docs(data): journal assembly retirement and bounded arrival coverage
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],fc8e81313af22ab821df89e5667a6e1702b8daaf 2026-10-10 docs: separate exposed state transitions from source termination
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],07b19494b1530e4d2f206e81a359812488c6a5c3 2026-10-10 docs: record August pointer-progress history cross-check
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],239c70cd75e57fb68dd85429d419cee3a716d700 2026-10-10 wk: measure changed prepared leaves and preserve limited named checks
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],47d4b7e7c3b8a9d3760ba14f31b14517f6a3da3b 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],8904c1e14f552b9a4ad8047a058800b2d2be44d6 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],dd32e8814c83b09c047ca6d940c66a0e18c667be 2026-10-10 wk: retire published changed-leaf checkpoint links and scratch
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],85b60d6b542aca3d70e8cc9a7ee04e1d081316d3 2026-10-10 docs: record nonnull contracts and pending-state history review
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],532e0a6a5265c7b2e56678b2a088753fc3811bd8 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-loop-record-nullable-callee-20261010
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],279282e32d249e776b771e7a20b858f298f80f04 2026-10-10 proto: expose nullable global callee after bounded caller verification
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],0ca0b0a6010c6f1773e679ddbd2e88daab6c1e7a 2026-10-10 docs(data): recover named recipe tables in three retained P records
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],e4d37e302dca65f8e14698d1a50caf286375755f 2026-10-10 docs(data): index recovered P recipe tables by run
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[66],af87cb3ff66d2b3e357c64a40a751d1ba344453d 2026-10-10 proto: separate completion delivery from result ownership
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[67],c82e84702585ac2f097c5d9b806b202450cb0870 2026-10-10 docs(data): record retirement of three source-resolved P archives
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[68],"3ba2ae985f2f08da0fa5af02eb731c595629529d 2026-10-10 docs(data): index retired indexed-GS, locked-bit and module-source raw"
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[69],02280ada8147e7eb9c44ca8149507892b2f2121c 2026-10-10 docs: restore five lesson index entries by hand
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[70],0a978d0406f3a1762615ae2ffbc95f5177a63c02 2026-10-10 docs: distinguish inherited stack-address class from slot contents
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[71],e7f0715f978b3aa49ecb5cf1cf770874854e205a 2026-10-10 docs(data): preserve measured outcomes for px3-bextr-start-length-domain-20261010-01
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[72],cd12c22d022fd837919c244dd3c1bc78cb8a5959 2026-10-10 docs: advance lessons lane to nonnull and pending-state review
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[73],3304668a66742450b83be000489b88fca14c8542 2026-10-10 docs(data): preserve measured outcomes for v-result-projections-20261010
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[74],03e38aacf17d5868cbbafff260aa3ab9c3805b60 2026-10-10 docs(data): hold active result-projection preparation for completed evidence
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[75],ee2dd2158fed53d93c8567357fa5704efab5e8eb 2026-10-10 docs: trace reduced-input aborts to mandatory relation populations
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[76],b981a17a2645d64cc599bf42ca3a8f70c57065fe 2026-10-10 sc: retain callback read fields across nominal pointer merges
+lessons-merges-and-delivery-review-20261010/source-inventory.json.gz,0,json,delta_chronology[77],f92017066aa8152615da341dd6edc55edebd2605 2026-10-10 wk: check changed admitted leaves for stock regressions
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,publication_source,0a2a2bb178847882c476819662ac75593bfa42b2
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,publication_files,1182
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,indexed_lines,1174
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing.length,8
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[0],bextr-start-clipping-and-cleared-carry.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[1],concurrent-raw-removal-during-inventory.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[2],printk-record-limit-truncates-case-fields.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[3],px1-completion-old-producer.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[4],px1-completion-result-owner.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[5],px2-record-pointer-remainders-keep-verifier-work.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[6],px2-smaller-loop-reveals-nullable-global-callee.md
+lessons-merges-and-delivery-review-20261010/publication-membership.json.gz,0,json,missing[7],px2-static-pointer-dispatch-work-and-states-diverge.md
+lessons-merges-and-delivery-review-20261010/full-delta-bodies.txt.gz,63,observation,text,wk: normalize published CSV records and retain failed check evidence
+lessons-merges-and-delivery-review-20261010/full-delta-bodies.txt.gz,267,observation,text,proto: separate completion delivery from result ownership
+lessons-merges-and-delivery-review-20261010/full-delta-bodies.txt.gz,295,observation,text,docs(data): preserve measured outcomes for v-result-projections-20261010
+lessons-merges-and-delivery-review-20261010/full-delta-bodies.txt.gz,299,observation,text,docs(data): hold active result-projection preparation for completed evidence
+lessons-merges-and-delivery-review-20261010/full-delta-bodies.txt.gz,311,observation,text,wk: check changed admitted leaves for stock regressions
+lessons-merges-and-delivery-review-20261010:artifact-counts,0,json,regular_files,5
+lessons-merges-and-delivery-review-20261010:artifact-counts,0,json,member_bytes,833966
+lessons-merges-and-delivery-review-20261010:artifact-counts,0,json,extensions..gz,5
