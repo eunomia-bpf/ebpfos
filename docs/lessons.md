@@ -181,6 +181,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Verification model
 
+- [A shared-kernel pathname view was considered a tenant boundary](lessons/shared-kernel-view-versus-tenant-isolation.md) — Giving a task a different pathname view does not isolate its kernel or mediate every way it can obtain an existing object.
 - [Shared thread defaults were mistaken for an impossible mount view](lessons/thread-mount-view-impossibility.md) — A default shared mount namespace does not establish that two threads can never obtain different mount views.
 - [A failed bulk store retains its completed writes](lessons/nofault-store-prefix-effects.md) — EFAULT left completed source writes intact while final snapshots established only the measured fixed-image effects.
 - [An admitted user-write helper could not perform a kernel store](lessons/user-write-helper-kernel-destination.md) — Task and interrupt calls refused kernel destinations despite helper program admission.
@@ -416,6 +417,8 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Measurement
 
+- [Global hook enablement affected cgroups without a policy](lessons/global-hook-enable-versus-cgroup-scope.md) — A globally enabled pathname hook can impose work on tasks with no effective policy when it changes lookup mode before checking the task’s cgroup.
+- [Estimated capacity was presented as a system limit](lessons/capacity-extrapolation-versus-observed-limit.md) — Multiplying a measured per-object cost by a chosen memory budget does not establish the point where a concurrent system becomes unusable.
 - [A flush Boolean did not say whether the work completed](lessons/flush-return-versus-work-completion.md) — A source-based oracle correction separated the API's waited flag from actual joined completion.
 
 - [A call-binding report counted unknown writes but omitted their source sites](lessons/field-binding-write-site-publication.md) — Publishing existing store rows and unknown reasons made unresolved binding counts attributable without changing target decisions.
