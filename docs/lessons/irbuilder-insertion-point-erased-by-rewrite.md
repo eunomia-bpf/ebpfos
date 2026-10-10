@@ -1,0 +1,27 @@
+# A rewrite erased the IRBuilder's insertion point
+
+A compiler rewrite can retain a valid list of results while leaving its builder positioned at an instruction it has already deleted. The next insertion then uses dead compiler state before any BPF program can be emitted. The October shuffle experiment exposes this independently of the older saved-user/PHI problem. [Trial CSV](../../experiments/p-asm-files/shuffle-pressure-20261010.csv).
+
+## What happened
+
+On 2026-10-10 [c2dc96b96](https://github.com/eunomia-bpf/ebpfos/commit/c2dc96b96) published a withheld MC shuffle trial on LLVM 18.1.3. `results/p-shuffle-pressure-20261010.tar.gz:diagnostics/erased-anchor-crash.log` records `VectorState::specializeConstantShuffles` crashing in `Instruction::insertBefore` after constant solving for `sha256_transform_rorx`. The [CSV's IRBuilder-anchor row](../../experiments/p-asm-files/shuffle-pressure-20261010.csv) attributes it to the first result load being erased while the builder retained that insertion point. A fresh builder at each still-live result repaired the trial. The corrected all-120 MC batch retained 29 definitions, 47 aliases and 44 unavailable bodies; SHA still exceeded the backend stack limit. No product rule, stock load or execution followed. [Producer scope](../../experiments/p-asm-files/BATCH.md), [recovered archive analysis](../history/data/p-shuffle-pressure-20261010.tar.gz.md).
+
+## Root cause
+
+The builder's insertion position has an instruction lifetime, separately from the lifetime of the values being replaced. The retained stack trace establishes the actual crash; the producer's diagnosis identifies the stale anchor. **Inference:** snapshotting replacement inputs alone cannot preserve an iterator into erased IR. Constant-mask proofs also need collecting before the rewrite deletes blocks or queries tracked values again. [Producer diagnosis and failed trial](../../experiments/p-asm-files/shuffle-pressure-20261010.csv).
+
+## Options and trade-offs
+
+Rebuilding the builder at each live result is a small compiler-side repair and keeps replacement instructions at their intended source position. Keeping every old load until all insertions finish is another possible ordering, but increases cleanup effort and requires proving that no later query depends on already-replaced values. A stable surviving insertion anchor could work with an explicit dominance/order argument. These alternatives are inferred, unmeasured options. Dropping result computations would change Linux semantics; moving them to arbitrary blocks could change dominance or effects. None of these host choices changes stock verification or adds runtime instructions by itself. They fit [Design P2/P4 Compilation](../design.md), but repairing the crash does not demonstrate better code quality or admission.
+
+## Decision and rule location
+
+The retained private trial uses a new builder for each live result and gathers proofs before destructive mutation. The [shuffle report/CSV](../../experiments/p-asm-files/BATCH.md) owns this repair; the optimization remains withheld, so no current product lowering is asserted. [AGENTS.md](../../AGENTS.md) owns honest failure and execution reporting.
+
+## Notice it early
+
+Before erasing an instruction, inspect builders and saved iterators that still name it. Exercise more than one result replacement and run LLVM IR verification after the mutation; preserve a crash separately from the later backend rejection. The all-120 MC inventory is a regression observation, not proof of every replacement's semantics. [Retained failures and corrected candidates](../../experiments/p-asm-files/shuffle-pressure-20261010.csv).
+
+## Related lessons
+
+[Erased saved users](llvm-rewrite-erased-saved-users.md), [self-use from dominance](dominance-self-use-control.md), [vector stack pressure](assembly-stack-and-vectors.md), [explicit SmallVector capacity](smallvector-large-record-needs-explicit-capacity.md).

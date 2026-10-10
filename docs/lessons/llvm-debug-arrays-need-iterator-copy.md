@@ -64,4 +64,4 @@ stages without turning this host repair into an execution claim.
 [BPF call ABI](bpf-call-abi.md),
 [result parameter facts belong to the generated signature](return-abi-versus-parameter-type-facts.md).
 
-The [October 10 shuffle trial/CSV](../../experiments/p-asm-files/shuffle-pressure-20261010.csv), raw `results/p-shuffle-pressure-20261010.tar.gz:diagnostics/constant-build.log`, also hits LLVM 18's default-capacity static assertion for a 648-byte `SmallVector` element. Explicit `SmallVector<Shuffle,0>` removes inline storage and builds. This is a template/toolchain fact; it does not establish backend admission.
+The distinct [large-element inline-capacity failure](smallvector-large-record-needs-explicit-capacity.md) has its own build evidence and storage trade-offs; accepting a tuple range does not choose the vector's host storage.

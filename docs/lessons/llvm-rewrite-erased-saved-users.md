@@ -32,4 +32,4 @@ Before retaining instruction pointers across a rewrite, inspect every called hel
 
 ## October 10 MC shuffle rewrite
 
-The withheld [shuffle trial/CSV](../../experiments/p-asm-files/shuffle-pressure-20261010.csv), raw `results/p-shuffle-pressure-20261010.tar.gz`, observed an LLVM 18.1.3 crash in `Instruction::insertBefore`: an IRBuilder kept its insertion point at the first result load after that load was erased. Constructing a fresh builder for each still-live load lets the all-120 MC batch finish. Constant-mask proofs are collected before deleting blocks or querying tracked values again. The corrected candidate still fails SHA code generation and is withheld; this is host compiler evidence, not KVM execution.
+The distinct [erased IRBuilder insertion point](irbuilder-insertion-point-erased-by-rewrite.md) has its own observed crash, mutation-order options and withheld-trial limits. Keeping a saved user alive and keeping a builder's insertion anchor alive are separate requirements.
