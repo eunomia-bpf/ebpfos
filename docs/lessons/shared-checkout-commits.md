@@ -25,6 +25,16 @@ On 2026-10-10 LS's [e04638c33 index publication](https://github.com/eunomia-bpf/
 
 ## Root cause
 
+On 2026-10-10 LS's [39a2d17ad status commit](https://github.com/eunomia-bpf/ebpfos/commit/39a2d17ad)
+published a concurrent M2 row alongside its LS row. The shared-file assertion
+correctly rejected four changed lines rather than the two owned LS lines,
+but its newline-separated shell invocation continued to the explicit-file
+commit helper. The M2 text is preserved; its data-maintenance claims were not
+verified by LS. Subsequent publication puts ownership checks and the dependent
+helper invocation in one checked Python operation: a failed assertion never
+calls staging or commit. This repeats the e04638c33 control-flow failure above,
+not a new compiler/OS trap or a reason to overwrite another lane's row.
+
 The [SC allocated-tail step](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
 hit this again: a precheck returned exit 1, but its tool cell continued with
 later staging calls. The index then contained eleven SC paths and eight

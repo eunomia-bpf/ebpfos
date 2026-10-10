@@ -107,6 +107,18 @@ stay outside this publication membership check; no index generator is used.
 
 ## Checks and retained data
 
+One publication recurrence occurred after the technical review: the LS status
+commit [39a2d17ad](https://github.com/eunomia-bpf/ebpfos/commit/39a2d17ad)
+also captured M2's concurrent row. The ownership assertion failed correctly,
+but the outer shell continued to its dependent commit command. The existing
+[shared-checkout lesson](../lessons/shared-checkout-commits.md) records this
+third related update, alongside the two technical updates above. M2's text
+is preserved without claiming that LS audited its later maintenance. The
+corrected operation couples the ownership assertion to the helper through
+checked Python control flow; failure stops before staging/commit. The retained
+incident record includes the actual mixed diff. No reset, history rewrite or
+foreign worktree overwrite was used.
+
 The key CSV records complete sections/dates/evidence for reviewed structures,
 unique index summaries and surviving source/publication membership, local
 links/anchors and actual historical Git targets. Removed documents and missing
