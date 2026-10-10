@@ -1,10 +1,10 @@
 # Experiment history
 
-Current results stay under `experiments/`. Complete technical content and round narratives moved here; source commands retain their original repository working-directory context. Historical native-route results are not current end-state coverage.
+Current results: `experiments/`. Complete technical content and round narratives moved here; source commands retain their original repository working-directory context. Historical native-route results are not current end-state coverage.
 
 ## Full report records
 
-Prototype diagnostics follow the lane records.
+Prototype diagnostics follow lane records.
 
 | Lane / report | Preserved record |
 |---|---|
@@ -50,8 +50,9 @@ Prototype diagnostics follow the lane records.
 | Native call history | [Record](2026-10-10-proto-native-call-history-rounds.md) |
 | Native history recovery | [Record](2026-10-10-proto-native-history-recovery-rounds.md) |
 | Futex address reuse | [Record](2026-10-10-proto-futex-address-reuse-rounds.md) |
-| Native direct history prototype | [Record](2026-10-10-proto-native-direct-history-rounds.md) |
-| Futex unmapped waiter prototype | [Record](2026-10-10-proto-futex-unmapped-waiter-rounds.md) |
+| Native direct history | [Record](2026-10-10-proto-native-direct-history-rounds.md) |
+| Futex unmapped waiter | [Record](2026-10-10-proto-futex-unmapped-waiter-rounds.md) |
+| Futex unmap restart | [Record](2026-10-10-proto-futex-unmap-restart-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments

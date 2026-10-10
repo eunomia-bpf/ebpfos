@@ -1,8 +1,5 @@
 # Automatic futex restart after unmapping
 
-**Question:** after unmapping a private futex word, does automatic signal restart
-preserve the surviving wait's timeout outcome or return a memory-access error?
-
 **Setup:** native C++17 in four-vCPU KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63; GCC 13.3.0, QEMU 8.2.2.
 Each candidate child owns a private anonymous word initially 7. Its waiter
@@ -55,11 +52,9 @@ One exact stack-depth printk notice split record 29; analysis records its remova
 only from the parsing view. Raw unchanged. Results untracked; existing image
 read in place; temporary executable/initramfs removed. No whole-image batch ran.
 
-```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/futex-unmap-restart \
-  --out results/px1-futex-unmap-restart-REPEAT
-```
 
 **Next question:** does requeue preserve a waiter's bitset for selective wakes,
 including when its queue migration is rolled back?
+
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-futex-unmap-restart-rounds.md).
+[Preservation audit](../../../results/docs-cleanup-futex-unmap-restart-20261010.tar.gz).
