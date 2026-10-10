@@ -11,3 +11,5 @@ Current assessment: active source/control work, with final outcomes not retained
 Storage, date and raw status are in the [index](INDEX.md). The expanded raw was archived by its owner; current availability is in the index. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+The producer subsequently archived completed paired controls. The [archive analysis](sc-merge-dispatch-20261010.tar.gz.md) and [paired CSV](sc-merge-dispatch-20261010.tar.gz.paired-controls.csv) retain successful host dispatch checks separately from this preparation snapshot and its failed attempts; no stock admission or guest execution is established.
