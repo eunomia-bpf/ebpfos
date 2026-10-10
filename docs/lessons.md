@@ -37,6 +37,8 @@ One file per trap or learned fact. Read after [the design](design.md) and [the i
 
 The [reading and consolidation record](history/2026-10-10-lessons-reading-and-consolidation.md) and adjacent CSV retain the mapping of thirteen overlapping records into five lessons, with their content preserved.
 
+The [field phases and producer-drain review](history/2026-10-10-lessons-phases-and-producer-drains-followup.md) extends fixed source coverage through `a554703c`: four existing lessons gain trade-offs or early detection guidance for field identity, LLVM mutation, transient pointer states and callback producers. Its adjacent CSV records 32 parent bodies, 12 data analyses, nine primary bodies and scoped deltas. Original prose and other lanes' entries remain; no new lesson or execution. Must read remains 28 entries.
+
 The [checked stores and core-cut review](history/2026-10-10-lessons-checked-stores-and-core-cuts-followup.md) extends fixed source coverage through `e155f9f0`: five existing lessons retain evidence and trade-offs for stored lifetime, pre-load writer authority, assignment metadata, loop proof work and interrupted builds. Its adjacent CSV records 32 commit bodies, 11 data analyses, 16 primary bodies and the landed kernel patch. No new lesson or execution; Must read remains 28 entries.
 
 The [callback and wait-boundary review](history/2026-10-10-lessons-callbacks-and-wait-boundaries-followup.md) extends fixed source coverage through `4f47def8`: five existing lessons retain trade-offs and dated evidence for private callback transport, selected stock verdicts, source reach, pipe readiness and kernel exit. Its adjacent CSV records 45 commit bodies, 17 data analyses and 14 primary bodies; no new lesson or execution. The 28-entry Must read list remains.
