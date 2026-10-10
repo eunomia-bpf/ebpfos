@@ -306,7 +306,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 
 - [A generic safety comparison lacked a stated property](lessons/safety-label-without-property-scope.md) — Calling one OS mechanism safer does not say whether the claim concerns memory access, policy-output validation, permissions, lifetime or complete filesystem correctness.
 - [A loaded value could not replace the source fault status](lessons/fault-status-store-effects.md) — Valid zero and sentinel values defeated guessed success predicates while explicit status preserved the bounded store protocol.
-- [A 32-bit check bounded a different index copy](lessons/truncated-index-check-copy.md) — The checked copy retained its bound while the actual address register rejected, and a fixture selector was no generic compiler fix.
+- [A 32-bit check bounded a different index copy](lessons/truncated-index-check-copy.md) — Source-width buffer loads repaired the real index flow while the earlier fixture mask remained limited to its closed producer.
 - [Recoverable kernel loads returned through hard-interrupt entry state](lessons/hard-interrupt-load-fixup.md) — Real hard-timer faults restored measured entry boundaries while retaining different native, typed-read and helper fault contracts.
 - [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md) — Byte narrowing added a masked exit-test copy and reached the stock pending-path limit.
 - [Narrowing a paired-loop counter saved six JIT bytes with unchanged proof work](lessons/px2-paired-counter-width.md) — A 32-bit internal counter reduced native code size while retaining the measured verifier work and scalar arguments.
@@ -353,7 +353,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 - [this_cpu_off was a delta, not a typed section base](lessons/percpu-delta.md) — A read-only slot and scalar relocation value could not grant section access.
 - [Memory bytes did not retain pointer provenance](lessons/loaded-pointer-is-scalar.md) — A valid containing-object pointer did not type its stored address word; September ARRAY relocation and cast controls locate the lost authority.
 - [Union embedding type walk](lessons/union-embedding-type-walk.md) — Follow exact source and BTF storage relationships without treating overlapping alternatives as interchangeable.
-- [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — Per-pattern field and pointer rules could not replace one coherent typed-object contract.
+- [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — The approved typed-store rule must check values, modeled lifetime and writer authority, with its decisive matrix still required.
 - [A const scalar pointer did not describe a native function's buffer extent](lessons/native-buffer-argument-extent.md) — Readonly is a permission, not a buffer-length proof.
 - [Arena acceptance did not prove object memory safety](lessons/arena-confinement.md) — Explicit casts enabled containment but not object safety; failed local re-encoding and later representation proposals stayed distinct.
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
@@ -409,6 +409,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 - [Collecting queued owners leaves an entered sleeping call alive](lessons/px1-scm-rights-cycle-sleeping-reader.md) — A sleeping read retained its file and wait after collection dropped queued owners and every reader descriptor closed.
 - [One reader file can retain several entered calls after collection](lessons/px1-scm-rights-cycle-two-readers.md) — Joining one read left its sibling's original file and wait alive after descriptors and queued owners disappeared.
 - [A mapping retains future methods after file descriptors disappear](lessons/px1-scm-rights-cycle-mapped-reader.md) — A retained VMA invoked original fault methods after descriptor and queued owners disappeared in a native control.
+- [Parent prefault and unmap do not retire an inherited mapping's methods](lessons/px1-scm-rights-cycle-inherited-mapping.md) — Fork retained file and operation ownership while a child's later access still required an original fault after parent unmap.
 - [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
 - [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
 - [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
