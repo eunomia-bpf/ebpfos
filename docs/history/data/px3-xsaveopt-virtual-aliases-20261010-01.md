@@ -1,39 +1,13 @@
-# px3-xsaveopt-virtual-aliases-20261010-01
+# XSAVEOPT distinguishes virtual addresses mapping the same physical page
 
-Recorded 2026-10-10 from `results/px3-xsaveopt-virtual-aliases-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsaveopt-virtual-aliases-20261010-01/`. The [producer analysis](../../../experiments/proto/xsaveopt-virtual-aliases/analysis.md) and [measurements](px3-xsaveopt-virtual-aliases-20261010-01.measurements.csv) describe a real four-vCPU, 512-MiB AMD KVM native module control using the existing Linux #63 image. [Commands](px3-xsaveopt-virtual-aliases-20261010-01.commands.csv) retain image/compiler and runner identities. Standard and compacted seed images, restore through either mapping, save through either mapping, save masks, fillers and trials form the matrix. Direct and vmap addresses differ while their measured page frame numbers match. The mappings remain fixed; this is one physical seed page, rather than independent byte-equal copies.
 
-The existing committed document records experiment context and inputs:
+The CPU-1 worker owns task FPU state, disables interrupts for the assembly window, restores a valid seed and scalar-overwrites its saved vector words without changing the live vector registers. It compares the complete page through both mappings before the studied saves and checks equality again afterward. Fresh XSAVE is the reference. With standard restore history, same-address XSAVEOPT retains filler in this processor control; changing only the virtual address refreshes selected live words in both directions. Compacted-history saves refresh those words for either address. Unselected words retain filler. The [audit groups](px3-xsaveopt-virtual-aliases-20261010-01.audit-groups.csv) show the actual restore/save addresses, selected masks and changed-byte outcomes.
 
-Experiment context and CSV data: [experiments/proto/xsaveopt-virtual-aliases/README.md](../../../experiments/proto/xsaveopt-virtual-aliases/README.md).
+The [read-only audit](px3-xsaveopt-virtual-aliases-20261010-01.audit.csv) reconstructs the sampled state images in memory, matches every measurement scalar to compressed guest logs, checks page identity, alias equality, matched before images, byte-change bitmaps, input registers, flags, context, original-state restoration and guest success. No saved image is copied to disk. A watchdog notice precedes probe setup; its relation to the slowest sample is unestablished. Timing includes state preparation, comparisons, snapshots and both saves; it is not an isolated opcode or alias-switch cost. Byte changes do not reveal writes that reproduce identical bytes or a complete physical write footprint.
 
-Recorded command/input/tool observations:
+Current assessment: physical-page or byte equality does not authorize changing the linear destination of an optimized save. This extends the [existing restore-history lesson](../../lessons/xsaveopt-destination-depends-on-restore-history.md). Conservative writes on other processors remain possible. The deliberately altered images are never restored, larger state layouts and remapping are untested, and the module restores original state before returning to ordinary C. No eBPF verifier, JIT, product lowering, interrupt ownership proof or boot gain is established.
 
-- `px3-xsaveopt-virtual-aliases-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xsaveopt-virtual-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-xsaveopt-virtual-aliases-20261010-01/probe-disassembly.log.gz`: 409: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xsaveopt-virtual-aliases-20261010-01/build.log.gz`: 409: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xsaveopt-virtual-aliases-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xsaveopt-virtual-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.196411] busybox (69) used greatest stack depth: 13808 bytes left
-- `px3-xsaveopt-virtual-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.467305] PX3_SAVE_ALIAS_RESULT cases=384 save_instructions=768 failures=0
-- `px3-xsaveopt-virtual-aliases-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.468017] busybox (74) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsaveopt-virtual-aliases-20261010-01.001.csv](px3-xsaveopt-virtual-aliases-20261010-01.001.csv), [px3-xsaveopt-virtual-aliases-20261010-01.002.csv](px3-xsaveopt-virtual-aliases-20261010-01.002.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
