@@ -110,10 +110,13 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-26:** [Old workload numbers named different current cases](../lessons/reused-workload-numbering.md) — Legacy identifiers separated from formal cases; raw evidence retained.
 - **07-26:** [Guest Git rejection silently left kernel metadata empty](../lessons/guest-git-ownership-empty-metadata.md) — Guest identity capture repaired after the retained incomplete record.
 - **07-26:** [Relative artifact paths changed meaning inside workload children](../lessons/workload-artifact-path-bases.md) — Fixed in the recorded scope.
+- **07-26:** [Per-component BPF counters changed the measured policy](../lessons/bpf-measurement-counters-perturbed-policy.md) — Instrumented full run invalidated; fresh minimal-policy measurements required.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
 - **07-27:** [Pretty-printed JSON objects violated the line-record format](../lessons/pretty-json-in-jsonl.md) — Fixed in the recorded scope.
 - **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
+- **07-27:** [Disabled hook state still enlarged ordinary lookup code](../lessons/inactive-hook-inlined-stack-footprint.md) — Historical inactive code shape repaired; current compiled-kernel performance remains open.
+- **07-27:** [Most lookup cost remained before the BPF decision](../lessons/negative-dispatch-cost-before-bpf.md) — Historical negative filtering improved in directional KVM diagnostics; general costs unproved.
 - **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
 - **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
 - **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.

@@ -274,6 +274,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Most lookup cost remained before the BPF decision](lessons/negative-dispatch-cost-before-bpf.md) — Reducing program invocations does not remove the dispatch work done to decide whether a program should run.
+- [Disabled hook state still enlarged ordinary lookup code](lessons/inactive-hook-inlined-stack-footprint.md) — A false static-key branch does not by itself remove the compiler’s surrounding stack allocation and control flow.
+- [Per-component BPF counters changed the measured policy](lessons/bpf-measurement-counters-perturbed-policy.md) — Adding map lookups and atomic counters to prove policy engagement can materially change the fast path being measured.
 - [Lookup-rule counts omitted the directory-view writes](lessons/lookup-rule-count-omitted-readdir-writes.md) — Counting only one part of a policy’s required state can make a rule-shape change appear to reduce update cost.
 - [A successful quit command did not establish service termination](lessons/quit-command-versus-service-termination.md) — A successful command that requests shutdown does not prove that the service has exited or released its listener.
 - [Twenty samples made nearest-rank p99 the maximum](lessons/sparse-tail-percentile-is-maximum.md) — A high percentile from a small sample can simply select the largest observation.
