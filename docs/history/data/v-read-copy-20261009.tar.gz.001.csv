@@ -7051,3 +7051,5 @@ v-read-copy-20261009/compiler-source/componentizer/whole_kernel/koperation-input
 v-read-copy-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1633].lowering_status,not_lowered
 v-read-copy-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1634].function,function_no_repeats_trace_call
 v-read-copy-20261009/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1634].lowering_status,not_lowered
+v-read-copy-20261009.tar.gz,0,retention,freed_allocated_bytes,28012544
+v-read-copy-20261009.tar.gz,0,retention,deleted_after_pushed_commit,5c9e4b00db39ed4ac5e4da04c237d31d880d8f24

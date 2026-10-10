@@ -30,7 +30,4 @@ removed migration route is not restored.
 
 ## Retention
 
-Both table-schema holds are resolved. Raw remains until this analysis and
-every linked CSV page are pushed, and the archive is older than a day.
-Earlier positional observations are kept; the supplemental extract records
-their meaning without rerunning the input.
+Raw removed after this analysis and its CSV were pushed (commit `5c9e4b00`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

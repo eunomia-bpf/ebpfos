@@ -6758,3 +6758,5 @@ v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/k
 v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1113].lowering_status,not_lowered
 v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1114].function,down_write_trylock
 v-read-results-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1114].lowering_status,not_lowered
+v-read-results-20261009.tar.gz,0,retention,freed_allocated_bytes,15765504
+v-read-results-20261009.tar.gz,0,retention,deleted_after_pushed_commit,5c9e4b00db39ed4ac5e4da04c237d31d880d8f24
