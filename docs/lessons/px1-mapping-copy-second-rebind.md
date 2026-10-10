@@ -1,5 +1,15 @@
 # A second fault retry can use a new mapping while its callback keeps the old owner
 
+A sleeping fault callback's file pin can preserve its original owner while
+later address retry reads bytes from a replacement mapping. Treating either
+the pin or returned copy progress as a snapshot of one owner loses Linux's
+observable stores and lookup behavior. [Native control](../../experiments/proto/mapping-copy-second-rebind/README.md).
+
+## What happened
+
+On 2026-10-10, [485fe36f](https://github.com/eunomia-bpf/ebpfos/commit/485fe36febac1e156be4ca267d5efc29ac9bb7f7)
+published the two-sleep rebinding control below.
+
 The [second-rebind prototype](../../experiments/proto/mapping-copy-second-rebind/README.md)
 ran 56 real KVM cases. Original page-one and later page-zero recovery
 callbacks each pinned their file, dropped mmap's read lock and slept. During
@@ -16,14 +26,6 @@ from replacements, 112 overwrote original bytes already stored before the
 sleeps and 112 filled previously untouched sentinels. All blocked snapshots
 were identical until the second release. Ordinary copies padded 64 zeroes;
 underscored copies retained 64 sentinels. Outside-range guards were intact.
-
-A file pin keeps an entered callback's owner valid; it does not freeze the
-user buffer's virtual address binding. The new mapping neither retained nor
-migrated the old owner. An entry-level restart must preserve prior stores,
-partial progress and current address lookup as Linux does. It cannot assume
-that all bytes in a user copy belong to one initial mapping or that an
-owner's safe callback resumption determines later source bytes. This exposes
-a semantic obligation, not a tested component restart implementation.
 
 Nonresident replacements caused 28 new-layout native fault entries with
 flags 2612, including TRIED. Original sleeping entries had flags 2580 without
@@ -47,3 +49,57 @@ switch, per-process kernel or BTF migration ran. The
 cite `results/px1-mapping-copy-second-rebind-20261010a/`; compressed raw is
 retained, including six exact serial insertions joined only in the extractor's
 parsing view. LS maintains the lesson index.
+
+## Root cause
+
+A file pin keeps an entered callback's owner valid; it does not freeze the
+user buffer's virtual address binding. The new mapping neither retained nor
+migrated the old owner. The measured owners, flags and complete buffers
+establish the mixed prefix; attributing the byte-tail path to particular
+instructions is inferred from Linux source and host disassembly, without
+a guest instruction trace. [Source explanation and limits](../../experiments/proto/mapping-copy-second-rebind/analysis.md).
+
+## Options and trade-offs
+
+Preserving the original pin keeps the entered method safe and permits Linux's
+current-address retry, at retained-owner and continuation-state cost. It
+does not determine subsequent bytes. Pinning or copying the entire user
+buffer would simplify one-owner reasoning but change this observed unstable
+buffer behavior and add work. Selecting methods from a task view after the
+wait would also lose the entered file's actual owner. Replaying the whole
+copy from the start could repeat already visible stores. [Measured snapshots](../../experiments/proto/mapping-copy-second-rebind/analysis.md),
+[design P4/P5/P7](../design.md).
+
+An entry-level compiled restart must preserve prior stores, partial progress,
+the entered owner and legal current-address lookup across both waits. That
+requires compiler/runtime analysis and may retain old resources, while
+source effects and context rules still need static admission. It remains
+an obligation: native module references kept code resident here, no BPF
+was loaded, and the two intentional 10-ms waits are not switching overhead.
+Cold/prefaulted replacement paths show why equal output bytes do not imply
+equal callback histories. [Analysis and 56-row CSV](../../experiments/proto/mapping-copy-second-rebind/analysis.md).
+
+## Decision and rule location
+
+No compiled switching rule was implemented. [Design Safety and per-process
+object operations](../design.md) owns original-call epochs, waits and owner
+binding; [user-copy idiom](../idioms/user-copies.md) owns source progress and
+stores. The [prototype](../../experiments/proto/mapping-copy-second-rebind/README.md)
+retains the measured native obligation without claiming migration, retirement
+or stock admission. [Implementation order](../implementation.md) keeps
+switching work deferred behind the core.
+
+## Notice it early
+
+Track each entered owner/pin and each later address lookup independently.
+Capture destination snapshots before both releases and after rebinding,
+not only final counts. Compare cold and prefaulted replacements, pin balance,
+TRIED/USER context and actual callback-return boundaries. Preserve exact
+serial repairs in a parsing view beside original raw and retain timing
+outliers; neither end counters nor elapsed sleep prove code quiescence.
+[Observed extraction and checks](../../experiments/proto/mapping-copy-second-rebind/analysis.md).
+
+## Related lessons
+
+[Two independent fault pins](px1-mapping-copy-double-fault.md), [prefix refault](px1-mapping-copy-prefix-refault.md),
+[address retry versus migration](retry-byte-address-versus-field-migration.md), [stored events versus final values](store-event-versus-final-value.md).
