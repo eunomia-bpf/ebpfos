@@ -7,7 +7,7 @@ high half can fit and a zero high half can overflow.
 ## What happened
 
 On 2026-10-10, [c66bd7de](https://github.com/eunomia-bpf/ebpfos/commit/c66bd7de3f9955368f138fe4c5258167fefd74f5)
-published the [prototype analysis](../../experiments/proto/multiply-full-product-sign/README.md)
+published this native control. The [prototype analysis](../../experiments/proto/multiply-full-product-sign/README.md)
 and [adjacent CSV](../../experiments/proto/multiply-full-product-sign/measurements.csv)
 record one real four-vCPU KVM guest on 2026-10-10: QEMU 8.2.2,
 AuthenticAMD AMD EPYC 7R12, Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0.

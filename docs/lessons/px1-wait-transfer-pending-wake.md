@@ -5,7 +5,10 @@ the task. A callback return of zero does not mean the wait entry is unchanged.
 Moving the callback and task pointer into a newly initialized entry can discard
 that pending notification.
 
-## Measured evidence
+## What happened
+
+On 2026-10-10, [c323d955](https://github.com/eunomia-bpf/ebpfos/commit/c323d9559f0b67e12d2a6ec3792d44b1881aae24)
+published the corrected native control and retained the failed first attempt.
 
 The [prototype](../../experiments/proto/wait-transfer-pending-wake/README.md)
 parks a kernel thread on an unrelated uninterruptible completion before it
@@ -24,7 +27,7 @@ retain all 48 cases and the failed first run's verdict (51 records, 9,688 bytes)
 Locked transfers measured 70–260 ns excluding initialization and handoffs;
 this is no ordinary-call performance claim.
 
-## Why it matters for replacement
+## Root cause
 
 [Native wait source](../../kernel/kernel/sched/wait.c) checks the flag before
 scheduling and clears it afterward. Here the bit carries a notification
@@ -52,10 +55,38 @@ The repair checks authoritative queue heads and labels node contents separately;
 failed source and both compressed consoles remain retained. There was no
 pending-event result in that first run.
 
-## Discriminating control
+## Options and trade-offs
+
+Reinitializing an entry's flags is simple but loses all eight recorded pending
+events despite equal callback/task pointers. Copying the pending bit preserves
+the sixteen positive controls in this gated sequence at small state-transfer
+effort; arbitrary flags and concurrent wakers require their actual protocols.
+Rechecking a readiness predicate may recover a hint for some source waits but
+is not this event protocol and was not tested. Retaining the old entry avoids
+migration but can pin its storage/version. [Design P4/Safety](../design.md)
+requires source behavior and abstract-state preservation before retirement.
+These options change no verifier budget; compiled migration, stock admission
+and ordinary-call cost are unmeasured.
+
+## Decision and rule location
+
+The report retains `WQ_FLAG_WOKEN` as observable pending state in this native
+one-event sequence. Its field is consumed by the actual Linux `wait_woken`
+source linked above. No generic copy-all-flags rule or product switch protocol
+is installed. [Design](../design.md) owns faithful waits, restart points and
+migration; [AGENTS.md](../../AGENTS.md) owns the distinct failed/corrected evidence.
+
+## Notice it early
 
 Deliver the notification before the waiting routine executes, record the
 callback's actual return and entry flags, and keep a no-notification control.
 Observe both the later wait's returned timeout and its flags after consumption.
 The event can outlive a failed task-state wake attempt; inspecting pointers or
 callback success alone misses it.
+
+## Related lessons
+
+[Detached wait membership](detached-wait-membership.md),
+[exclusive flags](px1-exclusive-wait-flags.md),
+[queue order](px1-exclusive-wait-order.md),
+[consumed completion tokens](px1-completion-token-second-wait.md).
