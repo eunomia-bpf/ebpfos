@@ -1,50 +1,17 @@
 # p-dynamic-key-audit-20261002.tar.gz
 
-Recorded 2026-10-10 from `results/p-dynamic-key-audit-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 925,696 bytes.
+Reviewed 2026-10-10. Raw: `results/p-dynamic-key-audit-20261002.tar.gz`. Storage, availability and freed allocation are in the [index](INDEX.md).
 
-The existing committed analysis describes the experiment and its inputs:
+This host audit joined earlier E2 field-access trace keys to the planner's saved exact IR sites. Inputs were the E2 dynamic-site table plus the October 1 planner IR and inventory. The archived generated planner tables describe that source snapshot; this audit ran no new guest and admitted or executed no component. The [experiment analysis](../../../experiments/p-planner/dynamic-key-match.md) records the input paths, invocation and unchanged planner output after removing its aggregate contract field.
 
-From [experiments/p-planner/dynamic-key-match.md](../../../experiments/p-planner/dynamic-key-match.md):
+The [supplemental CSV](p-dynamic-key-audit-20261002.tar.gz.diagnostics.csv) preserves each trace-key join and the named status/unit/count summary. Aggregating the per-key execution weights and key classifications reproduces every saved summary cell. Exact matches join module basename, function, structure, field offset, access direction and source line. Unmatched keys retain a changed field offset at the same remaining identifiers; their execution weights were not transferred to current offsets. Matching identifiers does not establish semantic field identity, state equality or workload equivalence, and a same-line offset change only supports the reported layout-drift explanation.
 
-> `contract.yaml` now records only the aggregate match counts under
-> `dynamic_key_match`; per-key evidence is in
-> `results/p-dynamic-key-audit-20261002/keys.tsv`. An exact key match is a
-> join of recorded identifiers, not proof of state or workload equivalence.
-> The prior contract and eight committed planner tables compare unchanged
-> after removing that aggregate field. No new guest was run; the counts came
-> from E2's earlier KVM trace. No component was admitted or executed.
-
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
-
-Observed results (source statements, including failed attempts):
-
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: rows=23084
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.ops_table=8180
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.callback_unresolved=3693
-- `p-dynamic-key-audit-20261002/generated/boundary-summary.tsv`: rows=4
-- `p-dynamic-key-audit-20261002.tar.gz:artifact-counts`: regular_files=934
-- `p-dynamic-key-audit-20261002.tar.gz:artifact-counts`: member_bytes=8809697
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 934 regular files and read 934 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+The [historical writer](https://github.com/eunomia-bpf/ebpfos/blob/3dc542566/tools/componentizer/plan/dynamic_key_audit.py) emits `summary.tsv` without a header as status, unit and count. That resolves the reader's positional-schema hold. Original extracts and the earlier header-audit cells remain below. This diagnosis still describes the saved trace/source join; it provides no current admission or boot claim, and no rerun of today's compiler.
 
 Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
+Key-data format revision: 2.
 
-- p-dynamic-key-audit-20261002/summary.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [p-dynamic-key-audit-20261002.tar.gz.001.csv](p-dynamic-key-audit-20261002.tar.gz.001.csv), [p-dynamic-key-audit-20261002.tar.gz.header-audit.csv](p-dynamic-key-audit-20261002.tar.gz.header-audit.csv).
+CSV extracts: [p-dynamic-key-audit-20261002.tar.gz.001.csv](p-dynamic-key-audit-20261002.tar.gz.001.csv), [p-dynamic-key-audit-20261002.tar.gz.header-audit.csv](p-dynamic-key-audit-20261002.tar.gz.header-audit.csv), [p-dynamic-key-audit-20261002.tar.gz.diagnostics.csv](p-dynamic-key-audit-20261002.tar.gz.diagnostics.csv).
