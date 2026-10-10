@@ -16,14 +16,9 @@ An earlier concrete control appears in the [2026-10-02 kfifo binding record](../
 
 ## Root cause
 
-The [2026-10-10 tracepoint check](../../experiments/sc-static-calls/effect-prerequisites.md)
-repeats the boundary on four canonical NULL stores: three sentinel spans
-remain unresolved, while one data-pointer store already resolves. The C++
-probe preserves the actual allocator/select origins and retained native
-views; no product rule, closed set, KVM run or admission gain follows.
-Raw `results/sc-tracepoint-sentinels-20261010.tar.gz` and the adjacent
-[four-row extract](../../experiments/sc-static-calls/tracepoint-sentinels-20261010.csv)
-record the host diagnostic. NULL supplies a value, not its destination span.
+The separate [NULL-store span lesson](null-store-does-not-resolve-callback-span.md)
+records the October 10 tracepoint source check: NULL supplies the value,
+not the unresolved destination span. No closed target set or admission follows.
 
 The two fields share a containing record, while the loaded pointer names a separate object whose extent needs its own source contract. A valid mask can bound an integer index without proving that enough elements exist at that pointer. Inference: the historical relation name and exact descriptor fields were stronger than the recovered allocation evidence; selecting element zero for verification removed the dynamic access rather than establishing it. The mask matcher also searched both shift operands for minus one although SHL is ordered; operand identity and valid shift semantics require separate inspection. No defined failing source execution or unsafe admission is inferred from that syntactic omission. [Actual recovered facts and projection](https://github.com/eunomia-bpf/ebpfos/commit/149b0cfd8d3e1c6ea53ad6a00a2a2278385cce90).
 

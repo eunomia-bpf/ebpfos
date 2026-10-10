@@ -249,6 +249,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Kernel module flags misaligned the separate userspace oracle](lessons/native-oracle-module-stack-alignment.md) — The kernel’s eight-byte stack override was incompatible with the wrapper’s libc calls.
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.
 - [Array views and masks did not establish allocation bounds](lessons/array-member-bounds-versus-allocation.md) — Declared views, masks and co-located count fields did not establish actual object capacity or member bounds.
+- [A NULL store did not identify the callback span it could overwrite](lessons/null-store-does-not-resolve-callback-span.md) — Known sentinel values left three destination spans unresolved and supplied no closed target set or admission credit.
 - [The generated global’s unnamed parameter invalidated program BTF](lessons/unnamed-btf-function-parameters.md) — A wrapper’s missing parameter metadata caused libbpf to discard the typed-contract experiment.
 - [Loop state consumed preserved registers before all inputs fit](lessons/px2-call-live-value-spills.md) — Call-boundary spills depended on loop state and retained addresses as well as explicit inputs.
 - [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Stronger inferred effects left caller allocation unchanged when the call was retained.
