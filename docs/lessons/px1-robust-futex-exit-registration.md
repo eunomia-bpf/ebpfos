@@ -4,12 +4,16 @@ A held robust futex has an owner-exit registration in addition to its wait
 registration. Copying its word and moving the wait queue left owner-death
 cleanup at the original address.
 
-## Evidence and cause
+## What happened
 
 The native KVM [robust-futex relocation prototype](../../experiments/proto/robust-futex-relocation/README.md)
 on 2026-10-10 ran 32 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63.
 Raw evidence: `results/px1-robust-futex-relocation-20261010a/console.log.gz`;
 the adjacent `analysis.json` checks every full record and measured time.
+Commit `0155fd67855e9549c4fa6a50f9a6d17de5ac4925` records the experiment;
+[the history](../history/2026-10-10-proto-robust-futex-relocation-rounds.md)
+retains its reproduction. The native compiler was GCC 13.3.0/C++17 and QEMU
+8.2.2; these are native Linux observations, not compiled-eBPF admissions.
 
 A child registered an explicit robust-list head with one held node in shared
 anonymous memory. The word contained its TID and `FUTEX_WAITERS`. Proc confirmed
@@ -27,6 +31,8 @@ each stranded waiter without changing either word. In all eight combined
 cases, exit marked the replacement and woke the moved task, but its suspended
 frame still read the unchanged original held word. Retained candidates and
 every untouched reference woke naturally and read the owner-death state.
+
+## Root cause
 
 The inspected [exit implementation](../../kernel/kernel/futex/core.c)
 follows the thread's registered robust-list head, reads its node links and
@@ -52,8 +58,13 @@ A general protocol would also have to handle owner activity, pending robust
 operations, changed offsets and mutex recovery; none is established here.
 The manual wake was diagnostic cleanup, not a substitute for faithful exit
 behavior, and a successful raw futex return was not a mutex acquisition.
+Retaining storage costs deferred reclamation; rebinding every reference costs
+coordination with the owner and suspended callers. Copying fields alone is
+cheaper but failed to preserve these Linux effects. No stock-verifier memory
+contract follows from this native control, and the measured setup times do
+not establish replacement performance. These limits follow the [prototype](../../experiments/proto/robust-futex-relocation/README.md).
 
-## Rule location and limits
+## Decision and rule location
 
 [Design Safety and P4/P5](../design.md) own abstract-state preservation, effect
 registrations and faithful Linux behavior. This adds an owner-exit reference
@@ -67,3 +78,18 @@ Natural candidate returns took 45.80–123.80 us from immediately before owner
 exit. Times include clocks and scheduling, retain outliers and establish no
 bound. One exact stack-depth notice interrupted a serial record; analysis
 repairs its parsing view while compressed raw output remains unchanged.
+
+## Notice it early
+
+Before moving a held lock, inventory the owner's exit registration separately
+from wait queues and saved caller addresses. Confirm the owner and waiter are
+blocked, compare old and new words after exit, and drain negative controls
+without counting the manual wake as success. Those controls exposed the
+distinct missing references in `0155fd67`; include pending operations before
+generalizing the unchanged-layout, non-PI case.
+
+## Related lessons
+
+[Pending robust operations](px1-robust-futex-pending-state.md), [saved futex
+pointers](px1-futex-key-saved-pointer.md), [futex copy and registration](futex-word-copy-registration.md),
+[effect registrations and retirement](effect-ledger-retirement.md).

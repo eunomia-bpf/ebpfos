@@ -4,7 +4,7 @@ A robust-list walk is not a complete inventory of a thread's outstanding
 lock operations. `list_op_pending` can name an unlinked held node, or retain
 a second address while the linked registration has moved.
 
-## Evidence and cause
+## What happened
 
 The native KVM [pending-operation prototype](../../experiments/proto/robust-futex-pending/README.md)
 on 2026-10-10 completed 36 cases on Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63
@@ -12,6 +12,8 @@ after correcting a probe assertion. Completed raw evidence:
 `results/px1-robust-futex-pending-20261010b/console.log.gz`; adjacent
 `analysis.json` checks every complete record. The earlier failed run and exact
 compressed source remain in `results/px1-robust-futex-pending-20261010a/`.
+Commit `e58da3b6380d895ec7fb5359f79d8d221689338f` records this GCC
+13.3.0/C++17, QEMU 8.2.2 native control; no compiled-eBPF admission resulted.
 
 The child owner registered constructed Linux robust-list ABI states: after
 acquisition but before linking, or after linking but before clearing pending.
@@ -29,6 +31,11 @@ allocations dead despite successful replacement wake delivery. Rebinding both
 references left old storage unchanged. Thus checking only the linked list,
 replacement bytes and successful waiter return would miss a retained old root.
 
+The earlier failed oracle compared observations from different cleanup
+phases; its correction is recorded in [the phase-state lesson](protocol-oracle-phase-state.md).
+
+## Root cause
+
 The inspected [exit path](../../kernel/kernel/futex/core.c) reads both the
 registered head's linked entries and `list_op_pending`. It skips a linked entry
 equal to pending to avoid handling that node twice, then handles the pending
@@ -37,19 +44,7 @@ The test did not trace individual cleanup calls; the final word changes and
 wake outcomes are measured, and the inspected checkout source explains them
 without asserting exact source equality with every file in the existing image.
 
-## A wake did not finish every cleanup action
-
-The first run's assertion incorrectly required the resumed old-address read
-to equal the word after the owner was reaped. It failed after 27 completed
-cases; the failing value itself was not emitted. The corrected linked/stale
-cases recorded four reads of the original held value and two reads of the
-death value, while all six final old words were dead. The linked replacement
-can wake the task before the subsequent pending cleanup updates old storage.
-This is another instance of the
-[protocol-phase observation trap](protocol-oracle-phase-state.md), not a Linux
-failure. Final state and an earlier suspended call's observation are distinct.
-
-## Options, rule location and limits
+## Options and trade-offs
 
 Retaining the original word and pending reference preserved the native
 unlinked control. Rebinding the pending pointer while the owner was blocked
@@ -59,6 +54,14 @@ migration would need to preserve the operation's stage and all its references,
 not infer completion from new fields or queue membership. Saved frame pointers
 still require separate reasoning; see the
 [owner-exit registration lesson](px1-robust-futex-exit-registration.md).
+Retaining old storage postpones reclamation. Rebinding every stage-specific
+root costs coordination with the owner; clearing an unlinked pending pointer
+is cheap but loses Linux's cleanup behavior. Neither choice establishes a
+stock-verifier pointer contract. Measured native times do not establish
+compiled replacement performance. These are the design's faithful-state
+obligations, with the bounded outcomes in the [prototype](../../experiments/proto/robust-futex-pending/README.md).
+
+## Decision and rule location
 
 [Design Safety and P4/P5](../design.md) own faithful state, registrations and
 retirement. This adds native evidence, not a product rule or verified migration.
@@ -71,3 +74,17 @@ Relocation setup took 2.55–473.89 us; natural candidate returns
 0.044–12.947 ms. Large scheduling outliers and both remote-CPU clocksource
 watchdog notices remain in raw output; timings establish no bounds. Only the
 failed run needed one exact serial-notice repair in its parsing view.
+
+## Notice it early
+
+Enumerate the registered head, linked nodes and pending pointer independently.
+Construct both acquired-but-unlinked and linked-but-pending states; check
+final old storage even when the new waiter wakes. Keep the earlier resumed
+read separate from post-exit words. These checks exposed the stale root and
+the oracle error in `e58da3b6`, without tracing every cleanup call.
+
+## Related lessons
+
+[Owner-exit registrations](px1-robust-futex-exit-registration.md), [protocol
+phase state](protocol-oracle-phase-state.md), [saved futex pointers](px1-futex-key-saved-pointer.md),
+[effect registrations and retirement](effect-ledger-retirement.md).
