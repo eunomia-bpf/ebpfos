@@ -61,8 +61,8 @@
         "1": 1024
       },
       "differences": 0,
-      "source_evidence": "results/v-union-retained-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-union-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-union-retained-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-union-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -94,8 +94,8 @@
         "1": 512
       },
       "differences": 0,
-      "source_evidence": "results/m2-write-source-evidence-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-write-admission-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-write-source-evidence-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-write-admission-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_producer_run": "29b9b93fdd6af1ee222dcf5f4d115bd876836a47",
         "test_image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
@@ -134,8 +134,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-container-source-closures-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-container-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-container-source-closures-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-container-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -199,7 +199,7 @@
         "0": 1024
       },
       "differences": 0,
-      "source_evidence": "results/v-bitfield-source-closures-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-bitfield-source-closures-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-bitfield-admission-audit-20261007.tar.gz",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
@@ -268,8 +268,8 @@
         "1": 8192
       },
       "differences": 0,
-      "source_evidence": "results/v-event-bitfield-closures-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-event-bitfield-closures-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-event-bitfield-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -301,7 +301,7 @@
         "1": 512
       },
       "differences": 0,
-      "source_evidence": "results/u-hchacha-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-hchacha-closures-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/u-hchacha-closures-20261007.tar.gz#canonical-admission",
       "analysis_evidence": "results/m2-hchacha-event-join-20261007.tar.gz",
       "execution_verifier": {
@@ -339,8 +339,8 @@
         "1": 32
       },
       "differences": 0,
-      "source_evidence": "results/v-tagged-complete-btf-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-tagged-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-tagged-complete-btf-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-tagged-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -390,8 +390,8 @@
         "1": 512
       },
       "differences": 0,
-      "source_evidence": "results/m2-minmax-source-evidence-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-minmax-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-minmax-source-evidence-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-minmax-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": ".build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -430,8 +430,8 @@
         "1": 512
       },
       "differences": 0,
-      "source_evidence": "results/m2-refcount32-source-evidence-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-refcount32-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-refcount32-source-evidence-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-refcount32-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": ".build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -472,8 +472,8 @@
       "state_rows": 1024,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-record-iterator-extent-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-record-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-record-iterator-extent-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-record-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -520,8 +520,8 @@
         "1": 512
       },
       "differences": 0,
-      "source_evidence": "results/m2-null-write-source-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-null-write-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-null-write-source-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-null-write-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": ".build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -675,8 +675,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/m2-pipe-limit-closures-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-pipe-limit-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-pipe-limit-closures-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-pipe-limit-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -782,8 +782,8 @@
       "state_rows": 4096,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-vma-notify-typed-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-vma-notify-typed-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -888,8 +888,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-page-address-base-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-page-address-base-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/v-page-address-canonical-admission-2d3e88d-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -936,8 +936,8 @@
         "0": 512,
         "1": 512
       },
-      "source_evidence": "results/m2-time-write-source-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-time-write-canonical-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-time-write-source-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-time-write-canonical-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -947,7 +947,7 @@
         "canonical_load_separate": true
       },
       "source_write_replay": {
-        "producer_archive": "results/u-time-write-closures-20261007.tar.gz",
+        "producer_archive": "docs/history/data/u-time-write-closures-20261007.tar.gz.md",
         "producer_prefix": "u-time-write-closures-20261007",
         "final_artifacts_match_recorded_hashes": true,
         "byte_identical_original_source_replay": {
@@ -986,8 +986,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-percpu-capacity-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-percpu-capacity-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-percpu-capacity-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-percpu-capacity-load-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -1060,8 +1060,8 @@
         "constructor_roundtrip": 512,
         "validator": 512
       },
-      "source_evidence": "results/m2-rtc-write-source-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-rtc-write-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-rtc-write-source-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-rtc-write-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -1104,8 +1104,8 @@
         "broad_calendar": 512,
         "boundary_calendar": 512
       },
-      "source_evidence": "results/m2-rtc-return-source-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-rtc-return-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-rtc-return-source-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-rtc-return-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -1115,7 +1115,7 @@
         "canonical_load_separate": true
       },
       "source_write_replay": {
-        "producer_archive": "results/u-rtc-return-closures-20261007.tar.gz",
+        "producer_archive": "docs/history/data/u-rtc-return-closures-20261007.tar.gz.md",
         "producer_prefix": "u-rtc-return-closures-20261007",
         "final_artifacts_match_recorded_hashes": true,
         "byte_identical_original_source_replay": {
@@ -1163,8 +1163,8 @@
       "state_rows": 2048,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-percpu-update-initial-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-percpu-update-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-percpu-update-initial-2d3e88d-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-percpu-update-load-20261007.tar.gz.md",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
         "verifier_source_sha256": "54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1",
@@ -1180,14 +1180,14 @@
         },
         "scope": "Only these selected source bodies and fixture declarations; the replaced ELF is not re-pinned.",
         "observed_source_vmlinux_sha256": "ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b",
-        "evidence": "results/m2-percpu-update-source-recheck-20261007.tar.gz"
+        "evidence": "docs/history/data/m2-percpu-update-source-recheck-20261007.tar.gz.md"
       },
       "corrected_compiler_replay": {
         "compiler_commit": "dc19d427a0017dbad226ab93f862abbbee820c55",
         "byte_identical_recorded_object_sha256": "026f6a6e439a8a2e86f488459c70273ad4dc9bef54e442b063cc3bb8be715880",
         "committed_source_matches_final_archive": true,
         "fresh_paired_execution": false,
-        "evidence": "results/m2-percpu-update-final-rule-20261007.tar.gz"
+        "evidence": "docs/history/data/m2-percpu-update-final-rule-20261007.tar.gz.md"
       }
     },
     {
@@ -1226,8 +1226,8 @@
         "base_protection": 512,
         "uffd_wp_high_protection": 512
       },
-      "source_evidence": "results/m2-vma-protection-source-20261007.tar.gz",
-      "canonical_admission_evidence": "results/m2-vma-protection-load-20261007.tar.gz",
+      "source_evidence": "docs/history/data/m2-vma-protection-source-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/m2-vma-protection-load-20261007.tar.gz.md",
       "execution_verifier": {
         "image": "/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage",
         "image_sha256": "171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca",
@@ -1237,7 +1237,7 @@
         "canonical_load_separate": true
       },
       "source_replay": {
-        "producer_archive": "results/u-vma-protection-closures-20261007.tar.gz",
+        "producer_archive": "docs/history/data/u-vma-protection-closures-20261007.tar.gz.md",
         "producer_prefix": "u-vma-protection-closures-20261007",
         "final_artifacts_match_recorded_hashes": true,
         "byte_identical_original_source_replay": {
@@ -1294,7 +1294,7 @@
         "canonical_load_separate": true
       },
       "source_replay": {
-        "producer_archive": "results/u-global-write-closures-20261007.tar.gz",
+        "producer_archive": "docs/history/data/u-global-write-closures-20261007.tar.gz.md",
         "producer_prefix": "u-global-write-closures-20261007",
         "final_artifacts_match_recorded_hashes": true,
         "byte_identical_original_source_replay": {
@@ -1361,7 +1361,7 @@
         "canonical_load_separate": true
       },
       "source_replay": {
-        "producer_archive": "results/u-load-tick-closures-20261007.tar.gz",
+        "producer_archive": "docs/history/data/u-load-tick-closures-20261007.tar.gz.md",
         "producer_prefix": "u-load-tick-closures-20261007",
         "final_artifacts_match_recorded_hashes": true,
         "byte_identical_original_source_replay": {
@@ -1461,7 +1461,7 @@
         "canonical_load_separate": true
       },
       "source_replay": {
-        "producer_archive": "results/u-load-export-closures-20261007.tar.gz",
+        "producer_archive": "docs/history/data/u-load-export-closures-20261007.tar.gz.md",
         "producer_prefix": "u-load-export-closures-20261007",
         "final_artifacts_match_recorded_hashes": true,
         "byte_identical_original_source_replay": {
@@ -1539,7 +1539,7 @@
       "state_rows": 4352,
       "state_words_per_row": 40,
       "state_differences": 0,
-      "source_evidence": "results/v-alps-alias-updates-2d3e88d-20261007.tar.gz",
+      "source_evidence": "docs/history/data/v-alps-alias-updates-2d3e88d-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-bitfield-update-round-20261007.tar.gz",
       "execution_verifier": {
         "revision_from_image_release": "48cdc97851709d4851015923566107d7a905c752",
@@ -1613,7 +1613,7 @@
         "AND/OR/XOR": 512,
         "XOR/OR/AND": 512
       },
-      "source_evidence": "results/u-bitmap-write-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-bitmap-write-closures-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-bitmap-write-round-20261007.tar.gz",
       "canonical_admission_member": "m2-bitmap-write-round-20261007/canonical-load",
       "source_reextraction": {
@@ -1692,7 +1692,7 @@
         "set/clear/clear": 512,
         "clear/set/set": 512
       },
-      "source_evidence": "results/u-bitmap-range-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-bitmap-range-closures-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-range-dynptr-round-20261007.tar.gz",
       "canonical_admission_member": "m2-range-dynptr-round-20261007/u-canonical-load",
       "object_sha256": "7cf6c5d78df2f82a72bdc8731ee72a56d5ac26315fa743a0037eec97b45f8437",
@@ -1860,7 +1860,7 @@
         "left-then-right": 512,
         "right-then-left": 512
       },
-      "source_evidence": "results/u-coupled-bounds-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-coupled-bounds-20261007.tar.gz.md",
       "canonical_admission_evidence": "results/m2-coupled-shift-round-20261007.tar.gz",
       "canonical_admission_member": "m2-coupled-shift-round-20261007/canonical-load",
       "object_sha256": "ff64b4754a8e3c41d608f9b3a533d1752b77190388f12b5a4652ee968edfb2d0",
@@ -2009,7 +2009,7 @@
         "to32-then-from32": 512,
         "from32-then-to32": 512
       },
-      "source_evidence": "results/u-bitmap-array-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-bitmap-array-closures-20261007.tar.gz.md",
       "producer_revision": "fb0ab0cc",
       "canonical_admission_evidence": "results/m2-bitmap-arrays-round-20261007.tar.gz",
       "canonical_admission_member": "m2-bitmap-arrays-round-20261007/canonical-load",
@@ -2074,7 +2074,7 @@
         "full-source-window": 512,
         "zero-or32-source-window": 512
       },
-      "source_evidence": "results/u-byte-read-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-byte-read-closures-20261007.tar.gz.md",
       "producer_revision": "abc86973",
       "canonical_admission_evidence": "results/m2-byte-read-round-20261007.tar.gz",
       "canonical_admission_member": "m2-byte-read-round-20261007/canonical-load",

@@ -10,7 +10,7 @@
       "state_words_per_row": 40,
       "reason": "measured source root absent from verified program",
       "source_evidence": "results/v-tree-first-expanded-words-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-first-expanded-words-canonical-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-tree-first-expanded-words-canonical-20261007.tar.gz.md",
       "object_sha256": "06cbe66419b8c6fd3a92e3ddaad462527d6289ea0a003ad337da570834bc9781",
       "verified_program_bodies": {
         "tree_closure_driver": [
@@ -51,7 +51,7 @@
         "state_words_per_row": 40,
         "reason": "measured source root absent from verified program",
         "source_evidence": "results/v-tree-first-library-inline-2d3e88d-20261007.tar.gz",
-        "canonical_admission_evidence": "results/v-tree-first-library-inline-canonical-20261007.tar.gz",
+        "canonical_admission_evidence": "docs/history/data/v-tree-first-library-inline-canonical-20261007.tar.gz.md",
         "object_sha256": "8b8050da6aef87102ffb742e9942c20dd9b743af73722b32ea945f2a56dde160",
         "verified_program_bodies": {
           "tree_closure_driver": [
@@ -93,7 +93,7 @@
       "state_words_per_row": 40,
       "reason": "measured source root absent from verified program",
       "source_evidence": "results/v-tree-next-expanded-words-2d3e88d-20261007.tar.gz",
-      "canonical_admission_evidence": "results/v-tree-next-expanded-words-canonical-20261007.tar.gz",
+      "canonical_admission_evidence": "docs/history/data/v-tree-next-expanded-words-canonical-20261007.tar.gz.md",
       "object_sha256": "1107bb66c49b40a9f0d752c3d30200c29322de2736fcb3cb8601b97711b89a6f",
       "verified_program_bodies": {
         "tree_closure_driver": [
@@ -134,7 +134,7 @@
         "state_words_per_row": 40,
         "reason": "measured source root absent from verified program",
         "source_evidence": "results/v-tree-next-private-slots-2d3e88d-20261007.tar.gz",
-        "canonical_admission_evidence": "results/v-tree-next-private-slots-canonical-20261007.tar.gz",
+        "canonical_admission_evidence": "docs/history/data/v-tree-next-private-slots-canonical-20261007.tar.gz.md",
         "object_sha256": "6769955d3f82a632cc0ceda570a78be0e1549fa01741a461ba9202cf8f915e71",
         "verified_program_bodies": {
           "tree_closure_driver": [
@@ -173,8 +173,8 @@
       "paired_cases": 1024,
       "differences": 0,
       "reason": "measured source root absent from verified program",
-      "source_evidence": "results/u-queue-init-closures-20261007.tar.gz",
-      "canonical_admission_evidence": "results/u-queue-init-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-queue-init-closures-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/u-queue-init-closures-20261007.tar.gz.md",
       "object_sha256": "c9acf68885e609c9b656526cffcf0c95e1175644084cff0ca6ab479cbd7fa57b",
       "verified_program_bodies": {
         "write_closure_driver": [
@@ -204,8 +204,8 @@
       "paired_cases": 1024,
       "differences": 0,
       "reason": "measured source root absent from verified program",
-      "source_evidence": "results/u-queue-init-closures-20261007.tar.gz",
-      "canonical_admission_evidence": "results/u-queue-init-closures-20261007.tar.gz",
+      "source_evidence": "docs/history/data/u-queue-init-closures-20261007.tar.gz.md",
+      "canonical_admission_evidence": "docs/history/data/u-queue-init-closures-20261007.tar.gz.md",
       "object_sha256": "c9acf68885e609c9b656526cffcf0c95e1175644084cff0ca6ab479cbd7fa57b",
       "verified_program_bodies": {
         "write_closure_driver": [

@@ -40,6 +40,6 @@ canonical ELF is not used or re-pinned.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-pipe-limit-closures-20261007.tar.gz](../../results/m2-pipe-limit-closures-20261007.tar.gz), [results/m2-pipe-limit-canonical-load-20261007.tar.gz](../../results/m2-pipe-limit-canonical-load-20261007.tar.gz), [results/m2-pipe-limit-source-replay-20261007.tar.gz (record)](../../docs/history/data/m2-pipe-limit-source-replay-20261007.tar.gz.md), [results/m2-pipe-limit-round-20261007.tar.gz](../../results/m2-pipe-limit-round-20261007.tar.gz).
+Recorded raw evidence: [results/m2-pipe-limit-closures-20261007.tar.gz (record)](../../docs/history/data/m2-pipe-limit-closures-20261007.tar.gz.md), [results/m2-pipe-limit-canonical-load-20261007.tar.gz (record)](../../docs/history/data/m2-pipe-limit-canonical-load-20261007.tar.gz.md), [results/m2-pipe-limit-source-replay-20261007.tar.gz (record)](../../docs/history/data/m2-pipe-limit-source-replay-20261007.tar.gz.md), [results/m2-pipe-limit-round-20261007.tar.gz](../../results/m2-pipe-limit-round-20261007.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#pipe-limits).

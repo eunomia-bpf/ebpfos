@@ -41,6 +41,6 @@ output suffix. This is bounded private-fixture evidence.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/u-byte-read-closures-20261007.tar.gz](../../results/u-byte-read-closures-20261007.tar.gz), [results/m2-byte-read-round-20261007.tar.gz](../../results/m2-byte-read-round-20261007.tar.gz).
+Recorded raw evidence: [results/u-byte-read-closures-20261007.tar.gz (record)](../../docs/history/data/u-byte-read-closures-20261007.tar.gz.md), [results/m2-byte-read-round-20261007.tar.gz](../../results/m2-byte-read-round-20261007.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#byte-read).
