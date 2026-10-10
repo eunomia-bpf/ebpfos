@@ -1,0 +1,21 @@
+member,line_in_preview,record,key,value
+p-call-abi-kvm-20261002/kvm/qemu-exit-code.txt,1,observation,text,1
+p-call-abi-kvm-20261002/kvm/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+p-call-abi-kvm-20261002/kvm/guest.log,354,observation,text,"[    1.469337] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-call-abi-kvm-20261002/kvm/guest.log,387,observation,text,"[    1.875459] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-call-abi-kvm-20261002/kvm/guest.log,389,observation,text,[    1.881262] busybox (82) used greatest stack depth: 13496 bytes left
+p-call-abi-kvm-20261002/baseline.log,1,observation,text,"error: <unknown>:0:0: in function sum7 i64 (ptr, i64, i64, i64, i64, i64, i64): stack arguments are not supported"
+p-call-abi-kvm-20261002/baseline.log,3,observation,text,error: <unknown>:0:0: in function entry i32 (ptr): 0x589433d90cd0: i64 = GlobalAddress<ptr @sum7> 0 too many arguments
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,regular_files,22
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,member_bytes,10140903
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..log,4
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..ll,2
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..o,3
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..sha256,1
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-call-abi-kvm-20261002.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

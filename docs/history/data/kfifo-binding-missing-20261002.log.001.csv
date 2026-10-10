@@ -1,0 +1,5 @@
+member,line_in_preview,record,key,value
+kfifo-binding-missing-20261002.log,6,observation,text,ValueError: unbound descriptor pointer: data
+kfifo-binding-missing-20261002.log:artifact-counts,0,json,regular_files,1
+kfifo-binding-missing-20261002.log:artifact-counts,0,json,member_bytes,354
+kfifo-binding-missing-20261002.log:artifact-counts,0,json,extensions..log,1

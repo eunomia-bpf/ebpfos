@@ -1,7 +1,5 @@
 # z-eventfd-kbuild-20261001.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/z-eventfd-kbuild-20261001.tar.gz`. Run date 2026-10-01 (name); lane Z; stored allocation 2,269,184 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -10,34 +8,35 @@ From [docs/history/toolchain-before-end-state/retired-takeover/experiments/z-com
 
 > `tools/componentizer/arch/ebpf/compile.py` invokes Clang 18 with `--target=bpf -mcpu=v3 -O2 -g -nostdinc -D__KERNEL__ -fpass-plugin=...` against the pinned `include/`, `include/uapi`, an out-of-tree `asm` arch port, and BPF-target generated headers. It records each full command. The build uses 50 `asm-generic` headers and 18 local arch headers (322 lines); the header inventory names them. The generated config selects 64-bit SMP, four CPUs, EVENTFD, tiny RCU/SRCU, and HZ=250. This arch route avoids x86 inline assembly and x86 generated headers. The same LLVM inventory/package pass runs in normal pinned x86 Kbuild (`results/z-eventfd-kbuild-20261001/`). The E2-owned struct is 40 bytes on x86 and 48 bytes on this BPF arch, so migration cannot byte-copy it.
 
-From [docs/history/toolchain-before-end-state/retired-takeover/experiments/z-componentizer/STATUS.md](../../../docs/history/toolchain-before-end-state/retired-takeover/experiments/z-componentizer/STATUS.md):
-
-> - Target: unmodified pinned `fs/eventfd.c` first; pipe follows. Arena compat is isolation, not verification.
-> - Arch front end: 50 generic and 18 local headers; BPF-target generated headers; normal x86 Kbuild and BPF arch both run the LLVM pass. Raw: `results/z-eventfd-kbuild-20261001/`, `results/z-eventfd-arch-final-20261001/`.
-> - E2: `eventfd_ctx`, 25 exact crossings, two families. Five owned scalar-field accesses now use arena AS1, rooted by handle→offset map; IR verifies and BPF backend emits ELF: `results/z-file-flags-20261001/`.
-> - Imports lowered: bounded user copy, `_copy_to_iter`, both E2 `file.f_flags` loads. Kernel services `e0a0c8728`, `0f137cdfc`; IRQ-safe per-kind counter transaction `24d7e24f6` builds and its KUnit scope test passes in four-vCPU KVM (`results/z-irq-e1-kvm-20261001/guest.log`).
-> - Stock Linux 7.1.8, four-vCPU KVM: root map create/lookup, AS1 write/read, remove execute (`results/z-arena-root-kvm-20261001/guest8/guest.log`: load 0, run 0/retval 0).
-> - Pinned L1, four-vCPU KVM: extended BTF-generated route attached to live eventfd; Linux fallback write/poll/read and routed close pass (`results/z-route-kvm-20261001/guest2/guest.log`). No component takeover.
-> - Full generated eventfd ELF: `results/z-eventfd-full-open-20261001/guest.log` records libbpf `OPEN_FAIL -95` on `.spinlock.text` before verifier; no BPF entry yet.
-> - Generic LLVM CFG spin audit runs through Clang `-fpass-plugin` and identifies both wait calls inside read/write locks; strict mode rejects them (`results/z-spin-clang-20261001/`, `results/z-spin-audit-20261001/`). No spin section has been outlined yet.
-> - Typed audit of the full arena build finds `eventfd_ctx.count` AS1 reads/writes inside source locks plus unresolved wake/task effects (`results/z-spin-full-20261001/spin-regions.tsv`). E1's scalar transaction is pinned at kernel `716cc3f15`; lowering must migrate count to the kernel slot and retry source decisions on mismatch.
-> - Boundary: stock verifier rejects the earlier arena pointer argument (`results/e1-locked-20261001/arena-probe/guest.log`: `R3 type=arena expected=fp`, 17 insns). The new slot effect does not operate on AS1 count. Spin read/write also contain waits, wake callbacks and task-field writes, so strict outliner rejects both. No safe generated provider entry or live takeover yet.
-> - Remaining: automatically outline IRQ lock/wait/wake critical sections into safe transactions; lower task/lifetime imports; generate entry and migration (count/flags and native retirement), then admit and compare traces. Manual inputs: four entry names, E2 tables, `file.private_data` anchor.
-
 Recorded command/input/tool observations:
 
 - `z-eventfd-kbuild-20261001/command.txt`: Z_COMPONENTIZER_DIR=/workspaces/repository/results/z-eventfd-kbuild-20261001 Z_COMPONENT_PACKAGE=1 make -C results/e2-ir-20261001/pinned-source O=/workspaces/repository/results/z-eventfd-kbuild-20261001/build LLVM=1 KCFLAGS=-fpass-plugin=/workspaces/repository/results/z-eventfd-20261001/componentizer.so -j4 fs/eventfd.o
 
 Observed results (source statements, including failed attempts):
 
-- `z-eventfd-kbuild-20261001/eventfd-layout.tsv`: 3 data rows; columns: llvm_type, class, bytes, align
-- `z-eventfd-kbuild-20261001/eventfd-package.tsv`: 46 data rows; columns: kind, function, target, location
-- `z-eventfd-kbuild-20261001/eventfd-inventory.tsv`: 90 data rows; columns: kind, function, class, address_space, location
+- `z-eventfd-kbuild-20261001/eventfd-layout.tsv`: rows=4
+- `z-eventfd-kbuild-20261001/eventfd-package.tsv`: rows=46
+- `z-eventfd-kbuild-20261001/eventfd-package.tsv`: counts.kind.definition=4
+- `z-eventfd-kbuild-20261001.tar.gz:artifact-counts`: regular_files=1201
+- `z-eventfd-kbuild-20261001.tar.gz:artifact-counts`: member_bytes=7407419
+- `z-eventfd-kbuild-20261001.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=53
 
-The extract contains 148 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 856 observation/field/table rows from 4 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 1,201 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+Inspection listed 1,201 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-CSV extracts: [z-eventfd-kbuild-20261001.tar.gz.key-001.csv](z-eventfd-kbuild-20261001.tar.gz.key-001.csv).
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+Extraction limitations; raw is retained for further review:
+
+- z-eventfd-kbuild-20261001/eventfd-layout.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [z-eventfd-kbuild-20261001.tar.gz.001.csv](z-eventfd-kbuild-20261001.tar.gz.001.csv).

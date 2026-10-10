@@ -1,25 +1,14 @@
 member,line_in_preview,record,key,value
-omp-char-generated-20261001T192509Z/run4/package.log,1,observation,text,M3_PACKAGE provider_insns=477
-omp-char-generated-20261001T192509Z/run4/package.log,1,field,provider_insns,477
-omp-char-generated-20261001T192509Z/run4/difftest/console.log,0,limitation,unread_bytes,2175335
-omp-char-generated-20261001T192509Z/run4/difftest/linux-host.log,0,limitation,unread_bytes,2121245
-omp-char-generated-20261001T192509Z/run4/difftest/root/bin/linux-host.log,0,limitation,unread_bytes,2121245
-omp-char-generated-20261001T192509Z/run4/difftest/root/bin/trace.txt,1,observation,text,# difftest char trace v1 seed=1234 ops=800
-omp-char-generated-20261001T192509Z/run4/difftest/root/bin/trace.txt,1,field,seed,1234
-omp-char-generated-20261001T192509Z/run4/difftest/root/bin/trace.txt,1,field,ops,800
-omp-char-generated-20261001T192509Z/run4/difftest/trace.txt,1,observation,text,# difftest char trace v1 seed=1234 ops=800
-omp-char-generated-20261001T192509Z/run4/difftest/trace.txt,1,field,seed,1234
-omp-char-generated-20261001T192509Z/run4/difftest/trace.txt,1,field,ops,800
-omp-char-generated-20261001T192509Z/run.log,1,observation,text,GUEST_LINUX_RC=1
-omp-char-generated-20261001T192509Z/run.log,1,field,GUEST_LINUX_RC,1
+omp-char-generated-20261001T192509Z/run4/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00173-gc96ad6a5acc2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #56 SMP PREEMPT_DYNAMIC Thu Oct  1 20:39:24 UTC 2026"
+omp-char-generated-20261001T192509Z/run4/difftest/console.log,349,observation,text,"[    2.250069] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-char-generated-20261001T192509Z/run4/difftest/console.log,351,observation,text,[    2.270741] busybox (69) used greatest stack depth: 13848 bytes left
+omp-char-generated-20261001T192509Z/run4/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
 omp-char-generated-20261001T192509Z/run.log,2,observation,text,DIFTTEST_KVM_FAIL char adapter=component seed=7 qemu=0 out=/workspaces/repository/results/omp-char-generated-20261001T192509Z/difftest
 omp-char-generated-20261001T192509Z/run.log,2,field,adapter,component
 omp-char-generated-20261001T192509Z/run.log,2,field,seed,7
 omp-char-generated-20261001T192509Z/run.log,2,field,qemu,0
 omp-char-generated-20261001T192509Z/run.log,2,field,out,/workspaces/repository/results/omp-char-generated-20261001T192509Z/difftest
-omp-char-generated-20261001T192509Z/run.log,45,observation,text,DIVERGENCE line 742
-omp-char-generated-20261001T192509Z/run.log,51,observation,text,GUEST_LINUX_RC=1
-omp-char-generated-20261001T192509Z/run.log,51,field,GUEST_LINUX_RC,1
+omp-char-generated-20261001T192509Z/run.log,24,observation,text,DIVERGENCE line 742
 omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
 omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,ops_type,file_operations
@@ -148,50 +137,23 @@ omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,tables[0],n
 omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,tables[1],zero_fops
 omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,tables[2],full_fops
 omp-char-generated-20261001T192509Z/package/package-plan.json,0,json,handle_base,3825205249
-omp-char-generated-20261001T192509Z/run3.log,1,observation,text,GUEST_LINUX_RC=0
-omp-char-generated-20261001T192509Z/run3.log,1,field,GUEST_LINUX_RC,0
 omp-char-generated-20261001T192509Z/run3.log,2,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-char-generated-20261001T192509Z/run3/difftest
 omp-char-generated-20261001T192509Z/run3.log,2,field,seed,99
 omp-char-generated-20261001T192509Z/run3.log,2,field,qemu,0
 omp-char-generated-20261001T192509Z/run3.log,2,field,out,/workspaces/repository/results/omp-char-generated-20261001T192509Z/run3/difftest
-omp-char-generated-20261001T192509Z/run4.log,1,observation,text,GUEST_LINUX_RC=0
-omp-char-generated-20261001T192509Z/run4.log,1,field,GUEST_LINUX_RC,0
 omp-char-generated-20261001T192509Z/run4.log,2,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-char-generated-20261001T192509Z/run4/difftest
 omp-char-generated-20261001T192509Z/run4.log,2,field,seed,1234
 omp-char-generated-20261001T192509Z/run4.log,2,field,qemu,0
 omp-char-generated-20261001T192509Z/run4.log,2,field,out,/workspaces/repository/results/omp-char-generated-20261001T192509Z/run4/difftest
-omp-char-generated-20261001T192509Z/run2.log,1,observation,text,GUEST_LINUX_RC=0
-omp-char-generated-20261001T192509Z/run2.log,1,field,GUEST_LINUX_RC,0
 omp-char-generated-20261001T192509Z/run2.log,2,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-char-generated-20261001T192509Z/run2/difftest
 omp-char-generated-20261001T192509Z/run2.log,2,field,seed,7
 omp-char-generated-20261001T192509Z/run2.log,2,field,qemu,0
 omp-char-generated-20261001T192509Z/run2.log,2,field,out,/workspaces/repository/results/omp-char-generated-20261001T192509Z/run2/difftest
-omp-char-generated-20261001T192509Z/run3/package.log,1,observation,text,M3_PACKAGE provider_insns=477
-omp-char-generated-20261001T192509Z/run3/package.log,1,field,provider_insns,477
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00166-g2400d1dfff70-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #52 SMP PREEMPT_DYNAMIC Thu Oct  1 19:43:37 UTC 2026"
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,15,field,console,ttyS0
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,15,field,panic,-1
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,65,observation,text,[    0.002369] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,351,observation,text,GUEST_LINUX_RC=0
-omp-char-generated-20261001T192509Z/run3/difftest/console.log,351,field,GUEST_LINUX_RC,0
-omp-char-generated-20261001T192509Z/run3/difftest/root/bin/trace.txt,1,observation,text,# difftest char trace v1 seed=99 ops=500
-omp-char-generated-20261001T192509Z/run3/difftest/root/bin/trace.txt,1,field,seed,99
-omp-char-generated-20261001T192509Z/run3/difftest/root/bin/trace.txt,1,field,ops,500
-omp-char-generated-20261001T192509Z/run3/difftest/trace.txt,1,observation,text,# difftest char trace v1 seed=99 ops=500
-omp-char-generated-20261001T192509Z/run3/difftest/trace.txt,1,field,seed,99
-omp-char-generated-20261001T192509Z/run3/difftest/trace.txt,1,field,ops,500
-omp-char-generated-20261001T192509Z/rebuild.log,1,observation,text,PACKAGE_SEAL table=null_fops+zero_fops+full_fops insns=477 effects=7 mask=0xce
-omp-char-generated-20261001T192509Z/rebuild.log,1,field,table,null_fops+zero_fops+full_fops
-omp-char-generated-20261001T192509Z/rebuild.log,1,field,insns,477
-omp-char-generated-20261001T192509Z/rebuild.log,1,field,effects,7
-omp-char-generated-20261001T192509Z/rebuild.log,1,field,mask,0xce
-omp-char-generated-20261001T192509Z/rebuild.log,2,observation,text,PACKAGE_BUILD tables=null_fops+zero_fops+full_fops methods=13 mask=0xce package=/workspaces/repository/results/omp-char-generated-20261001T192509Z/rebuild/package
-omp-char-generated-20261001T192509Z/rebuild.log,2,field,tables,null_fops+zero_fops+full_fops
-omp-char-generated-20261001T192509Z/rebuild.log,2,field,methods,13
-omp-char-generated-20261001T192509Z/rebuild.log,2,field,mask,0xce
-omp-char-generated-20261001T192509Z/rebuild.log,2,field,package,/workspaces/repository/results/omp-char-generated-20261001T192509Z/rebuild/package
+omp-char-generated-20261001T192509Z/run3/difftest/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00166-g2400d1dfff70-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #52 SMP PREEMPT_DYNAMIC Thu Oct  1 19:43:37 UTC 2026"
+omp-char-generated-20261001T192509Z/run3/difftest/console.log,348,observation,text,"[    1.253202] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-char-generated-20261001T192509Z/run3/difftest/console.log,350,observation,text,[    1.266940] busybox (68) used greatest stack depth: 13848 bytes left
+omp-char-generated-20261001T192509Z/run3/difftest/console.log,351,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-char-generated-20261001T192509Z/run3/difftest/console.log,352,observation,text,[    1.275559] busybox (69) used greatest stack depth: 13808 bytes left
 omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
 omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,ops_type,file_operations
@@ -320,10 +282,6 @@ omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,tables[0],n
 omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,tables[1],zero_fops
 omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,tables[2],full_fops
 omp-char-generated-20261001T192509Z/rebuild/package-plan.json,0,json,handle_base,3825205249
-omp-char-generated-20261001T192509Z/rebuild/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/omp-char-generated-20261001T192509Z/rebuild/source
-omp-char-generated-20261001T192509Z/rebuild/source-compile.log,1,field,compile_exit,0
-omp-char-generated-20261001T192509Z/rebuild/source-compile.log,1,field,source,drivers/char/mem.c
-omp-char-generated-20261001T192509Z/rebuild/source-compile.log,1,field,out,/workspaces/repository/results/omp-char-generated-20261001T192509Z/rebuild/source
 omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
 omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,ops_type,file_operations
@@ -452,36 +410,33 @@ omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,tab
 omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,tables[1],zero_fops
 omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,tables[2],full_fops
 omp-char-generated-20261001T192509Z/rebuild/package/package-plan.json,0,json,handle_base,3825205249
-omp-char-generated-20261001T192509Z/package.log,1,observation,text,M3_PACKAGE provider_insns=477
-omp-char-generated-20261001T192509Z/package.log,1,field,provider_insns,477
-omp-char-generated-20261001T192509Z/difftest/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00164-g60582a46a395-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #51 SMP PREEMPT_DYNAMIC Thu Oct  1 19:30:47 UTC 2026"
-omp-char-generated-20261001T192509Z/difftest/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
-omp-char-generated-20261001T192509Z/difftest/console.log,15,field,console,ttyS0
-omp-char-generated-20261001T192509Z/difftest/console.log,15,field,panic,-1
-omp-char-generated-20261001T192509Z/difftest/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-omp-char-generated-20261001T192509Z/difftest/console.log,65,observation,text,[    0.002591] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-omp-char-generated-20261001T192509Z/difftest/console.log,333,observation,text,DIVERGENCE line 742
-omp-char-generated-20261001T192509Z/difftest/console.log,339,observation,text,GUEST_LINUX_RC=1
-omp-char-generated-20261001T192509Z/difftest/console.log,339,field,GUEST_LINUX_RC,1
-omp-char-generated-20261001T192509Z/difftest/root/bin/trace.txt,1,observation,text,# difftest char trace v1 seed=7 ops=300
-omp-char-generated-20261001T192509Z/difftest/root/bin/trace.txt,1,field,seed,7
-omp-char-generated-20261001T192509Z/difftest/root/bin/trace.txt,1,field,ops,300
-omp-char-generated-20261001T192509Z/difftest/trace.txt,1,observation,text,# difftest char trace v1 seed=7 ops=300
-omp-char-generated-20261001T192509Z/difftest/trace.txt,1,field,seed,7
-omp-char-generated-20261001T192509Z/difftest/trace.txt,1,field,ops,300
-omp-char-generated-20261001T192509Z/run2/package.log,1,observation,text,M3_PACKAGE provider_insns=477
-omp-char-generated-20261001T192509Z/run2/package.log,1,field,provider_insns,477
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00166-g2400d1dfff70-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #52 SMP PREEMPT_DYNAMIC Thu Oct  1 19:43:37 UTC 2026"
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,15,field,console,ttyS0
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,15,field,panic,-1
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,65,observation,text,[    0.002382] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,335,observation,text,GUEST_LINUX_RC=0
-omp-char-generated-20261001T192509Z/run2/difftest/console.log,335,field,GUEST_LINUX_RC,0
-omp-char-generated-20261001T192509Z/run2/difftest/root/bin/trace.txt,1,observation,text,# difftest char trace v1 seed=7 ops=300
-omp-char-generated-20261001T192509Z/run2/difftest/root/bin/trace.txt,1,field,seed,7
-omp-char-generated-20261001T192509Z/run2/difftest/root/bin/trace.txt,1,field,ops,300
-omp-char-generated-20261001T192509Z/run2/difftest/trace.txt,1,observation,text,# difftest char trace v1 seed=7 ops=300
-omp-char-generated-20261001T192509Z/run2/difftest/trace.txt,1,field,seed,7
-omp-char-generated-20261001T192509Z/run2/difftest/trace.txt,1,field,ops,300
+omp-char-generated-20261001T192509Z/difftest/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00164-g60582a46a395-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #51 SMP PREEMPT_DYNAMIC Thu Oct  1 19:30:47 UTC 2026"
+omp-char-generated-20261001T192509Z/difftest/console.log,348,observation,text,"[    1.273431] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-char-generated-20261001T192509Z/difftest/console.log,350,observation,text,[    1.279266] busybox (67) used greatest stack depth: 13848 bytes left
+omp-char-generated-20261001T192509Z/difftest/console.log,351,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-char-generated-20261001T192509Z/difftest/console.log,352,observation,text,[    1.285130] busybox (70) used greatest stack depth: 13840 bytes left
+omp-char-generated-20261001T192509Z/difftest/console.log,8152,observation,text,DIVERGENCE line 742
+omp-char-generated-20261001T192509Z/run2/difftest/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00166-g2400d1dfff70-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #52 SMP PREEMPT_DYNAMIC Thu Oct  1 19:43:37 UTC 2026"
+omp-char-generated-20261001T192509Z/run2/difftest/console.log,348,observation,text,"[    1.074703] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-char-generated-20261001T192509Z/run2/difftest/console.log,350,observation,text,[    1.080253] busybox (68) used greatest stack depth: 13848 bytes left
+omp-char-generated-20261001T192509Z/run2/difftest/console.log,351,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-char-generated-20261001T192509Z/run2/difftest/console.log,352,observation,text,[    1.085323] busybox (71) used greatest stack depth: 13808 bytes left
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,regular_files,4318
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,member_bytes,124580273
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..log,39
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..bin,22
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..o,19
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..raw,4
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..h,4173
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..gz,4
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions.[no suffix],24
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..txt,15
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..json,3
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..bc,3
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..ll,4
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..c,1
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..d,4
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..s,2
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,extensions..so,1
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,19
+omp-char-generated-20261001T192509Z.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
