@@ -1,0 +1,217 @@
+member,line_in_preview,record,key,value
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.source,673ca9bb5a064633fcc971ad69eb85e29c80dc8d
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.base,c808525f011650d16b6a3036e474339aee689ef6
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,62
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7255
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4197
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12887
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3442
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6236196824
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,76
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,records.length,12919
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,chronology.length,7255
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,62
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],cb43ab054463e902185d8af3f99d16990d7112a9 2026-10-10 WK: publish whole-image compilation and stock admission results
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],4de60072ec65edd4e10a6500e70fafac59cb552b 2026-10-10 WK: publish measured analysis and CSV before retention
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],c0ed4d4fd1e8b1ff07e0c5d6e13dab7382c3d3ad 2026-10-10 docs: bound September subtraction casts by their actual value controls
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],83e7cbf630ddf45b924f4c5f2f8efdb7dbf187e9 2026-10-10 docs(data): reconcile concurrently archived source query raw availability
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],3ef6ad35eddf0cf0b60a28422e1893ae619f2b88 2026-10-10 docs: state the actual scope of temporary caller-stack controls
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],ce983587db6288f54223328f8cc83b309caf00da 2026-10-10 docs(data): limit retirement continuation to observed availability changes
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],a1b127832bc974223c8cb342f5752a01b3ca4103 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],591812b331b4b56237ff7c4656ec58feff8429a3 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],f9b792d5fa182be1547f6936cfd2eedf43ed8db5 2026-10-10 docs(data): distinguish dependent state compensation from review inventory
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],abe20a990e7f99683548161e9a14c9bccdf6d76f 2026-10-10 proto: outline record dispatch to admit a bound-40 loop
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],3fa0949c91bd9b328f72939e7ac8da0f84790b7f 2026-10-10 docs: close the pre-October kernel and arithmetic source audit
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],a10e67d76e609edc13961acc934ed4ebcebfd7e9 2026-10-10 M2: join completed WK 110731 verdicts and core obligations
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],cfee251c83835fd45dbddd2cdbb6d3642f2d69ed 2026-10-10 M2: derive common core from the selected WK preparation graph
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],d9d713c4fc11a77fde66c477e02717d904594375 2026-10-10 docs(data): retire pushed indexed-field archive and audit raw
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],1f791d8ab96bff8720fcc7d7689a730c97485d48 2026-10-10 docs: distinguish stripped entry ABIs and deferred effect reductions
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],de9b06849b442cddb0888cf037587be2c8243223 2026-10-10 docs(data): index retired indexed-field archive and audit
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],b77cf819736dce9fd9d7dd2c59c4185aeb021506 2026-10-10 proto: measure inverse order for dependent notifier effects
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],9a66a56e716ab99ea79a5c00ba8349b3f2217447 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],258108fd23ce131f97bf710158f6dc5d1a656f70 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],78b0dc331351c39bd95dd9b4fa24bf1207931752 2026-10-10 docs(data): condense saved following-read byte-mask KVM result
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],b91af9843b1dabadbc136b37853f6c089520432f 2026-10-10 docs: complete grouped-loop admission lessons and measured limits
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],1c9691d4206dcc1959c00afd1e6e76c5edeb9917 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],ec4af281c4d24f6d87af127965fe1ff6665782fd 2026-10-10 docs: record silent incompleteness in September JIT relocation exports
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],d1c91ff89cb5e988cdea42e137f72200474718da 2026-10-10 U: publish retained effect admissions from completed WK run
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],6d349f59b1d88fc095dbd1ad15c47bca0cab3f2e 2026-10-10 docs(data): retire pushed indexed-field publication metadata raw
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],bdc33e637910210f24655663a3f9f23c79b59480 2026-10-10 docs(data): index retired indexed-field publication metadata
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],ffb000a8818c2b37fe4d0a13ccda2fc3f6984a43 2026-10-10 docs: refresh M2 completed WK join and indexed-field retirement
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],ba3cc22c70fb712864150cd8bf123685b220a4a8 2026-10-10 docs: complete notifier and descendant-work lifetime lessons
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],ad46f29513df86a11724645e166dd66db17f65c3 2026-10-10 docs(data): analyze linkage and native double-shift arrivals
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],0474d7cf23662f46502aeb357ff20e9019aebac9 2026-10-10 docs: complete native bit-count and masked-shift lessons
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],f301a95ea6e883e626e43b8d44eb049233621b7e 2026-10-10 proto: compare static and global outlined dispatch at bound 40
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],10858d77130011261faab64f7f2f9e887a09ba45 2026-10-10 docs: complete carry and ordinary rotate semantic trade-offs
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],26e814c3d9833eb9f8c81edcbd85ce0ab840e2ca 2026-10-10 WK publish audited whole-image named delta and latency boundary
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],77f1df933adeb1092a6f84105036da083f7c4943 2026-10-10 docs: complete completion-token and retention-cell traps
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],16aefefdc1027f5331f9b6c7ccd3026b935f702f 2026-10-10 docs(data): retain byte-mask host controls and memory-domain failures
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],a14aa634f05d6fba7652d349f3a4d8ddeb8a9ee3 2026-10-10 docs: bound September JIT lifetime evidence and publication order
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],e4bbb316225595122cc17c54c275a853dc55199b 2026-10-10 Prototype double-shift defined counts and source-word transfers
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],202f9ac882947ef131c907cf5a76eea085d8ad09 2026-10-10 docs(data): resolve oldest BusyBox feature-cut evidence hold
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],01f14766ae186eb18bb4f64f04e5ef5029880718 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],e6305271ff7c6363293625db770da5dc720f79ae 2026-10-10 docs: distinguish resolved map bindings and tail-call refusal evidence
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],31454a244db59811d4fff36fd8502b808ad95eff 2026-10-10 proto: measure escaped references after owner rollback
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],d85f807ebd2b44bf26c24ec29be0c4717dcdecf9 2026-10-10 docs: record warnings from unfinalized JIT placement cleanup
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],fe1b84809cd3da8303d4d136e6f7d1d166753e9f 2026-10-10 docs(data): retire pushed following-read byte-mask host raw
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],0d92ea762207fbb38ecde00a834819aa77608bdd 2026-10-10 docs(data): index retired following-read byte-mask host raw
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],2ae532d9dffdfa3e6d7bf043d4fe9269d9d06c7f 2026-10-10 docs: publish fixed-source linked-entry and notifier review evidence
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],057b07f50e3583ec3eb6778cfc30642008864868 2026-10-10 docs(data): resolve selected-provider map-export evidence hold
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],a9b724bce6607eacd12be5d20bda499d3b6700ef 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],6333f7c7dd94f21cde602e2ae06984bbb8411140 2026-10-10 docs(data): condense global address-word results with schema holds intact
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],7662f0cc6a86ca91c3407075f462482a00ef265f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],86ae6c48c03fd5aa8b708a4497a40ac8bc765302 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],cfdb5d805efd8a99ad5967ea25534fed340b2e4f 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],22a1f3c2b8246249f38943bfc945a2e3457a70c2 2026-10-10 docs(data): condense historical WK retention recheck without new admission claims
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],312ffe2cfab74837057038caa262e9ee6040fc4b 2026-10-10 WK measure two integer-result leaf admissions before full batch joins
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],ad0fb6e5d90636df39ddabf297b998aa59fe84f5 2026-10-10 proto: measure outlined dispatch at the eleventh loop group
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],f3229bedbbbd275eaa3cb101c7ec677dbc6ffea7 2026-10-10 docs: restore seven lesson index omissions by selected hunks
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],7e712830ab700877960af758382c06cc362b6885 2026-10-10 docs: record LS linked-entry and notifier review checkpoint
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],0a764960a566e0a6f805e7fd67eb63a34a753182 2026-10-10 WK retire published checkpoint payloads and confirm parent cache reuse
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],8691065fa1732714197927ebfa3a37a57ca8de7f 2026-10-10 docs: checkpoint complete pre-October kernel-history cross-check
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],3f47bd8bc96adc33bb0b2defbedaf6695103a2fa 2026-10-10 Prototype carry folding and defined arithmetic flag differences
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],a8e67c609a35168b70d17a031d9e032cc883ab45 2026-10-10 docs(data): retire pushed historical WK retention recheck raw
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],5ad1cf4a8de9a76ebea87e60e8b255eca6fbb903 2026-10-10 docs(data): analyze closing runtime and compiler evidence snapshot
+lessons-linkage-and-rollback-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],673ca9bb5a064633fcc971ad69eb85e29c80dc8d 2026-10-10 docs(data): index retired historical WK retention recheck
+lessons-linkage-and-rollback-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-linkage-and-rollback-review-20261010:artifact-counts,0,json,member_bytes,782228
+lessons-linkage-and-rollback-review-20261010:artifact-counts,0,json,extensions..gz,1
