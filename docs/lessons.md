@@ -34,6 +34,7 @@ The [private-frames review](history/2026-10-10-lessons-private-frames-followup.m
 
 ## Compilation and lifting
 
+- [A traversal matcher required the loaded value to reuse its address register](lessons/traversal-matcher-required-one-register.md) — A nonzero next-field load can use distinct address and result registers; matching grants no traversal proof.
 - [Repairing reachability invented a scalar in a live pointer register](lessons/cfg-repair-fabricated-pointer-register.md) — New paths need actual values and pointer/spill facts, not invented numeric initialization.
 - [Instruction order missed cycles with multiple entries](lessons/instruction-order-missed-irreducible-cycles.md) — A complete CFG describes cycles; graph recognition alone does not prove source termination.
 - [A linear instruction scan confused register survival with code order](lessons/linear-scan-confused-register-survival.md) — A disjoint exiting clobber concealed valid value flow; reaching paths and fresh definitions needed CFG analysis.
