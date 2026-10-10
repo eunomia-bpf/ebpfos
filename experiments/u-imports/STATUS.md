@@ -1,15 +1,18 @@
 # U — effect compiler rules, 2026-10-10
 
 [WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed default-compiler run:
-`073245Z`: **13,885 compiled / 2,856 own-body admitted / 2,650 closure-complete**
-of 20,965. Compared with `035509Z`: +10 compiled, +16 admitted (17 gained,
-1 lost), +11 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
-[Completed U follow-up and 16-row CSV](wk-073245-effects-20261010.md).
+`110731Z`: **13,896 compiled / 2,866 own-body admitted / 2,659 closure-complete**
+of 20,965. Compared with `073245Z`: +11 compiled, +10 admitted (10 gained,
+0 lost), +9 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
+[Completed U follow-up and 22-row CSV](wk-110731-effects-20261010.md).
 
 `tk_xtime_add` now admits and is closure-complete; the existing 256/256 source
 differential satisfies acceptance for that body. SHA compilation is restored
 (2,800 instructions), but its named body is unmeasured after the entry limit.
 All eight tracked bodies compile; packet callers remain blocked by bindings.
+The newer completed run retains twelve original U admissions/closures and both
+per-CPU offset rejections. V's two tracked named bodies now admit;
+`calculate_node_totalpages` still has a later callee loop rejection.
 
 Later WK timing comparison `103220Z` deliberately replays the prior loop plugin:
 +5 admissions overall, -1 closure (`tk_xtime_add` rejects infinite loop).
