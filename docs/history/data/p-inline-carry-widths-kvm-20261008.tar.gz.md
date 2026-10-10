@@ -21,7 +21,7 @@ The original scoped control reports 1024 paired cases and 0 differences. Stock f
 | `p-inline-carry-widths-kvm-20261008/admission-verifier.log` | `diagnostic` | processed 4395 insns (limit 1000000) max_states_per_insn 4 total_states 247 peak_states 243 mark_read 0 |
 
 
-[Key extract](p-inline-carry-widths-kvm-20261008.tar.gz.key.csv): 117 rows, 10,369 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](p-inline-carry-widths-kvm-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -29,5 +29,4 @@ Inspection streamed 18 regular members; 15 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `b7005300`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
