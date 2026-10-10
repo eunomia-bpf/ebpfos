@@ -1,0 +1,76 @@
+# A guard narrowed a temporary while the loop retained a broad count
+
+The [PX2 contiguous count-bound prototype](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md)
+asks whether adjacent source bounds 31 through 36 admit for a branching
+circular walk. Each C entry captures an unsigned count with `& 255`,
+returns zero if it exceeds its bound, then performs exactly that many
+visits. Each visit dispatches to one of eight shared recurrence bodies
+and reads a forward/backward command. A separate unit-step counter bounds
+the loop; unsigned cursor arithmetic implements circular indexing.
+This is a fixture contract, not a cap proposed for Linux work.
+
+Ordinary Clang 18.1.3/LLVM 18 BPF v3 produces six 544-byte unlinked entries,
+each with 68 slots, 64 instructions and eight calls in the same order.
+All 12 relocation records match. Bound 31 keeps separate upper-bound and
+zero comparisons (12 conditionals). Bounds 32–36 combine the two into
+an unsigned 32-bit range test: subtract `bound + 1`, then reject if the
+wrapped result is below unsigned `-bound` (11 conditionals).
+The 31-to-32 pair changes 11 bytes; each later adjacent pair changes only
+two immediate bytes. All 14 LLVM-reported BPF frames are zero.
+
+One one-vCPU KVM guest boots unchanged canonical Linux 7.1.8 #10. All six
+loads fail with `rc=-7`, `errno=7` (E2BIG), first reporting:
+
+```text
+BPF program is too large. Processed 1000001 insn
+```
+
+The unchanged budget is 1,000,000 processed instructions. Bound 31 has
+32,349 total states, 566 peak states and maximum 56 states per instruction;
+bounds 32–36 each have 32,348 total, 565 peak and maximum 56. These counters
+stop at the budget and do not describe completed verification cost. No
+variant admitted or executed as BPF; no public loaded/JIT sizes exist.
+
+The saved bytecode and verifier states show why the source range does not
+become the loop range. It loads the raw field into `r7`, copies its low
+32 bits to `w1`, and masks that copy to 255. At bound 31, the guard narrows
+`w1` to at most 31 and excludes zero. Yet the loop uses `r7`, masked
+separately after the guard. At slot 12 the verifier prints `R7` with
+maximum 255; the first backedge also retains that maximum. Later it
+explores `R8=32` with `R7` ranging 33–255. Bounds 32–36 similarly retain
+maximum 255 for `r7` and show a counter beyond their source bound.
+These are abstract verification states, not execution of out-of-contract
+visits. The evidence shows missing range correspondence between the
+checked temporary and the loop operand; it does not establish a complete
+account of state pruning or a verifier soundness defect.
+
+The [preceding mask experiment](../../experiments/proto/bpf-loop-branch-count-range/README.md)
+admitted its 0–31 variant at 976,418 processed instructions. Its count
+mask directly establishes the range of the loop operand. That result
+cannot be transferred to a guarded 31-visit source merely because the
+valid-input work agrees. Generated guard/control-flow structure differs;
+the two entries also define different out-of-range behavior. This new
+run does not find an admission threshold at 31–36: the intended range
+did not survive on the loop register. A separate narrow/wide count
+control should inspect the final guard and loop operands before attempting
+any threshold inference. No product lowering or WK gain follows.
+
+All 3,312 separate native checks match a single-step recurrence oracle,
+including 96 empty cases. Every valid count per variant is tested with
+four command patterns, two recurrence counts and two dominant targets.
+Actual inputs, permutation and command bytes are retained. Snapshots
+check result, final observed and unchanged inputs/count/commands; they
+do not prove every volatile store, fault or concurrent mutation. Native
+entries are each 289 bytes; no timing or out-of-range execution is measured.
+
+The README analyzes raw `results/proto-bpf-loop-contiguous-count-bound-20261010/`,
+retaining 80 gzip files (4,488,941 bytes), including complete rejection logs,
+seven executed source snapshots, KVM output and generated work archive.
+The adjacent 19 CSVs total 383,935 bytes.
+[admission.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/admission.csv)
+preserves verdicts, stopped counters and rejection tails;
+[guard-ranges.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/guard-ranges.csv)
+preserves the actual guard, mask and loop state lines;
+[bound-bytes.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/bound-bytes.csv)
+records the byte comparison. The separate post-run inspection script has
+its own matching raw snapshot and supplies no execution claim.

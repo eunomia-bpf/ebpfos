@@ -1,0 +1,6 @@
+left_max,right_max,text_bytes,equal_relocations,changed_bytes,byte_offsets,left_values,right_values
+32,31,544,1,11,64;66;68;69;70;71;72;76;77;78;79,04;00;df;ff;ff;ff;a6;e0;ff;ff;ff,26;0d;1f;00;00;00;16;00;00;00;00
+33,32,544,1,2,68;76,de;df,df;e0
+34,33,544,1,2,68;76,dd;de,de;df
+35,34,544,1,2,68;76,dc;dd,dd;de
+36,35,544,1,2,68;76,db;dc,dc;dd
