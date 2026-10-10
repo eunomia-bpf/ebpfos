@@ -9,7 +9,7 @@ Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-This combines the original scaled `memset_orig` and zero-quotient controls with a historical join of 87 closure-complete roots and 48 tests. Large JSON, malformed/unknown table schemas and the extract cap remain explicit; raw is retained.
+This combines the original scaled `memset_orig` and zero-quotient controls with a historical join of 87 closure-complete roots and 48 tests. The earlier large-JSON/table and cumulative-cap limitations are resolved by the saved-data review below.
 
 ## Observations
 
@@ -26,9 +26,12 @@ This combines the original scaled `memset_orig` and zero-quotient controls with 
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 351 regular members; 186 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Images, IR/BTF and objects were not copied. Original observations retain normalized source coordinates; new extracts use streamed source lines or JSON pointers.
+
+## Saved-data review
+
+Adjacent [structured CSV pages](INDEX.md) retain complete JSON parses as scalar fields, small lists and larger collection aggregates; named-table distributions; and selected diagnostic statements from full text streams. Paging removes the former cumulative cap. Graph/witness lists remain summarized and table sums may overlap; they do not establish distinct coverage or new admission. Repeated statements retain occurrence counts and first/last source coordinates. Original non-limitation observations remain in the key extract.
 
 ## Retention
 
-Raw retained: 9 extraction limitations. m2-fill-source-effects-round-20261007/bound-census.json: 143665713 m2-fill-source-effects-round-20261007/callback-compiled-census.json: 144693098 m2-fill-source-effects-round-20261007/census.json: 135814219 Full limitation fields are in the CSV.
-
+All original extraction limitations are resolved. Raw can be retired after this analysis and every adjacent extract page are pushed. Historical paths identify the original run; no rerun is claimed.
