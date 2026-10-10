@@ -152,5 +152,27 @@ raw labels and distinguish post-run reporting fixes from executed code.
 [headerless tables](headerless-result-tables.md),
 [third-fault evidence](px1-mapping-copy-third-fault.md).
 
+## Fresh-write request versus fresh snapshot recurrence
+
+The [fresh pipe writer prototype](../../experiments/proto/pipe-fresh-writer-merge/analysis.md)
+repeated the flat-name collision: the first `fresh_bytes` described the
+1/7-byte request, while the later `fresh_bytes` described queued bytes in
+the fresh snapshot. Guest a passed all 24 native cases, but its first host
+extractor returned 1 with `AssertionError: duplicate fields` before CSV.
+The original client/extractor and verbatim failure remain compressed under
+`results/px1-pipe-fresh-writer-merge-20261010a/`.
+
+One client output label changes to `fresh_request_bytes`; guest b passes
+another 24 cases with identical native operation/module code. The corrected
+extractor recovers a by ordered source-schema position, requiring exactly
+two old labels and renaming only input pair three before dictionary creation.
+Its 24 rows record `original_input_label=fresh_bytes`; the snapshot value
+remains separate. All 336 source integers per case survive. The adjacent
+61-record CSV includes both guests, four exact serial insertions and the
+failed host extraction plus a separate shared-document check. A unique final
+header cannot substitute for preserving the ordered raw pair list, and a
+successful rerun cannot replace the first measurements. This is reporting
+repair, with no Linux or verifier change.
+
 
 The [fresh-writer merge record](../history/data/px1-pipe-fresh-writer-merge-20261010a.md) retains another successful guest followed by host extraction refusal: `fresh_bytes` first names the requested write length, then the fresh snapshot byte total. The corrected reader renames only the first source-defined occurrence to `fresh_request_bytes`, preserving the later snapshot and both raw values. Its cases CSV separates the failed host reader from completed Linux execution; the later run uses distinct producer labels. A unique dictionary header would otherwise conceal the lost input.
