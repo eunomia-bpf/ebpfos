@@ -1,0 +1,4 @@
+target,caller,case,argument,source_range,lifted,failure,frame_bytes,access_bytes,scev_offset_range,context_offset_range,newly_compiled,newly_admitted,evidence,stock_load,differential
+sha256_ni_finup2x,sha256_finup_2x,baseline,3,full i32,False,indexed local memory access lacks a proved frame bound at pc.2042,128,8,"[56,4294967352)","[65,2147483769)",0,0,results/p-frame-context-20261010/context-probe-object.json,not_run,not_run
+sha256_ni_finup2x,sha256_finup_2x,source_range,3,"[64,65537)",False,indexed local memory access lacks a proved frame bound at pc.2042,128,8,"[56,4294967352)","[65,2147483769)",0,0,results/p-frame-context-20261010/context-probe-object.json,not_run,not_run
+sha256_ni_finup2x,sha256_finup_2x,source_range_phi_trial,3,"[64,65537)",False,indexed local memory access lacks a proved frame bound at pc.2042,128,8,"[56,4294967352)","[65,2147483769)",0,0,results/p-frame-context-20261010/phi-probe.json,not_run,not_run

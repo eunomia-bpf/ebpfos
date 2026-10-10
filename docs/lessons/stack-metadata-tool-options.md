@@ -8,6 +8,8 @@ On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) 
 
 The spelling failure is a host tool invocation failure, not a BPF compiler semantic rejection, verifier verdict or execution. This lane did not rerun it.
 
+The assembly frame probe on 2026-10-10 similarly passed `strip-debug` as an LLVM 18 pipeline pass name. `opt-18 -passes=strip-debug` failed before analyzing source IR; `opt-18 --strip-debug` succeeded as a command-line option. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-frame-context-20261010.tar.gz` (`invalid-pass.log`, `commands.json`, `source-scope.bc`). This setup error contributes no compiler or verifier rejection.
+
 ## Root cause
 
 The diagnostic applied the wrong interface spelling for the selected compiler tool.
