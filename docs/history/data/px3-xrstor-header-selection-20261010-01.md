@@ -1,41 +1,15 @@
-# px3-xrstor-header-selection-20261010-01
+# XRSTOR selection retains header and MXCSR requirements
 
-Recorded 2026-10-10 from `results/px3-xrstor-header-selection-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xrstor-header-selection-20261010-01/`. GCC 13.3/GNU ld 2.42 with frozen headers `b809cfaaf37b` runs a native task probe on CPU 1 in four-vCPU/512-MiB QEMU 8.2.2 KVM, existing Linux 7.1.8-b809cfaaf37b-dirty #63. [Commands](px3-xrstor-header-selection-20261010-01.commands.csv) retain actual tools/setup; host is AMD EPYC 7R12, Linux 6.8 #124. The worker holds one Linux FPU ownership scope; mapped standard-format buffers contain original state and modified attempted state. No hard timer or compacted/unmapped input is exercised.
 
-The existing committed document records experiment context and inputs:
+[Cases](px3-xrstor-header-selection-20261010-01.cases.csv) preserve image variants, low EDX:EAX masks, upper-parent patterns, full registers/flags, XMM0 words, MXCSR, CR4/XCR0, unchanged source memory and restored/returned caller words. The assembly disables IRQs, attempts XRSTOR64, captures observed state, then restores the original full enabled mask before ordinary C. Linux type-2 exception recovery places the vector in RAX. Requested absent state initializes it rather than loading nonzero image contents; unselected low XMM state stays unchanged. AVX-only selection can load MXCSR while retaining low XMM words.
 
-Experiment context and CSV data: [experiments/proto/xrstor-header-selection/README.md](../../../experiments/proto/xrstor-header-selection/README.md).
+Malformed XSTATE/XCOMP/reserved-header variants fault even with zero request mask. Invalid MXCSR variants fault for SSE/AVX selections, including absent-state images, while tested zero/x87-only requests succeed. Dirty upper parent bits and the unsupported high request bit retain tested low-mask outcomes. Faults preserve the observed original XMM0/MXCSR; that bounded result is no general atomicity or rollback guarantee. Success retains full input registers; recovery replaces RAX with vector 13 while retaining RDX/RSI. Only the captured words/MXCSR establish restoration scope, not all FPU registers or tracking state.
 
-Recorded command/input/tool observations:
+[Audit groups](px3-xrstor-header-selection-20261010-01.audit-groups.csv) retain instrumented durations and failure classes. Value/flags/context/image checks pass and the guest exits successfully; clocks include attempt, restoration and observations, with no isolated instruction cost. Error codes/fault addresses remain unmeasured.
 
-- `px3-xrstor-header-selection-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xrstor-header-selection-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: the [completed producer](../../../experiments/proto/xrstor-header-selection/analysis.md) and [selection lesson](../../lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md) retain header validity separately from state selection and initialization. This supplies no general interrupt FPU permission, ownership transfer, NMI API, BPF/JIT admission, boot handoff or WK gain.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `px3-xrstor-header-selection-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-xrstor-header-selection-20261010-01/probe-disassembly.log.gz`: d03: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-xrstor-header-selection-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xrstor-header-selection-20261010-01/audit-summary.json.gz`: totals.cases=896
-- `px3-xrstor-header-selection-20261010-01/audit-summary.json.gz`: totals.gp_cases=608
-- `px3-xrstor-header-selection-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.894737] busybox (66) used greatest stack depth: 13848 bytes left
-- `px3-xrstor-header-selection-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.087717] PX3_XRSTOR_RESULT cases=896 gp_cases=608 successes=288 failures=0
-- `px3-xrstor-header-selection-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.088129] busybox (72) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 15 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xrstor-header-selection-20261010-01.001.csv](px3-xrstor-header-selection-20261010-01.001.csv), [px3-xrstor-header-selection-20261010-01.002.csv](px3-xrstor-header-selection-20261010-01.002.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

@@ -1,0 +1,7 @@
+argv
+"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""b809cfaaf37b"", ""Makefile"", ""Kbuild"", ""include"", ""arch/x86"", ""scripts"", ""mm/vmalloc.c""]"
+"[""make"", ""-s"", ""-C"", ""/workspaces/repository/results/px3-xrstor-header-selection-20261010-01/build-4soa_vmc/source"", ""O=/workspaces/repository/results/px3-xrstor-header-selection-20261010-01/build-4soa_vmc/prepared"", ""M=/workspaces/repository/results/px3-xrstor-header-selection-20261010-01/build-4soa_vmc/module"", ""-j2"", ""modules""]"
+"[""objdump"", ""-dr"", ""/workspaces/repository/results/px3-xrstor-header-selection-20261010-01/build-4soa_vmc/module/probe.o""]"
+"[""gcc"", ""--version""]"
+"[""uname"", ""-a""]"
+"[""qemu-system-x86_64"", ""--version""]"
