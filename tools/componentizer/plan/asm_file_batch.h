@@ -63,12 +63,13 @@ inline std::set<std::string> memoryLibcallPrototypes(Module &module,
 // Parse each distinct template once. Symbolic operands are inspected while
 // the MCContext still owns them; no assembly spelling selects a translation.
 struct AssemblyCallIndex {
-  struct Template {std::set<std::string> targets;std::string abiTarget;bool singleCall=false;};
+  struct Template {std::set<std::string> targets,abiTargets;bool singleCall=false;};
   StringMap<Template> templates;
   std::map<std::string,std::vector<CallInst *>> calls;
   std::set<CallInst *> singleCalls;
-  std::map<CallInst *,std::string> abiCalls;
-  explicit AssemblyCallIndex(Module &module,const std::set<std::string> &selection) {
+  std::map<CallInst *,std::set<std::string>> abiCalls;
+  explicit AssemblyCallIndex(Module &module,const std::set<std::string> &selection,
+                             const MachineFeatures &features) {
     ObjectDecoder decoder;
     for (auto &owner:module) for (auto &block:owner) for (auto &instruction:block) {
       auto *call=dyn_cast<CallInst>(&instruction);
@@ -98,36 +99,54 @@ struct AssemblyCallIndex {
           auto &object=*assembled->getBinary();
           auto records=readLinuxSections(object);
           if (!records) {consumeError(records.takeError());continue;}
-          bool recovery=false,ancillary=false;
-          for (const auto &record:*records) recovery|=record.kind!=".altinstructions";
+          bool ancillary=false;
           for (auto section:object.sections())
             if (section.getSize() && cantFail(section.getName())!=".text" &&
                 (object::ELFSectionRef(section).getFlags()&ELF::SHF_ALLOC)) ancillary=true;
-          if (!recovery) for (auto section:object.sections()) {
+          for (auto section:object.sections()) {
             if (!section.isText() || cantFail(section.getName())!=".text" || !section.getSize()) continue;
-            auto decoded=decodeFunctionRange(object,{section,0},section.getSize(),0,
-                {section,0},section.getSize(),decoder);
-            if (!decoded) {consumeError(decoded.takeError());continue;}
-            std::string target;bool pure=true;
-            for (const auto &instruction:*decoded) {
-              StringRef opcode=decoder.opcodes->getName(instruction.inst.getOpcode());
-              if ((opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW") && !instruction.hasRelocation) continue;
-              if (opcode!="CALL64pcrel32" || instruction.inst.getFlags() || !target.empty() ||
-                  instruction.branch || !selection.count(instruction.externalFunction)) {pure=false;break;}
-              target=instruction.externalFunction;
-            }
-            if (pure) item.abiTarget=std::move(target);
+            auto discover=[&](Expected<std::vector<FunctionInstruction>> decoded) {
+              if (!decoded) {consumeError(decoded.takeError());return;}
+              std::string target;bool pure=true;uint64_t callOffset=0,callEnd=0;
+              for (const auto &instruction:*decoded) {
+                StringRef opcode=decoder.opcodes->getName(instruction.inst.getOpcode());
+                if ((opcode=="NOOP" || opcode=="NOOPL" || opcode=="NOOPW") && !instruction.hasRelocation) continue;
+                if (opcode!="CALL64pcrel32" || instruction.inst.getFlags() || !target.empty() ||
+                    instruction.branch || !selection.count(instruction.externalFunction)) {pure=false;break;}
+                target=instruction.externalFunction;
+                callOffset=instruction.offset;callEnd=instruction.offset+instruction.size;
+              }
+              // ABI discovery may observe a configured CALL protected by the
+              // register-preserving UA handler. Its fixup must skip only the
+              // padding after that CALL. No caller is rebound across metadata;
+              // the normal lifter still owns its effects and recovery.
+              for (const auto &record:*records) {
+                if (record.kind==".altinstructions") continue;
+                pure&=record.kind=="__ex_table" && record.data==3 &&
+                    record.original.section==section && record.original.offset==callOffset &&
+                    record.replacement.section==section && record.replacement.offset>=callEnd &&
+                    record.replacement.offset<=section.getSize();
+              }
+              if (pure && !target.empty()) item.abiTargets.insert(std::move(target));
+            };
+            // A replaced CALL still establishes its assembly entry's ABI.
+            // It supplies no permission to execute inactive bytes or to drop
+            // the alternative at its caller. Also inspect configured CALLs
+            // introduced by replacement of an original non-CALL instruction.
+            discover(decodeFunctionRange(object,{section,0},section.getSize(),0,
+                {section,0},section.getSize(),decoder));
+            discover(decodeConfiguredExtent(object,{section,0},section.getSize(),decoder,*records,&features));
           }
           // Metadata/replacement sections supply prototype evidence only.
           // Rebinding retains every original CALL effect by requiring a
           // lone CALL and no ancillary allocated section.
-          item.singleCall=!item.abiTarget.empty() && records->empty() && !ancillary &&
+          item.singleCall=!item.abiTargets.empty() && records->empty() && !ancillary &&
               instructions.size()==1 &&
               opcodes->getName(instructions.front().getOpcode())=="CALL64pcrel32";
         }
       }
       for (auto &name:item.targets) calls[name].push_back(call);
-      if (!item.abiTarget.empty()) abiCalls[call]=item.abiTarget;
+      if (!item.abiTargets.empty()) abiCalls[call]=item.abiTargets;
       if (item.singleCall) singleCalls.insert(call);
     }
   }
@@ -179,7 +198,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     return a->getInteger("closures_blocked").value_or(0)>b->getInteger("closures_blocked").value_or(0);
   });
   auto memoryPrototypes=memoryLibcallPrototypes(module,selection);
-  AssemblyCallIndex index(module,selection);
+  AssemblyCallIndex index(module,selection,features);
   SourceDirectionFlags directions(image && nativeSymbols?
       nativeDirectionSummaries(module,selection,*image,*nativeSymbols,features):std::set<std::string>{},&features);
   struct Binding {
@@ -202,7 +221,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     for (auto *call:index.calls[name]) {
       FunctionRegisterABI observed;
       auto eligible=index.abiCalls.find(call);
-      if (eligible==index.abiCalls.end() || eligible->second!=name || !inlineABI(*call,observed)) {++binding.unresolved;continue;}
+      if (eligible==index.abiCalls.end() || !eligible->second.count(name) || !inlineABI(*call,observed)) {++binding.unresolved;continue;}
       observed.directionFlagClear=directions.clearBefore(*call);
       auto *assembly=cast<InlineAsm>(call->getCalledOperand());
       if (!binding.function) {
@@ -218,9 +237,9 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
         continue;
       }
       if (!binding.created) binding.abi.directionFlagClear&=observed.directionFlagClear;
+      if (observed.directionFlagClear) binding.clearCallers.insert(call);
       if (index.singleCalls.count(call)) {
         binding.calls.push_back(call);
-        if (observed.directionFlagClear) binding.clearCallers.insert(call);
       }
       else ++binding.unresolved;
     }
@@ -236,7 +255,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       for (auto *call:index.calls[name]) {
         FunctionRegisterABI observed;
         auto eligible=index.abiCalls.find(call);
-        compatible&=eligible!=index.abiCalls.end() && eligible->second==name && inlineABI(*call,observed) &&
+        compatible&=eligible!=index.abiCalls.end() && eligible->second.count(name) && inlineABI(*call,observed) &&
             call->getFunctionType()==binding.function->getFunctionType() && observed.inputs==binding.abi.inputs;
         ++owners[call->getFunction()->getName().str()];
       }

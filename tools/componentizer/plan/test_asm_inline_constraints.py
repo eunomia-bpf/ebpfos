@@ -1696,10 +1696,15 @@ call void asm sideeffect "testq %rax,%rax; jz 1f; nop; 1: nop", "~{flags}"()
         lifted,_=self.lower(local)
         self.assertNotIn('rep movsb',lifted)
         for text in ('jmp outside_fragment', 'retq',
-                     'jmp 1f; std; 1: nop',
+                     'jmp 1f; nop; 1: std',
                      '1: nop; .pushsection __ex_table,\\22aM\\22,@progbits,12\\0A.long 1b-.,1b-.,20\\0A.popsection'):
             retained,_=self.lower(local.replace('testq %rax,%rax; jz 1f; nop; 1: nop',text))
             self.assertIn('rep movsb',retained)
+        # The configured CFG proves an unreachable DF write has no effect.
+        for text in ('jmp 1f; std; 1: nop', 'jmp 1f; ud2; 1: nop'):
+            lifted,_=self.lower(local.replace('testq %rax,%rax; jz 1f; nop; 1: nop',text))
+            self.assertNotIn('rep movsb',lifted)
+            self.assertIn('load volatile i8',lifted)
 
     def test_string_memory_uses_source_direction_and_volatile_accesses(self):
         for width,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):

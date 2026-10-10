@@ -136,21 +136,17 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
   return instructions;
 }
 
-// Both relocatable symbols and linked-image extents use Linux's section records.
-inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
+// Decode the configured bytes once for body translation and call-ABI discovery.
+// Exception edges are attached separately; this routine does not authorize
+// ignoring an allocated metadata section when replacing an inline call.
+inline Expected<std::vector<FunctionInstruction>> decodeConfiguredExtent(
     const object::ObjectFile &object,SectionLocation start,uint64_t length,
-    ObjectDecoder &decoder,const MachineFeatures *features=nullptr,
-    bool sharedRecovery=true) {
+    ObjectDecoder &decoder,ArrayRef<LinuxSectionRecord> records,
+    const MachineFeatures *features=nullptr) {
   if (!isa<object::ELF64LEObjectFile>(object) || object.getArch()!=Triple::x86_64)
     return createStringError(inconvertibleErrorCode(),"whole-function decoder requires x86-64 ELF");
   if (!length) return createStringError(inconvertibleErrorCode(),"missing function extent");
-  auto records=readLinuxSections(object);if (!records) return records.takeError();
-  for (const auto &record:*records) {
-    if (record.original.section!=start.section || record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
-    if (record.kind=="__jump_table")
-      return createStringError(inconvertibleErrorCode(),"jump-label site requires mutable typed key binding");
-  }
-  auto patches=selectAlternatives(*records,start.section,start.offset,length,features);
+  auto patches=selectAlternatives(records,start.section,start.offset,length,features);
   if (!patches) return patches.takeError();
   std::vector<FunctionInstruction> instructions;
   auto append=[&](SectionLocation physical,uint64_t span,uint64_t logical)->Error {
@@ -177,6 +173,18 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
   if (auto error=append({start.section,start.offset+cursor},length-cursor,cursor)) return std::move(error);
   if (instructions.empty()) return createStringError(inconvertibleErrorCode(),"empty function extent");
   instructions.back().rangeEnd=true;
+  return instructions;
+}
+
+// Both relocatable symbols and linked-image extents use Linux's section records.
+inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
+    const object::ObjectFile &object,SectionLocation start,uint64_t length,
+    ObjectDecoder &decoder,const MachineFeatures *features=nullptr,
+    bool sharedRecovery=true) {
+  auto records=readLinuxSections(object);if (!records) return records.takeError();
+  auto configured=decodeConfiguredExtent(object,start,length,decoder,*records,features);
+  if (!configured) return configured.takeError();
+  auto instructions=std::move(*configured);
   struct RecoveryRange {SectionLocation start;uint64_t size,logical;};
   std::vector<RecoveryRange> recoveryRanges;
   auto locate=[&](SectionLocation target)->std::optional<uint64_t> {
@@ -187,6 +195,33 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
           target.offset-range.start.offset<range.size)
         return range.logical+target.offset-range.start.offset;
     return {};
+  };
+  auto reachable=[&]() {
+    std::map<uint64_t,unsigned> positions;
+    for (unsigned i=0;i<instructions.size();++i) positions[instructions[i].offset]=i;
+    std::set<uint64_t> seen;SmallVector<uint64_t,32> work{0};
+    while (!work.empty()) {
+      uint64_t pc=work.pop_back_val();
+      if (!seen.insert(pc).second) continue;
+      auto position=positions.find(pc);if (position==positions.end()) continue;
+      unsigned i=position->second;const auto &item=instructions[i];
+      const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
+      if (item.branch) work.push_back(*item.branch);
+      else if (item.controlTarget)
+        if (auto target=locate(*item.controlTarget)) work.push_back(*target);
+      if (item.recovery) work.push_back(*item.recovery);
+      // Include fault successors before validating their handler. Otherwise
+      // a handler reachable only through a fault could be discarded as dead.
+      for (const auto &record:*records) {
+        if (record.kind!="__ex_table") continue;
+        auto site=locate(record.original);
+        if (site && *site==pc)
+          if (auto target=locate(record.replacement)) work.push_back(*target);
+      }
+      if (!desc.isReturn() && !desc.isUnconditionalBranch() && !item.rangeEnd &&
+          i+1<instructions.size()) work.push_back(instructions[i+1].offset);
+    }
+    return seen;
   };
   auto importRecovery=[&](SectionLocation target)->Expected<uint64_t> {
     if (auto logical=locate(target)) return *logical;
@@ -205,7 +240,10 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       if (!selected || span<selected->size) selected=RecoveryRange{{**section,offset},span,0};
     }
     if (!selected) return createStringError(inconvertibleErrorCode(),"out-of-line recovery has no sized executable symbol");
-    auto decoded=decodeObjectExtent(object,selected->start,selected->size,decoder,features,false);
+    // Keep all configured bytes until the enclosing CFG has attached every
+    // edge. Several fault sites may enter different offsets of this symbol.
+    // Pruning from its first entry would lose code for a later recovery edge.
+    auto decoded=decodeConfiguredExtent(object,selected->start,selected->size,decoder,*records,features);
     if (!decoded) return decoded.takeError();
     selected->logical=instructions.back().offset+instructions.back().size+1;
     for (auto &item:*decoded) {
@@ -217,65 +255,85 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     instructions.insert(instructions.end(),decoded->begin(),decoded->end());
     return selected->logical+target.offset-selected->start.offset;
   };
-  for (const auto &record:*records) {
-    if (record.kind!="__ex_table" || record.original.section!=start.section ||
-        record.original.offset<start.offset || record.original.offset>=start.offset+length) continue;
-    uint64_t offset=record.original.offset-start.offset;
-    auto instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
-    StringRef opcode=instruction==instructions.end()?StringRef():
-        decoder.opcodes->getName(instruction->inst.getOpcode());
-    bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&
-        (record.data==3 || record.data==14);
-    bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
-        record.data==1 && record.replacement.section==record.original.section &&
-        record.replacement.offset==record.original.offset+instruction->size;
-    // The default handler changes only IP; its fixup remains decoded code.
-    // Safe MSR types pack the error register in bits 8..11. Linux writes
-    // -EIO to it on fault; only safe RDMSR also zeros full AX/DX.
-    // Flags/immediates and execution-stack outputs need separate semantics.
-    bool recoverableMsr=(opcode=="RDMSR" || opcode=="WRMSR") && !instruction->inst.getFlags() &&
-        (record.data==1 || ((record.data&255)==(opcode=="RDMSR"?11:10) &&
-        !(record.data&0xfffff000U) && ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5));
-    bool scalarStore=false,scalarLoad=false;
-    for (unsigned width:{8U,16U,32U,64U}) {
-      if (opcode=="MOV"+std::to_string(width)+"mr" &&
-          (instruction->inst.getFlags()==0 ||
-           (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
+  // Imported recovery code may branch back into an initially dead part of
+  // the original extent. Revisit records after each import until every
+  // reachable fault site has its original edge and register transfer.
+  std::set<unsigned> processed;
+  bool progress;
+  do {
+    progress=false;
+    for (unsigned recordIndex=0;recordIndex<records->size();++recordIndex) {
+      const auto &record=(*records)[recordIndex];
+      if (record.kind!="__ex_table") continue;
+      if (processed.count(recordIndex)) continue;
+      auto site=locate(record.original);if (!site) continue;
+      uint64_t offset=*site;
+      if (!reachable().count(offset)) continue;
+      processed.insert(recordIndex);progress=true;
+      auto instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
+      StringRef opcode=instruction==instructions.end()?StringRef():
+          decoder.opcodes->getName(instruction->inst.getOpcode());
+      bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&
+          (record.data==3 || record.data==14);
+      bool protectedPrefetch=opcode=="PREFETCHT0" && !instruction->inst.getFlags() &&
+          record.data==1 && record.replacement.section==record.original.section &&
+          record.replacement.offset==record.original.offset+instruction->size;
+      // The default handler changes only IP; its fixup remains decoded code.
+      // Safe MSR types pack the error register in bits 8..11. Linux writes
+      // -EIO to it on fault; only safe RDMSR also zeros full AX/DX.
+      // Flags/immediates and execution-stack outputs need separate semantics.
+      bool recoverableMsr=(opcode=="RDMSR" || opcode=="WRMSR") && !instruction->inst.getFlags() &&
+          (record.data==1 || ((record.data&255)==(opcode=="RDMSR"?11:10) &&
+          !(record.data&0xfffff000U) && ((record.data>>8)&15)!=4 && ((record.data>>8)&15)!=5));
+      bool scalarStore=false,scalarLoad=false;
+      for (unsigned width:{8U,16U,32U,64U}) {
+        if (opcode=="MOV"+std::to_string(width)+"mr" &&
+            (instruction->inst.getFlags()==0 ||
+             (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
+            (record.data==1 || record.data==3)) scalarStore=true;
+        if (opcode=="MOV"+std::to_string(width)+"rm" &&
+            (instruction->inst.getFlags()==0 ||
+             (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
+            record.data==3) scalarLoad=true;
+      }
+      if (streamingStoreWidth(opcode) && instruction->inst.getFlags()==0 &&
           (record.data==1 || record.data==3)) scalarStore=true;
-      if (opcode=="MOV"+std::to_string(width)+"rm" &&
-          (instruction->inst.getFlags()==0 ||
-           (width==16 && instruction->inst.getFlags()==decoder.operandSizePrefix)) &&
-          record.data==3) scalarLoad=true;
+      auto load=faultLoadOpcode(opcode);
+      if (load.memoryBits && record.data==3 &&
+          (!instruction->inst.getFlags() || (load.registerBits==16 &&
+           instruction->inst.getFlags()==decoder.operandSizePrefix))) scalarLoad=true;
+      // MOV/prefetch handlers preserve registers and flags; safe RDMSR has
+      // the explicit register transfer above. All other faulting
+      // opcodes and handler data retain their explicit requirements.
+      if (instruction==instructions.end() || instruction->recovery ||
+          (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !recoverableMsr))
+        return createStringError(inconvertibleErrorCode(),
+            "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
+            (unsigned long long)offset,record.data,
+            cantFail(record.replacement.section.getName()).str().c_str(),
+            (unsigned long long)record.replacement.offset);
+      // Appending the shared code can invalidate the vector iterator.
+      auto recovery=importRecovery(record.replacement);
+      if (!recovery) return recovery.takeError();
+      instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
+      instruction->recovery=*recovery;
+      instruction->exceptionData=record.data;
     }
-    if (streamingStoreWidth(opcode) && instruction->inst.getFlags()==0 &&
-        (record.data==1 || record.data==3)) scalarStore=true;
-    auto load=faultLoadOpcode(opcode);
-    if (load.memoryBits && record.data==3 &&
-        (!instruction->inst.getFlags() || (load.registerBits==16 &&
-         instruction->inst.getFlags()==decoder.operandSizePrefix))) scalarLoad=true;
-    // MOV/prefetch handlers preserve registers and flags; safe RDMSR has
-    // the explicit register transfer above. All other faulting
-    // opcodes and handler data retain their explicit requirements.
-    if (instruction==instructions.end() || instruction->recovery ||
-        (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !recoverableMsr))
-      return createStringError(inconvertibleErrorCode(),
-          "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
-          (unsigned long long)offset,record.data,
-          cantFail(record.replacement.section.getName()).str().c_str(),
-          (unsigned long long)record.replacement.offset);
-    // Appending the shared code can invalidate the vector iterator.
-    auto recovery=importRecovery(record.replacement);
-    if (!recovery) return recovery.takeError();
-    instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
-    instruction->recovery=*recovery;
-    instruction->exceptionData=record.data;
-  }
+  } while (progress);
   for (auto &item:instructions) if (item.controlTarget)
     if (auto target=locate(*item.controlTarget)) {
       // Internal branches in replacement bytes already use their logical
       // mapping. Resolve only transfers that were outside the source extent.
       if (!item.branch) {item.branch=*target;item.externalFunction.clear();item.externalFunctionDefined=false;}
     }
+  auto live=reachable();
+  for (const auto &record:*records) {
+    if (record.kind!="__jump_table") continue;
+    auto site=locate(record.original);
+    if (site && live.count(*site))
+      return createStringError(inconvertibleErrorCode(),"jump-label site requires mutable typed key binding");
+  }
+  llvm::erase_if(instructions,[&](const auto &item) {return !live.count(item.offset);});
   return instructions;
 }
 

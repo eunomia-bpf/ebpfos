@@ -82,6 +82,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
     if (name=="__inline_mc_exit_0") exitsBegin=cantFail(candidate.getAddress());
   }
   if (!symbol) return fail("MC function extent missing");
+  uint64_t bodySize=object::ELFSymbolRef(*symbol).getSize();
   if (branch && !exitsBegin) return fail("MC successor extent missing");
   if (exitsBegin) *exitsBegin-=cantFail(symbol->getAddress());
   auto decoded=decodeObjectFunction(object,*symbol,decoder,features);
@@ -97,7 +98,10 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
         writesStack|=reg && reg->index==4;
       }
     }
-    if (opcode=="RET64" && (branch?item.offset>=*exitsBegin:&item==&decoded->back())) continue;
+    // Only our appended return ends an inline helper. CFG pruning can leave
+    // a source RET as the last decoded instruction; that RET exits the
+    // original caller and must retain its execution-context requirement.
+    if (opcode=="RET64" && (branch?item.offset>=*exitsBegin:item.offset+item.size==bodySize)) continue;
     if (opcode=="MOVSB" || opcode=="MOVSW" || opcode=="MOVSL" || opcode=="MOVSQ" ||
         opcode=="STOSB" || opcode=="STOSW" || opcode=="STOSL" || opcode=="STOSQ") {
       if (!assembly->hasSideEffects() || !directionFlagClear)
