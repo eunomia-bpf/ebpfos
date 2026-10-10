@@ -340,6 +340,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Measurement
 
+- [RCU entry was mistaken for an entirely RCU-mode open](lessons/rcu-entry-versus-completed-pathwalk.md) — A path operation can enter from RCU-walk, legitimize its borrowed path in place and finish without a full restart.
+- [The resource comparison charged observation work to only one client](lessons/resource-window-included-observer-work.md) — A resource delta includes everything performed between its snapshots.
 - [Broad trace markers overstated concurrent target resolution](lessons/trace-window-wider-than-kernel-operation.md) — An event between userspace markers can occur before the kernel update begins, and an entry probe can observe a lookup that later fails.
 - [Individually valid reads admitted an impossible combined history](lessons/locally-valid-reads-without-global-history.md) — Checking each concurrent read against some overlapping publication is weaker than checking that all reads and updates fit one legal sequential history.
 - [A transaction emitter could label a direct control as policy work](lessons/transaction-emitter-lost-control-stream-role.md) — A shared transaction helper can execute the correct operations but emit the wrong role when it assumes every call belongs to the policy-view stream.
@@ -534,6 +536,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [Passing application tests left a container behind](lessons/successful-tests-with-incomplete-cleanup.md) — A test suite’s application assertions can pass while its process or container cleanup is incomplete.
 - [Cached compiler bytes lost their executable mode](lessons/cached-output-lost-executable-mode.md) — Identical restored driver bytes were unusable until build-cache reuse restored executable permissions.
 - [A zero-byte cached output interrupted a whole-image replay](lessons/damaged-generated-cache-output.md) — Retained invalid bytes triggered producer recomputation; interrupted replay time remained explicitly incomplete.
 - [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.

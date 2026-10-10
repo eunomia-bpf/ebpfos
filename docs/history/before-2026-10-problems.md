@@ -100,6 +100,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [A benchmark oracle contained an unnamed test placeholder](../lessons/placeholder-test-name-oracle.md) — Unnamed expected marker and actual Maven failure remain unresolved historically.
 - **07-02:** [Tests inside a container required another container service](../lessons/nested-test-service-dependencies.md) — Docker-socket test dependency remains unclosed in the historical row.
 - **07-02:** [Fixing the Dockerfile path would have broken its build context](../lessons/dockerfile-path-versus-build-context.md) — Dockerfile selection repaired while retaining repository build inputs.
+- **07-02:** [Passing application tests left a container behind](../lessons/successful-tests-with-incomplete-cleanup.md) — Recorded container removed; upstream cleanup cause remains undiagnosed.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
@@ -189,6 +190,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-30:** [A language package changed the English PDF section labels](../lessons/language-package-changed-english-section-labels.md) — Unnecessary language package removed; rendering confirmed in the historical review.
 - **07-30:** [Individually valid reads admitted an impossible combined history](../lessons/locally-valid-reads-without-global-history.md) — Bounded checker repaired; complete compiled switching remains open.
 - **07-30:** [A cgroup-wide clear coupled supposedly independent registry tests](../lessons/clear-scope-coupled-independent-tests.md) — Independent registries repaired the reviewed test isolation defect.
+- **07-30:** [RCU entry was mistaken for an entirely RCU-mode open](../lessons/rcu-entry-versus-completed-pathwalk.md) — Whole-operation RCU claim corrected to entry and in-place legitimization.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
@@ -213,6 +215,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-01:** [The filesystem check searched a header-shaped string in data rows](../lessons/findmnt-header-versus-data-column.md) — Host parser corrected against captured data; failed preflight preserved.
 - **08-01:** [Different diagnostic wording could reject equal source outcomes](../lessons/prose-detail-versus-semantic-outcome.md) — Pre-formal comparator wording repaired; actual source values remain required.
 - **08-01:** [A transaction emitter could label a direct control as policy work](../lessons/transaction-emitter-lost-control-stream-role.md) — Stream role made explicit; closed resource-invalid run received no performance credit.
+- **08-01:** [The resource comparison charged observation work to only one client](../lessons/resource-window-included-observer-work.md) — Measurement windows repaired; full portal quantitative result remained invalid.
 - **08-02:** [A missing preload library did not identify the plugin doing translation](../lessons/dmtcp-internal-plugin-activation.md) — Fixed in the recorded scope.
 - **08-02:** [DMTCP private state could not use the host-shared result filesystem](../lessons/dmtcp-shared-result-mapping.md) — Fixed in the recorded scope.
 - **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.
