@@ -1,34 +1,22 @@
 # Callee visibility and inlining
 
-**Question.** Does seeing a real callee before optimization remove the
-call-boundary spills measured in the live-value prototype, while retaining
-the call? How much more does ordinary LLVM inlining recover?
+**Prototype; zero image-function admission credit.** Six programs in one-vCPU
+KVM, `-cpu host`; canonical `/workspaces/canonical/20261006-2d3e88d9f/image.bzImage`,
+Linux 7.1.8 from `2d3e88d9f`; Clang/LLVM 18.1.3, BPF v3, `-O2`.
+Reuse [live-value arithmetic](../call-live-values/work.bpf.c) with four/sixteen
+volatile inputs; callee writes an observable field and returns `i ^ 1`;
+all inputs contribute after return.
 
-**Setup.** Six small source programs, one real KVM guest, one vCPU,
-`-cpu host`, canonical stock Linux image
-`/workspaces/canonical/20261006-2d3e88d9f/image.bzImage` (source `2d3e88d9f`,
-guest reports 7.1.8). Clang/LLVM 18.1.3, BPF v3, `-O2`. Reuse the
-[live-value fixture](../call-live-values/work.bpf.c) with four and sixteen
-volatile inputs. The callee writes an observable field and returns `i ^ 1`;
-all inputs contribute to unsigned arithmetic after the return.
+Compare opaque declaration/real callee linked after caller optimization;
+visible body marked `noinline`; visible body with ordinary inlining allowed.
+Same frontend pipeline; no optimizer after linking. Remarks confirm calls/
+inlining. No manual effect annotations, bytecode changes or verifier changes.
+Rotate groups/variants across 101 rounds of 1,024 iterations. Subtract unattached
+`getpid` from task hardware cycles (user/kernel included, hypervisor excluded);
+pair comparisons within rounds. All 606 sums/final writes match the native
+arithmetic oracle; stock verifier admits every program.
 
-For each input count: an opaque declaration with the real callee linked after
-caller optimization; the same callee body visible at O2 but marked `noinline`;
-and the visible body with ordinary O2 inlining allowed. All callers use the
-same frontend optimization pipeline and no later optimizer after linking.
-Compiler remarks confirm the retained calls and ordinary inlining. No hand
-effect annotations, bytecode changes or verifier changes are used.
-
-The C++ harness rotates groups and variants over 101 rounds of 1,024 iterations,
-subtracting an unattached `getpid` baseline from task hardware CPU-cycle counts
-(user/kernel included, hypervisor excluded). Comparisons are paired within each
-round. All 606 timed sums and final field writes matched the native arithmetic
-oracle. The stock verifier admitted every program. Exact loaded JIT bytes and
-lengths, optimized IR and LLVM stack metadata are retained.
-
-**Result (2026-10-10).**
-
-| Live inputs | Callee | Cycles per iteration | BPF stack bytes | Spill stores/loads | JIT bytes |
+| Live inputs | Callee | Cycles/iteration | BPF stack bytes | Spill stores/loads | JIT bytes |
 |---|---|---:|---:|---:|---:|
 | 4 | Opaque | 14.924 | 16 | 2/2 | 222 |
 | 4 | Visible, call retained | 14.795 | 16 | 2/2 | 222 |
@@ -37,30 +25,27 @@ lengths, optimized IR and LLVM stack metadata are retained.
 | 16 | Visible, call retained | 41.053 | 120 | 15/15 | 477 |
 | 16 | Inlined | 31.104 | 0 | 0/0 | 290 |
 
-The opaque and visible callers have identical emitted BPF bytes before
-relocation, despite stronger inferred function attributes in the visible IR.
-Paired visibility savings were +0.034 and −0.039 cycles; their middle-half
-ranges straddle zero. Inlining saved **7.777 and 10.058 cycles** per iteration
-(middle halves 7.146–8.268 and 9.409–10.772). Both sixteen-input call variants
-used the stock private stack; inlining removed its spill storage and pointer
-save around calls.
+Opaque/visible callers emit identical BPF bytes before relocation despite
+stronger inferred visible-body attributes. Paired visibility savings:
++0.034/−0.039 cycles; middle halves straddle zero. Inlining saves 7.777/10.058
+cycles (middle halves 7.146–8.268 / 9.409–10.772). Both sixteen-input call
+variants use stock private stack; inlining removes spills/private-pointer saves.
 
-**What it teaches.** Body visibility and removal of a call boundary are
-different optimizations. Here, keeping the call kept the return dependency,
-preserved-register allocation and spills. Inlining removed those constraints
-and changed scheduling. This volatile, effectful fixture does not establish
-that visibility never benefits retained calls, a price per spill, or whole
-kernel performance. Frequency, scheduling and final code addresses remain
-host controlled; retained-call timing differences do not establish a gain.
+Visibility and removing a call boundary are separate optimizations. Retained
+calls keep return dependencies, preserved-register allocation and spills here;
+inlining changes constraints/scheduling. This volatile effectful fixture proves
+neither that visibility never helps retained calls nor a price per spill or
+kernel performance. Host controls frequency/scheduling/final code addresses;
+retained-call timing differences establish no gain.
 
-**Raw path.** `results/proto-callee-visibility-20261010/`: compressed commands,
-inlining remarks, optimized IR, BPF stack sizes/object/disassembly, exact JIT
-bytes/disassembly, KVM serial/output, 606 samples and result JSON (about 1.8 MiB).
-The canonical image and library are read in place; no canonical IR/BTF is used.
+**Open:** effects of outlining cold error paths on verifier work/hot-path storage.
 
-```sh
-python3 experiments/proto/callee-visibility/run.py --out results/proto-callee-visibility-NEW
-```
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Prototype visibility/inlining control | 0 image functions | All 606 sums/final writes match native oracle |
 
-Next question: how does outlining a cold error path change stock verifier
-proof work and the hot path's registers and stack?
+[Raw commands, remarks, IR/stack/BPF/JIT diagnostics, KVM logs and samples](../../../results/proto-callee-visibility-20261010/)
+(about 1.8 MiB). Image/library read in place; canonical IR/BTF unused.
+[Full record and command](../../../docs/history/2026-10-10-proto-callee-visibility-rounds.md).
+[Call-boundary lesson](../../../docs/lessons/px2-visible-callee-call-boundary.md).
+[Preservation audit](../../../results/docs-cleanup-callee-visibility-20261010.tar.gz).

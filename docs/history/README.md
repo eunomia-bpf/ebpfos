@@ -31,6 +31,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Bootstrap loader stages prototype | [Record](2026-10-10-proto-bootstrap-loader-stages-rounds.md) |
 | Exclusive wait flags prototype | [Record](2026-10-10-proto-exclusive-wait-flags-rounds.md) |
 | Periodic timer count prototype | [Record](2026-10-10-proto-periodic-timer-count-rounds.md) |
+| Callee visibility prototype | [Record](2026-10-10-proto-callee-visibility-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
