@@ -92,3 +92,9 @@ host regression diagnostics,tests_passed,85,tests,evidence-control.json.gz
 host archive metadata control,before_missing_fields,3,observations,evidence-control.json.gz
 host archive metadata control,after_missing_fields,0,observations,evidence-control.json.gz
 host archive metadata control,after_equal_extracts,True,observations,evidence-control.json.gz
+completed single-plugin comparison,changed_plugin,loop-counts.so,artifact,single-pass-timing.json.gz
+completed single-plugin comparison,elapsed,2442.687394711189,seconds,single-pass-timing.json.gz
+single-plugin phase,compilation,682.6321880118921,seconds,single-pass-timing.json.gz
+single-plugin phase,load_preparation,382.23589328769594,seconds,single-pass-timing.json.gz
+single-plugin phase,stock_verdicts,825.0062390118837,seconds,single-pass-timing.json.gz
+single-plugin phase,audit,107.92881550919265,seconds,single-pass-timing.json.gz

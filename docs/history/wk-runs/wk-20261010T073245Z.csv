@@ -1,0 +1,90 @@
+scope,metric,value,unit,raw_source
+original functions,denominator,20965,functions,summary.json.gz
+original functions,measured,20965,functions,summary.json.gz
+original functions,compiled,13885,functions,summary.json.gz
+original functions,own_body_admitted,2856,functions,summary.json.gz
+original functions,closure_complete,2650,functions,summary.json.gz
+auxiliary functions,measured,355,functions,summary.json.gz
+auxiliary functions,compiled,226,functions,summary.json.gz
+auxiliary functions,admitted,11,functions,summary.json.gz
+delta versus results/wk-20261010T035509Z,compiled,10,functions,summary.json.gz
+delta versus results/wk-20261010T035509Z,admitted,16,functions,summary.json.gz
+delta versus results/wk-20261010T035509Z,closure_complete,11,functions,summary.json.gz
+normalized cause,dependency not compiled,9338,functions,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,3711,functions,summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,functions,summary.json.gz
+normalized cause,assembly: opcode=TRAP; instruction or operand lowering required,252,functions,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,219,functions,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,185,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',176,functions,summary.json.gz
+normalized cause,no_diagnostic_store,147,functions,summary.json.gz
+normalized cause,dependency binding unresolved,134,functions,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',115,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,106,functions,summary.json.gz
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,93,functions,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,91,functions,summary.json.gz
+normalized cause,assembly: opcode=STAC; instruction or operand lowering required,89,functions,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,83,functions,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",70,functions,summary.json.gz
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",68,functions,summary.json.gz
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,67,functions,summary.json.gz
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,64,functions,summary.json.gz
+normalized cause,assembly: opcode=OR8mi; instruction or operand lowering required,61,functions,summary.json.gz
+blocking callee (overlapping sets),sized_strscpy,8937,functions,summary.json.gz
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,8922,functions,summary.json.gz
+blocking callee (overlapping sets),copy_from_kernel_nofault,8922,functions,summary.json.gz
+blocking callee (overlapping sets),_prb_read_valid,8919,functions,summary.json.gz
+blocking callee (overlapping sets),__mod_zone_page_state,8918,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get_with_offset,8917,functions,summary.json.gz
+blocking callee (overlapping sets),mod_node_page_state,8915,functions,summary.json.gz
+blocking callee (overlapping sets),strncpy_from_user,8913,functions,summary.json.gz
+blocking callee (overlapping sets),cpu_util,8912,functions,summary.json.gz
+blocking callee (overlapping sets),ktime_get,8912,functions,summary.json.gz
+cache operation,build/bounds.so_reused,1,operations,summary.json.gz
+cache operation,build/sections.so_reused,1,operations,summary.json.gz
+cache operation,build/arg-packets.so_executed,1,operations,summary.json.gz
+cache operation,build/cttz.so_reused,1,operations,summary.json.gz
+cache operation,build/memory.so_reused,1,operations,summary.json.gz
+cache operation,build/returns.so_reused,1,operations,summary.json.gz
+cache operation,build/induction.so_reused,1,operations,summary.json.gz
+cache operation,build/abi.so_reused,1,operations,summary.json.gz
+cache operation,build/subprograms.so_reused,1,operations,summary.json.gz
+cache operation,build/loop-counts.so_executed,1,operations,summary.json.gz
+cache operation,build/fences.so_reused,1,operations,summary.json.gz
+cache operation,build/types.so_executed,1,operations,summary.json.gz
+cache operation,build/kop-bindings.so_executed,1,operations,summary.json.gz
+cache operation,build/assembly.so_executed,1,operations,summary.json.gz
+cache operation,build/clamp.so_reused,1,operations,summary.json.gz
+cache operation,build/bindings.so_executed,1,operations,summary.json.gz
+cache operation,build/scaled.so_reused,1,operations,summary.json.gz
+cache operation,build/identities.so_reused,1,operations,summary.json.gz
+cache operation,build/offsets.so_reused,1,operations,summary.json.gz
+cache operation,build/wide-integers.so_reused,1,operations,summary.json.gz
+cache operation,build/roundtrips.so_reused,1,operations,summary.json.gz
+cache operation,build/rounded.so_reused,1,operations,summary.json.gz
+cache operation,build/tables.so_executed,1,operations,summary.json.gz
+cache operation,build/scalar-switches.so_executed,1,operations,summary.json.gz
+cache operation,build/asm-files.so_executed,1,operations,summary.json.gz
+cache operation,build/units_executed,1,operations,summary.json.gz
+cache operation,build/loader_reused,1,operations,summary.json.gz
+cache operation,build/driver_executed,1,operations,summary.json.gz
+cache operation,build/linker_reused,1,operations,summary.json.gz
+cache operation,image/assembly_executed,1,operations,summary.json.gz
+cache operation,image/bindings_executed,1,operations,summary.json.gz
+cache operation,image/prepare_executed,1,operations,summary.json.gz
+cache operation,function_result_executed,21320,operations,summary.json.gz
+cache operation,lower/idioms_executed,22554,operations,summary.json.gz
+cache operation,lower/assembly_executed,22554,operations,summary.json.gz
+cache operation,lower/optimize_executed,22554,operations,summary.json.gz
+cache operation,lower/types_executed,22554,operations,summary.json.gz
+cache operation,lower/assembly-requirements_executed,20263,operations,summary.json.gz
+cache operation,lower/codegen_executed,15576,operations,summary.json.gz
+cache operation,extraction_executed,1,operations,summary.json.gz
+cache operation,link/driver_executed,14103,operations,summary.json.gz
+cache operation,link/codegen_executed,12869,operations,summary.json.gz
+cache operation,link/source_executed,1234,operations,summary.json.gz
+cache operation,link/driver_reused,8,operations,summary.json.gz
+cache operation,link/codegen_reused,8,operations,summary.json.gz
+cache operation,stock_load_reused,9912,operations,summary.json.gz
+cache operation,stock_load_executed,4125,operations,summary.json.gz
+before report/audit,elapsed,10474.703421480954,seconds,summary.json.gz
