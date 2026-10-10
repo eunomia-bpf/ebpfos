@@ -38,6 +38,12 @@ Selecting operations from the current task's creation label would be cheap but a
 
 [Design Per-process kernels and Safety](../design.md) separates future-object selection from live shared type/object invariants. The prototype's [object-bound implementation](../../experiments/proto/sleeping-pipe-views/probe.c) retains native references and operations; it creates no compiled migration or retirement rule. [AGENTS.md](../../AGENTS.md) owns evidence scope.
 
+## Observer-reference recurrence, 2026-10-10
+
+The [pipe-growth restoration report](../../experiments/proto/pipe-growth-restore/analysis.md) retains a timed-out guest with no case rows under `results/px1-pipe-growth-restore-20261010b/`. Source inspection found that BEGIN retained a writer `fget`, while userspace drained until EOF before FINISH could release it. Closing the userspace writer could not end that file lifetime. The corrected `c` attempt joins the worker and releases the observer's writer reference in GROWN, before draining; all 36 cases then finish. The failed console does not trace the blocked instruction, so the ownership-cycle diagnosis remains source-derived.
+
+Keeping the reference protects snapshot access but changes the EOF condition being observed. Releasing it before the worker joins risks invalid access; retaining only the reader after joining keeps snapshot storage live without retaining a write endpoint. This is an observer repair at no measured compiled-call cost, preserving native Linux's ordinary file-release protocol. Audit the observer's own references alongside application aliases, rather than treating instrumentation as lifetime-neutral. [Exact attempts and key data](../../experiments/proto/pipe-growth-restore/analysis.md#two-diagnostic-failures-and-repairs).
+
 ## Notice it early
 
 Observe a registered waiter and sleeping task before changing creation selection. Keep old/new layout patterns distinct, inherit the endpoint into the opposite creation view, and hold one writer alias while testing for premature EOF. Join the reader and check final endpoint/object release before cleanup; samples and the imposed observation interval are not universal lifetime or latency bounds.
