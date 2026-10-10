@@ -10,6 +10,8 @@ The native-route era supplies specific negative controls: [78f18d0b](https://git
 
 The [2026-07-28 paired-semantics repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-agent-workspace-rq3-oracle-accounting-repair.md) found related tests that did not prove equivalent operations/outcomes. The repaired runners shared 37 specific semantic contracts, matched O_CREAT|O_EXCL behavior and compared all nineteen lower/visible fields. Direct lower-path checks moved after policy detach so hidden deleted.txt was not mistaken for lower mutation. Development attempts also exposed a bad slurped-jq expression and a duplicated final row; the report’s preflight14 is a scoped modified-kernel observation.
 
+The [June 30 filesystem reproduction](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-30-filesystem-workload-reproduction-report.md) already found AgentFS syscall checks failing in both native Linux and `agentfs run`: the same two of 22 permission checks failed, so they could not identify an AgentFS-specific gap. The [July 1 official extension](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-01-official-workload-reproduction-extension.md) retained that boundary while distinguishing genuinely executed negative pjdfstest results from setup failures. Raw: `results/reproduction/2026-07-01-official-workloads/agentfs-cli-linux-syscalls.log` and `agentfs-cli-test-run-syscalls.log`. Agreement on a shared failure neither establishes conformance nor isolates the candidate mechanism.
+
 ## Root cause
 
 Inference: setup success, parseable output or mutual equality was sometimes insufficient to establish the intended oracle’s behavior. The cited repairs are distinct failures, not one assumed root cause.

@@ -6,6 +6,8 @@ A package name or successful configure step does not establish that old workload
 
 The complete 2026-06-30 [filesystem reproduction report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-30-filesystem-workload-reproduction-report.md) records original IndexFS failing after missing thrift and header repairs: its boost::shared_ptr API disagreed with modern Thrift std::shared_ptr constructors. A newer reimplementation built only indexfs-common, not the original standalone workload. TableFS required -no-pie plus _GLIBCXX_USE_CXX11_ABI=0 for bundled LevelDB. DeltaFS needed MPI compiler wrappers and then a matching runtime library path after mixing /usr/local libmpi with system libmpi_cxx caused symbol lookup failure. Raw build/runtime logs are under `results/reproduction/2026-06-30-fs-workload-repro/`. IndexFS remained blocked and multi-rank DeltaFS was incomplete.
 
+The [July 1 IndexFS extension](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-01-indexfs-workload-extension.md) additionally found a modern compiler rejecting `std::getline(...) == NULL`, while a subdirectory server build lacked its IPC library dependency. Nine already built non-RPC tests passed, and direct POSIX mdtest file/directory runs passed; none closed the original RPC/server workload. Raw: `results/reproduction/2026-07-01-official-workloads/indexfs-partial-unit-tests.log` and `indexfs-workload-extension/summary.json`. The [July 2 AgentCgroup rerun](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-02-agentcgroup-workload-reproduction.md) supplies a plotting API example: the latest Matplotlib rejected `Axes.boxplot(labels=...)`; an explicit `<3.10` pin selected 3.9.4 and let characterization complete. Raw: `results/reproduction/2026-07-02-official-workloads/agentcgroup/characterization-fast.log`. Dependency compatibility repairs must keep independently passing and still blocked stages visible.
+
 ## Root cause
 
 The selected packages changed interface generations or mixed independently installed library sets. The report distinguishes the systemic Thrift port from a missing-header fix.
@@ -16,7 +18,7 @@ A compatible historical toolchain reduces source changes but costs maintenance a
 
 ## Decision and rule location
 
-The report retained compatibility flags and limited each reproduction claim; original IndexFS was not credited. [Design P4/Measurement](../design.md) and [AGENTS.md real identities and raw failures](../../AGENTS.md) own this scope. These retired workload dependencies are not blockers for the current compiler.
+The report retained compatibility flags and limited each reproduction claim; the original full IndexFS RPC workload was not credited. [Design P4/Measurement](../design.md) and [AGENTS.md real identities and raw failures](../../AGENTS.md) own this scope. These retired workload dependencies are not blockers for the current compiler.
 
 ## Notice it early
 

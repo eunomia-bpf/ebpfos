@@ -32,6 +32,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [A long retained mount path overflowed an old filesystem buffer](../lessons/fixed-mount-path-buffer.md) — Short-path workaround passed; original long-path defect unresolved in the retired workload.
 - **06-30:** [The observer opened a database still owned by the mounted writer](../lessons/sqlite-mounted-writer-observation.md) — Post-unmount database inspection repaired the final-state smoke.
 - **06-30:** [A default package cache was not writable by the experiment user](../lessons/default-cache-permissions.md) — Repaired with task-local cache; no workload verdict from setup failure.
+- **06-30:** [An adapter or fixture failure was not an application result](../lessons/workload-oracle-boundaries.md) — Fixed in the recorded scope.
 - **07-01:** [A BTF forward declaration did not provide the needed kernel feature](../lessons/btf-forward-declaration-without-kernel-feature.md) — External memcg target unavailable on recorded kernel; not a current product dependency.
 - **07-01:** [The conformance harness expected a different FUSE mount source](../lessons/fuse-mount-source-name-mismatch.md) — Adapter reached tests; adapted filesystem conformance remained negative.
 - **07-01:** [A bare image name looked unavailable until its namespace was found](../lessons/image-tag-without-registry-namespace.md) — Correct namespace resolved public images; initial errors retained.
@@ -59,7 +60,6 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [An unused post-destroy lookup had disabled the baseline’s normal cache](../lessons/sandboxfs-baseline-cache-ttl.md) — Fixed in the recorded scope.
 - **07-28:** [Source inventories did not establish exclusive ownership](../lessons/source-census-authority.md) — Recorded inventory errors repaired; complete source ownership inference remains **open**.
 - **07-28:** [Relative artifact paths changed meaning inside workload children](../lessons/workload-artifact-path-bases.md) — Fixed in the recorded scope.
-- **07-28:** [An adapter or fixture failure was not an application result](../lessons/workload-oracle-boundaries.md) — Fixed in the recorded scope.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
