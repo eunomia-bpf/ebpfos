@@ -717,6 +717,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 - [Rebuilding mutable outputs overwrote their hardlinked snapshots](lessons/hardlinked-output-snapshots.md) — Shared inodes did not preserve independent control artifacts.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
 - [Missing inline sites were mistaken for multi-instruction-only forms](lessons/assembly-form-coverage-set-direction.md) — A reverse set difference does not explain why a source form is absent.
+- [Unexpanded assembly macros disappeared from the instruction inventory](lessons/assembly-textual-scan-macro-omissions.md) — Pasted mnemonics and whole-template macros were omitted before row totals could see them.
 - [Path filtering counted foreign architecture and GPU assembly as x86](lessons/assembly-inventory-architecture-scope.md) — Architecture scope must follow actual paths and configured source selection.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [A booted diagnostic guest had no serial console](lessons/guest-serial-console-configuration.md) — Check the actual diagnostic image’s serial console before classifying missing output.
