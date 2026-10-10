@@ -7,15 +7,15 @@
 #include "llvm/BinaryFormat/Dwarf.h"
 
 namespace asm_lifter {
-// Scalar dword storage models overlapping XMM/YMM/ZMM registers. Legacy SSE
-// writes preserve upper lanes; VEX/EVEX writes zero them. No LLVM vector
+// Scalar qwords hold pairs of dwords in overlapping XMM/YMM/ZMM registers.
+// Legacy SSE writes preserve upper lanes; VEX/EVEX writes zero them. No LLVM vector
 // operation is needed by the BPF backend. Unbound lanes are frozen unknowns
 // and participate in the function emitter's ordinary live-state rejection.
 class VectorState {
   IRBuilder<> &builder;
   Function &function;
   ObjectDecoder &decoder;
-  std::array<std::array<AllocaInst *,16>,32> slots{};
+  std::array<std::array<AllocaInst *,8>,32> slots{};
   AllocaInst *sha256Packet=nullptr;
   AllocaInst *shuffleData=nullptr,*shuffleMask=nullptr,*shuffleOutput=nullptr;
   struct AlignmentRequest { WeakTrackingVH access,address; Align required; };
@@ -33,23 +33,26 @@ class VectorState {
     auto *&result=slots[index][lane];
     if (!result) {
       IRBuilder<> entry(&function.getEntryBlock(),function.getEntryBlock().begin());
-      result=entry.CreateAlloca(entry.getInt32Ty());
-      entry.CreateStore(entry.CreateFreeze(PoisonValue::get(entry.getInt32Ty()),"unbound.vector."+Twine(index)+"."+Twine(lane)),result);
+      result=entry.CreateAlloca(entry.getInt64Ty());
+      entry.CreateStore(entry.CreateFreeze(PoisonValue::get(entry.getInt64Ty()),"unbound.vector."+Twine(index)+"."+Twine(lane)),result);
     }
     return result;
   }
   SmallVector<Value *,16> read(unsigned number) {
     auto r=reg(number);SmallVector<Value *,16> result;
     if (!r) return result;
-    for (unsigned i=0;i<r->lanes;++i)
-      result.push_back(builder.CreateLoad(builder.getInt32Ty(),slot(r->index,i)));
+    for (unsigned i=0;i<r->lanes;i+=2) {
+      Value *words=builder.CreateLoad(builder.getInt64Ty(),slot(r->index,i/2));
+      result.push_back(builder.CreateTrunc(words,builder.getInt32Ty()));
+      result.push_back(builder.CreateTrunc(builder.CreateLShr(words,32),builder.getInt32Ty()));
+    }
     return result;
   }
   bool write(unsigned number,ArrayRef<Value *> values,bool zeroUpper) {
     auto r=reg(number);if (!r || r->lanes!=values.size()) return false;
-    for (unsigned i=0;i<values.size();++i) builder.CreateStore(values[i],slot(r->index,i));
-    if (zeroUpper) for (unsigned i=values.size();i<16;++i)
-      builder.CreateStore(builder.getInt32(0),slot(r->index,i));
+    for (unsigned i=0;i<values.size();i+=2) builder.CreateStore(pair(values,i),slot(r->index,i/2));
+    if (zeroUpper) for (unsigned i=values.size()/2;i<8;++i)
+      builder.CreateStore(builder.getInt64(0),slot(r->index,i));
     return true;
   }
   SmallVector<Value *,16> load(Value *address,unsigned count,Align alignment=Align(1)) {
@@ -176,8 +179,8 @@ public:
   void clobberCABI() {
     // SysV C gives no preserved SIMD registers. Initialize every lane at
     // this program point, including lanes first accessed after the call.
-    for (unsigned r=0;r<32;++r) for (unsigned i=0;i<16;++i)
-      builder.CreateStore(builder.CreateFreeze(PoisonValue::get(builder.getInt32Ty()),
+    for (unsigned r=0;r<32;++r) for (unsigned i=0;i<8;++i)
+      builder.CreateStore(builder.CreateFreeze(PoisonValue::get(builder.getInt64Ty()),
           "unbound.call.vector"),slot(r,i));
   }
   // Return 0 for another opcode, 1 for emitted, -1 for a malformed operand.
@@ -191,8 +194,8 @@ public:
     };
     if (opcode=="VZEROUPPER") {
       if (inst.getNumOperands()) return fail();
-      for (unsigned r=0;r<16;++r) for (unsigned i=4;i<16;++i)
-        builder.CreateStore(builder.getInt32(0),slot(r,i));
+      for (unsigned r=0;r<16;++r) for (unsigned i=2;i<8;++i)
+        builder.CreateStore(builder.getInt64(0),slot(r,i));
       return 1;
     }
     if (opcode=="VMOVDQArr" || opcode=="VMOVDQArr_REV" ||

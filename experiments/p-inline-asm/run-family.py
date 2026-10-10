@@ -580,7 +580,7 @@ try:
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='avx2':
         summary=json.loads((out/'summary.json').read_text())
-        summary['observables']='YMM words/bytes, 128-bit lane boundaries, mask zeroing, consecutive shuffles with destination/data/mask aliases and shared private scratch, half selection, saturated shifts, VEX upper-lane zeroing, unaligned source operands, RORX results and preserved flags, overlapping vector stores at byte displacement 4, output guards, and sequential counted private-frame fills'
+        summary['observables']='YMM words/bytes, 128-bit lane boundaries, mask zeroing, ten loop-carried shuffles with destination/data/mask aliases and shared private scratch, half selection, saturated shifts, VEX upper-lane zeroing, unaligned source operands, RORX results and preserved flags, overlapping vector stores at byte displacement 4, output guards, and sequential counted private-frame fills'
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='indexed-frames':
         summary=json.loads((out/'summary.json').read_text())

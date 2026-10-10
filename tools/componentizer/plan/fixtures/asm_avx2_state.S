@@ -117,16 +117,13 @@ avx2_shuffle:
   * earlier results. Exercise destination/mask and destination/data aliases. */
  vpshufb %ymm2,%ymm0,%ymm2
  vmovdqu %ymm2,448(%rdx)
+ /* Keep SIMD state live across a back edge as well as the branch joins
+  * above. The driver's scalar oracle applies these same ten shuffles. */
+ movl $10,%r9d
+.Lshuffle_round:
  vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
- vpshufb %ymm1,%ymm2,%ymm2
+ decl %r9d
+ jnz .Lshuffle_round
  vmovdqu %ymm2,480(%rdx)
  vzeroupper
  retq

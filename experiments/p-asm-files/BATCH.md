@@ -7,6 +7,22 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| SIMD register state stores adjacent dwords in one i64 SSA slot; MC computations remain dword operations | **0 scoped admissions; 1 newly compiled:** `blake2s_compress_avx512`, 2,236 instructions, 456-byte frame; next: nullable-pointer arithmetic (V). Other four compiled vector bodies retained; SHA RORX still exceeds stack | **1,024 matching KVM pairs**, loop-carried AVX2 shuffles, branch joins, aliases, upper-lane clearing, flags and guards; canonical stock family admission (197,450 processed instructions). Three host vector controls pass |
+
+[Packed-state CSV](vector-phis-20261010.csv) cites
+[`results/p-vector-phis-20261010.tar.gz`](../../results/p-vector-phis-20261010.tar.gz)
+(expanded `results/p-vector-phis-20261010/`). LLVM 18.1.3; same-input all-120
+MC comparison remains **29 definitions / 47 aliases / 44 unavailable**, 79
+inline bindings, none lost. Only the six lifted vector originals use scoped
+WK `110731` stages and canonical stock KVM; no original execution.
+BLAKE AVX512 spill slots fall 78→57; RORX rises 64→66 and remains blocked.
+Four previously compiled bodies grow by 4–70 instructions; their load failures
+are unchanged. Native family runs on canonical `2d3e88d9f`, BPF separately on
+retained `070ca0e24`; limits unchanged. No completed WK admission loss;
+WK's next full run supplies image-level admission/closure attribution.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
 | Restore retained assembled objects for the MC batch; C++ compares their instruction extents against the original ELF, streamed from its archive | **0 scoped admissions; 10 newly lifted, 8 newly compiled.** All-120 **19/47/54 → 29/47/44**, none lost. Next: two stack overflows, three nullable-pointer rejects, one unknown pointer prototype, four missing bindings | **1,024 matching KVM pairs** for scalar/vector table loads after deleting the original `.o`; canonical stock family admission (117 processed instructions); original-image/mismatched-byte/missing-archive host control passes |
 
 [Assembly-input CSV](assembly-inputs-20261010.csv) cites
