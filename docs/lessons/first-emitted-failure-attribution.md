@@ -18,21 +18,13 @@ diagnostic-order controls. No code-generation batch was rerun for these counts.
 
 The 2026-10-04–05 [V whole status](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/STATUS.md) reclassified eight, then nine scalar failures from source type-loss to compiler-generated arena-allocation origins using the rejected register's actual trace. Merely finding an arena call was insufficient: `proc_self_get_link` remained a data-map origin. The [field-recovery record](https://github.com/eunomia-bpf/ebpfos/blob/8bcda900/experiments/v-verifier/TYPE-FIELD-RECOVERY.md) also retained six missing attachment-BTF causes before a generic load-cleanup message, with three parser regressions. [Call-type records](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-CALL-TYPES.md) preserve the cause preceding generic invalid-caller-argument summaries. Raw: `results/v-type-lowering-20261004.tar.gz`, `results/v-type-flow-20261005.tar.gz`, and the call-type report's raw paths. These are diagnostic corrections, not new admissions. Inference: category/summary matching displaced the causal instruction or preceding specific diagnostic; origin and first-site parsing are needed before assigning compiler work.
 
-On 2026-10-10 the first site in `__memcpy_flushcache` began with a supported MOV64 load, so its diagnostic said `MOV64rm`. A scoped C++ lowering probe found the actual refusal later in the same site: ordinary `MOVNTI_64mr`/`MOVNTImr` had no emitter rule, although protected stores already lowered. The generic ordinary-store rule compiles the original to 172 BPF instructions; its KVM load then stops at an unrelated missing `boot_cpu_data` binding. The representative family's old rule similarly reported its leading TEST64 opcode. [Report/CSV](../../experiments/p-asm-files/BATCH.md), raw `results/p-ntstores-20261010.tar.gz` (`pattern-failures.log`, `family-before.log`, `scoped-results.json`). The first source site is the ranking unit; its first MC opcode need not be the unsupported instruction. Inspect the full decoded sequence before assigning an opcode fix. The first host assertion also confused encoded BPF KOperation assembly with unlowered x86 assembly; final controls test the source opcode and operation metadata separately. Eight MC controls and 1,024 separate native/BPF KVM pairs pass, with stock null/bounds rejections; no original admission gain or concurrent-ordering proof.
-
-The follow-up compiler repair retains the failed lifting attempt's MC opcode,
-flags and reason on the residual source site, without running a second lifter
-to diagnose it. A configured 22-function check changes 35 of 53 explanations;
-six name a later opcode (CALL, CLWB or MOVNTI). Whole-function entry/SSA/frame
-proofs have no single refused instruction, so their diagnostic must not name
-the last emitted RET. After removing only this diagnostic metadata, the old
-and new IR are byte-identical; a successful arithmetic/flag BPF object is also
-identical. Thirty-three MC controls and fifty report tests pass. All 120 real
-assembly entries still give 34 definitions, 47 aliases and 39 unavailable,
-plus one call-context definition, with no lost definitions. [Report/CSV](../../experiments/p-asm-files/BATCH.md),
-raw `results/p-mc-refusals-20261010.tar.gz`. These are host diagnostics, not
-new stock admissions or executions; precise exception/CPU/storage requirements
-retain their existing classification.
+The separate [MC refusal attribution lesson](mc-refusal-versus-template-entry-opcode.md)
+records a different granularity: the first source site can begin with a
+supported opcode and fail later, while a whole-function proof failure has no
+single refused instruction. Its diagnostic-only repair retains actual opcode,
+prefix and reason without claiming new admission. The
+[streaming-store lesson](non-temporal-store-lowering-preserves-ordering.md)
+owns the distinct MOVNTI semantics and image-binding experiment.
 
 ## Root cause
 
