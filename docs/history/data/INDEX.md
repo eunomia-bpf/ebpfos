@@ -1727,26 +1727,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-inline-register-merges-kvm-20261008.tar.gz | 4,096 | 2026-10-08 | P: p-inline-register-merges-kvm-20261008 | [analysis](p-inline-register-merges-kvm-20261008.tar.gz.md) | [CSV](p-inline-register-merges-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-inline-stack-population-final-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-stack-population-final-kvm-20261008 | [analysis](p-inline-stack-population-final-kvm-20261008.tar.gz.md) | [CSV](p-inline-stack-population-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-inline-stack-population-kvm-20261008.tar.gz | 4,096 | 2026-10-08 | P: p-inline-stack-population-kvm-20261008 | [analysis](p-inline-stack-population-kvm-20261008.tar.gz.md) | [CSV](p-inline-stack-population-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-inline-string-mc-20261008.tar.gz | 1,781,760 | 2026-10-08 | P: p-inline-string-mc-20261008 |  |  | retained archive |
-| p-inline-string-mc-complete-kvm-20261008.tar.gz | 118,784 | 2026-10-08 | P: p-inline-string-mc-complete-kvm-20261008 |  |  | retained archive |
-| p-inline-string-mc-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-string-mc-kvm-20261008 |  |  | retained archive |
-| p-local-arithmetic-20261008.tar.gz | 4,493,312 | 2026-10-08 | P: p-local-arithmetic-20261008 |  |  | retained archive |
-| p-local-arithmetic-final-kvm-20261008.tar.gz | 155,648 | 2026-10-08 | P: p-local-arithmetic-final-kvm-20261008 |  |  | retained archive |
-| p-local-arithmetic-global-kvm-20261008.tar.gz | 167,936 | 2026-10-08 | P: p-local-arithmetic-global-kvm-20261008 |  |  | retained archive |
-| p-local-arithmetic-kvm-20261008.tar.gz | 155,648 | 2026-10-08 | P: p-local-arithmetic-kvm-20261008 |  |  | retained archive |
-| p-local-arithmetic-packed-kvm-20261008.tar.gz | 73,728 | 2026-10-08 | P: p-local-arithmetic-packed-kvm-20261008 |  |  | retained archive |
-| p-local-exchanges-20261008.tar.gz | 7,147,520 | 2026-10-08 | P: p-local-exchanges-20261008 |  |  | retained archive |
-| p-local-exchanges-kvm-20261008.tar.gz | 155,648 | 2026-10-08 | P: p-local-exchanges-kvm-20261008 |  |  | retained archive |
-| p-local-exchanges-missing-descriptor-20261008.tar.gz | 4,096 | 2026-10-08 | P: p-local-exchanges-missing-descriptor-20261008 |  |  | retained archive |
-| p-mc-core-diagnostics-20261008.tar.gz | 1,654,784 | 2026-10-08 | P: p-mc-core-diagnostics-20261008 |  |  | retained archive |
-| p-memory-compare-20261008.tar.gz | 335,872 | 2026-10-08 | P: p-memory-compare-20261008 |  |  | retained archive |
-| p-memory-compare-all-20261008.tar.gz | 135,168 | 2026-10-08 | P: p-memory-compare-all-20261008 |  |  | retained archive |
-| p-memory-compare-kvm-20261008.tar.gz | 176,128 | 2026-10-08 | P: p-memory-compare-kvm-20261008 |  |  | retained archive |
-| p-memory-compare-kvm-variable-address-20261008.tar.gz | 73,728 | 2026-10-08 | P: p-memory-compare-kvm-variable-address-20261008 |  |  | retained archive |
-| p-memory-prototypes-all-20261008.tar.gz | 135,168 | 2026-10-08 | P: p-memory-prototypes-all-20261008 |  |  | retained archive |
-| p-memory-prototypes-kvm-20261008.tar.gz | 3,219,456 | 2026-10-08 | P: p-memory-prototypes-kvm-20261008 |  |  | retained archive |
-| p-memory-prototypes-wk-20261008.tar.gz | 684,032 | 2026-10-08 | P: p-memory-prototypes-wk-20261008 |  |  | retained archive |
-| p-memory-prototypes-wk-baseline-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-memory-prototypes-wk-baseline-20261008 |  |  | retained archive |
+| p-inline-string-mc-20261008.tar.gz | 1,781,760 | 2026-10-08 | P: p-inline-string-mc-20261008 | [analysis](p-inline-string-mc-20261008.tar.gz.md) | [CSV](p-inline-string-mc-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-string-mc-complete-kvm-20261008.tar.gz | 118,784 | 2026-10-08 | P: p-inline-string-mc-complete-kvm-20261008 | [analysis](p-inline-string-mc-complete-kvm-20261008.tar.gz.md) | [CSV](p-inline-string-mc-complete-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-string-mc-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-string-mc-kvm-20261008 | [analysis](p-inline-string-mc-kvm-20261008.tar.gz.md) | [CSV](p-inline-string-mc-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-local-arithmetic-20261008.tar.gz | 4,493,312 | 2026-10-08 | P: p-local-arithmetic-20261008 | [analysis](p-local-arithmetic-20261008.tar.gz.md) | [CSV](p-local-arithmetic-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-local-arithmetic-final-kvm-20261008.tar.gz | 155,648 | 2026-10-08 | P: p-local-arithmetic-final-kvm-20261008 | [analysis](p-local-arithmetic-final-kvm-20261008.tar.gz.md) | [CSV](p-local-arithmetic-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-local-arithmetic-global-kvm-20261008.tar.gz | 167,936 | 2026-10-08 | P: p-local-arithmetic-global-kvm-20261008 | [analysis](p-local-arithmetic-global-kvm-20261008.tar.gz.md) | [CSV](p-local-arithmetic-global-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-local-arithmetic-kvm-20261008.tar.gz | 155,648 | 2026-10-08 | P: p-local-arithmetic-kvm-20261008 | [analysis](p-local-arithmetic-kvm-20261008.tar.gz.md) | [CSV](p-local-arithmetic-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-local-arithmetic-packed-kvm-20261008.tar.gz | 73,728 | 2026-10-08 | P: p-local-arithmetic-packed-kvm-20261008 | [analysis](p-local-arithmetic-packed-kvm-20261008.tar.gz.md) | [CSV](p-local-arithmetic-packed-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-local-exchanges-20261008.tar.gz | 7,147,520 | 2026-10-08 | P: p-local-exchanges-20261008 | [analysis](p-local-exchanges-20261008.tar.gz.md) | [CSV](p-local-exchanges-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-local-exchanges-kvm-20261008.tar.gz | 155,648 | 2026-10-08 | P: p-local-exchanges-kvm-20261008 | [analysis](p-local-exchanges-kvm-20261008.tar.gz.md) | [CSV](p-local-exchanges-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-local-exchanges-missing-descriptor-20261008.tar.gz | 4,096 | 2026-10-08 | P: p-local-exchanges-missing-descriptor-20261008 | [analysis](p-local-exchanges-missing-descriptor-20261008.tar.gz.md) | [CSV](p-local-exchanges-missing-descriptor-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-mc-core-diagnostics-20261008.tar.gz | 1,654,784 | 2026-10-08 | P: p-mc-core-diagnostics-20261008 | [analysis](p-mc-core-diagnostics-20261008.tar.gz.md) | [CSV](p-mc-core-diagnostics-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-memory-compare-20261008.tar.gz | 335,872 | 2026-10-08 | P: p-memory-compare-20261008 | [analysis](p-memory-compare-20261008.tar.gz.md) | [CSV](p-memory-compare-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-compare-all-20261008.tar.gz | 135,168 | 2026-10-08 | P: p-memory-compare-all-20261008 | [analysis](p-memory-compare-all-20261008.tar.gz.md) | [CSV](p-memory-compare-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-compare-kvm-20261008.tar.gz | 176,128 | 2026-10-08 | P: p-memory-compare-kvm-20261008 | [analysis](p-memory-compare-kvm-20261008.tar.gz.md) | [CSV](p-memory-compare-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-compare-kvm-variable-address-20261008.tar.gz | 73,728 | 2026-10-08 | P: p-memory-compare-kvm-variable-address-20261008 | [analysis](p-memory-compare-kvm-variable-address-20261008.tar.gz.md) | [CSV](p-memory-compare-kvm-variable-address-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-prototypes-all-20261008.tar.gz | 135,168 | 2026-10-08 | P: p-memory-prototypes-all-20261008 | [analysis](p-memory-prototypes-all-20261008.tar.gz.md) | [CSV](p-memory-prototypes-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-prototypes-kvm-20261008.tar.gz | 3,219,456 | 2026-10-08 | P: p-memory-prototypes-kvm-20261008 | [analysis](p-memory-prototypes-kvm-20261008.tar.gz.md) | [CSV](p-memory-prototypes-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-prototypes-wk-20261008.tar.gz | 684,032 | 2026-10-08 | P: p-memory-prototypes-wk-20261008 | [analysis](p-memory-prototypes-wk-20261008.tar.gz.md) | [CSV](p-memory-prototypes-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-memory-prototypes-wk-baseline-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-memory-prototypes-wk-baseline-20261008 | [analysis](p-memory-prototypes-wk-baseline-20261008.tar.gz.md) | [CSV](p-memory-prototypes-wk-baseline-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-memory-prototypes-work-20261008.tar.gz | 258,048 | 2026-10-08 | P: p-memory-prototypes-work-20261008 |  |  | retained archive |
 | p-proof-df-20261008.tar.gz | 4,882,432 | 2026-10-08 | P: p-proof-df-20261008 |  |  | retained archive |
 | p-proof-df-final-kvm-20261008.tar.gz | 217,088 | 2026-10-08 | P: p-proof-df-final-kvm-20261008 |  |  | retained archive |
