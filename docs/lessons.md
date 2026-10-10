@@ -44,6 +44,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Native extension promises did not bound independent global inputs](lessons/scalar-entry-extension.md) — LLVM relied on zeroext callers while independent stock verification supplied an unconstrained scalar.
 - [The same UD2 assembly form represented warnings and terminal BUGs](lessons/warning-versus-terminal-traps.md) — Callsite exception metadata determined whether the trap could resume.
 - [Linked MC branches needed virtual instruction addresses](lessons/linked-mc-pcs.md) — Section-relative branch evaluation lost cross-section targets once object relocations were resolved.
+- [An inactive exception record made dead recovery code reachable](lessons/inert-exception-records.md) — A configured NOP or internal direct branch no longer had the original fault edge.
 
 
 ## Verification model
