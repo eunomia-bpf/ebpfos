@@ -298,7 +298,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-19:** [UART output did not establish the workload's exit result](../lessons/uart-output-versus-process-exit.md) — Host ordinary-exit decoding repaired; signal classification and actual compiled exit observation remain **open**.
 - **09-20:** [A return value did not identify the relocated callee](../lessons/return-value-versus-relocated-call-target.md) — Same-behavior old-callee ambiguity inferred; address-discriminating execution evidence remains historically **open**.
 - **09-20:** [A missing producer write looked like a pointer-verifier failure](../lessons/dropped-out-parameter-effects.md) — Producer diagnosis corrected; write prerequisites and real pointer callees retained in the old packer; faithful full producer closure remains **open**.
-- **09-20:** [Operator precedence made a register guard reject every normal opcode](../lessons/generated-guard-precedence.md) — Fixed in the recorded scope.
+- **09-20:** [Operator precedence made a register guard reject every normal opcode](../lessons/generated-guard-precedence.md) — Missing parentheses rejected valid R1 loads in a retired host verifier; local guard fixed, separate -21 and complete stock closure remain open.
 - **09-20:** [Placed code and fault lookup records outlived their retirement check](../lessons/jit-placement-concurrent-lifetime.md) — Fixed in the recorded scope.
 - **09-20:** [Moving JIT bytes missed the tail-call dependencies](../lessons/jit-tailcall-dependency-closure.md) — Fixed in the recorded scope.
 - **09-20:** [The first map was not the arena map](../lessons/map-role-versus-position.md) — Fixed in the recorded scope.
