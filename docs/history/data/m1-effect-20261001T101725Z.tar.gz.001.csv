@@ -1,0 +1,33 @@
+member,line_in_preview,record,key,value
+m1-effect-20261001T101725Z/provenance.txt,5,observation,text,cpus=4 ram_mib=1024
+m1-effect-20261001T101725Z/provenance.txt,5,field,cpus,4
+m1-effect-20261001T101725Z/provenance.txt,5,field,ram_mib,1024
+m1-effect-20261001T101725Z/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #21 SMP PREEMPT_DYNAMIC Thu Oct  1 10:15:19 UTC 2026"
+m1-effect-20261001T101725Z/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
+m1-effect-20261001T101725Z/guest.log,16,field,console,ttyS0
+m1-effect-20261001T101725Z/guest.log,16,field,panic,-1
+m1-effect-20261001T101725Z/guest.log,16,field,kunit.enable,0
+m1-effect-20261001T101725Z/guest.log,56,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+m1-effect-20261001T101725Z/guest.log,66,observation,text,[    0.002517] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+m1-effect-20261001T101725Z/guest.log,216,observation,text,[    0.697993] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+m1-effect-20261001T101725Z/guest.log,216,field,timestamp_bits,56
+m1-effect-20261001T101725Z/guest.log,216,field,max_order,18
+m1-effect-20261001T101725Z/guest.log,216,field,bucket_order,0
+m1-effect-20261001T101725Z/guest.log,246,observation,text,"[    0.742273] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m1-effect-20261001T101725Z/guest.log,308,observation,text,"[    0.829779]   ""trace_clock=local"""
+m1-effect-20261001T101725Z/guest.log,308,field,trace_clock,"local"""
+m1-effect-20261001T101725Z/guest.log,342,observation,text,POLICY_ACTIVATE_PASS
+m1-effect-20261001T101725Z/guest.log,350,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m1-effect-20261001T101725Z/guest.log,356,observation,text,PROGRAM fixed_root PASS fd=5
+m1-effect-20261001T101725Z/guest.log,356,field,fd,5
+m1-effect-20261001T101725Z/guest.log,358,observation,text,LOAD_RESULT 0
+m1-effect-20261001T101725Z/guest.log,360,observation,text,ARENA_RUN_1 rc=0 errno=0 retval=0
+m1-effect-20261001T101725Z/guest.log,360,field,rc,0
+m1-effect-20261001T101725Z/guest.log,360,field,errno,0
+m1-effect-20261001T101725Z/guest.log,360,field,retval,0
+m1-effect-20261001T101725Z/guest.log,362,observation,text,ARENA_RUN_2 rc=0 errno=0 retval=0
+m1-effect-20261001T101725Z/guest.log,362,field,rc,0
+m1-effect-20261001T101725Z/guest.log,362,field,errno,0
+m1-effect-20261001T101725Z/guest.log,362,field,retval,0
+m1-effect-20261001T101725Z/guest.log,368,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+m1-effect-20261001T101725Z/guest.log,368,field,status,0

@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+m1-native-20261001T091122Z/provenance.txt,1,observation,text,source_commit=b567e721c5f018f5812418d201c0b31a9c979234
+m1-native-20261001T091122Z/provenance.txt,1,field,source_commit,b567e721c5f018f5812418d201c0b31a9c979234
+m1-native-20261001T091122Z/provenance.txt,2,observation,text,kernel_commit=e5f1ed9f621adef60a1cfee8aa6654e94e735cab
+m1-native-20261001T091122Z/provenance.txt,2,field,kernel_commit,e5f1ed9f621adef60a1cfee8aa6654e94e735cab
+m1-native-20261001T091122Z/provenance.txt,5,observation,text,cpus=4 ram_mib=1024
+m1-native-20261001T091122Z/provenance.txt,5,field,cpus,4
+m1-native-20261001T091122Z/provenance.txt,5,field,ram_mib,1024
+m1-native-20261001T091122Z/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00118-g7cdde962e973-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 09:07:20 UTC 2026"
+m1-native-20261001T091122Z/guest.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
+m1-native-20261001T091122Z/guest.log,15,field,console,ttyS0
+m1-native-20261001T091122Z/guest.log,15,field,panic,-1
+m1-native-20261001T091122Z/guest.log,15,field,kunit.enable,0
+m1-native-20261001T091122Z/guest.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+m1-native-20261001T091122Z/guest.log,65,observation,text,[    0.002423] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
+m1-native-20261001T091122Z/guest.log,219,observation,text,[    0.877870] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
+m1-native-20261001T091122Z/guest.log,219,field,timestamp_bits,56
+m1-native-20261001T091122Z/guest.log,219,field,max_order,18
+m1-native-20261001T091122Z/guest.log,219,field,bucket_order,0
+m1-native-20261001T091122Z/guest.log,251,observation,text,"[    0.921648] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m1-native-20261001T091122Z/guest.log,307,observation,text,"[    1.007740]   ""trace_clock=local"""
+m1-native-20261001T091122Z/guest.log,307,field,trace_clock,"local"""
+m1-native-20261001T091122Z/guest.log,353,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
+m1-native-20261001T091122Z/guest.log,353,field,status,0

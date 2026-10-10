@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+z-spin-audit-20261001/strict.log,1,observation,text,LLVM ERROR: spin region has a sleeping call or unbalanced lock
+z-spin-audit-20261001/strict.log,4,observation,text,0.	Program arguments: opt -load-pass-plugin=/tmp/z-spin-pass.so -passes=z-spin-regions -disable-output results/z-file-flags-20261001/eventfd.ll
+z-spin-audit-20261001/strict.log,4,field,load-pass-plugin,/tmp/z-spin-pass.so
+z-spin-audit-20261001/strict.log,4,field,passes,z-spin-regions
+z-spin-audit-20261001/strict.log,14,observation,text,"#9 0x00007a401e8c151e (anonymous namespace)::SpinRegions::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) spin_pass.cpp:0:0"
+z-spin-audit-20261001/strict.log,15,observation,text,"#10 0x00007a401e8c07b4 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::SpinRegions, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) spin_pass.cpp:0:0"

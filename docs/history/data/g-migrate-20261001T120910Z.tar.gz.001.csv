@@ -1,0 +1,96 @@
+member,line_in_preview,record,key,value
+g-migrate-20261001T120910Z/qemu-exit-code.txt,1,observation,text,1
+g-migrate-20261001T120910Z/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00151-g3b78781ef84c-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #42 SMP PREEMPT_DYNAMIC Thu Oct  1 11:53:31 UTC 2026"
+g-migrate-20261001T120910Z/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
+g-migrate-20261001T120910Z/guest.log,16,field,console,ttyS0
+g-migrate-20261001T120910Z/guest.log,16,field,init,/init
+g-migrate-20261001T120910Z/guest.log,16,field,panic,-1
+g-migrate-20261001T120910Z/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+g-migrate-20261001T120910Z/guest.log,74,observation,text,[    0.002413] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
+g-migrate-20261001T120910Z/guest.log,254,observation,text,"[    1.371804]   ""trace_clock=local"""
+g-migrate-20261001T120910Z/guest.log,254,field,trace_clock,"local"""
+g-migrate-20261001T120910Z/guest.log,306,observation,text,[    1.754586] G_MIGRATE type=brd_device synthetic=1 pages=2 arena_bytes=96 origin=12288 root=12296 equal=1
+g-migrate-20261001T120910Z/guest.log,306,field,type,brd_device
+g-migrate-20261001T120910Z/guest.log,306,field,synthetic,1
+g-migrate-20261001T120910Z/guest.log,306,field,pages,2
+g-migrate-20261001T120910Z/guest.log,306,field,arena_bytes,96
+g-migrate-20261001T120910Z/guest.log,306,field,origin,12288
+g-migrate-20261001T120910Z/guest.log,306,field,root,12296
+g-migrate-20261001T120910Z/guest.log,306,field,equal,1
+g-migrate-20261001T120910Z/guest.log,310,observation,text,[    1.758661] G_MIGRATE type=eventfd_ctx arena_bytes=56 origin=4096 root=4104 foreign_handles=1 equal=1
+g-migrate-20261001T120910Z/guest.log,310,field,type,eventfd_ctx
+g-migrate-20261001T120910Z/guest.log,310,field,arena_bytes,56
+g-migrate-20261001T120910Z/guest.log,310,field,origin,4096
+g-migrate-20261001T120910Z/guest.log,310,field,root,4104
+g-migrate-20261001T120910Z/guest.log,310,field,foreign_handles,1
+g-migrate-20261001T120910Z/guest.log,310,field,equal,1
+g-migrate-20261001T120910Z/guest.log,312,observation,text,[    1.762213] G_MIGRATE type=pipe_inode_info arena_bytes=816 origin=8192 root=8200 foreign_handles=6 equal=1
+g-migrate-20261001T120910Z/guest.log,312,field,type,pipe_inode_info
+g-migrate-20261001T120910Z/guest.log,312,field,arena_bytes,816
+g-migrate-20261001T120910Z/guest.log,312,field,origin,8192
+g-migrate-20261001T120910Z/guest.log,312,field,root,8200
+g-migrate-20261001T120910Z/guest.log,312,field,foreign_handles,6
+g-migrate-20261001T120910Z/guest.log,312,field,equal,1
+g-migrate-20261001T120910Z/guest.log,314,observation,text,G_ORACLE_OK eventfd_count=12 pipe_bytes=13
+g-migrate-20261001T120910Z/guest.log,314,field,eventfd_count,12
+g-migrate-20261001T120910Z/guest.log,314,field,pipe_bytes,13
+g-migrate-20261001T120910Z/guest.log,320,observation,text,[    1.869798] G_MIGRATE type=eventfd_ctx arena_bytes=56 origin=4096 root=4104 foreign_handles=1 equal=1
+g-migrate-20261001T120910Z/guest.log,320,field,type,eventfd_ctx
+g-migrate-20261001T120910Z/guest.log,320,field,arena_bytes,56
+g-migrate-20261001T120910Z/guest.log,320,field,origin,4096
+g-migrate-20261001T120910Z/guest.log,320,field,root,4104
+g-migrate-20261001T120910Z/guest.log,320,field,foreign_handles,1
+g-migrate-20261001T120910Z/guest.log,320,field,equal,1
+g-migrate-20261001T120910Z/guest.log,322,observation,text,[    1.872617] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+g-migrate-20261001T120910Z/guest.log,322,field,type,eventfd_ctx
+g-migrate-20261001T120910Z/guest.log,322,field,arena_bytes,56
+g-migrate-20261001T120910Z/guest.log,322,field,error,-12
+g-migrate-20261001T120910Z/guest.log,322,field,allocations,1
+g-migrate-20261001T120910Z/guest.log,324,observation,text,G_QUIESCE eventfd blocked_reader=1 drained=1
+g-migrate-20261001T120910Z/guest.log,324,field,blocked_reader,1
+g-migrate-20261001T120910Z/guest.log,324,field,drained,1
+g-migrate-20261001T120910Z/guest.log,326,observation,text,G_ROLLBACK eventfd import_fault=EIO native_retained=1
+g-migrate-20261001T120910Z/guest.log,326,field,import_fault,EIO
+g-migrate-20261001T120910Z/guest.log,326,field,native_retained,1
+g-migrate-20261001T120910Z/guest.log,328,observation,text,G_WAKE eventfd count=1 lost=0
+g-migrate-20261001T120910Z/guest.log,328,field,count,1
+g-migrate-20261001T120910Z/guest.log,328,field,lost,0
+g-migrate-20261001T120910Z/guest.log,330,observation,text,[    1.989790] G_MIGRATE type=pipe_inode_info arena_bytes=816 origin=8192 root=8200 foreign_handles=21 equal=1
+g-migrate-20261001T120910Z/guest.log,330,field,type,pipe_inode_info
+g-migrate-20261001T120910Z/guest.log,330,field,arena_bytes,816
+g-migrate-20261001T120910Z/guest.log,330,field,origin,8192
+g-migrate-20261001T120910Z/guest.log,330,field,root,8200
+g-migrate-20261001T120910Z/guest.log,330,field,foreign_handles,21
+g-migrate-20261001T120910Z/guest.log,330,field,equal,1
+g-migrate-20261001T120910Z/guest.log,332,observation,text,[    1.992745] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+g-migrate-20261001T120910Z/guest.log,332,field,type,pipe_inode_info
+g-migrate-20261001T120910Z/guest.log,332,field,arena_bytes,816
+g-migrate-20261001T120910Z/guest.log,332,field,error,-12
+g-migrate-20261001T120910Z/guest.log,332,field,allocations,2
+g-migrate-20261001T120910Z/guest.log,334,observation,text,G_QUIESCE pipe blocked_writer=1 drained=1 buffered=65536
+g-migrate-20261001T120910Z/guest.log,334,field,blocked_writer,1
+g-migrate-20261001T120910Z/guest.log,334,field,drained,1
+g-migrate-20261001T120910Z/guest.log,334,field,buffered,65536
+g-migrate-20261001T120910Z/guest.log,336,observation,text,G_ROLLBACK pipe import_fault=EIO native_retained=1
+g-migrate-20261001T120910Z/guest.log,336,field,import_fault,EIO
+g-migrate-20261001T120910Z/guest.log,336,field,native_retained,1
+g-migrate-20261001T120910Z/guest.log,338,observation,text,G_WAKE pipe buffered=65536 writer_bytes=1 lost=0
+g-migrate-20261001T120910Z/guest.log,338,field,buffered,65536
+g-migrate-20261001T120910Z/guest.log,338,field,writer_bytes,1
+g-migrate-20261001T120910Z/guest.log,338,field,lost,0
+g-migrate-20261001T120910Z/guest.log,344,observation,text,G_ARENA_STAGE eventfd_root=4104 pipe_root=69640 eventfd_bytes=56 pipe_bytes=816
+g-migrate-20261001T120910Z/guest.log,344,field,eventfd_root,4104
+g-migrate-20261001T120910Z/guest.log,344,field,pipe_root,69640
+g-migrate-20261001T120910Z/guest.log,344,field,eventfd_bytes,56
+g-migrate-20261001T120910Z/guest.log,344,field,pipe_bytes,816
+g-migrate-20261001T120910Z/guest.log,346,observation,text,G_ARENA_PROBE retval=3765760256 expected=3765760256
+g-migrate-20261001T120910Z/guest.log,346,field,retval,3765760256
+g-migrate-20261001T120910Z/guest.log,346,field,expected,3765760256
+g-migrate-20261001T120910Z/guest.log,348,observation,text,G_PROVIDER_ABORT_PASS target=eventfd loader_rc=42 native_retained=1
+g-migrate-20261001T120910Z/guest.log,348,field,target,eventfd
+g-migrate-20261001T120910Z/guest.log,348,field,loader_rc,42
+g-migrate-20261001T120910Z/guest.log,348,field,native_retained,1
+g-migrate-20261001T120910Z/guest.log,350,observation,text,G_LIVE_ARENA_PASS native_retained=1
+g-migrate-20261001T120910Z/guest.log,350,field,native_retained,1
+g-migrate-20261001T120910Z/guest.log,356,observation,text,G_GUEST_EXIT status=0
+g-migrate-20261001T120910Z/guest.log,356,field,status,0
