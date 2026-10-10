@@ -1,0 +1,113 @@
+member,line_in_preview,record,key,value
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/console.log,349,observation,text,"[    1.348705] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/console.log,351,observation,text,[    1.383520] busybox (67) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s1234/difftest
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/verdict.txt,1,field,seed,1234
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/char-s1234/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s1234/difftest
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/console.log,349,observation,text,"[    1.391153] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/console.log,351,observation,text,[    1.410292] busybox (66) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/console.log,353,observation,text,[    1.424693] busybox (69) used greatest stack depth: 13808 bytes left
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS veth linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s1234/difftest
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/verdict.txt,1,field,seed,1234
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/veth-s1234/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s1234/difftest
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/console.log,348,observation,text,"[    1.768251] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/console.log,350,observation,text,[    1.789499] busybox (67) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/console.log,351,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS veth linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s99/difftest
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/verdict.txt,1,field,seed,99
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/veth-s99/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s99/difftest
+omp-package-differentials-48cdc978-20261005/veth-s1234.log,2,observation,text,DIFTTEST_KVM_PASS veth linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s1234/difftest
+omp-package-differentials-48cdc978-20261005/veth-s1234.log,2,field,seed,1234
+omp-package-differentials-48cdc978-20261005/veth-s1234.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/veth-s1234.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s1234/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s7.log,2,observation,text,DIFTTEST_KVM_PASS net linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s7/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s7.log,2,field,seed,7
+omp-package-differentials-48cdc978-20261005/dummy-s7.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/dummy-s7.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s7/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/console.log,348,observation,text,"[    1.438586] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/console.log,350,observation,text,[    1.453475] busybox (67) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/console.log,351,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS net linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s7/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/verdict.txt,1,field,seed,7
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/dummy-s7/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s7/difftest
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/console.log,349,observation,text,"[    1.278107] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/console.log,351,observation,text,[    1.295124] busybox (68) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/console.log,353,observation,text,[    1.306317] busybox (71) used greatest stack depth: 13840 bytes left
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s7/difftest
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/verdict.txt,1,field,seed,7
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/char-s7/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s7/difftest
+omp-package-differentials-48cdc978-20261005/veth-s7.log,2,observation,text,DIFTTEST_KVM_PASS veth linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s7/difftest
+omp-package-differentials-48cdc978-20261005/veth-s7.log,2,field,seed,7
+omp-package-differentials-48cdc978-20261005/veth-s7.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/veth-s7.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s7/difftest
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/console.log,349,observation,text,"[    1.347560] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/console.log,351,observation,text,[    1.368862] busybox (68) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/console.log,353,observation,text,[    1.377634] busybox (71) used greatest stack depth: 13840 bytes left
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS veth linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s7/difftest
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/verdict.txt,1,field,seed,7
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/veth-s7/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s7/difftest
+omp-package-differentials-48cdc978-20261005/char-s7.log,2,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=7 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s7/difftest
+omp-package-differentials-48cdc978-20261005/char-s7.log,2,field,seed,7
+omp-package-differentials-48cdc978-20261005/char-s7.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/char-s7.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s7/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s99.log,2,observation,text,DIFTTEST_KVM_PASS net linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s99/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s99.log,2,field,seed,99
+omp-package-differentials-48cdc978-20261005/dummy-s99.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/dummy-s99.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s99/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/console.log,349,observation,text,"[    1.372685] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/console.log,351,observation,text,[    1.386035] busybox (67) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS net linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s99/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/verdict.txt,1,field,seed,99
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/dummy-s99/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s99/difftest
+omp-package-differentials-48cdc978-20261005/char-s99.log,2,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s99/difftest
+omp-package-differentials-48cdc978-20261005/char-s99.log,2,field,seed,99
+omp-package-differentials-48cdc978-20261005/char-s99.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/char-s99.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s99/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s1234.log,2,observation,text,DIFTTEST_KVM_PASS net linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s1234.log,2,field,seed,1234
+omp-package-differentials-48cdc978-20261005/dummy-s1234.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/dummy-s1234.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest
+omp-package-differentials-48cdc978-20261005/char-s1234.log,2,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s1234/difftest
+omp-package-differentials-48cdc978-20261005/char-s1234.log,2,field,seed,1234
+omp-package-differentials-48cdc978-20261005/char-s1234.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/char-s1234.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s1234/difftest
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/console.log,349,observation,text,"[    1.417953] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/console.log,351,observation,text,[    1.428501] busybox (68) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/console.log,352,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/console.log,353,observation,text,[    1.444062] busybox (71) used greatest stack depth: 13840 bytes left
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS char linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s99/difftest
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/verdict.txt,1,field,seed,99
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/char-s99/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/char-s99/difftest
+omp-package-differentials-48cdc978-20261005/veth-s99.log,2,observation,text,DIFTTEST_KVM_PASS veth linux(host) vs component(guest): 0 divergences seed=99 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s99/difftest
+omp-package-differentials-48cdc978-20261005/veth-s99.log,2,field,seed,99
+omp-package-differentials-48cdc978-20261005/veth-s99.log,2,field,qemu,0
+omp-package-differentials-48cdc978-20261005/veth-s99.log,2,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/veth-s99/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026"
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/console.log,348,observation,text,"[    1.217136] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/console.log,350,observation,text,[    1.226695] busybox (68) used greatest stack depth: 13848 bytes left
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/console.log,351,observation,text,mount: mounting sysfs on /sys failed: No such file or directory
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/verdict.txt,1,observation,text,DIFTTEST_KVM_PASS net linux(host) vs component(guest): 0 divergences seed=1234 qemu=0 out=/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/verdict.txt,1,field,seed,1234
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/verdict.txt,1,field,qemu,0
+omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest/verdict.txt,1,field,out,/workspaces/repository/results/omp-package-differentials-48cdc978-20261005/dummy-s1234/difftest

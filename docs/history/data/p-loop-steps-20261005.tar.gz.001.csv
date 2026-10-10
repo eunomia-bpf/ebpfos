@@ -1,0 +1,37 @@
+member,line_in_preview,record,key,value
+p-loop-steps-20261005/final-steps/qemu-exit-code.txt,1,observation,text,0
+p-loop-steps-20261005/final-steps/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-steps-20261005/final-steps/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-steps-20261005/final-steps/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-steps-20261005/final-steps/console.log,189,observation,text,FUNCTION_ROUTE_PASS compiled=43 native_fallback=41
+p-loop-steps-20261005/final-steps/console.log,189,field,compiled,43
+p-loop-steps-20261005/final-steps/console.log,189,field,native_fallback,41
+p-loop-steps-20261005/final-source/qemu-exit-code.txt,1,observation,text,0
+p-loop-steps-20261005/final-source/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-steps-20261005/final-source/console.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-steps-20261005/final-source/console.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-steps-20261005/final-source/console.log,191,observation,text,LOOP_STEP_SOURCE_PASS root=set_dumpable flags=1
+p-loop-steps-20261005/final-source/console.log,191,field,root,set_dumpable
+p-loop-steps-20261005/final-source/console.log,191,field,flags,1
+p-loop-steps-20261005/final-source/console.log,192,observation,text,FUNCTION_ROUTE_PASS compiled=52 native_fallback=43
+p-loop-steps-20261005/final-source/console.log,192,field,compiled,52
+p-loop-steps-20261005/final-source/console.log,192,field,native_fallback,43
+p-loop-steps-20261005/final-control/qemu-exit-code.txt,1,observation,text,0
+p-loop-steps-20261005/final-control/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-steps-20261005/final-control/console.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-steps-20261005/final-control/console.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-steps-20261005/final-control/console.log,186,observation,text,libbpf: prog 'step_entry': BPF program load failed: -EINVAL
+p-loop-steps-20261005/final-control/console.log,187,observation,text,libbpf: prog 'step_entry': failed to load: -EINVAL
+p-loop-steps-20261005/final-control/console.log,188,observation,text,libbpf: failed to load object '/opt/function.o'
+p-loop-steps-20261005/final-control/console.log,430,observation,text,infinite loop detected at insn 22
+p-loop-steps-20261005/final-control/console.log,433,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-loop-steps-20261005/final-control/console.log,436,observation,text,FUNCTION_ROUTE_FAIL stock verifier errno=22
+p-loop-steps-20261005/final-control/console.log,436,field,errno,22
+p-loop-steps-20261005/compiler/differential.log,2,repeated_observation,occurrences,2
+p-loop-steps-20261005/compiler/differential.log,2,repeated_observation,last_source_line,4
+p-loop-steps-20261005/compiler/differential.log,2,observation,text,LOOP_STEPS_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-steps-20261005/compiler/differential.log,2,field,cases,1000
+p-loop-steps-20261005/compiler/differential.log,2,field,chunk,64
+p-loop-steps-20261005/compiler/differential.log,2,field,prelude,once
+p-loop-steps-20261005/compiler/steps.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-steps-20261005/final-steps
+p-loop-steps-20261005/compiler/source.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-steps-20261005/final-source

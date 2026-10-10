@@ -1,0 +1,45 @@
+# p-unified-forms-20261005.tar.gz
+
+Recorded 2026-10-10 from `results/p-unified-forms-20261005.tar.gz`. Run date 2026-10-05 (name); lane P; stored allocation 4,096 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/toolchain-before-end-state/p-loop-native-entries/ITERATORS.md](../../../docs/history/toolchain-before-end-state/p-loop-native-entries/ITERATORS.md):
+
+> Raw KVM: `results/p-loop-iterators-20261005/paired-index/` and
+> `steps-regression/`. Native/regression logs:
+> `results/p-unified-forms-20261005/iterators-native-final2.log` and
+> `steps-native.log`. The initial out-of-line nullable-pointer rejection and
+> the nonconverging counter attempt are retained under the same result root.
+> The passing pair inlines both original and lifted source calls; it does not
+> claim to solve native pointer admission.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `p-unified-forms-20261005/iterators-native-final.log`: subprocess.CalledProcessError: Command '['/tmp/p-iterators-ga_dqfvd/native']' died with <Signals.SIGILL: 4>.
+- `p-unified-forms-20261005/iterators-kvm-paired.log`: raise RuntimeError(f"direct-slot KVM failed: {out}/console.log")
+- `p-unified-forms-20261005/iterators-native-final.log`: LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=63 init=once destroy=once
+- `p-unified-forms-20261005/iterators-native-final.log`: LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=257 init=once destroy=once
+- `p-unified-forms-20261005/iterators-native-final.log`: LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=1024 init=once destroy=once
+- `p-unified-forms-20261005/steps-native.log`: LOOP_MEMORY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+- `p-unified-forms-20261005/iterators-kvm.log`: raise RuntimeError(f"direct-slot KVM failed: {out}/console.log")
+- `p-unified-forms-20261005/iterators-kvm.log`: RuntimeError: direct-slot KVM failed: /workspaces/repository/results/p-loop-iterators-20261005/console.log
+
+The extract contains 130 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 11 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Reader inspection version: 8.
+
+Extraction limitations; raw is retained for further review:
+
+- p-unified-forms-20261005/backend-opcodes.tsv: 4 rows disagree with the table header
+- p-unified-forms-20261005/backend-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [p-unified-forms-20261005.tar.gz.001.csv](p-unified-forms-20261005.tar.gz.001.csv).

@@ -1,0 +1,131 @@
+member,line_in_preview,record,key,value
+p-unified-forms-20261005/iterators-native-final.log,2,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=63 init=once destroy=once
+p-unified-forms-20261005/iterators-native-final.log,2,field,cases,1000
+p-unified-forms-20261005/iterators-native-final.log,2,field,iterations,63
+p-unified-forms-20261005/iterators-native-final.log,2,field,init,once
+p-unified-forms-20261005/iterators-native-final.log,2,field,destroy,once
+p-unified-forms-20261005/iterators-native-final.log,4,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=257 init=once destroy=once
+p-unified-forms-20261005/iterators-native-final.log,4,field,cases,1000
+p-unified-forms-20261005/iterators-native-final.log,4,field,iterations,257
+p-unified-forms-20261005/iterators-native-final.log,4,field,init,once
+p-unified-forms-20261005/iterators-native-final.log,4,field,destroy,once
+p-unified-forms-20261005/iterators-native-final.log,6,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=1024 init=once destroy=once
+p-unified-forms-20261005/iterators-native-final.log,6,field,cases,1000
+p-unified-forms-20261005/iterators-native-final.log,6,field,iterations,1024
+p-unified-forms-20261005/iterators-native-final.log,6,field,init,once
+p-unified-forms-20261005/iterators-native-final.log,6,field,destroy,once
+p-unified-forms-20261005/iterators-native-final.log,17,observation,text,subprocess.CalledProcessError: Command '['/tmp/p-iterators-ga_dqfvd/native']' died with <Signals.SIGILL: 4>.
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,rows,6
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,columns.length,1
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,columns[0],column_1
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,malformed_rows,4
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,header_recognized,false
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,schema_known,false
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,schema_source,unknown
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,outcomes.length,0
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows.length,6
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[0].length,1
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[0][0],bpfel count=460
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[1].length,2
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[1][0],26
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[1][1],FENTRY_CALL
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[2].length,2
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[2][0],1536
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[2][1],outside target dictionary
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[3].length,1
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[3][0],x86_64-pc-linux-gnu count=19627
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[4].length,2
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[4][0],26
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[4][1],FENTRY_CALL
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[5].length,2
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[5][0],1536
+p-unified-forms-20261005/backend-opcodes.tsv,0,json,small_rows[5][1],FSAVEm
+p-unified-forms-20261005/iterators-native.log,2,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=63 init=once destroy=once
+p-unified-forms-20261005/iterators-native.log,2,field,cases,1000
+p-unified-forms-20261005/iterators-native.log,2,field,iterations,63
+p-unified-forms-20261005/iterators-native.log,2,field,init,once
+p-unified-forms-20261005/iterators-native.log,2,field,destroy,once
+p-unified-forms-20261005/iterators-native.log,4,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=257 init=once destroy=once
+p-unified-forms-20261005/iterators-native.log,4,field,cases,1000
+p-unified-forms-20261005/iterators-native.log,4,field,iterations,257
+p-unified-forms-20261005/iterators-native.log,4,field,init,once
+p-unified-forms-20261005/iterators-native.log,4,field,destroy,once
+p-unified-forms-20261005/iterators-native.log,6,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=1024 init=once destroy=once
+p-unified-forms-20261005/iterators-native.log,6,field,cases,1000
+p-unified-forms-20261005/iterators-native.log,6,field,iterations,1024
+p-unified-forms-20261005/iterators-native.log,6,field,init,once
+p-unified-forms-20261005/iterators-native.log,6,field,destroy,once
+p-unified-forms-20261005/iterators-native.log,7,observation,text,LOOP_ITERATORS_NEGATIVE_PASS oversized_bound early_exit
+p-unified-forms-20261005/iterators-native-index.log,2,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=63 init=once destroy=once
+p-unified-forms-20261005/iterators-native-index.log,2,field,cases,1000
+p-unified-forms-20261005/iterators-native-index.log,2,field,iterations,63
+p-unified-forms-20261005/iterators-native-index.log,2,field,init,once
+p-unified-forms-20261005/iterators-native-index.log,2,field,destroy,once
+p-unified-forms-20261005/iterators-native-index.log,4,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=257 init=once destroy=once
+p-unified-forms-20261005/iterators-native-index.log,4,field,cases,1000
+p-unified-forms-20261005/iterators-native-index.log,4,field,iterations,257
+p-unified-forms-20261005/iterators-native-index.log,4,field,init,once
+p-unified-forms-20261005/iterators-native-index.log,4,field,destroy,once
+p-unified-forms-20261005/iterators-native-index.log,6,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=1024 init=once destroy=once
+p-unified-forms-20261005/iterators-native-index.log,6,field,cases,1000
+p-unified-forms-20261005/iterators-native-index.log,6,field,iterations,1024
+p-unified-forms-20261005/iterators-native-index.log,6,field,init,once
+p-unified-forms-20261005/iterators-native-index.log,6,field,destroy,once
+p-unified-forms-20261005/iterators-native-index.log,7,observation,text,LOOP_ITERATORS_NEGATIVE_PASS oversized_bound early_exit
+p-unified-forms-20261005/iterators-native-final2.log,6,repeated_observation,occurrences,2
+p-unified-forms-20261005/iterators-native-final2.log,6,repeated_observation,last_source_line,8
+p-unified-forms-20261005/iterators-native-final2.log,2,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=63 init=once destroy=once
+p-unified-forms-20261005/iterators-native-final2.log,2,field,cases,1000
+p-unified-forms-20261005/iterators-native-final2.log,2,field,iterations,63
+p-unified-forms-20261005/iterators-native-final2.log,2,field,init,once
+p-unified-forms-20261005/iterators-native-final2.log,2,field,destroy,once
+p-unified-forms-20261005/iterators-native-final2.log,4,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=257 init=once destroy=once
+p-unified-forms-20261005/iterators-native-final2.log,4,field,cases,1000
+p-unified-forms-20261005/iterators-native-final2.log,4,field,iterations,257
+p-unified-forms-20261005/iterators-native-final2.log,4,field,init,once
+p-unified-forms-20261005/iterators-native-final2.log,4,field,destroy,once
+p-unified-forms-20261005/iterators-native-final2.log,6,observation,text,LOOP_ITERATORS_NATIVE_PASS cases=1000 iterations=1024 init=once destroy=once
+p-unified-forms-20261005/iterators-native-final2.log,6,field,cases,1000
+p-unified-forms-20261005/iterators-native-final2.log,6,field,iterations,1024
+p-unified-forms-20261005/iterators-native-final2.log,6,field,init,once
+p-unified-forms-20261005/iterators-native-final2.log,6,field,destroy,once
+p-unified-forms-20261005/iterators-native-final2.log,9,observation,text,LOOP_ITERATORS_NEGATIVE_PASS oversized_bound early_exit
+p-unified-forms-20261005/iterators-kvm-paired.log,7,observation,text,"raise RuntimeError(f""direct-slot KVM failed: {out}/console.log"")"
+p-unified-forms-20261005/iterators-kvm-paired.log,8,observation,text,RuntimeError: direct-slot KVM failed: /workspaces/repository/results/p-loop-iterators-20261005/paired/console.log
+p-unified-forms-20261005/steps-kvm-regression.log,3,observation,text,P_DIRECT_STEP_PASS calls=280 parent_entries=600 child_calls=600 child_entries=1200 cpus=4 starts=once completions=once leases=once stats=once
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,calls,280
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,parent_entries,600
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,child_calls,600
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,child_entries,1200
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,cpus,4
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,starts,once
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,completions,once
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,leases,once
+p-unified-forms-20261005/steps-kvm-regression.log,3,field,stats,once
+p-unified-forms-20261005/iterators-kvm-index.log,3,observation,text,P_LOOP_ITERATORS_PASS iterations=1000000 parent_calls=4 parent_entries=4 child_calls=4 child_entries=4 cpus=4
+p-unified-forms-20261005/iterators-kvm-index.log,3,field,iterations,1000000
+p-unified-forms-20261005/iterators-kvm-index.log,3,field,parent_calls,4
+p-unified-forms-20261005/iterators-kvm-index.log,3,field,parent_entries,4
+p-unified-forms-20261005/iterators-kvm-index.log,3,field,child_calls,4
+p-unified-forms-20261005/iterators-kvm-index.log,3,field,child_entries,4
+p-unified-forms-20261005/iterators-kvm-index.log,3,field,cpus,4
+p-unified-forms-20261005/steps-native.log,2,repeated_observation,occurrences,2
+p-unified-forms-20261005/steps-native.log,2,repeated_observation,last_source_line,5
+p-unified-forms-20261005/steps-native.log,2,observation,text,LOOP_STEPS_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-unified-forms-20261005/steps-native.log,2,field,cases,1000
+p-unified-forms-20261005/steps-native.log,2,field,chunk,64
+p-unified-forms-20261005/steps-native.log,2,field,prelude,once
+p-unified-forms-20261005/steps-native.log,3,observation,text,LOOP_ENTRY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-unified-forms-20261005/steps-native.log,3,field,cases,1000
+p-unified-forms-20261005/steps-native.log,3,field,chunk,64
+p-unified-forms-20261005/steps-native.log,3,field,prelude,once
+p-unified-forms-20261005/steps-native.log,7,observation,text,LOOP_CFG_DIFFERENTIAL_PASS cases=1000 result=final-only exits=early-and-normal
+p-unified-forms-20261005/steps-native.log,7,field,cases,1000
+p-unified-forms-20261005/steps-native.log,7,field,result,final-only
+p-unified-forms-20261005/steps-native.log,7,field,exits,early-and-normal
+p-unified-forms-20261005/steps-native.log,9,observation,text,LOOP_MEMORY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-unified-forms-20261005/steps-native.log,9,field,cases,1000
+p-unified-forms-20261005/steps-native.log,9,field,chunk,64
+p-unified-forms-20261005/steps-native.log,9,field,prelude,once
+p-unified-forms-20261005/iterators-kvm.log,7,observation,text,"raise RuntimeError(f""direct-slot KVM failed: {out}/console.log"")"
+p-unified-forms-20261005/iterators-kvm.log,8,observation,text,RuntimeError: direct-slot KVM failed: /workspaces/repository/results/p-loop-iterators-20261005/console.log

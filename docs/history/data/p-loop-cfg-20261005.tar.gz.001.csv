@@ -1,0 +1,133 @@
+member,line_in_preview,record,key,value
+p-loop-cfg-20261005/scalar-final/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/scalar-final/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/scalar-final/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/scalar-final/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/scalar-final/console.log,189,observation,text,LOOP_STEP_RESULT_PASS completed=61
+p-loop-cfg-20261005/scalar-final/console.log,189,field,completed,61
+p-loop-cfg-20261005/scalar-final/console.log,190,observation,text,FUNCTION_ROUTE_PASS compiled=61 native_fallback=51
+p-loop-cfg-20261005/scalar-final/console.log,190,field,compiled,61
+p-loop-cfg-20261005/scalar-final/console.log,190,field,native_fallback,51
+p-loop-cfg-20261005/down-control/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/down-control/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/down-control/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/down-control/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/down-control/console.log,184,observation,text,libbpf: prog 'step_entry': BPF program load failed: -EINVAL
+p-loop-cfg-20261005/down-control/console.log,185,observation,text,libbpf: prog 'step_entry': failed to load: -EINVAL
+p-loop-cfg-20261005/down-control/console.log,186,observation,text,libbpf: failed to load object '/opt/function.o'
+p-loop-cfg-20261005/down-control/console.log,602,observation,text,infinite loop detected at insn 16
+p-loop-cfg-20261005/down-control/console.log,605,observation,text,processed 71 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+p-loop-cfg-20261005/down-control/console.log,608,observation,text,FUNCTION_ROUTE_FAIL stock verifier errno=22
+p-loop-cfg-20261005/down-control/console.log,608,field,errno,22
+p-loop-cfg-20261005/scalar-fixed/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/scalar-fixed/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/scalar-fixed/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/scalar-fixed/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/scalar-fixed/console.log,190,observation,text,FUNCTION_ROUTE_FAIL yield ran the completion postlude errno=22
+p-loop-cfg-20261005/scalar-fixed/console.log,190,field,errno,22
+p-loop-cfg-20261005/scalar-control/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/scalar-control/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/scalar-control/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/scalar-control/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/scalar-control/console.log,189,observation,text,LOOP_STEP_RESULT_PASS completed=55
+p-loop-cfg-20261005/scalar-control/console.log,189,field,completed,55
+p-loop-cfg-20261005/scalar-control/console.log,190,observation,text,FUNCTION_ROUTE_PASS compiled=55 native_fallback=55
+p-loop-cfg-20261005/scalar-control/console.log,190,field,compiled,55
+p-loop-cfg-20261005/scalar-control/console.log,190,field,native_fallback,55
+p-loop-cfg-20261005/down-scope/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/down-scope/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/down-scope/console.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/down-scope/console.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/down-scope/console.log,187,observation,text,libbpf: prog 'step_entry': BPF program load failed: -EINVAL
+p-loop-cfg-20261005/down-scope/console.log,188,observation,text,libbpf: prog 'step_entry': failed to load: -EINVAL
+p-loop-cfg-20261005/down-scope/console.log,189,observation,text,libbpf: failed to load object '/opt/function.o'
+p-loop-cfg-20261005/down-scope/console.log,9257,observation,text,processed 1210 insns (limit 1000000) max_states_per_insn 4 total_states 28 peak_states 28 mark_read 0
+p-loop-cfg-20261005/down-scope/console.log,9260,observation,text,FUNCTION_ROUTE_FAIL stock verifier errno=22
+p-loop-cfg-20261005/down-scope/console.log,9260,field,errno,22
+p-loop-cfg-20261005/void-source/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/void-source/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/void-source/console.log,162,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/void-source/console.log,164,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/void-source/console.log,191,observation,text,LOOP_STEP_SOURCE_PASS root=set_dumpable flags=1
+p-loop-cfg-20261005/void-source/console.log,191,field,root,set_dumpable
+p-loop-cfg-20261005/void-source/console.log,191,field,flags,1
+p-loop-cfg-20261005/void-source/console.log,192,observation,text,FUNCTION_ROUTE_PASS compiled=44 native_fallback=40
+p-loop-cfg-20261005/void-source/console.log,192,field,compiled,44
+p-loop-cfg-20261005/void-source/console.log,192,field,native_fallback,40
+p-loop-cfg-20261005/void-current/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/void-current/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/void-current/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/void-current/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/void-current/console.log,190,observation,text,LOOP_STEP_SOURCE_PASS root=set_dumpable flags=1
+p-loop-cfg-20261005/void-current/console.log,190,field,root,set_dumpable
+p-loop-cfg-20261005/void-current/console.log,190,field,flags,1
+p-loop-cfg-20261005/void-current/console.log,191,observation,text,FUNCTION_ROUTE_PASS compiled=48 native_fallback=38
+p-loop-cfg-20261005/void-current/console.log,191,field,compiled,48
+p-loop-cfg-20261005/void-current/console.log,191,field,native_fallback,38
+p-loop-cfg-20261005/compiler/scalar-final.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-cfg-20261005/scalar-final
+p-loop-cfg-20261005/compiler/differential.log,2,repeated_observation,occurrences,2
+p-loop-cfg-20261005/compiler/differential.log,2,repeated_observation,last_source_line,10
+p-loop-cfg-20261005/compiler/differential.log,2,observation,text,LOOP_STEPS_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-cfg-20261005/compiler/differential.log,2,field,cases,1000
+p-loop-cfg-20261005/compiler/differential.log,2,field,chunk,64
+p-loop-cfg-20261005/compiler/differential.log,2,field,prelude,once
+p-loop-cfg-20261005/compiler/differential.log,8,observation,text,LOOP_ENTRY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-cfg-20261005/compiler/differential.log,8,field,cases,1000
+p-loop-cfg-20261005/compiler/differential.log,8,field,chunk,64
+p-loop-cfg-20261005/compiler/differential.log,8,field,prelude,once
+p-loop-cfg-20261005/compiler/differential.log,16,observation,text,LOOP_CFG_DIFFERENTIAL_PASS cases=1000 result=final-only exits=early-and-normal
+p-loop-cfg-20261005/compiler/differential.log,16,field,cases,1000
+p-loop-cfg-20261005/compiler/differential.log,16,field,result,final-only
+p-loop-cfg-20261005/compiler/differential.log,16,field,exits,early-and-normal
+p-loop-cfg-20261005/compiler/void-current.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-cfg-20261005/void-current
+p-loop-cfg-20261005/compiler/final-differential.log,2,repeated_observation,occurrences,2
+p-loop-cfg-20261005/compiler/final-differential.log,2,repeated_observation,last_source_line,9
+p-loop-cfg-20261005/compiler/final-differential.log,2,observation,text,LOOP_STEPS_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-cfg-20261005/compiler/final-differential.log,2,field,cases,1000
+p-loop-cfg-20261005/compiler/final-differential.log,2,field,chunk,64
+p-loop-cfg-20261005/compiler/final-differential.log,2,field,prelude,once
+p-loop-cfg-20261005/compiler/final-differential.log,7,observation,text,LOOP_ENTRY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-cfg-20261005/compiler/final-differential.log,7,field,cases,1000
+p-loop-cfg-20261005/compiler/final-differential.log,7,field,chunk,64
+p-loop-cfg-20261005/compiler/final-differential.log,7,field,prelude,once
+p-loop-cfg-20261005/compiler/final-differential.log,15,observation,text,LOOP_CFG_DIFFERENTIAL_PASS cases=1000 result=final-only exits=early-and-normal
+p-loop-cfg-20261005/compiler/final-differential.log,15,field,cases,1000
+p-loop-cfg-20261005/compiler/final-differential.log,15,field,result,final-only
+p-loop-cfg-20261005/compiler/final-differential.log,15,field,exits,early-and-normal
+p-loop-cfg-20261005/compiler/down-lower.log,3,observation,text,opt: unknown pass name 'strip-debug'
+p-loop-cfg-20261005/compiler/scalar-control.log,1,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-cfg-20261005/scalar-control
+p-loop-cfg-20261005/compiler/scalar-fixed.log,6,observation,text,"raise RuntimeError(""KVM route failed; see "" + str(out / ""console.log""))"
+p-loop-cfg-20261005/compiler/scalar-fixed.log,7,observation,text,RuntimeError: KVM route failed; see /workspaces/repository/results/p-loop-cfg-20261005/scalar-fixed/console.log
+p-loop-cfg-20261005/compiler/scalar.log,6,observation,text,"raise RuntimeError(""KVM route failed; see "" + str(out / ""console.log""))"
+p-loop-cfg-20261005/compiler/scalar.log,7,observation,text,RuntimeError: KVM route failed; see /workspaces/repository/results/p-loop-cfg-20261005/scalar/console.log
+p-loop-cfg-20261005/compiler/regression.log,2,repeated_observation,occurrences,2
+p-loop-cfg-20261005/compiler/regression.log,2,repeated_observation,last_source_line,10
+p-loop-cfg-20261005/compiler/regression.log,2,observation,text,LOOP_STEPS_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-cfg-20261005/compiler/regression.log,2,field,cases,1000
+p-loop-cfg-20261005/compiler/regression.log,2,field,chunk,64
+p-loop-cfg-20261005/compiler/regression.log,2,field,prelude,once
+p-loop-cfg-20261005/compiler/regression.log,8,observation,text,LOOP_ENTRY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-cfg-20261005/compiler/regression.log,8,field,cases,1000
+p-loop-cfg-20261005/compiler/regression.log,8,field,chunk,64
+p-loop-cfg-20261005/compiler/regression.log,8,field,prelude,once
+p-loop-cfg-20261005/compiler/void-source.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-cfg-20261005/void-source
+p-loop-cfg-20261005/compiler/void-final.log,6,observation,text,"raise RuntimeError(""KVM route failed; see "" + str(out / ""console.log""))"
+p-loop-cfg-20261005/compiler/void-final.log,7,observation,text,RuntimeError: KVM route failed; see /workspaces/repository/results/p-loop-cfg-20261005/void-final/console.log
+p-loop-cfg-20261005/void-final/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/void-final/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/void-final/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/void-final/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/void-final/console.log,184,observation,text,libbpf: failed to find BTF for extern 'ebpfos_function_entry' [8] section: -2
+p-loop-cfg-20261005/void-final/console.log,185,observation,text,FUNCTION_ROUTE_FAIL open object errno=2
+p-loop-cfg-20261005/void-final/console.log,185,field,errno,2
+p-loop-cfg-20261005/scalar/qemu-exit-code.txt,1,observation,text,0
+p-loop-cfg-20261005/scalar/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-cfg-20261005/scalar/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-cfg-20261005/scalar/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-cfg-20261005/scalar/console.log,184,observation,text,libbpf: prog 'step_entry': BPF program load failed: -EACCES
+p-loop-cfg-20261005/scalar/console.log,185,observation,text,libbpf: prog 'step_entry': failed to load: -EACCES
+p-loop-cfg-20261005/scalar/console.log,186,observation,text,libbpf: failed to load object '/opt/function.o'
+p-loop-cfg-20261005/scalar/console.log,890,observation,text,R1 !read_ok
+p-loop-cfg-20261005/scalar/console.log,891,observation,text,processed 85 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+p-loop-cfg-20261005/scalar/console.log,894,observation,text,FUNCTION_ROUTE_FAIL stock verifier errno=13
+p-loop-cfg-20261005/scalar/console.log,894,field,errno,13

@@ -1,0 +1,70 @@
+member,line_in_preview,record,key,value
+p-loop-typed-entry-20261005/kvm-regression.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-typed-entry-20261005/kvm-regression
+p-loop-typed-entry-20261005/typed.log,2,observation,text,LOOP_DIRECT_VOID_PASS cases=1000 prelude=once
+p-loop-typed-entry-20261005/typed.log,2,field,cases,1000
+p-loop-typed-entry-20261005/typed.log,2,field,prelude,once
+p-loop-typed-entry-20261005/typed.log,4,observation,text,LOOP_DIRECT_RESULT_PASS cases=1000 result=final-only
+p-loop-typed-entry-20261005/typed.log,4,field,cases,1000
+p-loop-typed-entry-20261005/typed.log,4,field,result,final-only
+p-loop-typed-entry-20261005/typed.log,5,observation,text,"PASS: C++ typed entries, 2000 native cases; ordinary callers unchanged"
+p-loop-typed-entry-20261005/typed-current.log,2,observation,text,LOOP_DIRECT_VOID_PASS cases=1000 prelude=once
+p-loop-typed-entry-20261005/typed-current.log,2,field,cases,1000
+p-loop-typed-entry-20261005/typed-current.log,2,field,prelude,once
+p-loop-typed-entry-20261005/typed-current.log,4,observation,text,LOOP_DIRECT_RESULT_PASS cases=1000 result=final-only
+p-loop-typed-entry-20261005/typed-current.log,4,field,cases,1000
+p-loop-typed-entry-20261005/typed-current.log,4,field,result,final-only
+p-loop-typed-entry-20261005/typed-current.log,5,observation,text,"PASS: C++ typed entries, 2000 native cases; ordinary callers unchanged"
+p-loop-typed-entry-20261005/kvm-regression/qemu-exit-code.txt,1,observation,text,0
+p-loop-typed-entry-20261005/kvm-regression/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT Mon Oct  5 00:33:42 UTC 2026"
+p-loop-typed-entry-20261005/kvm-regression/console.log,163,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-typed-entry-20261005/kvm-regression/console.log,165,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-typed-entry-20261005/kvm-regression/console.log,193,observation,text,FUNCTION_ROUTE_PASS compiled=84 native_fallback=84
+p-loop-typed-entry-20261005/kvm-regression/console.log,193,field,compiled,84
+p-loop-typed-entry-20261005/kvm-regression/console.log,193,field,native_fallback,84
+p-loop-typed-entry-20261005/typed-final.log,2,observation,text,LOOP_DIRECT_VOID_PASS cases=1000 prelude=once
+p-loop-typed-entry-20261005/typed-final.log,2,field,cases,1000
+p-loop-typed-entry-20261005/typed-final.log,2,field,prelude,once
+p-loop-typed-entry-20261005/typed-final.log,4,observation,text,LOOP_DIRECT_RESULT_PASS cases=1000 result=final-only
+p-loop-typed-entry-20261005/typed-final.log,4,field,cases,1000
+p-loop-typed-entry-20261005/typed-final.log,4,field,result,final-only
+p-loop-typed-entry-20261005/typed-final.log,6,observation,text,LOOP_DIRECT_SIGNED_PASS cases=1000 result=final-only
+p-loop-typed-entry-20261005/typed-final.log,6,field,cases,1000
+p-loop-typed-entry-20261005/typed-final.log,6,field,result,final-only
+p-loop-typed-entry-20261005/typed-final.log,7,observation,text,"{""retry"":{""arguments"":[""ptr"",""ptr""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""void"",""source_calling_convention"":0}}"
+p-loop-typed-entry-20261005/typed-final.log,8,observation,text,"PASS: C++ typed entries, 3000 native cases; ordinary callers/byval unchanged"
+p-loop-typed-entry-20261005/typed-complete.log,2,observation,text,LOOP_DIRECT_VOID_PASS cases=1000 prelude=once
+p-loop-typed-entry-20261005/typed-complete.log,2,field,cases,1000
+p-loop-typed-entry-20261005/typed-complete.log,2,field,prelude,once
+p-loop-typed-entry-20261005/typed-complete.log,4,observation,text,LOOP_DIRECT_RESULT_PASS cases=1000 result=final-only
+p-loop-typed-entry-20261005/typed-complete.log,4,field,cases,1000
+p-loop-typed-entry-20261005/typed-complete.log,4,field,result,final-only
+p-loop-typed-entry-20261005/typed-complete.log,6,observation,text,LOOP_DIRECT_SIGNED_PASS cases=1000 result=final-only
+p-loop-typed-entry-20261005/typed-complete.log,6,field,cases,1000
+p-loop-typed-entry-20261005/typed-complete.log,6,field,result,final-only
+p-loop-typed-entry-20261005/typed-complete.log,7,observation,text,"{""retry"":{""arguments"":[""ptr"",""ptr""],""btf_func"":8,""btf_proto"":7,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""void"",""source_calling_convention"":0}}"
+p-loop-typed-entry-20261005/typed-complete.log,8,observation,text,"PASS: C++ typed entries, 3000 native cases; ordinary callers/byval unchanged"
+p-loop-typed-entry-20261005/canonical-host.log,1,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/route-compiler/route_entry.so -passes=ebpfos-route-entry,verify .build/p-loop-steps/source-optimized.bc -o /workspaces/repository/.build/p-loop-steps/direct/entry.bc"
+p-loop-typed-entry-20261005/canonical-host.log,1,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/route-compiler/route_entry.so
+p-loop-typed-entry-20261005/canonical-host.log,1,field,passes,"ebpfos-route-entry,verify"
+p-loop-typed-entry-20261005/canonical-host.log,2,observation,text,"{""set_dumpable"":{""arguments"":[""ptr"",""i32""],""btf_func"":44351,""btf_proto"":21655,""entry"":""ebpfos_function_entry"",""entry_calling_convention"":0,""result"":""void"",""source_calling_convention"":0}}"
+p-loop-typed-entry-20261005/canonical-host.log,3,observation,text,"opt -load-pass-plugin=/workspaces/repository/.build/p-loop-steps/direct/loops.so -passes=p-loop-steps,verify /workspaces/repository/.build/p-loop-steps/direct/entry.bc -o /workspaces/repository/.build/p-loop-steps/direct/stepped.bc"
+p-loop-typed-entry-20261005/canonical-host.log,3,field,load-pass-plugin,/workspaces/repository/.build/p-loop-steps/direct/loops.so
+p-loop-typed-entry-20261005/canonical-host.log,3,field,passes,"p-loop-steps,verify"
+p-loop-typed-entry-20261005/existing.log,2,repeated_observation,occurrences,2
+p-loop-typed-entry-20261005/existing.log,2,repeated_observation,last_source_line,5
+p-loop-typed-entry-20261005/existing.log,2,observation,text,LOOP_STEPS_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-typed-entry-20261005/existing.log,2,field,cases,1000
+p-loop-typed-entry-20261005/existing.log,2,field,chunk,64
+p-loop-typed-entry-20261005/existing.log,2,field,prelude,once
+p-loop-typed-entry-20261005/existing.log,3,observation,text,LOOP_ENTRY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-typed-entry-20261005/existing.log,3,field,cases,1000
+p-loop-typed-entry-20261005/existing.log,3,field,chunk,64
+p-loop-typed-entry-20261005/existing.log,3,field,prelude,once
+p-loop-typed-entry-20261005/existing.log,7,observation,text,LOOP_CFG_DIFFERENTIAL_PASS cases=1000 result=final-only exits=early-and-normal
+p-loop-typed-entry-20261005/existing.log,7,field,cases,1000
+p-loop-typed-entry-20261005/existing.log,7,field,result,final-only
+p-loop-typed-entry-20261005/existing.log,7,field,exits,early-and-normal
+p-loop-typed-entry-20261005/existing.log,9,observation,text,LOOP_MEMORY_DIFFERENTIAL_PASS cases=1000 chunk=64 prelude=once
+p-loop-typed-entry-20261005/existing.log,9,field,cases,1000
+p-loop-typed-entry-20261005/existing.log,9,field,chunk,64
+p-loop-typed-entry-20261005/existing.log,9,field,prelude,once

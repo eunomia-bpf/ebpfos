@@ -1,0 +1,204 @@
+member,line_in_preview,record,key,value
+m3-unified-btf-20261005/prepared.json,0,json,.length,4
+m3-unified-btf-20261005/prepared.json,0,json,[0].id,11326
+m3-unified-btf-20261005/prepared.json,0,json,[0].function,shmem_get_inode
+m3-unified-btf-20261005/prepared.json,0,json,[0].source,kernel-src/mm/shmem.c
+m3-unified-btf-20261005/prepared.json,0,json,[0].internal_calls,6
+m3-unified-btf-20261005/prepared.json,0,json,[0].internal_callees,
+m3-unified-btf-20261005/prepared.json,0,json,[0].donor_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[0].indirect_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[0].asm_sites,2
+m3-unified-btf-20261005/prepared.json,0,json,[0].closure_defs,9
+m3-unified-btf-20261005/prepared.json,0,json,[0].native_imports,6
+m3-unified-btf-20261005/prepared.json,0,json,[0].missing_btf_fallbacks,0
+m3-unified-btf-20261005/prepared.json,0,json,[0].compiled_exports,0
+m3-unified-btf-20261005/prepared.json,0,json,[0].constant_callback_args,0
+m3-unified-btf-20261005/prepared.json,0,json,[0].unit,.build/r-f696-route/unified/units/units/11326.bc
+m3-unified-btf-20261005/prepared.json,0,json,[0].stage,prepared
+m3-unified-btf-20261005/prepared.json,0,json,[0].reason,
+m3-unified-btf-20261005/prepared.json,0,json,[0].contracts.output,null
+m3-unified-btf-20261005/prepared.json,0,json,[0].contracts.identity,null
+m3-unified-btf-20261005/prepared.json,0,json,[0].contracts.field,null
+m3-unified-btf-20261005/prepared.json,0,json,[1].id,12351
+m3-unified-btf-20261005/prepared.json,0,json,[1].function,do_brk_flags
+m3-unified-btf-20261005/prepared.json,0,json,[1].source,kernel-src/mm/vma.c
+m3-unified-btf-20261005/prepared.json,0,json,[1].internal_calls,11
+m3-unified-btf-20261005/prepared.json,0,json,[1].internal_callees,
+m3-unified-btf-20261005/prepared.json,0,json,[1].donor_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[1].indirect_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[1].asm_sites,3
+m3-unified-btf-20261005/prepared.json,0,json,[1].closure_defs,25
+m3-unified-btf-20261005/prepared.json,0,json,[1].native_imports,11
+m3-unified-btf-20261005/prepared.json,0,json,[1].missing_btf_fallbacks,0
+m3-unified-btf-20261005/prepared.json,0,json,[1].compiled_exports,0
+m3-unified-btf-20261005/prepared.json,0,json,[1].constant_callback_args,0
+m3-unified-btf-20261005/prepared.json,0,json,[1].unit,.build/r-f696-route/unified/units/units/12351.bc
+m3-unified-btf-20261005/prepared.json,0,json,[1].stage,prepared
+m3-unified-btf-20261005/prepared.json,0,json,[1].reason,
+m3-unified-btf-20261005/prepared.json,0,json,[1].contracts.output,null
+m3-unified-btf-20261005/prepared.json,0,json,[1].contracts.identity,null
+m3-unified-btf-20261005/prepared.json,0,json,[1].contracts.field,null
+m3-unified-btf-20261005/prepared.json,0,json,[2].id,14097
+m3-unified-btf-20261005/prepared.json,0,json,[2].function,do_splice_direct_actor
+m3-unified-btf-20261005/prepared.json,0,json,[2].source,kernel-src/fs/splice.c
+m3-unified-btf-20261005/prepared.json,0,json,[2].internal_calls,1
+m3-unified-btf-20261005/prepared.json,0,json,[2].internal_callees,
+m3-unified-btf-20261005/prepared.json,0,json,[2].donor_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[2].indirect_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[2].asm_sites,0
+m3-unified-btf-20261005/prepared.json,0,json,[2].closure_defs,1
+m3-unified-btf-20261005/prepared.json,0,json,[2].native_imports,1
+m3-unified-btf-20261005/prepared.json,0,json,[2].missing_btf_fallbacks,0
+m3-unified-btf-20261005/prepared.json,0,json,[2].compiled_exports,0
+m3-unified-btf-20261005/prepared.json,0,json,[2].constant_callback_args,0
+m3-unified-btf-20261005/prepared.json,0,json,[2].unit,.build/r-f696-route/unified/units/units/14097.bc
+m3-unified-btf-20261005/prepared.json,0,json,[2].stage,prepared
+m3-unified-btf-20261005/prepared.json,0,json,[2].reason,
+m3-unified-btf-20261005/prepared.json,0,json,[2].contracts.output,null
+m3-unified-btf-20261005/prepared.json,0,json,[2].contracts.identity,null
+m3-unified-btf-20261005/prepared.json,0,json,[2].contracts.field,null
+m3-unified-btf-20261005/prepared.json,0,json,[3].id,14099
+m3-unified-btf-20261005/prepared.json,0,json,[3].function,splice_direct_to_actor
+m3-unified-btf-20261005/prepared.json,0,json,[3].source,kernel-src/fs/splice.c
+m3-unified-btf-20261005/prepared.json,0,json,[3].internal_calls,3
+m3-unified-btf-20261005/prepared.json,0,json,[3].internal_callees,
+m3-unified-btf-20261005/prepared.json,0,json,[3].donor_calls,0
+m3-unified-btf-20261005/prepared.json,0,json,[3].indirect_calls,3
+m3-unified-btf-20261005/prepared.json,0,json,[3].asm_sites,1
+m3-unified-btf-20261005/prepared.json,0,json,[3].closure_defs,20
+m3-unified-btf-20261005/prepared.json,0,json,[3].native_imports,3
+m3-unified-btf-20261005/prepared.json,0,json,[3].missing_btf_fallbacks,0
+m3-unified-btf-20261005/prepared.json,0,json,[3].compiled_exports,0
+m3-unified-btf-20261005/prepared.json,0,json,[3].constant_callback_args,0
+m3-unified-btf-20261005/prepared.json,0,json,[3].unit,.build/r-f696-route/unified/units/units/14099.bc
+m3-unified-btf-20261005/prepared.json,0,json,[3].stage,prepared
+m3-unified-btf-20261005/prepared.json,0,json,[3].reason,
+m3-unified-btf-20261005/prepared.json,0,json,[3].contracts.output,null
+m3-unified-btf-20261005/prepared.json,0,json,[3].contracts.identity,null
+m3-unified-btf-20261005/prepared.json,0,json,[3].contracts.field,null
+m3-unified-btf-20261005/before.json,0,json,.length,1031
+m3-unified-btf-20261005/do_brk_flags-codegen.log,14,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-unified-btf-20261005/do_brk_flags-codegen.log,17,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/m3-unified-btf/functions/12351/final.bc -o /workspaces/repository/.build/m3-unified-btf/objects/do_brk_flags.o
+m3-unified-btf-20261005/do_brk_flags-codegen.log,17,field,mtriple,bpf
+m3-unified-btf-20261005/do_brk_flags-codegen.log,17,field,mcpu,v3
+m3-unified-btf-20261005/do_brk_flags-codegen.log,17,field,filetype,obj
+m3-unified-btf-20261005/do_brk_flags-codegen.log,18,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/m3-unified-btf/functions/12351/final.bc'.
+m3-unified-btf-20261005/do_brk_flags-codegen.log,19,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@do_brk_flags'
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,3,observation,text,LLVM ERROR: missing native address for indirect target: btf_id_cmp_func.10395
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,6,observation,text,"0.	Program arguments: opt -mtriple=bpf -load-pass-plugin=/workspaces/repository/.build/r-f696-route/callback-entry/indirect.so -passes=ebpfos-indirect-dispatch,verify /workspaces/repository/.build/m3-unified-btf/functions/14099/bound.bc -o /workspaces/repository/.build/m3-unified-btf/functions/14099/imports.bc"
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,6,field,mtriple,bpf
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,6,field,load-pass-plugin,/workspaces/repository/.build/r-f696-route/callback-entry/indirect.so
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,6,field,passes,"ebpfos-indirect-dispatch,verify"
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,15,observation,text,"#8 0x00007c978370c219 (anonymous namespace)::Dispatch::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) pass.cpp:0:0"
+m3-unified-btf-20261005/splice_direct_to_actor-codegen.log,16,observation,text,"#9 0x00007c978370b094 llvm::detail::PassModel<llvm::Module, (anonymous namespace)::Dispatch, llvm::PreservedAnalyses, llvm::AnalysisManager<llvm::Module>>::run(llvm::Module&, llvm::AnalysisManager<llvm::Module>&) pass.cpp:0:0"
+m3-unified-btf-20261005/before-wrapper-tests.log,16,repeated_observation,occurrences,2
+m3-unified-btf-20261005/before-wrapper-tests.log,16,repeated_observation,last_source_line,33
+m3-unified-btf-20261005/before-wrapper-tests.log,3,observation,text,ERROR: test_callback_typedef_keeps_opaque_pointer_abi (__main__.BTFWrapperTest.test_callback_typedef_keeps_opaque_pointer_abi)
+m3-unified-btf-20261005/before-wrapper-tests.log,16,observation,text,raise ValueError(f'unsupported BTF type {ident}: {kind}')
+m3-unified-btf-20261005/before-wrapper-tests.log,17,observation,text,ValueError: unsupported BTF type 6: FUNC_PROTO
+m3-unified-btf-20261005/before-wrapper-tests.log,20,observation,text,ERROR: test_single_array_matches_native_integer_register_abi (__main__.BTFWrapperTest.test_single_array_matches_native_integer_register_abi)
+m3-unified-btf-20261005/before-wrapper-tests.log,34,observation,text,ValueError: unsupported BTF type 2: ARRAY
+m3-unified-btf-20261005/before-wrapper-tests.log,39,observation,text,FAILED (errors=2)
+m3-unified-btf-20261005/before-wrapper-tests.log,39,field,errors,2)
+m3-unified-btf-20261005/shmem_get_inode-codegen.log,9,observation,text,error: kernel-src/fs/libfs.c:2125:25: in function ebpfos_function_entry i32 (ptr): only small returns supported
+m3-unified-btf-20261005/codegen-delta.log,1,observation,text,shmem_get_inode bpf_codegen error: kernel-src/fs/libfs.c:2125:25: in function ebpfos_function_entry i32 (ptr): only small returns supported
+m3-unified-btf-20261005/codegen-delta.log,2,observation,text,do_brk_flags bpf_codegen LLVM ERROR: Not supported instr: <MCInst 26>
+m3-unified-btf-20261005/codegen-delta.log,4,observation,text,splice_direct_to_actor imports LLVM ERROR: missing native address for indirect target: btf_id_cmp_func.10395
+m3-unified-btf-20261005/codegen.json,0,json,.length,4
+m3-unified-btf-20261005/codegen.json,0,json,[0].id,11326
+m3-unified-btf-20261005/codegen.json,0,json,[0].function,shmem_get_inode
+m3-unified-btf-20261005/codegen.json,0,json,[0].source,kernel-src/mm/shmem.c
+m3-unified-btf-20261005/codegen.json,0,json,[0].internal_calls,6
+m3-unified-btf-20261005/codegen.json,0,json,[0].internal_callees,
+m3-unified-btf-20261005/codegen.json,0,json,[0].donor_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[0].indirect_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[0].asm_sites,2
+m3-unified-btf-20261005/codegen.json,0,json,[0].closure_defs,9
+m3-unified-btf-20261005/codegen.json,0,json,[0].native_imports,6
+m3-unified-btf-20261005/codegen.json,0,json,[0].missing_btf_fallbacks,0
+m3-unified-btf-20261005/codegen.json,0,json,[0].compiled_exports,0
+m3-unified-btf-20261005/codegen.json,0,json,[0].constant_callback_args,0
+m3-unified-btf-20261005/codegen.json,0,json,[0].unit,.build/r-f696-route/unified/units/units/11326.bc
+m3-unified-btf-20261005/codegen.json,0,json,[0].stage,bpf_codegen
+m3-unified-btf-20261005/codegen.json,0,json,[0].reason,error: kernel-src/fs/libfs.c:2125:25: in function ebpfos_function_entry i32 (ptr): only small returns supported
+m3-unified-btf-20261005/codegen.json,0,json,[0].contracts.output,null
+m3-unified-btf-20261005/codegen.json,0,json,[0].contracts.identity,null
+m3-unified-btf-20261005/codegen.json,0,json,[0].contracts.field,null
+m3-unified-btf-20261005/codegen.json,0,json,[1].id,12351
+m3-unified-btf-20261005/codegen.json,0,json,[1].function,do_brk_flags
+m3-unified-btf-20261005/codegen.json,0,json,[1].source,kernel-src/mm/vma.c
+m3-unified-btf-20261005/codegen.json,0,json,[1].internal_calls,11
+m3-unified-btf-20261005/codegen.json,0,json,[1].internal_callees,
+m3-unified-btf-20261005/codegen.json,0,json,[1].donor_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[1].indirect_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[1].asm_sites,3
+m3-unified-btf-20261005/codegen.json,0,json,[1].closure_defs,25
+m3-unified-btf-20261005/codegen.json,0,json,[1].native_imports,11
+m3-unified-btf-20261005/codegen.json,0,json,[1].missing_btf_fallbacks,0
+m3-unified-btf-20261005/codegen.json,0,json,[1].compiled_exports,0
+m3-unified-btf-20261005/codegen.json,0,json,[1].constant_callback_args,0
+m3-unified-btf-20261005/codegen.json,0,json,[1].unit,.build/r-f696-route/unified/units/units/12351.bc
+m3-unified-btf-20261005/codegen.json,0,json,[1].stage,bpf_codegen
+m3-unified-btf-20261005/codegen.json,0,json,[1].reason,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-unified-btf-20261005/codegen.json,0,json,[1].contracts.output,null
+m3-unified-btf-20261005/codegen.json,0,json,[1].contracts.identity,null
+m3-unified-btf-20261005/codegen.json,0,json,[1].contracts.field,null
+m3-unified-btf-20261005/codegen.json,0,json,[2].id,14097
+m3-unified-btf-20261005/codegen.json,0,json,[2].function,do_splice_direct_actor
+m3-unified-btf-20261005/codegen.json,0,json,[2].source,kernel-src/fs/splice.c
+m3-unified-btf-20261005/codegen.json,0,json,[2].internal_calls,1
+m3-unified-btf-20261005/codegen.json,0,json,[2].internal_callees,
+m3-unified-btf-20261005/codegen.json,0,json,[2].donor_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[2].indirect_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[2].asm_sites,0
+m3-unified-btf-20261005/codegen.json,0,json,[2].closure_defs,1
+m3-unified-btf-20261005/codegen.json,0,json,[2].native_imports,1
+m3-unified-btf-20261005/codegen.json,0,json,[2].missing_btf_fallbacks,0
+m3-unified-btf-20261005/codegen.json,0,json,[2].compiled_exports,0
+m3-unified-btf-20261005/codegen.json,0,json,[2].constant_callback_args,0
+m3-unified-btf-20261005/codegen.json,0,json,[2].unit,.build/r-f696-route/unified/units/units/14097.bc
+m3-unified-btf-20261005/codegen.json,0,json,[2].stage,built
+m3-unified-btf-20261005/codegen.json,0,json,[2].reason,
+m3-unified-btf-20261005/codegen.json,0,json,[2].contracts.output,null
+m3-unified-btf-20261005/codegen.json,0,json,[2].contracts.identity,null
+m3-unified-btf-20261005/codegen.json,0,json,[2].contracts.field,null
+m3-unified-btf-20261005/codegen.json,0,json,[3].id,14099
+m3-unified-btf-20261005/codegen.json,0,json,[3].function,splice_direct_to_actor
+m3-unified-btf-20261005/codegen.json,0,json,[3].source,kernel-src/fs/splice.c
+m3-unified-btf-20261005/codegen.json,0,json,[3].internal_calls,3
+m3-unified-btf-20261005/codegen.json,0,json,[3].internal_callees,
+m3-unified-btf-20261005/codegen.json,0,json,[3].donor_calls,0
+m3-unified-btf-20261005/codegen.json,0,json,[3].indirect_calls,3
+m3-unified-btf-20261005/codegen.json,0,json,[3].asm_sites,1
+m3-unified-btf-20261005/codegen.json,0,json,[3].closure_defs,20
+m3-unified-btf-20261005/codegen.json,0,json,[3].native_imports,3
+m3-unified-btf-20261005/codegen.json,0,json,[3].missing_btf_fallbacks,0
+m3-unified-btf-20261005/codegen.json,0,json,[3].compiled_exports,0
+m3-unified-btf-20261005/codegen.json,0,json,[3].constant_callback_args,0
+m3-unified-btf-20261005/codegen.json,0,json,[3].unit,.build/r-f696-route/unified/units/units/14099.bc
+m3-unified-btf-20261005/codegen.json,0,json,[3].stage,imports
+m3-unified-btf-20261005/codegen.json,0,json,[3].reason,LLVM ERROR: missing native address for indirect target: btf_id_cmp_func.10395
+m3-unified-btf-20261005/codegen.json,0,json,[3].contracts.output,null
+m3-unified-btf-20261005/codegen.json,0,json,[3].contracts.identity,null
+m3-unified-btf-20261005/codegen.json,0,json,[3].contracts.field,null
+m3-unified-btf-20261005/after.json,0,json,.length,1031
+m3-unified-btf-20261005/inputs.json,0,json,llvm,Ubuntu LLVM version 18.1.3
+m3-unified-btf-20261005/inputs.json,0,json,elf,/workspaces/repository/.build/r-f696-route/build/vmlinux
+m3-unified-btf-20261005/inputs.json,0,json,pipeline,runtime/unified_cohort.py
+m3-unified-btf-20261005/inputs.json,0,json,config.cohort,/workspaces/repository/experiments/m2-busybox-set/canonical-executed.tsv
+m3-unified-btf-20261005/inputs.json,0,json,config.bpftool,/workspaces/repository/.build/tools/s-bpftool/bpftool
+m3-unified-btf-20261005/inputs.json,0,json,config.vmlinux,/workspaces/repository/.build/r-f696-route/build/vmlinux
+m3-unified-btf-20261005/inputs.json,0,json,config.system_map,/workspaces/repository/.build/r-f696-route/build/System.map
+m3-unified-btf-20261005/inputs.json,0,json,config.features,/workspaces/repository/.build/r-f696-route/global-identity/feature-bits.tsv
+m3-unified-btf-20261005/inputs.json,0,json,config.x86_table,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+m3-unified-btf-20261005/inputs.json,0,json,config.section_plugin,/workspaces/repository/.build/r-f696-route/section-entry/sections.so
+m3-unified-btf-20261005/inputs.json,0,json,config.machine_plugin,/workspaces/repository/.build/r-f696-route/tooling/machine.so
+m3-unified-btf-20261005/inputs.json,0,json,config.x86_plugin,/workspaces/repository/.build/r-f696-route/section-entry/p.so
+m3-unified-btf-20261005/inputs.json,0,json,config.address_plugin,/workspaces/repository/.build/r-f696-route/address-entry/address.so
+m3-unified-btf-20261005/inputs.json,0,json,config.indirect_plugin,/workspaces/repository/.build/r-f696-route/callback-entry/indirect.so
+m3-unified-btf-20261005/inputs.json,0,json,config.abi_plugin,/workspaces/repository/.build/r-f696-route/normal-entry/abi.so
+m3-unified-btf-20261005/inputs.json,0,json,config.native_import_plugin,/workspaces/repository/.build/r-f696-route/unified/native-imports.so
+m3-unified-btf-20261005/inputs.json,0,json,elf_sha256,2009a3845c8846d4fbf2e2f769cd54ed958fdaad3bc4f7f5a7e69534f179c2cf
+m3-unified-btf-20261005/inputs.json,0,json,manifest_sha256,ce7dec37ccbadf7818b221b76e4db7ea55e780be735864ae5501c878a40bc4bd
+m3-unified-btf-20261005/inputs.json,0,json,generator_sha256,3e3ef130d0d1c16f623c523ebbb93ef2e38e692e13aaa5c5aaa2682c3475b1a0
+m3-unified-btf-20261005/inputs.json,0,json,pipeline_sha256,370ce03a8954c2e4c07d23aca107880d9e8f1f1b3921039a9f9b129fb0a6a12d

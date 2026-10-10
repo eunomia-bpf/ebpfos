@@ -1,0 +1,791 @@
+member,line_in_preview,record,key,value
+p-loop-direct-slot-20261005/kernel-btf.txt,9812,repeated_observation,occurrences,4
+p-loop-direct-slot-20261005/kernel-btf.txt,9812,repeated_observation,last_source_line,35922
+p-loop-direct-slot-20261005/kernel-btf.txt,10378,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,10378,repeated_observation,last_source_line,10383
+p-loop-direct-slot-20261005/kernel-btf.txt,10406,repeated_observation,occurrences,7
+p-loop-direct-slot-20261005/kernel-btf.txt,10406,repeated_observation,last_source_line,58931
+p-loop-direct-slot-20261005/kernel-btf.txt,11722,repeated_observation,occurrences,9
+p-loop-direct-slot-20261005/kernel-btf.txt,11722,repeated_observation,last_source_line,54204
+p-loop-direct-slot-20261005/kernel-btf.txt,11961,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,11961,repeated_observation,last_source_line,55227
+p-loop-direct-slot-20261005/kernel-btf.txt,12592,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,12592,repeated_observation,last_source_line,12595
+p-loop-direct-slot-20261005/kernel-btf.txt,12614,repeated_observation,occurrences,4
+p-loop-direct-slot-20261005/kernel-btf.txt,12614,repeated_observation,last_source_line,57293
+p-loop-direct-slot-20261005/kernel-btf.txt,16191,repeated_observation,occurrences,9
+p-loop-direct-slot-20261005/kernel-btf.txt,16191,repeated_observation,last_source_line,59581
+p-loop-direct-slot-20261005/kernel-btf.txt,16880,repeated_observation,occurrences,5
+p-loop-direct-slot-20261005/kernel-btf.txt,16880,repeated_observation,last_source_line,53047
+p-loop-direct-slot-20261005/kernel-btf.txt,17303,repeated_observation,occurrences,8
+p-loop-direct-slot-20261005/kernel-btf.txt,17303,repeated_observation,last_source_line,61234
+p-loop-direct-slot-20261005/kernel-btf.txt,28065,repeated_observation,occurrences,3
+p-loop-direct-slot-20261005/kernel-btf.txt,28065,repeated_observation,last_source_line,47001
+p-loop-direct-slot-20261005/kernel-btf.txt,30216,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,30216,repeated_observation,last_source_line,58178
+p-loop-direct-slot-20261005/kernel-btf.txt,33827,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,33827,repeated_observation,last_source_line,34162
+p-loop-direct-slot-20261005/kernel-btf.txt,41040,repeated_observation,occurrences,4
+p-loop-direct-slot-20261005/kernel-btf.txt,41040,repeated_observation,last_source_line,41452
+p-loop-direct-slot-20261005/kernel-btf.txt,41820,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,41820,repeated_observation,last_source_line,41827
+p-loop-direct-slot-20261005/kernel-btf.txt,47207,repeated_observation,occurrences,5
+p-loop-direct-slot-20261005/kernel-btf.txt,47207,repeated_observation,last_source_line,51766
+p-loop-direct-slot-20261005/kernel-btf.txt,51197,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,51197,repeated_observation,last_source_line,51390
+p-loop-direct-slot-20261005/kernel-btf.txt,51199,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,51199,repeated_observation,last_source_line,51392
+p-loop-direct-slot-20261005/kernel-btf.txt,51255,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,51255,repeated_observation,last_source_line,52081
+p-loop-direct-slot-20261005/kernel-btf.txt,73384,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,73384,repeated_observation,last_source_line,73394
+p-loop-direct-slot-20261005/kernel-btf.txt,74644,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,74644,repeated_observation,last_source_line,74654
+p-loop-direct-slot-20261005/kernel-btf.txt,84580,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,84580,repeated_observation,last_source_line,84592
+p-loop-direct-slot-20261005/kernel-btf.txt,85941,repeated_observation,occurrences,4
+p-loop-direct-slot-20261005/kernel-btf.txt,85941,repeated_observation,last_source_line,99221
+p-loop-direct-slot-20261005/kernel-btf.txt,86887,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,86887,repeated_observation,last_source_line,103105
+p-loop-direct-slot-20261005/kernel-btf.txt,103836,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,103836,repeated_observation,last_source_line,115085
+p-loop-direct-slot-20261005/kernel-btf.txt,110696,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,110696,repeated_observation,last_source_line,110718
+p-loop-direct-slot-20261005/kernel-btf.txt,111365,repeated_observation,occurrences,2
+p-loop-direct-slot-20261005/kernel-btf.txt,111365,repeated_observation,last_source_line,111374
+p-loop-direct-slot-20261005/kernel-btf.txt,2289,observation,text,'duration' type_id=25984 bits_offset=288
+p-loop-direct-slot-20261005/kernel-btf.txt,2289,field,type_id,25984
+p-loop-direct-slot-20261005/kernel-btf.txt,2289,field,bits_offset,288
+p-loop-direct-slot-20261005/kernel-btf.txt,3150,observation,text,'___GFP_RETRY_MAYFAIL_BIT' val=14
+p-loop-direct-slot-20261005/kernel-btf.txt,3150,field,val,14
+p-loop-direct-slot-20261005/kernel-btf.txt,3151,observation,text,'___GFP_NOFAIL_BIT' val=15
+p-loop-direct-slot-20261005/kernel-btf.txt,3151,field,val,15
+p-loop-direct-slot-20261005/kernel-btf.txt,3905,observation,text,'timeout' type_id=48575 bits_offset=32
+p-loop-direct-slot-20261005/kernel-btf.txt,3905,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,3905,field,bits_offset,32
+p-loop-direct-slot-20261005/kernel-btf.txt,7434,observation,text,'TRACE_SIGNAL_OVERFLOW_FAIL' val=3
+p-loop-direct-slot-20261005/kernel-btf.txt,7434,field,val,3
+p-loop-direct-slot-20261005/kernel-btf.txt,8370,observation,text,'error' type_id=37467 bits_offset=192
+p-loop-direct-slot-20261005/kernel-btf.txt,8370,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,8370,field,bits_offset,192
+p-loop-direct-slot-20261005/kernel-btf.txt,9202,observation,text,'ACPI_IMODE_LOAD_PASS1' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,9202,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,9203,observation,text,'ACPI_IMODE_LOAD_PASS2' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,9203,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,9812,observation,text,'result' type_id=37467
+p-loop-direct-slot-20261005/kernel-btf.txt,9812,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,10378,observation,text,'logical_result' type_id=2004
+p-loop-direct-slot-20261005/kernel-btf.txt,10378,field,type_id,2004
+p-loop-direct-slot-20261005/kernel-btf.txt,10406,observation,text,'timeout' type_id=48306
+p-loop-direct-slot-20261005/kernel-btf.txt,10406,field,type_id,48306
+p-loop-direct-slot-20261005/kernel-btf.txt,10635,observation,text,'out_result' type_id=643
+p-loop-direct-slot-20261005/kernel-btf.txt,10635,field,type_id,643
+p-loop-direct-slot-20261005/kernel-btf.txt,11722,observation,text,'failed' type_id=37467
+p-loop-direct-slot-20261005/kernel-btf.txt,11722,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,11961,observation,text,'timeout' type_id=4022
+p-loop-direct-slot-20261005/kernel-btf.txt,11961,field,type_id,4022
+p-loop-direct-slot-20261005/kernel-btf.txt,12592,observation,text,'result' type_id=1274
+p-loop-direct-slot-20261005/kernel-btf.txt,12592,field,type_id,1274
+p-loop-direct-slot-20261005/kernel-btf.txt,12614,observation,text,'result' type_id=643
+p-loop-direct-slot-20261005/kernel-btf.txt,12614,field,type_id,643
+p-loop-direct-slot-20261005/kernel-btf.txt,12617,observation,text,'result' type_id=984
+p-loop-direct-slot-20261005/kernel-btf.txt,12617,field,type_id,984
+p-loop-direct-slot-20261005/kernel-btf.txt,13587,observation,text,'hardware_entry_failure_reason' type_id=25985 bits_offset=0
+p-loop-direct-slot-20261005/kernel-btf.txt,13587,field,type_id,25985
+p-loop-direct-slot-20261005/kernel-btf.txt,13587,field,bits_offset,0
+p-loop-direct-slot-20261005/kernel-btf.txt,13675,observation,text,'error' type_id=25986 bits_offset=0
+p-loop-direct-slot-20261005/kernel-btf.txt,13675,field,type_id,25986
+p-loop-direct-slot-20261005/kernel-btf.txt,13675,field,bits_offset,0
+p-loop-direct-slot-20261005/kernel-btf.txt,13742,observation,text,'emulation_failure' type_id=6376 bits_offset=0
+p-loop-direct-slot-20261005/kernel-btf.txt,13742,field,type_id,6376
+p-loop-direct-slot-20261005/kernel-btf.txt,13742,field,bits_offset,0
+p-loop-direct-slot-20261005/kernel-btf.txt,13779,observation,text,'result' type_id=25985 bits_offset=64
+p-loop-direct-slot-20261005/kernel-btf.txt,13779,field,type_id,25985
+p-loop-direct-slot-20261005/kernel-btf.txt,13779,field,bits_offset,64
+p-loop-direct-slot-20261005/kernel-btf.txt,13798,observation,text,'result' type_id=25985 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,13798,field,type_id,25985
+p-loop-direct-slot-20261005/kernel-btf.txt,13798,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,13900,observation,text,'invalid' type_id=48575 bits_offset=11 bitfield_size=1
+p-loop-direct-slot-20261005/kernel-btf.txt,13900,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,13900,field,bits_offset,11
+p-loop-direct-slot-20261005/kernel-btf.txt,13900,field,bitfield_size,1
+p-loop-direct-slot-20261005/kernel-btf.txt,14870,observation,text,'ZSTD_error_dictionaryCreation_failed' val=34
+p-loop-direct-slot-20261005/kernel-btf.txt,14870,field,val,34
+p-loop-direct-slot-20261005/kernel-btf.txt,14892,observation,text,'ZSTD_error_sequenceProducer_failed' val=106
+p-loop-direct-slot-20261005/kernel-btf.txt,14892,field,val,106
+p-loop-direct-slot-20261005/kernel-btf.txt,15007,observation,text,'error' type_id=45312 bits_offset=0
+p-loop-direct-slot-20261005/kernel-btf.txt,15007,field,type_id,45312
+p-loop-direct-slot-20261005/kernel-btf.txt,15007,field,bits_offset,0
+p-loop-direct-slot-20261005/kernel-btf.txt,16191,observation,text,'error' type_id=7153
+p-loop-direct-slot-20261005/kernel-btf.txt,16191,field,type_id,7153
+p-loop-direct-slot-20261005/kernel-btf.txt,16880,observation,text,'timeout' type_id=48576
+p-loop-direct-slot-20261005/kernel-btf.txt,16880,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,17303,observation,text,'timeout' type_id=39112
+p-loop-direct-slot-20261005/kernel-btf.txt,17303,field,type_id,39112
+p-loop-direct-slot-20261005/kernel-btf.txt,17816,observation,text,'GP_PASSED' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,17816,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,23268,observation,text,'result' type_id=39112
+p-loop-direct-slot-20261005/kernel-btf.txt,23268,field,type_id,39112
+p-loop-direct-slot-20261005/kernel-btf.txt,27602,observation,text,'duration' type_id=48575
+p-loop-direct-slot-20261005/kernel-btf.txt,27602,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,28065,observation,text,'timeout' type_id=37467
+p-loop-direct-slot-20261005/kernel-btf.txt,28065,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,30216,observation,text,'error' type_id=37467
+p-loop-direct-slot-20261005/kernel-btf.txt,30216,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,33827,observation,text,'duration' type_id=48577
+p-loop-direct-slot-20261005/kernel-btf.txt,33827,field,type_id,48577
+p-loop-direct-slot-20261005/kernel-btf.txt,35672,observation,text,'transition_failed' type_id=37467
+p-loop-direct-slot-20261005/kernel-btf.txt,35672,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,36711,observation,text,'result' type_id=14469
+p-loop-direct-slot-20261005/kernel-btf.txt,36711,field,type_id,14469
+p-loop-direct-slot-20261005/kernel-btf.txt,36841,observation,text,'ARCH_UPROBE_FLAG_OPTIMIZE_FAIL' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,36841,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,37114,observation,text,'fail' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,37114,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,38843,observation,text,'result' type_id=1247
+p-loop-direct-slot-20261005/kernel-btf.txt,38843,field,type_id,1247
+p-loop-direct-slot-20261005/kernel-btf.txt,39138,observation,text,'nr_failed' type_id=377
+p-loop-direct-slot-20261005/kernel-btf.txt,39138,field,type_id,377
+p-loop-direct-slot-20261005/kernel-btf.txt,41040,observation,text,'processed' type_id=48575
+p-loop-direct-slot-20261005/kernel-btf.txt,41040,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,41820,observation,text,'probe_pass' type_id=2450
+p-loop-direct-slot-20261005/kernel-btf.txt,41820,field,type_id,2450
+p-loop-direct-slot-20261005/kernel-btf.txt,41912,observation,text,'extra_pass' type_id=29506
+p-loop-direct-slot-20261005/kernel-btf.txt,41912,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,42420,observation,text,'result' type_id=5
+p-loop-direct-slot-20261005/kernel-btf.txt,42420,field,type_id,5
+p-loop-direct-slot-20261005/kernel-btf.txt,43808,observation,text,'first_pass' type_id=75
+p-loop-direct-slot-20261005/kernel-btf.txt,43808,field,type_id,75
+p-loop-direct-slot-20261005/kernel-btf.txt,43811,observation,text,'first_pass' type_id=29506
+p-loop-direct-slot-20261005/kernel-btf.txt,43811,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,45162,observation,text,'error' type_id=1274
+p-loop-direct-slot-20261005/kernel-btf.txt,45162,field,type_id,1274
+p-loop-direct-slot-20261005/kernel-btf.txt,47207,observation,text,'timeout' type_id=48575
+p-loop-direct-slot-20261005/kernel-btf.txt,47207,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,48219,observation,text,'TP_ERR_FAIL_REG_PROBE' val=55
+p-loop-direct-slot-20261005/kernel-btf.txt,48219,field,val,55
+p-loop-direct-slot-20261005/kernel-btf.txt,51197,observation,text,'failed' type_id=48576
+p-loop-direct-slot-20261005/kernel-btf.txt,51197,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,51199,observation,text,'thp_failed' type_id=48576
+p-loop-direct-slot-20261005/kernel-btf.txt,51199,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,51255,observation,text,'result' type_id=2941
+p-loop-direct-slot-20261005/kernel-btf.txt,51255,field,type_id,2941
+p-loop-direct-slot-20261005/kernel-btf.txt,52435,observation,text,'open_failed' type_id=29506
+p-loop-direct-slot-20261005/kernel-btf.txt,52435,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,54079,observation,text,'fatal' type_id=29506
+p-loop-direct-slot-20261005/kernel-btf.txt,54079,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,57934,observation,text,'duration' type_id=37467
+p-loop-direct-slot-20261005/kernel-btf.txt,57934,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,59252,observation,text,'timeout' type_id=3751
+p-loop-direct-slot-20261005/kernel-btf.txt,59252,field,type_id,3751
+p-loop-direct-slot-20261005/kernel-btf.txt,59538,observation,text,'timeout' type_id=244
+p-loop-direct-slot-20261005/kernel-btf.txt,59538,field,type_id,244
+p-loop-direct-slot-20261005/kernel-btf.txt,61942,observation,text,type_id=34402 offset=142216 size=8 (VAR 'ebpfos_function_result')
+p-loop-direct-slot-20261005/kernel-btf.txt,61942,field,type_id,34402
+p-loop-direct-slot-20261005/kernel-btf.txt,61942,field,offset,142216
+p-loop-direct-slot-20261005/kernel-btf.txt,61942,field,size,8
+p-loop-direct-slot-20261005/kernel-btf.txt,62793,observation,text,[23963] FUNC '__bpf_trace_bpf_xdp_link_attach_failed' type_id=16774 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,62793,field,type_id,16774
+p-loop-direct-slot-20261005/kernel-btf.txt,62793,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,62883,observation,text,[24053] FUNC '__bpf_trace_mm_vmscan_kswapd_reclaim_fail' type_id=9814 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,62883,field,type_id,9814
+p-loop-direct-slot-20261005/kernel-btf.txt,62883,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,62913,observation,text,[24083] FUNC '__bpf_trace_percpu_alloc_percpu_fail' type_id=19306 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,62913,field,type_id,19306
+p-loop-direct-slot-20261005/kernel-btf.txt,62913,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,63135,observation,text,[24296] FUNC '__dev_probe_failed' type_id=21053 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,63135,field,type_id,21053
+p-loop-direct-slot-20261005/kernel-btf.txt,63135,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,63283,observation,text,[24444] FUNC '__do_trace_mm_vmscan_kswapd_reclaim_fail' type_id=9840 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,63283,field,type_id,9840
+p-loop-direct-slot-20261005/kernel-btf.txt,63283,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,63308,observation,text,[24469] FUNC '__do_trace_percpu_alloc_percpu_fail' type_id=19333 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,63308,field,type_id,19333
+p-loop-direct-slot-20261005/kernel-btf.txt,63308,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,63431,observation,text,[24592] FUNC '__do_trace_x86_fpu_xstate_check_failed' type_id=11430 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,63431,field,type_id,11430
+p-loop-direct-slot-20261005/kernel-btf.txt,63431,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,63996,observation,text,[25101] FUNC '__probestub_bpf_xdp_link_attach_failed' type_id=16774 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,63996,field,type_id,16774
+p-loop-direct-slot-20261005/kernel-btf.txt,63996,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64115,observation,text,[25220] FUNC '__probestub_mm_vmscan_kswapd_reclaim_fail' type_id=9814 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64115,field,type_id,9814
+p-loop-direct-slot-20261005/kernel-btf.txt,64115,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64151,observation,text,[25256] FUNC '__probestub_percpu_alloc_percpu_fail' type_id=19306 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64151,field,type_id,19306
+p-loop-direct-slot-20261005/kernel-btf.txt,64151,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64286,observation,text,[25391] FUNC '__probestub_x86_fpu_xstate_check_failed' type_id=12579 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64286,field,type_id,12579
+p-loop-direct-slot-20261005/kernel-btf.txt,64286,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64607,observation,text,[25668] FUNC '__traceiter_bpf_xdp_link_attach_failed' type_id=16866 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64607,field,type_id,16866
+p-loop-direct-slot-20261005/kernel-btf.txt,64607,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64726,observation,text,[25787] FUNC '__traceiter_mm_vmscan_kswapd_reclaim_fail' type_id=9901 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64726,field,type_id,9901
+p-loop-direct-slot-20261005/kernel-btf.txt,64726,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64762,observation,text,[25823] FUNC '__traceiter_percpu_alloc_percpu_fail' type_id=19370 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64762,field,type_id,19370
+p-loop-direct-slot-20261005/kernel-btf.txt,64762,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,64897,observation,text,[25958] FUNC '__traceiter_x86_fpu_xstate_check_failed' type_id=12658 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,64897,field,type_id,12658
+p-loop-direct-slot-20261005/kernel-btf.txt,64897,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,66353,observation,text,[26968] FUNC 'acpi_ds_delete_result_if_not_used' type_id=7315 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,66353,field,type_id,7315
+p-loop-direct-slot-20261005/kernel-btf.txt,66353,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,66386,observation,text,[27001] FUNC 'acpi_ds_is_result_used' type_id=7320 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,66386,field,type_id,7320
+p-loop-direct-slot-20261005/kernel-btf.txt,66386,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,66406,observation,text,[27021] FUNC 'acpi_ds_result_pop' type_id=5374 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,66406,field,type_id,5374
+p-loop-direct-slot-20261005/kernel-btf.txt,66406,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,66407,observation,text,[27022] FUNC 'acpi_ds_result_push' type_id=5375 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,66407,field,type_id,5375
+p-loop-direct-slot-20261005/kernel-btf.txt,66407,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,66593,observation,text,[27158] FUNC 'acpi_evaluation_failure_warn' type_id=17717 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,66593,field,type_id,17717
+p-loop-direct-slot-20261005/kernel-btf.txt,66593,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,68122,observation,text,[27831] FUNC 'acpi_passive_trip_temp' type_id=19376 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,68122,field,type_id,19376
+p-loop-direct-slot-20261005/kernel-btf.txt,68122,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,68974,observation,text,[28095] STRUCT 'acpi_result_values' size=80 vlen=6
+p-loop-direct-slot-20261005/kernel-btf.txt,68974,field,size,80
+p-loop-direct-slot-20261005/kernel-btf.txt,68974,field,vlen,6
+p-loop-direct-slot-20261005/kernel-btf.txt,69411,observation,text,[28272] STRUCT 'acpi_thermal_passive' size=48 vlen=4
+p-loop-direct-slot-20261005/kernel-btf.txt,69411,field,size,48
+p-loop-direct-slot-20261005/kernel-btf.txt,69411,field,vlen,4
+p-loop-direct-slot-20261005/kernel-btf.txt,69656,observation,text,'current_result' type_id=48312 bits_offset=152
+p-loop-direct-slot-20261005/kernel-btf.txt,69656,field,type_id,48312
+p-loop-direct-slot-20261005/kernel-btf.txt,69656,field,bits_offset,152
+p-loop-direct-slot-20261005/kernel-btf.txt,69839,observation,text,[28536] STRUCT 'adjtimex_result' size=24 vlen=3
+p-loop-direct-slot-20261005/kernel-btf.txt,69839,field,size,24
+p-loop-direct-slot-20261005/kernel-btf.txt,69839,field,vlen,3
+p-loop-direct-slot-20261005/kernel-btf.txt,70080,observation,text,[28683] FUNC 'alps_passthrough_mode_v2' type_id=7369 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,70080,field,type_id,7369
+p-loop-direct-slot-20261005/kernel-btf.txt,70080,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,70081,observation,text,[28684] FUNC 'alps_passthrough_mode_v3' type_id=7370 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,70081,field,type_id,7370
+p-loop-direct-slot-20261005/kernel-btf.txt,70081,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,70265,observation,text,'AMD_PSTATE_PASSIVE' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,70265,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,71745,observation,text,'timeout' type_id=4961 bits_offset=448
+p-loop-direct-slot-20261005/kernel-btf.txt,71745,field,type_id,4961
+p-loop-direct-slot-20261005/kernel-btf.txt,71745,field,bits_offset,448
+p-loop-direct-slot-20261005/kernel-btf.txt,71771,observation,text,'timeout' type_id=48575 bits_offset=640
+p-loop-direct-slot-20261005/kernel-btf.txt,71771,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,71771,field,bits_offset,640
+p-loop-direct-slot-20261005/kernel-btf.txt,72917,observation,text,'verified' type_id=29506 bits_offset=25 bitfield_size=1
+p-loop-direct-slot-20261005/kernel-btf.txt,72917,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,72917,field,bits_offset,25
+p-loop-direct-slot-20261005/kernel-btf.txt,72917,field,bitfield_size,1
+p-loop-direct-slot-20261005/kernel-btf.txt,73082,observation,text,'nospec_result' type_id=29506 bits_offset=520
+p-loop-direct-slot-20261005/kernel-btf.txt,73082,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,73082,field,bits_offset,520
+p-loop-direct-slot-20261005/kernel-btf.txt,73367,observation,text,[30094] FUNC 'bpf_jit_bypass_spec_v1' type_id=703 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,73367,field,type_id,703
+p-loop-direct-slot-20261005/kernel-btf.txt,73367,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,73368,observation,text,[30095] FUNC 'bpf_jit_bypass_spec_v4' type_id=703 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,73368,field,type_id,703
+p-loop-direct-slot-20261005/kernel-btf.txt,73368,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,73384,observation,text,'tailcall_bypass' type_id=75 bits_offset=64
+p-loop-direct-slot-20261005/kernel-btf.txt,73384,field,type_id,75
+p-loop-direct-slot-20261005/kernel-btf.txt,73384,field,bits_offset,64
+p-loop-direct-slot-20261005/kernel-btf.txt,74644,observation,text,'opt_failed' type_id=29506 bits_offset=392
+p-loop-direct-slot-20261005/kernel-btf.txt,74644,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,74644,field,bits_offset,392
+p-loop-direct-slot-20261005/kernel-btf.txt,74964,observation,text,[30614] FUNC 'bpf_selem_unlink_nofail' type_id=18531 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,74964,field,type_id,18531
+p-loop-direct-slot-20261005/kernel-btf.txt,74964,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,75180,observation,text,[30723] ENUM 'bpf_struct_walk_result' encoding=UNSIGNED size=4 vlen=4
+p-loop-direct-slot-20261005/kernel-btf.txt,75180,field,encoding,UNSIGNED
+p-loop-direct-slot-20261005/kernel-btf.txt,75180,field,size,4
+p-loop-direct-slot-20261005/kernel-btf.txt,75180,field,vlen,4
+p-loop-direct-slot-20261005/kernel-btf.txt,76243,observation,text,[31227] TYPEDEF 'btf_trace_bpf_xdp_link_attach_failed' type_id=3722
+p-loop-direct-slot-20261005/kernel-btf.txt,76243,field,type_id,3722
+p-loop-direct-slot-20261005/kernel-btf.txt,76362,observation,text,[31346] TYPEDEF 'btf_trace_mm_vmscan_kswapd_reclaim_fail' type_id=9343
+p-loop-direct-slot-20261005/kernel-btf.txt,76362,field,type_id,9343
+p-loop-direct-slot-20261005/kernel-btf.txt,76398,observation,text,[31382] TYPEDEF 'btf_trace_percpu_alloc_percpu_fail' type_id=19120
+p-loop-direct-slot-20261005/kernel-btf.txt,76398,field,type_id,19120
+p-loop-direct-slot-20261005/kernel-btf.txt,76532,observation,text,[31516] TYPEDEF 'btf_trace_x86_fpu_xstate_check_failed' type_id=12110
+p-loop-direct-slot-20261005/kernel-btf.txt,76532,field,type_id,12110
+p-loop-direct-slot-20261005/kernel-btf.txt,77620,observation,text,[32201] ENUM 'compact_result' encoding=UNSIGNED size=4 vlen=9
+p-loop-direct-slot-20261005/kernel-btf.txt,77620,field,encoding,UNSIGNED
+p-loop-direct-slot-20261005/kernel-btf.txt,77620,field,size,4
+p-loop-direct-slot-20261005/kernel-btf.txt,77620,field,vlen,9
+p-loop-direct-slot-20261005/kernel-btf.txt,78452,observation,text,[32639] FUNC 'cpu_show_spec_store_bypass' type_id=7472 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,78452,field,type_id,7472
+p-loop-direct-slot-20261005/kernel-btf.txt,78452,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,78772,observation,text,'fail' type_id=32802 bits_offset=64
+p-loop-direct-slot-20261005/kernel-btf.txt,78772,field,type_id,32802
+p-loop-direct-slot-20261005/kernel-btf.txt,78772,field,bits_offset,64
+p-loop-direct-slot-20261005/kernel-btf.txt,78781,observation,text,'result' type_id=37467 bits_offset=416
+p-loop-direct-slot-20261005/kernel-btf.txt,78781,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,78781,field,bits_offset,416
+p-loop-direct-slot-20261005/kernel-btf.txt,79186,observation,text,'rejected' type_id=48577 bits_offset=320
+p-loop-direct-slot-20261005/kernel-btf.txt,79186,field,type_id,48577
+p-loop-direct-slot-20261005/kernel-btf.txt,79186,field,bits_offset,320
+p-loop-direct-slot-20261005/kernel-btf.txt,79997,observation,text,'memory_failure' type_id=562 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,79997,field,type_id,562
+p-loop-direct-slot-20261005/kernel-btf.txt,79997,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,80002,observation,text,'memory_failure' type_id=8901 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,80002,field,type_id,8901
+p-loop-direct-slot-20261005/kernel-btf.txt,80002,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,80852,observation,text,[33726] TYPEDEF 'dma_async_tx_callback_result' type_id=9644
+p-loop-direct-slot-20261005/kernel-btf.txt,80852,field,type_id,9644
+p-loop-direct-slot-20261005/kernel-btf.txt,80861,observation,text,'callback_result' type_id=33726 bits_offset=384
+p-loop-direct-slot-20261005/kernel-btf.txt,80861,field,type_id,33726
+p-loop-direct-slot-20261005/kernel-btf.txt,80861,field,bits_offset,384
+p-loop-direct-slot-20261005/kernel-btf.txt,81166,observation,text,[33813] STRUCT 'dmaengine_result' size=8 vlen=2
+p-loop-direct-slot-20261005/kernel-btf.txt,81166,field,size,8
+p-loop-direct-slot-20261005/kernel-btf.txt,81166,field,vlen,2
+p-loop-direct-slot-20261005/kernel-btf.txt,81167,observation,text,'result' type_id=33814 bits_offset=0
+p-loop-direct-slot-20261005/kernel-btf.txt,81167,field,type_id,33814
+p-loop-direct-slot-20261005/kernel-btf.txt,81167,field,bits_offset,0
+p-loop-direct-slot-20261005/kernel-btf.txt,81169,observation,text,[33814] ENUM 'dmaengine_tx_result' encoding=UNSIGNED size=4 vlen=4
+p-loop-direct-slot-20261005/kernel-btf.txt,81169,field,encoding,UNSIGNED
+p-loop-direct-slot-20261005/kernel-btf.txt,81169,field,size,4
+p-loop-direct-slot-20261005/kernel-btf.txt,81169,field,vlen,4
+p-loop-direct-slot-20261005/kernel-btf.txt,81171,observation,text,'DMA_TRANS_READ_FAILED' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,81171,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,81172,observation,text,'DMA_TRANS_WRITE_FAILED' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,81172,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,81635,observation,text,'error' type_id=45057 bits_offset=768
+p-loop-direct-slot-20261005/kernel-btf.txt,81635,field,type_id,45057
+p-loop-direct-slot-20261005/kernel-btf.txt,81635,field,bits_offset,768
+p-loop-direct-slot-20261005/kernel-btf.txt,81656,observation,text,'link_failure' type_id=1916 bits_offset=576
+p-loop-direct-slot-20261005/kernel-btf.txt,81656,field,type_id,1916
+p-loop-direct-slot-20261005/kernel-btf.txt,81656,field,bits_offset,576
+p-loop-direct-slot-20261005/kernel-btf.txt,82189,observation,text,"[34402] VAR 'ebpfos_function_result' type_id=21782, linkage=static"
+p-loop-direct-slot-20261005/kernel-btf.txt,82189,field,type_id,"21782,"
+p-loop-direct-slot-20261005/kernel-btf.txt,82189,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,82190,observation,text,[34403] STRUCT 'ebpfos_function_result_scope' size=200 vlen=16
+p-loop-direct-slot-20261005/kernel-btf.txt,82190,field,size,200
+p-loop-direct-slot-20261005/kernel-btf.txt,82190,field,vlen,16
+p-loop-direct-slot-20261005/kernel-btf.txt,82230,observation,text,[34410] FUNC 'ebpfos_function_route_identity_result' type_id=22113 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,82230,field,type_id,22113
+p-loop-direct-slot-20261005/kernel-btf.txt,82230,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,82234,observation,text,[34414] FUNC 'ebpfos_function_route_pointer_result' type_id=22117 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,82234,field,type_id,22117
+p-loop-direct-slot-20261005/kernel-btf.txt,82234,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,82829,observation,text,[34700] FUNC 'error' type_id=12878 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,82829,field,type_id,12878
+p-loop-direct-slot-20261005/kernel-btf.txt,82829,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,83468,observation,text,'failed' type_id=37467 bits_offset=960
+p-loop-direct-slot-20261005/kernel-btf.txt,83468,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,83468,field,bits_offset,960
+p-loop-direct-slot-20261005/kernel-btf.txt,83512,observation,text,'offload_failed' type_id=48312 bits_offset=1216
+p-loop-direct-slot-20261005/kernel-btf.txt,83512,field,type_id,48312
+p-loop-direct-slot-20261005/kernel-btf.txt,83512,field,bits_offset,1216
+p-loop-direct-slot-20261005/kernel-btf.txt,84580,observation,text,'timeout' type_id=37467 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,84580,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,84580,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,84865,observation,text,'FS_CONTEXT_FAILED' val=6
+p-loop-direct-slot-20261005/kernel-btf.txt,84865,field,val,6
+p-loop-direct-slot-20261005/kernel-btf.txt,84871,observation,text,'error' type_id=37467 bits_offset=0
+p-loop-direct-slot-20261005/kernel-btf.txt,84871,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,84871,field,bits_offset,0
+p-loop-direct-slot-20261005/kernel-btf.txt,84902,observation,text,[35737] STRUCT 'fs_parse_result' size=16 vlen=2
+p-loop-direct-slot-20261005/kernel-btf.txt,84902,field,size,16
+p-loop-direct-slot-20261005/kernel-btf.txt,84902,field,vlen,2
+p-loop-direct-slot-20261005/kernel-btf.txt,84955,observation,text,'error' type_id=37467 bits_offset=544
+p-loop-direct-slot-20261005/kernel-btf.txt,84955,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,84955,field,bits_offset,544
+p-loop-direct-slot-20261005/kernel-btf.txt,85941,observation,text,'error' type_id=37467 bits_offset=288
+p-loop-direct-slot-20261005/kernel-btf.txt,85941,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,85941,field,bits_offset,288
+p-loop-direct-slot-20261005/kernel-btf.txt,85957,observation,text,'error' type_id=37467 bits_offset=320
+p-loop-direct-slot-20261005/kernel-btf.txt,85957,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,85957,field,bits_offset,320
+p-loop-direct-slot-20261005/kernel-btf.txt,86855,observation,text,[36827] FUNC 'hw_failure_emergency_action_func' type_id=5768 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,86855,field,type_id,5768
+p-loop-direct-slot-20261005/kernel-btf.txt,86855,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,86887,observation,text,'duration' type_id=48309 bits_offset=64
+p-loop-direct-slot-20261005/kernel-btf.txt,86887,field,type_id,48309
+p-loop-direct-slot-20261005/kernel-btf.txt,86887,field,bits_offset,64
+p-loop-direct-slot-20261005/kernel-btf.txt,87185,observation,text,[36987] FUNC 'iget_failed' type_id=5240 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,87185,field,type_id,5240
+p-loop-direct-slot-20261005/kernel-btf.txt,87185,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,88043,observation,text,[37369] FUNC 'input_pass_values' type_id=12966 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,88043,field,type_id,12966
+p-loop-direct-slot-20261005/kernel-btf.txt,88043,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,88161,observation,text,'INSN_MMIO_DECODE_FAILED' val=0
+p-loop-direct-slot-20261005/kernel-btf.txt,88161,field,val,0
+p-loop-direct-slot-20261005/kernel-btf.txt,89560,observation,text,'result' type_id=48574 bits_offset=16
+p-loop-direct-slot-20261005/kernel-btf.txt,89560,field,type_id,48574
+p-loop-direct-slot-20261005/kernel-btf.txt,89560,field,bits_offset,16
+p-loop-direct-slot-20261005/kernel-btf.txt,89570,observation,text,'result' type_id=48575 bits_offset=64
+p-loop-direct-slot-20261005/kernel-btf.txt,89570,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,89570,field,bits_offset,64
+p-loop-direct-slot-20261005/kernel-btf.txt,90622,observation,text,'result' type_id=37467 bits_offset=160
+p-loop-direct-slot-20261005/kernel-btf.txt,90622,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,90622,field,bits_offset,160
+p-loop-direct-slot-20261005/kernel-btf.txt,90645,observation,text,'result' type_id=210 bits_offset=256
+p-loop-direct-slot-20261005/kernel-btf.txt,90645,field,type_id,210
+p-loop-direct-slot-20261005/kernel-btf.txt,90645,field,bits_offset,256
+p-loop-direct-slot-20261005/kernel-btf.txt,90827,observation,text,'nr_possible_bypass_irqs' type_id=48576 bits_offset=1088
+p-loop-direct-slot-20261005/kernel-btf.txt,90827,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,90827,field,bits_offset,1088
+p-loop-direct-slot-20261005/kernel-btf.txt,91389,observation,text,'insn_emulation_fail' type_id=48309 bits_offset=8064
+p-loop-direct-slot-20261005/kernel-btf.txt,91389,field,type_id,48309
+p-loop-direct-slot-20261005/kernel-btf.txt,91389,field,bits_offset,8064
+p-loop-direct-slot-20261005/kernel-btf.txt,91407,observation,text,'halt_poll_fail_ns' type_id=48309 bits_offset=320
+p-loop-direct-slot-20261005/kernel-btf.txt,91407,field,type_id,48309
+p-loop-direct-slot-20261005/kernel-btf.txt,91407,field,bits_offset,320
+p-loop-direct-slot-20261005/kernel-btf.txt,91410,observation,text,'halt_poll_fail_hist' type_id=1414 bits_offset=2496
+p-loop-direct-slot-20261005/kernel-btf.txt,91410,field,type_id,1414
+p-loop-direct-slot-20261005/kernel-btf.txt,91410,field,bits_offset,2496
+p-loop-direct-slot-20261005/kernel-btf.txt,91582,observation,text,'invalid' type_id=48308 bits_offset=31 bitfield_size=1
+p-loop-direct-slot-20261005/kernel-btf.txt,91582,field,type_id,48308
+p-loop-direct-slot-20261005/kernel-btf.txt,91582,field,bits_offset,31
+p-loop-direct-slot-20261005/kernel-btf.txt,91582,field,bitfield_size,1
+p-loop-direct-slot-20261005/kernel-btf.txt,92631,observation,text,'MEMCG_SWAP_FAIL' val=8
+p-loop-direct-slot-20261005/kernel-btf.txt,92631,field,val,8
+p-loop-direct-slot-20261005/kernel-btf.txt,92801,observation,text,'MR_MEMORY_FAILURE' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,92801,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,93649,observation,text,'MTHP_STAT_SPLIT_FAILED' val=13
+p-loop-direct-slot-20261005/kernel-btf.txt,93649,field,val,13
+p-loop-direct-slot-20261005/kernel-btf.txt,93989,observation,text,'res_failed' type_id=48576 bits_offset=192
+p-loop-direct-slot-20261005/kernel-btf.txt,93989,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,93989,field,bits_offset,192
+p-loop-direct-slot-20261005/kernel-btf.txt,94853,observation,text,'sysctl_bypass_prot_mem' type_id=48312 bits_offset=176
+p-loop-direct-slot-20261005/kernel-btf.txt,94853,field,type_id,48312
+p-loop-direct-slot-20261005/kernel-btf.txt,94853,field,bits_offset,176
+p-loop-direct-slot-20261005/kernel-btf.txt,95891,observation,text,'result' type_id=25984 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,95891,field,type_id,25984
+p-loop-direct-slot-20261005/kernel-btf.txt,95891,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,95892,observation,text,'error' type_id=25497 bits_offset=160
+p-loop-direct-slot-20261005/kernel-btf.txt,95892,field,type_id,25497
+p-loop-direct-slot-20261005/kernel-btf.txt,95892,field,bits_offset,160
+p-loop-direct-slot-20261005/kernel-btf.txt,96147,observation,text,[40571] FUNC 'panic' type_id=7499 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,96147,field,type_id,7499
+p-loop-direct-slot-20261005/kernel-btf.txt,96147,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,96332,observation,text,'error' type_id=40728 bits_offset=1664
+p-loop-direct-slot-20261005/kernel-btf.txt,96332,field,type_id,40728
+p-loop-direct-slot-20261005/kernel-btf.txt,96332,field,bits_offset,1664
+p-loop-direct-slot-20261005/kernel-btf.txt,96559,observation,text,[40758] TYPEDEF 'pci_ers_result_t' type_id=48575
+p-loop-direct-slot-20261005/kernel-btf.txt,96559,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,97811,observation,text,[41278] ENUM 'perf_hw_cache_op_result_id' encoding=UNSIGNED size=4 vlen=3
+p-loop-direct-slot-20261005/kernel-btf.txt,97811,field,encoding,UNSIGNED
+p-loop-direct-slot-20261005/kernel-btf.txt,97811,field,size,4
+p-loop-direct-slot-20261005/kernel-btf.txt,97811,field,vlen,3
+p-loop-direct-slot-20261005/kernel-btf.txt,97812,observation,text,'PERF_COUNT_HW_CACHE_RESULT_ACCESS' val=0
+p-loop-direct-slot-20261005/kernel-btf.txt,97812,field,val,0
+p-loop-direct-slot-20261005/kernel-btf.txt,97813,observation,text,'PERF_COUNT_HW_CACHE_RESULT_MISS' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,97813,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,97814,observation,text,'PERF_COUNT_HW_CACHE_RESULT_MAX' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,97814,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,98147,observation,text,[41432] FUNC 'perf_trace_bpf_xdp_link_attach_failed' type_id=16774 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,98147,field,type_id,16774
+p-loop-direct-slot-20261005/kernel-btf.txt,98147,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,98244,observation,text,[41529] FUNC 'perf_trace_mm_vmscan_kswapd_reclaim_fail' type_id=9814 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,98244,field,type_id,9814
+p-loop-direct-slot-20261005/kernel-btf.txt,98244,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,98268,observation,text,[41553] FUNC 'perf_trace_percpu_alloc_percpu_fail' type_id=19306 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,98268,field,type_id,19306
+p-loop-direct-slot-20261005/kernel-btf.txt,98268,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,98418,observation,text,'kswapd_failures' type_id=29256 bits_offset=31424
+p-loop-direct-slot-20261005/kernel-btf.txt,98418,field,type_id,29256
+p-loop-direct-slot-20261005/kernel-btf.txt,98418,field,bits_offset,31424
+p-loop-direct-slot-20261005/kernel-btf.txt,98789,observation,text,[41852] FUNC 'platform_probe_fail' type_id=6082 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,98789,field,type_id,6082
+p-loop-direct-slot-20261005/kernel-btf.txt,98789,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,99383,observation,text,'POWER_SUPPLY_CHARGE_TYPE_BYPASS' val=8
+p-loop-direct-slot-20261005/kernel-btf.txt,99383,field,val,8
+p-loop-direct-slot-20261005/kernel-btf.txt,99845,observation,text,'fail' type_id=29247 bits_offset=640
+p-loop-direct-slot-20261005/kernel-btf.txt,99845,field,type_id,29247
+p-loop-direct-slot-20261005/kernel-btf.txt,99845,field,bits_offset,640
+p-loop-direct-slot-20261005/kernel-btf.txt,100371,observation,text,'bpf_bypass_getsockopt' type_id=4368 bits_offset=1152
+p-loop-direct-slot-20261005/kernel-btf.txt,100371,field,type_id,4368
+p-loop-direct-slot-20261005/kernel-btf.txt,100371,field,bits_offset,1152
+p-loop-direct-slot-20261005/kernel-btf.txt,100571,observation,text,'try_passthru' type_id=29506 bits_offset=48
+p-loop-direct-slot-20261005/kernel-btf.txt,100571,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,100571,field,bits_offset,48
+p-loop-direct-slot-20261005/kernel-btf.txt,101463,observation,text,'error' type_id=7153 bits_offset=448
+p-loop-direct-slot-20261005/kernel-btf.txt,101463,field,type_id,7153
+p-loop-direct-slot-20261005/kernel-btf.txt,101463,field,bits_offset,448
+p-loop-direct-slot-20261005/kernel-btf.txt,101607,observation,text,[43323] FUNC 'rcu_check_boost_fail' type_id=22299 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,101607,field,type_id,22299
+p-loop-direct-slot-20261005/kernel-btf.txt,101607,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,101904,observation,text,'n_ipis_fails' type_id=48576 bits_offset=704
+p-loop-direct-slot-20261005/kernel-btf.txt,101904,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,101904,field,bits_offset,704
+p-loop-direct-slot-20261005/kernel-btf.txt,102035,observation,text,'result' type_id=37467 bits_offset=256
+p-loop-direct-slot-20261005/kernel-btf.txt,102035,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,102035,field,bits_offset,256
+p-loop-direct-slot-20261005/kernel-btf.txt,102102,observation,text,'nr_unmap_fail' type_id=48575 bits_offset=288
+p-loop-direct-slot-20261005/kernel-btf.txt,102102,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,102102,field,bits_offset,288
+p-loop-direct-slot-20261005/kernel-btf.txt,102103,observation,text,'nr_lazyfree_fail' type_id=48575 bits_offset=320
+p-loop-direct-slot-20261005/kernel-btf.txt,102103,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,102103,field,bits_offset,320
+p-loop-direct-slot-20261005/kernel-btf.txt,102379,observation,text,'timeout' type_id=48575 bits_offset=320
+p-loop-direct-slot-20261005/kernel-btf.txt,102379,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,102379,field,bits_offset,320
+p-loop-direct-slot-20261005/kernel-btf.txt,102438,observation,text,'timeout' type_id=46507 bits_offset=2944
+p-loop-direct-slot-20261005/kernel-btf.txt,102438,field,type_id,46507
+p-loop-direct-slot-20261005/kernel-btf.txt,102438,field,bits_offset,2944
+p-loop-direct-slot-20261005/kernel-btf.txt,102480,observation,text,'timeout' type_id=48308 bits_offset=1472
+p-loop-direct-slot-20261005/kernel-btf.txt,102480,field,type_id,48308
+p-loop-direct-slot-20261005/kernel-btf.txt,102480,field,bits_offset,1472
+p-loop-direct-slot-20261005/kernel-btf.txt,102499,observation,text,'error' type_id=37467 bits_offset=224
+p-loop-direct-slot-20261005/kernel-btf.txt,102499,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,102499,field,bits_offset,224
+p-loop-direct-slot-20261005/kernel-btf.txt,103385,observation,text,'timeout' type_id=48576 bits_offset=256
+p-loop-direct-slot-20261005/kernel-btf.txt,103385,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,103385,field,bits_offset,256
+p-loop-direct-slot-20261005/kernel-btf.txt,103397,observation,text,[44139] ENUM 'rx_handler_result' encoding=UNSIGNED size=4 vlen=4
+p-loop-direct-slot-20261005/kernel-btf.txt,103397,field,encoding,UNSIGNED
+p-loop-direct-slot-20261005/kernel-btf.txt,103397,field,size,4
+p-loop-direct-slot-20261005/kernel-btf.txt,103397,field,vlen,4
+p-loop-direct-slot-20261005/kernel-btf.txt,103401,observation,text,'RX_HANDLER_PASS' val=3
+p-loop-direct-slot-20261005/kernel-btf.txt,103401,field,val,3
+p-loop-direct-slot-20261005/kernel-btf.txt,103402,observation,text,[44140] TYPEDEF 'rx_handler_result_t' type_id=44139
+p-loop-direct-slot-20261005/kernel-btf.txt,103402,field,type_id,44139
+p-loop-direct-slot-20261005/kernel-btf.txt,103556,observation,text,'cache_trim_mode_failed' type_id=48575 bits_offset=392 bitfield_size=1
+p-loop-direct-slot-20261005/kernel-btf.txt,103556,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,103556,field,bits_offset,392
+p-loop-direct-slot-20261005/kernel-btf.txt,103556,field,bitfield_size,1
+p-loop-direct-slot-20261005/kernel-btf.txt,103746,observation,text,'nr_balance_failed' type_id=48575 bits_offset=672
+p-loop-direct-slot-20261005/kernel-btf.txt,103746,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,103746,field,bits_offset,672
+p-loop-direct-slot-20261005/kernel-btf.txt,103836,observation,text,'timeout' type_id=48576 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,103836,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,103836,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,105466,observation,text,'SK_PASS' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,105466,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,105910,observation,text,'skc_bypass_prot_mem' type_id=48574 bits_offset=159 bitfield_size=1
+p-loop-direct-slot-20261005/kernel-btf.txt,105910,field,type_id,48574
+p-loop-direct-slot-20261005/kernel-btf.txt,105910,field,bits_offset,159
+p-loop-direct-slot-20261005/kernel-btf.txt,105910,field,bitfield_size,1
+p-loop-direct-slot-20261005/kernel-btf.txt,106188,observation,text,[45516] FUNC 'speculative_store_bypass_ht_init' type_id=336 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,106188,field,type_id,336
+p-loop-direct-slot-20261005/kernel-btf.txt,106188,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,106414,observation,text,'SPEC_STORE_BYPASS_NONE' val=0
+p-loop-direct-slot-20261005/kernel-btf.txt,106414,field,val,0
+p-loop-direct-slot-20261005/kernel-btf.txt,106415,observation,text,'SPEC_STORE_BYPASS_AUTO' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,106415,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,106416,observation,text,'SPEC_STORE_BYPASS_DISABLE' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,106416,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,106417,observation,text,'SPEC_STORE_BYPASS_PRCTL' val=3
+p-loop-direct-slot-20261005/kernel-btf.txt,106417,field,val,3
+p-loop-direct-slot-20261005/kernel-btf.txt,106418,observation,text,'SPEC_STORE_BYPASS_SECCOMP' val=4
+p-loop-direct-slot-20261005/kernel-btf.txt,106418,field,val,4
+p-loop-direct-slot-20261005/kernel-btf.txt,106559,observation,text,'FREE_RCU_SHEAF_FAIL' val=3
+p-loop-direct-slot-20261005/kernel-btf.txt,106559,field,val,3
+p-loop-direct-slot-20261005/kernel-btf.txt,106568,observation,text,'CMPXCHG_DOUBLE_FAIL' val=12
+p-loop-direct-slot-20261005/kernel-btf.txt,106568,field,val,12
+p-loop-direct-slot-20261005/kernel-btf.txt,106574,observation,text,'BARN_GET_FAIL' val=18
+p-loop-direct-slot-20261005/kernel-btf.txt,106574,field,val,18
+p-loop-direct-slot-20261005/kernel-btf.txt,106576,observation,text,'BARN_PUT_FAIL' val=20
+p-loop-direct-slot-20261005/kernel-btf.txt,106576,field,val,20
+p-loop-direct-slot-20261005/kernel-btf.txt,106949,observation,text,'SUM_CHECK_P_RESULT' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,106949,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,106950,observation,text,'SUM_CHECK_Q_RESULT' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,106950,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,108296,observation,text,[46259] STRUCT 'tcf_result' size=16 vlen=1
+p-loop-direct-slot-20261005/kernel-btf.txt,108296,field,size,16
+p-loop-direct-slot-20261005/kernel-btf.txt,108296,field,vlen,1
+p-loop-direct-slot-20261005/kernel-btf.txt,108298,observation,text,[46260] STRUCT 'tcf_result' size=16 vlen=1
+p-loop-direct-slot-20261005/kernel-btf.txt,108298,field,size,16
+p-loop-direct-slot-20261005/kernel-btf.txt,108298,field,vlen,1
+p-loop-direct-slot-20261005/kernel-btf.txt,108417,observation,text,[46318] FUNC 'thermal_acpi_passive_trip_temp' type_id=19376 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,108417,field,type_id,19376
+p-loop-direct-slot-20261005/kernel-btf.txt,108417,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,108552,observation,text,'THERMAL_TRIP_PASSIVE' val=1
+p-loop-direct-slot-20261005/kernel-btf.txt,108552,field,val,1
+p-loop-direct-slot-20261005/kernel-btf.txt,108852,observation,text,'second_pass' type_id=29506 bits_offset=32
+p-loop-direct-slot-20261005/kernel-btf.txt,108852,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,108852,field,bits_offset,32
+p-loop-direct-slot-20261005/kernel-btf.txt,109388,observation,text,[46749] STRUCT 'trace_event_data_offsets_bpf_xdp_link_attach_failed' size=16 vlen=2
+p-loop-direct-slot-20261005/kernel-btf.txt,109388,field,size,16
+p-loop-direct-slot-20261005/kernel-btf.txt,109388,field,vlen,2
+p-loop-direct-slot-20261005/kernel-btf.txt,109548,observation,text,[46839] STRUCT 'trace_event_data_offsets_mm_vmscan_kswapd_reclaim_fail' size=0 vlen=0
+p-loop-direct-slot-20261005/kernel-btf.txt,109548,field,size,0
+p-loop-direct-slot-20261005/kernel-btf.txt,109548,field,vlen,0
+p-loop-direct-slot-20261005/kernel-btf.txt,109582,observation,text,[46863] STRUCT 'trace_event_data_offsets_percpu_alloc_percpu_fail' size=0 vlen=0
+p-loop-direct-slot-20261005/kernel-btf.txt,109582,field,size,0
+p-loop-direct-slot-20261005/kernel-btf.txt,109582,field,vlen,0
+p-loop-direct-slot-20261005/kernel-btf.txt,109747,observation,text,'failed' type_id=37467 bits_offset=384
+p-loop-direct-slot-20261005/kernel-btf.txt,109747,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,109747,field,bits_offset,384
+p-loop-direct-slot-20261005/kernel-btf.txt,109811,observation,text,[46971] STRUCT 'trace_event_raw_bpf_xdp_link_attach_failed' size=12 vlen=3
+p-loop-direct-slot-20261005/kernel-btf.txt,109811,field,size,12
+p-loop-direct-slot-20261005/kernel-btf.txt,109811,field,vlen,3
+p-loop-direct-slot-20261005/kernel-btf.txt,110040,observation,text,[47011] FUNC 'trace_event_raw_event_bpf_xdp_link_attach_failed' type_id=16774 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,110040,field,type_id,16774
+p-loop-direct-slot-20261005/kernel-btf.txt,110040,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,110130,observation,text,[47101] FUNC 'trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail' type_id=9814 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,110130,field,type_id,9814
+p-loop-direct-slot-20261005/kernel-btf.txt,110130,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,110154,observation,text,[47125] FUNC 'trace_event_raw_event_percpu_alloc_percpu_fail' type_id=19306 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,110154,field,type_id,19306
+p-loop-direct-slot-20261005/kernel-btf.txt,110154,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,110542,observation,text,'failed' type_id=48576 bits_offset=128
+p-loop-direct-slot-20261005/kernel-btf.txt,110542,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,110542,field,bits_offset,128
+p-loop-direct-slot-20261005/kernel-btf.txt,110544,observation,text,'thp_failed' type_id=48576 bits_offset=256
+p-loop-direct-slot-20261005/kernel-btf.txt,110544,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,110544,field,bits_offset,256
+p-loop-direct-slot-20261005/kernel-btf.txt,110649,observation,text,[47268] STRUCT 'trace_event_raw_mm_vmscan_kswapd_reclaim_fail' size=16 vlen=4
+p-loop-direct-slot-20261005/kernel-btf.txt,110649,field,size,16
+p-loop-direct-slot-20261005/kernel-btf.txt,110649,field,vlen,4
+p-loop-direct-slot-20261005/kernel-btf.txt,110696,observation,text,'nr_unmap_fail' type_id=48576 bits_offset=640
+p-loop-direct-slot-20261005/kernel-btf.txt,110696,field,type_id,48576
+p-loop-direct-slot-20261005/kernel-btf.txt,110696,field,bits_offset,640
+p-loop-direct-slot-20261005/kernel-btf.txt,110756,observation,text,'failed' type_id=37467 bits_offset=192
+p-loop-direct-slot-20261005/kernel-btf.txt,110756,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,110756,field,bits_offset,192
+p-loop-direct-slot-20261005/kernel-btf.txt,110841,observation,text,[47292] STRUCT 'trace_event_raw_percpu_alloc_percpu_fail' size=32 vlen=6
+p-loop-direct-slot-20261005/kernel-btf.txt,110841,field,size,32
+p-loop-direct-slot-20261005/kernel-btf.txt,110841,field,vlen,6
+p-loop-direct-slot-20261005/kernel-btf.txt,111035,observation,text,'result' type_id=37467 bits_offset=352
+p-loop-direct-slot-20261005/kernel-btf.txt,111035,field,type_id,37467
+p-loop-direct-slot-20261005/kernel-btf.txt,111035,field,bits_offset,352
+p-loop-direct-slot-20261005/kernel-btf.txt,111365,observation,text,'processed' type_id=48575 bits_offset=192
+p-loop-direct-slot-20261005/kernel-btf.txt,111365,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,111365,field,bits_offset,192
+p-loop-direct-slot-20261005/kernel-btf.txt,111376,observation,text,'xdp_pass' type_id=48575 bits_offset=256
+p-loop-direct-slot-20261005/kernel-btf.txt,111376,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,111376,field,bits_offset,256
+p-loop-direct-slot-20261005/kernel-btf.txt,111579,observation,text,'fail' type_id=29506 bits_offset=8
+p-loop-direct-slot-20261005/kernel-btf.txt,111579,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,111579,field,bits_offset,8
+p-loop-direct-slot-20261005/kernel-btf.txt,111677,observation,text,[47523] FUNC 'trace_raw_output_bpf_xdp_link_attach_failed' type_id=6219 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,111677,field,type_id,6219
+p-loop-direct-slot-20261005/kernel-btf.txt,111677,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,111767,observation,text,[47613] FUNC 'trace_raw_output_mm_vmscan_kswapd_reclaim_fail' type_id=6219 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,111767,field,type_id,6219
+p-loop-direct-slot-20261005/kernel-btf.txt,111767,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,111791,observation,text,[47637] FUNC 'trace_raw_output_percpu_alloc_percpu_fail' type_id=6219 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,111791,field,type_id,6219
+p-loop-direct-slot-20261005/kernel-btf.txt,111791,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,112009,observation,text,[47793] FUNC 'tracefs_failed_creating' type_id=12591 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,112009,field,type_id,12591
+p-loop-direct-slot-20261005/kernel-btf.txt,112009,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,112641,observation,text,[48188] FUNC 'tty_ldisc_failto' type_id=20589 linkage=static
+p-loop-direct-slot-20261005/kernel-btf.txt,112641,field,type_id,20589
+p-loop-direct-slot-20261005/kernel-btf.txt,112641,field,linkage,static
+p-loop-direct-slot-20261005/kernel-btf.txt,113475,observation,text,'error' type_id=29506 bits_offset=416
+p-loop-direct-slot-20261005/kernel-btf.txt,113475,field,type_id,29506
+p-loop-direct-slot-20261005/kernel-btf.txt,113475,field,bits_offset,416
+p-loop-direct-slot-20261005/kernel-btf.txt,115251,observation,text,'result' type_id=49548 bits_offset=288
+p-loop-direct-slot-20261005/kernel-btf.txt,115251,field,type_id,49548
+p-loop-direct-slot-20261005/kernel-btf.txt,115251,field,bits_offset,288
+p-loop-direct-slot-20261005/kernel-btf.txt,115259,observation,text,'result' type_id=49548 bits_offset=32
+p-loop-direct-slot-20261005/kernel-btf.txt,115259,field,type_id,49548
+p-loop-direct-slot-20261005/kernel-btf.txt,115259,field,bits_offset,32
+p-loop-direct-slot-20261005/kernel-btf.txt,115335,observation,text,[49548] ENUM 'wd_result' encoding=UNSIGNED size=4 vlen=7
+p-loop-direct-slot-20261005/kernel-btf.txt,115335,field,encoding,UNSIGNED
+p-loop-direct-slot-20261005/kernel-btf.txt,115335,field,size,4
+p-loop-direct-slot-20261005/kernel-btf.txt,115335,field,vlen,7
+p-loop-direct-slot-20261005/kernel-btf.txt,116313,observation,text,'XDP_PASS' val=2
+p-loop-direct-slot-20261005/kernel-btf.txt,116313,field,val,2
+p-loop-direct-slot-20261005/kernel-btf.txt,116326,observation,text,'pass' type_id=48575 bits_offset=32
+p-loop-direct-slot-20261005/kernel-btf.txt,116326,field,type_id,48575
+p-loop-direct-slot-20261005/kernel-btf.txt,116326,field,bits_offset,32
+p-loop-direct-slot-20261005/verbose-control-interrupted.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026"
+p-loop-direct-slot-20261005/verbose-control-interrupted.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-direct-slot-20261005/verbose-control-interrupted.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-direct-slot-20261005/verbose-control-interrupted.log,188,observation,text,libbpf: prog 'step_entry': BPF program load failed: -ENOSPC
+p-loop-direct-slot-20261005/verbose-control-interrupted.log,189,observation,text,libbpf: prog 'step_entry': failed to load: -ENOSPC
+p-loop-direct-slot-20261005/verbose-control-interrupted.log,190,observation,text,libbpf: failed to load object '/original.o'
+p-loop-direct-slot-20261005/paired/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026"
+p-loop-direct-slot-20261005/paired/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-direct-slot-20261005/paired/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-direct-slot-20261005/paired/console.log,189,observation,text,libbpf: prog 'step_entry': BPF program load failed: -ENOSPC
+p-loop-direct-slot-20261005/paired/console.log,190,observation,text,libbpf: prog 'step_entry': failed to load: -ENOSPC
+p-loop-direct-slot-20261005/paired/console.log,191,observation,text,libbpf: failed to load object '/original.o'
+p-loop-direct-slot-20261005/paired/console.log,322,observation,text,BPF program is too large. Processed 1000001 insn
+p-loop-direct-slot-20261005/paired/console.log,323,observation,text,processed 1000001 insns (limit 1000000) max_states_per_insn 4 total_states 12504 peak_states 12504 mark_read 0
+p-loop-direct-slot-20261005/paired/console.log,327,observation,text,processed 723 insns (limit 1000000) max_states_per_insn 4 total_states 16 peak_states 16 mark_read 0
+p-loop-direct-slot-20261005/paired/console.log,331,observation,text,processed 744 insns (limit 1000000) max_states_per_insn 4 total_states 18 peak_states 17 mark_read 0
+p-loop-direct-slot-20261005/paired/console.log,334,observation,text,P_DIRECT_STEP_PASS calls=280 parent_entries=600 child_calls=600 child_entries=1200 cpus=4 starts=once completions=once leases=once stats=once
+p-loop-direct-slot-20261005/paired/console.log,334,field,calls,280
+p-loop-direct-slot-20261005/paired/console.log,334,field,parent_entries,600
+p-loop-direct-slot-20261005/paired/console.log,334,field,child_calls,600
+p-loop-direct-slot-20261005/paired/console.log,334,field,child_entries,1200
+p-loop-direct-slot-20261005/paired/console.log,334,field,cpus,4
+p-loop-direct-slot-20261005/paired/console.log,334,field,starts,once
+p-loop-direct-slot-20261005/paired/console.log,334,field,completions,once
+p-loop-direct-slot-20261005/paired/console.log,334,field,leases,once
+p-loop-direct-slot-20261005/paired/console.log,334,field,stats,once
+p-loop-direct-slot-20261005/paired/kernel-head.txt,1,observation,text,23612aaa58ae8db5ab9320fa3186143057282a9a
+p-loop-direct-slot-20261005/paired/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-loop-direct-slot-20261005/run.log,3,observation,text,P_DIRECT_STEP_PASS calls=280 parent_entries=600 child_calls=600 child_entries=1200 cpus=4 starts=once completions=once leases=once stats=once
+p-loop-direct-slot-20261005/run.log,3,field,calls,280
+p-loop-direct-slot-20261005/run.log,3,field,parent_entries,600
+p-loop-direct-slot-20261005/run.log,3,field,child_calls,600
+p-loop-direct-slot-20261005/run.log,3,field,child_entries,1200
+p-loop-direct-slot-20261005/run.log,3,field,cpus,4
+p-loop-direct-slot-20261005/run.log,3,field,starts,once
+p-loop-direct-slot-20261005/run.log,3,field,completions,once
+p-loop-direct-slot-20261005/run.log,3,field,leases,once
+p-loop-direct-slot-20261005/run.log,3,field,stats,once
+p-loop-direct-slot-20261005/console.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026"
+p-loop-direct-slot-20261005/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-direct-slot-20261005/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-direct-slot-20261005/console.log,186,observation,text,processed 723 insns (limit 1000000) max_states_per_insn 4 total_states 16 peak_states 16 mark_read 0
+p-loop-direct-slot-20261005/console.log,190,observation,text,processed 744 insns (limit 1000000) max_states_per_insn 4 total_states 18 peak_states 17 mark_read 0
+p-loop-direct-slot-20261005/console.log,193,observation,text,P_DIRECT_STEP_PASS calls=280 parent_entries=600 child_calls=600 child_entries=1200 cpus=4 starts=once completions=once leases=once stats=once
+p-loop-direct-slot-20261005/console.log,193,field,calls,280
+p-loop-direct-slot-20261005/console.log,193,field,parent_entries,600
+p-loop-direct-slot-20261005/console.log,193,field,child_calls,600
+p-loop-direct-slot-20261005/console.log,193,field,child_entries,1200
+p-loop-direct-slot-20261005/console.log,193,field,cpus,4
+p-loop-direct-slot-20261005/console.log,193,field,starts,once
+p-loop-direct-slot-20261005/console.log,193,field,completions,once
+p-loop-direct-slot-20261005/console.log,193,field,leases,once
+p-loop-direct-slot-20261005/console.log,193,field,stats,once
+p-loop-direct-slot-20261005/initial-fixture-build.log,4,observation,text,direct-slot-kernel.c:17:36: error: variable has incomplete type 'struct ebpfos_component_irq_frame'
+p-loop-direct-slot-20261005/initial-fixture-build.log,10,observation,text,direct-slot-kernel.c:24:9: error: call to undeclared function 'ebpfos_executor_root_lookup'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+p-loop-direct-slot-20261005/initial-fixture-build.log,13,observation,text,direct-slot-kernel.c:24:7: error: incompatible integer to pointer conversion assigning to 'struct ebpfos_executor_root_slot *' from 'int' [-Wint-conversion]
+p-loop-direct-slot-20261005/initial-fixture-build.log,16,observation,text,direct-slot-kernel.c:38:36: error: variable has incomplete type 'struct ebpfos_component_irq_frame'
+p-loop-direct-slot-20261005/initial-fixture-build.log,22,observation,text,direct-slot-kernel.c:48:9: error: call to undeclared function 'ebpfos_executor_root_lookup'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+p-loop-direct-slot-20261005/initial-fixture-build.log,25,observation,text,direct-slot-kernel.c:48:7: error: incompatible integer to pointer conversion assigning to 'struct ebpfos_executor_root_slot *' from 'int' [-Wint-conversion]
+p-loop-direct-slot-20261005/initial-fixture-build.log,29,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: direct-slot-kernel.o] Error 1
+p-loop-direct-slot-20261005/initial-fixture-build.log,30,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+p-loop-direct-slot-20261005/initial-fixture-build.log,31,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+p-loop-direct-slot-20261005/initial-fixture-build.log,33,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+p-loop-direct-slot-20261005/paired.log,3,observation,text,P_DIRECT_STEP_PASS calls=280 parent_entries=600 child_calls=600 child_entries=1200 cpus=4 starts=once completions=once leases=once stats=once
+p-loop-direct-slot-20261005/paired.log,3,field,calls,280
+p-loop-direct-slot-20261005/paired.log,3,field,parent_entries,600
+p-loop-direct-slot-20261005/paired.log,3,field,child_calls,600
+p-loop-direct-slot-20261005/paired.log,3,field,child_entries,1200
+p-loop-direct-slot-20261005/paired.log,3,field,cpus,4
+p-loop-direct-slot-20261005/paired.log,3,field,starts,once
+p-loop-direct-slot-20261005/paired.log,3,field,completions,once
+p-loop-direct-slot-20261005/paired.log,3,field,leases,once
+p-loop-direct-slot-20261005/paired.log,3,field,stats,once
+p-loop-direct-slot-20261005/kernel-head.txt,1,observation,text,f41fba47955580fbb0ecc83a5e53a1d25436df2c
+p-loop-direct-slot-20261005/initial-aux-reject.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #8 SMP PREEMPT Mon Oct  5 03:15:58 UTC 2026"
+p-loop-direct-slot-20261005/initial-aux-reject.log,161,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-direct-slot-20261005/initial-aux-reject.log,163,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-direct-slot-20261005/initial-aux-reject.log,186,observation,text,libbpf: prog 'step_entry': BPF program load failed: -EACCES
+p-loop-direct-slot-20261005/initial-aux-reject.log,187,observation,text,libbpf: prog 'step_entry': failed to load: -EACCES
+p-loop-direct-slot-20261005/initial-aux-reject.log,188,observation,text,libbpf: failed to load object '/child.o'
+p-loop-direct-slot-20261005/initial-aux-reject.log,225,observation,text,Possibly NULL pointer passed to trusted arg2
+p-loop-direct-slot-20261005/initial-aux-reject.log,226,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-loop-direct-slot-20261005/initial-aux-reject.log,229,observation,text,P_DIRECT_STEP_FAIL stock admission errno=13
+p-loop-direct-slot-20261005/initial-aux-reject.log,229,field,errno,13
+p-loop-direct-slot-20261005/initial-outofline-control.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026"
+p-loop-direct-slot-20261005/initial-outofline-control.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-direct-slot-20261005/initial-outofline-control.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-direct-slot-20261005/initial-outofline-control.log,184,observation,text,libbpf: prog 'step_entry': BPF program load failed: -EACCES
+p-loop-direct-slot-20261005/initial-outofline-control.log,185,observation,text,libbpf: prog 'step_entry': failed to load: -EACCES
+p-loop-direct-slot-20261005/initial-outofline-control.log,186,observation,text,libbpf: failed to load object '/original.o'
+p-loop-direct-slot-20261005/initial-outofline-control.log,195,observation,text,R7 invalid mem access 'mem_or_null'
+p-loop-direct-slot-20261005/initial-outofline-control.log,196,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-loop-direct-slot-20261005/initial-outofline-control.log,199,observation,text,P_DIRECT_STEP_FAIL original infinite-loop rejection errno=13
+p-loop-direct-slot-20261005/initial-outofline-control.log,199,field,errno,13
+p-loop-direct-slot-20261005/legacy-regression/qemu-exit-code.txt,1,observation,text,0
+p-loop-direct-slot-20261005/legacy-regression/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026"
+p-loop-direct-slot-20261005/legacy-regression/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+p-loop-direct-slot-20261005/legacy-regression/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+p-loop-direct-slot-20261005/legacy-regression/console.log,190,observation,text,FUNCTION_ROUTE_PASS compiled=44 native_fallback=40
+p-loop-direct-slot-20261005/legacy-regression/console.log,190,field,compiled,44
+p-loop-direct-slot-20261005/legacy-regression/console.log,190,field,native_fallback,40
+p-loop-direct-slot-20261005/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+p-loop-direct-slot-20261005/initial-compile.log,3,observation,text,/usr/include/linux/ioctl.h:5:10: fatal error: 'asm/ioctl.h' file not found
+p-loop-direct-slot-20261005/initial-compile.log,6,observation,text,1 error generated.
+p-loop-direct-slot-20261005/initial-compile.log,16,observation,text,"subprocess.CalledProcessError: Command '['clang', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c', '/workspaces/repository/experiments/p-planner/loop-steps/direct-slot.bpf.c', '-o', '/workspaces/repository/.build/p-loop-direct-slot/parent.bc']' returned non-zero exit status 1."
+p-loop-direct-slot-20261005/legacy-regression.log,2,observation,text,LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-direct-slot-20261005/legacy-regression
+p-loop-direct-slot-20261005/image-build.log,58,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#9)
