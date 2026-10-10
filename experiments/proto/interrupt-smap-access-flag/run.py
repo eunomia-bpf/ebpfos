@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Native SMAP AC flag normalization and restoration at hard-interrupt entry in a four-vCPU KVM guest; existing image in place."""
+import argparse
+import base64
+import binascii
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+HEADER_REVISION = 'b809cfaaf37b'
+FIELDS = ['run', 'record', 'invocation', 'online_cpus', 'smap', 'context', 'mode', 'trial', 'task_cpu', 'task_pc', 'original_ac', 'original_irq', 'armed_ac', 'armed_irq', 'saved_regs', 'saved_ac', 'saved_irq', 'callback_ac', 'callback_after_ac', 'callback_irq', 'callback_cpu', 'callback_pc', 'callback_hard', 'callback_smap', 'checksum', 'expected_checksum', 'returned_ac', 'returned_irq', 'cleared_ac', 'cleared_irq', 'ambient_ac', 'ambient_smap', 'context_errors', 'timeout', 'wait_ns', 'cases', 'interrupts', 'body_matches', 'restored_set', 'failures', 'error', 'status', 'removed_notices', 'retained_cases', 'notice', 'vendor', 'model']
+
+
+def linux_guest(out, image, files, launch, append='', cpus=4):
+    """Run only the supplied small probe. Image is always read in place."""
+    with tempfile.TemporaryDirectory(prefix='px3-',dir=out) as tmp:
+        work=Path(tmp);fs=work/'fs'
+        for directory in ('bin','dev','proc','sys'): (fs/directory).mkdir(parents=True)
+        shutil.copy2('/bin/busybox',fs/'bin/busybox')
+        for name,source in files.items(): shutil.copy2(source,fs/name)
+        (fs/'init').write_text('''#!/bin/busybox sh
+/bin/busybox mount -t devtmpfs devtmpfs /dev
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox uname -a
+'''+launch+'''
+status=$?
+echo PX3_EXIT=$status
+echo LOGS_BEGIN
+/bin/busybox tar -cf - /*.log 2>/dev/null | /bin/busybox gzip -c | /bin/busybox base64
+echo LOGS_END
+/bin/busybox poweroff -f
+''')
+        (fs/'init').chmod(0o755)
+        listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
+        archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],input=listing,cwd=fs,capture_output=True,check=True).stdout
+        initrd=work/'initrd.gz';initrd.write_bytes(gzip.compress(archive,compresslevel=1))
+        argv=list(map(str,['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp',cpus,'-m','512','-kernel',image,'-initrd',initrd,'-append','console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init '+append,'-nographic','-no-reboot']))
+        (out/'linux-command.json.gz').write_bytes(gzip.compress((json.dumps(argv,indent=2)+'\n').encode()))
+        log=work/'console'
+        with log.open('wb') as f:
+            process=subprocess.Popen(argv,stdout=f,stderr=subprocess.STDOUT)
+            try:
+                deadline=time.monotonic()+150
+                while process.poll() is None and time.monotonic()<deadline:
+                    if b'LOGS_END' in log.read_bytes(): break
+                    time.sleep(.2)
+            finally:
+                if process.poll() is None: process.terminate();process.wait(timeout=5)
+                raw=log.read_bytes();(out/'linux-console.log.gz').write_bytes(gzip.compress(raw))
+        text=raw.decode(errors='replace')
+        if 'LOGS_END' in text:
+            import base64
+            encoded=text.split('LOGS_BEGIN',1)[1].split('LOGS_END',1)[0]
+            (out/'guest-logs.tar.gz').write_bytes(base64.b64decode(encoded))
+        summary='\n'.join(line for line in text.splitlines() if 'PX3_' in line)+'\n'
+        (out/'linux-summary.txt.gz').write_bytes(gzip.compress(summary.encode()));print(summary,end='')
+        if 'PX3_EXIT=0' not in text: raise RuntimeError('guest failed; see linux-console.log.gz')
+        return text
+
+
+def recover_archive(out, error=''):
+    """Remove the observed shutdown notice, retaining original bytes and CRC."""
+    text = gzip.decompress((out / 'linux-console.log.gz').read_bytes()).decode()
+    chunk = text.split('LOGS_BEGIN', 1)[1].split('LOGS_END', 1)[0]
+    clean, notices = re.subn(r'\[\s*\d+\.\d+\] reboot: Power down\r?\n', '', chunk)
+    if not notices:
+        raise ValueError('No observed shutdown notice to remove')
+    decoded = base64.b64decode(re.sub(r'\s+', '', clean), validate=True)
+    gzip.decompress(decoded)  # Base64 decoding alone accepted the inserted notice.
+    (out / 'guest-logs-recovered.tar.gz').write_bytes(decoded)
+    (out / 'archive-recovery.json.gz').write_bytes(gzip.compress(
+        (json.dumps({'removed_notices': notices, 'gzip_crc': 'passed',
+                     'original_error': error}) + '\n').encode()))
+
+
+def extract(out, error):
+    rows = []
+    build = out / 'build.log.gz'
+    if build.exists():
+        for line in gzip.decompress(build.read_bytes()).decode(errors='replace').splitlines():
+            if 'warning:' in line or 'error:' in line:
+                rows.append(dict(run=out.name, record='build_notice', notice=line))
+    archive = out / 'guest-logs-recovered.tar.gz'
+    if not archive.exists():
+        archive = out / 'guest-logs.tar.gz'
+    if archive.exists():
+        try:
+            gzip.decompress(archive.read_bytes())
+        except (gzip.BadGzipFile, EOFError) as exception:
+            error = error or type(exception).__name__ + ':' + str(exception)
+            recover_archive(out, error)
+            archive = out / 'guest-logs-recovered.tar.gz'
+        with tarfile.open(archive) as logs:
+            text = logs.extractfile('kernel.log').read().decode(errors='replace')
+        invocation = 0
+        for line in text.splitlines():
+            match = re.search(r'PX3_AC_(SETUP|CASE|RESULT) (.*)', line)
+            if match:
+                if match[1] == 'SETUP':
+                    invocation += 1
+                rows.append(dict(run=out.name, record=match[1].lower(), invocation=invocation,
+                                 **dict(re.findall(r'(\w+)=([\w.-]+)', match[2]))))
+            if 'clocksource: Watchdog remote CPU' in line:
+                rows.append(dict(run=out.name, record='notice', invocation=invocation,
+                                 notice=line[line.index('clocksource:'):]))
+    # The preceding alignment control lost cases despite a passing end record.
+    reported = sum(int(row['cases']) for row in rows if row['record'] == 'result')
+    retained = sum(row['record'] == 'case' for row in rows)
+    if reported > retained:
+        rows.append(dict(run=out.name, record='log_loss', cases=reported,
+                         retained_cases=retained,
+                         notice='Completed case records missing from retained kernel log'))
+    if archive.exists():
+        with tarfile.open(archive) as logs:
+            cpu = logs.extractfile('cpu.log').read().decode().split('\n\n')[0]
+        facts = dict(re.findall(r'^(vendor_id|model name)\s*:\s*(.+)$', cpu, re.M))
+        rows.append(dict(run=out.name, record='cpu', vendor=facts['vendor_id'], model=facts['model name']))
+    console = out / 'linux-console.log.gz'
+    if console.exists():
+        text = gzip.decompress(console.read_bytes()).decode(errors='replace')
+        for status in re.findall(r'^PX3_EXIT=(\d+)', text, re.M):
+            rows.append(dict(run=out.name, record='exit', status=status))
+        if (out / 'archive-recovery.json.gz').exists():
+            chunk = text.split('LOGS_BEGIN', 1)[1].split('LOGS_END', 1)[0]
+            for notice in re.findall(r'\[\s*\d+\.\d+\] reboot: Power down\r?\n', chunk):
+                rows.append(dict(run=out.name, record='transport_notice', notice=notice.strip()))
+    recovery = out / 'archive-recovery.json.gz'
+    if recovery.exists():
+        metadata = json.loads(gzip.decompress(recovery.read_bytes()))
+        error = error or metadata['original_error']
+        rows.append(dict(run=out.name, record='recovery', removed_notices=metadata['removed_notices']))
+    if error:
+        rows.append(dict(run=out.name, record='error', error=error))
+    target = HERE / 'measurements.csv'
+    prior = list(csv.DictReader(target.open())) if target.exists() else []
+    with target.open('w', newline='') as file:
+        writer = csv.DictWriter(file, fieldnames=FIELDS, lineterminator='\n')
+        writer.writeheader()
+        writer.writerows([row for row in prior if row['run'] != out.name] + rows)
+    return rows
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--extract-only', action='store_true', help='Recover/extract an existing run without another guest')
+    parser.add_argument('--kernel', type=Path, default=ROOT / '.build/kvm-test-kernel-x86_64')
+    args = parser.parse_args()
+    out, kernel = args.out.resolve(), args.kernel.resolve()
+    if args.extract_only:
+        target = HERE / 'measurements.csv'
+        prior = list(csv.DictReader(target.open())) if target.exists() else []
+        errors = [r['error'] for r in prior if r['run'] == out.name and r['record'] == 'error']
+        rows = extract(out, errors[0] if errors else '')
+        print(json.dumps({'run': out.name, 'rows': len(rows), 'extract_only': True}))
+        return
+    out.mkdir(parents=True, exist_ok=False)
+    commands, error = [], ''
+    try:
+        with tempfile.TemporaryDirectory(prefix='build-', dir=out) as temporary:
+            work = Path(temporary)
+
+            def run(argv, log_stdout=True):
+                commands.append(list(map(str, argv)))
+                (out / 'commands.json.gz').write_bytes(gzip.compress((json.dumps(commands, indent=2) + '\n').encode()))
+                result = subprocess.run(commands[-1], capture_output=True, timeout=180)
+                with gzip.open(out / 'build.log.gz', 'ab') as log:
+                    if log_stdout:
+                        log.write(result.stdout)
+                    log.write(result.stderr)
+                result.check_returncode()
+                return result.stdout
+
+            # Use the image revision's headers, avoiding the previously observed
+            # live-header layout/race failures. Prepared binaries are read in place.
+            source = work / 'source'
+            source.mkdir()
+            raw = run(['git', '-C', ROOT / 'kernel', 'archive', HEADER_REVISION,
+                       'Makefile', 'Kbuild', 'include', 'arch/x86', 'scripts'],
+                      log_stdout=False)
+            (out / 'headers-and-build-source.tar.gz').write_bytes(gzip.compress(raw))
+            with tarfile.open(fileobj=io.BytesIO(raw)) as archive:
+                archive.extractall(source, filter='data')
+            prepared = work / 'prepared'
+            prepared.mkdir()
+            for entry in kernel.iterdir():
+                if entry.name in ('Makefile', 'source', 'include', '.config'):
+                    continue
+                (prepared / entry.name).symlink_to(entry)
+            shutil.copytree(kernel / 'include', prepared / 'include', symlinks=True)
+            shutil.copy2(kernel / '.config', prepared / '.config')
+            (prepared / 'source').symlink_to(source)
+            module = work / 'module'
+            module.mkdir()
+            for name in ('probe.c', 'Makefile'):
+                shutil.copy2(HERE / name, module / name)
+            run(['make', '-s', '-C', source, 'O=' + str(prepared),
+                 'M=' + str(module), '-j2', 'modules'])
+            (out / 'probe.ko.gz').write_bytes(gzip.compress((module / 'probe.ko').read_bytes()))
+            (out / 'probe-disassembly.log.gz').write_bytes(gzip.compress(
+                run(['objdump', '-dr', module / 'probe.o'])))
+            for name, path in [('config.gz', kernel / '.config'),
+                               ('image-compiler.h.gz', kernel / 'include/generated/compile.h')]:
+                (out / name).write_bytes(gzip.compress(path.read_bytes()))
+            run(['gcc', '--version'])
+            run(['qemu-system-x86_64', '--version'])
+            linux_guest(out, kernel / 'arch/x86/boot/bzImage',
+                              {'probe.ko': module / 'probe.ko'},
+                              '/bin/busybox dmesg -n 1\n'
+                              '/bin/busybox cat /proc/cpuinfo > /cpu.log\n'
+                              '/bin/busybox insmod /probe.ko\n'
+                              'run_status=$?\n/bin/busybox dmesg > /kernel.log\n'
+                              '/bin/busybox test "$run_status" -eq 0 && /bin/busybox rmmod probe',
+                              append='log_buf_len=1M')  # The preceding alignment control overflowed the default printk buffer.
+    except Exception as exception:
+        error = type(exception).__name__ + ':' + str(exception)
+        if isinstance(exception, binascii.Error):
+            recover_archive(out, error)
+        else:
+            raise
+    finally:
+        rows = extract(out, error)
+        console = out / 'linux-console.log.gz'
+        if console.exists():
+            text = gzip.decompress(console.read_bytes()).decode(errors='replace')
+            summary = '\n'.join(line for line in text.splitlines() if 'PX3_' in line) + '\n'
+            (out / 'linux-summary.txt.gz').write_bytes(gzip.compress(summary.encode()))
+        command = out / 'linux-command.json'
+        if command.exists():
+            (out / 'linux-command.json.gz').write_bytes(gzip.compress(command.read_bytes()))
+        print(json.dumps({'run': out.name, 'rows': len(rows), 'error':
+                          next((r['error'] for r in rows if r['record'] == 'error'), '')}))
+
+
+if __name__ == '__main__':
+    main()
