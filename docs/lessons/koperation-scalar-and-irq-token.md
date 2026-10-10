@@ -1,6 +1,6 @@
 # Machine instruction results need different verifier contracts
 
-The recorded failure or scope limit shows why machine instruction results need different verifier contracts.
+An encoded machine instruction and a typed descriptor do not supply the source context needed to use it safely. Scalar observations, pointer capabilities and saved IRQ-state tokens carry different obligations; a restore operation must also preserve the state established by the original Linux control flow. [October 4 source-contract record](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-opcode-candidate-source-proof-labels-2026-10-04), [instruction prototype](../../experiments/proto/koperation-instructions/README.md).
 
 ## What happened
 
@@ -20,13 +20,21 @@ stack token. Source macros can contain several machine instructions.
 
 Evidence: [instruction prototype](../../experiments/proto/koperation-instructions/README.md), compressed `results/px3-koperations-20261010-01/`. The halted-guest transport trap has its own related lesson.
 
+On October 4 the [candidate catalog](../history/data/q-candidate-source-proof-20261004.tar.gz.descriptors.csv) corrected six descriptors from `ready` to `source_proof_required`: PUSHF, CLI, POPF, STI, scalar INVLPG and adjacent CR3 reload. The 39 candidates retain fourteen ready classifications and nineteen semantic-proof requirements; none is a verifier verdict. Source requirements include modeled stack use, the same IRQ token, initial IF enabled, preservation of the address scalar, and the adjacent CR3 read-value relation. The saved archive contains tables/header only, with no invocation or execution evidence. [Whole recovery](https://github.com/eunomia-bpf/ebpfos/blob/14f150aa25f5992ed3975dbe59db650e581bbc25/docs/history/data/q-candidate-source-proof-20261004.tar.gz.md).
+
+The [matching-image PUSHF retry](https://github.com/eunomia-bpf/ebpfos/blob/9f7264d0ed759b3a248e16672d69c83b031883e4/docs/history/data/q-pushf-pinned-cut-20261004.tar.gz.md) refreshed omitted optional image IDs, advancing sixteen first-unready PUSHF forms to CLI and one to LEA. All 33 focused roots still fail unmapped-operation compilation: zero objects and no guest loads. Its source audit finds unconditional CLI/STI in `flush_tlb_mm_range`, without a saved-IF guard. The source `lockdep_assert_irqs_enabled()` disappears with `CONFIG_DEBUG_LOCK_ALLOC` disabled, so it supplies no checked IF=1 precondition. An IRQ-token restore preserves the saved IF; unconditional STI enables interrupts even if IF was initially clear. Numeric IDs cannot repair that semantic difference. [Complete focused outcomes](../history/data/q-pushf-pinned-cut-20261004.tar.gz.root-outcomes.csv), [dated IRQ entry-condition check](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-tlb-irq-entry-condition-check-2026-10-04).
+
 ## Root cause
 
 Inference: integer machine results, pointer capabilities and saved IRQ-state tokens cannot share one abstract contract.
 
+The historical source audit directly identifies the missing initial-state relation; a source assertion compiled away cannot establish it for the verifier. A syntactic IF mask also does not prove dominance or token discharge on every exit. The separate development-image guarded probe exercised the IF-clear restore path after CLI had cleared IF from an initially enabled entry; it did not test entry with IF already clear or establish a canonical source lowering. [Complete saved-IF and conditional-token records](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-saved-if-guard-audit-for-the-next-cli-roots-2026-10-04).
+
 ## Options and trade-offs
 
 A scalar result is cheap and permits arithmetic but no dereference. A true typed base needs source address, bounds and CPU lifetime; an IRQ pair needs the stock token protocol. Contract-specific proofs cost effort, fit P3/P4/P7 and keep budgets unchanged; emitted-call timing includes glue and host noise.
+
+Treating an encoding as universally ready simplifies a catalog but can change Linux interrupt or page-table behavior. Keeping explicit source requirements is cheap and honest; C++ control-flow/state analysis and faithful lowering cost more effort and may leave stock refusals unresolved. Restoring the same token on every path satisfies its lifetime obligation, but inserting a restore into a source path still needs semantic correspondence. Today's [single-instruction KOperations and compiled context](../design.md) must preserve those facts; the historical Python catalog and multi-instruction recipes are retired. Neither the focused ID refresh nor catalog correction measures runtime performance or gains canonical admission. [Source requirements](../history/data/q-candidate-source-proof-20261004.tar.gz.descriptors.csv), [focused retry scope](../history/data/q-pushf-pinned-cut-20261004.tar.gz.md).
 
 ## Decision and rule location
 
@@ -34,9 +42,13 @@ The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and p
 
 Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
 
+The October 4 catalog retained source obligations and the unconditional CLI/STI binding was withheld. Initial IRQ state, balanced restoration and CR3 authority remain **open** for the complete compiled source contract, by inference from [design.md](../design.md) and [implementation.md](../implementation.md). Existing guarded fixtures do not close that contract. [Historical decision and limits](../history/2026-10-10-p-planner-kop-opcodes-rounds.md#status-tlb-irq-entry-condition-check-2026-10-04).
+
 ## Notice it early
 
 Separate scalar observations, producer provenance and token pairing in stock controls.
+
+Inspect the configured IR and each exit's saved-state relation, including entry with IF already clear. Distinguish an actual runtime assertion from a source macro disabled by configuration. Read catalog status, image descriptor availability, first-unready form, emission and guest admission as separate facts before estimating progress. [IRQ source audit and focused outcomes](../history/data/q-pushf-pinned-cut-20261004.tar.gz.md).
 
 ## Related lessons
 

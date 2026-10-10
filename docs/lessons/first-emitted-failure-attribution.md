@@ -26,6 +26,8 @@ prefix and reason without claiming new admission. The
 [streaming-store lesson](non-temporal-store-lowering-preserves-ordering.md)
 owns the distinct MOVNTI semantics and image-binding experiment.
 
+The October 5 [retained-scope repair](cloned-retained-debug-scopes.md) exposes another attribution error: the incremental `tlb_flush_mmu` row says `verifier_pointer_type`, while the actual guest reports `calling kernel function flush_tlb_mm_range is not allowed`, followed by LOAD_RESULT −13. The separate VMA root fails libbpf map relocation before verifier admission. Preserve those actual causes rather than treating both failed loads as pointer-rule work; the record does not identify why the generic parser selected its label. These are recovered historical failures, with no rerun or admission gain. [Whole Q recovery](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md), [repaired rows](../history/data/q-feature-effect-canonical-20261004.tar.gz.repaired.csv), [guest diagnostics and completed cases](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv).
+
 ## Root cause
 
 The parser's category preference overrode emitted diagnostic order.
@@ -58,6 +60,8 @@ Use controls containing multiple distinct diagnostics and reverse their
 order. Compare first-site text with the published cause and owner. Keep
 raw-only reclassification distinct from a fresh compiler or verifier run,
 and account for later blockers before predicting admission gains.
+
+For a repaired compiler crash, inspect the subsequent exact loader/verifier message before accepting the summary category. Reaching a denied native call is different compiler/OS work from a scalar-pointer refusal; a libbpf relocation failure may precede verification entirely. The same reporting trade-off applies: specific-cause inspection costs modest analysis effort and preserves the real stock failure without changing Linux code, verifier semantics or runtime performance. [Recovered two-root guest extract](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv).
 
 ## Related lessons
 
