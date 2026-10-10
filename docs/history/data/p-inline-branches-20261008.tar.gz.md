@@ -1,0 +1,35 @@
+# p-inline-branches-20261008.tar.gz
+
+Reviewed 2026-10-10 from `results/p-inline-branches-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+
+## Scope
+
+Retained p inline branches 20261008 experiment output.
+Original experiment context: [2026-10-08-assembly-batch-before-short-report.md](../../../docs/history/2026-10-08-assembly-batch-before-short-report.md), [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md).
+
+No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+
+The source summary records 571 bound sites, a historical gain of 124 and byte-identical final fixture IR. That recorded gain belongs to the original comparison, not the current WK image; no new execution is claimed.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `p-inline-branches-20261008/summary.json` | `file_counts.selected` | 120 |
+| `p-inline-branches-20261008/summary.json` | `file_counts.lifted` | 21 |
+| `p-inline-branches-20261008/summary.json` | `file_counts.aliases` | 47 |
+| `p-inline-branches-20261008/summary.json` | `file_counts.unavailable` | 52 |
+| `p-inline-branches-20261008/summary.json` | `file_counts.compiled` | 19 |
+| `p-inline-branches-20261008/summary.json` | `file_counts.admitted` | 7 |
+
+
+[Key extract](p-inline-branches-20261008.tar.gz.key.csv): 790 rows, 97,773 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 52 regular members; 33 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Retention
+
+Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
+
