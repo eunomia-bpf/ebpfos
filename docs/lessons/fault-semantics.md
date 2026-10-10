@@ -6,6 +6,18 @@ Admission of a typed read does not prove that its fault behavior matches the nat
 
 The original lessons records PTR_TO_BTF_ID loads using the JIT exception table and returning zero on fault. The pinned [execution/core studies](../history/before-end-state/core-design.md) and [user-copy idiom](../idioms/user-copies.md) retain machine and recovery obligations. The 2026-10-01 [arena fault probe](../history/toolchain-before-end-state/arena-compat-probes/arena-fault-semantics.md) independently observed zero and discarded stores on an unpopulated arena page; this is a separate pointer class, not universal proof of all faults.
 
+The 2026-10-10 [untrusted BTF fault prototype](../../experiments/proto/untrusted-btf-faults/README.md)
+provides a current stock typed-pointer control: ten native addresses and
+1,280 compiled calls in real KVM. `bpf_rdonly_cast` produced
+`untrusted_ptr_timespec64()`; a 64-bit field read returned zero both for a
+mapped zero and for an unmapped kernel guard or any of seven crossing loads.
+`bpf_probe_read_kernel` returned zero plus `-EFAULT` for those faults. The
+native type-3 exception load retained its nonzero initialized destination
+and fault flag 1. Each matched its measured contract; the three contracts
+are not semantically interchangeable. Raw:
+`results/px3-untrusted-btf-faults-20261010-02/`. The failed native NULL
+control is documented separately in [SMAP before fixup](smap-before-exception-fixup.md).
+
 ## Root cause
 
 Inference: stock memory safety and Linux semantic fidelity were being conflated. The recorded JIT recovery mechanism and the source’s exception/fatal behavior are different contracts.
