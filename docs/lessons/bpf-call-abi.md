@@ -21,6 +21,8 @@ The 2026-10-05 [7ecf86da M3 wrapper record](https://github.com/eunomia-bpf/ebpfo
 
 On October 1 [the E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) specifies that the clean pipe's standalone 4-KiB test context did not match the kernel's canonical 304-byte component-call frame. The adapter used the frame's existing 128-byte input/output regions: an eight-byte request plus at most 120 write bytes, up to 128 read bytes, status zero or negative errno, and program return zero. Larger user operations needed repeated VFS calls. Its frozen-state load at `results/e3-provider-20261001T085302Z/` supplied no package publication or live-object invocation. Kernel frame fix cedc5b87c, parent c2b5237 and `results/e3-repair-20261001/canonical-build.log` are identified in the [whole status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
 
+The October 4 LK initial `pinned-compact` diagnostic accepted an int-versus-u64 return-width mismatch through stock freplace. The loader then compared the actual object and target BTF and refused the mismatch with EPROTOTYPE; host contract controls also refused unknown or unequal shared type versions. The report establishes acceptance of the mismatch and the added compatibility check, without claiming a measured wrong source result for that initial case. These returning-call contracts are separate from verifier memory safety and the later typed-export selection defect. Raw `results/lk-component-linker-20261004/`. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
+
 ## Root cause
 
 The [unused-pointer record](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md)
@@ -39,6 +41,8 @@ Inlining avoids some ABI boundaries but enlarges bodies and couples verification
 
 A typed bounded adapter was small enough for that historical entry contract but introduced chunking and distinct program-return/status channels. Passing the standalone structure unchanged would violate the real entry extent; silently dropping bytes or errno changes Linux behavior. Today generic C++ call lowering must preserve the original caller/callee data flow rather than revive a native VFS adapter. Extra packet copies and repeated calls may cost time, but no speed or general pipe-equivalence result was measured by this load. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
 
+Accepting any load-compatible scalar return minimizes loader work but fails the compiler's exact source-ABI contract. Comparing real return widths and shared type versions adds small interface-checking effort and catches this observed mismatch without changing the verifier. A deliberate adapter would need to preserve the source's signedness, extension and truncation behavior rather than merely make both types look alike. Native/freplace transport is retired; today's compiled calls retain those real ABI obligations. This diagnostic reports no runtime-speed benefit. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
+
 ## Decision and rule location
 
 [Design Compilation](../design.md) requires generic C++ rules; Not part of the design excludes native argument/result bridges. Pointer-return globals have a separate stock restriction.
@@ -48,6 +52,8 @@ A typed bounded adapter was small enough for that historical entry contract but 
 Inventory argument count and aggregate/pointer returns before codegen. Test signedness, packed layouts and actual caller/callee data flow.
 
 Compare the physical entry frame, input/output extents and status convention at both ends before loading. Include short transfers and negative errors; a matching method ID does not check any of these. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
+
+Include integer return-width mismatches in binding controls and inspect actual emitted BTF, alongside the source logical type. Distinguish verifier load compatibility from the stronger source call contract the compiler and linker must preserve. [Whole LK initial and multi-entry record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md).
 
 ## Related lessons
 
