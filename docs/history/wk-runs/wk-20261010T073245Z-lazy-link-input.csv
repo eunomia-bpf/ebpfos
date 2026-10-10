@@ -47,3 +47,9 @@ saved-output-audit,,,,host_test_cases,13
 saved-output-audit,,,,compiler_load_or_guest_calls,0
 saved-output-audit,,,,audit_seconds,2.221998071298003
 saved-output-audit,,,,checked_payloads,14
+cleanup,,,,removed_compressed_units,7
+cleanup,,,,removed_compressed_unit_bytes,169099690
+cleanup,,,,removed_private_build_files,19
+cleanup,,,,removed_private_build_bytes,383117195
+cleanup,,,,publication_commit,6dbf45b2c
+cleanup,,,,active_parent_payloads_untouched,True

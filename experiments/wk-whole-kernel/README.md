@@ -62,7 +62,7 @@ for source prototypes. [Reader comparison](../../docs/history/wk-runs/wk-2026101
 records exact eager/lazy output equality and scoped host preparation timings;
 changed-rule full rerun latency remains separately measured.
 
-The queued single-pass replay records total elapsed time including reporting
+The single-pass replay records total elapsed time including reporting
 and audit in `results/wk-cache/single-pass-timing.json.gz`. Its phase times
 separate per-function compilation, load preparation, stock verdict reuse/KVM,
 and the independent evidence audit; remaining time includes canonical
