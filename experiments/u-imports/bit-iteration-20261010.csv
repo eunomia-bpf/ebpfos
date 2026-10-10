@@ -1,0 +1,5 @@
+function,variant,compiled,body_instructions,rc,errno,admitted,verifier_diagnostic,processed,log_bytes,object_sha256,raw_member
+hrtimer_bases_first,initial baseline,True,139,-22,22,False,infinite loop at instruction 68,151,73982,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c,initial-canonical/guest-logs.tar.gz:baseline-verifier.log
+hrtimer_bases_first,initial candidate,True,163,-28,28,False,8193-jump complexity,123052,8388607,e86d6221cb6fe62b65af3e2e20e5f26bd445502c66ca44a6e7b37153d220e475,initial-canonical/guest-logs.tar.gz:candidate-verifier.log
+hrtimer_bases_first,composed baseline,True,139,-22,22,False,infinite loop at instruction 68,151,73982,db237a7724c694630b35c987ff6dd19dd0585333a1d9725284eeeb2539f9e42c,canonical/guest-logs.tar.gz:baseline-verifier.log
+hrtimer_bases_first,composed candidate,True,169,-28,28,False,processed-instruction limit,1000001,8388607,8ce54c07a35e9b7e3f01acd834f490e0269e076896fb7fb65cb34426529cc567,canonical/guest-logs.tar.gz:candidate-verifier.log
