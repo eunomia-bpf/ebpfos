@@ -16,6 +16,8 @@ On October 10, the next selected checkpoint loaded 21 of 25 newly compiled origi
 
 ## Root cause
 
+On 2026-10-10 [4b27fb8c](https://github.com/eunomia-bpf/ebpfos/commit/4b27fb8c) publishes WK `035509`'s completed compilation checkpoint: 13,875 of 20,965 original functions and 226 auxiliary bodies, total 14,101. The original-function delta is +24 (25 gained/one lost), not a stock admission delta; loads and closure results remain pending. The [frozen analysis](https://github.com/eunomia-bpf/ebpfos/blob/6885107d/docs/history/wk-runs/wk-20261010T035509Z.md) and [CSV](https://github.com/eunomia-bpf/ebpfos/blob/6885107d/docs/history/wk-runs/wk-20261010T035509Z.csv) retain the counts and named changes. The 2,043.315-second cache clock ends before preparation and is not complete incremental timing. Keep originals, auxiliaries and completed phases separate when using an active batch as feedback.
+
 The checkpoints have incomplete global coverage: the October 5 snapshot lacked compiler outcomes, the first October 10 stock checkpoint prioritized selected entries, and the ready-object snapshot excludes unprepared and incomplete groups. Missing outcomes cannot be compared as measured failures. Inference: treating those rows as a new headline would conflate early feedback with the fixed whole-image denominator; multiple compiler changes also prevent single-rule attribution.
 
 ## Options and trade-offs

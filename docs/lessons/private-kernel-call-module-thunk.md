@@ -53,4 +53,4 @@ establish that the generated module call can be linked.
 
 ## Related lessons
 
-[Store-prefix effects](nofault-store-prefix-effects.md), [native instrumentation](native-instrumentation-on-bpf-target.md), [native oracle stack alignment](native-oracle-module-stack-alignment.md), [JIT return bindings](jit-return-thunk-binding.md).
+[Store-prefix effects](nofault-store-prefix-effects.md), [native instrumentation](native-instrumentation-on-bpf-target.md), [native oracle stack alignment](native-oracle-module-stack-alignment.md), [JIT return bindings](jit-return-thunk-closure.md).
