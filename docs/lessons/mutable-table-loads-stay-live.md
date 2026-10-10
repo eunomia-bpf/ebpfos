@@ -23,6 +23,8 @@ and eleven exclusion controls. The [preserved type report](../history/2026-10-10
 retains the recipe; WK full-image gain remains pending. This lane read the
 archive in place and reran none of those controls.
 
+On 2026-10-10 commit `dbee6e038814edbfa3919b75ba40fe59de9e394f` extended this same rule to fixed scalar record fields. `ktime_get_ntp_seconds` and `ntp_tick_length` both changed from seven to four slots; NTP independently admitted in the focused check. The varied-update control matched 4,096 separate native/BPF pairs, with two exports independently verified and 266 processed instructions; host controls matched 5,200 pairs over 100 updates. The original NTP comparison exercised its zero-initialized field only, so the varied-update control supplied the missing mutation coverage. Raw: `results/v-core-offsets-20261010.tar.gz`; [type report](../history/2026-10-10-v-verifier-rounds.md). The [record-stride counterexample](record-stride-wrap.md) remains unlowered.
+
 ## Root cause
 
 The dynamic address exceeded what the stock verifier could establish for
@@ -48,8 +50,9 @@ stock proofs, without inventing pointer/write authority.
 
 [Scalar table reads](../idioms/constant-tables.md) owns the soundness argument;
 [finite_global_loads.h](../../tools/componentizer/idioms/finite_global_loads.h)
-implements the separate rule. It handles actual one-dimensional arrays of
-at most 32 complete i8/i16/i32/i64 cells. Pointer cells, partial layouts,
+implements the separate rule. It handles actual arrays of at most 32 rows,
+selecting complete i8/i16/i32/i64 cells or supported constant record fields
+with exact byte extents and the idiom's stride proof. Pointer cells, partial layouts,
 weak/external initialization, TLS, volatile/atomic reads and larger arrays
 remain loads; already bounded indices stay unchanged. The design and stock
 limits are unchanged, and the focused success is not a whole-image delta.

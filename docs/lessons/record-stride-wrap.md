@@ -1,0 +1,27 @@
+# A wrapped record stride selected another field in the same row
+
+Selecting a table row independently is unsafe when multiplication by its record stride can wrap onto another field. A defined scalar load is determined by the complete modular byte address, including the field offset. A row-range shortcut can silently change Linux's value even when the resulting address remains inside the allocation. [Soundness argument](../idioms/constant-tables.md).
+
+## What happened
+
+On 2026-10-10 commit `dbee6e038814edbfa3919b75ba40fe59de9e394f` retained a counterexample while extending mutable scalar loads to record fields. A three-i64 record has stride 24. The non-inbounds row index `(2^64 + 8) / 24` wraps its byte address to offset eight: the second field of row zero, not the first. The pass therefore leaves the unknown-wide-index case intact. [Controls](../../tools/componentizer/idioms/test_finite_record_loads.py) check 100 such accesses during 100 mutable updates, among 5,200 matching host pairs. `results/v-core-offsets-20261010.tar.gz` retains `host/source.ll`, `host/summary.json` and the separate varied-update KVM control with 4,096 matching native/BPF pairs. [Type report](../history/2026-10-10-v-verifier-rounds.md).
+
+## Root cause
+
+Multiplication modulo the pointer index width does not preserve the intended record-field position for an arbitrary non-power-of-two stride. The row-selection proof needs the complete unsigned byte offset, rather than a bound on the nominal row alone. This follows the retained arithmetic counterexample and compiler exclusions in `dbee6e03`, not a guessed verifier failure. [Pass](../../tools/componentizer/idioms/finite_global_loads.h).
+
+## Options and trade-offs
+
+Selecting rows without the complete offset is simple but changes a defined source access. Proving a known nonnegative index cannot overflow permits constant-address loads while preserving the exact field and mutable storage, at static-analysis cost. Retaining the unsupported load preserves Linux and leaves its verifier barrier unresolved. Full modular-address selection could support more cases, but needs a separate proof and can expand code. These options fit P2/P3/P4 only while preserving actual addresses; stock limits remain unchanged and the controls measure no runtime speed. [Design](../design.md#required-properties), [idiom](../idioms/constant-tables.md).
+
+## Decision and rule location
+
+[finite_global_loads.h](../../tools/componentizer/idioms/finite_global_loads.h) normalizes supported power-of-two strides and requires a no-wrap bound for other strides. The [idiom](../idioms/constant-tables.md) records the complete-offset obligation; [negative controls](../../tools/componentizer/idioms/test_finite_record_loads.py) keep this case unlowered. Focused record success does not establish a whole-image admission gain.
+
+## Notice it early
+
+Test a padded or mixed record with a non-power-of-two stride, then choose a large non-inbounds index that wraps to a different valid field. Compare byte addresses and loaded values through updates. A dimension-by-dimension range check misses the counterexample retained in `dbee6e03`.
+
+## Related lessons
+
+[Nested modular addresses](nested-table-modular-addresses.md), [live mutable loads](mutable-table-loads-stay-live.md), [complete constant-address chains](constant-storage-address-chains.md).

@@ -22,18 +22,7 @@ The supported address calculation and selection limits live in the [immutable-ta
 
 Test negative indices, a column crossing into an adjacent row, modular wrap, omitted trailing indices, and a second lookup whose index is produced by a first lookup. Compare the original scalar address, not just each dimension’s range. Atomic, volatile and function tables remain excluded; mutable reads use the separate rule in the [scalar-table idiom](../idioms/constant-tables.md).
 
-## Record-stride counterexample, 2026-10-10
-
-A three-i64 record has a 24-byte stride. A non-inbounds row index of
-`(2^64 + 8) / 24` wraps to byte offset eight: the second field of row zero,
-not its first field. Selecting a row independently would change this defined
-load. The mutable-field extension therefore leaves this unknown-wide-index
-case intact; its non-power-of-two stride case needs the complete offset proof
-described in the idiom. [Controls](../../tools/componentizer/idioms/test_finite_record_loads.py)
-check 100 such accesses during 100 mutable updates, among 5,200 matching host
-pairs. [Raw evidence](../../results/v-core-offsets-20261010.tar.gz):
-`host/source.ll`, `host/summary.json`; the varied-update control also matches
-4,096 separate native/BPF KVM pairs.
+The 2026-10-10 [record-stride counterexample](record-stride-wrap.md) has its own file: a wrapped 24-byte row stride can reach another field in row zero. Mutable record selection needs the complete-offset proof, not row selection alone.
 
 ## Related lessons
 

@@ -9,6 +9,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 ## Compilation and lifting
 
 - [An array element lost its enclosing callback object](lessons/array-container-origin.md) — Native element relationships recovered callback producers without granting flexible-tail capacity or allocation authority.
+- [A wrapped record stride selected another field in the same row](lessons/record-stride-wrap.md) — Non-power-of-two strides required a complete no-wrap offset proof before mutable row selection.
 - [A read-only address merge made local data look global](lessons/read-only-merge-local-effects.md) — Fixed-offset local observations could be excluded without assigning storage facts to foreign pointer alternatives.
 - [An implemented MC rule still lacked its image binding](lessons/mc-rule-without-image-binding.md) — Residual assembly needed an actual image descriptor or pointer contract rather than another opcode implementation.
 - [Mutable table reads needed real loads at constant addresses](lessons/mutable-table-loads-stay-live.md) — Finite branching exposed stock-verifiable source addresses while retaining shared mutable storage and updates.
