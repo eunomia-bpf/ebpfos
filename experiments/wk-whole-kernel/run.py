@@ -614,6 +614,9 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
                               payload['libbpf'].decode(errors='replace'))
                 rows[index].update(verdict_cached=True,verdict_cache_key=identity,
                                    verdict_cache_origin=record['origin'])
+                if record.get('measurement_limit'):
+                    rows[index]['verdict_cache_measurement_limit'] = record['measurement_limit']
+                    CACHE.count('stock_load_limited', True)
             CACHE.count('stock_load',saved is not None)
         if reused: write_records(run/'kvm/cached.tar.gz',reused)
         packed(run/'verdict-cache-inputs.json.gz',json.dumps(dict(objects=objects,

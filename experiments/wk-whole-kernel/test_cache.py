@@ -210,6 +210,19 @@ class Caching(unittest.TestCase):
         self.cache.save_verdict('bad',payload,{'run':'old'})
         self.assertIsNone(self.cache.read('bad'))
 
+    def test_saturated_log_reuses_limited_observation_without_inventing_verdict(self):
+        raw=b'Validating root() func#1...\n'.ljust(8*1024*1024-1,b' ')
+        payload={'json':b'{"rc":-28,"errno":28,"stage":"load"}',
+                 'verifier':raw,'libbpf':b'verifier log buffer too small'}
+        self.cache.save_verdict('limited',payload,{'run':'actual-source'})
+        record,saved=self.cache.read('limited')
+        self.assertEqual(record['measurement_limit'],'verifier log capacity (ENOSPC)')
+        self.assertEqual(saved,payload)
+        self.assertNotIn('admitted',record)
+        payload['verifier']=b'short ENOSPC diagnostic'
+        self.cache.save_verdict('resource',payload,{'run':'actual-source'})
+        self.assertIsNone(self.cache.read('resource'))
+
     def test_sources_changed_during_compilation_are_not_cached(self):
         def invoke(argv,log,env,timeout,input_bytes):
             Path(log).write_bytes(gzip.compress(b'{"rc":0}\n'))

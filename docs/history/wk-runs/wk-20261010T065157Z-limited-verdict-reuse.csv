@@ -1,0 +1,423 @@
+scope,metric,function,value,unit,raw_source
+limited-verdict reuse,complete_verifier_logs,,0,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,generated_object_compressed_bytes,,7102415,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,generated_objects,,203,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,import_seconds,,74.83930822927505,seconds,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,initially_uncached,,203,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,loaded_object_byte_matches,,203,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,log_capacity_limited,,203,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,own_body_admitted,,11,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,own_body_not_checked,,192,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,raw_triplet_byte_matches,,203,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,reuse_seconds,,113.78096327092499,seconds,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,selected,,203,observations,limited-verdict-reuse/result.json.gz
+limited-verdict reuse,whole_loads_succeeded,,0,observations,limited-verdict-reuse/result.json.gz
+cache operation,stock_load_limited_reused,,203,operations,limited-verdict-reuse/cache-metrics.json.gz
+cache operation,stock_load_reused,,203,operations,limited-verdict-reuse/cache-metrics.json.gz
+host regression diagnostics,tests_passed,,93,tests,limited-verdict-tests.txt.gz
+recorded root verdict,admitted,copy_bootdata,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,copy_bootdata,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,e820__mapped_any,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,e820__mapped_any,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,_e820__mapped_any,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,_e820__mapped_any,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,e820__mapped_raw_any,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,e820__mapped_raw_any,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,e820__mapped_all,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,e820__mapped_all,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__e820__mapped_all,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__e820__mapped_all,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,e820__get_entry_type,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,e820__get_entry_type,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,xfeature_get_offset,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,xfeature_get_offset,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,get_xsave_addr,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,get_xsave_addr,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__raw_xsave_addr,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__raw_xsave_addr,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,init_scattered_cpuid_features,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,init_scattered_cpuid_features,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,topology_get_primary_thread,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,topology_get_primary_thread,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,topology_reset_possible_cpus_up,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,topology_reset_possible_cpus_up,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,intel_detect_tlb,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,intel_detect_tlb,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__acpi_release_global_lock,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__acpi_release_global_lock,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,get_MP_intsrc_index,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,get_MP_intsrc_index,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,mp_ioapic_registered,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,mp_ioapic_registered,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,pfn_range_is_mapped,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,pfn_range_is_mapped,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,set_max_threads,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,set_max_threads,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__region_intersects,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__region_intersects,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,jhash,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,jhash,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,llc_populate_cpu_shard_id,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,llc_populate_cpu_shard_id,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,parameqn,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,parameqn,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cred_fscmp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cred_fscmp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,dattrs_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,dattrs_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__control_devkmsg,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__control_devkmsg,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,printk_parse_prefix,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,printk_parse_prefix,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,prb_first_seq,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,prb_first_seq,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,adjust_historical_crosststamp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,adjust_historical_crosststamp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,scale64_check_overflow,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,scale64_check_overflow,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,get_pi_state,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,get_pi_state,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ops_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ops_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ring_buffer_desc,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ring_buffer_desc,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ftrace_graph_get_ret_stack,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ftrace_graph_get_ret_stack,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,regex_match_end,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,regex_match_end,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,regex_match_front,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,regex_match_front,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,irq_work_claim,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,irq_work_claim,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_find_linfo,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_find_linfo,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_prog_mark_insn_arrays_ready,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_prog_mark_insn_arrays_ready,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_record_find,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_record_find,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_record_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_record_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_find_containing_subprog,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_find_containing_subprog,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_find_subprog,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_find_subprog,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_prog_has_kfunc_call,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_prog_has_kfunc_call,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_prog_has_kop_call,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_prog_has_kop_call,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,check_attach_modify_return,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,check_attach_modify_return,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,reg_bounds_sync,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,reg_bounds_sync,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,linked_regs_pack,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,linked_regs_pack,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,mark_ptr_or_null_reg,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,mark_ptr_or_null_reg,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,reg_btf_record,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,reg_btf_record,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,find_lock_state,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,find_lock_state,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,add_scalar_to_reg,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,add_scalar_to_reg,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,coerce_reg_to_size,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,coerce_reg_to_size,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_strncmp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_strncmp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,tnum_sbin,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,tnum_sbin,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_stack_slot_alive,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_stack_slot_alive,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,clear_stack_for_all_offs,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,clear_stack_for_all_offs,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,arg_track_eq,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,arg_track_eq,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__htab_map_lookup_elem,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__htab_map_lookup_elem,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,htab_map_hash,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,htab_map_hash,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,jhash.9748,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,jhash.9748,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,htab_map_lookup_elem,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,htab_map_lookup_elem,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,htab_lru_map_lookup_elem_sys,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,htab_lru_map_lookup_elem_sys,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,htab_percpu_map_lookup_percpu_elem,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,htab_percpu_map_lookup_percpu_elem,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,htab_of_map_lookup_elem,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,htab_of_map_lookup_elem,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,array_map_meta_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,array_map_meta_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_map_meta_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_map_meta_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bloom_map_peek_elem,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bloom_map_peek_elem,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,hash,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,hash,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,jhash.9831,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,jhash.9831,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bpf_insn_array_ready,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bpf_insn_array_ready,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,scc_visit_lookup,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,scc_visit_lookup,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,regsafe,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,regsafe,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,regs_exact,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,regs_exact,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,__initstub__kmod_trampoline__545_1424_init_trampolines7,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__initstub__kmod_trampoline__545_1424_init_trampolines7,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_ctx_arg_idx,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_ctx_arg_idx,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_resolve_size,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_resolve_size,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_find_dtor_kfunc,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_find_dtor_kfunc,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_find_struct_meta,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_find_struct_meta,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_ctx_arg_offset,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_ctx_arg_offset,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_kfunc_id_set_contains,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_kfunc_id_set_contains,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,btf_kfunc_flags,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,btf_kfunc_flags,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ebpfos_step_calls_native,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ebpfos_step_calls_native,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,refcount_inc_not_zero,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,refcount_inc_not_zero,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,perf_output_skip,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,perf_output_skip,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,perf_output_copy_aux,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,perf_output_copy_aux,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,pgdat_balanced,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,pgdat_balanced,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,inactive_is_low,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,inactive_is_low,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,lruvec_lru_size,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,lruvec_lru_size,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,folio_pte_batch,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,folio_pte_batch,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__next_zones_zonelist,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__next_zones_zonelist,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,calculate_normal_threshold,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,calculate_normal_threshold,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,absent_pages_in_range,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,absent_pages_in_range,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__absent_pages_in_range,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__absent_pages_in_range,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,get_pfn_range_for_nid,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,get_pfn_range_for_nid,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,node_map_pfn_alignment,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,node_map_pfn_alignment,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,calculate_node_totalpages,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,calculate_node_totalpages,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,zone_absent_pages_in_node,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,zone_absent_pages_in_node,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,early_calculate_totalpages,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,early_calculate_totalpages,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,pcpu_block_update,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,pcpu_block_update,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,vma_interval_tree_iter_first,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,vma_interval_tree_iter_first,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,mprotect_folio_pte_batch,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,mprotect_folio_pte_batch,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,vmap_node_shrink_count,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,vmap_node_shrink_count,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__zone_watermark_ok,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__zone_watermark_ok,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,zone_watermark_ok,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,zone_watermark_ok,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memblock_overlaps_region,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memblock_overlaps_region,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memblock_reserved_kern_size,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memblock_reserved_kern_size,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memblock_estimated_nr_free_pages,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memblock_estimated_nr_free_pages,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memblock_is_region_reserved,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memblock_is_region_reserved,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,count_mounts,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,count_mounts,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,seq_hlist_start_rcu,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,seq_hlist_start_rcu,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,seq_hlist_start,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,seq_hlist_start,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,jhash.14808,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,jhash.14808,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,refcount_inc_not_zero.15179,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,refcount_inc_not_zero.15179,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,refcount_inc_not_zero.15343,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,refcount_inc_not_zero.15343,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,total_mapping_size,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,total_mapping_size,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,maximum_alignment,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,maximum_alignment,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,name_to_int,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,name_to_int,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_weight,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_weight,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bitmap_find_next_zero_area_off,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bitmap_find_next_zero_area_off,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bitmap_bitremap,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bitmap_bitremap,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_weight_andnot,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_weight_andnot,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_weight_and,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_weight_and,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_subset,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_subset,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_or_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_or_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_intersects,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_intersects,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__bitmap_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__bitmap_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,sg_nents_for_len,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,sg_nents_for_len,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,sg_nents_for_dma,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,sg_nents_for_dma,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,sg_nents,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,sg_nents,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,xas_next_entry,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,xas_next_entry,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,iov_iter_npages,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,iov_iter_npages,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,iov_npages,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,iov_npages,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bvec_npages,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bvec_npages,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,iov_iter_gap_alignment,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,iov_iter_gap_alignment,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,iov_iter_alignment,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,iov_iter_alignment,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,iov_iter_alignment_iovec,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,iov_iter_alignment_iovec,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__find_nth_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__find_nth_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,_find_first_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,_find_first_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,_find_first_andnot_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,_find_first_andnot_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,_find_first_and_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,_find_first_and_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,_find_first_and_and_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,_find_first_and_and_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__find_nth_and_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__find_nth_and_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__find_nth_and_andnot_bit,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__find_nth_and_andnot_bit,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,jhash.16363,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,jhash.16363,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,rhashtable_jhash2,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,rhashtable_jhash2,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,iter_div_u64_rem,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,iter_div_u64_rem,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,int_sqrt,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,int_sqrt,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,crc32c,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,crc32c,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,crc32_le,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,crc32_le,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,crc32_be,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,crc32_be,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,hchacha_block_generic,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,hchacha_block_generic,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,chacha_permute,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,chacha_permute,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,chacha_block_generic,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,chacha_block_generic,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,xxh64_digest,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,xxh64_digest,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,xxh64,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,xxh64,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,xxh32,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,xxh32,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,zlib_adler32,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,zlib_adler32,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_get_subtable_type,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_get_subtable_type,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_os_name_setup,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_os_name_setup,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_handle_list_equal,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_handle_list_equal,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_duplicate_processor_id,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_duplicate_processor_id,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,processor_validated_ids_update,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,processor_validated_ids_update,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_data_get_property,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_data_get_property,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_dev_get_property,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_dev_get_property,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_rs_encode_bitmask,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_rs_encode_bitmask,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_tb_get_rsdp_length,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_tb_get_rsdp_length,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_tb_validate_rsdp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_tb_validate_rsdp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_ut_generate_checksum,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_ut_generate_checksum,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,acpi_ut_checksum,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,acpi_ut_checksum,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,pnpacpi_setup,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,pnpacpi_setup,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,tty_termios_encode_baud_rate,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,tty_termios_encode_baud_rate,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,tty_encode_baud_rate,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,tty_encode_baud_rate,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ucs_is_zero_width,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ucs_is_zero_width,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cp_in_range16,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cp_in_range16,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cp_in_range32,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cp_in_range32,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ucs_is_double_width,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ucs_is_double_width,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,ucs_get_fallback,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ucs_get_fallback,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,serial_base_match,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,serial_base_match,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,ps2_is_keyboard_id,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,ps2_is_keyboard_id,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,power_supply_vbat2ri,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,power_supply_vbat2ri,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__power_supply_is_supplied_by,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__power_supply_is_supplied_by,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__resolve_freq,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__resolve_freq,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cpufreq_parse_policy,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cpufreq_parse_policy,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cpufreq_driver_resolve_freq,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cpufreq_driver_resolve_freq,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cpufreq_table_index_unsorted,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cpufreq_table_index_unsorted,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cpuidle_find_deepest_state,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cpuidle_find_deepest_state,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,hid_match_id,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,hid_match_id,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,hidinput_count_leds,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,hidinput_count_leds,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,search_extable,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,search_extable,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,klist_iter_init_node,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,klist_iter_init_node,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memcmp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memcmp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,strnlen,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,strnlen,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,strncmp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,strncmp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,strncasecmp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,strncasecmp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,strchr,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,strchr,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memscan,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memscan,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,memchr,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,memchr,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,bcmp,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,bcmp,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cmdline_find_option_bool,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cmdline_find_option_bool,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,cmdline_find_option,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,cmdline_find_option,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,admitted,put_dec_full8,1,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,put_dec_full8,28,errno,limited-verdict-reuse/per-function.jsonl.gz
+recorded root verdict,not_checked,__ebpfos_null_args___btf_resolve_size_3_4_5_6,0,boolean,limited-verdict-reuse/per-function.jsonl.gz
+measurement limit,errno,__ebpfos_null_args___btf_resolve_size_3_4_5_6,28,errno,limited-verdict-reuse/per-function.jsonl.gz

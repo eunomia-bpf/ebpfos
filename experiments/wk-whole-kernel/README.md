@@ -40,6 +40,12 @@ the workspace volume. Host scratch is rebuildable: if its backing disappears,
 compile/extraction records with missing outputs become cache misses. Complete
 raw stock verdict records retain their exact loaded-object keys and evidence.
 
+Saturated 8-MiB `ENOSPC` logs can be reused as explicitly limited observations
+when the object and loader are unchanged. Named global successes remain
+recorded; unavailable body verdicts remain unmeasured. Allocation and incomplete
+transport outcomes are retried. The cache does not turn log saturation into a
+body rejection or a successful whole-program load.
+
 Terminal per-function compilation records reuse the actual object, typed unit,
 instruction count and original stage logs without restoring each intermediate
 stage or repeating symbol inspection. Keys include the input IR and reached

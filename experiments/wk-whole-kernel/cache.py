@@ -168,10 +168,18 @@ class Cache:
 
     def save_verdict(self, identity, contents, origin):
         measured = json.loads(contents['json'])
-        # Missing records and transient allocation/transport failures never
-        # become a persistent rejection. Reuse raw complete stock evidence.
-        if (measured['rc'] and measured.get('errno') in {4, 11, 12, 28}) or b'Killed' in contents['libbpf']: return
-        self.put(identity, dict(kind='verdict', origin=origin), contents)
+        # Keep allocation/transport failures transient. The frozen batch
+        # loader's saturated 8-MiB log is a repeatable measurement limit:
+        # preserve its raw observations, including any named successes, with
+        # the incomplete-log label. It supplies no missing body verdict.
+        if (measured['rc'] and measured.get('errno') in {4, 11, 12}) or b'Killed' in contents['libbpf']: return
+        record = dict(kind='verdict', origin=origin)
+        if measured['rc'] and measured.get('errno') == 28:
+            if measured.get('stage') != 'load' or len(contents['verifier']) != 8 * 1024 * 1024 - 1:
+                return
+            # A changed loader (including log capacity) changes the key.
+            record['measurement_limit'] = 'verifier log capacity (ENOSPC)'
+        self.put(identity, record, contents)
 
     def snapshot(self, complete=False):
         with self.lock:
