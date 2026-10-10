@@ -1667,26 +1667,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-asm-queries-final-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-queries-final-20261008 | [analysis](p-asm-queries-final-20261008.tar.gz.md) | [CSV](p-asm-queries-final-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-queries-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-queries-wk-20261008 | [analysis](p-asm-queries-wk-20261008.tar.gz.md) | [CSV](p-asm-queries-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-register-merges-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-register-merges-all-20261008 | [analysis](p-asm-register-merges-all-20261008.tar.gz.md) | [CSV](p-asm-register-merges-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-asm-register-merges-wk-20261008.tar.gz | 237,568 | 2026-10-08 | P: p-asm-register-merges-wk-20261008 |  |  | retained archive |
-| p-asm-stack-final-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-stack-final-20261008 |  |  | retained archive |
-| p-asm-stack-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-stack-wk-20261008 |  |  | retained archive |
-| p-asm-string-mc-all-20261008.tar.gz | 12,288 | 2026-10-08 | P: p-asm-string-mc-all-20261008 |  |  | retained archive |
-| p-asm-string-mc-final-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-string-mc-final-all-20261008 |  |  | retained archive |
-| p-asm-string-mc-wk-20261008.tar.gz | 569,344 | 2026-10-08 | P: p-asm-string-mc-wk-20261008 |  |  | retained archive |
-| p-asm-wk-current-20261008.tar.gz | 204,800 | 2026-10-08 | P: p-asm-wk-current-20261008 |  |  | retained archive |
-| p-avx2-mc-20261008.tar.gz | 3,751,936 | 2026-10-08 | P: p-avx2-mc-20261008 |  |  | retained archive |
-| p-avx2-mc-nested-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-avx2-mc-nested-wk-20261008 |  |  | retained archive |
-| p-avx2-mc-program16-kvm-20261008.tar.gz | 1,302,528 | 2026-10-08 | P: p-avx2-mc-program16-kvm-20261008 |  |  | retained archive |
-| p-cache-mc-20261008.tar.gz | 3,014,656 | 2026-10-08 | P: p-cache-mc-20261008 |  |  | retained archive |
-| p-cache-mc-final-kvm-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-cache-mc-final-kvm-20261008 |  |  | retained archive |
-| p-call-abi-20261008.tar.gz | 3,133,440 | 2026-10-08 | P: p-call-abi-20261008 |  |  | retained archive |
-| p-call-abi-bound-kvm-20261008.tar.gz | 192,512 | 2026-10-08 | P: p-call-abi-bound-kvm-20261008 |  |  | retained archive |
-| p-call-abi-final-kvm-20261008.tar.gz | 102,400 | 2026-10-08 | P: p-call-abi-final-kvm-20261008 |  |  | retained archive |
-| p-call-abi-scalar-kvm-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-call-abi-scalar-kvm-20261008 |  |  | retained archive |
-| p-df-memory-20261008.tar.gz | 24,580,096 | 2026-10-08 | P: p-df-memory-20261008 |  |  | retained archive |
-| p-df-memory-all-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-df-memory-all-20261008 |  |  | retained archive |
-| p-df-memory-calls-kvm-20261008.tar.gz | 212,992 | 2026-10-08 | P: p-df-memory-calls-kvm-20261008 |  |  | retained archive |
-| p-df-memory-file-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-df-memory-file-wk-20261008 |  |  | retained archive |
+| p-asm-register-merges-wk-20261008.tar.gz | 237,568 | 2026-10-08 | P: p-asm-register-merges-wk-20261008 | [analysis](p-asm-register-merges-wk-20261008.tar.gz.md) | [CSV](p-asm-register-merges-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-stack-final-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-stack-final-20261008 | [analysis](p-asm-stack-final-20261008.tar.gz.md) | [CSV](p-asm-stack-final-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-stack-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-stack-wk-20261008 | [analysis](p-asm-stack-wk-20261008.tar.gz.md) | [CSV](p-asm-stack-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-string-mc-all-20261008.tar.gz | 12,288 | 2026-10-08 | P: p-asm-string-mc-all-20261008 | [analysis](p-asm-string-mc-all-20261008.tar.gz.md) | [CSV](p-asm-string-mc-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-string-mc-final-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-string-mc-final-all-20261008 | [analysis](p-asm-string-mc-final-all-20261008.tar.gz.md) | [CSV](p-asm-string-mc-final-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-string-mc-wk-20261008.tar.gz | 569,344 | 2026-10-08 | P: p-asm-string-mc-wk-20261008 | [analysis](p-asm-string-mc-wk-20261008.tar.gz.md) | [CSV](p-asm-string-mc-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-wk-current-20261008.tar.gz | 204,800 | 2026-10-08 | P: p-asm-wk-current-20261008 | [analysis](p-asm-wk-current-20261008.tar.gz.md) | [CSV](p-asm-wk-current-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-avx2-mc-20261008.tar.gz | 3,751,936 | 2026-10-08 | P: p-avx2-mc-20261008 | [analysis](p-avx2-mc-20261008.tar.gz.md) | [CSV](p-avx2-mc-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-avx2-mc-nested-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-avx2-mc-nested-wk-20261008 | [analysis](p-avx2-mc-nested-wk-20261008.tar.gz.md) | [CSV](p-avx2-mc-nested-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-avx2-mc-program16-kvm-20261008.tar.gz | 1,302,528 | 2026-10-08 | P: p-avx2-mc-program16-kvm-20261008 | [analysis](p-avx2-mc-program16-kvm-20261008.tar.gz.md) | [CSV](p-avx2-mc-program16-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-cache-mc-20261008.tar.gz | 3,014,656 | 2026-10-08 | P: p-cache-mc-20261008 | [analysis](p-cache-mc-20261008.tar.gz.md) | [CSV](p-cache-mc-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-cache-mc-final-kvm-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-cache-mc-final-kvm-20261008 | [analysis](p-cache-mc-final-kvm-20261008.tar.gz.md) | [CSV](p-cache-mc-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-call-abi-20261008.tar.gz | 3,133,440 | 2026-10-08 | P: p-call-abi-20261008 | [analysis](p-call-abi-20261008.tar.gz.md) | [CSV](p-call-abi-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-call-abi-bound-kvm-20261008.tar.gz | 192,512 | 2026-10-08 | P: p-call-abi-bound-kvm-20261008 | [analysis](p-call-abi-bound-kvm-20261008.tar.gz.md) | [CSV](p-call-abi-bound-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-call-abi-final-kvm-20261008.tar.gz | 102,400 | 2026-10-08 | P: p-call-abi-final-kvm-20261008 | [analysis](p-call-abi-final-kvm-20261008.tar.gz.md) | [CSV](p-call-abi-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-call-abi-scalar-kvm-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-call-abi-scalar-kvm-20261008 | [analysis](p-call-abi-scalar-kvm-20261008.tar.gz.md) | [CSV](p-call-abi-scalar-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-df-memory-20261008.tar.gz | 24,580,096 | 2026-10-08 | P: p-df-memory-20261008 | [analysis](p-df-memory-20261008.tar.gz.md) | [CSV](p-df-memory-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-df-memory-all-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-df-memory-all-20261008 | [analysis](p-df-memory-all-20261008.tar.gz.md) | [CSV](p-df-memory-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-df-memory-calls-kvm-20261008.tar.gz | 212,992 | 2026-10-08 | P: p-df-memory-calls-kvm-20261008 | [analysis](p-df-memory-calls-kvm-20261008.tar.gz.md) | [CSV](p-df-memory-calls-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-df-memory-file-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-df-memory-file-wk-20261008 | [analysis](p-df-memory-file-wk-20261008.tar.gz.md) | [CSV](p-df-memory-file-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-indexed-frames-20261008.tar.gz | 806,912 | 2026-10-08 | P: p-indexed-frames-20261008 |  |  | retained archive |
 | p-indexed-frames-comparison-final-kvm-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-indexed-frames-comparison-final-kvm-20261008 |  |  | retained archive |
 | p-indexed-frames-wk-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-indexed-frames-wk-20261008 |  |  | retained archive |
