@@ -1,51 +1,19 @@
 # m2-u-map-export-selected891-20261004.tar.gz
 
-Recorded 2026-10-10 from `results/m2-u-map-export-selected891-20261004.tar.gz`. Run date 2026-10-04 (name); lane M2; stored allocation 27,901,952 bytes.
+Recorded from `results/m2-u-map-export-selected891-20261004.tar.gz`. Storage, age, raw status and freed allocation are in the [inventory](INDEX.md). Selected tables and guest text were streamed without copying canonical IR, BTF, images or object files. Earlier observation extracts remain intact.
 
-The existing committed analysis describes the experiment and its inputs:
+The [committed M2 two-pipeline report](../m2-busybox-two-pipeline-20261005.md) analyzes this reload of the pinned October 4 selected-provider objects, followed by an audit of the objects actually loaded. These are the Linux `f696333e3` BusyBox-executed cohort and linked IR `c9fc6ff4…`; saved guest image checksums agree on `77679238…`, and frozen libbpf is `cc0b1e61…`. The four-vCPU guest is Linux 7.1.8 #1, built October 4 with Clang/LLVM 18.1.3. The original functions were traced natively; this run loads their diagnostic BPF entries without executing a BusyBox workload through those entries.
 
-From [docs/history/m2-busybox-two-pipeline-20261005.md](../../../docs/history/m2-busybox-two-pipeline-20261005.md):
+The [per-function CSV](m2-u-map-export-selected891-20261004.tar.gz.outcomes.csv) joins the full cohort's corrected table with this run's loader verdicts, complete case-return records, exact original/loader object paths, exported-map names and source-range classifications. Every saved loader verdict agrees with its guest case return. The [summary](m2-u-map-export-selected891-20261004.tar.gz.summary.csv) keeps code generation, legacy loader success, actual program admission and source presence separate. The [guest CSV](m2-u-map-export-selected891-20261004.tar.gz.guests.csv) preserves completed case markers, emulator exits and the later init-exit panic independently; none is a Linux-function execution verdict.
 
-> - `91747cd3` V terminal-diagnostic parser and pinned-cut classification landing: current selected **891/1031 compiled / 222/1031 individually admitted / 25 route providers** (+0/+0/+0; no compiled or admitted object was selected by the classifier). V's 890-object terminal table recovers one printk-split failed case without changing its verdict. Current 891-object first failures: verifier_pointer_type=204, libbpf_open_failed=192, unresolved_external_btf=113, unmapped_x86_operation=91, verifier_invalid_access=75, verifier_reject=61, llvm_error=15, verifier_unknown_opcode=13, libbpf_load_failed=11, codegen_failed=9, bpf_return_abi=9, bpf_call_abi=8, backend_select=5, builtin_memcpy=2, entry_failed=1; x86 opcode/section split, 91-root cut hub table; denied native imports: **149 full-load cases**. Current nine-batch full KVM and focused `io_serial_in` reconciliation: `results/m2-p-div64-merged-20261004/`; latest separate composed route remains 25 substituted / 22 exercised / 817 compiled calls. Arena compat isolates; it does not verify.
-> - `1f423fe6` Q pinned PUSHF audit (diagnostic-only) and fresh composition of the current selected cut: **891/1031 compiled / 222/1031 individually admitted / 25 substituted providers** (+0/+0/+0); the 891 selected objects, pinned image and loader have not changed since the nine-batch full load at `results/m2-p-div64-merged-20261004/`. First failure [context excerpt ends]
+`alloc_vfsmnt` is the deliberate distinction: its legacy case returns success after libbpf creates maps, but the loaded-object audit finds no syscall program. The corrected cohort table therefore records `no_loadable_program`, while the legacy load table retains success. Admitted remaining objects divide into reachable source-attributed DWARF instruction ranges, map-only probes and constant returns. The audit records static instruction presence after diagnostic-argument specialization, not the full source contract on all native arguments. The [source-less-admission lesson](../../lessons/source-less-admissions.md) explains this observed counting error.
 
-Recorded command/input/tool observations:
+Map staging uses the existing [historical loader](https://github.com/eunomia-bpf/ebpfos/blob/16bdae32/experiments/u-imports/load_cut_set.py) and map normalizer. It exposes private counter maps through ELF/BTF linkage and map-symbol relocations while retaining original canonical objects. The staged paths and exported map names are preserved in the outcome CSV. The committed M2 comparison reports unchanged legacy verdicts and no compiled, admitted or composed gain; earlier static-map linkage failures advance to other barriers. This retained archive contains the staged reload and resulting audit, not a complete independent unnormalized-control serial comparison. The [map-relocation lesson](../../lessons/map-section-relocations.md) keeps the earlier invalid section-symbol export attempt separate from this corrected staging.
 
-- `m2-u-map-export-selected891-20261004/full/guest-6/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `m2-u-map-export-selected891-20261004/full/guest-5/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
-- `m2-u-map-export-selected891-20261004/full/guest-3/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
+The formerly unnamed `q-pinned-ids.tsv` is operation name followed by image-local decimal BTF function ID. The [operation-ID CSV](m2-u-map-export-selected891-20261004.tar.gz.operation-ids.csv) retains every pair as compiler input. The historical [image lookup script](https://github.com/eunomia-bpf/ebpfos/blob/16bdae32/tools/componentizer/plan/koperation_image_ids.sh) prints operation/lookup pairs, and its [C reader](https://github.com/eunomia-bpf/ebpfos/blob/16bdae32/tools/componentizer/plan/koperation_btf_id.c) finds `BTF_KIND_FUNC` and prints `%d`. These are neither native addresses nor BPF instruction numbers. The supplemental named format resolves the extraction hold without treating the pairs as admission or execution evidence.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the saved reload, empty-object correction and source-presence limitations still hold for this input/tool combination. Today's [design](../../design.md) retires native imports, specialized diagnostic entries and native/eBPF composition. This archive supplies no current WK admission delta, closure-complete component, kernel boot, run-time replacement or performance result. The separately composed route-image oracle in the M2 report belongs to another run. No compiler or KVM experiment was repeated by this data review.
 
-- `m2-u-map-export-selected891-20261004/full/guest-6/guest.log`: libbpf: object '12976__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
-- `m2-u-map-export-selected891-20261004/full/guest-6/guest.log`: libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-- `m2-u-map-export-selected891-20261004/q-pinned-ids.tsv`: rows=16
-- `m2-u-map-export-selected891-20261004/full/map-exports.tsv`: rows=891
-- `m2-u-map-export-selected891-20261004/full/guest-6/qemu-exit-code.txt`: 0
-- `m2-u-map-export-selected891-20261004.tar.gz:artifact-counts`: regular_files=194
-- `m2-u-map-export-selected891-20261004.tar.gz:artifact-counts`: member_bytes=86188260
-- `m2-u-map-export-selected891-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=123
+Earlier observation extracts: [m2-u-map-export-selected891-20261004.tar.gz.001.csv](m2-u-map-export-selected891-20261004.tar.gz.001.csv), [m2-u-map-export-selected891-20261004.tar.gz.002.csv](m2-u-map-export-selected891-20261004.tar.gz.002.csv).
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 194 regular files and read 61 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- m2-u-map-export-selected891-20261004/q-pinned-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [m2-u-map-export-selected891-20261004.tar.gz.001.csv](m2-u-map-export-selected891-20261004.tar.gz.001.csv), [m2-u-map-export-selected891-20261004.tar.gz.002.csv](m2-u-map-export-selected891-20261004.tar.gz.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

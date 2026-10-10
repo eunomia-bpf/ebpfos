@@ -1,0 +1,17 @@
+operation,image_btf_function_id_decimal
+xadd64,29746
+atomic64,29723
+atomic32,29722
+bit64,29724
+compiler_barrier,29730
+tzcnt64,29745
+load32,29734
+current_task,29732
+cmp_mask,29729
+pushf64,29738
+cli_save,29727
+popf64_restore,29735
+read_cr0,29741
+read_cr2,29742
+read_cr3,29743
+read_cr4,29744

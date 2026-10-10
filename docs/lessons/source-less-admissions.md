@@ -53,3 +53,5 @@ Before interpreting a loader success, count actual programs and inspect the reac
 ## Related lessons
 
 [global verification attribution](global-verification-attribution.md), [two pipelines](two-pipelines.md), [shared state extraction](shared-state-extraction.md).
+
+The [retained selected-provider archive review](../history/data/m2-u-map-export-selected891-20261004.tar.gz.md) now joins each guest case return with the legacy load table, corrected cohort table and loaded-object source audit. `alloc_vfsmnt` returns loader success after map creation, while the source audit says `no_syscall_entry` and the corrected table records `no_loadable_program`. Preserving those distinct columns demonstrates the empty-object error directly without deleting its original success observation. The named outcome and summary CSVs retain the classifications; completed case markers and later init-exit panic remain guest/process scope, not source execution.
