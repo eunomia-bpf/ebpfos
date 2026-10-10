@@ -1,0 +1,8 @@
+source,first_line,last_line,occurrences,observation
+kernel-build.log,550992,550992,1,/workspaces/repository/kernel/kernel/bpf/verifier.c:6648:13: error: no member named 'off' in 'struct bpf_reg_state'
+kernel-build.log,551029,551029,1,make[5]: *** [/workspaces/repository/kernel/scripts/Makefile.build:289: kernel/bpf/verifier.o] Error 1
+kernel-build.log,551030,551030,1,make[4]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel/bpf] Error 2
+kernel-build.log,571310,571310,1,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+kernel-build.log,606540,606540,1,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+kernel-build.log,606541,606541,1,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+kernel-build.log,606543,606543,1,make: *** [Makefile:248: __sub-make] Error 2

@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T18:00:46.793605+00:00. 3064 entries.
+Inventory updated 2026-10-10T18:00:50.152597+00:00. 3064 entries.
 
 Recorded retained storage: 21,449,588,736 allocated bytes (19.976 GiB). Raw storage freed and recorded in this inventory: 64,709,738,496 allocated bytes (60.266 GiB).
 
@@ -2955,7 +2955,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-frame-image-20261010.tar.gz | 4,722,688 | 2026-10-10 | U: u-frame-image-20261010 | [u-frame-image-20261010.tar.gz.md](../../../docs/history/data/u-frame-image-20261010.tar.gz.md) | [u-frame-image-20261010.tar.gz.001.csv](../../../docs/history/data/u-frame-image-20261010.tar.gz.001.csv) | retained archive |
 | u-modeled-store-20261010 | 107,507,712 | 2026-10-10 | U: u-modeled-store-20261010 | [u-modeled-store-20261010.md](../../../docs/history/data/u-modeled-store-20261010.md) | [u-modeled-store-20261010.001.csv](../../../docs/history/data/u-modeled-store-20261010.001.csv) | missing since prior inventory (removed outside DA) |
 | u-modeled-store-20261010.tar.gz | 6,893,568 | 2026-10-10 | U: u-modeled-store-20261010 | [u-modeled-store-20261010.tar.gz.md](../../../docs/history/data/u-modeled-store-20261010.tar.gz.md) | [u-modeled-store-20261010.tar.gz.001.csv](../../../docs/history/data/u-modeled-store-20261010.tar.gz.001.csv) | retained archive (further review retained) |
-| u-nullable-store-20261010 | 23,252,992 | 2026-10-10 | U: u-nullable-store-20261010 | [u-nullable-store-20261010.md](../../../docs/history/data/u-nullable-store-20261010.md) | [u-nullable-store-20261010.001.csv](../../../docs/history/data/u-nullable-store-20261010.001.csv) | retained directory |
+| u-nullable-store-20261010 | 23,252,992 | 2026-10-10 | U: u-nullable-store-20261010 | [u-nullable-store-20261010.md](../../../docs/history/data/u-nullable-store-20261010.md) | [u-nullable-store-20261010.001.csv](../../../docs/history/data/u-nullable-store-20261010.001.csv), [u-nullable-store-20261010.build-failures.csv](../../../docs/history/data/u-nullable-store-20261010.build-failures.csv) | retained directory; further review: active nullable-store preparation with failed kernel build, no terminal guest record |
 | u-packet-core-replay-20261010 | 8,192 | 2026-10-10 | U: u-packet-core-replay-20261010 | [u-packet-core-replay-20261010.md](../../../docs/history/data/u-packet-core-replay-20261010.md) | [u-packet-core-replay-20261010.001.csv](../../../docs/history/data/u-packet-core-replay-20261010.001.csv) | retained directory |
 | u-packet-core-replay-20261010.tar.gz | 16,384 | 2026-10-10 | U: u-packet-core-replay-20261010 | [u-packet-core-replay-20261010.tar.gz.md](../../../docs/history/data/u-packet-core-replay-20261010.tar.gz.md) | [u-packet-core-replay-20261010.tar.gz.001.csv](../../../docs/history/data/u-packet-core-replay-20261010.tar.gz.001.csv) | retained archive |
 | u-packet-lifetimes-20261010 | 8,192 | 2026-10-10 | U: u-packet-lifetimes-20261010 | [u-packet-lifetimes-20261010.md](../../../docs/history/data/u-packet-lifetimes-20261010.md) | [u-packet-lifetimes-20261010.001.csv](../../../docs/history/data/u-packet-lifetimes-20261010.001.csv) | retained directory |

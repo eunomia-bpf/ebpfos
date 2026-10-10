@@ -1,34 +1,9 @@
-# u-nullable-store-20261010
+# Nullable-store preparation fails its kernel build
 
-Recorded 2026-10-10 from `results/u-nullable-store-20261010`. Run date 2026-10-10 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/u-nullable-store-20261010/`. Host build logs retain kernel preparation, libbpf, compiler controls and a kernel build for `.build/u-nullable-store-kernel`. [Build failures](u-nullable-store-20261010.build-failures.csv) preserve the actual error at `verifier.c`: `bpf_reg_state` has no member `off`, followed by make failures. The [register-layout lesson](../../lessons/verifier-register-layout-is-version-specific.md) records this source/API mismatch without inventing a correction.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is u nullable store 20261010. The commands, tables and diagnostics below define the recoverable scope.
+Current assessment: the observed snapshot is active producer preparation with no terminal guest command, stock admission or pointer-store execution record. Empty build logs do not establish completed tools or tests. The register-state error explains this failed host stage; it does not evaluate the approved typed-pointer-store rule. Raw remains held while the producer finishes its build and guest assessment. No canonical inputs were copied and DA ran no compiler or guest.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `u-nullable-store-20261010/kernel-build.log`: 500 | st  a301t | i#cd _e_failnwaey s___ianclqiunier ecsl(a.s.s._)# #        _n_a_maec#q#u_itr ecsl_acstsx__#l#o_cnak(m_e_#V#A__cAoRnGsSt__r)
-- `u-nullable-store-20261010/kernel-build.log`: 294 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#AeRxGtS#_#__)c
-- `u-nullable-store-20261010/kernel-build.log`: sta   t25i | c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm
-- `u-nullable-store-20261010/kernel-build.log`: make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
-- `u-nullable-store-20261010/kernel-build.log`: make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
-- `u-nullable-store-20261010/kernel-build.log`: make: *** [Makefile:248: __sub-make] Error 2
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [u-nullable-store-20261010.001.csv](u-nullable-store-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
