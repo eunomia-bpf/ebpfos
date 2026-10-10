@@ -1,0 +1,6 @@
+source,symbol,symbol_type,binding,elf_offset,elf_size,scope
+lk-cpp-units-20261005/linux-vma/elf-symbols.json,can_vma_merge_left,Function,Global,0,248,"host emitted ELF, not published address or verifier result"
+lk-cpp-units-20261005/linux-vma/elf-symbols.json,is_mergeable_anon_vma,Function,Global,656,408,"host emitted ELF, not published address or verifier result"
+lk-cpp-units-20261005/linux-vma/elf-symbols.json,ebpfos_entry_70131a367446,Function,Global,0,16,"host emitted ELF, not published address or verifier result"
+lk-cpp-units-20261005/linux-vma/elf-symbols.json,can_vma_merge_right,Function,Global,256,400,"host emitted ELF, not published address or verifier result"
+lk-cpp-units-20261005/linux-vma/elf-symbols.json,ebpfos_entry_36216c8d31fa,Function,Global,16,16,"host emitted ELF, not published address or verifier result"

@@ -1,58 +1,13 @@
-# lk-cpp-units-20261005.tar.gz
+# C++ unit assembly preserves callable roles; VMA emission is a host diagnostic
 
-Recorded 2026-10-10 from `results/lk-cpp-units-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 344,064 bytes.
+Recorded from `results/lk-cpp-units-20261005.tar.gz`. Clang/LLVM 18.1.3 host controls assemble actual C++ U/R per-function units for `first`, `second` and `shared`, retaining global/static linkage, source/native/context entry roles and a single emitted helper body. The [link/layout tables](lk-cpp-units-20261005.tar.gz.link-tables.csv), [symbols](lk-cpp-units-20261005.tar.gz.elf-symbols.csv) and [host observations](lk-cpp-units-20261005.tar.gz.host-observations.csv) preserve normal assembly, ABI/identity/state refusals and the archived completed host assessment. Source retention globals initially fail LLVM validation; the [retention-global lesson](../../lessons/unit-retention-globals-before-linking.md) records the later extraction/linking distinction.
 
-The existing committed analysis describes the experiment and its inputs:
+The [synthetic identities](lk-cpp-units-20261005.tar.gz.synthetic-addresses.csv) are headerless symbol/hexadecimal host inputs from the [historical unit writer](https://github.com/eunomia-bpf/ebpfos/blob/22e36a0b9/tools/componentizer/component_link/test-units.py), not measured kernel addresses. Validating a module or enumerating its ELF symbols is not stock admission or program publication.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+A separate host VMA control links cached canonical `f696` units for `can_vma_merge_left`, `can_vma_merge_right` and `is_mergeable_anon_vma`, with two context entries. The [source/entry ABI](lk-cpp-units-20261005.tar.gz.source-entry-abi.csv) records original fast calling convention, i1 results and context conventions. Initial llc fails in the assembly printer on `can_vma_merge_left` with `Not supported instr: <MCInst 26>`. Running the retained section/machine/lifting/indirect/defined-ABI passes and entry validation then emits BPF ELF. The raw failure identifies a backend stage, not an isolated cause attributable to one lowering; no stock load follows.
 
-> R's retained C++ lowering/entry validator passes on the three existing canonical
-> VMA units (two entries/one helper, five global ELF functions). Preserve every
-> selected entry and global member through internalization; do not hardcode the
-> former single `ebpfos_function_entry`. Actual C++ U/R host fixture controls pass,
-> including global/static policy and context entries. Raw
-> `results/lk-cpp-units-20261005/`. No deleted generator was restored/called. This
-> does not emit L1 contract calls or publish components. No fresh KVM/admission/R
-> gain: historical 29 active/32 cumulative loads, 30 admitted, 28 initially composed;
-> old 50–60/960–1,170 ns call-plus-helper, duplication 1.071.
+Current assessment: the [committed producer handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) and archived host assessment support compiler unit assembly and completed VMA emission within their scope. Native/context adapters and native coexistence are retired today. There is no KVM run, independent verifier admission, executed Linux closure, new call cost or composed-kernel gain. Earlier scalar-slot measurements quoted by the handoff belong to other evidence; complete compiled linking and eBPF BusyBox boot remain open.
 
-Recorded command/input/tool observations:
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-- `lk-cpp-units-20261005/controls.log`: !7 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `lk-cpp-units-20261005/controls.log`: !8 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `lk-cpp-units-20261005/controls.log`: !10 = distinct !DICompileUnit(language: DW_LANG_C11, file: !9, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-
-Observed results (source statements, including failed attempts):
-
-- `lk-cpp-units-20261005/verification.txt`: Linux VMA: three canonical cached units; three global members and two entries; C++ lowering and entry ABI validation pass. Pre-lowering llc failure retained.
-- `lk-cpp-units-20261005/controls.log`: component member address identity mismatch or unavailable: shared
-- `lk-cpp-units-20261005/units.tsv`: rows=3
-- `lk-cpp-units-20261005/verification.txt`: PASS: C++ U/R unit assembly; native/context metadata, global/static linkage, single helper ELF body, host native ABI calls; identity/ABI/state refusals.
-- `lk-cpp-units-20261005/verification.txt`: PASS: existing C++ entry, manifest, cut-import, package and binary image-BTF controls.
-- `lk-cpp-units-20261005.tar.gz:artifact-counts`: member_bytes=423376
-- `lk-cpp-units-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=4
-- `lk-cpp-units-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 46 regular files and read 34 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-cpp-units-20261005/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-cpp-units-20261005.tar.gz.001.csv](lk-cpp-units-20261005.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

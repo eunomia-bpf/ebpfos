@@ -1,0 +1,4 @@
+source,function,arguments,btf_func,btf_proto,entry,entry_calling_convention,result,source_calling_convention
+lk-cpp-units-20261005/linux-vma/can_vma_merge_right.log,can_vma_merge_right,"[""ptr"", ""i1""]",31639,16931,ebpfos_function_entry,0,i1,8
+lk-cpp-units-20261005/linux-vma/can_vma_merge_left.log,can_vma_merge_left,"[""ptr""]",31638,16930,ebpfos_function_entry,0,i1,8
+lk-cpp-units-20261005/linux-vma/is_mergeable_anon_vma.log,is_mergeable_anon_vma,"[""ptr"", ""i1""]",37903,19506,ebpfos_function_entry,0,i1,8
