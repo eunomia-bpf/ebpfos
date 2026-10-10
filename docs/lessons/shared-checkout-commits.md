@@ -19,6 +19,8 @@ On 2026-10-10 the M2 removal/reorder index update waited on `.git/index.lock`, t
 
 On 2026-10-10 at 08:46 UTC, M2’s `git pull --ff-only` reported “fetch updated the current branch head” while WK published [12d94be1c](https://github.com/eunomia-bpf/ebpfos/commit/12d94be1c74ebc5a9b3a84d7367b9df8beac95e5). Its worktree fast-forward from `446432825` then aborted because edited WK report/lesson files and untracked early-gain records would be overwritten. Rechecking found HEAD and `origin/main` already equal to `12d94be1c`; a normal pull retry returned “Already up to date.” The conflicting paths were left untouched. An aborted shared pull need not leave HEAD at its original value or establish that the worktree is synchronized; inspect the refs and affected paths before retrying. Git’s suggested hard reset was not used.
 
+On 2026-10-10 [d532a557f](https://github.com/eunomia-bpf/ebpfos/commit/d532a557f) published M2's two tree-replay retirement entries together with a concurrent data-index refresh. Its diff also contains inventory timestamps, storage changes and new entries from other lanes. M2 verified the [first](../history/data/m2-tree-first-inline-replay-20261007.tar.gz.md) and [next](../history/data/m2-tree-next-inline-replay-20261007.tar.gz.md) analyses, extract pages and absent raw; that verification does not cover the refresh's other runs. The extra index changes remain preserved. A clean shared path at preflight and `commit --only` do not isolate later foreign hunks in that path; inspect the actual selected-file diff immediately before publication and attribute any concurrent capture honestly. No history rewrite or raw re-extraction followed.
+
 ## Root cause
 
 On 2026-10-10 [cc7bba40c](https://github.com/eunomia-bpf/ebpfos/commit/cc7bba40c)
