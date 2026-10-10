@@ -9877,3 +9877,5 @@ p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[710],th
 p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[711],throttle_active_work
 p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[712],tick_assert_timekeeping_handover
 p-xadd32-kop-20261009/baseline-mc.json,0,json,opcodes[59].function_names[713],tick_broadcast_control
+p-xadd32-kop-20261009.tar.gz,0,retention,freed_allocated_bytes,3600384
+p-xadd32-kop-20261009.tar.gz,0,retention,deleted_after_pushed_commit,61a84b35bfca3e18ce0e568bacc53a6c553f0c5a
