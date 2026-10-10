@@ -26,4 +26,4 @@ Exercise the recorder through the same file-object opening path as production. R
 
 ## Related lessons
 
-[Retained decoded archives](archive-audit-retained-whole-decoded-inputs.md), [sequential tar text adapter](streaming-tar-text-wrapper.md), [archive-root versus filesystem path](archive-member-root-versus-filesystem-path.md), [guest output attribution](guest-output-attribution.md).
+[Retained decoded archives](archive-audit-retained-whole-decoded-inputs.md), [sequential tar text adapter](streaming-tar-text-wrapper.md), [archive-root versus filesystem path](archive-member-root-versus-filesystem-path.md), [guest output attribution](interleaved-serial-records.md).

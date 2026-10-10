@@ -47,4 +47,4 @@ Exercise a real sequential `extractfile()` member through the proposed text/CSV 
 
 ## Related lessons
 
-[Derived compression formats](derived-unit-compression-format.md), [bounded log extracts](bounded-log-previews.md), [archive relocation](archive-relocation.md), [guest output attribution](guest-output-attribution.md).
+[Derived compression formats](derived-unit-compression-format.md), [bounded log extracts](bounded-log-previews.md), [archive relocation](archive-relocation.md), [guest output attribution](interleaved-serial-records.md).

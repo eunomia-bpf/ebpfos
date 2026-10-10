@@ -44,4 +44,4 @@ observed intact fragments rather than a rule for repairing missing data.
 
 ## Related lessons
 
-[Guest output attribution](guest-output-attribution.md), [interleaved serial records](interleaved-serial-records.md), [typed-store read facts](typed-store-read-facts.md), [headerless result tables](headerless-result-tables.md).
+[Guest output attribution](interleaved-serial-records.md), [interleaved serial records](interleaved-serial-records.md), [typed-store read facts](typed-store-read-facts.md), [headerless result tables](headerless-result-tables.md).

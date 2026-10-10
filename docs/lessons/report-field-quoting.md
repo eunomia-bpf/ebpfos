@@ -30,7 +30,7 @@ Round-trip fields containing delimiters and embedded quotes. Compare recovered b
 
 ## Related lessons
 
-[Stale output files](stale-output-files.md), [guest output attribution](guest-output-attribution.md), [explicit relocations](explicit-relocations.md).
+[Stale output files](stale-output-files.md), [guest output attribution](interleaved-serial-records.md), [explicit relocations](explicit-relocations.md).
 
 ## Retained CSV comparison
 
