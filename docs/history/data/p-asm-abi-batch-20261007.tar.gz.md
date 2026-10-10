@@ -1,0 +1,37 @@
+# p-asm-abi-batch-20261007.tar.gz
+
+Reviewed 2026-10-10 from `results/p-asm-abi-batch-20261007.tar.gz`; named run date 2026-10-07. No new execution.
+
+## Scope
+
+Retained p asm abi batch 20261007 experiment output.
+Original experiment context: [2026-10-08-assembly-batch-before-short-report.md](../../../docs/history/2026-10-08-assembly-batch-before-short-report.md).
+
+Recorded invocation/tool observation (`p-asm-abi-batch-20261007/commands.txt`):
+
+clang++-18 -O2 /workspaces/repository/tools/componentizer/plan/asm_file_batch.cpp -I/usr/lib/llvm-18/include -std=c++17 -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -L/usr/lib/llvm-18/lib -lLLVM-18 -o /workspaces/repository/.build/p-asm-batch/batch
+
+Historical host MC/ABI diagnostic: 120 selected assembly functions, 14 lifted definitions, 59 unavailable bodies and 47 aliases. No callers were rebound; the report explicitly records `admission_measured=false`.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `p-asm-abi-batch-20261007/report.json` | `failure_clusters.C ABI call or return requires a clear direction flag` | 2 |
+| `p-asm-abi-batch-20261007/report.json` | `failure_clusters.architectural stack memory requires an execution-context type` | 4 |
+| `p-asm-abi-batch-20261007/report.json` | `failure_clusters.call requires a linked nullary void C ABI` | 2 |
+| `p-asm-abi-batch-20261007/report.json` | `failure_clusters.exception recovery required at offset 13: type/data 3, fixup section .text offset 192` | 4 |
+| `p-asm-abi-batch-20261007/report.json` | `failure_clusters.exception recovery required at offset 15: type/data 3, fixup section .text offset 30` | 1 |
+| `p-asm-abi-batch-20261007/report.json` | `failure_clusters.exception recovery required at offset 15: type/data 3, fixup section .text offset 89` | 1 |
+
+
+[Key extract](p-asm-abi-batch-20261007.tar.gz.key.csv): 190 rows, 24,210 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 19 regular members; 11 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Retention
+
+Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
+
