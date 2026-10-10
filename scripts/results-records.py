@@ -100,7 +100,14 @@ def inventory():
         print(sizes.stderr, end="")
     refs = references()
     for path in paths:
-        stat = path.lstat()
+        try:
+            stat = path.lstat()
+        except FileNotFoundError:
+            prior = previous.get(path.name)
+            if prior is not None and not prior["raw_status"].startswith("deleted"):
+                prior["raw_status"] = "missing since prior inventory (removed outside DA)"
+            print(f"{path.name}: removed during inventory; prior record retained if available")
+            continue
         date, source = run_date(path.name, stat.st_mtime)
         base = re.sub(r"\.tar\.(?:gz|xz)$", "", path.name)
         documents = sorted(refs.get(path.name, set()) | refs.get(base, set()))
