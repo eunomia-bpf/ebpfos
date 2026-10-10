@@ -8,6 +8,20 @@ At 23:49 UTC on October 4, [fc01fef4](https://github.com/eunomia-bpf/ebpfos/comm
 
 By 00:26 UTC on October 5, [485ed5bf](https://github.com/eunomia-bpf/ebpfos/commit/485ed5bfa369) documented kernel `953b1ab38` passing the loading `bpf_prog` to the program-type callback. Only `verifier.o` had been compiled in that diagnostic configuration; sched-ext was disabled. No syscall field-write callback or grant was installed. The same report records nine four-vCPU KVM batches with unchanged cut objects: 891 compiled/224 admitted, exactly the prior admitted IDs, and zero permission gain. Raw: `results/u-field-hook-20261005/verifier-build.log` and `results/u-program-fields-20261005/`. The unrelated incomplete callback propagation is covered in [its own lesson](kernel-callback-signature.md). This historical review did not run these experiments. [Whole updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md).
 
+On 2026-10-10 [ffb7a7a9](https://github.com/eunomia-bpf/ebpfos/commit/ffb7a7a95956c2b2d099098e4bd4a0d3d73ab6e5)
+lands a pre-load binder from named compiler write rows to libbpf's final
+`func_info` order. The loading interface carries the writer index; kernel
+`094d11884` checks the active subprogram's own field span before granting a
+write, alongside generic value/lifetime checks. Eight host controls cover
+reordered functions, absent/ambiguous writers, exact spans, malformed BTF,
+capacity and extended record stride. The KVM negative where only another
+global owns the field rejects at five processed instructions. These results
+repair the tested stage/association gap; they do not prove the compiler's
+whole-image write census or establish a WK gain.
+[Assessment/CSVs](../../experiments/u-imports/typed-store-landing-20261010.md),
+[binder](../../tools/componentizer/idioms/field_authority.c),
+[host controls](../../tools/componentizer/idioms/test_field_authority.c).
+
 ## Root cause
 
 The required authority existed at the wrong stage: a post-load descriptor was unavailable while the verifier checked the program. The callback could not distinguish the requesting program either. The report explicitly rejected installing the union of every candidate field, which would let each component write other components' fields. Inference: exact BTF offsets answer where a write lands, but cannot replace the missing association between the checked function and its allowed source writes. [Initial report](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4fc1e/experiments/u-imports/FIELD-DECLARATIONS.md).
@@ -22,6 +36,24 @@ The required authority existed at the wrong stage: a post-load descriptor was un
 
 The historical lane withheld field grants and published a zero admission delta. [Updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md). Today's [Design, Components, data and versions](../design.md) assigns each function exactly its source write set, and [the memory-model decision](../idioms/memory-model.md) owns typed-store enforcement. Native coexistence and its descriptor scheme were retired in [the October 6 removal](../history/2026-10-06-transitional-removal.md). The historical timing defect does not establish completed enforcement of today's function-specific rule; that remains an implementation obligation rather than a measured result of these reports.
 
+The implemented binder resolves final function records rather than assuming
+source enumeration equals linked subprogram order. That costs load preparation
+and refuses ambiguous records; absent functions grant nothing. A union table
+would be simpler but would let one function spend another's field authority.
+The exact owner association supplies no pointee, nullability or lifetime fact,
+so those generic checks remain independent. Verification cost and runtime
+performance are not measured by the eight host controls. This implements the
+function safety unit in [design.md](../design.md#architecture), with no new
+component-level authority or post-load permission gate.
+[Binder contract and controls](../../tools/componentizer/idioms/field_authority.h).
+
 ## Notice it early
 
 Trace when each authority input becomes available: source analysis, object generation, BPF load/verification and publication. If a field grant first appears after verification, it cannot justify that load. Compare the same source field written by a permitted function and by an unrelated function, and distinguish candidate generation, installed authority and actual admission changes. These are suggested controls inferred from the missing-program and post-load-descriptor evidence; the recorded candidate exclusion tests and zero-delta loads did not execute them. [Initial report](https://github.com/eunomia-bpf/ebpfos/blob/fc01fef4fc1e/experiments/u-imports/FIELD-DECLARATIONS.md), [updated report](https://github.com/eunomia-bpf/ebpfos/blob/485ed5bfa369/experiments/u-imports/FIELD-DECLARATIONS.md).
+
+## Related lessons
+
+[Function/type safety units](function-type-safety-units.md),
+[typed-memory obligations](typed-memory-model.md),
+[source census and authority](source-census-authority.md),
+[union and RCU lifetime](union-pointers-and-expired-rcu-share-trust.md).

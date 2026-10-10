@@ -4,6 +4,22 @@ If each new source record needs another narrow write or pointer contract, the co
 
 ## What happened
 
+Current at fixed source `e155f9f0`, 2026-10-10: the generic checked rule has
+landed in kernel `094d11884`, published with the parent in
+[ffb7a7a9](https://github.com/eunomia-bpf/ebpfos/commit/ffb7a7a95956c2b2d099098e4bd4a0d3d73ab6e5).
+The [landing assessment and CSVs](../../experiments/u-imports/typed-store-landing-20261010.md)
+cite `results/u-typed-store-landing-20261010/`: 12 admissions, 38 rejections
+and two unmeasured prerequisites in four-vCPU KVM, with unchanged limits.
+Canonical two-level reads and source-checked insertion each match 64 separate
+native cases. A new eleven-instruction unsafe RCU publication admits before
+correction, never executes, and stops writer execution. Direct and parent-walk
+variants now reject at seven/nine instructions because an ordinary field
+would erase the stored pointer's modeled lifetime. Construction/publication,
+non-null promotion and canonical list/tree barriers remain open; annotations
+and read promotions both remain zero. These dated results supersede the
+preparation states retained below, while WK's full rule delta is pending.
+
+
 The 2026-10-09 [kernel-write design](../idioms/kernel-writes.md) and [U archive](../history/2026-10-10-u-imports-rounds.md) record optional writers, constructors, pointer markers, record links and targeted stock controls. The archive freezes new narrow contracts while testing the operator-approved typed-object memory model; the `init_rt_rq` pilot had a native run but zero eBPF cases after a wrong BTF name. [Implementation U](../implementation.md) assigns BTF-typed pointers, pointer-chain reads and L1 field authority as the deciding control. The original lessons explicitly calls this a model question.
 
 The earlier [2026-10-06 scalar-write pilots](../history/toolchain-before-end-state/m2-native-field-routes/WRITE-PILOTS.md) already separated field permission from pointer facts: exact five scalar-field declarations admitted both complete source bodies only with the retired borrowed native-context entry. The independently checked global `linux_binprm` argument still rejected as untrusted despite its exact field grant; absent declarations and wrong-width declarations also rejected. Paired KVM executed 46 compiled calls across the two pilots with matching BusyBox output. The declarations were explicit reviewed input, not inferred ownership; source synchronization and lifetime remained native. Raw: `results/m2-write-pilots-20261006.tar.gz`. This preserves the negative control without importing the retired entry mode into today's compiled-kernel design.
@@ -49,6 +65,20 @@ The options make the design conflict explicit. Generic contracts using existing 
 
 The [October 10 destination decision](https://github.com/eunomia-bpf/ebpfos/commit/85b558850eca7850251ae2fb79c99765cbb76775) adds compiler work to collect every field writer and carry a field's nullability through reloads. Relying only on preserved Linux destination invariants would avoid that analysis but narrow the stated safety guarantee; the decision instead retains checked destination facts. When inference is incomplete, a separately justified type/field annotation can add a property every store must prove. Treating it as an unchecked nonnull promise would repeat the missing proof. This preserves source addresses/layouts and unchanged budgets; verification effort and runtime performance effects are not measured by the policy update. [Current verification boundary](../design.md#verification).
 
+The landing makes the model's separate obligations observable: a source NULL
+check can establish an address without authorizing publication beyond RCU.
+Allowing any live RCU value into an ordinary field is convenient but loses the
+lifetime on its next read; requiring the destination's read contract to retain
+that protection adds generic type/lifetime analysis and preserves the tested
+negative. Blanket same-allocation restrictions would instead block ordinary
+borrowed Linux publication beyond the approved modeled-lifetime boundary.
+Source synchronization still carries lifetime outside that model. The valid
+64-case insertion does not establish canonical LRU execution, fault behavior
+or a runtime speedup. Kernel value/lifetime checks and pre-load field binding
+implement the approved [design verification rule](../design.md#verification);
+the private execution-fixture patch remains under tests, outside the product.
+[Landing and counterexample extracts](../../experiments/u-imports/typed-store-landing-20261010.md).
+
 ## Decision and rule location
 
 [Implementation lane rules and U memory-model task](../implementation.md) require the half-page rule and stock control; [design function/type authority](../design.md) remains the required property.
@@ -76,6 +106,13 @@ fixture image the corresponding product image.
 When another contract repeats the same bounds/provenance shape, compare the actual stock pointer kind against the intended kernel object model. Do not count a prepared fixture as execution.
 
 Check both sides of each pointer store, including the current writer and the modeled lifetime after transfer or RCU exit. A destination-only success cannot discharge value safety; a compatible pointee cannot discharge an unmodeled lifetime. The [decisive matrix](../idioms/memory-model.md) keeps those obligations separate from approval and from valid-case execution.
+
+In the negative matrix, cross a source NULL condition with live scope,
+post-unlock use and publication into ordinary versus RCU-preserving fields,
+including a parent walk. Keep accepted read controls, accepted writers and
+actual effect comparisons separate; missing bindings remain unmeasured.
+These are discriminating cases from the [landed control](../../experiments/u-imports/typed-store-landing-20261010.md),
+not a general Linux lifetime proof.
 
 ## Related lessons
 
