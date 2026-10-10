@@ -1,34 +1,29 @@
-# A work enqueue result did not identify an accepted request
+# A work enqueue result did not account for source requests
 
-The native KVM [work-request-coalescing prototype](../../experiments/proto/work-request-coalescing/README.md)
-submitted 4,096 distinct requests while a work item was pending and another
-4,096 while it was disabled. Both phases returned false for every `queue_work`
-attempt. A negative policy stored only requests with successful enqueues and
-lost all 8,192. Four cases with an independent FIFO preserved all 32,768 IDs
-and payloads across pending-invocation cancellation and native callback
-rebinding. One new callback drained each case, with no duplicate deliveries.
-Evidence: `results/px1-work-requests-20261010a/console.log.gz`.
+The return value of queue_work describes whether an invocation was scheduled, not whether a source request was accepted or how many payloads exist. Treating successful enqueue attempts as the request ledger can lose work during pending or disabled phases.
 
-## Cause and trade-off
+## What happened
 
-Linux's `queue_work_on` returns false when the item is already pending or
-when its disable state rejects scheduling. Enqueue success is a fact about
-scheduling that work item; it is not a count of source requests. A switching
-ledger that treats the return value as request acceptance cannot reconstruct
-their multiplicity or payloads. The prototype's FIFO represents those
-requests independently, at the cost of storage and a producer/consumer lock.
-Canceling a pending invocation leaves that FIFO intact, and an explicit
-resumption lets new code process it. This conclusion depends on the test's
-request semantics; sources whose work means only a coalesced notification
-have different retention requirements.
+On 2026-10-10 [d8e8334f](https://github.com/eunomia-bpf/ebpfos/commit/d8e8334f) submitted 4,096 distinct native requests while a work item was pending and another 4,096 while disabled. Every enqueue returned false. A policy storing only requests whose enqueue succeeded lost all 8,192; four cases retaining requests in an independent FIFO delivered all 32,768 IDs/payloads exactly once after pending-item cancellation and callback rebinding. See [the report](../../experiments/proto/work-request-coalescing/README.md) and `results/px1-work-requests-20261010a/console.log.gz`.
 
-All producers were joined before reopening. This result does not show that
-the FIFO/reopening sequence handles concurrent new arrivals, nor does it
-discover source request queues automatically or prove a compiled switch.
+All producers joined before reopening; the diagnostic explicitly supplied its request registry and retained both code bodies. Concurrent reopening, overflow/backpressure, layout migration and BPF admission were not tested. Single-run times describe this setup, not ordinary call cost or latency bounds. This lane did not repeat it.
 
-## Existing rule
+## Root cause
 
-[Design Safety](../design.md) owns effect-ledger accounting and preservation
-of abstract state. This extends the [pending-work rollback result](px1-rollback-pending-work.md)
-from one known successor to many distinct requests. No product implementation
-or admission rule was added.
+Already-pending and disabled scheduling attempts can both return false. Neither return encodes source request multiplicity or payload retention.
+
+## Options and trade-offs
+
+Keeping only successful enqueues is simple and wrong for the test’s distinct-request semantics. An independent locked FIFO preserves those requests with storage and synchronization costs; canceling an invocation leaves that state intact and one resumption drains it. A source that intends only a coalesced notification has different obligations, so inserting a FIFO everywhere would change semantics. P4/P5 require actual source state/effect analysis and stock-admitted compiled switching, including reopening races; this manual registry does not establish them.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns abstract-state and effect-ledger preservation; [AGENTS.md](../../AGENTS.md) owns bounded native evidence. The diagnostic adds no product mechanism or blanket request-retention rule.
+
+## Notice it early
+
+Track source requests and payloads independently of scheduling returns; distinguish coalesced notifications from distinct requests and test both pending and disabled arrival phases.
+
+## Related lessons
+
+[px1 rollback pending work](px1-rollback-pending-work.md), [px1 work flush generations](px1-work-flush-generations.md), [effect ledger retirement](effect-ledger-retirement.md).
