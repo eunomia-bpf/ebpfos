@@ -159,6 +159,7 @@ def write(rows):
              f"Inventory updated {utc(dt.datetime.now(dt.timezone.utc).timestamp())}. {len(rows)} entries.", "",
              f"Recorded retained storage: {retained:,} allocated bytes ({retained / 2**30:.3f} GiB). "
              f"Raw storage freed and recorded in this inventory: {freed:,} allocated bytes ({freed / 2**30:.3f} GiB).", "",
+             "Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).", "",
              "One row per top-level results/ entry, oldest named run first. Dates come from names; "
              "mtime is used only when a name has no date. Archive mtime can be the compression date. "
              "Sizes use allocated bytes without following links; live sizes can change. "
@@ -483,6 +484,10 @@ def analyze(names, refresh=False):
                 limitations.append(f"{member}: {content} bytes of text not read")
                 values.append([member, 0, "limitation", "unread_bytes", content])
                 continue
+            if kind == "inspection_scope":
+                values.append([member, 0, "scope", "inspection", content])
+                inputs.append(f"Inspection scope: `{content}`.")
+                continue
             if kind == "link_target":
                 values.append([member, 0, "link", "target", content])
                 inputs.append(f"Link target: `{content}` (target bytes were not followed).")
@@ -607,7 +612,7 @@ def analyze(names, refresh=False):
         if not values:
             values.append([name, 0, "scope", "outcomes", "no result observations extracted"])
         if not data["members"]:
-            limitations.append("No regular raw files available in this entry; link targets were not followed.")
+            limitations.append("No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.")
         # Each CSV is independently below the operator's 1 MB limit.
         extract_paths = []
         chunk = io.StringIO()
@@ -656,7 +661,7 @@ def analyze(names, refresh=False):
                  f"Run date {row['date']} ({row['date_source']}); lane {row['lane']}; "
                  f"stored allocation {int(row['allocated_bytes']):,} bytes.", ""]
         if contexts:
-            lines += ["The existing committed analysis describes the experiment and its inputs:", ""]
+            lines += ["The existing committed document records experiment context and inputs:", ""]
             for document, paragraph in contexts:
                 # Context is a historical statement, not newly asserted truth.
                 paragraph = paragraph.strip()
@@ -723,7 +728,7 @@ def analyze(names, refresh=False):
         if data.get("table_format_revision"):
             lines += [f"Table format revision: {data['table_format_revision']}.", ""]
         if limitations:
-            lines += ["Extraction limitations; raw is retained for further review:", ""]
+            lines += ["Extraction limitations (current raw availability is recorded in the inventory):", ""]
             unique = list(dict.fromkeys(limitations))
             lines += ["- " + s for s in unique[:8]] + [""]
             if len(unique) > 8:

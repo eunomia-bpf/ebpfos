@@ -87,7 +87,7 @@ def inspect_one(row):
             reason = "inspection stopped: " + repr(error)
             print(name, reason, flush=True)
     preview.write_text(json.dumps({"run": name, "members": [],
-                                   "observations": [[name, "link_target", reason]]}))
+                                   "observations": [[name, "inspection_scope", reason]]}))
 
 
 def recover_unpublished_records():

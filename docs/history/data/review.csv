@@ -1,0 +1,22 @@
+metric,value,unit,detail
+inventory_cutoff_utc,2026-10-10T09:19:38Z,UTC,Top-level entries present at the final scan; later lane outputs are outside this snapshot
+initial_inventory_entries,2484,entries,Initial scan before new lane outputs
+recorded_entries,2726,entries,Every inventory row has a pushed analysis and CSV reference
+referenced_analysis_and_extract_files,11240,files,Distinct references in the inventory
+data_csv_files_checked,8517,files,Includes inventory and supplemental CSV pages
+csv_files_over_1MB,0,files,Limit is 1000000 bytes per file
+record_reference_or_raw_status_errors,0,errors,"Published paths, local availability, CSV sizes and raw retirement status"
+new_entries_at_final_audit,0,entries,Relative to the final scan
+shared_inventory_freed_bytes,48666324992,allocated bytes,Includes cleanup by other lanes; not a filesystem free-space estimate
+shared_inventory_freed_gib,45.324047,GiB,Allocated bytes divided by 1073741824
+earlier_header_error_tables,198,tables,Recovered first-row cells and corrected retained reads
+earlier_header_error_runs,59,runs,See adjacent header-audit.csv files
+earlier_deleted_runs_with_unrecoverable_cells,38,runs,Later cells lost through duplicate heading keys cannot all be reconstructed
+new_compiler_or_KVM_executions,0,runs,This lane reviewed historical evidence
+raw_status_count,1632,entries,deleted after publication
+raw_status_count,25,entries,link target excluded
+raw_status_count,648,entries,retained recorded raw
+raw_status_count,365,entries,retained extraction or outcome limit
+raw_status_count,50,entries,protected WK
+raw_status_count,6,entries,missing outside this lane
+recorded_retained_allocated_bytes,33537118208,allocated bytes,Live raw sizes can change; link targets excluded
