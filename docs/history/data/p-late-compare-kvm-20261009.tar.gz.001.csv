@@ -142,3 +142,10 @@ p-late-compare-kvm-20261009/summary.json,0,json,canonical_stock_load,true
 p-late-compare-kvm-20261009/summary.json,0,json,stock_load,true
 p-late-compare-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-late-compare-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,22
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,336721
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,15
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-late-compare-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

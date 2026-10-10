@@ -1,6 +1,7 @@
 member,line_in_preview,record,key,value
 p-gs-clobber-20261009/baseline-control.log,3,observation,text,FAIL: test_gs_load_preserves_requested_memory_clobbers (__main__.InlineConstraints.test_gs_load_preserves_requested_memory_clobbers)
 p-gs-clobber-20261009/baseline-control.log,8,observation,text,AssertionError: 0 != 2
+p-gs-clobber-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.026s
 p-gs-clobber-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-gs-clobber-20261009/baseline-control.log,13,field,failures,1)
 p-gs-clobber-20261009/baseline-mc-command.json,0,json,argv.length,6
@@ -9881,4 +9882,3 @@ p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[659],ro
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[660],round_jiffies_up
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[661],round_jiffies_up_relative
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[662],rto_next_cpu
-p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[663],run_timer_softirq

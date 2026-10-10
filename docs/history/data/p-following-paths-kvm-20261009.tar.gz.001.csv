@@ -139,3 +139,12 @@ p-following-paths-kvm-20261009/summary.json,0,json,stock_load,true
 p-following-paths-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-following-paths-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-following-paths-kvm-20261009/summary.json,0,json,observables,"implicit/explicit LOCK XCHG32/64, old/final words and neighbors; every source continuation reaches an aligned access before exits, stopping operations or unchecked cycles"
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,21
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,297707
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-following-paths-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

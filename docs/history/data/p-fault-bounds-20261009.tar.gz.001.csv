@@ -1381,3 +1381,11 @@ p-fault-bounds-20261009/summary.json,0,json,cases[7].errno,13
 p-fault-bounds-20261009/summary.json,0,json,cases[7].stage,load
 p-fault-bounds-20261009/summary.json,0,json,cases[7].load_instructions,16
 p-fault-bounds-20261009/summary.json,0,json,cases[7].global_functions,0
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,regular_files,89
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,member_bytes,1591616
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,extensions..config,1
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,extensions..gz,20
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,extensions..log,54
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,extensions..json,4
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,extensions..rc,2
+p-fault-bounds-20261009.tar.gz:artifact-counts,0,json,extensions..c,8

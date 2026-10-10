@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[48],default_idle_call
+p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[49],dequeue_task_idle
 p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[50],do_error_trap
 p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[51],do_exit
 p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[52],do_idle
@@ -8620,6 +8622,8 @@ p-late-mc-20261009/configured-input-identity.json,0,json,lowering_stages[3][1][3
 p-late-mc-20261009/configured-input-identity.json,0,json,lowering_stages[3][1][4],fences
 p-late-mc-20261009/configured-input-identity.json,0,json,lowering_stages[3][1][5],wide-integers
 p-late-mc-20261009/configured-input-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-late-mc-20261009/constraint-controls.log,3,observation,text,Ran 41 tests in 44.870s
+p-late-mc-20261009/constraint-controls.log,5,observation,text,OK
 p-late-mc-20261009/delta.json,0,json,functions_leaving_nonempty_asm.length,4
 p-late-mc-20261009/delta.json,0,json,functions_leaving_nonempty_asm[0],find_inode
 p-late-mc-20261009/delta.json,0,json,functions_leaving_nonempty_asm[1],find_inode_fast
@@ -9869,7 +9873,3 @@ p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[96],p4_pmu_ha
 p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[97],perf_clear_dirty_counters
 p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[98],perf_event_exit_cpu
 p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[99],perf_ibs_del
-p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[100],rq_attach_root
-p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[101],rq_offline_dl
-p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[102],rq_offline_rt
-p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[103],run_timer_softirq

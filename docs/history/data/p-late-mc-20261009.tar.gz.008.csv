@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[466],insert_page_into_pte_locked
+p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[467],intel_cpufreq_trace
 p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[468],irq_thread_fn
 p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[469],kernel_read_file
 p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[470],kernel_read_file_from_path_initns
@@ -9037,6 +9039,8 @@ p-late-mc-20261009/optimized-before.json,0,json,opcodes[144].functions,2
 p-late-mc-20261009/optimized-before.json,0,json,opcodes[144].instructions,2
 p-late-mc-20261009/optimized-before.json,0,json,opcodes[144].opcode,XSETBV
 p-late-mc-20261009/optimized-before.json,0,json,opcodes[144].sites,2
+p-late-mc-20261009/pipeline-controls.log,3,observation,text,Ran 2 tests in 0.006s
+p-late-mc-20261009/pipeline-controls.log,5,observation,text,OK
 p-late-mc-20261009/probe-after-command.json,0,json,argv.length,6
 p-late-mc-20261009/probe-after-command.json,0,json,argv[0],opt-18
 p-late-mc-20261009/probe-after-command.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/p-mc-configured/20261009T055520Z/kop-bindings.so
@@ -9111,3 +9115,10 @@ p-late-mc-20261009/probe-before.log,147,repeated_observation,last_source_line,14
 p-late-mc-20261009/probe-before.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-late-mc-20261009/probe-before.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-late-mc-20261009/probe-before.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,regular_files,52
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,member_bytes,6483308
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,extensions..log,18
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,extensions..json,20
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,extensions..ll,9
+p-late-mc-20261009.tar.gz:artifact-counts,0,json,extensions..py,4

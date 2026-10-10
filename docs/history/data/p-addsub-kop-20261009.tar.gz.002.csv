@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[74],allocate_resource
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[75],alternatives_enable_smp
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[76],amd_pstate_register_driver
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[77],analyze_patch_site
@@ -9857,4 +9858,3 @@ p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[82],ms
 p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[83],msr_event_start
 p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[84],msr_event_update
 p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[85],msr_set_bit
-p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[86],native_read_msr

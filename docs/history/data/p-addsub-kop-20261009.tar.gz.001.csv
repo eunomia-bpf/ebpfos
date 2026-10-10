@@ -27,6 +27,7 @@ p-addsub-kop-20261009/baseline-build-command.json,0,json,[23],-o
 p-addsub-kop-20261009/baseline-build-command.json,0,json,[24],.build/p-addsub-kop/baseline.so
 p-addsub-kop-20261009/baseline-control.log,3,observation,text,FAIL: test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands (__main__.InlineConstraints.test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands)
 p-addsub-kop-20261009/baseline-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmpmdu7x3cz/input.ll\'\nsource_filename = ""/tmp/tmpmdu7x3cz/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i32 %delta) local_unnamed_addr {\n  %r = tail call i8 asm sideeffect ""lock; addl $2,$0"", ""=*m,={@ccs},r,*m,~{memory},~{flags}""(ptr elementtype(i32) %p, i32 %delta, ptr elementtype(i32) %p) #0\n  ret i8 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""atomic32"", i32 101}\n'"
+p-addsub-kop-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.072s
 p-addsub-kop-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-addsub-kop-20261009/baseline-control.log,13,field,failures,1)
 p-addsub-kop-20261009/baseline-family-codegen.log,9,repeated_observation,occurrences,4
@@ -9938,4 +9939,3 @@ p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[70],ad
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[71],add_sysfs_param
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[72],alloc_low_pages
 p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[73],alloc_vmap_area
-p-addsub-kop-20261009/baseline-mc.json,0,json,opcodes[118].function_names[74],allocate_resource

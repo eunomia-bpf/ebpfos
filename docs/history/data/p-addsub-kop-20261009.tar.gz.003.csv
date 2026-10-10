@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[86],native_read_msr
 p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[87],native_read_msr.269
 p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[88],native_read_msr.844
 p-addsub-kop-20261009/candidate-mc.json,0,json,opcodes[95].function_names[89],p4_pmu_handle_irq
@@ -1487,6 +1488,8 @@ p-addsub-kop-20261009/cleanup.json,0,json,removed_unused_build,.build/p-lfence-k
 p-addsub-kop-20261009/cleanup.json,0,json,removed_unused_log,.build/p-gs-clobber-kvm.log
 p-addsub-kop-20261009/cleanup.json,0,json,historical_execution_logs,results/*.tar.gz
 p-addsub-kop-20261009/cleanup.json,0,json,active_configured_build_preserved,.build/p-mc-configured/20261009T055520Z
+p-addsub-kop-20261009/controls.log,3,observation,text,Ran 58 tests in 114.738s
+p-addsub-kop-20261009/controls.log,5,observation,text,OK
 p-addsub-kop-20261009/core-delta.json,0,json,leave.length,6
 p-addsub-kop-20261009/core-delta.json,0,json,leave[0],file_free
 p-addsub-kop-20261009/core-delta.json,0,json,leave[1],folio_remove_rmap_ptes
@@ -8789,5 +8792,3 @@ p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[56].sites,1
 p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names.length,8
 p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[0],__x64_sys_waitid
 p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[1],copy_to_kernel_nofault
-p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[2],filldir
-p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[3],filldir64

@@ -147,3 +147,10 @@ p-late-byte-kvm-20261009/summary.json,0,json,stock_load,true
 p-late-byte-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-late-byte-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-late-byte-kvm-20261009/summary.json,0,json,observables,"all byte offsets in initialized integer fields, immediate/register masks, full words and neighboring fields; atomic linearization follows the word-mask equivalence, not a concurrency stress proof"
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,22
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,362302
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,15
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-late-byte-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

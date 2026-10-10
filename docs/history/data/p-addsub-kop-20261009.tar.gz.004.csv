@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[2],filldir
+p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[3],filldir64
 p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[4],fillonedir
 p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[5],ftrace_filter_pid_sched_switch_probe
 p-addsub-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[57].function_names[6],ignore_task_cpu
@@ -3388,6 +3390,8 @@ p-addsub-kop-20261009/initial-probe/candidate-mc.log,147,repeated_observation,la
 p-addsub-kop-20261009/initial-probe/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-addsub-kop-20261009/initial-probe/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-addsub-kop-20261009/initial-probe/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-addsub-kop-20261009/initial-probe/controls.log,3,observation,text,Ran 58 tests in 117.958s
+p-addsub-kop-20261009/initial-probe/controls.log,5,observation,text,OK
 p-addsub-kop-20261009/initial-probe/core-delta.json,0,json,leave.length,6
 p-addsub-kop-20261009/initial-probe/core-delta.json,0,json,leave[0],file_free
 p-addsub-kop-20261009/initial-probe/core-delta.json,0,json,leave[1],folio_remove_rmap_ptes
@@ -3552,5 +3556,24 @@ p-addsub-kop-20261009/wk-handoff.json,0,json,addsub_control,fails: existing acti
 p-addsub-kop-20261009/wk-handoff.json,0,json,watch_log,.build/wk-whole-kernel/verified-recovery-7.log
 p-addsub-kop-20261009/wk-plugin-control.log,3,observation,text,FAIL: test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands (__main__.InlineConstraints.test_lock_addsub_descriptor_keeps_wrapped_flags_and_operands)
 p-addsub-kop-20261009/wk-plugin-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmptwu9q3w9/input.ll\'\nsource_filename = ""/tmp/tmptwu9q3w9/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i32 %delta) local_unnamed_addr {\n  %r = tail call i8 asm sideeffect ""lock; addl $2,$0"", ""=*m,={@ccs},r,*m,~{memory},~{flags}""(ptr elementtype(i32) %p, i32 %delta, ptr elementtype(i32) %p) #0\n  ret i8 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""atomic32"", i32 101}\n'"
+p-addsub-kop-20261009/wk-plugin-control.log,11,observation,text,Ran 1 test in 0.058s
 p-addsub-kop-20261009/wk-plugin-control.log,13,observation,text,FAILED (failures=1)
 p-addsub-kop-20261009/wk-plugin-control.log,13,field,failures,1)
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,regular_files,843
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,member_bytes,12412827
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..json,19
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..log,15
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..so,3
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..h,184
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,156
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..c,99
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..py,282
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-addsub-kop-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3

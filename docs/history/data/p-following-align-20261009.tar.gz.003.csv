@@ -8337,6 +8337,8 @@ p-following-align-20261009/candidate-mc.log,147,repeated_observation,last_source
 p-following-align-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-following-align-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-following-align-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-following-align-20261009/controls.log,3,observation,text,Ran 43 tests in 47.797s
+p-following-align-20261009/controls.log,5,observation,text,OK
 p-following-align-20261009/delta.json,0,json,left.length,8
 p-following-align-20261009/delta.json,0,json,left[0],__cpufreq_offline
 p-following-align-20261009/delta.json,0,json,left[1],__mutex_remove_waiter
@@ -8395,8 +8397,11 @@ p-following-align-20261009/delta.json,0,json,changes[9].after,39
 p-following-align-20261009/delta.json,0,json,changes[9].delta,-1
 p-following-align-20261009/following-control.log,3,observation,text,FAIL: test_locked_alignment_from_guaranteed_following_access (__main__.InlineConstraints.test_locked_alignment_from_guaranteed_following_access)
 p-following-align-20261009/following-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmp42wv3cl5/input.ll\'\nsource_filename = ""/tmp/tmp42wv3cl5/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @update(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect ""lock; incq $0"", ""=*m,*m,~{memory},~{flags}""(ptr elementtype(i64) %p, ptr elementtype(i64) %p) #0\n  store volatile i64 0, ptr %p, align 8\n  ret void\n}\n\nattributes #0 = { nounwind }\n'"
+p-following-align-20261009/following-control.log,11,observation,text,Ran 1 test in 0.195s
 p-following-align-20261009/following-control.log,13,observation,text,FAILED (failures=1)
 p-following-align-20261009/following-control.log,13,field,failures,1)
+p-following-align-20261009/following-intrinsics-control.log,3,observation,text,Ran 1 test in 0.685s
+p-following-align-20261009/following-intrinsics-control.log,5,observation,text,OK
 p-following-align-20261009/identity.json,0,json,paths./workspaces/repository/.build/p-following-align/baseline.so,ee7fde3e85d3017627b84ede2f9760d2fd98fa0660cd70b89bac0ee7d6c4652a
 p-following-align-20261009/identity.json,0,json,paths./workspaces/repository/.build/p-following-align/candidate.so,edbcab82b3c66bdd21333bb76fbaa070da4107fac7efb38812069cde95830eaa
 p-following-align-20261009/identity.json,0,json,paths./workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
@@ -9302,7 +9307,3 @@ p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function
 p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[42],__x64_sys_ppoll
 p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[43],__x64_sys_prctl
 p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[44],__x64_sys_prlimit64
-p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[45],__x64_sys_pselect6
-p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[46],__x64_sys_rt_sigaction
-p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[47],__x64_sys_rt_sigpending
-p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[48],__x64_sys_rt_sigprocmask

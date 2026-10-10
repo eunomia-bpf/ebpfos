@@ -2378,3 +2378,9 @@ p-core-20261009/identity.json.gz,0,json,lowering_stages[4][0],assembly-requireme
 p-core-20261009/identity.json.gz,0,json,lowering_stages[4][1].length,1
 p-core-20261009/identity.json.gz,0,json,lowering_stages[4][1][0],assembly
 p-core-20261009/identity.json.gz,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+p-core-20261009.tar.gz:artifact-counts,0,json,regular_files,49
+p-core-20261009.tar.gz:artifact-counts,0,json,member_bytes,9919260
+p-core-20261009.tar.gz:artifact-counts,0,json,extensions..gz,41
+p-core-20261009.tar.gz:artifact-counts,0,json,extensions..log,4
+p-core-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-core-20261009.tar.gz:artifact-counts,0,json,extensions..py,1

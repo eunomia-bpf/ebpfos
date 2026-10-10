@@ -33,6 +33,8 @@ p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,5,field,mcpu,
 p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,5,field,filetype,obj
 p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/wk-whole-kernel/20261009T091650Z/source-units/11056/types.bc'.
 p-core-hubs-20261009/copy_from_kernel_nofault-previous-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@copy_from_kernel_nofault'
+p-core-hubs-20261009/diagnostic-controls.log,3,observation,text,Ran 1 test in 0.185s
+p-core-hubs-20261009/diagnostic-controls.log,5,observation,text,OK
 p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
 p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
 p-core-hubs-20261009/frozen-compiler/tools/componentizer/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
@@ -76,6 +78,8 @@ p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md
 p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
 p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
 p-core-hubs-20261009/frozen-compiler/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+p-core-hubs-20261009/host-controls.log,3,observation,text,Ran 62 tests in 74.946s
+p-core-hubs-20261009/host-controls.log,5,observation,text,OK
 p-core-hubs-20261009/hub-failures.json,0,json,.length,3
 p-core-hubs-20261009/hub-failures.json,0,json,[0].function,sized_strscpy
 p-core-hubs-20261009/hub-failures.json,0,json,[0].compiled,false
@@ -111,6 +115,7 @@ p-core-hubs-20261009/initial-probe/host-with-live-U.log,10,field,load-pass-plugi
 p-core-hubs-20261009/initial-probe/host-with-live-U.log,13,observation,text,"subprocess.CalledProcessError: Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/p-core-hubs/assembly.so', '-passes=p-x86-lower,default<O2>,verify', '-S', PosixPath('/tmp/tmpo90uorze/input.ll'), '-o', PosixPath('/tmp/tmpo90uorze/output.ll')]' died with <Signals.SIGABRT: 6>."
 p-core-hubs-20261009/initial-probe/host-with-live-U.log,13,field,load-pass-plugin,"/workspaces/repository/.build/p-core-hubs/assembly.so',"
 p-core-hubs-20261009/initial-probe/host-with-live-U.log,13,field,passes,"p-x86-lower,default<O2>,verify',"
+p-core-hubs-20261009/initial-probe/host-with-live-U.log,16,observation,text,Ran 62 tests in 74.855s
 p-core-hubs-20261009/initial-probe/host-with-live-U.log,18,observation,text,FAILED (errors=1)
 p-core-hubs-20261009/initial-probe/host-with-live-U.log,18,field,errors,1)
 p-core-hubs-20261009/references.json,0,json,/workspaces/repository/.build/wk-whole-kernel/20261009T121314Z/prepared/linked.bc.size,140607140
@@ -178,3 +183,21 @@ p-core-hubs-20261009/versions.log,1,observation,text,Ubuntu clang version 18.1.3
 p-core-hubs-20261009/versions.log,2,observation,text,Target: x86_64-pc-linux-gnu
 p-core-hubs-20261009/versions.log,3,observation,text,Thread model: posix
 p-core-hubs-20261009/versions.log,4,observation,text,InstalledDir: /usr/bin
+p-core-hubs-20261009/wk-controls.log,3,observation,text,Ran 37 tests in 0.053s
+p-core-hubs-20261009/wk-controls.log,5,observation,text,OK
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,regular_files,444
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,member_bytes,6574903
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..gz,18
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..log,12
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..so,2
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..json,4
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..h,95
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..md,6
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,78
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..ll,23
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..sh,4
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..c,48
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..lds,1
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..py,145
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,extensions..S,8
+p-core-hubs-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

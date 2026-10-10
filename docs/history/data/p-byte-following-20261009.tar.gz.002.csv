@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[16],amd_pmu_v2_disable_all
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[17],amd_pmu_v2_enable_all
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[18],amd_pmu_v2_enable_event
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[19],amd_pmu_v2_handle_irq
@@ -9478,4 +9479,3 @@ p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[4
 p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[46],__static_call_update_early
 p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[47],__static_call_validate
 p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[48],__swiotlb_sync_single_for_cpu
-p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[49],__swiotlb_sync_single_for_device

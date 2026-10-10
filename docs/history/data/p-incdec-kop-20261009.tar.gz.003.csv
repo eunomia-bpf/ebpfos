@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[2],__dec_node_state
 p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[3],__dec_zone_state
 p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[4],__inc_node_state
 p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[5],__inc_zone_state
@@ -2371,6 +2372,8 @@ p-incdec-kop-20261009/candidate-mc.log,147,repeated_observation,last_source_line
 p-incdec-kop-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-incdec-kop-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-incdec-kop-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-incdec-kop-20261009/controls.log,3,observation,text,Ran 57 tests in 58.805s
+p-incdec-kop-20261009/controls.log,5,observation,text,OK
 p-incdec-kop-20261009/core-delta.json,0,json,leave.length,198
 p-incdec-kop-20261009/core-delta.json,0,json,leave[0],__access_remote_vm
 p-incdec-kop-20261009/core-delta.json,0,json,leave[1],__anon_vma_prepare
@@ -9052,5 +9055,3 @@ p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].functio
 p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[266],tty_ioctl
 p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[267],uart_get_iso7816_config
 p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[268],uart_get_rs485_config
-p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[269],uart_set_iso7816_config
-p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[270],uart_set_rs485_config

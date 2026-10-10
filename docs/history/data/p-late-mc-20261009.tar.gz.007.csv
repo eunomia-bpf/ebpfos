@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[59],bpf_trace_run7
+p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[60],bpf_trace_run8
+p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[61],bpf_trace_run9
 p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[62],commit_creds
 p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[63],control_ioctl
 p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[64],copy_creds
@@ -9784,5 +9787,3 @@ p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[462]
 p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[463],htab_lru_map_update_elem
 p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[464],inherit_event
 p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[465],insert_inode_locked
-p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[466],insert_page_into_pte_locked
-p-late-mc-20261009/optimized-before.json,0,json,families[19].function_names[467],intel_cpufreq_trace

@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-atomic-access-align-20261009/candidate-mc.json,0,json,families[5].function_names[177],input_event_to_user
 p-atomic-access-align-20261009/candidate-mc.json,0,json,families[5].function_names[178],insn_fetch_from_user_inatomic
 p-atomic-access-align-20261009/candidate-mc.json,0,json,families[5].function_names[179],intel_pmu_lbr_sched_task
 p-atomic-access-align-20261009/candidate-mc.json,0,json,families[5].function_names[180],ioctl_fsgetxattr
@@ -9060,4 +9061,3 @@ p-atomic-access-align-20261009/candidate-mc.json,0,json,opcodes[126].function_na
 p-atomic-access-align-20261009/candidate-mc.json,0,json,opcodes[126].function_names[124],simple_xattr_add
 p-atomic-access-align-20261009/candidate-mc.json,0,json,opcodes[126].function_names[125],start_kernel
 p-atomic-access-align-20261009/candidate-mc.json,0,json,opcodes[126].function_names[126],start_secondary
-p-atomic-access-align-20261009/candidate-mc.json,0,json,opcodes[126].function_names[127],takeover_tasklets

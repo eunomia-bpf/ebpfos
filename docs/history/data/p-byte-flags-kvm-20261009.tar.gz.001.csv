@@ -129,3 +129,12 @@ p-byte-flags-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canoni
 p-byte-flags-kvm-20261009/summary.json,0,json,observables,"all byte offsets in initialized integer fields, immediate/register masks, full words and neighboring fields; atomic linearization follows the word-mask equivalence, not a concurrency stress proof"
 p-byte-flags-kvm-20261009/summary.json,0,json,guard_cases_checked,1024
 p-byte-flags-kvm-20261009/summary.json,0,json,flag_observables,SF after OR/XOR and ZF after AND; returned separately from full words and neighbors
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,21
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,348813
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..c,2
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-byte-flags-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

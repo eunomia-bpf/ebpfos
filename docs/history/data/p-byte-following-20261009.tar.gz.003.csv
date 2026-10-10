@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[49],__swiotlb_sync_single_for_device
 p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[50],__swiotlb_tbl_unmap_single
 p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[51],__sys_setfsgid
 p-byte-following-20261009/candidate-mc.json,0,json,opcodes[112].function_names[52],__sys_setfsuid
@@ -827,6 +828,8 @@ p-byte-following-20261009/candidate-mc.log,147,repeated_observation,last_source_
 p-byte-following-20261009/candidate-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-byte-following-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-byte-following-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-byte-following-20261009/controls.log,3,observation,text,Ran 61 tests in 72.204s
+p-byte-following-20261009/controls.log,5,observation,text,OK
 p-byte-following-20261009/core-names.txt,214,observation,text,__traceiter_bpf_xdp_link_attach_failed
 p-byte-following-20261009/core-names.txt,447,observation,text,__traceiter_x86_fpu_xstate_check_failed
 p-byte-following-20261009/core-names.txt,618,observation,text,__bpf_trace_bpf_xdp_link_attach_failed
@@ -945,6 +948,7 @@ p-byte-following-20261009/initial-controls.log,3,observation,text,FAIL: test_loc
 p-byte-following-20261009/initial-controls.log,8,observation,text,"AssertionError: 'lock;' not found in '; ModuleID = \'/tmp/tmpt2nzp396/input.ll\'\nsource_filename = ""/tmp/tmpt2nzp396/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine noundef i32 @update(ptr %p, ptr nocapture readnone %other) local_unnamed_addr {\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %1 = atomicrmw volatile or ptr %p, i32 128 seq_cst, align 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %before = load volatile i32, ptr %p, align 4\n  ret i32 0\n}\n\nattributes #0 = { nounwind }\n'"
 p-byte-following-20261009/initial-controls.log,11,observation,text,FAIL: test_locked_byte_masks_reuse_guaranteed_following_reads (__main__.InlineConstraints.test_locked_byte_masks_reuse_guaranteed_following_reads)
 p-byte-following-20261009/initial-controls.log,16,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmpvqpnkawm/input.ll\'\nsource_filename = ""/tmp/tmpvqpnkawm/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @update(ptr %p, ptr nocapture readnone %other, i8 %mask, i1 %choice) local_unnamed_addr {\n  %byte = getelementptr i8, ptr %p, i64 6\n  tail call void asm sideeffect ""lock; orb $1,$0"", ""=*m,q,*m,~{flags}""(ptr elementtype(i8) %byte, i8 %mask, ptr elementtype(i8) %byte) #0\n  br i1 %choice, label %left, label %right\n\ncommon.ret:                                       ; preds = %right, %left\n  ret void\n\nleft:                                             ; preds = %0\n  %a = load volatile i64, ptr %p, align 8\n  br label %common.ret\n\nright:                                            ; preds = %0\n  %address = getelementptr i8, ptr %p, i64 4\n  %b = load volatile i32, ptr %address, align 4\n  br label %common.ret\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-following-20261009/initial-controls.log,19,observation,text,Ran 61 tests in 64.541s
 p-byte-following-20261009/initial-controls.log,21,observation,text,FAILED (failures=2)
 p-byte-following-20261009/initial-controls.log,21,field,failures,2)
 p-byte-following-20261009/initial-probe/family.log,8,observation,text,"subprocess.CalledProcessError: Command '['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/.build/p-byte-following-kvm/lifted.bc', '-o', '/workspaces/repository/.build/p-byte-following-kvm/closure.o']' returned non-zero exit status 1."
@@ -969,3 +973,21 @@ p-byte-following-20261009/versions.log,1,observation,text,Ubuntu clang version 1
 p-byte-following-20261009/versions.log,2,observation,text,Target: x86_64-pc-linux-gnu
 p-byte-following-20261009/versions.log,3,observation,text,Thread model: posix
 p-byte-following-20261009/versions.log,4,observation,text,InstalledDir: /usr/bin
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,regular_files,830
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,member_bytes,10695022
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..json,11
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..log,15
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..so,3
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..h,182
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,156
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..c,97
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..py,282
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-byte-following-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,3

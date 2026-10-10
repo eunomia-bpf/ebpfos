@@ -200,3 +200,10 @@ p-constant-calls-kvm-20261009/summary.json,0,json,execution_image_sha256,d0c7ef3
 p-constant-calls-kvm-20261009/summary.json,0,json,execution_kernel_commit,8ec9354cba0c4ec78bf081b4c80c0ee149445c34
 p-constant-calls-kvm-20261009/summary.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-constant-calls-kvm-20261009/summary.json,0,json,canonical_execution,stock admission succeeds; BPF_PROG_TEST_RUN returns -524; raw canonical-test-run-unavailable.log in companion archive
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,22
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,268290
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,15
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,3
+p-constant-calls-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

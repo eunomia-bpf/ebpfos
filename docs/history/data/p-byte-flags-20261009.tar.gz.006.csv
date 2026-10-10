@@ -1,4 +1,16 @@
 member,line_in_preview,record,key,value
+p-byte-flags-20261009/constraint-controls-second-shape.log,275,field,operation,"'and',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,275,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,275,field,offset,"7,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,275,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,275,field,flag_first,False)
+p-byte-flags-20261009/constraint-controls-second-shape.log,280,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpvpq1uza2/input.ll\'\nsource_filename = ""/tmp/tmpvpq1uza2/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  %3 = or disjoint i32 %2, 16777215\n  %4 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = atomicrmw volatile and ptr %4, i32 %3 seq_cst, align 4\n  %6 = and i32 %5, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %6, 31\n  %7 = trunc i32 %.lobit to i8\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,283,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='and', bits=64, offset=7, flag='s', flag_first=True)"
+p-byte-flags-20261009/constraint-controls-second-shape.log,283,field,operation,"'and',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,283,field,bits,"64,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,283,field,offset,"7,"
+p-byte-flags-20261009/constraint-controls-second-shape.log,283,field,flag,"'s',"
+p-byte-flags-20261009/constraint-controls-second-shape.log,283,field,flag_first,True)
 p-byte-flags-20261009/constraint-controls-second-shape.log,288,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmpvwcwrxy1/input.ll\'\nsource_filename = ""/tmp/tmpvwcwrxy1/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  %3 = or disjoint i32 %2, 16777215\n  %4 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %5 = atomicrmw volatile and ptr %4, i32 %3 seq_cst, align 4\n  %6 = and i32 %5, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %6, 31\n  %7 = trunc i32 %.lobit to i8\n  ret i8 %7\n}\n\nattributes #0 = { nounwind }\n'"
 p-byte-flags-20261009/constraint-controls-second-shape.log,291,observation,text,"FAIL: test_locked_byte_flags_use_the_updated_byte (tools.componentizer.plan.test_asm_inline_constraints.InlineConstraints.test_locked_byte_flags_use_the_updated_byte) (operation='xor', bits=32, offset=0, flag='s', flag_first=False)"
 p-byte-flags-20261009/constraint-controls-second-shape.log,291,field,operation,"'xor',"
@@ -168,8 +180,11 @@ p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,offset,"7,"
 p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,flag,"'s',"
 p-byte-flags-20261009/constraint-controls-second-shape.log,475,field,flag_first,True)
 p-byte-flags-20261009/constraint-controls-second-shape.log,480,observation,text,"AssertionError: Regex didn't match: 'zext i1 %\\w+ to i8' not found in '; ModuleID = \'/tmp/tmprid3h7im/input.ll\'\nsource_filename = ""/tmp/tmprid3h7im/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p, i8 %mask) local_unnamed_addr {\n  %before = load volatile i64, ptr %p, align 8\n  %1 = zext i8 %mask to i32\n  %2 = shl nuw i32 %1, 24\n  %3 = getelementptr i8, ptr %p, i64 4\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %4 = atomicrmw volatile xor ptr %3, i32 %2 seq_cst, align 4\n  %5 = xor i32 %4, %2\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %5, 31\n  %6 = trunc i32 %.lobit to i8\n  ret i8 %6\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-flags-20261009/constraint-controls-second-shape.log,483,observation,text,Ran 39 tests in 57.962s
 p-byte-flags-20261009/constraint-controls-second-shape.log,485,observation,text,FAILED (failures=60)
 p-byte-flags-20261009/constraint-controls-second-shape.log,485,field,failures,60)
+p-byte-flags-20261009/constraint-controls.log,3,observation,text,Ran 39 tests in 56.660s
+p-byte-flags-20261009/constraint-controls.log,5,observation,text,OK
 p-byte-flags-20261009/family-command.json,0,json,argv.length,14
 p-byte-flags-20261009/family-command.json,0,json,argv[0],python3
 p-byte-flags-20261009/family-command.json,0,json,argv[1],experiments/p-inline-asm/run-family.py
@@ -382,3 +397,18 @@ p-byte-flags-20261009/summary.json,0,json,file_batch.aliases,47
 p-byte-flags-20261009/summary.json,0,json,file_batch.unavailable,44
 p-byte-flags-20261009/summary.json,0,json,file_batch.compiled,27
 p-byte-flags-20261009/summary.json,0,json,file_batch.stock_admission,pending
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,regular_files,578
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,member_bytes,11827337
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..log,9
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..json,10
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..h,115
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..md,12
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,112
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..sh,17
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..py,186
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..ll,27
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..c,74
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..lds,1
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,6
+p-byte-flags-20261009.tar.gz:artifact-counts,0,json,extensions..S,8

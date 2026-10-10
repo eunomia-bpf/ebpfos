@@ -5268,6 +5268,7 @@ p-cmov-20261009/candidate-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_
 p-cmov-20261009/candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
 p-cmov-20261009/controls.log,3,observation,text,FAIL: test_conditional_moves_share_flags_and_register_aliases (__main__.InlineConstraints.test_conditional_moves_share_flags_and_register_aliases)
 p-cmov-20261009/controls.log,8,observation,text,"AssertionError: 'zext i32' not found in '; ModuleID = \'/tmp/tmpkjqb0iet/input.ll\'\nsource_filename = ""/tmp/tmpkjqb0iet/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine { i64, i8 } @choose(i64 %old, i64 %left, i64 %right, i64 %value, ptr nocapture readnone %p) local_unnamed_addr {\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %1 = trunc i64 %left to i32\n  %2 = trunc i64 %right to i32\n  %3 = sub i32 %1, %2\n  %4 = xor i32 %2, %1\n  %5 = xor i32 %3, %1\n  %6 = and i32 %5, %4\n  %7 = icmp slt i32 %6, 0\n  %.v.i = select i1 %7, i64 %value, i64 %old\n  %8 = and i64 %.v.i, 4294967295\n  %9 = insertvalue { i64, i8 } poison, i64 %8, 0\n  %.lobit.i = lshr i32 %6, 31\n  %10 = trunc i32 %.lobit.i to i8\n  %11 = insertvalue { i64, i8 } %9, i8 %10, 1\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  ret { i64, i8 } %11\n}\n\nattributes #0 = { nounwind }\n'"
+p-cmov-20261009/controls.log,11,observation,text,Ran 46 tests in 47.398s
 p-cmov-20261009/controls.log,13,observation,text,FAILED (failures=1)
 p-cmov-20261009/controls.log,13,field,failures,1)
 p-cmov-20261009/delta.json,0,json,leave.length,0
@@ -5279,6 +5280,8 @@ p-cmov-20261009/delta.json,0,json,opcodes.CMP64rr.candidate,0
 p-cmov-20261009/delta.json,0,json,affected_functions,171
 p-cmov-20261009/delta.json,0,json,affected_core.length,1
 p-cmov-20261009/delta.json,0,json,affected_core[0],strncpy_from_user
+p-cmov-20261009/final-controls.log,3,observation,text,Ran 46 tests in 48.684s
+p-cmov-20261009/final-controls.log,5,observation,text,OK
 p-cmov-20261009/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
   Optimized build.
   Default target: x86_64-pc-linux-gnu
@@ -5294,3 +5297,10 @@ p-cmov-20261009/identity.json,0,json,inputs./workspaces/repository/.build/u-ends
 p-cmov-20261009/identity.json,0,json,canonical_admission,true
 p-cmov-20261009/identity.json,0,json,execution_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
 p-cmov-20261009/identity.json,0,json,whole_image_admission,pending WK successor; isolated replay only
+p-cmov-20261009.tar.gz:artifact-counts,0,json,regular_files,23
+p-cmov-20261009.tar.gz:artifact-counts,0,json,member_bytes,3985798
+p-cmov-20261009.tar.gz:artifact-counts,0,json,extensions..gz,3
+p-cmov-20261009.tar.gz:artifact-counts,0,json,extensions..log,8
+p-cmov-20261009.tar.gz:artifact-counts,0,json,extensions..json,8
+p-cmov-20261009.tar.gz:artifact-counts,0,json,extensions..py,3
+p-cmov-20261009.tar.gz:artifact-counts,0,json,extensions..c,1

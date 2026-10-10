@@ -5065,10 +5065,12 @@ p-atomic-access-align-20261009/atomic-only-candidate-mc.log,592,observation,text
 p-atomic-access-align-20261009/atomic-only-candidate-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
 p-atomic-access-align-20261009/atomic-only-constraint-controls.log,3,observation,text,FAIL: test_locked_memory_alignment_from_dominating_source_access (__main__.InlineConstraints.test_locked_memory_alignment_from_dominating_source_access)
 p-atomic-access-align-20261009/atomic-only-constraint-controls.log,8,observation,text,"AssertionError: 'atomicrmw' unexpectedly found in '; ModuleID = \'/tmp/tmpe9xtu56j/input.ll\'\nsource_filename = ""/tmp/tmpe9xtu56j/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @control(ptr %p) local_unnamed_addr {\n  %old = atomicrmw or ptr %p, i64 0 seq_cst, align 1\n  tail call void asm sideeffect ""lock; incq $0"", ""=*m,*m,~{memory},~{flags}""(ptr elementtype(i64) %p, ptr elementtype(i64) %p) #0\n  ret i64 %old\n}\n\nattributes #0 = { nounwind }\n'"
+p-atomic-access-align-20261009/atomic-only-constraint-controls.log,11,observation,text,Ran 37 tests in 28.092s
 p-atomic-access-align-20261009/atomic-only-constraint-controls.log,13,observation,text,FAILED (failures=1)
 p-atomic-access-align-20261009/atomic-only-constraint-controls.log,13,field,failures,1)
 p-atomic-access-align-20261009/baseline-control.log,3,observation,text,FAIL: test_locked_memory_alignment_from_dominating_source_access (__main__.InlineConstraints.test_locked_memory_alignment_from_dominating_source_access)
 p-atomic-access-align-20261009/baseline-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmpme3e2vdu/input.ll\'\nsource_filename = ""/tmp/tmpme3e2vdu/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i64 @update(ptr %p) local_unnamed_addr {\n  %old = atomicrmw or ptr %p, i64 0 seq_cst, align 8\n  tail call void asm sideeffect ""lock; incq $0"", ""=*m,*m,~{memory},~{flags}""(ptr elementtype(i64) %p, ptr elementtype(i64) %p) #0\n  ret i64 %old\n}\n\nattributes #0 = { nounwind }\n'"
+p-atomic-access-align-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.103s
 p-atomic-access-align-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-atomic-access-align-20261009/baseline-control.log,13,field,failures,1)
 p-atomic-access-align-20261009/baseline-mc-command.json.gz,0,json,argv.length,6
@@ -8517,5 +8519,3 @@ p-atomic-access-align-20261009/baseline-mc.json,0,json,families[71].function_nam
 p-atomic-access-align-20261009/baseline-mc.json,0,json,families[71].function_names[145],override_release
 p-atomic-access-align-20261009/baseline-mc.json,0,json,families[71].function_names[146],page_readlink
 p-atomic-access-align-20261009/baseline-mc.json,0,json,families[71].function_names[147],pagemap_read
-p-atomic-access-align-20261009/baseline-mc.json,0,json,families[71].function_names[148],perf_event_query_prog_array
-p-atomic-access-align-20261009/baseline-mc.json,0,json,families[71].function_names[149],perf_ioctl

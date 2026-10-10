@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1108].function,up_write
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1108].lowering_status,not_lowered
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1109].function,up_read
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1109].lowering_status,not_lowered
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1110].function,up_read
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1110].lowering_status,not_lowered
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1111].function,downgrade_write
+p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1111].lowering_status,not_lowered
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1112].function,downgrade_write
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1112].lowering_status,not_lowered
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1113].function,down_write_trylock
@@ -5906,10 +5914,3 @@ p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/re
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4064].function,kernfs_find_and_get_node_by_id
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4064].lowering_status,not_lowered
 p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4065].function,kernfs_find_and_get_node_by_id
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4065].lowering_status,not_lowered
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4066].function,kernfs_find_and_get_node_by_id
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4066].lowering_status,not_lowered
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4067].function,kernfs_add_one
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4067].lowering_status,not_lowered
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4068].function,kernfs_add_one
-p-atomic-regions-20261009/trial-source/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4068].lowering_status,not_lowered

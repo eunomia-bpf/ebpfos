@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[269],uart_set_iso7816_config
+p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[270],uart_set_rs485_config
 p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[271],user_termio_to_kernel_termios
 p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[272],user_termios_to_kernel_termios
 p-incdec-kop-20261009/initial-probe/candidate-mc.json,0,json,opcodes[15].function_names[273],user_termios_to_kernel_termios_1
@@ -4796,6 +4798,7 @@ p-incdec-kop-20261009/stale-assertions.log,3,observation,text,FAIL: test_late_me
 p-incdec-kop-20261009/stale-assertions.log,8,observation,text,"AssertionError: 'lock;' not found in '; ModuleID = \'/tmp/tmp8yilorf9/input.ll\'\nsource_filename = ""/tmp/tmp8yilorf9/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\n@words = global [2 x i32] zeroinitializer, align 4\n\ndefine i8 @late(i64 %input, i32 %delta) local_unnamed_addr {\n  %index = shl i64 %input, 2\n  %1 = and i64 %index, 4\n  %2 = add i64 %1, ptrtoint (ptr @words to i64)\n  %3 = inttoptr i64 %2 to ptr\n  %4 = atomicrmw volatile add ptr %3, i32 1 seq_cst, align 4\n  %5 = add i32 %4, 1\n  %6 = icmp slt i32 %5, 0\n  %7 = zext i1 %6 to i8\n  ret i8 %7\n}\n'"
 p-incdec-kop-20261009/stale-assertions.log,11,observation,text,FAIL: test_lock_incdec_descriptor_keeps_scalar_flags_and_clobbers (__main__.InlineConstraints.test_lock_incdec_descriptor_keeps_scalar_flags_and_clobbers)
 p-incdec-kop-20261009/stale-assertions.log,16,observation,text,"AssertionError: 'icmp slt' not found in '; ModuleID = \'/tmp/tmpwn55s67i/input.ll\'\nsource_filename = ""/tmp/tmpwn55s67i/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p) local_unnamed_addr {\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %1 = tail call { i32, ptr, i32, i32 } asm sideeffect "".byte 0xb7,0x34,0x50,0x06,0x00,0x00,0x00,0x00\\0A.byte 0x85,0x40,0x00,0x00,0x65,0x00,0x00,0x00\\0A# $1 $2 $3"", ""={r0},={r1},={r2},={r3},1,2,3,~{r4},~{r5},~{memory}""(ptr %p, i32 0, i32 0) #0, !ebpfos.koperation.func !1, !ebpfos.asm.preserves-df !2\n  %2 = extractvalue { i32, ptr, i32, i32 } %1, 0\n  %3 = add i32 %2, 1\n  tail call void asm sideeffect """", ""~{memory}""() #0\n  %.lobit = lshr i32 %3, 31\n  %4 = trunc i32 %.lobit to i8\n  ret i8 %4\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""atomic32"", i32 101}\n!1 = !{i32 101}\n!2 = !{}\n'"
+p-incdec-kop-20261009/stale-assertions.log,19,observation,text,Ran 57 tests in 53.873s
 p-incdec-kop-20261009/stale-assertions.log,21,observation,text,FAILED (failures=2)
 p-incdec-kop-20261009/stale-assertions.log,21,field,failures,2)
 p-incdec-kop-20261009/versions.txt,1,repeated_observation,occurrences,2
@@ -4863,3 +4866,22 @@ p-incdec-kop-20261009/wk-handoff.json,0,json,plugin_path,/workspaces/repository/
 p-incdec-kop-20261009/wk-handoff.json,0,json,plugin_sha256,c413b72649ce31c1d9c65bc2d6dd00551f27c5d493c652683bfba9f55bcae182
 p-incdec-kop-20261009/wk-handoff.json,0,json,controls,4
 p-incdec-kop-20261009/wk-handoff.json,0,json,full_admission_pending,true
+p-incdec-kop-20261009/wk-plugin-controls.log,3,observation,text,Ran 4 tests in 4.770s
+p-incdec-kop-20261009/wk-plugin-controls.log,5,observation,text,OK
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,regular_files,839
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,member_bytes,11211685
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..json,16
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..log,14
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..bc,1
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..so,2
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..h,186
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..md,9
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,156
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..c,99
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..py,282
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-incdec-kop-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[136],bus_remove_device
+p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[137],bus_rescan_devices_helper
+p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[138],cdev_add
+p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[139],class_interface_register
 p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[140],class_interface_unregister
 p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[141],commit_echoes
 p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[142],console_show
@@ -10137,6 +10141,3 @@ p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[55],b
 p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[56],bpf_trace_run4
 p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[57],bpf_trace_run5
 p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[58],bpf_trace_run6
-p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[59],bpf_trace_run7
-p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[60],bpf_trace_run8
-p-late-mc-20261009/optimized-after.json,0,json,families[80].function_names[61],bpf_trace_run9

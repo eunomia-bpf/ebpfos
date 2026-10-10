@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[45],__x64_sys_pselect6
+p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[46],__x64_sys_rt_sigaction
+p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[47],__x64_sys_rt_sigpending
+p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[48],__x64_sys_rt_sigprocmask
 p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[49],__x64_sys_rt_sigreturn
 p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[50],__x64_sys_rt_sigsuspend
 p-following-align-20261009/initial-candidate-mc.json,0,json,families[5].function_names[51],__x64_sys_rt_sigtimedwait
@@ -8630,7 +8634,3 @@ p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function
 p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[240],__do_trace_timer_init
 p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[241],__do_trace_timer_start
 p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[242],__do_trace_tlb_flush
-p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[243],__do_trace_vector_activate
-p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[244],__do_trace_vector_alloc
-p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[245],__do_trace_vector_alloc_managed
-p-following-align-20261009/initial-candidate-mc.json,0,json,opcodes[37].function_names[246],__do_trace_vector_clear

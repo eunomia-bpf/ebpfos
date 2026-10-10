@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[173],kstrtobool_from_user
+p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[174],kstrtoint_from_user
+p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[175],kstrtol_from_user
+p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[176],kstrtoll_from_user
 p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[177],kstrtos16_from_user
 p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[178],kstrtos8_from_user
 p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[179],kstrtou16_from_user
@@ -10528,7 +10532,3 @@ p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[132],bpf_tra
 p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[133],bpf_trampoline_unlink_prog
 p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[134],bprm_execve
 p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[135],bus_probe_device
-p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[136],bus_remove_device
-p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[137],bus_rescan_devices_helper
-p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[138],cdev_add
-p-late-mc-20261009/o2-before.json,0,json,opcodes[23].function_names[139],class_interface_register

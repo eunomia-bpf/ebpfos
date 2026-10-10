@@ -1788,3 +1788,17 @@ p-fault-init-20261009/restored-command.json,0,json,[14],--out
 p-fault-init-20261009/restored-command.json,0,json,[15],results/p-fault-init-20261009/restored
 p-fault-init-20261009/restored.log,1,observation,text,"{""native_cases"": 1024, ""bpf_cases"": 1024, ""differences"": 0, ""codegen_opt_level"": ""default"", ""ir_optimization"": ""default<O2>"", ""native_faults"": 0, ""short_source"": ""stock verifier rejected the eight-byte access to a seven-byte map"", ""null_source"": ""stock verifier rejected the numerical null source"", ""scope"": ""typed readable sources; type-3 and page-crossing type-20 recovery not exercised""}"
 p-fault-init-20261009/stock-policy.txt,4,observation,text,Both typed-call and added ordinary-byte-load diagnostics admitted the load-only control; no uninitialized program was executed.
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,regular_files,116
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,member_bytes,12032035
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..log,77
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..json,13
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..txt,3
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..ll,4
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..c,8
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..py,5
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..patch,1
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-fault-init-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

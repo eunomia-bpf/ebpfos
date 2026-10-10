@@ -27,6 +27,7 @@ p-byte-following-20261009/baseline-build-command.json,0,json,[23],-o
 p-byte-following-20261009/baseline-build-command.json,0,json,[24],.build/p-byte-following/baseline.so
 p-byte-following-20261009/baseline-control.log,3,observation,text,FAIL: test_locked_byte_masks_reuse_guaranteed_following_reads (__main__.InlineConstraints.test_locked_byte_masks_reuse_guaranteed_following_reads)
 p-byte-following-20261009/baseline-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmp_ij2t0mw/input.ll\'\nsource_filename = ""/tmp/tmp_ij2t0mw/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine void @update(ptr %p, ptr nocapture readnone %other, i8 %mask, i1 %choice) local_unnamed_addr {\n  %byte = getelementptr inbounds i8, ptr %p, i64 6\n  tail call void asm sideeffect ""lock; orb $1,$0"", ""=*m,q,*m,~{flags}""(ptr nonnull elementtype(i8) %byte, i8 %mask, ptr nonnull elementtype(i8) %byte) #0\n  br i1 %choice, label %left, label %right\n\ncommon.ret:                                       ; preds = %right, %left\n  ret void\n\nleft:                                             ; preds = %0\n  %a = load volatile i64, ptr %p, align 8\n  br label %common.ret\n\nright:                                            ; preds = %0\n  %address = getelementptr inbounds i8, ptr %p, i64 4\n  %b = load volatile i32, ptr %address, align 4\n  br label %common.ret\n}\n\nattributes #0 = { nounwind }\n'"
+p-byte-following-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.029s
 p-byte-following-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-byte-following-20261009/baseline-control.log,13,field,failures,1)
 p-byte-following-20261009/baseline-family-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccs}' at line 2147514985
@@ -9530,4 +9531,3 @@ p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[12
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[13],amd_pmu_lbr_disable_all
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[14],amd_pmu_lbr_enable_all
 p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[15],amd_pmu_lbr_reset
-p-byte-following-20261009/baseline-mc.json,0,json,opcodes[118].function_names[16],amd_pmu_v2_disable_all

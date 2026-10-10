@@ -172,3 +172,8 @@ m2-wk-retention-recheck-20261009/joined-summary.json,0,json,wk_run,/workspaces/r
 m2-wk-retention-recheck-20261009/joined-summary.json,0,json,core_archive,results/m2-core-wk-091650-20261009.tar.gz
 m2-wk-retention-recheck-20261009/joined-summary.json,0,json,join_archive,results/m2-wk-retention-recheck-20261009.tar.gz
 m2-wk-retention-recheck-20261009/joined-summary.json,0,json,comparison_skipped,true
+m2-wk-retention-recheck-20261009.tar.gz:artifact-counts,0,json,regular_files,5
+m2-wk-retention-recheck-20261009.tar.gz:artifact-counts,0,json,member_bytes,101265
+m2-wk-retention-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..md,2
+m2-wk-retention-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+m2-wk-retention-recheck-20261009.tar.gz:artifact-counts,0,json,extensions..py,1

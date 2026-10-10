@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[66],enqueue_pushable_task
 p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[67],enqueue_task_rt
 p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[68],enqueue_timer
 p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[69],focaltech_init
@@ -6537,6 +6538,8 @@ p-gs-clobber-20261009/clang++-18-version.txt,1,observation,text,Ubuntu clang ver
 p-gs-clobber-20261009/clang++-18-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 p-gs-clobber-20261009/clang++-18-version.txt,3,observation,text,Thread model: posix
 p-gs-clobber-20261009/clang++-18-version.txt,4,observation,text,InstalledDir: /usr/bin
+p-gs-clobber-20261009/controls.log,3,observation,text,Ran 51 tests in 54.928s
+p-gs-clobber-20261009/controls.log,5,observation,text,OK
 p-gs-clobber-20261009/delta.json,0,json,leave.length,0
 p-gs-clobber-20261009/delta.json,0,json,enter.length,0
 p-gs-clobber-20261009/images.json,0,json,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
@@ -6554,3 +6557,19 @@ p-gs-clobber-20261009/removed-trials/summary.json,0,json,phi_and_assumptions.ini
 p-gs-clobber-20261009/removed-trials/summary.json,0,json,lock_rmw_without_clobber.image_opcode_delta,0
 p-gs-clobber-20261009/removed-trials/summary.json,0,json,lock_rmw_without_clobber.image_function_delta,0
 p-gs-clobber-20261009/removed-trials/summary.json,0,json,lock_rmw_without_clobber.removed,true
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,regular_files,981
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,member_bytes,11824240
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..log,6
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..json,8
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..h,181
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..md,8
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..pyc,174
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,154
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..ll,46
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..sh,8
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..c,96
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..lds,2
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..py,278
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..S,16
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-gs-clobber-20261009.tar.gz:artifact-counts,0,json,extensions..gz,2

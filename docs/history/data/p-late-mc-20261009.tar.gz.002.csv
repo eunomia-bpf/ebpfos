@@ -5246,6 +5246,8 @@ p-late-mc-20261009/baseline-mc.log,147,repeated_observation,last_source_line,148
 p-late-mc-20261009/baseline-mc.log,147,observation,text,P_ASM_IRQ_REGION	bpf_selem_unlink_nofail	2
 p-late-mc-20261009/baseline-mc.log,592,observation,text,P_MEMCPY_LOOP	trace_event_raw_event_bpf_xdp_link_attach_failed
 p-late-mc-20261009/baseline-mc.log,593,observation,text,P_MEMCPY_LOOP	perf_trace_bpf_xdp_link_attach_failed
+p-late-mc-20261009/batch-controls.log,10,observation,text,Ran 36 tests in 0.059s
+p-late-mc-20261009/batch-controls.log,12,observation,text,OK
 p-late-mc-20261009/build-command.json,0,json,.length,27
 p-late-mc-20261009/build-command.json,0,json,[0],clang++-18
 p-late-mc-20261009/build-command.json,0,json,[1],-O2
@@ -10176,5 +10178,3 @@ p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[44],cpu_
 p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[45],cpuhp_thread_fun
 p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[46],cpuidle_enter_state
 p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[47],default_idle
-p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[48],default_idle_call
-p-late-mc-20261009/candidate-mc.json,0,json,families[66].function_names[49],dequeue_task_idle

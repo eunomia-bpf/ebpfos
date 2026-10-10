@@ -130,3 +130,10 @@ p-byte-following-kvm-20261009/summary.json,0,json,stock_load,true
 p-byte-following-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-byte-following-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-byte-following-kvm-20261009/summary.json,0,json,observables,"all byte offsets in initialized integer fields, immediate/register masks, full words and neighboring fields; atomic linearization follows the word-mask equivalence, not a concurrency stress proof"
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,18
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,312798
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-byte-following-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

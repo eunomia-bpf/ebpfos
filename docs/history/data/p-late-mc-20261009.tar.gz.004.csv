@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[100],rq_attach_root
+p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[101],rq_offline_dl
+p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[102],rq_offline_rt
+p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[103],run_timer_softirq
 p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[104],sched_balance_rq
 p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[105],set_close_on_exec
 p-late-mc-20261009/o2-after.json,0,json,families[3].function_names[106],set_rq_offline
@@ -10539,7 +10543,3 @@ p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[169],kernel_t
 p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[170],kernel_termios_to_user_termios_1
 p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[171],kfifo_copy_from_user
 p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[172],kfifo_copy_to_user
-p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[173],kstrtobool_from_user
-p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[174],kstrtoint_from_user
-p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[175],kstrtol_from_user
-p-late-mc-20261009/o2-after.json,0,json,opcodes[80].function_names[176],kstrtoll_from_user

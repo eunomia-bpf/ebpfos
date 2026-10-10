@@ -2668,8 +2668,15 @@ p-fault-loads-20261009/generator-build-command.json,0,json,[20],-lz
 p-fault-loads-20261009/generator-build-command.json,0,json,[21],-lzstd
 p-fault-loads-20261009/generator-build-command.json,0,json,[22],-o
 p-fault-loads-20261009/generator-build-command.json,0,json,[23],.build/p-fault-loads/generate
+p-fault-loads-20261009/host-controls-typed.log,3,observation,text,Ran 65 tests in 116.072s
+p-fault-loads-20261009/host-controls-typed.log,5,observation,text,OK
+p-fault-loads-20261009/host-controls-v3.log,3,observation,text,Ran 65 tests in 72.703s
+p-fault-loads-20261009/host-controls-v3.log,5,observation,text,OK
+p-fault-loads-20261009/host-controls-v4.log,3,observation,text,Ran 65 tests in 97.788s
+p-fault-loads-20261009/host-controls-v4.log,5,observation,text,OK
 p-fault-loads-20261009/host-controls.log,3,observation,text,FAIL: test_fault_mov_binds_linux_records_value_and_recovery_edge (__main__.InlineConstraints.test_fault_mov_binds_linux_records_value_and_recovery_edge)
 p-fault-loads-20261009/host-controls.log,8,observation,text,"AssertionError: 'callbr' unexpectedly found in '; ModuleID = \'/tmp/tmpi12ptu_0/input.ll\'\nsource_filename = ""/tmp/tmpi12ptu_0/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i16 @load(ptr %p) local_unnamed_addr {\n  %v = callbr i16 asm sideeffect ""1: movw $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${2:l}-.\\0A.long 3\\0A.popsection"", ""=r,*m,!i,~{flags}""(ptr elementtype([100 x i8]) %p) #0\n          to label %common.ret [label %bad]\n\ncommon.ret:                                       ; preds = %0, %bad\n  %common.ret.op = phi i16 [ -42, %bad ], [ %v, %0 ]\n  ret i16 %common.ret.op\n\nbad:                                              ; preds = %0\n  br label %common.ret\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""fault_mov16"", i32 101}\n'"
+p-fault-loads-20261009/host-controls.log,11,observation,text,Ran 65 tests in 73.845s
 p-fault-loads-20261009/host-controls.log,13,observation,text,FAILED (failures=1)
 p-fault-loads-20261009/host-controls.log,13,field,failures,1)
 p-fault-loads-20261009/hub-replay.json,0,json,.length,6
@@ -2882,3 +2889,25 @@ p-fault-loads-20261009/run-final.log,9,observation,text,"raise BadGzipFile(""CRC
 p-fault-loads-20261009/run-final.log,10,observation,text,gzip.BadGzipFile: CRC check failed
 p-fault-loads-20261009/run-o0.log,11,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '.build/p-fault-loads/family-typed/closure-o0.o'
 p-fault-loads-20261009/run-o1.log,6,observation,text,RuntimeError: eBPF load or execution failed: bpf
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,regular_files,674
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,member_bytes,205859076
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..config,1
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..gz,61
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..o,2
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..json,33
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..log,132
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..py,148
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..h,97
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..md,4
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,80
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..ll,31
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..sh,4
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..c,60
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..lds,1
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..S,8
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..so,2
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..txt,5
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],3
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2
+p-fault-loads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

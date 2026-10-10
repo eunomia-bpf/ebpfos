@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-byte-flags-20261009/baseline-mc.json,0,json,families[78].function_names[260],mp_register_ioapic
 p-byte-flags-20261009/baseline-mc.json,0,json,families[78].function_names[261],mp_unregister_ioapic
 p-byte-flags-20261009/baseline-mc.json,0,json,families[78].function_names[262],mpparse_get_smp_config
 p-byte-flags-20261009/baseline-mc.json,0,json,families[78].function_names[263],nanosleep_copyout
@@ -9970,4 +9971,3 @@ p-byte-flags-20261009/candidate-mc.json,0,json,families[20].function_names[2],__
 p-byte-flags-20261009/candidate-mc.json,0,json,families[20].function_names[3],__ioread64_hi_lo
 p-byte-flags-20261009/candidate-mc.json,0,json,families[20].function_names[4],__ioread64_lo_hi
 p-byte-flags-20261009/candidate-mc.json,0,json,families[20].function_names[5],__ioread64be_hi_lo
-p-byte-flags-20261009/candidate-mc.json,0,json,families[20].function_names[6],__ioread64be_lo_hi

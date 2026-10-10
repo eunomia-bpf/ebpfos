@@ -7767,3 +7767,22 @@ p-constant-calls-20261009/previous-selected-report.json,0,json,rebound_callers.l
 p-constant-calls-20261009/previous-selected-report.json,0,json,schema,1
 p-constant-calls-20261009/previous-selected-report.json,0,json,selected,2
 p-constant-calls-20261009/previous-selected-report.json,0,json,unavailable,2
+p-constant-calls-20261009/test-batch-final.log,3,observation,text,Ran 10 tests in 3.539s
+p-constant-calls-20261009/test-batch-final.log,5,observation,text,OK
+p-constant-calls-20261009/test-batch.log,3,observation,text,Ran 10 tests in 3.546s
+p-constant-calls-20261009/test-batch.log,5,observation,text,OK
+p-constant-calls-20261009/test-inline-final.log,3,observation,text,Ran 65 tests in 157.765s
+p-constant-calls-20261009/test-inline-final.log,5,observation,text,OK
+p-constant-calls-20261009/test-inline.log,3,observation,text,Ran 65 tests in 172.011s
+p-constant-calls-20261009/test-inline.log,5,observation,text,OK
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,regular_files,67
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,member_bytes,1421090
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..json,5
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..log,16
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..py,3
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..h,35
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,2
+p-constant-calls-20261009.tar.gz:artifact-counts,0,json,extensions..S,1

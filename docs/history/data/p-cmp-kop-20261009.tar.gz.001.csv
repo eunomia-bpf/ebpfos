@@ -27,6 +27,7 @@ p-cmp-kop-20261009/baseline-build-command.json,0,json,[23],-o
 p-cmp-kop-20261009/baseline-build-command.json,0,json,[24],.build/p-cmp-kop/baseline.so
 p-cmp-kop-20261009/baseline-control.log,3,observation,text,FAIL: test_unproved_lock_cmpxchg_binds_scalar_descriptor_and_zero_flag (__main__.InlineConstraints.test_unproved_lock_cmpxchg_binds_scalar_descriptor_and_zero_flag)
 p-cmp-kop-20261009/baseline-control.log,8,observation,text,"AssertionError: 'cmpxchgl' unexpectedly found in '; ModuleID = \'/tmp/tmpey5avwvh/input.ll\'\nsource_filename = ""/tmp/tmpey5avwvh/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i32 @compare(ptr %p, i32 %expected, i32 %desired) local_unnamed_addr {\n  %r = tail call i32 asm sideeffect ""lock; cmpxchgl ${2:k},$1"", ""={ax},=*m,r,0,*m,~{memory},~{flags}""(ptr elementtype(i32) %p, i32 %desired, i32 %expected, ptr elementtype(i32) %p) #0\n  ret i32 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""atomic32"", i32 101}\n'"
+p-cmp-kop-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.025s
 p-cmp-kop-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-cmp-kop-20261009/baseline-control.log,13,field,failures,1)
 p-cmp-kop-20261009/baseline-family-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{@ccz}' at line 2147505482
@@ -10210,4 +10211,3 @@ p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[213],ptrac
 p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[214],put_itimerspec64
 p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[215],put_old_itimerspec32
 p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[216],put_old_timespec32
-p-cmp-kop-20261009/baseline-mc.json,0,json,opcodes[76].function_names[217],put_timespec64

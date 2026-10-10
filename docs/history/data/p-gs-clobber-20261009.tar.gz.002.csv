@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[663],run_timer_softirq
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[664],sched_cgroup_fork
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[665],sched_clock_cpu
 p-gs-clobber-20261009/baseline-mc.json,0,json,opcodes[59].function_names[666],sched_clock_idle_sleep_event
@@ -9891,4 +9892,3 @@ p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[62],do
 p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[63],do_dup2
 p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[64],enable_percpu_irq
 p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[65],enqueue_pushable_dl_task
-p-gs-clobber-20261009/candidate-mc.json,0,json,opcodes[13].function_names[66],enqueue_pushable_task

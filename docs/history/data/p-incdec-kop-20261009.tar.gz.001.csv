@@ -27,6 +27,7 @@ p-incdec-kop-20261009/baseline-build-command.json,0,json,[23],-o
 p-incdec-kop-20261009/baseline-build-command.json,0,json,[24],.build/p-incdec-kop/baseline.so
 p-incdec-kop-20261009/baseline-control.log,3,observation,text,FAIL: test_lock_incdec_descriptor_keeps_scalar_flags_and_clobbers (__main__.InlineConstraints.test_lock_incdec_descriptor_keeps_scalar_flags_and_clobbers)
 p-incdec-kop-20261009/baseline-control.log,8,observation,text,"AssertionError: 'lock;' unexpectedly found in '; ModuleID = \'/tmp/tmpq7x7mzpy/input.ll\'\nsource_filename = ""/tmp/tmpq7x7mzpy/input.ll""\ntarget datalayout = ""e-m:e-p:64:64-i64:64-i128:128-n32:64-S128""\ntarget triple = ""bpf""\n\ndefine i8 @update(ptr %p) local_unnamed_addr {\n  %r = tail call i8 asm sideeffect ""lock; incl $0"", ""=*m,={@ccs},*m,~{memory},~{flags}""(ptr elementtype(i32) %p, ptr elementtype(i32) %p) #0\n  ret i8 %r\n}\n\nattributes #0 = { nounwind }\n\n!ebpfos.koperation.bindings = !{!0}\n\n!0 = !{!""atomic32"", i32 101}\n'"
+p-incdec-kop-20261009/baseline-control.log,11,observation,text,Ran 1 test in 0.027s
 p-incdec-kop-20261009/baseline-control.log,13,observation,text,FAILED (failures=1)
 p-incdec-kop-20261009/baseline-control.log,13,field,failures,1)
 p-incdec-kop-20261009/baseline-family-codegen.log,5,repeated_observation,occurrences,4
@@ -9927,4 +9928,3 @@ p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[72],int
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[73],intel_pstate_platform_pwr_mgmt_exists
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[74],intel_pstate_update_util
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[75],intel_thermal_interrupt
-p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[76],knc_pmu_disable_all

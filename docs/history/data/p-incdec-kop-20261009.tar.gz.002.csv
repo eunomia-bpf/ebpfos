@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[76],knc_pmu_disable_all
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[77],knc_pmu_enable_all
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[78],knc_pmu_handle_irq
 p-incdec-kop-20261009/baseline-mc.json,0,json,opcodes[96].function_names[79],load_ucode_amd_bsp
@@ -9861,4 +9862,3 @@ p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[72].sites,18
 p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names.length,40
 p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[0],__bpf_strncasecmp
 p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[1],__bpf_strnstr
-p-incdec-kop-20261009/candidate-mc.json,0,json,opcodes[73].function_names[2],__dec_node_state

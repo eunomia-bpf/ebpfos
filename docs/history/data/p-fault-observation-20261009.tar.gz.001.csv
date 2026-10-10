@@ -28,3 +28,9 @@ p-fault-observation-20261009/summary.json,0,json,remaining_requirements[0],GS cu
 p-fault-observation-20261009/summary.json,0,json,remaining_requirements[1],incoming machine-register state for output-only results observed on recovery (P7 context)
 p-fault-observation-20261009/summary.json,0,json,source_sha256,9151096fb57f58afc4fdda0c2205c1e11d3af48c44dde67722bbaab3ee1c8fc3
 p-fault-observation-20261009/summary.json,0,json,admission_delta,unmeasured
+p-fault-observation-20261009.tar.gz:artifact-counts,0,json,regular_files,6
+p-fault-observation-20261009.tar.gz:artifact-counts,0,json,member_bytes,661309
+p-fault-observation-20261009.tar.gz:artifact-counts,0,json,extensions..gz,3
+p-fault-observation-20261009.tar.gz:artifact-counts,0,json,extensions..log,1
+p-fault-observation-20261009.tar.gz:artifact-counts,0,json,extensions..ll,1
+p-fault-observation-20261009.tar.gz:artifact-counts,0,json,extensions..json,1

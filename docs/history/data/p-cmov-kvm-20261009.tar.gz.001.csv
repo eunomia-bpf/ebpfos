@@ -143,3 +143,12 @@ p-cmov-kvm-20261009/summary.json,0,json,stock_load,true
 p-cmov-kvm-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-cmov-kvm-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-cmov-kvm-20261009/summary.json,0,json,observables,"all sixteen conditions after CMP, unchanged condition flags, true/false results, 16-bit upper-lane preservation and 32-bit upper-half clearing, register and memory sources; valid memory operands only, no fault recovery claim"
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,regular_files,21
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,member_bytes,392406
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,3
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,1
+p-cmov-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1
