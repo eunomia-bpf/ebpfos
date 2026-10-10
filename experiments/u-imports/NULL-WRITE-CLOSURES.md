@@ -1,5 +1,9 @@
 # Complete private pointer-clearing bodies — 2026-10-07
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 The generic C++ write analysis now enumerates complete zero-valued BTF pointer
 fields, keeping the original store or memset. Both selected source functions
 are complete singleton closures from the configured canonical image.
@@ -27,46 +31,10 @@ private stack word; that word stays unchanged. Pid construction starts with
 NULL pointer cells, varied `ino`, and deterministic unrelated bytes whose
 pointer representations are neither interpreted nor dereferenced.
 
-This is private construction/borrow clearing. It neither releases a pointee
-nor implements destruction, ownership transfer, reference publication or
-shared-object authority. The descriptor fixture is ordinary private memory,
-not a verifier-owned resource disguised as a dynptr. Full source lifecycle
-and caller contexts remain necessary before applying this subset elsewhere.
-[Design and limits](../../docs/idioms/kernel-writes.md#private-pointer-clearing).
+## Open problems and evidence
 
-Source IR/raw BTF/config and admission image: canonical Linux `2d3e88d9f` /
-LLVM18.1.3. Differential execution reuses the separately identified post-removal
-`e5604910b` test bed with NET/test-run enabled. The overwritten canonical ELF
-is not used. All 53 host write-contract cases pass, including complete NULL,
-volatile NULL, mixed/nested zero spans and refusal of partial/nonzero/copy/
-atomic pointer writes, mismatched pointer layouts and nondefault-address-space
-NULL stores. Existing scalar/atomic/range/copy checks still pass;
-accepted operations are compared before and after analysis. Remaining
-ELF/closure-entrypoint host checks pass.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-U's distinct source pilots move **12→14 compiled, admitted and running (+2
-each)**. Neither new function is in the 1,012-function BusyBox trace. M2's
-latest independently joined headline is **24/21,462** (`80999f7d`); this new
-pair awaits its join. Complete-subsystem/switching admissions remain zero and
-all-eBPF boot is untested. No broad rollout is performed.
+Recorded raw evidence: `results/u-null-writes-closures-20261007.tar.gz`, `results/u-null-writes-closures-20261007/repeat`.
 
-Raw: `results/u-null-writes-closures-20261007.tar.gz`, including
-`before-contract.log` (old-rule refusal), `final/` (initial bad image path),
-`retry/` (first successful object), `final-artifact/` (final orchestration,
-identities, write reports, actual BTF members and serial/verifier logs), host
-checks and the retired-producer audit. Initial harness failures remain:
-the canonical image path was mistyped; an atomic refusal fixture initially
-tried to emit BPF instead of using a type-only BTF reference. A diagnostic
-request for the unrelated full `dentry` type also found ambiguous BTF tags;
-the pilot uses only the exact source argument layouts, without guessing that
-pointee's definition. Large IR, objects and tools remain in
-`.build/u-null-writes-closures/`; the existing kernel image is reused.
-
-```sh
-python3 experiments/u-imports/run-write-closures.py --pilot nullwrites \
-  --canonical /workspaces/canonical/20261006-2d3e88d9f \
-  --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
-  --build .build/u-null-writes-closures \
-  --results results/u-null-writes-closures-20261007/repeat
-```
+[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#null-write-closures).

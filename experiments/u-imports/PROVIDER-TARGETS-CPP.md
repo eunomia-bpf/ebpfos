@@ -1,5 +1,9 @@
 # C++ provider target handoff (2026-10-05)
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 `cut_authority.cpp --provider-targets` reads a previous stock-verifier
 coverage table and the C++ split's binding table. It emits exact-name
 `id/callee` targets only when the provider both compiled and verified, and
@@ -33,48 +37,10 @@ survived extraction. Both the previous cut and provider cut emitted 188 units;
 23 still stopped at entry shape and one at lowering. The other units were
 unchanged, so the canonical compiled count stays **13/1,031, delta 0**.
 
-No guest image or BPF object changed admission in this step. Stock-verifier
-admission and composed BusyBox execution remain unmeasured in the unified
-pipeline. Historical exact-image cut admission is a separate 891 compiled /
-224 admitted result. Arena compatibility provides isolation, not
-verification.
+## Open problems and evidence
 
-## Direct guest coverage input
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-The recorded guest reload table has `function` and `verified` but no
-`bpf_codegen` column. The C++ target generator previously rejected that
-table, even though `verified=pass` means an object was built and loaded. Both
-the generator and splitter now accept this guest form; a combined compiler
-table still requires `bpf_codegen=pass` as well. The LLVM fixture passes both
-formats through target emission and the cut.
+Recorded raw evidence: `results/u-provider-cpp-20261005/`, `results/u-provider-guest-table-20261005/`, `results/u-provider-stock-20261005.tar.gz`.
 
-Against the recorded guest table, the generator reads **224 admitted
-providers** and emits **111 edges** on the partial feedback bindings, versus
-222 providers and the same 111 edges from the older combined coverage. The
-two additional admissions are `arch_align_stack` and
-`randomize_stack_top`; neither has an edge in that partial table. On the
-full authoritative cut binding table, it sees 4,986 candidate edges,
-including source fallbacks unavailable to the provisional frontier. Restricting
-to its emitted units gives **32 edges**, seven more than the earlier
-provider-first cut found in surviving units. A focused recut of
-`atime_needs_update` binds newly exposed `timestamp_truncate` as
-`compiled_export`; its BPF build still fails at the unchanged scalar slot
-entry. The six roots containing the seven new edges all had that entry-shape
-failure in the recorded baseline. These are host decisions only: the current
-canonical compiler count remains 13/1,031, and unified admission/composed
-execution remain unmeasured. Raw tables and focused run:
-`results/u-provider-guest-table-20261005/`.
-
-## Direct stock-load feedback
-
-The C++ splitter and authority tool now also read the loader's direct
-`function/accepted` TSV. `accepted=1` is a real stock-verifier guest verdict;
-it needs no Python coverage conversion. The LLVM cut fixture exercises both
-readers. On the matching-image a306 load table, 17 accepted providers produce
-50 exact target edges. None of the five roots whose first diagnostic is
-`too many different kernel function calls` has an accepted-provider edge, so
-those five programs remain above the unchanged verifier limit after this
-provider set is bound. This is a static edge comparison, not a fresh guest
-admission count. The next full round must measure any newly affected roots.
-Raw stock verdict, target and limit-root tables:
-`results/u-provider-stock-20261005.tar.gz`.
+[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#provider-targets-cpp).

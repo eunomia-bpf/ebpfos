@@ -1,5 +1,9 @@
 # Per-root source fallback for denied native imports (2026-10-04)
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 The exact-image generated kfunc set remains bounded by the kernel's existing
 256-ID syscall hook capacity. In the preceding selected cut, 105 first
 failures were denied native calls. The generated report classifies 45 of
@@ -25,30 +29,11 @@ registration limit, or kernel source changed.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Prior | - | - | - | 872 | 205 | 105 | 0 | 0 |
 | First feedback round | 105 | 58 | 12 | 872 | 217 | 93 | 0 | 0 |
-| Second feedback round, focused | 22 | 15 | 4 | 872 | 221 | — | — | — |
-| Third feedback round, focused | 7 | 6 | 1 | 872 | 222 | — | — | — |
-| Fourth feedback round, focused | 3 | 3 | 1 | 872 | 223 | — | — | — |
-| Final full reload | — | — | — | **872** | **223** | **87** | **0** | **0** |
 
-The first and final selected rounds each completed all nine four-vCPU KVM
-batches with exit 0 and matching case markers. The intermediate selected
-counts use focused four-vCPU KVM admission of changed objects; the final
-row reloaded all 872 compiled objects. Each feedback round adds the denied
-source callee to that root's earlier targets.
-The fourth round's two remaining candidates stop at unsupported struct
-return ABI and read-only pointer access, with no new denied native callee.
-The final 223 admitted objects contain 1,077 static native dispatch sites,
-versus 902 in the prior 205 admitted objects. These are sites, not observed
-workload calls or runtime `D_L`. The final 649 rejected loads include 120
-static-map linkage, 112 missing extern BTF, 108 invalid map FD, and 87 native
-kfunc permission first barriers.
+## Open problems and evidence
 
-Raw compiler coverage, binding tables, full and focused guest logs:
-`results/u-denied-targets-20261004/`. Guest kernel SHA-256 is
-`c6bd1e7993ab1808310c0ecbf0e6808dc64b66d1489ab461e1a00e4508f39eb8`;
-loader libbpf SHA-256 is
-`a4b7a53989d2d236ba5f45fc6f44c77de1ae4f617d320b75712e380b5f37c092`.
-The latest separate composed BusyBox route remains 23 substituted / 20
-exercised; no composed rerun or runtime `D_L` measurement was made here.
-Synthetic-entry admission is not live execution. Arena compatibility
-provides isolation, not verification.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
+
+Recorded raw evidence: `results/u-denied-targets-20261004/`.
+
+[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#denied-targets).

@@ -1,5 +1,9 @@
 # Admitted providers on the 6531 pin
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 The C++ splitter now resolves direct calls through non-interposable LLVM
 aliases, including alias chains, before deciding native imports or admitted
 providers. Closure mode retains their bodies. The cut regression covers all
@@ -32,36 +36,10 @@ stops at `ktime_get_coarse_real_ts64_mg`, and `proc_pid_lookup` now stops at
 also includes concurrent lane I native ABI fallback changes (02945347 and
 6e83f223); the compiled gain is not attributed to the alias rule alone.
 
-Sixty-three edges bind admitted compiled bodies. Static native candidate
-edges fall from 43,025 to 42,972: 55 roots decrease and four increase after
-providers expose dependencies. These are static counts; dynamic native-call
-`D_L` remains unmeasured. Providers are statically linked bodies, and the
-combined importers are admitted again by the stock verifier.
+## Open problems and evidence
 
-## Execution and limits
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-The round rebuilds the 59 affected roots, retains 947 matching-image outcomes,
-loads all 791 resulting objects, and substitutes all 24 admissions together
-in one composed KVM run. Each guest uses four vCPUs and 2 GiB under the shared
-KVM lock. Kernel pin 6531fb1b5 and the control's actual native image/BTF remain
-the same. The workload makes 2,148 compiled calls with zero fallbacks, equal
-native-control BusyBox stdout and no first divergence. No kernel or verifier
-limit changes are included.
+Recorded raw evidence: `results/u-providers-6531-20261006.tar.gz`.
 
-An initial diagnostic trial passed raw linker names instead of the existing
-C++ native identity table. Fourteen extern failures then masked later
-diagnostics, including thirteen call-limit failures. That trial is retained
-under `trial-raw-linker-names/` and excluded from the comparison. Corrected
-input restores all eighteen call-limit failures and has no extern barrier.
-
-The final alias inventory refactor was host-tested after extraction; with
-no canonical alias calls or chains, it changes no executed alias path. Raw
-compiler/image identities, build tables, every load verdict, composed logs
-and the regression output are in
-`results/u-providers-6531-20261006.tar.gz`. IR and images stay under `.build`.
-The active generated COMMON set remains 253 IDs within the unchanged 256
-bound. The newly generated `get_symbol_offset` ID is absent from that image
-and is not a first failure; full native import coverage is not claimed.
-
-Next: supply the missing mutation, context and pointer lifetime contracts
-for denied imports, and measure container writes after the import barrier.
+[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#providers-6531).

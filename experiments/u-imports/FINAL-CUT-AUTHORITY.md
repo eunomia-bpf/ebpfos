@@ -1,5 +1,9 @@
 # Final-cut native registration (2026-10-05)
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 `runtime/unified_cohort.py` now invokes the C++ BTF authority tool once for
 the provisional cut and again after source fallbacks and compiled-provider
 bindings. The second invocation emits the include consumed by Kbuild. On the
@@ -26,31 +30,10 @@ filtered cut compile different units: 824 filtered roots stop at unavailable
 native imports before codegen. Thus the 322-to-zero permission comparison
 does **not** mean 322 new functions passed the verifier.
 
-The 322 broad-cut permission failures classify against the C++ BTF report as
-220 mutable-pointer effects, 64 pointer-result lifetimes, 11 pointers without
-verifier-visible size/type, 10 unavailable for non-sleeping tracing, eight
-void effects, seven foreign pointers and two unsupported arguments. BTF
-prototypes alone cannot supply the missing effect or lifetime rules. The
-remaining 22 filtered typed-offset failures include embedded-container
-reads, negative offsets, variable indexing and anonymous-record call checks.
-The earlier broad 49-to-filtered 22 change mostly moves roots to extraction;
-it is not a verifier fix. A focused `name_to_int` inlining probe stayed
-rejected at the same anonymous-record call check.
+## Open problems and evidence
 
-Direct stock feedback found 22 admitted providers and three exact
-compiled-export target edges. A focused C++ recut built all three affected
-roots; two were admitted and one retained its existing write rejection.
-Their BPF object hashes were unchanged from the source-fallback cut, so this
-round did not reduce native calls or change admission. None of the five
-broad-cut distinct-kfunc-limit roots has an admitted-provider edge in the
-recorded target table; the verifier limit was left unchanged.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-The final image and the preceding filtered run completed four-vCPU KVM
-loading and composed BusyBox execution with identical native-control output
-and no first divergence. Raw output: `results/u-c775-final-round-20261005.tar.gz`,
-`results/u-c775-retain-round-20261005.tar.gz`,
-`results/u-provider-c775-20261005.tar.gz`, and
-`results/u-inline-trial-20261005.tar.gz`. R's broad reference is
-`results/r-unified-c775-20261005.tar.gz`. The final archive includes both
-the generated include and full binding manifest; images and IR remain out
-of `results/`.
+Recorded raw evidence: `results/u-c775-final-round-20261005.tar.gz`, `results/u-c775-retain-round-20261005.tar.gz`, `results/u-provider-c775-20261005.tar.gz`, `results/u-inline-trial-20261005.tar.gz`.
+
+[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#final-cut-authority).
