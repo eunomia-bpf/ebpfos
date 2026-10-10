@@ -6,13 +6,8 @@ Selecting a function and its helpers for an execution control does not necessari
 
 The 2026-10-10 public-result control recorded in [dd62a596](https://github.com/eunomia-bpf/ebpfos/commit/dd62a596) selected containing functions with `llvm-extract` but left `register_effect` as an external declaration. Libbpf rejected the missing BTF extern before any eBPF case ran. Selecting the global definition as well preserved its initializer and volatile accesses; corrected separate KVM runs matched 4,096 native/eBPF pairs. Failed and corrected logs, frozen source and commands are in `results/v-pure-results-20261010.tar.gz`; [rule report](../../experiments/v-verifier/WHOLE-IMAGE.md). These are diagnostic extraction results, not a whole-image gain.
 
-The U per-CPU retirement host control hit the converse failure: linking two
-independently extracted functions duplicated their shared `__per_cpu_offset`
-definition (`symbol multiply defined!`). Selecting `arch_asym_cpu_priority`
-and `sched_set_itmt_core_prio` from one source module retains one definition;
-the corrected host control checks unchanged CPU arguments and selections.
-Raw failed and corrected commands: `results/u-percpu-retirement-20261010.tar.gz`.
-This is no verifier admission or execution result.
+The converse 2026-10-10 setup failure has its own record:
+[separate extractions duplicated shared state](separate-extractions-duplicate-state.md).
 
 ## Root cause
 
