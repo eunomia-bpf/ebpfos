@@ -46,6 +46,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [A struct's DWARF children omitted its referenced container types](lessons/dwarf-child-tree-omitted-referenced-types.md) — The slab reader needed cross-root type references; its byte decoder shared that reader and supplied no independent parser control.
 - [CPU state effects were counted as source-storage writes](lessons/cpu-state-effects-versus-source-storage-writes.md) — Decoded operand direction removed two false writer summaries while preserving machine operations and unresolved effects.
 - [An optional inlining budget rejected callees left unchanged](lessons/inlining-budget-rejected-unmodified-callees.md) — Producer retained over-budget bodies while consumers rejected their records; source-derived preparation mismatch, with no executed control.
 - [A REP word count did not establish a safe byte footprint](lessons/rep-word-count-versus-byte-footprint.md) — Local nonoverflowing word-to-byte proof preserves machine progress while leaving the real aggregate-return barrier unresolved.
