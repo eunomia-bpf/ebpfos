@@ -27,3 +27,8 @@ checks.json,0,json,renderer_matches_saved_join,true
 checks.json,0,json,incomplete_batch_cannot_replace_headline,true
 checks.json,0,json,new_compiler_runs,0
 checks.json,0,json,new_kvm_runs,0
+docs-cleanup-m2-partial-stock-20261010.tar.gz:artifact-counts,0,json,regular_files,5
+docs-cleanup-m2-partial-stock-20261010.tar.gz:artifact-counts,0,json,member_bytes,49377
+docs-cleanup-m2-partial-stock-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-m2-partial-stock-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+docs-cleanup-m2-partial-stock-20261010.tar.gz:artifact-counts,0,json,extensions..json,1

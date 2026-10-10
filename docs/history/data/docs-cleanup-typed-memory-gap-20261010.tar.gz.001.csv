@@ -28,3 +28,8 @@ preservation.json,0,json,original_preserved_verbatim,true
 preservation.json,0,json,existing_path_retained,true
 preservation.json,0,json,new_compiler_runs,0
 preservation.json,0,json,new_kvm_runs,0
+docs-cleanup-typed-memory-gap-20261010.tar.gz:artifact-counts,0,json,regular_files,4
+docs-cleanup-typed-memory-gap-20261010.tar.gz:artifact-counts,0,json,member_bytes,7945
+docs-cleanup-typed-memory-gap-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-typed-memory-gap-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-typed-memory-gap-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1

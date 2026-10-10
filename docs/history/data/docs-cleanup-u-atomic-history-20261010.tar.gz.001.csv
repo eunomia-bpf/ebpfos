@@ -16,3 +16,8 @@ checks.json,0,json,full_source_preserved_except_resolved_historical_link,true
 checks.json,0,json,historical_loader_exists_at_commit,true
 checks.json,0,json,compiler_runs,0
 checks.json,0,json,kvm_runs,0
+docs-cleanup-u-atomic-history-20261010.tar.gz:artifact-counts,0,json,regular_files,4
+docs-cleanup-u-atomic-history-20261010.tar.gz:artifact-counts,0,json,member_bytes,4441
+docs-cleanup-u-atomic-history-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-u-atomic-history-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-u-atomic-history-20261010.tar.gz:artifact-counts,0,json,extensions..json,1

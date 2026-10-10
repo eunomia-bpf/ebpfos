@@ -17,18 +17,26 @@ Observed results (source statements, including failed attempts):
 - `original-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `current-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `original-report.md`: **Result:** all 32 diagnostic cases passed. All 64 owners exited normally and
-- `original-report.md`: partial summary are unchanged. Results untracked; existing image read in place;
-- `current-report.md`: **All 32 cases passed**; 64 owners exited normally/reaped, 64 waiters joined, final wakes found no registrations. H = original held value; D = FUTEX_WAITERS | FUTEX_OWNER_DIED (`0xc0000000`, TID cleared).
 - `current-report.md`: **Evidence:** [logs, identity, commands, analysis](../../../results/px1-robust-futex-relocation-20261010a/). Stack-depth notice split record 25; analysis removes that exact notice only in parsing view, checks complete records; raw/partial summary unchanged. Existing image read in place; executable/initramfs removed. No whole-image batch.
+- `docs-cleanup-robust-futex-relocation-20261010.tar.gz:artifact-counts`: regular_files=6
+- `docs-cleanup-robust-futex-relocation-20261010.tar.gz:artifact-counts`: member_bytes=20759
 
-The extract contains 16 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 6 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [docs-cleanup-robust-futex-relocation-20261010.tar.gz.001.csv](docs-cleanup-robust-futex-relocation-20261010.tar.gz.001.csv).

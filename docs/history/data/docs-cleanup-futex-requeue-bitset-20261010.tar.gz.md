@@ -22,18 +22,26 @@ Observed results (source statements, including failed attempts):
 - `original-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `current-index.md`: | Cold error outlining | [Record](2026-10-10-proto-cold-error-outlining-rounds.md) |
 - `original-report.md`: **Result:** all 32 cases passed, 128 waiter threads joined, final wakes found
-- `current-report.md`: **Result:** 32 cases pass; 128 waiter threads joined; final wakes find zero
-- `current-report.md`: Guest uses `kvm-clock`; remote-CPU clocksource watchdog timeout retained.
 - `current-report.md`: 32 complete records; raw/runner's partial summary unchanged. Results untracked;
+- `docs-cleanup-futex-requeue-bitset-20261010.tar.gz:artifact-counts`: regular_files=6
+- `docs-cleanup-futex-requeue-bitset-20261010.tar.gz:artifact-counts`: member_bytes=19527
 
-The extract contains 20 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 6 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 6 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [docs-cleanup-futex-requeue-bitset-20261010.tar.gz.001.csv](docs-cleanup-futex-requeue-bitset-20261010.tar.gz.001.csv).

@@ -594,3 +594,9 @@ label-control.json,0,json,saved_join_matches,true
 label-control.json,0,json,label_comes_from_input,true
 label-control.json,0,json,new_compiler_runs,0
 label-control.json,0,json,new_kvm_runs,0
+docs-cleanup-m2-completed-labels-20261010.tar.gz:artifact-counts,0,json,regular_files,11
+docs-cleanup-m2-completed-labels-20261010.tar.gz:artifact-counts,0,json,member_bytes,190089
+docs-cleanup-m2-completed-labels-20261010.tar.gz:artifact-counts,0,json,extensions..md,5
+docs-cleanup-m2-completed-labels-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+docs-cleanup-m2-completed-labels-20261010.tar.gz:artifact-counts,0,json,extensions..json,2
+docs-cleanup-m2-completed-labels-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1

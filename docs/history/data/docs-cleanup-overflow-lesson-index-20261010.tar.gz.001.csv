@@ -38,3 +38,8 @@ checks.json,0,json,both_explanations_preserved_verbatim,true
 checks.json,0,json,index_entries_merged,1
 checks.json,0,json,compiler_runs,0
 checks.json,0,json,kvm_runs,0
+docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts,0,json,regular_files,4
+docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts,0,json,member_bytes,143980
+docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-overflow-lesson-index-20261010.tar.gz:artifact-counts,0,json,extensions..json,1

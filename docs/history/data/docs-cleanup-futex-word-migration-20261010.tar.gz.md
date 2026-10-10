@@ -16,18 +16,26 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: Forward requeue calls took 1.07–2.33 us; failed comparison 0.93–1.24 us;
 - `original-report.md`: with `FUTEX_WAIT_PRIVATE` on the original word, with a one-second timeout.
 - `original-report.md`: **Result:** all 40 cases passed their stated controls. The reference sees 8
-- `current-report.md`: Copy-only publishes 8 at the replacement but leaves the task asleep 10.14–10.18 ms. Repair wakes the old key without changing its value. Requeue makes replacement progress wake the task, yet its saved original pointer still reads 7. Wait success is not predicate success. Reference always reads 8; retention/failure/rollback match it. All 80 wait calls return 0 without timeout; tasks join, later wakes find zero, live waiter count returns to zero.
-- `current-report.md`: Observed microseconds: forward requeue 1.07–2.33; failed comparison 0.93–1.24; reverse 0.50–0.70; copy/requeue plus proc observation 14.13–18.62; rollback 14.66–15.44. Wake-to-completion: retained/requeued/abort/rollback 29.29–94.71, reference 31.71–83.98, repair 46.31–242.45. Includes clock/syscall/scheduling; no latency bounds.
 - `current-report.md`: | Rule | Functions newly admitted | Differential test |
+- `docs-cleanup-futex-word-migration-20261010.tar.gz:artifact-counts`: regular_files=4
+- `docs-cleanup-futex-word-migration-20261010.tar.gz:artifact-counts`: member_bytes=7924
 
-The extract contains 22 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [docs-cleanup-futex-word-migration-20261010.tar.gz.001.csv](docs-cleanup-futex-word-migration-20261010.tar.gz.001.csv).
