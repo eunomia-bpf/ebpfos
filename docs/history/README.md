@@ -17,6 +17,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Pointer/tag diagnostics | [Rounds](2026-10-10-p-planner-kop-pointer-tags-rounds.md) |
 | Whole-image batch | [Rounds](2026-10-10-wk-whole-kernel-rounds.md) |
 | Differential duty | [Rounds](2026-10-10-omp-differential-rounds.md) |
+| Typed-memory prototype | [Record](2026-10-10-proto-typed-memory-gap-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
@@ -25,6 +26,6 @@ Current results stay under `experiments/`. Complete technical content and round 
 
 ## Cleanup evidence
 
-198 shortened reports (maximum 451 words), 74 archived directories; original report bodies and compatibility paths checked. Relative links were rebased; runner repository lookups repaired. No compiler batch or KVM experiment ran for this cleanup.
+Initial cleanup: 198 shortened reports (maximum 451 words), 74 archived directories; original report bodies and compatibility paths checked. Relative links were rebased; runner repository lookups repaired. No compiler batch or KVM experiment ran for this cleanup.
 
 [Compressed preservation, reference and path-resolution audits](../../results/docs-cleanup-20261010.tar.gz) include source snapshots/hashes, move manifests, link checks and the orchestration scripts. The [relocation lesson](../lessons/archive-relocation.md) records the root-lookup trap.

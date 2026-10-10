@@ -1,67 +1,44 @@
 # Typed-pointer model gap: read and write controls
 
-Question: does U's experimental typed-context and field-authority model admit
-currently failing WK functions, and what checks remain?
+**Zero newly admitted WK failures; differential execution untested.** U's
+experimental typed-context/field-authority hooks were probed in four-CPU KVM.
+The image is **not canonical stock Linux**. These are load-only diagnostics;
+no candidate program executed. U owns the model decision.
 
-Setup: reuse U's compiled wrappers and loader from `.build/u-typed-memory` in
-a four-CPU real KVM guest using `.build/u-endstate-kernel/arch/x86/boot/bzImage`.
-No verifier analysis or budget changes were made by this prototype. The image
-has experimental program-type hooks for private diagnostic objects and a field
-write table; **it is not the canonical stock image**. Rebuild its existing output
-directory after finding a stale four-field context, then replay six cases over
-three actual canonical source functions, a missing-authority case and five
-small calibration cases. All tests here are load-only; no candidate program
-was executed. Lane U owns the model and its decision.
+| Rule / source control | Functions newly admitted | Differential test |
+|---|---|---|
+| Typed chain reads: `device_is_bound` (2/2 loads), `task_prio` (3/3) | 0; both already admitted by WK | Not executed |
+| Pointer store: `__bpf_lru_node_move_to_free` (0/1) | 0; writer rejects | Not executed |
 
-| Actual source body | Candidate loads | WK baseline | Result |
-|---|---:|---|---|
-| `device_is_bound` | 2/2 | already admitted | typed chain reads load in caller context |
-| `task_prio` | 3/3 | already admitted | current-task and group-leader reads load |
-| `__bpf_lru_node_move_to_free` | 0/1 | rejected | first pointer store rejects |
+All six ELF wrappers report program BTF `EINVAL`, then libbpf ignores optional
+BTF. Reads use static subprograms in caller context; trusted/untrusted labels
+therefore do not test distinct global argument contracts or independent named
+root admission. The writer rejects at instruction 8 with
+`memory control: writable function or pointer trust unavailable`: eight field
+entries do not supply usable function ownership. Its chain read produces an
+untrusted `list_head` pointer. Wider admission coverage remains unmeasured.
 
-**Zero newly admitted WK failures are demonstrated.** This is one currently
-failing function plus two read controls, not an estimate over WK's whole image.
-The wider admission count requested remains unmeasured.
-
-All six ELF wrappers report program BTF `EINVAL`, followed by libbpf's
-“BTF is optional, ignoring.” Reads are verified as static subprograms with the
-context's typed pointers. Therefore the trusted/untrusted labels do not measure
-different global argument contracts, and these loads cannot count as independent
-named root admission. The writer reaches instruction 8, then reports
-`memory control: writable function or pointer trust unavailable`. It has eight
-field-table entries but no usable program BTF/function ownership information.
-Its pointer-chain read also produces `untrusted_ptr_list_head()`.
-
-The calibration controls supply small valid BTF directly:
+Calibration controls supply small valid BTF directly:
 
 | Store/control | Load result |
 |---|---|
 | declared `list_head.prev` pointer store | admitted |
-| same store, no authority table | rejected: field missing |
-| same store, permission for `next` instead | rejected: field missing |
+| no authority table / permission for `next` instead | rejected: field missing |
 | **scalar 7 stored into `list_head.prev`** | **admitted, never executed** |
 | `current_task` per-CPU slot dereference | rejected: `invalid mem access 'scalar'` |
 
-What it teaches: typed entry pointers and some chain reads are expressible with
-the existing verifier machinery, but permission for a field is not a proof that
-the stored value has the field's type. The experimental access hook admits the
-wrong-value control; it lacks the stored-value/current-function context needed
-for the complete authority model. This is a safety gap in the candidate, not a
-reason to loosen stock semantics or a product admission improvement.
+**Open safety gap:** destination-field permission does not establish stored-value
+pointer type, lifetime or authority. The hook lacks stored-value/current-function
+context. This is diagnostic evidence against the candidate, with no product
+admission credit or reason to loosen stock semantics.
 
-Raw final run: `results/proto-typed-memory-gap-sysfs-20261010/`, compressed
-serial, `guest-output.tar.gz` including every calibration log, WK baseline,
-rows, experimental sources and image SHA in `command.json.gz`. Earlier
-`results/proto-typed-memory-gap-20261010/` contains the stale-image attempt and
-compressed incremental build; `...-rebuilt-20261010/` lacks the sysfs mount needed
-by the BTF calibration loader. The compiled image context changed from 32 to
-56 bytes; list/LRU BTF IDs remained 43538 / 33335 / 33338. No images were copied.
-
-```sh
-python3 experiments/proto/typed-memory-gap/run.py \
-  --objects .build/u-typed-memory \
-  --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
-  --out results/proto-typed-memory-gap-repeat
-```
-
-This reuses U's setup rather than implementing a competing memory model.
+[Raw final run](../../../results/proto-typed-memory-gap-sysfs-20261010/): compressed
+serial, all calibration logs in `guest-output.tar.gz`, WK baseline, rows, sources
+and experimental image SHA in `command.json.gz`.
+[Full record and command](../../../docs/history/2026-10-10-proto-typed-memory-gap-rounds.md)
+retain stale-image/rebuild/sysfs attempts, context extents and BTF IDs.
+[Condensation evidence](../../../results/docs-cleanup-typed-memory-gap-20261010.tar.gz)
+retains the original snapshot. The
+[stored-value lesson](../../../docs/lessons/px2-field-authority-value-type.md) and
+[optional-BTF lesson](../../../docs/lessons/px2-optional-program-btf.md) document
+these traps. The prototype reuses U's setup; no competing model is implemented.
