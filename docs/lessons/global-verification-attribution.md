@@ -8,6 +8,8 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## Root cause
 
+The October 10 [verdict-reuse control](../history/wk-runs/wk-20261010T035509Z-verdict-reuse.md), raw `results/wk-20261010T035509Z/verdict-reuse/`, reused 10,849 exact stock records with no new KVM loads. Its first diagnostic summary counted `row['admitted']` as whole-load success, but this field already represents named own-body admission. Reparsing the unchanged raw triplets yielded 2,517 own-body admissions and 2,458 successful `rc=0` loads: 60 named roots admitted in failing loads and one successful load without named admission. The dependency counter also used an underscored predicate instead of the stored `dependency not compiled` label; corrected accounting finds 7,340 such stops. The first script, summary and table remain compressed beside the corrected audit and CSV. Actual load return codes, named-body verdicts and dependency classification are separate measured fields, including when their evidence is reused.
+
 The verifier’s global checks are prototype-based and independent, but loading still supplies a complete object. Inference: whole-load status was conflated with the individual function’s check.
 
 ## Options and trade-offs
@@ -31,6 +33,16 @@ admitted `__wk_btf_7061636b65745f6e6573746564`, but the execution runner
 expected source name `packet_nested`. The first run executed zero BPF cases.
 Supplying the actual emitted BTF name completed 256 matching native/BPF cases;
 both attempts remain in `results/u-packet-lifetimes-20261010.tar.gz`.
+
+U's original SHA differential initially searched for `sha256_blocks_generic`
+while its retained BTF names the root
+`__wk_btf_7368613235365f626c6f636b735f67656e65726963`.
+The diagnostic deliberately stopped before load instead of dropping the BTF
+requirement. Correcting the expected emitted name yielded the final 256 matching
+static caller-context cases; the global object still rejects. Both attempts
+are retained in `results/u-sha-source-control-20261010.tar.gz`,
+`btf-name-failure/` and `stock-btf/`;
+[analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md).
 
 ## Related lessons
 
