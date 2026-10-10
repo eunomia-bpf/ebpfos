@@ -517,7 +517,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Per-variable CPU arrays changed Linux addresses](lessons/percpu-instance-arrays.md) — A verifier-friendly representation broke the in-place per-CPU design.
 - [BTF did not accept a pointer to a DATASEC](lessons/btf-datasec-pointer.md) — The per-CPU extent loaded, but its proposed producer prototype failed BTF validation.
 - [this_cpu_off was a delta, not a typed section base](lessons/percpu-delta.md) — A read-only slot and scalar relocation value could not grant section access.
-- [Memory bytes did not retain pointer provenance](lessons/loaded-pointer-is-scalar.md) — A valid containing-object pointer did not type its stored address word; September ARRAY relocation and cast controls locate the lost authority.
+- [Memory bytes did not retain pointer provenance](lessons/loaded-pointer-is-scalar.md) — August chain typing and static spans supplied no pointee lifetime; September ARRAY relocation and cast controls locate lost authority.
 - [Union embedding type walk](lessons/union-embedding-type-walk.md) — Follow exact source and BTF storage relationships without treating overlapping alternatives as interchangeable.
 - [Repeated narrow contracts signaled a memory-model gap](lessons/typed-memory-model.md) — The approved typed-store rule must check values, modeled lifetime and writer authority, with its decisive matrix still required.
 - [A const scalar pointer did not describe a native function's buffer extent](lessons/native-buffer-argument-extent.md) — Readonly is a permission, not a buffer-length proof.
