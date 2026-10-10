@@ -42,3 +42,10 @@ still checks source kinds and changed available bodies. The
 [host checks and separate KVM control](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.md)
 retain the failed ordering check and final extraction/idempotence checks;
 whole-image admission remains for WK.
+
+## Related lessons
+
+[Narrowed alignment indices](narrowed-alignment-displacement.md),
+[loaded offsets versus pointer values](loaded-offset-versus-pointer-value.md),
+[optimizer effect attributes](optimizer-attributes-effects.md),
+[IR function identity](ir-function-order-reporting.md).

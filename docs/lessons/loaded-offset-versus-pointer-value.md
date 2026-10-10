@@ -32,6 +32,8 @@ When a loaded value eventually reaches an access, inspect where the pointer base
 
 ## Current LLVM alignment case
 
+This recurrence is separate from the retired bytecode packaging route above.
+
 The October 10 compiler had the same distinction wrong in `memchr_inv`:
 `ptrtoint`, `trunc i32`, alignment arithmetic and `zext` end at a GEP index,
 while the original input supplies the base. Reusing the existing independent-base
@@ -50,3 +52,10 @@ null/reconstructed-base exclusions and original read-graph order. Those
 compiler controls grant no general pointer recovery or completed Linux closure;
 the fixed `memchr_inv` load still stops at 1,000,001 processed instructions.
 [Exact result rows](../../experiments/v-verifier/NARROWED-OFFSETS-20261010.csv).
+
+## Related lessons
+
+[Narrowed alignment indices](narrowed-alignment-displacement.md),
+[loaded-pointer provenance](loaded-pointer-is-scalar.md),
+[wrapper-induced opacity](compiler-wrapper-induced-pointer-analysis-opacity.md),
+[pointer round-trip origin](pointer-roundtrip-origin.md).
