@@ -578,6 +578,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace shares, processed counts, byte lengths and loop trips needed separate units and denominators.
 - [Repeating a shuffled trace during warmup changed measured costs](lessons/px2-shuffled-caller-warmup.md) — Identical timed records had different placement costs after replayed versus other warmup permutations.
 - [A native dispatch option changed both code shape and warmup sensitivity](lessons/px2-native-dispatch-shape-warmup.md) — Common callee bodies retained different measured history effects when native entries used jump tables or branch trees.
 - [Uniform target counts did not price a skewed native dispatch workload](lessons/px2-native-dispatch-target-skew.md) — Changed target frequencies altered relative dispatch costs with the same native entries, callees and work counts.
