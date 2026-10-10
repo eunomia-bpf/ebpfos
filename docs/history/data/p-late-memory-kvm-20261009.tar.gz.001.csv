@@ -2927,3 +2927,5 @@ p-late-memory-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,12
 p-late-memory-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..c,4
 p-late-memory-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..py,4
 p-late-memory-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,8
+p-late-memory-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,729088
+p-late-memory-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,b56fc456519fdcf4a1c2e073960cf5e268f5a6bc
