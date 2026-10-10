@@ -1,0 +1,3 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+n35_guard_inline,139,150,13,7,nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record;nonnull_record
+s35_guard_inline,139,150,13,7,.text;.text;.text;.text;.text;.text;.text
