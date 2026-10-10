@@ -1,0 +1,27 @@
+# Stale BTF IDs could bind the wrong KOperation
+
+Numeric BTF function IDs are local to an image. Reusing a frozen object against a rebuilt image can resolve an old KOperation ID to a different function.
+
+## What happened
+
+The [unified round history](../history/m2-busybox-unified-rounds.md) and [M2 archive](../history/2026-10-10-m2-busybox-set-rounds.md) record `flush_tlb_one_user` carrying an old INVLPG ID 29797 that later named `cmp_mask`. One round’s wrong-descriptor raw admission was explicitly not a semantic gain; another rejected EINVAL before instruction verification. [U archive](../history/2026-10-10-u-imports-rounds.md) records 127 frozen objects with stale IDs after rebuilding registrations. These are October 2026 matching-image lessons.
+
+## Root cause
+
+Inference: numeric identity was treated as a stable API across image changes. Type/prototype and actual descriptor binding were the relevant semantics.
+
+## Options and trade-offs
+
+Frozen numeric IDs are cheap within an unchanged image but invalid across rebuilds. Resolving descriptors through actual BTF/name/prototype at compiler preparation costs orchestration and can expose missing operations honestly. A checksum-only label cannot repair the wrong binding. This check catches an observed semantic bug and fits P1/P4; it must not become a redundant runtime provenance gate or a performance claim.
+
+## Decision and rule location
+
+[AGENTS.md](../../AGENTS.md) requires actual identities; [design P4 and KOperations](../design.md) require the emitted operation’s semantics to match its proof.
+
+## Notice it early
+
+On an image change, inspect every actual KOperation descriptor and ABI before reusing objects. Keep raw loader admission distinct from validated source meaning.
+
+## Related lessons
+
+[changed vmlinux](changed-vmlinux.md), [measurement identity drift](measurement-identity-drift.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
