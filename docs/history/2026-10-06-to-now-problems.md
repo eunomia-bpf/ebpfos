@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [small CSV extract](2026-10-06-to-now-problems.csv) records retained check counts from `results/lessons-era-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log remains retained.
+
 This is LS's end-state-era review, through
 [d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74](https://github.com/eunomia-bpf/ebpfos/commit/d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74).
 The [current-era follow-up](2026-10-10-lessons-current-era-followup.md)

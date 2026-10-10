@@ -1,5 +1,7 @@
 # Lessons review continuation, 2026-10-10
 
+The [small CSV extract](2026-10-10-lessons-current-continuation.csv) records the retained documentation-check counts from `results/lessons-current-review-20261010/checks.log.gz`. It was extracted on 2026-10-10 under the updated data rule; no guest run was performed and the compressed raw log remains retained. These are document checks, not compiler or execution results.
+
 This continues the [ordered end-state review](2026-10-10-lessons-end-state-review.md),
 [first review](2026-10-10-lessons-review.md) and
 [second review](2026-10-10-lessons-review-continuation.md). The source boundary is

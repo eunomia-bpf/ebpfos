@@ -1,0 +1,9 @@
+metric,value,unit,raw_source
+commit_references,337,count,results/lessons-current-review-20261010/checks.log.gz
+document_links_anchors,3671,count,results/lessons-current-review-20261010/checks.log.gz
+historical_git_paths,17,count,results/lessons-current-review-20261010/checks.log.gz
+indexed_live,270,count,results/lessons-current-review-20261010/checks.log.gz
+required_structure_checked,233,count,results/lessons-current-review-20261010/checks.log.gz
+source,e9bd3a3d03fc571b9ebfcc04e254bf5543fb5746,commit,results/lessons-current-review-20261010/checks.log.gz
+documentation_checks_passed,1,boolean,results/lessons-current-review-20261010/checks.log.gz
+guest_runs_performed,0,count,results/lessons-current-review-20261010/checks.log.gz
