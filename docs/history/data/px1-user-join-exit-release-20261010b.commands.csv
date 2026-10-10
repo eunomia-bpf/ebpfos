@@ -1,0 +1,79 @@
+record,detail
+commands.json.gz,"[
+  [
+    ""make"",
+    ""-s"",
+    ""-C"",
+    ""/workspaces/repository/kernel"",
+    ""O=/workspaces/repository/.build/kvm-test-kernel-x86_64"",
+    ""M=/workspaces/repository/results/px1-user-join-exit-release-20261010b/px1-wpxmcmm7/module"",
+    ""-j2"",
+    ""modules""
+  ],
+  [
+    ""g++"",
+    ""-std=c++17"",
+    ""-O2"",
+    ""-static"",
+    ""-pthread"",
+    ""-Wall"",
+    ""-Wextra"",
+    ""-Werror"",
+    ""/workspaces/repository/experiments/proto/user-join-exit-release/client.cpp"",
+    ""-o"",
+    ""/workspaces/repository/results/px1-user-join-exit-release-20261010b/px1-wpxmcmm7/root/client""
+  ],
+  [
+    ""cpio"",
+    ""--null"",
+    ""-o"",
+    ""-H"",
+    ""newc"",
+    ""--quiet""
+  ],
+  [
+    ""qemu-system-x86_64"",
+    ""-enable-kvm"",
+    ""-cpu"",
+    ""host"",
+    ""-smp"",
+    ""4"",
+    ""-m"",
+    ""512"",
+    ""-kernel"",
+    ""/workspaces/repository/.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage"",
+    ""-initrd"",
+    ""/workspaces/repository/results/px1-user-join-exit-release-20261010b/px1-wpxmcmm7/initrd.gz"",
+    ""-append"",
+    ""console=ttyS0 loglevel=7 panic=-1 kunit.enable=0"",
+    ""-nographic"",
+    ""-no-reboot""
+  ]
+]
+"
+host-identities.txt.gz,"gcc --version
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+g++ --version
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+ld --version
+GNU ld (GNU Binutils for Ubuntu) 2.42
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) a later version.
+This program has absolutely no warranty.
+
+qemu-system-x86_64 --version
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+"
+build.log.gz,
