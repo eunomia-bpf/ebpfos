@@ -76,6 +76,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [An empty compiler barrier was implemented as a runtime operation](lessons/compiler-barrier-runtime-call.md) — Preserve compile-time ordering without inventing a machine call.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
+- [An agent translation loop changed the compilation problem](lessons/agent-rewriting-versus-unmodified-compilation.md) — A brief design proposal used per-component source rewriting and oracle coverage; the operator required generic compilation of unchanged Linux.
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
@@ -387,6 +388,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 - [Publication selected the root instead of the implementation](lessons/program-root-versus-typed-export.md) — Successful load and interface checks did not prove the runtime called its typed export.
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [jit_subprogs did not link separately verified programs into one kernel image](lessons/jit-subprograms-versus-whole-image-linking.md) — Within-load JIT relocation is not a generic cross-load component linker.
+- [One shared ELF helper became one copy per loaded entry](lessons/elf-helper-versus-loaded-entry-copies.md) — One ELF definition did not prevent per-entry loaded copies; the measured export alternative added stubs, a program and binding costs.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
 - [A byte-count route omitted the regular file’s position and append state](lessons/file-route-missing-position-state.md) — A matching operation prototype cannot replace the source position, append and inode-state protocol.
 - [Absent file-operation bindings changed poll readiness and skipped release](lessons/missing-binding-lifecycle.md) — Read/write coverage cannot substitute for poll and final release.

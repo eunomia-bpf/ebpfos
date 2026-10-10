@@ -1,0 +1,23 @@
+# One shared ELF helper became one copy per loaded entry
+
+A multi-entry BPF object can contain one helper definition while each loaded entry receives a separate reachable copy. Counting ELF definitions therefore understates loaded code and verification work; sharing across entries requires a separately callable program and its call and lifetime contract.
+
+## What happened
+
+On October 4 [0a25d055](https://github.com/eunomia-bpf/ebpfos/commit/0a25d0552667ebc9aa46281a386863cad5534040) proposed linking one component object and verifying global members once. [11276922](https://github.com/eunomia-bpf/ebpfos/commit/11276922002b5b2c9c12688296fba8fa012a8aa8) corrected this to once per program and measured actual function-info copies in four-vCPU KVM. Two entries in one ELF each received the shared global: two loaded bodies, 112 JIT bytes total (2×56). A separate export shared by two importers used one 56-byte body plus two 28-byte stubs and a third program. Raw `results/lk-component-linker-20261004/multi-entry-final-timing/` retained console, layouts, identities and summary. The six total fixture loads were not six cohort functions; the report credits zero linked BusyBox gain. [Whole multi-entry LK record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/docs/design.md#component-model-units-data-and-versions).
+
+## Root cause
+
+ELF symbol coalescing occurs before loading, while reachability and verification apply to each selected entry program. Inference: the design initially treated the object as both a storage-sharing unit and a verifier unit. One source body and one ELF definition did not establish one loaded/JIT body. [Whole multi-entry LK record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/docs/design.md#component-model-units-data-and-versions).
+
+## Options and trade-offs
+
+Copying the helper per reachable entry preserves ordinary in-program calls and avoids an extra export binding, while multiplying code and independent checks. A separately loaded export reduces body copies but adds entry stubs, a program, binding and lifetime work; historical freplace restrictions remain separate. The fixture's copy medians were 3.066/2.461 ns per call and dynamic-export medians 3.066/3.066, so its report selected copying for that member. Body-plus-stub bytes tied at 112, excluding added trampoline allocations. Those timings used a different image and path from S and decide neither whole-kernel placement nor modern compiled-call costs. Today's generic linker needs actual compiled dependencies under unchanged verification; a private JIT/code cache is not an alternative. [Whole multi-entry LK record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/docs/design.md#component-model-units-data-and-versions).
+
+## Decision and rule location
+
+The design corrected the verifier/storage unit and required placement based on measured duplication and call cost. The native/freplace route is retired; [Design Loading and linking, P6/P9 and Measurement](../design.md) owns loaded programs, actual dependency closure and honest performance scope. General code-sharing placement and closure-complete kernel admission remain **open**. [Whole multi-entry LK record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/docs/design.md#component-model-units-data-and-versions).
+
+## Notice it early
+
+Load every selected entry and inspect actual kernel function-info and JIT sizes. Count distinct source bodies, ELF definitions, loaded copies, stubs and programs separately. Include trampoline and binding costs before comparing sharing strategies; do not infer kernel-wide savings from one scalar fixture. [Whole multi-entry LK record](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/experiments/lk-component-linker/STATUS.md), [corrected whole design](https://github.com/eunomia-bpf/ebpfos/blob/11276922002b5b2c9c12688296fba8fa012a8aa8/docs/design.md#component-model-units-data-and-versions).
