@@ -1,0 +1,29 @@
+# Inlined typed reads did not resolve a canonical global's BTF type
+
+A typed producer and an admitted inlined body do not establish that the same source function can be independently checked at its canonical global boundary. Resolving that boundary's BTF reference is a separate compiler and linking obligation.
+
+## What happened
+
+The 2026-10-10 [671dc7e3 combined control](https://github.com/eunomia-bpf/ebpfos/commit/671dc7e3) retains a canonical `task_prio` global-call failure: its argument's `STRUCT task_struct` reference was ambiguous, followed by invalid caller arguments. The existing single-GS current-task KOperation with the original body inlined admitted in four processed instructions; JIT export contained the GS-relative MOV and source field read. Five valid nice/priority outputs matched a separate native guest after moving the unchanged syscall test-run routine into BPF core for CONFIG_NET=n. The earlier admitted inline load had returned test-run -524 and supplied no execution result.
+
+Evidence: [typed-memory report](../../tests/typed-kernel-memory/README.md), [combined verdicts](../idioms/kernel-writes.md), and `results/u-current-task-control-20261010.tar.gz`. The native oracle uses original IR on a private source-layout task populated from `getpriority`; eBPF reads its live caller. This is bounded valid-priority evidence, with zero WK gain and no product binding adopted.
+
+## Root cause
+
+The recorded global failure concerns BTF argument reference resolution, which the inlined body does not exercise at that boundary. The report does not establish a complete cause or repair of the ambiguity; attributing it to a particular duplicate type would be inference beyond this evidence.
+
+## Options and trade-offs
+
+Inlining demonstrates the supported read without that call boundary, but can grow code and removes independent callee checking there. Changing the signature or trusting a scalar address would evade the failed contract and violate source/static-safety requirements. Resolving the canonical BTF relationship faithfully requires compiler/linker effort and retains separate verification and typed calls. It fits [Design P3/P4/P9](../design.md); a successful helper prototype with another diagnostic type does not prove the canonical contract. Five outputs establish no general pointer lifetime, memory-model theorem or performance result.
+
+## Decision and rule location
+
+The [kernel-write idiom](../idioms/kernel-writes.md) leaves canonical global BTF ambiguity open and holds compiler bindings. [Design Verification](../design.md) owns typed independent calls. The single-instruction diagnostic does not authorize a current-task-only product rule.
+
+## Notice it early
+
+Test both inlined and independently checked canonical callees, retain their separate type diagnostics, and inspect actual JIT emission. Distinguish load success from supported test-run and from executed differential cases.
+
+## Related lessons
+
+[Typed helper emission](typed-helper-versus-instruction-emission.md), [debug type recovery](debug-type-recovery.md), [global verification attribution](global-verification-attribution.md), [test-run support](test-run-not-execution.md).

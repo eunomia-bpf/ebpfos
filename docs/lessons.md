@@ -91,6 +91,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 ## Verification model
 
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
+- [Inlined typed reads did not resolve a canonical global's BTF type](lessons/canonical-global-btf-ambiguity.md) — Single-GS production and inlined execution succeeded while the canonical callee’s typed argument remained ambiguous.
 - [The chosen attach API enabled undefined policy composition](lessons/attach-api-implicit-policy-composition.md) — A convenient attachment API can introduce ordering and hierarchy semantics that the component or policy contract never defined.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [A verifier extension called widening with incompatible frame depths](lessons/verifier-extension-frame-invariant.md) — Changing one verifier convergence rule can invalidate invariants assumed by its internal analysis helpers.

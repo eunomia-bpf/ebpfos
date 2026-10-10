@@ -33,4 +33,6 @@ Inspect loaded JIT bytes and reachable helper bodies, not just LLVM names or BTF
 
 ## Related lessons
 
+[The later canonical global BTF control](canonical-global-btf-ambiguity.md) records actual single-GS emission with an inlined source body and the separate global-call failure. It does not turn this earlier called-helper result into single-instruction emission.
+
 [koperation scalar and irq token](koperation-scalar-and-irq-token.md), [native imports](native-imports.md), [percpu instance arrays](percpu-instance-arrays.md).
