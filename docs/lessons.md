@@ -389,6 +389,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Measurement
 
+- [A fixed update quota ignored grace-period and sanitizer cost](lessons/operation-quota-ignored-grace-period-cost.md) — A large operation quota can make a correctness experiment impractical when each update waits for an RCU grace period and the sanitizer slows execution.
 - [The mechanism defined its own successful workload class](lessons/mechanism-defined-success-domain.md) — A design cannot demonstrate useful coverage by defining eligible workloads as exactly those its mechanism can express.
 - [BPF-lowered IR was not a native differential oracle](lessons/bpf-specific-ir-native-retarget.md) — A failed x86 retargeting attempt left the independent oracle to the original control bitcode in a separate native guest.
 
@@ -596,6 +597,7 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Infrastructure
 
+- [A shadowed local variable stopped slab image generation](lessons/generator-variable-shadowing.md) — An orchestration generator can fail before producing an image because a local variable accidentally replaces another value.
 - [A completed workload emitted the final semantic row twice](lessons/duplicate-semantic-row-emission.md) — A runner can execute the intended workload and still produce invalid evidence by emitting one semantic observation twice.
 - [Whole-image cleanup lacked publication of its analysis and CSV](lessons/raw-retention-before-data-publication.md) — Required explicit-path data publication now precedes raw deletion; publication failure retains the payloads.
 - [Success markers hid a failed QEMU process](lessons/qemu-exit-ignored-after-success-markers.md) — A guest can print passing stage markers before the VM process fails.

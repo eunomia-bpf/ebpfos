@@ -203,6 +203,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-30:** [Individually valid reads admitted an impossible combined history](../lessons/locally-valid-reads-without-global-history.md) — Bounded checker repaired; complete compiled switching remains open.
 - **07-30:** [A cgroup-wide clear coupled supposedly independent registry tests](../lessons/clear-scope-coupled-independent-tests.md) — Independent registries repaired the reviewed test isolation defect.
 - **07-30:** [RCU entry was mistaken for an entirely RCU-mode open](../lessons/rcu-entry-versus-completed-pathwalk.md) — Whole-operation RCU claim corrected to entry and in-place legitimization.
+- **07-30:** [A fixed update quota ignored grace-period and sanitizer cost](../lessons/operation-quota-ignored-grace-period-cost.md) — Historical quota repaired; later strict-KCSAN result remained negative.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
@@ -296,6 +297,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.
 - **09-09:** [Success markers hid a failed QEMU process](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains open.
+- **09-09:** [A shadowed local variable stopped slab image generation](../lessons/generator-variable-shadowing.md) — Historical local defect repaired; exact failed variable remains undocumented.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
 - **09-18:** [A numeric counter or free call did not prove lifetime](../lessons/allocation-reference-protocols.md) — Census clarified; actual producer/alias/release protocols remain **open**.
