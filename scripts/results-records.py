@@ -257,6 +257,22 @@ def inspect(names):
                             header = ["timer_callback", "request_size_bytes", "timer_offset_bytes", "status_offset_bytes"]
                             schema_known = True
                             schema_source = "69661f1d0:tools/componentizer/context/build_route.py output and 072b381e:context/route_pass.cpp readRule (retired native block-completion route)"
+                        elif (not has_header and base in {"route.tsv", "all-device-routes.tsv"}
+                              and len(first) == 8
+                              and all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", cell) for cell in first[:4])
+                              and (first[4] == "none" or first[4].isdigit())
+                              and all(cell.isdigit() for cell in first[5:7])
+                              and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", first[7])):
+                            header = ["callback", "driver_table", "probe_function", "remove_function", "features_offset_bytes_or_none", "device_private_offset_bytes", "owner_work_offset_bytes", "workqueue_symbol"]
+                            schema_known = True
+                            schema_source = "b13f89eea:tools/componentizer/context/build_vq_work.py direct-device output and 072b381e:context/device_work_route_pass.cpp readRules (retired native device-work route)"
+                        elif (not has_header and base == "owner-bind.tsv" and len(first) == 3
+                              and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", first[0])
+                              and (first[1] == "direct" or first[1].isdigit())
+                              and first[2].isdigit()):
+                            header = ["callback", "queue_device_offset_bytes_or_direct", "device_private_offset_bytes"]
+                            schema_known = True
+                            schema_source = "b13f89eea:tools/componentizer/context/build_vq_work.py owner-bind output and 072b381e:context/vq_owner_bind_pass.cpp readRules (retired native owner-binding route)"
                         elif (not has_header and re.fullmatch(r"[0-9]+\.tsv", base)
                               and len(first) == 3 and all(cell.isdigit() for cell in first)
                               and any(part.startswith("field-") or part.endswith("-field-load") or part in {"load-before", "load-after"}
