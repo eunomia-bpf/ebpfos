@@ -1,36 +1,13 @@
-# proto-bpf-loop-record-nullable-callee-20261010
+# A smaller caller reaches the nullable global callee
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-record-nullable-callee-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-record-nullable-callee-20261010/`. Clang/LLVM 18.1.3 targets BPF v3 for a bound-35, four-visit/remainder-last record dispatcher. The actual canonical KVM guest is Linux 7.1.8 #10 SMP PREEMPT, built October 6. Stock verifier/JIT and budgets remain unchanged. Scalar-index, unannotated global record-pointer and stock `arg:nonnull` global record-pointer interfaces retain the same record values, recurrences and bounded command walks.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop record nullable callee 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [admission extract](proto-bpf-loop-record-nullable-callee-20261010.admission.csv) shows the scalar and nonnull interfaces admitting. The unannotated pointer caller gets beyond the earlier caller-work barrier, then independent `ordinary_record` validation starts with `mem_or_null` and rejects its first record dereference. Nonnull known at selected caller sites does not establish the unannotated global function's contract. The [work differences](proto-bpf-loop-record-nullable-callee-20261010.proof-delta.csv) keep that rejected prefix separate from the completed nonnull and scalar checks; they do not establish cheaper completed verification for the failed form.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [execution extract](proto-bpf-loop-record-nullable-callee-20261010.execution.csv) preserves admitted BPF and all native interfaces checked against the recurrence oracle over command patterns, counts and hot distributions. Final results and unchanged inputs agree; the rejected form never executes as BPF. Timing is absent. Original observation extracts in the [index](INDEX.md) preserve generated-code and source facts.
 
-Observed results (source statements, including failed attempts):
+Current assessment: a smaller caller exposes a separate callee contract barrier that the earlier work-limit rejection concealed. Adding the stock nonnull contract is an explicit fixture interface decision, not inferred authority for arbitrary Linux pointers. These bounded checks supply no automatic Linux lowering, intermediate-effect proof or WK gain. The existing [global-pointer lesson](../../lessons/px2-global-record-pointer-needs-nonnull-contract.md) records that independent contract distinction.
 
-- `proto-bpf-loop-record-nullable-callee-20261010/checks.txt.gz`: libbpf: prog 'p35_guard_inline_entry': BPF program load failed: -EACCES
-- `proto-bpf-loop-record-nullable-callee-20261010/checks.txt.gz`: libbpf: prog 'p35_guard_inline_entry': failed to load: -EACCES
-- `proto-bpf-loop-record-nullable-callee-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-record-nullable-callee-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-record-nullable-callee-20261010/parameters.json.gz`: count_widths[2]=64
-- `proto-bpf-loop-record-nullable-callee-20261010/results.json.gz`: verification.o35_guard_inline.statistics[0].total_states=155
-- `proto-bpf-loop-record-nullable-callee-20261010/results.json.gz`: verification.p35_guard_inline.statistics[0].total_states=20952
-- `proto-bpf-loop-record-nullable-callee-20261010/results.json.gz`: verification.n35_guard_inline.statistics[0].total_states=21024
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 139 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-record-nullable-callee-20261010.001.csv](proto-bpf-loop-record-nullable-callee-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
