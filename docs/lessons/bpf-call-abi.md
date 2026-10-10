@@ -87,19 +87,7 @@ objects](../../experiments/u-imports/sha-source-control-20261010.md).
 
 ## Scalarized records and allocator size attributes
 
-The 2026-10-10 allocation ABI check found that the scalar packer excluded
-`alloc_size` functions and rejected a native integer-coerced `pgprot_t` tail
-argument. Reordering pointer registers also changes the indices named by
-`alloc_size`: the source size argument 0 became physical argument 1 in the
-real vmalloc declaration. The compiler now remaps retained integer factors
-and removes the optimization hint if a factor moves into storage. Exact
-integer-record bits and logical struct/union/bitfield types survive packing
-and extraction; the linker rejects a changed bitfield layout despite equal
-machine words. Two real callers lose the argument-count failure but still
-fail the required assembly check. The separate control matches 4,096 KVM
-pairs; no new Linux admission is claimed. [Analysis/CSV](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md),
-raw `results/v-allocation-abi-20261010/`: `linux-commands.json`,
-`host-records/`, `generic-published/`.
+The 2026-10-10 [ab5f03a2 repair](https://github.com/eunomia-bpf/ebpfos/commit/ab5f03a211d4eda79aafee452e81ccf7b6faa658) has two distinct lessons: [allocator-size attributes after packing](allocator-size-attribute-after-packing.md) and [already scalarized source records](scalarized-integer-record-arguments.md). Each records its own cause, alternatives and evidence. The [allocation ABI analysis/CSV](../../experiments/v-verifier/ALLOCATION-ABI-20261010.md) separates two still-blocked Linux callers from matching generic KVM controls; removing an argument-count failure remains no Linux-function admission.
 
 ## Related lessons
 
