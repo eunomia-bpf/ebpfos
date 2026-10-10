@@ -1,23 +1,22 @@
 # Inherited IRQ and RCU state at a compiled entry
 
-Question: does arriving in a protected context let a compiled function restore
-interrupt flags or unlock RCU without acquiring its own local scope?
+**Native carrier diagnostic; zero image-function admission credit.** Four-vCPU
+KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3/GNU ld 2.42, build #63,
+2026-10-03; image read at `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`.
+Module uses that build configuration/current headers without rebuilding image.
+Components/controller: Clang 18.1.3; controller uses existing libbpf archive.
 
-Setup: three Clang 18 socket-filter functions compute the same arithmetic
-result: bare, stock IRQ save/restore, and stock RCU lock/unlock. One load of
-each function supplies the same program to both a native ioctl carrier and a
-pinned hard hrtimer on CPU 0 in a four-vCPU KVM guest. The task carrier holds
-an outer RCU read lock and disables preemption while invoking each function;
-the timer uses actual Linux hard-interrupt entry. Four additional functions
-test forged IRQ flags, missing restore, unmatched RCU unlock and missing
-unlock. Rejected functions are never executed. No verifier changes.
+Load three socket-filter arithmetic functions once each: bare, stock IRQ
+save/restore, stock RCU lock/unlock. Same loaded programs enter through native
+ioctl holding outer RCU lock/preemption disabled, and a pinned hard hrtimer on
+CPU 0 using actual hard-interrupt entry. Four negative functions test forged
+IRQ flags, missing restore, unmatched RCU unlock and missing unlock; never execute them.
 
-Result: all 36,864 calls returned the expected value and preserved entry IRQ,
-explicit RCU nesting and preemption state. Each function had 4,096 task calls
-with IRQs enabled and RCU nesting 1, plus 8,192 hard-interrupt calls with IRQs
-disabled and nesting 0. RCU was watching throughout both contexts. All four
-negative functions failed admission with `EINVAL`; full verifier logs retain
-the initialized-IRQ-token, unmatched-unlock and unfinished-scope diagnostics.
+All 36,864 calls match expected values and preserve entry IRQ/explicit RCU
+nesting/preemption state. Per function: 4,096 task calls with IRQ enabled/
+RCU nesting 1; 8,192 hard-interrupt calls with IRQ disabled/nesting 0.
+RCU watches throughout. All four negatives reject `EINVAL`; complete logs
+retain initialized-token, unmatched-unlock and unfinished-scope diagnostics.
 
 | Function | BPF instructions / JIT bytes | Task mean ns | Hard-interrupt mean ns |
 |---|---:|---:|---:|
@@ -25,35 +24,28 @@ the initialized-IRQ-token, unmatched-unlock and unfinished-scope diagnostics.
 | IRQ save/restore | 12 / 79 | 62.166 | 54.102 |
 | RCU lock/unlock | 8 / 55 | 58.538 | 60.017 |
 
-These are bracketed function times, including clock overhead and VM noise,
-not core cycles or entry-path costs. Task IRQ-pair maximum was 33,390 ns;
-hard-interrupt RCU-pair maximum was 26,470 ns. Fixed invocation order and one
-run limit cost comparisons.
+Bracketed times include clocks/VM noise, not core cycles or entry cost.
+Task IRQ maximum: 33,390 ns; hard-interrupt RCU maximum: 26,470 ns.
+Fixed order/single run limit comparisons.
 
-What it teaches: inherited protection and permission to release a local
-scope are separate facts. The stock verifier accepts these balanced pairs
-without knowing which native carrier will call them, and rejects unowned
-release even for a non-sleepable type. Source inspection shows that
-`in_rcu_cs()` treats non-sleepable programs as protected, while explicit RCU
-unlock checks a separate nesting count. Hard-interrupt protection can exist
-with zero explicit RCU nesting. An entry must supply the protection its
-program type assumes; a local pair preserves that entry state. This control
-does not test RCU pointer dereferences, sleeping operations, interrupted
-nonzero RCU nesting, arbitrary call closures or end-state entry typing.
+Inherited protection differs from permission to release local scope. Stock
+verifier accepts balanced pairs without knowing the eventual native carrier;
+rejects unowned release even for non-sleepable type. `in_rcu_cs()` treats
+non-sleepable programs as protected; explicit unlock checks separate nesting.
+Hard-interrupt protection can exist with zero explicit nesting. Entry must
+supply the protection assumed by program type; local pairs preserve entry state.
 
-Raw: `results/px3-inherited-irq-rcu-20261010-01/` contains compressed build
-output/disassembly, console and the seven verifier logs, plus `summary.json`
-and recorded commands. The runner verifies the compressed guest archive and
-the intended negative diagnostics. Image read in place:
-`.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`, Linux
-`7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3/GNU ld 2.42, build #63,
-2026-10-03. External module uses that existing build configuration with the
-current kernel headers; this is a bounded native-carrier control, not a
-rebuild of that image. Component/controller compiler: Clang 18.1.3;
-controller uses the existing libbpf archive. No canonical IR, BTF or images
-copied; temporary builds are removed.
+**Open:** RCU pointer dereferences, sleeping operations, interrupted nonzero
+nesting, arbitrary closures and end-state entry typing. Native Linux entry,
+context storage, timing and outer protection remain outside compiled functions.
 
-Reproduce: `python3 experiments/proto/inherited-irq-rcu/run.py --out
-results/px3-inherited-irq-rcu-<unique-run>`; optional `--kernel` selects a
-module-capable kernel build. Native Linux entry, context storage, timing and
-the caller's outer protection remain outside the compiled functions.
+| Rule | Functions newly admitted | Differential test |
+|---|---|---|
+| Balanced stock IRQ/RCU prototype | 0 image functions | 36,864 expected arithmetic/state checks; four admission negatives |
+
+[Raw compressed build/disassembly, console, seven verifier logs, summary and commands](../../../results/px3-inherited-irq-rcu-20261010-01/).
+Runner checks archive/negative diagnostics. No canonical IR/BTF/image copies;
+temporary builds removed; verifier unchanged.
+[Full record and reproduction options](../../../docs/history/2026-10-10-proto-inherited-irq-rcu-rounds.md).
+[Inherited-protection lesson](../../../docs/lessons/inherited-protection-and-local-unlock.md).
+[Preservation audit](../../../results/docs-cleanup-inherited-irq-rcu-20261010.tar.gz).

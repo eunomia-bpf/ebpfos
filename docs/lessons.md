@@ -174,6 +174,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md).
 
+- [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md).
+
 ## Measurement
 
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
