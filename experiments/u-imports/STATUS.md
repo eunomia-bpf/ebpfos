@@ -1,8 +1,9 @@
 # U — effect compiler rules, 2026-10-10
 
 [WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed
-`212020Z`: **13,893 compiled / 2,829 own-body admitted / 2,602 closure-complete**
-of 20,965; no exclusive U attribution. All-eBPF boot/BusyBox remains untested.
+`001808Z`: **13,851 compiled / 2,813 own-body admitted / 2,605 closure-complete**
+of 20,965. Compared with `212020Z`: -42 compiled, -16 admitted (37 gained,
+53 lost), +3 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
@@ -14,13 +15,43 @@ of 20,965; no exclusive U attribution. All-eBPF boot/BusyBox remains untested.
 
 ## Open and next WK check
 
-Fourteen U loop/store bodies restored. Active `001808Z`: eight former GS admissions fail compilation. Ready checkpoint: eight offset rejections, restored store loss above, five bodies unchecked. CPU losses need sound memory; arrays change Linux addresses. Packet rule repairs `show_stat` compilation; admission pending. Copy fix must precede preparation's memcpy expansion; later BTF repair cannot recover arguments.
+Fourteen earlier U loop/store bodies restored. The completed round's
+[53 admission losses](wk-001808-losses.csv), extracted from
+`results/wk-20261010T001808Z/per-function.jsonl.gz` and its function delta:
+eight GS compilation failures; 13 offset body rejections; three scalar-pointer
+body rejections; the copy store loss above; one return-register body stop
+(`map_lsapic_id`, instruction 17, **`R0 !read_ok`** recovered from the cached
+verifier member); **27 bodies
+unmeasured** after entry/earlier checks exhausted loop or instruction limits.
+These are verdict scopes, not per-rule attribution. CPU losses need sound
+memory; arrays change Linux addresses. The frozen round predates the packet
+and copy repairs; their next full-run admission remains pending. Copy repair
+must precede preparation's memcpy expansion.
+
+WK's diagnostic parser omitted `!read_ok`; its fix passes **49 host report
+tests**, including this observed named-body failure. Admission counts are
+unchanged. The CSV preserves both the frozen empty message and its recovery.
 
 106 opcode failures: 104 RETURNADDR (`opcode: 22`) lack canonical descriptors; two also fail ABI. WK needs fresh compilation with `--kernel-build /workspaces/repository/.build/u-endstate-kernel`. Frozen passes/matching BTF emit `stop_one_cpu`, `__kmalloc_cache_noprof`, `__kmalloc_cache_node_noprof`. No native replacement, new representation, full run, loop probe or narrow memory contract.
 
-Latest raw archives (`results/`): `u-frame-image-20261010.tar.gz`,
-**`u-copy-regression-20261010.tar.gz`**; earlier archives remain as cited.
-Diagnostics/admission/execution remain distinct.
+## Evidence extracts
+
+[Control counts/verdicts/timings](control-results-20261010.csv) and
+[priority outputs](current-task-priority-20261010.csv) extract the retained
+summaries and copy admission audit. Each CSV is under 18 KB. The priority
+extract includes the canonical guest's `-524` test-run failure and the later
+five matching L1 outputs; it establishes valid-task reads only.
+
+Raw archives under `results/`, retained: `u-copy-regression-20261010.tar.gz`
+(actual copy admission/execution); `u-packet-lifetimes-20261010.tar.gz`
+(generic ABI differential); `u-packet-core-replay-20261010.tar.gz` and
+`u-packet-state-replay-20261010.tar.gz` (compilation positives/negatives);
+`u-frame-image-20261010.tar.gz` (descriptor control);
+`u-percpu-retirement-20261010.tar.gz` (host checks);
+`u-typed-memory-20261010.tar.gz` (unsafe candidate and valid-object reads);
+`u-current-task-control-20261010.tar.gz` (GS/task differential).
+Diagnostics/admission/execution remain distinct; no new control was run for
+this extraction, and no raw data was deleted.
 [Packet replay](replay-packet-lifetimes.py) changes one frozen pass.
 [Frame image control](../../tests/koperation-frame-image.cpp) is a descriptor
 smoke test; [copy control](../../tests/record-copy-regression/README.md) runs the

@@ -1,0 +1,11 @@
+run,source_summary,nice,native_result,native_rc,bpf_result,bpf_rc,all_outputs_match
+u-current-task-control-20261010,summary.json,0,20,0,0,-524,False
+u-current-task-control-20261010,summary.json,1,21,0,0,-524,False
+u-current-task-control-20261010,summary.json,5,25,0,0,-524,False
+u-current-task-control-20261010,summary.json,10,30,0,0,-524,False
+u-current-task-control-20261010,summary.json,19,39,0,0,-524,False
+u-current-task-control-20261010,core-test-run/summary.json,0,20,0,20,0,True
+u-current-task-control-20261010,core-test-run/summary.json,1,21,0,21,0,True
+u-current-task-control-20261010,core-test-run/summary.json,5,25,0,25,0,True
+u-current-task-control-20261010,core-test-run/summary.json,10,30,0,30,0,True
+u-current-task-control-20261010,core-test-run/summary.json,19,39,0,39,0,True

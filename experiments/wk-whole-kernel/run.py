@@ -656,6 +656,7 @@ def classify(text):
         return 'unresolved_symbol'
     if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
     for pattern, category in [
+        (r'\bR\d+ !read_ok\b', 'register_initialization'),
         ('invalid mem access|pointer arithmetic.*prohibited|bitwise operator.*pointer prohibited', 'pointer_provenance'), ('invalid access to|access beyond', 'memory_bounds'),
         ('unbounded|min value is negative|max value is outside|out of bounds', 'offset_bounds'),
         ('infinite loop|back-edge|loop is not bounded', 'loop_bound'),
@@ -691,7 +692,7 @@ def verifier_failure(text):
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
-        r"return value not void or scalar|invalid|cannot", re.I)
+        r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
     for line in lines[last_instruction_line + 1:]:
         if line.lstrip().startswith((';', 'libbpf: elf: skipping')): continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):

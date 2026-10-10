@@ -1,0 +1,91 @@
+run,metric,value,scope,source
+u-copy-regression-20261010,scoped_original_admission_restored,1,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,differential_cases,512,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,differences,0,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,vcpus,4,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,null_cases,256,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,host_address_positive_cases,23,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,host_address_excluded_cases,34,Actual canonical copy_irq_alloc_info body; scoped control,results/u-copy-regression-20261010.tar.gz:summary.json
+u-copy-regression-20261010,canonical/baseline.o.verifier.log.admitted,False,Independent named original global,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,canonical/baseline.o.verifier.log.processed,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,Stock limit 1000000; exact verifier message,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,canonical/fixed.o.verifier.log.admitted,True,Independent named original global,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,canonical/fixed.o.verifier.log.processed,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,Stock limit 1000000; exact verifier message,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,canonical/execution.o.verifier.log.admitted,True,Independent named original global,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,canonical/execution.o.verifier.log.processed,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,Stock limit 1000000; exact verifier message,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,bpf/baseline.o.verifier.log.admitted,False,Independent named original global,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,bpf/baseline.o.verifier.log.processed,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,Stock limit 1000000; exact verifier message,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,bpf/fixed.o.verifier.log.admitted,True,Independent named original global,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,bpf/fixed.o.verifier.log.processed,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,Stock limit 1000000; exact verifier message,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,bpf/execution.o.verifier.log.admitted,True,Independent named original global,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-copy-regression-20261010,bpf/execution.o.verifier.log.processed,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0,Stock limit 1000000; exact verifier message,results/u-copy-regression-20261010.tar.gz:admission-audit.json
+u-packet-lifetimes-20261010,targeted_compile_restored,True,show_stat compilation only; original admission/execution unmeasured,results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-lifetimes-20261010,maximum_stack_offset,384,show_stat compilation only; original admission/execution unmeasured,results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-lifetimes-20261010,packet_sites,33,show_stat compilation only; original admission/execution unmeasured,results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-lifetimes-20261010,differential_cases,256,"Generic mixed-width scalar ABI with 24 sequential calls, conditional reuse and nested calls; not execution of canonical show_stat",results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-lifetimes-20261010,differences,0,"Generic mixed-width scalar ABI with 24 sequential calls, conditional reuse and nested calls; not execution of canonical show_stat",results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-lifetimes-20261010,distinct_results,256,"Generic mixed-width scalar ABI with 24 sequential calls, conditional reuse and nested calls; not execution of canonical show_stat",results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-lifetimes-20261010,vcpus,4,"Generic mixed-width scalar ABI with 24 sequential calls, conditional reuse and nested calls; not execution of canonical show_stat",results/u-packet-lifetimes-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,event_trace_init_fields.baseline_rc,1,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,event_trace_init_fields.fixed_rc,0,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,event_trace_init_fields.packet_calls,11,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,event_trace_init_fields.source_function_bytes,1768,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,event_trace_init_fields.bpf_instruction_slots,221,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,event_trace_init_fields.maximum_direct_stack_offset,80,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,perf_event_ksymbol.baseline_rc,1,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-core-replay-20261010,perf_event_ksymbol.fixed_rc,1,Compilation only; original admission/execution unmeasured,results/u-packet-core-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,wk_id,9523,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,baseline_codegen_rc,1,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,fixed_codegen_rc,1,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,module_packet_sites,15,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,module_packed_functions,9,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,compilation_gain,0,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-packet-state-replay-20261010,source_body_execution,False,Compilation-only negative; no original execution or admission gain,results/u-packet-state-replay-20261010.tar.gz:summary.json
+u-frame-image-20261010,vcpus,4,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,transport_rc,0,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,admitted_scalar_controls,2,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,rejected_scalar_dereferences,2,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,executed_controls,2,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,processed_scalar_insns,5,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,verifier_limit,1000000,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,single_mov_found,True,Descriptor scalar observations only; no original source-PC differential,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,stop_one_cpu.compiled,True,Original core body compilation only; admission unmeasured,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,__kmalloc_cache_noprof.compiled,True,Original core body compilation only; admission unmeasured,results/u-frame-image-20261010.tar.gz:summary.json
+u-frame-image-20261010,__kmalloc_cache_node_noprof.compiled,True,Original core body compilation only; admission unmeasured,results/u-frame-image-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,callviews.checks,48,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,current_offset.checks,80,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,effects.checks,88,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,local_bits.checks,536,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,local_effects.checks,558,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,selection.checks,77,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,arguments.checks,49,Host diagnostic only; no KVM claim,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,units.seconds,17.594264268875122,Host build elapsed time only,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-percpu-retirement-20261010,bindings.seconds,11.764381408691406,Host build elapsed time only,results/u-percpu-retirement-20261010.tar.gz:summary.json
+u-typed-memory-20261010,native_cases,64,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,bpf_cases,64,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,differential_match,True,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,vcpus,4,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,synthetic_pointer_poison_admitted,True,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,candidate_safe_for_rollout,False,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,wk_gain,0,Unsafe diagnostic candidate; device_is_bound valid-object differential only,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.0,CASE file=chain-trusted.o rc=0 errno=0 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.1,CASE file=chain-untrusted.o rc=0 errno=0 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.2,CASE file=current-task.o rc=0 errno=0 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.3,CASE file=global-trusted.o rc=0 errno=0 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.4,CASE file=global-untrusted.o rc=0 errno=0 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.5,CASE file=list-write.o rc=-13 errno=13 fields=8,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.6,CASE file=percpu-write.o rc=0 errno=0 fields=1,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.7,CASE file=percpu-read.o rc=0 errno=0 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.8,CASE file=list-write-missing.o rc=-13 errno=13 fields=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.9,CALIBRATION mode=0 admitted=1 errno=0 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.10,CALIBRATION mode=1 admitted=0 errno=13 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.11,CALIBRATION mode=2 admitted=0 errno=13 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.12,CALIBRATION mode=3 admitted=1 errno=0 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.13,CALIBRATION current_task_slot admitted=0 errno=13 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.14,CALIBRATION scalar_slot=cpu_number write=0 admitted=1 errno=0 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.15,CALIBRATION scalar_slot=cpu_number write=1 admitted=0 errno=13 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.16,CALIBRATION scalar_slot=this_cpu_off write=0 admitted=1 errno=0 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-typed-memory-20261010,verdict.17,CALIBRATION scalar_slot=this_cpu_off write=1 admitted=0 errno=13 executed=0,Exact load-only control record; unsafe pointer poison never executed,results/u-typed-memory-20261010.tar.gz:summary.json
+u-current-task-control-20261010,admitted,True,Existing GS KOperation and actual inlined task_prio; no compiler binding,results/u-current-task-control-20261010.tar.gz:summary.json
+u-current-task-control-20261010,matches,False,Existing GS KOperation and actual inlined task_prio; no compiler binding,results/u-current-task-control-20261010.tar.gz:summary.json
+u-current-task-control-20261010,admitted,True,Existing GS KOperation and actual inlined task_prio; no compiler binding,results/u-current-task-control-20261010.tar.gz:core-test-run/summary.json
+u-current-task-control-20261010,matches,True,Existing GS KOperation and actual inlined task_prio; no compiler binding,results/u-current-task-control-20261010.tar.gz:core-test-run/summary.json

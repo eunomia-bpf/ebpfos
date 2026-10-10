@@ -854,6 +854,27 @@ processed 12 insns (limit 1000000)
         apply_verdict(row,dict(rc=0,global_functions=2),raw,'')
         self.assertTrue(row['admitted'])
 
+    def test_unreadable_register_is_a_terminal_diagnostic(self):
+        # Actual map_lsapic_id failure in frozen wk-20261010T001808Z.
+        # The optional BTF diagnostic did not stop the load; the EXIT did.
+        name = '__wk_btf_' + 'map_lsapic_id'.encode().hex()
+        raw = ("arg#0 reference type('UNKNOWN ') size cannot be determined: -22\n"
+               "0: (18) r1 = 0xffff8881005a1550\n"
+               f"Validating {name}() func#1...\n"
+               "16: (55) if r4 != 0x0 goto pc+1\n"
+               "17: (95) exit\nR0 !read_ok\n"
+               "processed 14 insns (limit 1000000)\n")
+        failure, pc = verifier_failure(raw)
+        self.assertEqual((failure, pc), ('R0 !read_ok', 17))
+        self.assertEqual(classify(failure), 'register_initialization')
+        checks = verdicts(raw, True, verifier_failure)
+        self.assertEqual(checks[-1]['message'], 'R0 !read_ok')
+        self.assertEqual(checks[-1]['verdict'], 'rejected')
+        self.assertNotIn('diagnostic_note', checks[-1])
+        # The same stock diagnostic can identify an uninitialized call input.
+        self.assertEqual(verifier_failure('8: (85) call pc+3\nR3 !read_ok\n'),
+                         ('R3 !read_ok', 8))
+
     def test_optional_btf_diagnostic_does_not_hide_terminal_failure(self):
         # Recorded rcu_segcblist_advance failure, WK run 20261007T223250Z,
         # kvm/2.tar.gz, 5955.verifier. Both earlier diagnostics were nonfatal.
