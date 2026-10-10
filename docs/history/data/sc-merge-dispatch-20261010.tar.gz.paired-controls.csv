@@ -1,0 +1,5 @@
+source,dispatch_lowered,fields,mode,nominal_authority_unchanged,overrun_refused,prototype_refused,raw_observer_refused,targets,unknown_input_refused
+baseline.log,False,2,baseline,True,True,False,False,3,True
+control.log,True,2,control,True,True,False,False,3,True
+observer.log,False,2,observer,True,True,False,True,3,True
+mismatch.log,False,2,mismatch,True,True,True,False,1,True

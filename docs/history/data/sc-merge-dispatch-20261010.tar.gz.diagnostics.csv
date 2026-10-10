@@ -1,0 +1,6 @@
+source,source_line,diagnostic
+control-first.log,2,"read-residences: /workspaces/repository/tools/componentizer/indirect_calls/test_read_residences.cpp:79: int main(int, char **): Assertion `directTargets==3' failed."
+control-build-first.log,1,/workspaces/repository/tools/componentizer/indirect_calls/test_read_residences.cpp:85:15: error: non-const lvalue reference to type 'llvm::MDNode *' cannot bind to a temporary of type 'llvm::MDNode *'
+control-build-first.log,7,1 error generated.
+build-final.log,5,/workspaces/repository/tools/componentizer/static_calls/../indirect_calls/../plan/asm_lifter.h:1705:41: warning: missing field 'address' initializer [-Wmissing-field-initializers]
+build-final.log,8,/workspaces/repository/tools/componentizer/static_calls/../indirect_calls/../plan/asm_lifter.h:2111:13: warning: unused function 'lift' [-Wunused-function]

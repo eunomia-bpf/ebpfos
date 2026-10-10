@@ -1,56 +1,13 @@
-# sc-merge-dispatch-20261010.tar.gz
+# Compatible callback alternatives compile to direct dispatch
 
-Recorded 2026-10-10 from `results/sc-merge-dispatch-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-merge-dispatch-20261010.tar.gz`. LLVM 18.1.3 C++ host controls compare the baseline at `6cc728b8` with dispatch across the compatible target union of every contributing callback field, using existing indirect-call fixtures and unchanged discovery. The archive retains baseline and new sources, paired reports, compiler suite output and BPF code-generation diagnostics. No canonical image batch or KVM run was performed.
 
-The existing committed document records experiment context and inputs:
+The [paired controls](sc-merge-dispatch-20261010.tar.gz.paired-controls.csv) show that the compatible merged load changes from unresolved to direct dispatch. Each contributing field retains its nominal type, producer bindings and publication relationship. A raw address observer on one contributing field blocks the shared dispatch; incompatible prototypes, unknown inputs and overrun inputs remain refused. The [named key data](sc-merge-dispatch-20261010.tar.gz.key-data.csv) resolves the earlier reader hold: the table already declares `control` as its first column, followed by explicit field/target, refusal and diagnostic headings.
 
-From [experiments/sc-static-calls/MERGE-DISPATCH-20261010.md](../../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md):
+The [completed checks](sc-merge-dispatch-20261010.tar.gz.checks.csv) retain the passing existing compiler suite and BPF object code-generation comparison, with direct calls and no CALLX. These are host diagnostics, not stock admission or execution. The [failed-attempt diagnostics](sc-merge-dispatch-20261010.tar.gz.diagnostics.csv) preserve the initial target-count assertion and subsequent LLVM metadata-iterator compile error before corrected controls completed. The [iterator lesson](../../lessons/named-metadata-iterator-yields-pointer-values.md) explains the pointer-value loop correction. Earlier preparation is recorded [separately](sc-merge-dispatch-20261010.md).
 
-> LLVM 18.1.3; the committed lowerer is compared against the new rule using
-> existing source controls, with unchanged discovery. The existing indirect-call
-> compiler suite passes; BPF code generation emits **366 instructions, zero
-> CALLX opcodes** for the existing compatible control module. This is a host
-> code-generation check, without stock admission or execution. No canonical image pass,
-> new closure fixture or KVM run. Acceptance awaits WK's next snapshot and a
-> differential execution; no admission gain is predicted here.
->
-> Key data. Raw:
-> `results/sc-merge-dispatch-20261010.tar.gz` (paired control reports, compiler
-> logs, source controls, baseline lowerer, commands and scoped checks).
+The producer [analysis and CSV](../../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) keep the actual firmware source ranking distinct from these fixture outcomes. Unknown real writers still leave canonical calls open. Current assessment: compatible source-field alternatives need one closed dispatch and publication obligations for every contributing field; storage equality alone does not close targets or grant authority. The [existing lesson](../../lessons/equal-storage-graphs-do-not-close-callback-merge.md) records those limits. No new admission, closure, differential execution or WK gain is established.
 
-Recorded command/input/tool observations:
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `sc-merge-dispatch-20261010/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-
-Observed results (source statements, including failed attempts):
-
-- `sc-merge-dispatch-20261010/compiler-controls/argument_taken_fixture-bindings.json`: callback_refusals[0].reason=callback_prototype_mismatch
-- `sc-merge-dispatch-20261010/control-build-first.log`: /workspaces/repository/tools/componentizer/indirect_calls/test_read_residences.cpp:85:15: error: non-const lvalue reference to type 'llvm::MDNode *' cannot bind to a temporary of type 'llvm::MDNode *'
-- `sc-merge-dispatch-20261010/paired-checks.json`: rows[0].newly_admitted=unmeasured
-- `sc-merge-dispatch-20261010/paired-checks.json`: rows[1].newly_admitted=unmeasured
-- `sc-merge-dispatch-20261010/paired-checks.json`: rows[2].newly_admitted=unmeasured
-- `sc-merge-dispatch-20261010/suite.log`: Read-only discovery; nominal fields; two/single target sets; null; open parameter and erased-store refusals: pass
-- `sc-merge-dispatch-20261010/suite.log`: Direct dispatch/singleton; both target closures; singleton preserves address observation; open writes refused: pass
-- `sc-merge-dispatch-20261010/mismatch.log`: {"dispatch_lowered":false,"fields":2,"mode":"mismatch","nominal_authority_unchanged":true,"overrun_refused":true,"prototype_refused":true,"raw_observer_refused":false,"targets":1,"unknown_input_refused":true}
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 298 regular files and read 116 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-merge-dispatch-20261010/key-data.csv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-merge-dispatch-20261010.tar.gz.001.csv](sc-merge-dispatch-20261010.tar.gz.001.csv), [sc-merge-dispatch-20261010.tar.gz.002.csv](sc-merge-dispatch-20261010.tar.gz.002.csv), [sc-merge-dispatch-20261010.tar.gz.003.csv](sc-merge-dispatch-20261010.tar.gz.003.csv), [sc-merge-dispatch-20261010.tar.gz.004.csv](sc-merge-dispatch-20261010.tar.gz.004.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

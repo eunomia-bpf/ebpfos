@@ -1,0 +1,2 @@
+source,compiler_suite,kvm,canonical_batch,baseline_revision,codegen
+checks.json,passed,not run,not run,6cc728b8291ecb2c36a00b38c06a08f01941a595,"{""callx_opcodes"": 0, ""direct_call_opcodes"": 37, ""executable_instructions"": 366, ""object"": ""merged-lowered.o"", ""scope"": ""existing compiler control, no stock admission or execution""}"
