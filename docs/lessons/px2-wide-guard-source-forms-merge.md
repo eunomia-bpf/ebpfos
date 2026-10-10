@@ -1,5 +1,14 @@
 # Separate wide-count tests and a decrement range test compiled identically
 
+Two equivalent source predicates did not create two different verifier
+problems: optimization erased their spelling difference. Studying the
+source notation without comparing emitted code would attribute unchanged
+stock results to a distinction the compiler had removed.
+
+## What happened
+
+On 2026-10-10, [commit `ae309899`](https://github.com/eunomia-bpf/ebpfos/commit/ae3098994c16876eb4ed31072b24b816043e04a0)
+published the following paired controls and execution extracts.
 The [PX2 wide guard-form prototype](../../experiments/proto/bpf-loop-wide-guard-form/README.md)
 compares two ordinary C predicates at bounds 31/32/33. Both capture
 `unsigned long records = data.records & 255` once. The first returns
@@ -57,6 +66,29 @@ count and commands; they do not prove every volatile store, fault,
 concurrent mutation or Linux behavior. Above-bound return behavior
 and cycles are unmeasured; native entries are each 289 bytes.
 
+## Root cause
+
+Both source predicates select exactly 1–bound under unsigned wraparound,
+and ordinary optimization produced the same guard, instructions and
+relocations. That equality is observed in all three unlinked pairs. Equal
+stock work follows in the recorded loads; no hidden distinct pruning
+mechanism is inferred. Equality before binding does not establish equal
+runtime map addresses or JIT bytes.
+
+## Options and trade-offs
+
+Keeping either source spelling preserves this fixture's values without a
+new compiler rule. Studying a different lowering needs a real emitted-code
+change and a sound source-equivalence argument, at additional compiler and
+stock-load effort. Preventing optimization merely to force distinct guards
+could enlarge code and proof work; it was not tested here. Reducing allowed
+Linux visits changes its behavior, while increasing stock budgets violates
+the design. A source spelling that produces identical objects supplies no
+measured performance benefit. These trade-offs fit
+[design P2–P4/P6/P9](../design.md).
+
+## Decision and rule location
+
 This answers a compiler fact about these exact forms and toolchain;
 it is not a generic lowering, WK gain or proof of a global admission
 threshold. A next control can study countdown progress while retaining
@@ -74,3 +106,17 @@ preserves all six verdicts and counters;
 [guard-code.csv](../../experiments/proto/bpf-loop-wide-guard-form/guard-code.csv)
 preserves the emitted guards and available verifier state lines.
 The separate post-run inspection script has a matching raw snapshot.
+
+## Notice it early
+
+Compare complete unlinked instruction bytes and relocation records before
+explaining a paired verifier delta. Keep stopped work separate from completed
+cost, missing detailed success traces separate from observed ranges, and
+source input-domain equivalence separate from untested out-of-range execution.
+
+## Related lessons
+
+- [Wide count and guard correspondence](px2-wide-count-keeps-guard-correspondence.md).
+- [Guarded temporary versus loop operand](px2-guarded-count-range-lost-before-loop.md).
+- [Branch count ranges and stock work](px2-branch-walk-count-range-budget.md).
+- [Zero-gain probes](zero-gain-probes.md).
