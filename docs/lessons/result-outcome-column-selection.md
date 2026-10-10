@@ -5,7 +5,9 @@ The data reader selected table counters using column-name patterns that covered
 did not guarantee that its admission and failure-stage columns reached the key
 extract.
 
-## Observed gap and repair
+## What happened
+
+On 2026-10-10 [4e81a6f5](https://github.com/eunomia-bpf/ebpfos/commit/4e81a6f5) restored outcome distributions in nine retained M2 table extracts. This lane did not repeat the archive extraction.
 
 The retained `results/m2-address-layout-round-20261007.tar.gz` contains a
 1,012-row `per-function.tsv` with `closure_compiled_admitted` and
@@ -21,7 +23,11 @@ retain these fields with the raw member name. These are historical cohort
 categories, not the configured-image closure headline or current WK admission.
 No compiler, verifier or guest was rerun.
 
-## Cause and trade-off
+## Root cause
+
+The categorical selector recognized some naming conventions but omitted admission and failure-stage columns. A syntactically usable header was mistaken for adequate outcome coverage. The missing distributions were present in the actual table and recoverable from retained raw.
+
+## Options and trade-offs
 
 A narrow selector keeps raw instruction traces out of small key-data CSVs,
 but can also discard semantically important named outcome columns. Keeping all
@@ -31,9 +37,19 @@ categorical counters; original raw stays retained for unresolved schemas or
 incomplete extraction. Aggregated distributions still do not preserve each
 function's verdict.
 
-## Implementation and early detection
+The selector change is host reporting work, with no altered Linux behavior, stock-verifier verdict or runtime performance. It fits [Design P9/Measurement](../design.md) by preserving measured categories while limiting committed data size. Retained unknown schemas and saved-cell-only recovery still need their explicit limits; extending column patterns cannot recover an already discarded per-function observation.
+
+## Decision and rule location
 
 The selection lives in [results-records.py](../../scripts/results-records.py).
 Compare named outcome columns against the extracted counters, and check that
 each outcome distribution totals the table's recorded row count. Publication
 and raw retention remain governed by [AGENTS.md](../../AGENTS.md#execution-evidence).
+
+## Notice it early
+
+Audit every semantic outcome column against the extracted distributions, including admission and failure stage, before raw cleanup. Sum each distribution to the source row count and retain blank categories. Keep historical cohort counts separate from the current whole-image denominator and named-body verdicts.
+
+## Related lessons
+
+[Headerless tables](headerless-result-tables.md), [register traces versus key data](verifier-register-traces-versus-key-data.md), [reader restart publication](reader-restart-unpublished-records.md), [historical measurement identity](measurement-identity-drift.md).

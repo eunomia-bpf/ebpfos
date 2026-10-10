@@ -623,6 +623,8 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Infrastructure
 
+- [A reader restart left record references ahead of their files](lessons/reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
+
 - [A private native call referenced an unavailable module thunk](lessons/private-kernel-call-module-thunk.md) — The generated private call failed module linking despite a usable address and matching compiler version.
 
 - [A reduced reproducer omitted the provenance relation machinery](lessons/minimal-fixture-omitted-provenance-relations.md) — A small fixture that reproduces a call shape may still omit the analysis inputs needed to run the real pass.
