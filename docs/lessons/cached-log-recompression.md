@@ -25,6 +25,8 @@ bytes. Six alternating host arms write the exact same complete tar and all
 takes 0.481–0.486 seconds versus 0.0335–0.0340 seconds; these are selected
 host clocks, not a whole-rerun speedup or new verdicts.
 
+The [October 10 deferred-member control/CSV](../history/wk-runs/wk-20261010T181917Z-deferred-members.md) retains a failed host comparator that hashed newly compressed load-object containers. Its two completed stage-cache arms have identical BPF ELF and all twelve stage logs, but all three object gzip headers record different timestamps. Independent readback confines each difference to bytes 4–7 and verifies full decoded equality; no compiler or KVM was repeated. Warm terminal restores also retain identical gzip bytes. Compare the representation actually claimed: regenerated containers can differ while their complete compiled payload stays unchanged. Raw: `results/wk-20261010T181917Z/deferred-members/fallback-*`, including the original assertion and its corrected saved-output audit.
+
 ## Root cause
 
 Inference: materializing the archive repeated compression already performed

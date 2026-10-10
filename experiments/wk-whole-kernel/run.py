@@ -441,7 +441,6 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
         if row['verification'] != 'pending': return
         folder = out/str(index); folder.mkdir(exist_ok=True)
         logs = run/'link'/str(index)
-        memberfile = folder/'members'; memberfile.write_text('\n'.join(sorted(members))+'\n')
         standalone = bool(row.get('closure_blocker'))
         if not standalone and len(members) == 1:
             # A closed leaf with no undefined ELF symbols already contains
@@ -474,6 +473,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes()))
             rc, text = 0, ''
         else:
+            # Only a missed image link consumes the selected source members.
+            # Direct units and terminal restores need no membership file.
+            memberfile = folder/'members'
+            memberfile.write_text('\n'.join(sorted(members))+'\n')
             rc, text = cached_command('link/source',
                 [build/'linker', '--input', prepared, '--members', memberfile,
                 '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz',
