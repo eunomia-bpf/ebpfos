@@ -72,6 +72,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [An unsuccessful search was mistaken for unavailable code](../lessons/search-absence-versus-artifact-absence.md) — Public-code conclusion corrected; original benchmark access remains open historically.
 - **06-30:** [The benchmark required a privileged global cache drop](../lessons/benchmark-global-cache-drop.md) — Privilege bypassed setup; cache conditions and subsequent failures stayed distinct.
 - **06-30:** [Two-rank workloads timed out even at minimal scale](../lessons/distributed-workload-progress-not-established.md) — Minimal two-rank progress remains unclosed; serial generator scope retained.
+- **06-30:** [The workload wrote through a read-only default mount](../lessons/default-read-only-workload-mount.md) — Source write mode and command repaired the smoke; no project kernel execution claim.
 - **07-01:** [A BTF forward declaration did not provide the needed kernel feature](../lessons/btf-forward-declaration-without-kernel-feature.md) — External memcg target unavailable on recorded kernel; not a current product dependency.
 - **07-01:** [The conformance harness expected a different FUSE mount source](../lessons/fuse-mount-source-name-mismatch.md) — Adapter reached tests; adapted filesystem conformance remained negative.
 - **07-01:** [A bare image name looked unavailable until its namespace was found](../lessons/image-tag-without-registry-namespace.md) — Correct namespace resolved public images; initial errors retained.
@@ -178,6 +179,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [The staged-object inventory omitted twenty TLS libraries](../lessons/staged-object-inventory-omitted-loader-dependencies.md) — All 47 payloads observed in three August 2 boots; production loader breadth remains outside the result.
 - **07-29:** [Runtime packaging did not preserve compiled absolute paths](../lessons/embedded-build-paths-in-runtime-bundle.md) — Repaired pinned bundle executed in three August 2 boots with temporary mounts cleaned.
 - **07-29:** [A paired toolchain start did not prove execution overlap](../lessons/concurrent-worker-overlap.md) — Paired-start scope retained; measured overlap was absent from that source result.
+- **07-29:** [Explanatory brackets were mistaken for literal log syntax](../lessons/explanatory-notation-as-log-syntax.md) — Parser contract corrected to the actual first-party record syntax.
 - **07-30:** [Delaying verification did not repair asynchronous vCPU pinning](../lessons/vcpu-affinity-control.md) — Replacement pinning/read-back observed; original QMP server-close cause remains open historically.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
 - **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.

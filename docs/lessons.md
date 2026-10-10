@@ -540,6 +540,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [Explanatory brackets were mistaken for literal log syntax](lessons/explanatory-notation-as-log-syntax.md) — A parser based on a prose example can reject real producer output when notation is mistaken for bytes.
+- [The workload wrote through a read-only default mount](lessons/default-read-only-workload-mount.md) — A workload adapter must use the source system’s write interface and mount mode.
 - [Passing application tests left a container behind](lessons/successful-tests-with-incomplete-cleanup.md) — A test suite’s application assertions can pass while its process or container cleanup is incomplete.
 - [Cached compiler bytes lost their executable mode](lessons/cached-output-lost-executable-mode.md) — Identical restored driver bytes were unusable until build-cache reuse restored executable permissions.
 - [A zero-byte cached output interrupted a whole-image replay](lessons/damaged-generated-cache-output.md) — Retained invalid bytes triggered producer recomputation; interrupted replay time remained explicitly incomplete.
