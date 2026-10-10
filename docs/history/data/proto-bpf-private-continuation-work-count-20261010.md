@@ -1,43 +1,15 @@
-# proto-bpf-private-continuation-work-count-20261010
+# More recurrence work obscures private-step argument rankings
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-work-count-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-work-count-20261010/`. LLVM 18.1.3/BPF v3 and a C++ libbpf harness run in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10, unchanged stock verifier/JIT/budgets, AMD EPYC 7R12. Clocksource identity was unobserved. [Admission](proto-bpf-private-continuation-work-count-20261010.admission.csv) preserves successful loads separately from residual errno; [maps](proto-bpf-private-continuation-work-count-20261010.maps.csv) retain shared map ID 3.
 
-The existing committed document records experiment context and inputs:
+Each retained group supplies pointer-first/last steps of sizes four/sixteen and an empty control. The same shuffled input walks 255 records forward; cohorts differ only in zero versus 112 recurrence iterations per record. Five arguments carry private cursor/index/sum state. Both workloads, group directions and window schedules run with alternating precedence and four warmups. Native code/data remain fixed; writes, attachment and final checks are outside timing. [Checks](proto-bpf-private-continuation-work-count-20261010.checks.csv) and sample pages retain successful final-state comparisons; intermediate effects are unobserved.
 
-From [experiments/proto/bpf-private-continuation-work-count/README.md](../../../experiments/proto/bpf-private-continuation-work-count/README.md):
+[Baselines](proto-bpf-private-continuation-work-count-20261010.baselines.csv) and sample pages retain separate perf cycles/TSC ticks and unmultiplexed windows. [Paired cycles](proto-bpf-private-continuation-work-count-20261010.paired-cycles.csv) show workload-dependent median signs; heavy size-sixteen comparisons all have middle halves spanning zero. [Paired work changes](proto-bpf-private-continuation-work-count-20261010.paired-work-change.csv) preserve actual within-trial contrasts, and [work costs](proto-bpf-private-continuation-work-count-20261010.work-cycles.csv) retain positive whole-path recurrence additions. Quartiles are descriptive, not confidence intervals. Workload and group precedence share trial parity, rotations correlate and execution history changes with work.
 
-> **Raw:** `results/proto-bpf-private-continuation-work-count-20261010/`.
-> This analysis covers the scoped KVM run and host build/code diagnostics; its
-> 28 adjacent CSVs total 964,668 bytes, including every timing window/control.
-> Compressed sources, logs, timing windows and code remain. Archived scratch
-> duplicates retire only after analysis/CSVs are pushed; compressed raw remains.
-> No whole-image batch, product/kernel change or canonical IR/BTF/image copy.
+[Function comparisons](proto-bpf-private-continuation-work-count-20261010.functions.csv) retain identical recurrence bodies alongside instance-dependent dispatch/placement. [Group changes](proto-bpf-private-continuation-work-count-20261010.paired-group-order-change.csv) span zero without proving independence. [Native gaps](proto-bpf-private-continuation-work-count-20261010.native-gap.csv) include entry, filter, map, private-state, syscall and controller costs; they establish no isolated iteration/call price or whole-kernel speed ratio.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: the [producer analysis](../../../experiments/proto/bpf-private-continuation-work-count/README.md) and [work-count lesson](../../lessons/px2-more-recurrence-work-obscures-step-argument-ranking.md) retain no universal argument-order winner. The run establishes no volatile history, fault/concurrency/IRQ/RCU safety, independent pointer/write authority or WK gain.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `proto-bpf-private-continuation-work-count-20261010/results.json.gz`: record.admitted=20
-- `proto-bpf-private-continuation-work-count-20261010/results.json.gz`: verification.load0-first4[0].total_states=3202
-- `proto-bpf-private-continuation-work-count-20261010/results.json.gz`: verification.load0-last4[0].total_states=3202
-- `proto-bpf-private-continuation-work-count-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-work-count-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-work-count-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=45.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 272 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-work-count-20261010.001.csv](proto-bpf-private-continuation-work-count-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
