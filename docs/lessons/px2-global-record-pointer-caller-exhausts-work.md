@@ -60,6 +60,12 @@ generic lowering was selected. Stock semantics and honest execution scope live
 in [AGENTS.md](../../AGENTS.md); compiled memory contracts live in
 [design](../design.md).
 
+## Real-caller recurrence, 2026-10-10
+
+[3d7d077cb](https://github.com/eunomia-bpf/ebpfos/commit/3d7d077cb) applies the already-pushed live integer-result BTF rule to real `fill_from_stack` and `arg_join_imprecise`. The [analysis and CSV](../../experiments/v-verifier/LIVE-RESULT-CALLERS-20261010.md) preserve identical executable sections and 492 load instructions. Canonical four-vCPU Linux #10 moves from a return-prototype rejection after 12,001 processed instructions to the unchanged 8,192-jump limit after 130,564. Neither caller independently admits or executes; the earlier callee's 4,096 differential pairs were not rerun. Raw: `results/v-live-result-callers-20261010.tar.gz`.
+
+This is the same attribution trap, with a different prerequisite: removing an ABI barrier reaches more caller checking without completing it. Identical executable bytes do not mean identical verifier inputs when BTF changes. Keeping the faithful result ABI exposes the real remaining work limit; replacing callees with fixtures would test another program, and raising budgets would violate [AGENTS.md](../../AGENTS.md). A further generic source-preserving representation needs its own admission and execution evidence. No code-size or performance benefit follows from this failure transition. The complete [162136 WK result](../history/wk-runs/wk-20261010T162136Z.md) also changes other artifacts, so its six net admissions cannot be credited to this zero-admission selection.
+
 ## Notice it early
 
 Identify the last checked function and actual terminal message before explaining
