@@ -54,4 +54,14 @@ Use a returned one-past pointer, a full global allocation with a differently sha
 
 ## Related lessons
 
+The [2026-10-10 private-writer check](../../experiments/sc-static-calls/PRIVATE-INDEX-PRECONDITIONS-20261010.md)
+finds the same prerequisite before a helper call: both callers load a native
+function-state pointer from an eight-entry array with recovered index range
+`[0, 4294967296)`. The pointer's identity is unresolved before the register
+subscript or helper's native parameter can constrain it. All 247 unknown
+write summaries remain unknown, and 11 data writes remain data. A separate
+non-NULL-select candidate changes no registration/clock effects and is
+withheld. This is C++ source evidence, not a source execution, new allocation
+proof or admission result; the report's CSV and compressed raw retain it.
+
 [callable storage derived pointers](callable-storage-derived-pointers.md), [nested table modular addresses](nested-table-modular-addresses.md), [indirect callx](indirect-callx.md).

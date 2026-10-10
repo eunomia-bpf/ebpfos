@@ -87,6 +87,11 @@ storage. Twenty-eight other focused summaries and all selected IR are
 unchanged; both leading target sets remain open. Admission and differential
 results await WK/KVM.
 
+[Largest unclassified writer](PRIVATE-INDEX-PRECONDITIONS-20261010.md): 247
+writes remain unresolved because private actual inputs first load a pointer
+through an unbounded eight-entry array index. A non-NULL-select candidate
+changes none of 30 registration/clock summaries and is withheld.
+
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
 (`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).
