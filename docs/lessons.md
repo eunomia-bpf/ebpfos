@@ -194,6 +194,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A remaining process-group member did not establish a live Spindle process](lessons/process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
 - [A fresh ext4 filesystem was not an empty directory](lessons/ext4-lost-found-cleanup.md) — The cleanup predicate rejected mkfs’s expected lost+found after all workload files were removed.
 - [Unmount success was rejected by the wrong mountpoint exit code](lessons/mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
+- [A clean Git status produced an empty report file](lessons/clean-status-empty-file.md) — The report required content where file existence was the valid condition.
+- [Parsing the guest Makefile eagerly queried source Git](lessons/eager-make-guest-identity.md) — A deferred variable avoided identity lookup until the value was actually needed.
+- [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
 
 
 ## Process
