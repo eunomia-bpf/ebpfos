@@ -189,6 +189,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Verification model
 
+- [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [An untrusted task supplied its own authorization label](lessons/self-assigned-label-versus-trusted-authorization.md) — A policy cannot obtain a trusted authorization fact merely by accepting a label supplied by the task it is supposed to constrain.
 - [A complexity concern became an untested verifier impossibility claim](lessons/unexecuted-verifier-impossibility-claim.md) — Knowing that the stock BPF verifier has limits does not establish that a whole class of OS operations is impossible.
 - [A shared-kernel pathname view was considered a tenant boundary](lessons/shared-kernel-view-versus-tenant-isolation.md) — Giving a task a different pathname view does not isolate its kernel or mediate every way it can obtain an existing object.
@@ -636,6 +637,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Infrastructure
 
+- [A cgroup-wide clear coupled supposedly independent registry tests](lessons/clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
 - [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Capturing the enclosing compiler tree repaired relative includes that mixed archived and live definitions.
 - [A rejected load retained its logs but lost the producer object](lessons/failed-producer-object-retention.md) — Failure-path retention now preserves actual producer inputs while the earlier missing object remains unavailable.
 - [Git-quoted filenames omitted whole historical documents](lessons/git-quoted-paths-omitted-unicode-documents.md) — Git’s quoted path display hid eight Chinese-named reviews until literal filename coverage was checked.
