@@ -1202,7 +1202,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [New result fields broke formatting and literal-order consumers](lessons/generated-result-format.md) — Format arity and literal field adjacency repaired; generation-only tests did not execute reporting, and a report repair supplies no new admission.
 - [Simultaneous source and target maps exhausted the guest](lessons/migration-peak-residency.md) — A replacement’s peak memory includes the live source, privately prepared targets and temporary conversion state.
 - [A two-digit writer label violated the workload’s fixed record format](lessons/fixed-width-workload-records.md) — A failing correctness oracle can originate in invalid new fixture data before the new mechanism is exercised.
-- [Image-wide roles were checked against a different request’s bound](lessons/resource-bound-scope.md) — A size limit applies to the object it protects.
+- [Image-wide roles were checked against a different request’s bound](lessons/resource-bound-scope.md) — Closure membership and package capacity differed; an invalid-ID fixture did not isolate overflow, and manifest agreement did not establish admission.
 - [A file mapping did not freeze the ELF bytes being validated](lessons/loader-input-snapshot.md) — MAP_PRIVATE is not an immutable read snapshot of a concurrently changeable file.
 - [Delaying verification did not repair asynchronous vCPU pinning](lessons/vcpu-affinity-control.md) — A delay cannot by itself repair a failed asynchronous pinning path.
 - [Generated dependency files retained the old workspace path](lessons/dependency-files-old-workspace.md) — A relocatable source checkout can reuse nonrelocatable generated dependency files.
