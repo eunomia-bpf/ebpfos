@@ -18,7 +18,7 @@ A larger ready-subset control restored 8,604 frozen `035509` loads with six work
 
 ## Root cause
 
-Source-graph walks also remained expensive on preparation-cache hits. In active `035509`, 24 recursive groups include 1,602 functions, with 1,501 in the largest group. Sharing their immutable transitive closures preserved the complete member, unavailable-dependency and indirect-call results for all 21,322 roots. The host control measured compiled-root walks at 126.157 seconds before reuse and 2.649 seconds with reuse, including construction; it made no compiler/KVM calls. The independent root/count/timing audit and 92 passing host tests are retained under `results/wk-20261010T035509Z/graph-reuse/`, cited in [analysis and CSV](../history/wk-runs/wk-20261010T035509Z-graph-reuse.md). This removes a measured host preparation cost; it does not establish a changed-rule total or new admissions.
+The separate [recursive source-walk lesson](repeated-recursive-source-closure-walks.md) owns the 2026-10-10 `7f9546e6` preparation cost left after cache hits. Its exact per-root equality control and scoped timing reduce graph work without changing compilation/verdict keys or granting new admission credit. Graph reuse and evidence-cache validity protect different results.
 
 The separate missed build trigger is recorded in [compiler watcher input omission](compiler-watcher-input-omission.md); a correctly keyed cache alone cannot observe a source the watcher omits.
 

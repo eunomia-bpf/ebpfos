@@ -29,3 +29,7 @@ The fixture verified a real native tag before recovery. [Design Types and layout
 ## Notice it early
 
 Inspect BTF kinds and references from the actual fixture compiler. Pair correct and ignored placement and require the intended metadata before asserting recovery coverage. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
+
+## Related lessons
+
+[Observed code-value arguments](observed-code-value-argument-abi.md), [unused pointer checks](unused-pointer-prototype-checks.md), [LLVM annotation operands](llvm-debug-annotation-operand-shape.md), [pointer-tag versions](btf-pointer-tag-versions.md).

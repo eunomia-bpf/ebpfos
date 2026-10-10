@@ -8,15 +8,7 @@ On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) 
 
 ## Root cause
 
-The 2026-10-10 stored-callback control exposes the same distinction for an
-observed value: `FUNC_PROTO` is not sized readable data. Keeping the logical
-function type while transporting its bits in the existing scalar tail admits
-`dl_server_init` and `tasklet_setup` independently on canonical stock KVM;
-`open_softirq` advances to its separate unbounded-index failure. Stores and
-equality remain, and no indirect target set closes. The representative control
-matches 4,096 separate native/eBPF pairs; WK's next full delta is pending.
-[Analysis/CSV](../../experiments/v-verifier/CODE-PROTOTYPES-20261010.md), raw
-`results/v-code-prototype-20261010.tar.gz`.
+An observed callback value is a separate problem: its stores/equality need the actual code bits, so the unused-input zero-word rule cannot apply. The [stored-code argument lesson](observed-code-value-argument-abi.md) owns the 2026-10-10 `6cc328d2` transport rule and its focused admissions/differential evidence. Neither transport closes an invocation target set or supplies writable-object authority.
 
 Global argument validation sees the physical prototype before the body's absence of pointer uses can discharge its reference-size requirement. The previous arity condition and tag filter retained that unnecessary pointer interface. The [C++ pass and controls](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) distinguish unobserved inputs from observed pointers and retain the logical linking contract; this is not CPU-instance resolution or a general scalar-to-pointer conversion.
 
@@ -34,4 +26,4 @@ Compare source uses, physical global BTF and the exact failing argument, includi
 
 ## Related lessons
 
-[BPF call ABI](bpf-call-abi.md), [annotation operands](llvm-debug-annotation-operand-shape.md), [prepared-module IDs](px2-prepared-inventory.md), [logical versus physical results](physical-void-result-btf.md), [unused native metadata](unused-native-extern-metadata.md).
+[BPF call ABI](bpf-call-abi.md), [observed code arguments](observed-code-value-argument-abi.md), [annotation operands](llvm-debug-annotation-operand-shape.md), [prepared-module IDs](px2-prepared-inventory.md), [logical versus physical results](physical-void-result-btf.md), [unused native metadata](unused-native-extern-metadata.md).
