@@ -1,73 +1,13 @@
-# lk-indirect-import-20261005.tar.gz
+# Indirect component identities survive dispatch, with ordinary-oracle limits
 
-Recorded 2026-10-10 from `results/lk-indirect-import-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 53,248 bytes.
+Recorded from `results/lk-indirect-import-20261005.tar.gz`. Historical C++ linking and LLVM 18.1.3/BPF v3 dispatch retain resolved callback contracts across unused-declaration removal. Original scalar `a/b/c` functions differ in behavior; the mixed fixture cuts component `b`, leaves `a` local and uses a counted native route for `c`. A legacy export map redirects `b` to `a` in the old pass and produces wrong host values. The repaired pass keeps `b` pending with its checked contract. [Call contracts](lk-indirect-import-20261005.tar.gz.call-contracts.csv), [refusals](lk-indirect-import-20261005.tar.gz.refusals.csv) and [host scope](lk-indirect-import-20261005.tar.gz.host-scope.csv) preserve these distinctions, ABI/address/BTF negatives, unchanged caches/prototypes and separate member/provider controls.
 
-The existing committed analysis describes the experiment and its inputs:
+The [expected-return tables](lk-indirect-import-20261005.tar.gz.expected-returns.csv) are inputs, not result rows. The [historical writer](https://github.com/eunomia-bpf/ebpfos/blob/ae956720/tools/componentizer/component_link/test-indirect-imports.py) writes program name followed by expected unsigned return. Its [C guest consumer](https://github.com/eunomia-bpf/ebpfos/blob/ae956720/experiments/lk-component-linker/component-admit.c) compares stock test-run retval repeatedly across CPUs. `root` expects 142 because the late ordinary provider implements `b(x)=x+100` at input 42, deliberately different from the original source's multiply-by-three provider. The positional CSV remains alongside the resolved named supplement; every earlier schema limitation is resolved without changing values.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+[Guest scope](lk-indirect-import-20261005.tar.gz.guest-scope.csv) and [verdicts](lk-indirect-import-20261005.tar.gz.guest-verdicts.csv) separate canonical Linux 7.1.8 #24 Clang/LLD 18.1.3 from Linux 7.1.8-48cdc9785170 #108 GCC 13.3/GNU ld 2.42. Both use four-vCPU/3-GiB KVM and libbpf v1.8 with stock limits. Initial canonical attempts load the ordinary oracle but fail test invocation; the labelled retry reports -524. A later canonical admission-only run succeeds without execution. The separate NET-enabled image executes the identical ordinary oracle and compares the fixed scalar result across CPUs. A pending unresolved ELF instead fails libbpf open for missing extern BTF before stock verification.
 
-> **R/U/I/M3/S callback-contract handoff (2026-10-05):** C++ linking accepts
-> resolved component candidates in a mixed callback inventory. The new call
-> metadata `ebpfos.component.import.targets` contains `(symbol, contract)` nodes;
-> it survives `globaldce` removal of unused declarations. I dispatch restores
-> the pending typed declaration, marks the direct call `ebpfos.component.import`
-> and leaves its section empty. Legacy bound/export maps cannot change the
-> checked provider contract; runtime native-address selection, local members
-> and counted native alternatives remain. Old linker refuses; old I redirects
-> `b` to local `a` through its legacy map and produces six wrong results.
-> 24 host comparisons, six counted native calls and real pending-ELF open
-> refusal pass, along with ABI/address/BTF negatives and existing callback,
-> collection/SCC/provider controls. Cache bytes and emitted prototypes unchanged.
-> Canonical four-vCPU #24 admits **1 program / 4 fixture functions / global 4,
-> static 0 / copies 4 / duplication 1.0 / scope joins 0 / verification 218 us**;
-> syscall test-run fails **-524**, the `CONFIG_NET=n` stock stub. Identical ELF
-> on unchanged #108 `CONFIG_NET=y` passes **24 CPU 0–3 comparisons / 253 us**.
-> This late-provider object is an in-program oracle, not L1 binding. **Costs
-> unmeasured / linked composed 0 / BusyBox gain 0**; R's separate array result
-> stays **18/1,062**, while U's separate exact dd9 provider-static-copy round
-> is **17/1,009**. General non-sleepable L1 import emission and full linked
-> publication remain open. Raw `results/lk-indirect-import-20261005.tar.gz`,
-> includ [context excerpt ends]
+Current assessment: the [contemporary coordination report](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) and [contract-loss lesson](../../lessons/component-call-contract-loss.md) retain the real wrong-target defect. The guest oracle links providers as ordinary in-program subprograms after dispatch; it installs no L1 component import, supplies no native/eBPF concurrency, general callback closure or replacement evidence and measures no isolated call cost. Native coexistence routes from this experiment are retired by the current design. No linked BusyBox gain or current WK delta follows.
 
-Recorded command/input/tool observations:
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `lk-indirect-import-20261005/collection-controls/commands.log`: COMMAND clang -g -O1 -c /tmp/lk-collection-cbs1l6_r/image.c -o /tmp/lk-collection-cbs1l6_r/image.o
-- `lk-indirect-import-20261005/collection-controls/commands.log`: COMMAND pahole -J /tmp/lk-collection-cbs1l6_r/image.o
-- `lk-indirect-import-20261005/collection-controls/commands.log`: COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-collection-cbs1l6_r/image.o --out /tmp/lk-collection-cbs1l6_r/types.json
-
-Observed results (source statements, including failed attempts):
-
-- `lk-indirect-import-20261005/host-test.log`: libbpf: failed to find BTF for extern 'b' [9] section: -2
-- `lk-indirect-import-20261005/provider-controls/plan.json`: refused_bindings[0].reason=missing, ambiguous or mismatched BTF function type
-- `lk-indirect-import-20261005/plan-controls/private-copy-plan.json`: components[0].per_function_admitted=1
-- `lk-indirect-import-20261005/plan-controls/private-copy-plan.json`: summary.per_function_admitted=2
-- `lk-indirect-import-20261005.tar.gz:artifact-counts`: member_bytes=277491
-- `lk-indirect-import-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=12
-- `lk-indirect-import-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=1
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 112 regular files and read 75 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-indirect-import-20261005/execution-kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-indirect-import-20261005/kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-indirect-import-20261005/first-kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-indirect-import-20261005/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-indirect-import-20261005.tar.gz.001.csv](lk-indirect-import-20261005.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

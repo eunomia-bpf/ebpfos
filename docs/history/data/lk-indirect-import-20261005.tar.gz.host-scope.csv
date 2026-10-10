@@ -1,0 +1,5 @@
+fixture,host_comparisons,native_calls,before_wrong_results,cached_units_unchanged,btf_prototypes_unchanged,scope_joins,programs_loaded,admitted_functions,per_call_costs,linked_composed_count,source_members,objects,candidate_copies_per_entry,native_target_calls,host_counted_native_control_calls,kvm_admitted,kvm_running,per_call_cost_ns,linked_busybox_composed,source_caches_unchanged,counted_native_calls,caches_unchanged,composed_count,runtime_binding,error,errno
+main mixed import,24,6,6,True,True,0,0,0,,0,,,,,,,,,,,,,,,,
+local members,72,,,,,,,,,,3,3,1,0,6,,,,0,True,,,,,,
+provider collection,6,,,,,,0,0,,,,,,,,,,,,,12,True,0,not_run,,
+pending ELF open,,,,,,,,,,,,,,,,,,,,,,,,,-2,2

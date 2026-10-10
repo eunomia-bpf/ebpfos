@@ -1,0 +1,17 @@
+attempt,record,LK_COMPONENT_GUEST_EXIT,processed,limit,max_states_per_insn,total_states,peak_states,mark_read,program,error,errno,object,rc,object_programs,programs_loaded,admitted_functions,global,static,member_copies,verification_load_wall_ns,per_call_cost,composed_count,execution,comparisons,active,cpus
+first-kvm,LK_COMPONENT_HARNESS_FAIL,,,,,,,,,,,,,,,,,,,,,,,,,
+first-kvm,LK_COMPONENT_GUEST_EXIT=1,1,,,,,,,,,,,,,,,,,,,,,,,,
+first-kvm,verifier_work,,26,1000000,0,3,3,0,,,,,,,,,,,,,,,,,,
+kvm,LK_COMPONENT_TEST_ERROR,,,,,,,,root,-524,524,,,,,,,,,,,,,,,
+kvm,LK_COMPONENT_HARNESS_FAIL,,,,,,,,,,,,,,,,,,,,,,,,,
+kvm,LK_COMPONENT_GUEST_EXIT=1,1,,,,,,,,,,,,,,,,,,,,,,,,
+kvm,verifier_work,,26,1000000,0,3,3,0,,,,,,,,,,,,,,,,,,
+canonical-admission,LK_COMPONENT_RESULT,,,,,,,,,,,/object-0.o,0,1,1,4,4,0,4,6187875,unmeasured,0,not_run,0,,
+canonical-admission,LK_COMPONENT_TOTAL,,,,,,,,,,,,,,1,4,,,,,unmeasured,0,not_run,0,1,
+canonical-admission,LK_COMPONENT_GUEST_EXIT=0,0,,,,,,,,,,,,,,,,,,,,,,,,
+canonical-admission,verifier_work,,26,1000000,0,3,3,0,,,,,,,,,,,,,,,,,,
+execution-kvm,LK_COMPONENT_EXECUTION,,,,,,,,root,,,,,,,,,,,,,,,24,,4
+execution-kvm,LK_COMPONENT_RESULT,,,,,,,,,,,/object-0.o,0,1,1,4,4,0,4,1529360,unmeasured,0,fixture_test_run,24,,
+execution-kvm,LK_COMPONENT_TOTAL,,,,,,,,,,,,,,1,4,,,,,unmeasured,0,fixture_test_run,24,1,
+execution-kvm,LK_COMPONENT_GUEST_EXIT=0,0,,,,,,,,,,,,,,,,,,,,,,,,
+execution-kvm,verifier_work,,26,1000000,0,3,3,0,,,,,,,,,,,,,,,,,,

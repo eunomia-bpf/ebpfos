@@ -1,0 +1,34 @@
+source,record,caller,callee,kind
+provider-controls/native-dispatch.log,indirect_target,root,foo,native_import
+provider-controls/native-dispatch.log,indirect_target,root,outside,native_import
+provider-controls/calls.tsv,call graph,root,foo,component_entry_pending
+provider-controls/calls.tsv,call graph,root,?,indirect_or_machine
+before-dispatch.log,indirect_target,root,a,compiled_subprogram
+before-dispatch.log,indirect_target,root,a,component_export
+before-dispatch.log,indirect_target,root,c,native_import
+direct-controls/image-native-calls.tsv,call graph,root,foo,component_entry_pending
+direct-controls/image-native-calls.tsv,call graph,root,?,indirect_or_machine
+direct-controls/dispatch.log,indirect_target,root,outside,native_import
+member-controls/global-dispatch.log,indirect_target,root,a,compiled_subprogram
+member-controls/global-dispatch.log,indirect_target,root,b,compiled_subprogram
+member-controls/static-calls.tsv,call graph,root,?,indirect_or_machine
+member-controls/static-calls.tsv,call graph,root,a,compiled_indirect_candidate
+member-controls/static-calls.tsv,call graph,root,b,compiled_indirect_candidate
+member-controls/global-calls.tsv,call graph,root,?,indirect_or_machine
+member-controls/global-calls.tsv,call graph,root,a,compiled_indirect_candidate
+member-controls/global-calls.tsv,call graph,root,b,compiled_indirect_candidate
+member-controls/explicit-static-dispatch.log,indirect_target,root,a,compiled_subprogram
+member-controls/explicit-static-dispatch.log,indirect_target,root,b,compiled_subprogram
+member-controls/static-dispatch.log,indirect_target,root,a,compiled_subprogram
+member-controls/static-dispatch.log,indirect_target,root,b,compiled_subprogram
+member-controls/mixed-calls.tsv,call graph,root,?,indirect_or_machine
+member-controls/mixed-calls.tsv,call graph,root,a,compiled_indirect_candidate
+member-controls/explicit-static-calls.tsv,call graph,root,?,indirect_or_machine
+member-controls/explicit-static-calls.tsv,call graph,root,a,compiled_indirect_candidate
+member-controls/explicit-static-calls.tsv,call graph,root,b,compiled_indirect_candidate
+member-controls/mixed-dispatch.log,indirect_target,root,a,compiled_subprogram
+member-controls/mixed-dispatch.log,indirect_target,root,b,native_import
+calls.tsv,call graph,root,?,indirect_or_machine
+calls.tsv,call graph,root,a,compiled_indirect_candidate
+calls.tsv,call graph,root,b,component_indirect_entry_pending
+calls.tsv,call graph,root,c,component_indirect_entry_pending

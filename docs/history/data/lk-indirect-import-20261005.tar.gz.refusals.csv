@@ -1,0 +1,18 @@
+source,line,diagnostic
+controls.log,27,component import needs typed indirect entry lowering: b
+controls.log,301,component cut import ABI mismatch: b
+controls.log,304,component cut import address identity mismatch or unavailable: b
+controls.log,307,component import refused: b: loading image BTF function type mismatch or unavailable
+collection-controls/commands.log,39,actual linked import BTF function type mismatch: foo
+collection-controls/commands.log,47,linked collection missing component dependency: a-caller -> z-callee
+collection-controls/commands.log,50,unknown or duplicate linked component: a-caller
+collection-controls/commands.log,53,actual linked import refused: foo: loading image BTF function type mismatch or unavailable
+collection-controls/commands.log,56,actual linked import refused: foo: loading image BTF function type mismatch or unavailable
+collection-controls/commands.log,94,actual linked import interface type version mismatch: foo
+provider-controls/controls.log,23,component import refused: foo: ambiguous_export_owner
+provider-controls/controls.log,44,component import refused: foo: ambiguous_export_owner
+provider-controls/controls.log,48,"component import refused: foo: missing, ambiguous or mismatched BTF function type"
+provider-controls/controls.log,61,linked collection missing component dependency: caller -> provider
+before-refusal.log,1,component import needs typed indirect entry lowering: b
+member-controls/missing-address-refusal.log,1,component member address identity unavailable: b
+member-controls/stale-abi-refusal.log,1,component unit ABI mismatch: a

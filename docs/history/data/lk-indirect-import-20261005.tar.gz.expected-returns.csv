@@ -1,0 +1,5 @@
+source,program,expected_u32_return,meaning,schema_writer,schema_consumer
+execution-kvm/test-returns.tsv,root,142,input to stock test-run comparison; no guest outcome encoded,ae956720:tools/componentizer/component_link/test-indirect-imports.py,ae956720:experiments/lk-component-linker/component-admit.c
+kvm/test-returns.tsv,root,142,input to stock test-run comparison; no guest outcome encoded,ae956720:tools/componentizer/component_link/test-indirect-imports.py,ae956720:experiments/lk-component-linker/component-admit.c
+first-kvm/test-returns.tsv,root,142,input to stock test-run comparison; no guest outcome encoded,ae956720:tools/componentizer/component_link/test-indirect-imports.py,ae956720:experiments/lk-component-linker/component-admit.c
+test-returns.tsv,root,142,input to stock test-run comparison; no guest outcome encoded,ae956720:tools/componentizer/component_link/test-indirect-imports.py,ae956720:experiments/lk-component-linker/component-admit.c
