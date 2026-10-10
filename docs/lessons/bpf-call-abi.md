@@ -59,7 +59,8 @@ Include integer return-width mismatches in binding controls and inspect actual e
 
 ## Source order versus lowered packet order
 
-The 2026-10-10 SHA source diagnostic initially called the physical
+The 2026-10-10 [a265c896](https://github.com/eunomia-bpf/ebpfos/commit/a265c896)
+SHA source diagnostic initially called the physical
 `(state pointer, block count, scalar tail pointer)` prototype as if its second
 argument still held the logical input address. The real tail carries that
 address. Canonical KVM correctly rejected address 1/2 at the read helper:
@@ -70,6 +71,17 @@ ABI; final one/two-block controls admit and match 256 native results.
 raw `results/u-sha-source-control-20261010.tar.gz`: `setup-payloads/`,
 `canonical/` versus `stock-btf/`. This is harness correction, not a new ABI
 rule or independent global admission.
+
+The final controls execute the original canonical SHA source with a prepared
+read helper in separate native/BPF KVM runs: 128 one-block and 128 two-block
+cases compare all 32 state bytes and leave all 160 request bytes unchanged.
+Static caller contexts process 7,211/14,287 instructions at stock admission;
+the independently checked global still returns E2BIG after 1,000,001.
+Correct physical argument ordering costs fixture/compiler inspection and
+preserves Linux's values; accepting the wrong scalar order or replacing the
+source with expected outputs would not. These controls measure no latency,
+arbitrary block count or whole-image gain. [Original-source scope and actual
+objects](../../experiments/u-imports/sha-source-control-20261010.md).
 
 ## Related lessons
 

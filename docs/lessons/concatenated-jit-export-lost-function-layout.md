@@ -12,6 +12,17 @@ The [task record](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c
 
 ## Root cause
 
+The current 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)
+[private-subprogram control](../../experiments/proto/private-stack-subprogram-nmi/README.md)
+observes the same reporting distinction without reviving native placement:
+1,041/1,945 exported caller/callee bytes are concatenated, while actual JIT
+addresses include allocation gaps. A relative call decoded at the export's
+file offset cannot identify the live callee address. The retained metadata
+and [64-row extract](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv)
+report actual function addresses and allocation bases separately. Raw:
+`results/px3-private-stack-subprogram-nmi-20261010-03/`. These are observations
+of already stock-loaded programs, not permission to remap their bytes.
+
 The export conflated byte-stream order with virtual-address layout, dropping function information that the kernel query had already returned. Inference: a consumer reconstructing later function addresses as contiguous would get this actual two-function layout wrong; the record does not claim such a consumer executed the bad reconstruction or caused a crash. [Original and revised exporter](https://github.com/eunomia-bpf/ebpfos/commit/206f9faf212e1096b3c0f330eed51a8807a3f99d), [retained table](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/results/upstream-jit-busybox-compiler-20260908-function-layout-v53/upstream-jit-export.json).
 
 ## Options and trade-offs
@@ -25,3 +36,9 @@ The historical artifact reader now preserves the observed function layout and re
 ## Notice it early
 
 Keep file offsets, compiler-guest virtual addresses and eventual runtime mappings separate when interpreting JIT output. Use at least two functions whose observed allocations are not contiguous, and inspect the full table rather than only an entry address or total byte count. A decoded export is not an executed component. [Scattered-layout fixture](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/tests/target-upstream-jit-request/test_jit_artifact.py), [actual v53 scope](https://github.com/eunomia-bpf/ebpfos/blob/206f9faf212e1096b3c0f330eed51a8807a3f99d/results/upstream-jit-busybox-compiler-20260908-function-layout-v53/upstream-jit-export.json).
+
+## Related lessons
+
+[Private subprogram frames](private-stack-subprogram-nmi.md),
+[entry/helper text copies](px2-entry-helper-text-sharing.md),
+[JIT placement dependencies](jit-tailcall-dependency-closure.md).

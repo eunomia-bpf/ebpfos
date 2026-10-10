@@ -30,7 +30,8 @@ On 2026-10-10, replacing only the subprogram and instruction locations of an LLV
 
 ## SHA diagnostic compile-unit identity
 
-On 2026-10-10, generic LLVM `MapMetadata` used to internalize the SHA diagnostic
+On 2026-10-10, [a265c896](https://github.com/eunomia-bpf/ebpfos/commit/a265c896)'s
+generic LLVM `MapMetadata` used to internalize the SHA diagnostic
 cloned a `DICompileUnit` outside `llvm.dbg.cu`. `llc-18` reported
 `DICompileUnit not listed in llvm.dbg.cu` and discarded all debug/BTF even
 though the earlier `opt -passes=verify` invocation returned zero. Its two
@@ -43,6 +44,16 @@ emitted metadata and distinguish static execution from independent globals.
 [Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
 raw `results/u-sha-source-control-20261010.tar.gz`: `static-1-build-final.log`,
 `debug-scope-payloads/`, `stock-btf/`.
+
+The first input also lacked the direct call's debug location; later cloning
+the compile unit was a separate remaining metadata defect. The final static
+objects retain the typed source inventory and expose the actual encoded BTF
+name. Their one/two-block admissions and execution do not turn the two
+earlier metadata-free admissions into typed controls, or make the original
+global pass. Preserve the real compile-unit graph and emitted BTF rather
+than rely on an earlier IR verifier return code. This keeps source fidelity
+at metadata-repair effort without changing stock verification; no runtime
+speed was measured. [Complete attempts and final build](../../experiments/u-imports/sha-source-control-20261010.md).
 
 ## Related lessons
 
