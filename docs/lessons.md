@@ -204,12 +204,13 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 
 
-- [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md).
+- [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md) — Relocatable reporting labels retained wide native branches until local targets separated encoding from address reporting.
 
-- [Moving a futex queue did not move the sleeping call's pointer](lessons/px1-futex-key-saved-pointer.md).
+- [Moving a futex queue did not move the sleeping call's pointer](lessons/px1-futex-key-saved-pointer.md) — Requeue fixed the waking key while resumed code still read its original predicate address.
 
 ## Measurement
 
+- [Fixed instructions still had different scratch-access costs](lessons/px2-native-scratch-access-boundaries.md) — Unaligned boundary-crossing accesses changed native loop costs without changing code or its addresses.
 - [Coarse CPU ticks and pending releases mismeasured daemon work](lessons/daemon-resource-window.md) — A short resource window can miss a daemon’s CPU time in coarse process ticks, omit callbacks and exclude deferred releases.
 - [The analyzer required states the workload never forced readers to see](lessons/scheduled-state-coverage.md) — A finite history can be complete and correct yet miss the state classes needed by its experiment.
 - [A clean workload oracle coexisted with unresolved sanitizer races](lessons/sanitizer-window-versus-report-attribution.md) — A race detector’s sampling window and retained report completeness determine what can be attributed.
