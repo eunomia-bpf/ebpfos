@@ -3,6 +3,7 @@ import copy
 from contextlib import contextmanager
 from functools import wraps
 import gzip
+import importlib
 import json
 from pathlib import Path
 import sys
@@ -91,6 +92,16 @@ def pending(args, runner=None):
         else:
             import run as runner
     run=runner
+    if getattr(run, '__name__', None) == '__main__':
+        # This boundary follows the completed baseline, with no live workers.
+        # Adopt orchestration repairs without restarting that expensive run.
+        # Explicitly transfer CACHE; a bare second import loses its snapshot.
+        current = importlib.reload(importlib.import_module('run'))
+        current.CACHE = run.CACHE
+        try:
+            return pending(args, current)
+        finally:
+            run.CACHE = current.CACHE
     marker=run.ROOT/'.build/wk-whole-kernel/single-pass-benchmark.json'
     if args.limit or run.CACHE is None or not marker.exists():return
     baseline=run.CACHE.run

@@ -40,6 +40,13 @@ the workspace volume. Host scratch is rebuildable: if its backing disappears,
 compile/extraction records with missing outputs become cache misses. Complete
 raw stock verdict records retain their exact loaded-object keys and evidence.
 
+Terminal per-function compilation records reuse the actual object, typed unit,
+instruction count and original stage logs without restoring each intermediate
+stage or repeating symbol inspection. Keys include the input IR and reached
+pass/binary/settings prefix; an early failure can survive an unrelated later
+pass change. Missing/damaged outputs and transient failures fall back to the
+ordinary stage caches. This is offline experiment reuse, not a runtime cache.
+
 The queued single-pass replay records total elapsed time including reporting
 and audit in `results/wk-cache/single-pass-timing.json.gz`. Its phase times
 separate per-function compilation, load preparation, stock verdict reuse/KVM,

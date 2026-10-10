@@ -8,6 +8,10 @@ On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) 
 
 This was a Python orchestration control. It establishes neither KVM admission nor completed whole-image timing; this lane did not rerun it.
 
+The terminal compilation cache was added while the sole CLI still held its earlier `compile_all` function. The replay helper now reloads orchestration only after the baseline completes, explicitly transfers the live cache/snapshot to the fresh runner, and transfers its final cache state back even on failure. Frozen compiler artifacts and pass order remain the replay inputs. Host coverage is `test_completed_cli_hands_snapshot_to_fresh_runner_and_recovers_its_state`; actual baseline-to-replay handoff remains pending. [Analysis/CSV](../history/wk-runs/wk-20261010T035509Z-terminal-reuse.md) and `results/wk-20261010T035509Z/terminal-compile-reuse/tests.txt.gz` retain 90 passing tests.
+
+The first new fixture replaced global `importlib.import_module` before resolving a subsequent string patch target. `unittest.mock` itself uses that import resolver; the replacement redirected resolution to the fake runner and raised an AttributeError for `reload`. Patching attributes on the already captured importlib object avoided that test-framework dependency. `tests-first.txt.gz` retains the failed fixture, separately from the corrected passing diagnostic. No production import or guest failure was claimed.
+
 ## Root cause
 
 The running CLI and imported file had different module identities and therefore different global cache state.

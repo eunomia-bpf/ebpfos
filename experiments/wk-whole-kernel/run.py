@@ -291,8 +291,11 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     work = build/'source-units'; work.mkdir(exist_ok=True)
     names = {int(r['id']): r['function'] for r in inventory}
     extraction_key = None; source_units = {}
+    outcomes = None
     if CACHE is not None:
         from cache import key
+        from compile_results import CompileResults
+        outcomes = CompileResults(sys.modules[__name__], build)
         extraction_key = key(dict(kind='extraction', input=CACHE.file(prepared),
             reader=CACHE.file(build/'units'), inventory=inventory, limit=limit, context=CACHE.context))
         prior = CACHE.read(extraction_key)
@@ -305,15 +308,22 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             if CACHE is not None:
                 input_hash = CACHE.blob((work/f'{index}.bc').read_bytes())
                 with lock: source_units[str(index)] = input_hash
-            stage, text, obj = lower(build, work/f'{index}.bc', folder, logdir)
-            row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
-                       compiler_message=message(text), instructions=None, admitted=False, verification='pending',
-                       shared_state_external=True)
-            if input_hash: row['input_ir_hash'] = input_hash
-            if obj:
-                row['instructions'] = instruction_count(obj, names[index])
-                packed(run/'objects'/f'{index}.o.gz', obj.read_bytes())
-                packed(run/'units'/f'{index}.bc.gz', (folder/'types.bc').read_bytes())
+            row = outcomes.restore(input_hash,index,names[index],run) if outcomes is not None else None
+            if row is None:
+                stage, text, obj = lower(build, work/f'{index}.bc', folder, logdir)
+                row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
+                           compiler_message=message(text), instructions=None, admitted=False, verification='pending',
+                           shared_state_external=True)
+                if input_hash: row['input_ir_hash'] = input_hash
+                object_bytes = unit_bytes = None
+                if obj:
+                    row['instructions'] = instruction_count(obj, names[index])
+                    object_bytes = obj.read_bytes(); unit_bytes = (folder/'types.bc').read_bytes()
+                    packed(run/'objects'/f'{index}.o.gz', object_bytes)
+                    packed(run/'units'/f'{index}.bc.gz', unit_bytes)
+                if outcomes is not None:
+                    logs = {path.name:path.read_bytes() for path in logdir.glob('*.gz')}
+                    outcomes.save(row,object_bytes,unit_bytes,logs)
             with lock:
                 rows[index] = row
                 if len(rows) % 100 == 0: print(f'compiled attempts {len(rows)}/{len(inventory)}; emitted {sum(r["compiled"] for r in rows.values())}', flush=True)

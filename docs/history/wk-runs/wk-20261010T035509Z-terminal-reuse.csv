@@ -1,0 +1,19 @@
+scope,metric,value,unit,raw_source
+unchanged terminal restore,elapsed,168.25615526922047,seconds,result.json.gz
+unchanged terminal restore,restored_rows,21322,functions,result.json.gz
+unchanged terminal restore,compiled_originals,13875,functions,result.json.gz
+unchanged terminal restore,compiled_auxiliaries,226,functions,result.json.gz
+unchanged terminal restore,nonemitting_outcomes,7221,functions,result.json.gz
+unchanged terminal restore,compiler_invocations,0,calls,result.json.gz
+unchanged terminal restore,kvm_invocations,0,calls,result.json.gz
+unchanged terminal restore,extraction_reused,1,operations,result.json.gz
+unchanged terminal restore,function_result_reused,21322,operations,result.json.gz
+untimed import of existing outcomes,seed_seconds,119.67789195943624,seconds,seed.json.gz
+untimed import of existing outcomes,seeded_outcomes,21322,functions,seed.json.gz
+independent payload comparison after timing,rows,21322,records,payload-audit.json.gz
+independent payload comparison after timing,compiled_rows,14101,records,payload-audit.json.gz
+independent payload comparison after timing,matching_objects,14101,records,payload-audit.json.gz
+independent payload comparison after timing,matching_typed_units,14101,records,payload-audit.json.gz
+independent payload comparison after timing,elapsed_seconds,38.62300313357264,seconds,payload-audit.json.gz
+host regressions,tests_passed,90,tests,tests.txt.gz
+initial new test fixture,errors,1,errors,tests-first.txt.gz

@@ -341,6 +341,34 @@ class Caching(unittest.TestCase):
         self.assertTrue((measured/'single-pass-timing.json.gz').exists())
         self.assertFalse(marker.exists())
 
+    def test_completed_cli_hands_snapshot_to_fresh_runner_and_recovers_its_state(self):
+        from single_pass_benchmark import pending
+        baseline=self.root/'results/baseline';baseline.mkdir(parents=True)
+        measured=self.root/'results/replay';measured.mkdir()
+        (baseline/'identity.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+            compiler={'loop-counts.so':'old'},input={'linked-ir.bc':'ir'})).encode()))
+        (baseline/'STATUS.md.gz').write_bytes(gzip.compress(b'canonical counts\n'))
+        replacement=self.root/'replacement.so';replacement.write_bytes(b'changed rule')
+        marker=self.root/'.build/wk-whole-kernel/single-pass-benchmark.json'
+        marker.parent.mkdir(parents=True);marker.write_text(json.dumps(dict(plugin='loop-counts.so',replacement=str(replacement))))
+        original=SimpleNamespace(__name__='__main__',CACHE=SimpleNamespace(run=baseline))
+        fresh=SimpleNamespace(__name__='run',ROOT=self.root,CACHE=None,digest=run.digest,
+                              packed=run.packed,publish_status=lambda *_:None)
+        def replay(args):
+            self.assertIs(fresh.CACHE,original.CACHE)
+            fresh.CACHE=SimpleNamespace(run=measured)
+            (measured/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(operations={})).encode()))
+            (measured/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
+                delta={'compiled':0,'admitted':0,'closure_complete':0})).encode()))
+        fresh.run_once=replay
+        import single_pass_benchmark as benchmark
+        with patch.object(benchmark.importlib,'import_module',return_value=fresh), \
+             patch.object(benchmark.importlib,'reload',return_value=fresh):
+            pending(SimpleNamespace(limit=0),original)
+        self.assertIs(original.CACHE,fresh.CACHE)
+        self.assertEqual(original.CACHE.run,measured)
+        self.assertTrue((measured/'single-pass-timing.json.gz').exists())
+
     def test_timing_fits_existing_full_page_without_dropping_causes(self):
         from single_pass_benchmark import timed_status
         lines=['# Whole-image batch','', 'compiled / own-body admitted / closure-complete', '',

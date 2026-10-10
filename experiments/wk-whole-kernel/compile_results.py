@@ -1,0 +1,96 @@
+"""Reuse terminal offline compilation outcomes without restoring every stage."""
+import gzip
+import json
+from pathlib import Path
+import shutil
+
+from cache import InvalidBlob, key
+
+
+class CompileResults:
+    def __init__(self, runner, build):
+        self.runner, self.cache = runner, runner.CACHE
+        self.stages = runner.stages(build, None, None)
+        self.dependencies = {}
+
+        def binary(path):
+            path = Path(path)
+            identity = self.cache.file(path)
+            self.dependencies[path] = identity
+            return path.name, identity
+
+        settings = {}
+        for name, value in runner.environment().items():
+            if name.startswith(('EBPFOS_', 'P_X86_')):
+                settings[name] = binary(value)[1] if Path(value).is_file() else value
+        opt = binary(shutil.which('opt-18'))
+        pipeline = [dict(stage=stage, binary=opt,
+                         plugins=[binary(build/(name+'.so')) for name in plugins],
+                         passes=passes, environment=settings)
+                    for stage, plugins, passes in self.stages]
+        pipeline.append(dict(stage='codegen', binary=binary(shutil.which('llc-18')),
+                             argv=['-mtriple=bpf', '-mcpu=v3', '-filetype=obj']))
+        self.prefixes = [key(dict(pipeline=pipeline[:n], context=self.cache.context))
+                         for n in range(1, len(pipeline)+1)]
+
+    def identity(self, input_hash, prefix):
+        return key(dict(kind='function-compilation', input=input_hash, pipeline=prefix))
+
+    def restore(self, input_hash, index, function, result):
+        if any(self.cache.file(path) != identity for path, identity in self.dependencies.items()):
+            self.cache.count('function_result', False)
+            return None
+        # A failure uses only the passes reached before it. Changes to later
+        # passes cannot change that recorded failure; earlier changes miss.
+        for prefix in reversed(self.prefixes):
+            identity = self.identity(input_hash, prefix)
+            saved = self.cache.read(identity)
+            if saved is None:
+                continue
+            record, logs = saved
+            try:
+                outputs = {label: self.cache.read_blob(value)
+                           for label, value in record['outputs'].items()}
+            except (InvalidBlob, FileNotFoundError):
+                self.cache.count('function_result_invalid', False)
+                continue
+            row = dict(record['row'], id=index, function=function,
+                       compilation_cached=True, compilation_cache_key=identity,
+                       compilation_cache_origin=record['origin'])
+            for name, data in logs.items():
+                target = result/'compile'/str(index)/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            for label, folder, suffix in [('object', 'objects', '.o.gz'),
+                                          ('unit', 'units', '.bc.gz')]:
+                if label in outputs:
+                    self.runner.packed(result/folder/(str(index)+suffix), outputs[label])
+            self.cache.count('function_result', True)
+            return row
+        self.cache.count('function_result', False)
+        return None
+
+    def save(self, row, object_bytes, unit_bytes, logs):
+        terminal = 'codegen' if row['compiled'] else row['compiler_stage']
+        names = [stage for stage, _, _ in self.stages] + ['codegen']
+        if terminal not in names:
+            return False
+        count = names.index(terminal)+1
+        payload = {name+'.gz': logs[name+'.gz'] for name in names[:count]}
+        exits = [json.loads(gzip.decompress(payload[name+'.gz']).split(b'\n', 1)[0])['rc']
+                 for name in names[:count]]
+        if any(exits[:-1]) or exits[-1] in {-9, 124}:
+            return False
+        if bool(exits[-1] == 0) != bool(row['compiled']):
+            return False
+        # Do not publish a mixed result if a binary/settings file changed
+        # during compilation. The ordinary stage caches enforce this too.
+        if any(self.cache.file(path) != identity for path, identity in self.dependencies.items()):
+            return False
+        outputs = {}
+        if row['compiled']:
+            outputs = dict(object=self.cache.blob(object_bytes), unit=self.cache.blob(unit_bytes))
+        identity = self.identity(row['input_ir_hash'], self.prefixes[count-1])
+        self.cache.put(identity, dict(kind='function-compilation', row=row,
+                                     outputs=outputs, origin=str(self.cache.run)), payload)
+        return True
