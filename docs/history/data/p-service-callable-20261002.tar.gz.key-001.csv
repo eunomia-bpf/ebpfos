@@ -1,0 +1,182 @@
+member,line_in_preview,record,key,value
+p-service-callable-20261002/qemu-exit-code.txt,1,observation,text,1
+p-service-callable-20261002/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+p-service-callable-20261002/guest.log,794,observation,text,calling kernel function __init_waitqueue_head is not allowed
+p-service-callable-20261002/guest.log,796,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,812,observation,text,calling kernel function __wake_up is not allowed
+p-service-callable-20261002/guest.log,814,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,830,observation,text,calling kernel function __wake_up_locked_key is not allowed
+p-service-callable-20261002/guest.log,832,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,848,observation,text,calling kernel function __wake_up_sync_key is not allowed
+p-service-callable-20261002/guest.log,850,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,866,observation,text,calling kernel function consume_skb is not allowed
+p-service-callable-20261002/guest.log,868,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,884,observation,text,calling kernel function do_wait_intr_irq is not allowed
+p-service-callable-20261002/guest.log,886,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,902,observation,text,calling kernel function finish_wait is not allowed
+p-service-callable-20261002/guest.log,904,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,920,observation,text,calling kernel function init_wait_entry is not allowed
+p-service-callable-20261002/guest.log,922,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,938,observation,text,calling kernel function kill_fasync is not allowed
+p-service-callable-20261002/guest.log,940,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,956,observation,text,calling kernel function mutex_lock is not allowed
+p-service-callable-20261002/guest.log,958,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,974,observation,text,calling kernel function mutex_unlock is not allowed
+p-service-callable-20261002/guest.log,976,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,992,observation,text,calling kernel function netif_carrier_off is not allowed
+p-service-callable-20261002/guest.log,994,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1010,observation,text,calling kernel function netif_carrier_on is not allowed
+p-service-callable-20261002/guest.log,1012,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1028,observation,text,calling kernel function prepare_to_wait is not allowed
+p-service-callable-20261002/guest.log,1030,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1046,observation,text,calling kernel function prepare_to_wait_event is not allowed
+p-service-callable-20261002/guest.log,1048,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1064,observation,text,calling kernel function schedule is not allowed
+p-service-callable-20261002/guest.log,1066,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1082,observation,text,calling kernel function send_sig is not allowed
+p-service-callable-20261002/guest.log,1084,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1102,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-service-callable-20261002/guest.log,1108,observation,text,CALLABLE_SUMMARY attempted=17 missing=0 admitted=0 not_allowed=17 control_reached_args=1
+p-service-callable-20261002/guest.log,1108,field,attempted,17
+p-service-callable-20261002/guest.log,1108,field,missing,0
+p-service-callable-20261002/guest.log,1108,field,admitted,0
+p-service-callable-20261002/guest.log,1108,field,not_allowed,17
+p-service-callable-20261002/guest.log,1108,field,control_reached_args,1
+p-service-callable-20261002/id-compare.tsv,0,json,rows,18
+p-service-callable-20261002/id-compare.tsv,0,json,columns.length,6
+p-service-callable-20261002/id-compare.tsv,0,json,columns[0],column_1
+p-service-callable-20261002/id-compare.tsv,0,json,columns[1],column_2
+p-service-callable-20261002/id-compare.tsv,0,json,columns[2],column_3
+p-service-callable-20261002/id-compare.tsv,0,json,columns[3],column_4
+p-service-callable-20261002/id-compare.tsv,0,json,columns[4],column_5
+p-service-callable-20261002/id-compare.tsv,0,json,columns[5],column_6
+p-service-callable-20261002/id-compare.tsv,0,json,malformed_rows,0
+p-service-callable-20261002/id-compare.tsv,0,json,header_recognized,false
+p-service-callable-20261002/id-compare.tsv,0,json,outcomes.length,0
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows.length,18
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0][0],callee
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0][1],planner_btf_id
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0][2],guest_btf_id
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0][3],load
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0][4],errno
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[0][5],verifier
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1][0],__init_waitqueue_head
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1][1],56681
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1][2],51062
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[1][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2][0],__wake_up
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2][1],60632
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2][2],55013
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[2][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3][0],__wake_up_locked_key
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3][1],60635
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3][2],55016
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[3][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4][0],__wake_up_sync_key
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4][1],60641
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4][2],55022
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[4][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5][0],consume_skb
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5][1],71952
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5][2],66260
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[5][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6][0],do_wait_intr_irq
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6][1],75946
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6][2],70216
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[6][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7][0],finish_wait
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7][1],79558
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7][2],73792
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[7][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8][0],init_wait_entry
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8][1],83273
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8][2],77473
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[8][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9][0],kill_fasync
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9][1],86677
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9][2],80855
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[9][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10][0],mutex_lock
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10][1],90196
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10][2],84338
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[10][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11][0],mutex_unlock
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11][1],90202
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11][2],84344
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[11][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12][0],netif_carrier_off
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12][1],90948
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12][2],85070
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[12][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13][0],netif_carrier_on
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13][1],90949
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13][2],85071
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[13][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14][0],prepare_to_wait
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14][1],98183
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14][2],92254
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[14][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15][0],prepare_to_wait_event
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15][1],98184
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15][2],92255
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[15][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16][0],schedule
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16][1],102655
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16][2],96632
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[16][5],is_not_allowed
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17].length,6
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17][0],send_sig
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17][1],103929
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17][2],97906
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17][3],-1
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17][4],13
+p-service-callable-20261002/id-compare.tsv,0,json,small_rows[17][5],is_not_allowed
