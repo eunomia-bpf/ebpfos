@@ -25,3 +25,8 @@ Check usage output and required arguments before interpreting a nonzero exit. Re
 ## Related lessons
 
 [Runtime fixtures in snapshots](test-snapshot-runtime-fixtures.md), [missing check command](missing-check-command.md), [target triple before a pass](target-triple-before-specific-pass.md), [duplicate extracted state](separate-extractions-duplicate-state.md).
+
+
+## Helper argument mismatch before rebind
+
+The [typed-store assembly control](../history/data/p-typed-store-asm-20261010.md) retains an initial host TypeError because invoke did not accept the input keyword used by the caller. The [attempt extract](../history/data/p-typed-store-asm-20261010.orchestration-attempts.csv) preserves the traceback and corrected rebind; the invalid call did not start the affected compiler operation. Inspect the helper's accepted arguments, keep setup failure separate from the later KVM load, and do not change compiler or verifier semantics to repair invocation. This repeats the same orchestration-entry versus measured-operation distinction.
