@@ -1,0 +1,3 @@
+source,scope,observation
+first-extract-failure.txt.gz,failed documentation extraction; corrected producer output published,"First finish invocation: documentation validator passed, then CSV/check retention failed with FileNotFoundError on results/lessons-completion-and-private-review-20261010/review-checks.json.gz. A mechanical temporary-script rename retained the predecessor suffix. Corrected only the orchestration paths to completion-and-inputs; no product, Markdown/index generator or execution affected.
+"
