@@ -28,3 +28,5 @@ were 440–2070 ns; the clock notices and ordered but bounded observations
 establish no timing guarantee. The observer takes no page reference and
 changes no fields. This sequential control does not execute a BTF layout
 migration, occupied/failed resize, eBPF switch or code retirement.
+
+The [occupied-ring shrink control](../history/data/px1-pipe-ring-shrink-rejection-20261010a.md) and [cases](../history/data/px1-pipe-ring-shrink-rejection-20261010a.cases.csv) extend this boundary: two queued file-backed buffers prevent a one-slot shrink even when each carries one byte. The failed shrink retains ring/capacity/accounting, queued page/method/range state and separately cached anonymous pages; a two-slot shrink succeeds and preserves queued history/cache ownership. Wrapped indices and actual RCU grace are included. Tiny queued-byte counts cannot replace slot occupancy, and queue traversal still cannot enumerate the separate cache. No compiled switch, BTF migration or concurrent retirement was tested.

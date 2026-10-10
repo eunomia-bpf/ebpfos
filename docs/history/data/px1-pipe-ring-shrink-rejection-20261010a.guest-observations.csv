@@ -1,0 +1,5 @@
+source,line,observation
+console.log.gz,10,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+console.log.gz,406,PX1_CLIENT cases=48 rejected=24 successful=24 tiny_rejected=8 cache_reuses=48 received_bytes=426672 status=pass
+console.log.gz,407,[    7.188757] PX1_RESULT cases=48 calls=384 graces=48 ring_changes=24 status=pass
+console.log.gz,408,PX1_EXIT=0
