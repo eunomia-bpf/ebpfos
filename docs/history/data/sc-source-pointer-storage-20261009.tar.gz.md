@@ -16,4 +16,4 @@ Only selected key observations from large reports/artifacts are retained, rather
 
 ## Retention
 
-Raw is eligible for retirement once this analysis and every linked extract are pushed and indexed; no current tool consumer or unresolved extract-format hold was found.
+Raw was removed by another lane after this analysis and every linked extract were pushed at `2dc4c43eb`; the published retirement/index record is `69cc5e02d`. M2 found the raw already absent and did not delete it again. Historical paths identify saved inputs; no rerun is claimed.

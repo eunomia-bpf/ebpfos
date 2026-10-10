@@ -10,3 +10,6 @@ sc-source-pointer-storage-20261009.tar.audit.json,0,json,canonical_copied,false
 sc-source-pointer-storage-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
 sc-source-pointer-storage-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,330
 sc-source-pointer-storage-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1
+sc-source-pointer-storage-20261009.tar.audit.json,0,retention,raw_availability,removed by another lane after evidence publication; no M2 deletion
+sc-source-pointer-storage-20261009.tar.audit.json,0,retention,publication_before_removal,2dc4c43ebf3dbec2012277ba9aee90c273ece1e5
+sc-source-pointer-storage-20261009.tar.audit.json,0,retention,published_retirement_record,69cc5e02d0623ba10a0704b0f347f8c8fa8271d3

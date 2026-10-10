@@ -1328,7 +1328,7 @@ sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters.no observed caller ABI,15
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"sc-source-pointer-storage-20261009/guarded-assembly.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: __switch_to,1
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,failure_clusters.unsupported declared ABI,1
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions.length,120
@@ -1520,7 +1520,7 @@ sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].clo
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].decode_failure,
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].decoded_instructions,5
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].direction_flag_clear_on_entry,true
-sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"sc-source-pointer-storage-20261009/guarded-assembly.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].lifted,false
 sc-source-pointer-storage-20261009/guarded-assembly.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -7807,3 +7807,6 @@ sc-source-pointer-storage-20261009/indirect_calls-suite/argument_taken_fixture.j
 sc-source-pointer-storage-20261009/indirect_calls-suite/argument_taken_fixture.json,0,json,calls[2].value_flow.origins[1].value,public_relay:argument:0
 sc-source-pointer-storage-20261009/indirect_calls-suite/argument_taken_fixture.json,0,json,calls[2].value_flow.origins[2].argument,0
 sc-source-pointer-storage-20261009/indirect_calls-suite/argument_taken_fixture.json,0,json,calls[2].value_flow.origins[2].function,public_relay
+sc-source-pointer-storage-20261009.tar.gz,0,retention,raw_availability,removed by another lane after evidence publication; no M2 deletion
+sc-source-pointer-storage-20261009.tar.gz,0,retention,publication_before_removal,2dc4c43ebf3dbec2012277ba9aee90c273ece1e5
+sc-source-pointer-storage-20261009.tar.gz,0,retention,published_retirement_record,69cc5e02d0623ba10a0704b0f347f8c8fa8271d3
