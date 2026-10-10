@@ -25,7 +25,7 @@ Host type/effect controls explicitly decline stock admission claims. The CSV ret
 | `v-register-addresses-20261008/existing-passed/summary.json` | `typed_linker_refuses_tail_width_and_extension_mismatches` | True |
 
 
-[Key extract](v-register-addresses-20261008.tar.gz.key.csv): 4,710 rows, 502,916 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-register-addresses-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -33,5 +33,4 @@ Inspection streamed 1,428 regular members; 565 selected text observations. Image
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `3f21b98a`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

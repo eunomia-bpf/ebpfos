@@ -24,7 +24,7 @@ Private BTF named/reordered current-state/reverse prerequisite: 768 paired cases
 | `m2-renamed-migration-20261007/canonical-stock-verifier.log` | `diagnostic` | processed 2796 insns (limit 1000000) max_states_per_insn 4 total_states 42 peak_states 42 mark_read 0 |
 
 
-[Key extract](m2-renamed-migration-20261007.tar.gz.key.csv): 432 rows, 42,490 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-renamed-migration-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -32,5 +32,4 @@ Inspection streamed 60 regular members; 40 selected text observations. Images, I
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after this analysis and its CSV were pushed (commit `3f21b98a`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
