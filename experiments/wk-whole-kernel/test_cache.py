@@ -96,6 +96,44 @@ class Caching(unittest.TestCase):
                 for _ in range(2):self.cache.command(dict(kind='failed',rc=rc),[rc],self.root/'log.gz',{},invoke)
                 self.assertEqual(len(calls),expected)
 
+    def test_empty_cached_output_reexecutes_its_producer_and_repairs_blob(self):
+        output=self.root/'output';log=self.root/'log.gz';calls=[]
+        recipe=dict(kind='pass',input='actual source')
+        def invoke(*args):
+            calls.append(1);output.write_bytes(b'actual compiled unit')
+            log.write_bytes(gzip.compress(b'{"rc":0}\nactual compiler output'))
+            return 0,'actual compiler output'
+        self.cache.command(recipe,[],log,{'unit':output},invoke)
+        blob=self.cache.path('blobs',content(output.read_bytes()),'.gz');blob.write_bytes(b'')
+        output.unlink()
+        self.cache.command(recipe,[],log,{'unit':output},invoke)
+        self.assertEqual(calls,[1,1])
+        self.assertEqual(output.read_bytes(),b'actual compiled unit')
+        self.assertEqual(self.cache.read_blob(content(output.read_bytes())),output.read_bytes())
+        self.assertEqual(self.cache.counts['invalid_cached_output'],1)
+        evidence=self.root/'run/invalid-cache-outputs'/content(output.read_bytes())/'bytes.gz'
+        self.assertEqual(gzip.decompress(evidence.read_bytes()),b'')
+        self.cache.command(recipe,[],log,{'unit':output},invoke)
+        self.assertEqual(calls,[1,1])
+
+    def test_cached_executable_keeps_its_mode_including_legacy_clang_records(self):
+        output=self.root/'driver';log=self.root/'log.gz'
+        recipe=dict(kind='build/driver')
+        def invoke(*args):
+            output.write_text('#!/bin/sh\nprintf "cached driver\\n"\n');output.chmod(0o750)
+            log.write_bytes(gzip.compress(b'{"rc":0}\nhost build'))
+            return 0,'host build'
+        self.cache.command(recipe,[],log,{'binary':output},invoke)
+        output.unlink()
+        self.cache.command(recipe,[],log,{'binary':output},invoke)
+        self.assertEqual(output.stat().st_mode & 0o777,0o750)
+        self.assertEqual(run.subprocess.check_output([output]),b'cached driver\n')
+        record,payload=self.cache.read(key(recipe));record.pop('output_modes')
+        self.cache.put(key(recipe),record,payload);output.unlink()
+        self.cache.command(recipe,[],log,{'binary':output},invoke)
+        self.assertEqual(output.stat().st_mode & 0o777,0o755)
+        self.assertEqual(run.subprocess.check_output([output]),b'cached driver\n')
+
     def test_binding_reports_follow_preparation_and_cache_reuse(self):
         calls = []
         reports = {'static-bindings': b'{"bindings":[{"key":"source-key","complete":false}]}',

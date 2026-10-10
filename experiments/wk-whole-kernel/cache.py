@@ -29,6 +29,10 @@ def verdict_key(obj, image, btf, loader, protocol):
                     protocol=protocol))
 
 
+class InvalidBlob(ValueError):
+    pass
+
+
 class Cache:
     def __init__(self, root, run):
         self.root, self.run = Path(root), Path(run)
@@ -36,6 +40,7 @@ class Cache:
         self.lock = threading.RLock()
         self.files = {}
         self.used, self.blobs = set(), set()
+        self.invalid_blobs = set()
         self.counts = Counter()
         self.started = time.monotonic()
         self.lease = (self.root/'lease').open('a')
@@ -77,14 +82,30 @@ class Cache:
     def blob(self, data):
         identity = content(data)
         path = self.path('blobs', identity, '.gz')
-        if not path.exists():
+        if not path.exists() or identity in self.invalid_blobs:
             self.atomic(path, lambda p: p.write_bytes(gzip.compress(data, compresslevel=1, mtime=0)))
-        with self.lock: self.blobs.add(identity)
+        with self.lock:
+            self.blobs.add(identity)
+            self.invalid_blobs.discard(identity)
         return identity
 
     def read_blob(self, identity):
-        data = gzip.decompress(self.path('blobs', identity, '.gz').read_bytes())
-        if content(data) != identity: raise ValueError('cache blob content mismatch: '+identity)
+        compressed = self.path('blobs', identity, '.gz').read_bytes()
+        try:
+            data = gzip.decompress(compressed)
+            reason = 'content mismatch' if content(data) != identity else None
+        except (gzip.BadGzipFile, EOFError):
+            reason = 'invalid gzip'
+        if reason is not None:
+            # Preserve the observed bad output, then recompute its producer.
+            # Never substitute empty input or turn this into a compiler error.
+            folder = self.run/'invalid-cache-outputs'/identity
+            self.atomic(folder/'bytes.gz',lambda p:p.write_bytes(gzip.compress(compressed,mtime=0)))
+            detail=dict(identity=identity,reason=reason,compressed_bytes=len(compressed),
+                        compressed_sha256=content(compressed))
+            self.atomic(folder/'observation.json.gz',lambda p:p.write_bytes(gzip.compress(json.dumps(detail).encode(),mtime=0)))
+            with self.lock: self.invalid_blobs.add(identity)
+            raise InvalidBlob('cache blob '+reason+': '+identity)
         with self.lock: self.blobs.add(identity)
         return data
 
@@ -118,14 +139,22 @@ class Cache:
         name = recipe['kind']
         if saved:
             record, payload = saved
-            for label, path in outputs.items():
-                if label in record['outputs']:
-                    Path(path).parent.mkdir(parents=True, exist_ok=True)
-                    Path(path).write_bytes(self.read_blob(record['outputs'][label]))
-            Path(log).parent.mkdir(parents=True, exist_ok=True)
-            Path(log).write_bytes(payload['log.gz'])
-            self.count(name, True)
-            return record['rc'], gzip.decompress(payload['log.gz']).decode(errors='replace').split('\n', 1)[1]
+            try:
+                for label, path in outputs.items():
+                    if label in record['outputs']:
+                        Path(path).parent.mkdir(parents=True, exist_ok=True)
+                        Path(path).write_bytes(self.read_blob(record['outputs'][label]))
+                        mode = record.get('output_modes',{}).get(label)
+                        # Earlier Clang build records retained bytes only.
+                        if mode is None and name.startswith('build/'): mode = 0o755
+                        if mode is not None: Path(path).chmod(mode)
+            except (InvalidBlob,FileNotFoundError):
+                with self.lock: self.counts['invalid_cached_output'] += 1
+            else:
+                Path(log).parent.mkdir(parents=True, exist_ok=True)
+                Path(log).write_bytes(payload['log.gz'])
+                self.count(name, True)
+                return record['rc'], gzip.decompress(payload['log.gz']).decode(errors='replace').split('\n', 1)[1]
         self.count(name, False)
         rc, text = invoke(argv, log, env, timeout, input_bytes)
         # Resource failures are not deterministic compiler results.
@@ -133,6 +162,7 @@ class Cache:
             record = dict(rc=rc, outputs={}, origin=str(self.run), recipe=recipe)
             if not rc:
                 record['outputs'] = {label:self.blob(Path(path).read_bytes()) for label,path in outputs.items()}
+                record['output_modes'] = {label:Path(path).stat().st_mode & 0o777 for label,path in outputs.items()}
             self.put(identity, record, {'log.gz':Path(log).read_bytes()})
         return rc, text
 
