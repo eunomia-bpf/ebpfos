@@ -211,3 +211,6 @@ independent byte readback,,,audit_seconds,0.4848836911842227,,source host output
 host build failure,,,build-first.log.gz,1,,missing repository bpf/btf.h include paths; before timing
 host build failure,,,build-second.log.gz,1,,member materialize hid global helper; renamed to materializeBody before timing
 host readback failure,,,audit-first.log.gz,FileNotFoundError,,result.json appeared before payload compression finished; corrected readback rc 0
+published payload cleanup,,,results/wk-20261010T110731Z/lazy-unit-extraction/units,198,18226815,exists_after=False; initial analysis/extract pushed in 0cf6dff90
+published payload cleanup,,,.build/wk-whole-kernel/lazy-unit-extraction-110731,199,33944760,exists_after=False; initial analysis/extract pushed in 0cf6dff90
+published payload cleanup,,,retained_per_function_rows,64,,compressed table and tool retained; active prepared image untouched
