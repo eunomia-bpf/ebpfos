@@ -1,0 +1,37 @@
+source,scope,observation
+lk-compiled-cut-20261005/locking/codegen.log,"saved host diagnostic, not KVM","error: couldn't allocate output register for constraint '{@cce}' at line 2147891561
+error: couldn't allocate output register for constraint '{rsp}' at line 2149921783
+LLVM ERROR: Named registers not implemented for this target
+PLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace.
+Stack dump:
+0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/compiled-cut/locking/subprograms.bc -o /workspaces/repository/.build/lk-component-linker/compiled-cut/locking/linked.o
+1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/lk-component-linker/compiled-cut/locking/subprograms.bc'.
+2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@_raw_read_unlock'
+ #0 0x00007f4fdf4913bf llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda63bf)
+ #1 0x00007f4fdf48f4f9 llvm::sys::RunSignalHandlers() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda44f9)
+ #2 0x00007f4fdf491b00 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xda6b00)
+ #3 0x00007f4fde29b330 (/lib/x86_64-linux-gnu/libc.so.6+0x45330)
+ #4 0x00007f4fde2f4b2c pthread_kill (/lib/x86_64-linux-gnu/libc.so.6+0x9eb2c)
+ #5 0x00007f4fde29b27e raise (/lib/x86_64-linux-gnu/libc.so.6+0x4527e)
+ #6 0x00007f4fde27e8ff abort (/lib/x86_64-linux-gnu/libc.so.6+0x288ff)
+ #7 0x00007f4fdf3e90c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)
+ #8 0x00007f4fdf3e8efd (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfdefd)
+ #9 0x00007f4fdfd6f479 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1684479)
+#10 0x00007f4fdfd145a8 llvm::SelectionDAGISel::Select_WRITE_REGISTER(llvm::SDNode*) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16295a8)
+#11 0x00007f4fe1a49e48 (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x335ee48)
+#12 0x00007f4fdfd1111f llvm::SelectionDAGISel::DoInstructionSelection() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x162611f)
+#13 0x00007f4fdfd10790 llvm::SelectionDAGISel::CodeGenAndEmitDAG() (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1625790)
+#14 0x00007f4fdfd0f8de llvm::SelectionDAGISel::SelectAllBasicBlocks(llvm::Function const&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x16248de)
+#15 0x00007f4fdfd0d934 llvm::SelectionDAGISel::runOnMachineFunction(llvm::MachineFunction&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x1622934)
+#16 0x00007f4fdf86d6b9 llvm::MachineFunctionPass::runOnFunction(llvm::Function&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0x11826b9)
+#17 0x00007f4fdf5e2772 llvm::FPPassManager::runOnFunction(llvm::Function&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7772)
+#18 0x00007f4fdf5e82f4 llvm::FPPassManager::runOnModule(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xefd2f4)
+#19 0x00007f4fdf5e2e9f llvm::legacy::PassManagerImpl::run(llvm::Module&) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xef7e9f)
+#20 0x0000620faf85827f main (/usr/lib/llvm-18/bin/llc+0x1627f)
+#21 0x00007f4fde2801ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#22 0x00007f4fde28028b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#23 0x0000620faf852d95 _start (/usr/lib/llvm-18/bin/llc+0x10d95)
+"
+lk-compiled-cut-20261005/provider-controls/native-dispatch.log,"saved host diagnostic, not KVM","indirect_target	root	foo	native_import
+indirect_target	root	outside	native_import
+"

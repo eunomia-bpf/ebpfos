@@ -1,0 +1,13 @@
+source,source_line,record,program,symbol,linkage,comparisons,cpus,object,rc,object_programs,programs_loaded,admitted_functions,global,static,member_copies,verification_load_wall_ns,per_call_cost,composed_count,execution,active
+lk-compiled-cut-20261005/static-kvm/console.log,410,LK_COMPONENT_FUNCTION,first,first,1,,,,,,,,,,,,,,,
+lk-compiled-cut-20261005/static-kvm/console.log,411,LK_COMPONENT_FUNCTION,first,picked,0,,,,,,,,,,,,,,,
+lk-compiled-cut-20261005/static-kvm/console.log,412,LK_COMPONENT_EXECUTION,first,,,24,4,,,,,,,,,,,,,
+lk-compiled-cut-20261005/static-kvm/console.log,419,LK_COMPONENT_FUNCTION,second,second,1,,,,,,,,,,,,,,,
+lk-compiled-cut-20261005/static-kvm/console.log,420,LK_COMPONENT_FUNCTION,second,picked,0,,,,,,,,,,,,,,,
+lk-compiled-cut-20261005/static-kvm/console.log,421,LK_COMPONENT_EXECUTION,second,,,24,4,,,,,,,,,,,,,
+lk-compiled-cut-20261005/static-kvm/console.log,422,LK_COMPONENT_RESULT,,,,48,,/object-0.o,0,2,2,3,2,1,4,1544580,unmeasured,0,fixture_test_run,
+lk-compiled-cut-20261005/static-kvm/console.log,423,LK_COMPONENT_TOTAL,,,,48,,,,,2,3,,,,,unmeasured,0,fixture_test_run,2
+lk-compiled-cut-20261005/static-kvm/console.log,427,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,
+lk-compiled-cut-20261005/global-kvm/console.log,426,LK_COMPONENT_RESULT,,,,0,,/object-0.o,-13,2,0,0,0,0,0,2042390,unmeasured,0,not_run,
+lk-compiled-cut-20261005/global-kvm/console.log,427,LK_COMPONENT_TOTAL,,,,0,,,,,0,0,,,,,unmeasured,0,not_run,0
+lk-compiled-cut-20261005/global-kvm/console.log,429,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,

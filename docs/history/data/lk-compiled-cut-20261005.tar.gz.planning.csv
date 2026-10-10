@@ -1,0 +1,146 @@
+source,field,value
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,ambiguous_members.duplicate,"[""d"", ""e""]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,ambiguous_members.foo,"[""b"", ""private-copy""]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""b"", ""importer"": ""a"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""foo""}, {""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""c"", ""importer"": ""b"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""bar""}, {""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""b"", ""importer"": ""c"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""foo""}]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,components,"[{""all_members"": [""root"", ""member_only""], ""id"": ""a"", ""ownership"": ""fixture"", ""per_function_admitted"": 1, ""per_function_compiled"": 1, ""selected_cohort_members"": [""root""]}]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,dependency_order,"[{""components"": [""b"", ""c""], ""stubs_first"": true}, {""components"": [""a""], ""stubs_first"": false}, {""components"": [""d""], ""stubs_first"": false}, {""components"": [""e""], ""stubs_first"": false}, {""components"": [""private-copy""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,native_candidates,"[{""importer"": ""a"", ""kind"": ""native_candidate_requires_counted_U_binding"", ""symbol"": ""outside""}]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,refused_bindings,[]
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,replacement_importers.a,[]
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,replacement_importers.b,"[""a"", ""c""]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,replacement_importers.c,"[""b""]"
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,replacement_importers.d,[]
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,replacement_importers.e,[]
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,replacement_importers.private-copy,[]
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.ambiguous,2
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.cohort,4
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.per_function_admitted,2
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.per_function_compiled,3
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.selected_component_candidates,1
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.unassigned,1
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,summary.uniquely_assigned,1
+lk-compiled-cut-20261005/plan-controls/private-copy-plan.json,unassigned_members,"[""absent""]"
+lk-compiled-cut-20261005/provider-controls/plan.json,bindings,[]
+lk-compiled-cut-20261005/provider-controls/plan.json,components,[]
+lk-compiled-cut-20261005/provider-controls/plan.json,dependency_order,"[{""components"": [""alternative""], ""stubs_first"": false}, {""components"": [""caller""], ""stubs_first"": false}, {""components"": [""provider""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/provider-controls/plan.json,image_binding_check.accepted,0
+lk-compiled-cut-20261005/provider-controls/plan.json,image_binding_check.refused,0
+lk-compiled-cut-20261005/provider-controls/plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-compiled-cut-20261005/provider-controls/plan.json,native_candidates,"[{""importer"": ""caller"", ""kind"": ""native_candidate_requires_counted_U_binding"", ""symbol"": ""outside"", ""unavailable_manifest_exporters"": []}]"
+lk-compiled-cut-20261005/provider-controls/plan.json,provider_selection.components,"[""provider""]"
+lk-compiled-cut-20261005/provider-controls/plan.json,provider_selection.scope,"supplied availability; actual ELF contracts, stock admission and publication remain separate"
+lk-compiled-cut-20261005/provider-controls/plan.json,refused_bindings,"[{""importer"": ""caller"", ""reason"": ""missing, ambiguous or mismatched BTF function type"", ""symbol"": ""foo""}]"
+lk-compiled-cut-20261005/provider-controls/plan.json,replacement_importers.alternative,[]
+lk-compiled-cut-20261005/provider-controls/plan.json,replacement_importers.caller,[]
+lk-compiled-cut-20261005/provider-controls/plan.json,replacement_importers.provider,[]
+lk-compiled-cut-20261005/provider-controls/plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/provider-controls/plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.ambiguous,0
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.cohort,0
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.per_function_admitted,0
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.per_function_compiled,0
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.selected_component_candidates,0
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.unassigned,0
+lk-compiled-cut-20261005/provider-controls/plan.json,summary.uniquely_assigned,0
+lk-compiled-cut-20261005/provider-controls/plan.json,unassigned_members,[]
+lk-compiled-cut-20261005/cut-controls/derived.json,components,"[{""cut_selection"": ""admitted"", ""exports"": [{""btf"": [{""btf_id"": 3, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""type_versions"": {}}], ""symbol"": ""foo""}, {""btf"": [{""btf_id"": 5, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""type_versions"": {}}], ""symbol"": ""root""}], ""id"": ""cut:foo"", ""imports"": [{""btf"": [{""btf_id"": 4, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""type_versions"": {}}], ""symbol"": ""outside""}], ""member_functions"": [""foo"", ""root""], ""ownership"": ""unassigned_callgraph_diagnostic""}]"
+lk-compiled-cut-20261005/cut-controls/plan.json,bindings,[]
+lk-compiled-cut-20261005/cut-controls/plan.json,components,"[{""all_members"": [""foo"", ""root""], ""id"": ""cut:foo"", ""ownership"": ""unassigned_callgraph_diagnostic"", ""per_function_admitted"": 2, ""per_function_compiled"": 2, ""selected_cohort_members"": [""foo"", ""root""]}]"
+lk-compiled-cut-20261005/cut-controls/plan.json,dependency_order,"[{""components"": [""cut:foo""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/cut-controls/plan.json,image_binding_check.accepted,0
+lk-compiled-cut-20261005/cut-controls/plan.json,image_binding_check.refused,0
+lk-compiled-cut-20261005/cut-controls/plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-compiled-cut-20261005/cut-controls/plan.json,native_candidates,"[{""importer"": ""cut:foo"", ""kind"": ""native_candidate_requires_counted_U_binding"", ""symbol"": ""outside""}]"
+lk-compiled-cut-20261005/cut-controls/plan.json,refused_bindings,[]
+lk-compiled-cut-20261005/cut-controls/plan.json,replacement_importers.cut:foo,[]
+lk-compiled-cut-20261005/cut-controls/plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/cut-controls/plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.ambiguous,0
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.cohort,3
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.per_function_admitted,2
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.per_function_compiled,3
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.selected_component_candidates,1
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.unassigned,1
+lk-compiled-cut-20261005/cut-controls/plan.json,summary.uniquely_assigned,2
+lk-compiled-cut-20261005/cut-controls/plan.json,unassigned_members,"[""outside""]"
+lk-compiled-cut-20261005/compiled-control/derived.json,components,"[{""cut_selection"": ""compiled"", ""exports"": [{""btf"": [{""btf_id"": 11, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""ptr(void)\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""ptr(void)\""]]"", ""type_versions"": {}}], ""symbol"": ""first""}, {""btf"": [{""btf_id"": 9, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""[\\\""INT\\\"",\\\""unsigned int\\\"",4,\\\""(none)\\\"",0,32]\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""[\\\""INT\\\"",\\\""unsigned int\\\"",4,\\\""(none)\\\"",0,32]\""]]"", ""type_versions"": {}}], ""symbol"": ""picked""}, {""btf"": [{""btf_id"": 12, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""ptr(void)\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""ptr(void)\""]]"", ""type_versions"": {}}], ""symbol"": ""second""}], ""id"": ""cut:first"", ""imports"": [], ""member_functions"": [""first"", ""picked"", ""second""], ""ownership"": ""unassigned_callgraph_diagnostic""}]"
+lk-compiled-cut-20261005/compiled-control/plan.json,bindings,[]
+lk-compiled-cut-20261005/compiled-control/plan.json,components,"[{""all_members"": [""first"", ""picked"", ""second""], ""id"": ""cut:first"", ""ownership"": ""unassigned_callgraph_diagnostic"", ""per_function_admitted"": 0, ""per_function_compiled"": 3, ""selected_cohort_members"": [""first"", ""picked"", ""second""]}]"
+lk-compiled-cut-20261005/compiled-control/plan.json,dependency_order,"[{""components"": [""cut:first""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/compiled-control/plan.json,image_binding_check.accepted,0
+lk-compiled-cut-20261005/compiled-control/plan.json,image_binding_check.refused,0
+lk-compiled-cut-20261005/compiled-control/plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-compiled-cut-20261005/compiled-control/plan.json,native_candidates,[]
+lk-compiled-cut-20261005/compiled-control/plan.json,refused_bindings,[]
+lk-compiled-cut-20261005/compiled-control/plan.json,replacement_importers.cut:first,[]
+lk-compiled-cut-20261005/compiled-control/plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/compiled-control/plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.ambiguous,0
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.cohort,3
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.per_function_admitted,0
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.per_function_compiled,3
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.selected_component_candidates,1
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.unassigned,0
+lk-compiled-cut-20261005/compiled-control/plan.json,summary.uniquely_assigned,3
+lk-compiled-cut-20261005/compiled-control/plan.json,unassigned_members,[]
+lk-compiled-cut-20261005/retained-controls/derived.json,components,"[{""cut_selection"": ""admitted"", ""exports"": [{""btf"": [{""btf_id"": 9, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""type_versions"": {}}], ""symbol"": ""bar""}, {""btf"": [{""btf_id"": 11, ""canonical_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""ptr(void)\""]]"", ""prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""int\\\"",4,\\\""SIGNED\\\"",0,32]\"",[\""ptr(void)\""]]"", ""type_versions"": {}}], ""symbol"": ""root""}], ""id"": ""cut:bar"", ""imports"": [], ""member_functions"": [""bar"", ""root""], ""ownership"": ""unassigned_callgraph_diagnostic"", ""retained_local_functions"": [""local_one"", ""local_two""]}]"
+lk-compiled-cut-20261005/retained-controls/plan.json,bindings,[]
+lk-compiled-cut-20261005/retained-controls/plan.json,components,"[{""all_members"": [""bar"", ""root""], ""id"": ""cut:bar"", ""ownership"": ""unassigned_callgraph_diagnostic"", ""per_function_admitted"": 2, ""per_function_compiled"": 2, ""selected_cohort_members"": [""bar"", ""root""]}]"
+lk-compiled-cut-20261005/retained-controls/plan.json,dependency_order,"[{""components"": [""cut:bar""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/retained-controls/plan.json,image_binding_check.accepted,0
+lk-compiled-cut-20261005/retained-controls/plan.json,image_binding_check.refused,0
+lk-compiled-cut-20261005/retained-controls/plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-compiled-cut-20261005/retained-controls/plan.json,native_candidates,[]
+lk-compiled-cut-20261005/retained-controls/plan.json,refused_bindings,[]
+lk-compiled-cut-20261005/retained-controls/plan.json,replacement_importers.cut:bar,[]
+lk-compiled-cut-20261005/retained-controls/plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/retained-controls/plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.ambiguous,0
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.cohort,2
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.per_function_admitted,2
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.per_function_compiled,2
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.selected_component_candidates,1
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.unassigned,0
+lk-compiled-cut-20261005/retained-controls/plan.json,summary.uniquely_assigned,2
+lk-compiled-cut-20261005/retained-controls/plan.json,unassigned_members,[]
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\"",[\""[\\\""INT\\\"",\\\""long\\\"",8,\\\""SIGNED\\\"",0,64]\""]]"", ""exporter"": ""m3-bar"", ""importer"": ""cut:root"", ""interface_type_versions"": {}, ""shared_type_versions"": {}, ""symbol"": ""bar""}]"
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,components,"[{""all_members"": [""root""], ""id"": ""cut:root"", ""ownership"": ""unassigned_callgraph_diagnostic"", ""per_function_admitted"": 1, ""per_function_compiled"": 1, ""selected_cohort_members"": [""root""]}, {""all_members"": [""bar""], ""id"": ""m3-bar"", ""ownership"": null, ""per_function_admitted"": 1, ""per_function_compiled"": 1, ""selected_cohort_members"": [""bar""]}]"
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,dependency_order,"[{""components"": [""m3-bar""], ""stubs_first"": false}, {""components"": [""cut:root""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,image_binding_check.accepted,1
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,image_binding_check.refused,0
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,native_candidates,[]
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,refused_bindings,[]
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,replacement_importers.cut:root,[]
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,replacement_importers.m3-bar,"[""cut:root""]"
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.ambiguous,0
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.cohort,2
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.per_function_admitted,2
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.per_function_compiled,2
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.selected_component_candidates,2
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.unassigned,0
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,summary.uniquely_assigned,2
+lk-compiled-cut-20261005/retained-controls/assigned-plan.json,unassigned_members,[]
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,bindings,[]
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,components,"[{""all_members"": [""bar"", ""root""], ""id"": ""cut:bar"", ""ownership"": ""unassigned_callgraph_diagnostic"", ""per_function_admitted"": 2, ""per_function_compiled"": 2, ""selected_cohort_members"": [""bar"", ""root""]}]"
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,dependency_order,"[{""components"": [""cut:bar""], ""stubs_first"": false}]"
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,image_binding_check.accepted,0
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,image_binding_check.refused,0
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,native_candidates,[]
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,refused_bindings,[]
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,replacement_importers.cut:bar,[]
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,schema,ebpfos-component-link-plan-1
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,scope,static diagnostic
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.ambiguous,0
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.cohort,2
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.per_function_admitted,2
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.per_function_compiled,2
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.selected_component_candidates,1
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.unassigned,0
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,summary.uniquely_assigned,2
+lk-compiled-cut-20261005/retained-controls/provider-plan.json,unassigned_members,[]

@@ -1,0 +1,11 @@
+source,source_line,function,expected_test_retval,scope
+lk-compiled-cut-20261005/static-kvm/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/static-kvm/test-returns.tsv,2,second,11,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/context-controls/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/context-controls/test-returns.tsv,2,second,11,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/compiled-control/source-controls/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/compiled-control/source-controls/test-returns.tsv,2,second,11,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/compiled-control/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/compiled-control/test-returns.tsv,2,second,11,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/global-kvm/test-returns.tsv,1,first,5,"expected-return input, not observed execution"
+lk-compiled-cut-20261005/global-kvm/test-returns.tsv,2,second,11,"expected-return input, not observed execution"

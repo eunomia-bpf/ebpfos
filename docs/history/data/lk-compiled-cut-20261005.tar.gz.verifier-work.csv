@@ -1,0 +1,8 @@
+source,source_line,diagnostic
+lk-compiled-cut-20261005/static-kvm/console.log,405,verification time 94 usec
+lk-compiled-cut-20261005/static-kvm/console.log,407,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-compiled-cut-20261005/static-kvm/console.log,414,verification time 124 usec
+lk-compiled-cut-20261005/static-kvm/console.log,416,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-compiled-cut-20261005/global-kvm/console.log,417,"R2 unbounded memory access, make sure to bounds check any such access"
+lk-compiled-cut-20261005/global-kvm/console.log,418,verification time 139 usec
+lk-compiled-cut-20261005/global-kvm/console.log,420,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
