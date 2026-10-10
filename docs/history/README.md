@@ -46,3 +46,5 @@ Initial cleanup: 198 shortened reports (maximum 451 words), 74 archived director
 [Compressed preservation, reference and path-resolution audits](../../results/docs-cleanup-20261010.tar.gz) include source snapshots/hashes, move manifests, link checks and the orchestration scripts. The [relocation lesson](../lessons/archive-relocation.md) records the root-lookup trap.
 
 Follow-up: five additional planner trial directories (18 files) archived; V’s rule table condensed from 518 to 498 words with its full original retained. [Compressed preservation and reference checks](../../results/docs-cleanup-followup-20261010.tar.gz). No experiments reran.
+
+5 existing prototype lessons restored to the grouped lesson index; source files unchanged. [Index preservation and link checks](../../results/docs-cleanup-lesson-index-20261010.tar.gz).
