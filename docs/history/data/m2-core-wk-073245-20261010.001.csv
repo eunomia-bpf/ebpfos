@@ -306,3 +306,5 @@ m2-core-wk-073245-20261010:artifact-counts,0,json,member_bytes,1428833
 m2-core-wk-073245-20261010:artifact-counts,0,json,extensions..tsv,3
 m2-core-wk-073245-20261010:artifact-counts,0,json,extensions..json,1
 m2-core-wk-073245-20261010:artifact-counts,0,json,extensions..py,1
+m2-core-wk-073245-20261010,0,retention,expanded_directory_compressed_to,results/m2-core-wk-073245-20261010.tar.gz
+m2-core-wk-073245-20261010,0,retention,expanded_deleted_after_pushed_commit,8f4b93ec387fa53ee219e70f46f07c03f30c7569
