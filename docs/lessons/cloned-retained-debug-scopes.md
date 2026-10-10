@@ -58,3 +58,15 @@ speed was measured. [Complete attempts and final build](../../experiments/u-impo
 ## Related lessons
 
 [Immutable record predicates](immutable-record-sentinel-predicates.md), [debug fragments](debug-fragment-whole-variable.md), [physical result prototypes](physical-void-result-btf.md), [complete debug graphs](recursive-debug-graph-construction.md).
+
+## Fixed-field branch clones
+
+The 2026-10-10 typed-store diagnostic's `CloneBasicBlock` followed by general
+`RemapInstruction` cloned a subprogram/compile-unit graph while the new blocks
+remained in their original function. LLVM verification rejected foreign debug
+ownership. `RF_NoModuleLevelChanges` retains the original metadata graph when
+only local instruction operands change. The repair keeps BTF/source metadata;
+the real LRU writer admits and matches 64 native snapshots. A later independent
+NULL-destination counterexample stops model rollout. [Analysis/CSV](../../experiments/u-imports/typed-store-source-views-20261010.md);
+raw `results/u-modeled-store-20261010/field-source-prepare.log` and
+`field-source-retry.log`. No metadata deletion or verifier-budget change.

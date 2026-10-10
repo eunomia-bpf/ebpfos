@@ -3,7 +3,8 @@
 The [modeled-lifetime diagnostic](memory-model.md) admits original-storage
 `rcu_data.cpu` read/write controls (four/five processed instructions), not
 executed. Scalar slots remain read-only, current-task slot loads remain scalar,
-and the real LRU writer rejects union-derived untrusted pointers.
+and the typed-store follow-up admits an invalid NULL write destination
+(load only, never executed), despite executing the real LRU writer successfully.
 Per-CPU implementation remains held; no alternative representation is adopted.
 
 ## Rule and stock control, 2026-10-10

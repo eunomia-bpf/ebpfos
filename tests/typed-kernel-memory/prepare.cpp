@@ -18,6 +18,8 @@
 #include "../../tools/componentizer/debug_linkage.h"
 #include "../../tools/componentizer/plan/koperation_emitter.h"
 #include <fstream>
+#include "../typed-pointer-stores/typed_subobject_views.h"
+#include "../typed-pointer-stores/constant_field_indices.h"
 using namespace llvm;
 
 static void tag(Function &f, StringRef contract) {
@@ -45,6 +47,12 @@ int main(int argc,char **argv) {
   if(!m){e.print(argv[0],errs());return 2;}
   StringRef name=argv[2],mode=argv[3];auto *f=m->getFunction(name);
   if(!f || f->isDeclaration())return 2;
+  if(mode=="array-fields") {
+    unsigned lowered=constantFieldIndices(*f);outs()<<"CONSTANT_FIELD_BLOCKS "<<lowered<<'\n';
+    if(verifyModule(*m,&errs()))return 2;
+    std::error_code ec;raw_fd_ostream out(argv[4],ec,sys::fs::OF_None);
+    if(ec)return 2;WriteBitcodeToFile(*m,out);return 0;
+  }
   if(mode=="fields") {
     std::ofstream out(argv[4]);unsigned known=0,unknown=0;
     ebpfos::ImageTypes image(std::getenv("EBPFOS_TYPE_BTF"),m->getDataLayout());
@@ -114,6 +122,8 @@ int main(int argc,char **argv) {
     }
     outs()<<"SOURCE_WRITE_SET known="<<known<<" unknown="<<unknown<<'\n';return !out?2:0;
   }
+  SourceSubobjectViews subobjects{f,f->arg_size(),{}};
+  if(mode=="trusted-views") {subobjects=sourceSubobjectViews(*f);f=subobjects.function;}
   for(auto &fn:*m)if(!fn.isDeclaration()) {
     if(&fn!=f)fn.setLinkage(GlobalValue::InternalLinkage);
     fn.setVisibility(GlobalValue::DefaultVisibility);
@@ -205,6 +215,9 @@ int main(int argc,char **argv) {
         DILocation::get(c,1,1,sp),b.GetInsertBlock());
     SmallVector<Value *,4> args;
     for(auto &a:f->args()) {
+      if(a.getArgNo()>=subobjects.originalArguments) {
+        args.push_back(args[subobjects.origins[a.getArgNo()-subobjects.originalArguments]]);continue;
+      }
       if(a.getType()->isPointerTy()) {
         if(mode=="percpu") {args.push_back(ConstantPointerNull::get(ptr));continue;}
         unsigned offset=name=="device_is_bound"?0:name=="__bpf_lru_node_move_to_free"?32+8*a.getArgNo():8;
@@ -241,7 +254,7 @@ int main(int argc,char **argv) {
     if(f->getReturnType()->isVoidTy())b.CreateRet(b.getInt64(0));
     else if(f->getReturnType()->isPointerTy())b.CreateRet(b.CreatePtrToInt(call,u64));
     else b.CreateRet(b.CreateZExtOrTrunc(call,u64));
-    if(mode=="trusted" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global" || mode=="invalid-global")tag(*f,"arg:trusted");
+    if(mode=="trusted" || mode=="trusted-views" || mode=="current" || mode=="current-kop" || mode=="current-kop-inline" || mode=="walk-global" || mode=="invalid-global")tag(*f,"arg:trusted");
     else tag(*f,"arg:untrusted");
     f->setLinkage(GlobalValue::ExternalLinkage);f->addFnAttr(Attribute::NoInline);
     ebpfos::normalizeDebugLinkage(*f);

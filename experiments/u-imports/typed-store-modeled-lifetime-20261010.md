@@ -1,5 +1,7 @@
 # Typed stores — modeled lifetime boundary
 
+**Initial phase only.** The [follow-up](typed-store-source-views-20261010.md) admits and executes the real LRU writer, then finds an admitted NULL destination; rollout is stopped. This report retains its original 41 attempts.
+
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
 | Ordinary borrowed-object publication follows preserved Linux discipline; verifier-owned references and RCU scopes retain their checks | **0 WK gain; diagnostic only.** 41 KVM load verdicts: 14 admit, 27 reject; one configured-field prerequisite untested. Required wrong-value, authority, expired-reference/RCU and invalid-global-argument cases reject. | **64/64 loaded-pointer insertion topology/effect snapshots match**, separate four-vCPU native/candidate guests. **64/64 original `device_is_bound` outputs match.** Real LRU still rejects; no BPF LRU execution or model acceptance. |

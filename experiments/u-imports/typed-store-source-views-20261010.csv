@@ -1,0 +1,44 @@
+phase,case,verdict,processed,verifier_message,globals_validated,executed,raw_log
+subobject,node-list-subobject,admitted,7,processed 7 insns (limit 1000000),list_view#1,0,views-verifier.tar.gz:matrix-node-list-subobject.verifier
+subobject,invalid-task-subobject,rejected,2,Caller passes invalid args into func#1 ('list_view'),,0,views-verifier.tar.gz:matrix-invalid-task-subobject.verifier
+subobject,invalid-scalar-subobject,rejected,2,Caller passes invalid args into func#1 ('list_view'),,0,views-verifier.tar.gz:matrix-invalid-scalar-subobject.verifier
+source-view,node-list-subobject,admitted,7,processed 7 insns (limit 1000000),list_view#1,0,source-views-verifier.tar.gz:matrix-node-list-subobject.verifier
+source-view,invalid-task-subobject,rejected,2,Caller passes invalid args into func#1 ('list_view'),,0,source-views-verifier.tar.gz:matrix-invalid-task-subobject.verifier
+source-view,invalid-scalar-subobject,rejected,2,Caller passes invalid args into func#1 ('list_view'),,0,source-views-verifier.tar.gz:matrix-invalid-scalar-subobject.verifier
+source-view,list-view.o,rejected,19,"R1 is ptr_bpf_lru_list invalid variable offset: off=48, var_off=(0x0; 0x4)",__bpf_lru_node_move_to_free#1,0,source-views-verifier.tar.gz:list-view.o.verifier
+source-fields,node-list-subobject,admitted,7,processed 7 insns (limit 1000000),list_view#1,0,source-fields-verifier.tar.gz:matrix-node-list-subobject.verifier
+source-fields,invalid-task-subobject,rejected,2,Caller passes invalid args into func#1 ('list_view'),,0,source-fields-verifier.tar.gz:matrix-invalid-task-subobject.verifier
+source-fields,invalid-scalar-subobject,rejected,2,Caller passes invalid args into func#1 ('list_view'),,0,source-fields-verifier.tar.gz:matrix-invalid-scalar-subobject.verifier
+source-fields,list-live,admitted,7,processed 7 insns (limit 1000000),writer#1,0,source-fields-verifier.tar.gz:matrix-list-live.verifier
+source-fields,null,admitted,8,processed 8 insns (limit 1000000),writer#1,0,source-fields-verifier.tar.gz:matrix-null.verifier
+source-fields,scalar7,rejected,6,pointer store: stored value is not a BTF pointer,writer#1,0,source-fields-verifier.tar.gz:matrix-scalar7.verifier
+source-fields,immediate7,rejected,5,pointer store: immediate is not a nullable null pointer,writer#1,0,source-fields-verifier.tar.gz:matrix-immediate7.verifier
+source-fields,atomic-add7,rejected,6,pointer store: immediate is not a nullable null pointer,writer#1,0,source-fields-verifier.tar.gz:matrix-atomic-add7.verifier
+source-fields,incompatible,rejected,6,pointer store: incompatible BTF pointee,writer#1,0,source-fields-verifier.tar.gz:matrix-incompatible.verifier
+source-fields,missing,rejected,5,pointer store: field authority missing for func#1 type=37458 off=8 size=8,writer#1,0,source-fields-verifier.tar.gz:matrix-missing.verifier
+source-fields,other-global,rejected,5,pointer store: field authority missing for func#1 type=37458 off=8 size=8,writer#1,0,source-fields-verifier.tar.gz:matrix-other-global.verifier
+source-fields,invalid-global-arg,rejected,2,Caller passes invalid args into func#1 ('writer'),,0,source-fields-verifier.tar.gz:matrix-invalid-global-arg.verifier
+source-fields,partial-pointer,rejected,5,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4,writer#1,0,source-fields-verifier.tar.gz:matrix-partial-pointer.verifier
+source-fields,percpu-address,rejected,6,pointer store: incompatible address space,writer#1,0,source-fields-verifier.tar.gz:matrix-percpu-address.verifier
+source-fields,live-rcu-publication,admitted,9,processed 9 insns (limit 1000000),writer#1,0,source-fields-verifier.tar.gz:matrix-live-rcu-publication.verifier
+source-fields,expired-rcu,rejected,7,pointer store: stored value is untrusted or expired,writer#1,0,source-fields-verifier.tar.gz:matrix-expired-rcu.verifier
+source-fields,live-reference-publication,rejected,8,pointer store: acquired reference needs ownership transfer,writer#1,0,source-fields-verifier.tar.gz:matrix-live-reference-publication.verifier
+source-fields,expired-reference,rejected,10,pointer store: stored value is not a BTF pointer,writer#1,0,source-fields-verifier.tar.gz:matrix-expired-reference.verifier
+source-fields,null-nonnullable-group-leader,rejected,5,pointer store: NULL violates read-side nonnull field,writer#1,0,source-fields-verifier.tar.gz:matrix-null-nonnullable-group-leader.verifier
+source-fields,null-nonnullable-real-parent,rejected,5,pointer store: NULL violates read-side nonnull field,writer#1,0,source-fields-verifier.tar.gz:matrix-null-nonnullable-real-parent.verifier
+source-fields,null-nonnullable-cgroups,not tested,,prerequisite missing; no verifier verdict,,0,source-fields-verifier.tar.gz:matrix-null-nonnullable-cgroups.verifier
+source-fields,null-nonnullable-cpus-ptr,rejected,5,pointer store: NULL violates read-side nonnull field,writer#1,0,source-fields-verifier.tar.gz:matrix-null-nonnullable-cpus-ptr.verifier
+source-fields,immediate-null-nonnullable-group-leader,rejected,5,pointer store: immediate is not a nullable null pointer,writer#1,0,source-fields-verifier.tar.gz:matrix-immediate-null-nonnullable-group-leader.verifier
+source-fields,list-fields.o,admitted,68,processed 68 insns (limit 1000000),__bpf_lru_node_move_to_free#1,64,source-fields-verifier.tar.gz:list-fields.o.verifier
+null-chain,list-live,admitted,7,processed 7 insns (limit 1000000),writer#1,0,null-chain-verifier.tar.gz:matrix-list-live.verifier
+null-chain,null,admitted,8,processed 8 insns (limit 1000000),writer#1,0,null-chain-verifier.tar.gz:matrix-null.verifier
+null-chain,scalar7,rejected,6,pointer store: stored value is not a BTF pointer,writer#1,0,null-chain-verifier.tar.gz:matrix-scalar7.verifier
+null-chain,immediate7,rejected,5,pointer store: immediate is not a nullable null pointer,writer#1,0,null-chain-verifier.tar.gz:matrix-immediate7.verifier
+null-chain,atomic-add7,rejected,6,pointer store: immediate is not a nullable null pointer,writer#1,0,null-chain-verifier.tar.gz:matrix-atomic-add7.verifier
+null-chain,incompatible,rejected,6,pointer store: incompatible BTF pointee,writer#1,0,null-chain-verifier.tar.gz:matrix-incompatible.verifier
+null-chain,missing,rejected,5,pointer store: field authority missing for func#1 type=37458 off=8 size=8,writer#1,0,null-chain-verifier.tar.gz:matrix-missing.verifier
+null-chain,other-global,rejected,5,pointer store: field authority missing for func#1 type=37458 off=8 size=8,writer#1,0,null-chain-verifier.tar.gz:matrix-other-global.verifier
+null-chain,invalid-global-arg,rejected,2,Caller passes invalid args into func#1 ('writer'),,0,null-chain-verifier.tar.gz:matrix-invalid-global-arg.verifier
+null-chain,partial-pointer,rejected,5,cannot access ptr member prev with moff 8 in struct list_head with off 8 size 4,writer#1,0,null-chain-verifier.tar.gz:matrix-partial-pointer.verifier
+null-chain,percpu-address,rejected,6,pointer store: incompatible address space,writer#1,0,null-chain-verifier.tar.gz:matrix-percpu-address.verifier
+null-chain,nullable-null-chain,admitted,10,processed 10 insns (limit 1000000),writer#1,0,null-chain-verifier.tar.gz:matrix-nullable-null-chain.verifier

@@ -1,12 +1,15 @@
 # Typed memory model: combined control and decision
 
-**Current, 2026-10-10:** the [modeled-lifetime control](memory-model.md)
-passes required negatives and matches 64/64 loaded-pointer insertion topology
-snapshots. The real LRU writer still rejects a union-derived `PTR_UNTRUSTED`
-value. Per-CPU struct read/write loads admit; current-task slots and scalar
-CPU writes remain open. The temporary kernel patch is removed; no rollout.
-The matrix below is the earlier rejected destination-only candidate,
-retained as historical evidence.
+**Current, 2026-10-10:** the [generic typed-store control](memory-model.md)
+admits the source-derived real LRU writer; 64/64 topology/effect snapshots match
+unchanged native IR in a separate guest. A later load-only writer stores NULL,
+reloads it as ordinary `ptr_list_head()`, then writes through it: **admitted,
+processed 10 insns; never executed**. Correct stored-value type and field
+permission do not prove destination validity. **Rollout stopped for operator
+decision**; temporary kernel patch removed. Per-CPU struct loads admit, scalar
+writes/current-task slots remain open. [All follow-up verdicts and CSV](../../experiments/u-imports/typed-store-source-views-20261010.md).
+
+The matrix below is the earlier destination-only candidate, historical only.
 
 ## Candidate and complete verdicts
 

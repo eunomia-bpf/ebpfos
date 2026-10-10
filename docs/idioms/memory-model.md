@@ -1,10 +1,10 @@
-# Memory model — approved rule, decisive control incomplete
+# Memory model — approved rule, destination-validity counterexample
 
-Option **(b)** is approved (operator, 2026-10-10): one generic, upstreamable
-pointer-store check; L1 supplies per-function field authority; budgets and Linux
-addresses/layouts stay unchanged. The newest four-vCPU KVM control passes the
-required negatives and executes loaded-pointer insertion, but **the real LRU
-writer still rejects**. The temporary kernel patch is removed. No product
+Option **(b)** is approved (operator, 2026-10-10): generic typed pointer stores,
+L1 per-function field authority, unchanged budgets and Linux addresses/layouts.
+The real LRU writer now admits and matches native Linux, but a load-only
+**NULL destination also admits**. The candidate rollout is stopped; the question
+returns to the operator. The temporary kernel patch is removed; no product
 kernel rule, compiler rollout or WK admission increase is claimed.
 
 ## Requirement and approved boundary
@@ -28,7 +28,7 @@ requires read-side trusted fields to receive trusted values, checks live RCU
 scope, and rejects acquired-reference escape without modeled transfer.
 No read analysis or budget is weakened.
 
-## Decisive matrix, 2026-10-10
+## Initial decisive matrix, 2026-10-10
 
 Linux **#2**, kernel base `39766d799e0f`, diagnostic L1, SHA `1fd938cf3f334496…`;
 LLVM 18.1.3, pahole 1.31, canonical configuration, four vCPUs, unchanged limits.
@@ -40,7 +40,7 @@ messages omit the common `pointer store:` prefix.
 
 | Case | Verdict / decisive verifier message |
 | --- | --- |
-| Canonical `__bpf_lru_node_move_to_free`, trusted global | Reject, 13: `stored value is untrusted or expired` |
+| Original unadapted `__bpf_lru_node_move_to_free`, trusted global | Reject, 13: `stored value is untrusted or expired`; source-view follow-up below admits |
 | Same real writer, untrusted global / no field table | Reject, 13: `destination is not writable` / `field authority missing for func#1 type=28802 off=56 size=8` |
 | Loaded-pointer write (`next->prev`), independently checked raw global | Admit, 7; complete four-store insertion admits, 11 |
 | Omitted field / authority belonging only to another global | Both reject: `field authority missing for func#1 type=37458 off=8 size=8` |
@@ -68,28 +68,49 @@ messages omit the common `pointer store:` prefix.
 The initial wrong-NULL counterexample and the overconservative retry remain
 [historical evidence](../../experiments/u-imports/typed-store-read-facts-20261010.md).
 
-## Execution and open problem
+## Source-view follow-up and decisive stop
 
-Separate native/candidate guests match **64/64** insertion topology/effect
-snapshots and **64/64** original `device_is_bound` outputs. Insertion uses the
-Linux four-store source expression and a raw BPF global, not a newly admitted
-canonical function. Native original LRU IR runs on 64 valid private source-layout
-inputs; **no BPF LRU counterpart executes**. Other admitted globals and per-CPU
-writes remain load controls. These bounded checks do not prove general lifetime.
+The same #2 four-vCPU KVM image supplies **42 further verdicts: 10 admit,
+32 reject; one untested prerequisite**, including repeated matrix checks.
+A source-derived zero-offset `list_head *` argument for the embedded node
+passes stock global-call checking (7); wrong task/scalar arguments reject (2).
+The real writer then rejects dynamic `counts[]` addressing (19). Generic
+fixed-array branch emission retains the original dynamic block as fallback;
+source bounds let the verifier prove it unreachable. With this diagnostic
+emission, the independently checked **real LRU admits (68)** and **64/64**
+list topology/effect snapshots match unchanged original canonical IR in a
+separate native guest. Source layout and addresses stay unchanged. The physical
+prototype gains one subobject argument; these are C++ test helpers, not a
+landed compiler rule. Earlier insertion and read comparisons match 64/64 each.
 
-Stock walking through `bpf_lru_node`'s multi-member union marks `list.prev`
-`PTR_UNTRUSTED`. RCU unlock uses that same modifier for expired pointers.
-Accepting all such values would break the expired-RCU rejection. **Open:**
-source-derived subobject typing that the stock global-call checks can validate;
-no union exception or read-trust waiver is adopted. Dynamic LRU `counts[]`
-access was a separate rejection in the earlier control and remains unresolved.
-Current-task slots, scalar per-CPU writes and whole-DATASEC typing also remain
-open. Epoch changes must quiesce affected users and migrate/publish compatible
-code and live objects together.
+| Additional decisive case | Verifier result |
+| --- | --- |
+| NULL stored to nullable `list_head.prev`, reloaded, then used as a pointer-write destination | **Admit, 10**, `Validating writer() func#1...`; after reload `R3=ptr_list_head()`, then `*(u64 *)(r3 +8) = r2` accepted |
 
-Typed JIT reads can yield zero where native Linux faults or exception recovery
-retains a sentinel; valid-object tests do not resolve that semantic difference.
-WK `001808Z` screened **4,216/20,965 (20.1%)** potentially relevant first failures,
-not predicted admissions. WK alone measures an eventual landed rule. Previous
-[options/evidence](../history/2026-10-10-memory-model-before-store-control.md)
+**Never executed.** This demonstrates an invalid destination admission, not an
+observed crash. NULL is a permitted stored value here; reloading it loses its
+nullability. Exact BTF type and field authority do not establish a valid
+write destination. Ordinary walked pointers were designed for protected reads;
+allowing writes through them exposes a different safety obligation. The final
+guest stops at controller exit 3 and executes no writers. Earlier required
+wrong-value, authority, expired-scope/reference and global-argument negatives
+still reject, but they did not cover this edge.
+
+**Operator decision required before landing:** extend the generic model to
+retain/check nullable destination facts, or explicitly scope destination
+validity to preserved Linux source invariants. The approved ordinary-lifetime
+assumption alone is not evidence that arbitrary admitted bytecode can safely
+write through an ordinary walked pointer. No alternate representation,
+read-trust waiver or narrow binding is adopted. [Follow-up CSV and exact
+messages](../../experiments/u-imports/typed-store-source-views-20261010.csv),
+[execution/identities/raw](../../experiments/u-imports/typed-store-source-views-20261010.md),
+[64 LRU differential pairs](../../experiments/u-imports/typed-store-lru-differential-20261010.csv).
+
+Current-task slots, scalar per-CPU writes and whole-DATASEC typing remain open.
+Epoch changes must quiesce affected users and migrate/publish compatible code
+and live objects together. Typed JIT reads can yield zero where native Linux
+faults or exception recovery retains a sentinel; valid-object checks do not
+resolve that semantic difference. WK `001808Z` screened **4,216/20,965 (20.1%)**
+potentially relevant first failures, not predicted admissions. WK alone measures
+a landed rule. [Earlier options](../history/2026-10-10-memory-model-before-store-control.md)
 retain why arena confinement and kptr layouts were not selected.

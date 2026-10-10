@@ -2,6 +2,13 @@
 
 An untrusted modifier can describe different reasons for withholding pointer authority. Accepting it to recover an active union subobject would also accept an expired RCU pointer unless the compiler provides a separately checked source view. The real writer and expiry negative expose this conflict in the [typed-store matrix](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
+**Initial phase below; follow-up:** stock global-call checks validate a source-derived
+zero-offset `list_head` argument from the original LRU node address. Wrong task/scalar
+arguments reject. With generic constant field-index branches, the real LRU admits
+and 64/64 effects match native IR. This resolves the tested union route without a
+trust waiver, but a later NULL-destination admission stops the memory model.
+[Follow-up analysis/CSV](../../experiments/u-imports/typed-store-source-views-20261010.md).
+
 ## What happened
 
 The 2026-10-10 typed-store control follows the approved lifetime boundary:

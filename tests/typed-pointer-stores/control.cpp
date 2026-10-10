@@ -171,7 +171,7 @@ static void matrix(const btf *kernel) {
   btf__add_decl_tag(types,"arg:ctx",writer,0);
   if(btf__load_into_kernel(types)<0){printf("MATRIX BTF_LOAD_FAILED\n");return;}
   bpf_func_info info[]={{0,static_cast<__u32>(entry)},{2,static_cast<__u32>(writer)}};
-  for(auto *name:{"list-live","null","scalar7","immediate7","atomic-add7","incompatible","missing","other-global","invalid-global-arg","partial-pointer","percpu-address"}) {
+  for(auto *name:{"list-live","null","scalar7","immediate7","atomic-add7","incompatible","missing","other-global","invalid-global-arg","partial-pointer","percpu-address","nullable-null-chain"}) {
     std::string mode=name;
     std::vector<bpf_insn> code;
     if(mode=="invalid-global-arg") {
@@ -191,6 +191,11 @@ static void matrix(const btf *kernel) {
       int variable=btf__find_by_name_kind(kernel,"rcu_data",BTF_KIND_VAR);
       if(variable<=0){printf("MATRIX case=%s prerequisite_missing=1\n",name);continue;}
       code.push_back(op(BPF_LD|BPF_DW|BPF_IMM,2,BPF_PSEUDO_BTF_ID,0,variable));code.push_back(op(0,0,0,0,0));
+    }
+    if(mode=="nullable-null-chain") {
+      code.push_back(op(BPF_ALU64|BPF_MOV|BPF_K,4,0,0,0));
+      code.push_back(op(BPF_STX|BPF_DW|BPF_MEM,2,4,8,0));
+      code.push_back(op(BPF_LDX|BPF_DW|BPF_MEM,3,2,8,0));
     }
     if(mode=="immediate7")code.push_back(op(BPF_ST|BPF_DW|BPF_MEM,3,0,8,7));
     else if(mode=="atomic-add7") {
@@ -247,6 +252,40 @@ static int insertion(const btf *kernel) {
     printf(" rc=%d\n",err);if(err)return 2;
   }
   if(fd>=0)close(fd);btf__free(types);return fd>=0?0:2;
+}
+static int subobject_views(const btf *kernel) {
+  int list=btf__find_by_name_kind(kernel,"list_head",BTF_KIND_STRUCT);
+  auto *types=btf__new_empty();int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+  int voidptr=btf__add_ptr(types,0);
+  int listptr=btf__add_ptr(types,btf__type_cnt(types)+1);
+  int record=btf__add_struct(types,"list_head",16);
+  btf__add_field(types,"next",listptr,0,0);btf__add_field(types,"prev",listptr,64,0);
+  int entryproto=btf__add_func_proto(types,integer);btf__add_func_param(types,"ctx",voidptr);
+  int entry=btf__add_func(types,"control",BTF_FUNC_GLOBAL,entryproto);
+  int viewproto=btf__add_func_proto(types,integer);btf__add_func_param(types,"node",listptr);
+  int view=btf__add_func(types,"list_view",BTF_FUNC_GLOBAL,viewproto);
+  btf__add_decl_tag(types,"arg:trusted",view,0);
+  if(list<=0 || record!=static_cast<int>(btf__type_by_id(types,listptr)->type) || btf__load_into_kernel(types)<0)return 2;
+  bpf_func_info info[]={{0,static_cast<__u32>(entry)},{3,static_cast<__u32>(view)}};
+  for(auto *name:{"node-list-subobject","invalid-task-subobject","invalid-scalar-subobject"}) {
+    bool scalar=std::string(name)=="invalid-scalar-subobject";
+    bool task=std::string(name)=="invalid-task-subobject";
+    std::vector<bpf_insn> code={scalar ? op(BPF_ALU64|BPF_MOV|BPF_K,1,0,0,7) : op(BPF_LDX|BPF_DW|BPF_MEM,1,1,task?8:40,0),
+      op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,1),op(BPF_JMP|BPF_EXIT,0,0,0,0),
+      op(BPF_LDX|BPF_DW|BPF_MEM,2,1,0,0),op(BPF_STX|BPF_DW|BPF_MEM,2,1,8,0),
+      op(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),op(BPF_JMP|BPF_EXIT,0,0,0,0)};
+    bpf_ebpfos_field_access field={static_cast<__u32>(list),8,8,1};
+    bpf_prog_load_opts options={};options.sz=sizeof(options);options.log_level=2;
+    options.log_size=logbuf.size();options.log_buf=logbuf.data();options.prog_btf_fd=btf__fd(types);
+    options.func_info=info;options.func_info_cnt=2;options.func_info_rec_size=sizeof(info[0]);
+    options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.ebpfos_field_accesses=&field;options.ebpfos_field_access_cnt=1;
+    memset(logbuf.data(),0,logbuf.size());
+    int fd=bpf_prog_load(static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),"subobject","GPL",code.data(),code.size(),&options);
+    printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=0\n",name,fd>=0,fd<0?errno:0,btf__fd(types));
+    log("matrix-"+std::string(name));if(fd>=0)close(fd);
+    if(fd>=0 && (scalar || task))return 3;
+  }
+  btf__free(types);return 0;
 }
 static int member_offset(const btf *types,int id,const char *name) {
   auto *t=btf__type_by_id(types,id);
@@ -326,6 +365,10 @@ int main(int argc,char **argv) {
   if(argc==2 && std::string(argv[1])=="matrix") {
     auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
     matrix(kernel);lifetime_matrix(kernel);btf__free(kernel);return 0;
+  }
+  if(argc==2 && std::string(argv[1])=="views") {
+    auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
+    int rc=subobject_views(kernel);btf__free(kernel);return rc;
   }
   if(argc==2 && std::string(argv[1])=="insertion") {
     auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;

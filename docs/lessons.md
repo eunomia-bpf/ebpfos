@@ -262,8 +262,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
-- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Corrected modeled-lifetime controls retain the required NULL negatives and permit ordinary insertion while union-derived typing still holds rollout.
-- [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Ordinary insertion admits, but the actual LRU writer and expired RCU store both carry PTR_UNTRUSTED; accepting the modifier indiscriminately breaks the lifetime negative.
+- [A typed store must preserve the verifier's read-side nonnull facts](lessons/typed-store-read-facts.md) — Source-derived views admit real LRU execution, but a nullable field reload still admits an invalid write destination; rollout stops.
+- [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Initial union walks and expired RCU stores shared PTR_UNTRUSTED; source-derived subobject arguments pass stock global checking without a trust waiver.
 - [An absent configured field was not a verifier rejection](lessons/missing-fixture-prerequisite-not-verdict.md) — A missing source or BTF prerequisite supplied no verifier verdict and required an explicit untested row.
 
 - [An inserted offset ceiling lacked its source range argument](lessons/constant-ceiling-without-source-range.md) — A slab offset guard moved the reported verifier frontier without establishing the source bound that made its new condition redundant.
