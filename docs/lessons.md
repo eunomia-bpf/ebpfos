@@ -49,7 +49,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 
 - [A later dereference did not make every machine result a pointer](lessons/koperation-result-width-versus-pointer-use.md) — Void/narrow result ABIs needed producer-based classification; pointer-sized bits still supplied no authority.
 - [An overwritten register kept its old pointer alias](lessons/overwritten-register-kept-pointer-alias.md) — Move transfer rules attributed a later dereference to a value that had already been replaced.
-- [A shared callee was analyzed as a single-caller tree](lessons/shared-callee-entry-facts.md) — Common entry facts must include every caller and any independent entry path.
+- [A shared callee was analyzed as a single-caller tree](lessons/shared-callee-entry-facts.md) — Common facts must include every entry; a maximum shared-table extent did not justify a shorter caller’s lookup.
 - [A stored callback value was checked as a sized memory argument](lessons/observed-code-value-argument-abi.md) — Exact scalar transport preserved observed code bits and logical types while leaving invocation and field-write proofs separate.
 
 - [A section call addend selected the preceding function](lessons/section-call-addend-selected-preceding-function.md) — The missing instruction bias and containing-function lookup changed the real callee and misdirected the verifier diagnosis.
@@ -107,7 +107,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 - [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
 - [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Termination within a time slice does not establish completion of a Linux traversal.
 - [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred relocation records described missing bindings; a placeholder later executed as a self-call and a constant-return repair was withdrawn.
-- [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout and a shared result register broke a counted lookup.
+- [A sentinel-loop countdown overwrote the lookup result](lessons/sentinel-loop-result-clobber.md) — Stale byte layout/result liveness broke a counted lookup; actual reads and saved request identity narrow the repair claim.
 - [Changing the loop API did not establish the length bound](lessons/loop-api-without-length-bound.md) — Callback syntax left canonical memset with an unconstrained length.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
