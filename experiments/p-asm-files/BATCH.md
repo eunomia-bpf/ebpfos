@@ -1,12 +1,13 @@
 # Assembly batch
 
-Completed WK `132432`: **13,932/20,965 compiled; 2,904 own-body admitted;
-2,696 closure-complete**. Scoped results below have no attributed full-run gain.
+Completed WK `162136`: **13,964/20,965 compiled; 2,910 own-body admitted;
+2,699 closure-complete**. Scoped results below have no attributed full-run gain.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Preserve the source C direction-flag ABI on extracted fastcc declarations | **0 scoped gains.** Four of eight queried bodies recover a clear-DF fact at one assembly site; their four prepared units still need linked register-ABI targets and CPU storage. Next containing WK run pending | CALL/LEA/RET family: **1,024/1,024** separate native/BPF KVM matches; eight extraction and 43 existing DF host controls pass |
 | Scoped WK checks of the ten additional configured MC definitions | **Two independently admitted file bodies:** `rdmsr_safe_regs` (213 instructions), `wrmsr_safe_regs` (188). Eight compile; six are unmeasured at pointer sizing, two fail aggregate-return code generation. Full-run delta pending | Existing RDMSR and WRMSR families each retain **1,024/1,024** separate native/BPF KVM matches, including faults and register/flag outputs; no new execution |
 | Bind the existing MC rules to the current image's 77 KOperation descriptors; select the loader archive explicitly | **0 scoped admissions; four originals now compile**, including `sized_strscpy`. All 120: **35 definitions/47 aliases/38 unavailable**, plus five caller variants; six more ordinary definitions and four more caller variants than canonical, none lost. WK full-run delta pending | Protected MOV8/16/32/64/shared recovery paths: **1,024/1,024** separate native/BPF KVM matches on the final configured L1 image; actual faults untested |
 | Withheld SHA-NI trials: inline local MC computation helpers; scalarize indexed private-frame bytes into bounded i64 cells | **0 gains.** Same caller-qualified body still exceeds 512 bytes; baseline 59 spills, inlining 150, frame cells 428 | Host compiler diagnostics only; neither trial ships or reaches a stock load/differential execution |
@@ -16,6 +17,20 @@ U owns routing.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[Source DF CSV](source-df-20261010.csv), raw
+`results/p-source-df-20261010.tar.gz` (expanded run
+`results/p-source-df-20261010/`): LLVM 18.1.3, matched source-unit readers,
+eight original units queried and only four affected prepared units compiled
+with frozen WK `162136` stages plus coherent current MC plugins. No original
+body reached a stock load or execution; no whole-image run. The representative
+has canonical stock admission; native execution uses canonical Linux separately
+from BPF execution on retained L1 `070ca0e24`. Its outputs test the CALL family,
+not the original user-access functions. Extraction preserves a source ABI fact
+before debug scopes disappear; it supplies no unknown/set DF or memory permission.
+WK's newly completed run has no losses and does not contain this repair.
+Its leading P hub is `_copy_from_user` (9,174 overlapping blocked roots),
+whose STAC still needs the user-access execution-context semantics.
 
 [File admission CSV](file-admission-20261010.csv), raw
 `results/p-file-admission-20261010.tar.gz` (expanded run

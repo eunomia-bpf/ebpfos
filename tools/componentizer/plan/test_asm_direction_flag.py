@@ -59,7 +59,9 @@ def main():
             'declare void @llvm.write_register.i64(metadata, i64)\n!0 = !{!"rflags"}\n', False),
         ('read-stack', caller('%sp = call i64 @llvm.read_register.i64(metadata !0)\n' + CALL) +
             'declare i64 @llvm.read_register.i64(metadata)\n!0 = !{!"rsp"}\n', True),
-        ('metadata', caller(asm('.pushsection .discard; .popsection') + CALL), False),
+        # The object decoder sees an empty executable extent. Switching to
+        # an empty discard section changes no machine DF state.
+        ('metadata', caller(asm('.pushsection .discard; .popsection') + CALL), True),
         ('partial-parse', caller(asm('cld; ebpfos_unknown_opcode') + CALL), False),
         ('asm-branch', caller(asm('jmp 1f; 1: cld') + CALL), False),
         ('multi-call', caller(CALL.replace('call saved_call', 'std; call saved_call; cld')), False),

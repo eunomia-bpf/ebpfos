@@ -17,6 +17,7 @@
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "../idioms/cursor_result_offsets.h"
+#include "../plan/asm_direction_abi.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
@@ -94,6 +95,10 @@ public:
           f->getAddressSpace(), f->getName(), &unit);
       copy->copyAttributesFrom(f); copy->setLinkage(GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr); copy->setSection("");
+      // The declaration may have no debug scope below. Transport the source
+      // C DF contract before discarding that evidence; fastcc alone is not it.
+      if (f->getCallingConv()==CallingConv::Fast && asm_lifter::ordinaryDirectionABI(f))
+        copy->addFnAttr("ebpfos.asm.c-direction-abi");
       // A physical scalar ABI still carries the callable's logical source
       // types for component linking. Keep both on extracted declarations.
       auto *original = f->getMetadata("ebpfos.source.value-abi");

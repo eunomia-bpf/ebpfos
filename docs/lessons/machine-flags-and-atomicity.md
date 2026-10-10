@@ -30,6 +30,20 @@ The separate [opcode-only cluster lesson](opcode-only-clusters-lost-lock-prefix.
 
 ## Root cause
 
+On 2026-10-10 extracted fastcc callee declarations dropped their C debug
+calling-convention evidence. The source DF analysis consequently forgot an
+already-clear flag after ordinary C calls. Recording that proved source ABI
+before extraction restores one site in four of eight queried Linux bodies;
+unknown/set DF, naked entries and register conventions still refuse. The four
+scoped backend checks remain blocked by actual register-ABI targets/CPU storage.
+[Analysis/CSV](../../experiments/p-asm-files/BATCH.md), raw
+`results/p-source-df-20261010.tar.gz`, retain matched readers, the before/after
+queries, eight extraction controls, 43 DF controls and 1,024 separate KVM CALL
+family matches. The existing empty-discard-section test had a stale refusal
+expectation: decoded executable bytes contain no DF-changing instruction.
+Its failed expectation and corrected positive control are retained. No original
+body executes and no image admission gain is attributed to this repair.
+
 Inference: modeling only the destination register missed architectural state that subsequent source instructions observe. LOCK and unlocked forms also have different concurrency guarantees.
 
 ## Options and trade-offs

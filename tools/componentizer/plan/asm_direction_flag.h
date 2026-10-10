@@ -2,6 +2,7 @@
 #pragma once
 #include "asm_inline_constraints.h"
 #include "asm_object_assembler.h"
+#include "asm_direction_abi.h"
 #include "llvm/IR/CFG.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include <deque>
@@ -41,26 +42,6 @@ inline bool preservesDirection(const MCInst &instruction,const MCInstrInfo &opco
   }
   return true;
 }
-inline bool ordinaryDirectionABI(Function *callee) {
-  if (!callee || callee->isIntrinsic() || callee->hasFnAttribute(Attribute::Naked) ||
-      callee->hasFnAttribute("ebpfos.asm.register-abi")) return false;
-  if (callee->getCallingConv()==CallingConv::C) return true;
-  // LTO changes private source C functions to LLVM fastcc. Register argument
-  // placement changes, but native x86 code still requires clear DF. Require
-  // the retained C debug prototype, rather than guessing an arbitrary fastcc
-  // entry's machine context from its LLVM register convention.
-  if (callee->getCallingConv()!=CallingConv::Fast) return false;
-  auto *subprogram=callee->getSubprogram();
-  auto *unit=subprogram?subprogram->getUnit():nullptr;
-  auto *type=subprogram?subprogram->getType():nullptr;
-  if (!unit || !type || (type->getCC() && type->getCC()!=dwarf::DW_CC_normal &&
-      type->getCC()!=dwarf::DW_CC_nocall)) return false;
-  switch (unit->getSourceLanguage()) {
-  case dwarf::DW_LANG_C:case dwarf::DW_LANG_C89:case dwarf::DW_LANG_C99:case dwarf::DW_LANG_C11:return true;
-  default:return false;
-  }
-}
-
 // An instruction summary is conditional on clear DF at entry. Prove it from
 // every decoded instruction and transfer, independently of caller dataflow,
 // so loops through a register-saving wrapper do not destroy the caller fact.

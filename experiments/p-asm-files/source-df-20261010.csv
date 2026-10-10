@@ -1,0 +1,13 @@
+kind,function,source_id,baseline_clear,candidate_clear,sites,compiled,barrier,cases,differences
+source_DF,__emulate_vsyscall,144,0,1,3,False,linked register ABI target; CPU storage,,
+source_DF,genregs_set,1428,0,0,1,not_checked,,,
+source_DF,__x64_sys_capget,3118,0,1,22,False,linked register ABI target; CPU storage,,
+source_DF,__x64_sys_capset,3120,0,1,3,False,linked register ABI target; CPU storage,,
+source_DF,__x64_sys_sendfile64,12891,0,1,1,False,linked register ABI target,,
+source_DF,copy_strings,13073,0,0,2,not_checked,,,
+source_DF,__x64_sys_mount,13741,0,0,1,not_checked,,,
+source_DF,con_set_trans_old,18108,0,0,1,not_checked,,,
+KVM_family,CALL64pcrel32_LEA64r_RET64,,,,,,,1024,0
+host_controls,source_ABI,,,,,,,8,0
+host_controls,DF,,,,,,,43,0
+host_controls,unit_selection,,,,,,,1,0
