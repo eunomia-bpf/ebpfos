@@ -12,6 +12,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [A late builtin introduced reads after the address ABI changed](lessons/late-builtin-address-reads.md) — LLVM expanded a retained defined comparison into direct reads after source reads had been outlined.
 - [A struct-only storage analysis missed pointer-array slots](lessons/nested-pointer-array-analysis-gap.md) — A storage analysis that descends only through structs cannot locate pointer slots inside arrays.
 - [Generated load wrappers hid the actual pointer storage slot](lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — A compiler-generated shared wrapper can make an ordinary source load look like a general opaque call.
 - [A predecessor-chain search missed alignment facts across joins](lessons/unique-predecessor-walk-missed-dominating-facts.md) — Following only a chain of unique predecessors cannot find every source access that dominates an atomic operation.
@@ -568,6 +569,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Infrastructure
 
+- [An interrupted replay left its request outside the pending queue](lessons/interrupted-replay-request.md) — The running marker stranded a failed request, requiring explicit incomplete evidence and a separate fresh timing trial.
 - [Equivalent JSON records produced different identity bytes](lessons/dictionary-order-dependent-record-digest.md) — A record digest depends on serialization bytes, not just the represented dictionary.
 - [Explanatory brackets were mistaken for literal log syntax](lessons/explanatory-notation-as-log-syntax.md) — A parser based on a prose example can reject real producer output when notation is mistaken for bytes.
 - [The workload wrote through a read-only default mount](lessons/default-read-only-workload-mount.md) — A workload adapter must use the source system’s write interface and mount mode.
