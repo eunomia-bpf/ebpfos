@@ -10,17 +10,18 @@ sh tools/componentizer/idioms/build-field-write-table.sh \
 ```
 
 The C++ tool reads the entire module once. `fields.tsv` groups exact
-`btf_id, offset, size` triples by source function for the existing
-`bpf_program__set_ebpfos_field_accesses` interface. Set `reserved=0` and
-`BPF_F_EBPFOS_COMPONENT` in the consuming loader. IDs belong to the supplied
-BTF; use the BTF of the loading image, without deduplicating/renumbering it.
-The existing L1 hook delegates type, size and bounds checks to the stock walker.
-Its permissions are per program, however: merging declarations of linked
-functions would grant each member another member's write authority. Keep the
-per-function output separate; this interface cannot enforce the design's
-per-function authority for a linked program. WK does not consume this output
-yet. Plain stock global-function pointer arguments are nullable memory pointers;
-field declarations cannot make them trusted BTF pointers or remove nullability.
+`btf_id, offset, size` triples by source function. Before loading, pass named
+rows and the **final** libbpf function records to
+[`ebpfos_bind_field_authority`](field_authority.h); its output supplies
+`func_info_idx` for `bpf_program__set_ebpfos_field_accesses`. Set
+`BPF_F_EBPFOS_COMPONENT` in the consuming loader. Kernel `094d11884` checks
+the active function against that exact owner before granting a write; another
+global's rows grant nothing. Do not use the old `reserved=0` recipe or merge
+linked functions' permissions. IDs belong to the loading image's BTF, without
+deduplicating/renumbering it. The generic verifier checks stored values,
+types, bounds and modeled lifetimes; the destination-only hook is removed.
+Field declarations establish neither argument trust nor nullability. WK's
+whole-image integration and admission delta remain pending.
 
 Direct argument fields and exact loaded pointer-field chains are supported.
 No pointer trust, nullability, ownership or lifetime is invented. Pointer
@@ -30,6 +31,9 @@ retain precisely the source access width; the stock checker decides whether
 that width/alignment is legal. Global writes are reported separately with
 exact LLVM/BTF allocation layouts; they grant no typed-pointer permission.
 All source instructions, volatility and atomic ordering remain unchanged.
+[Landed control and messages](../../../experiments/u-imports/typed-store-landing-20261010.md)
+exercise actual global contracts and final function ownership; the eight host
+binding checks are diagnostics, separate from the KVM matrix.
 
 `writes.tsv` includes every scalar/atomic store and memory intrinsic, including
 unresolved sites. Run after instruction lifting/memory lowering to include
