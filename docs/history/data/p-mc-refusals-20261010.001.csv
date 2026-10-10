@@ -1,0 +1,571 @@
+member,line_in_preview,record,key,value
+p-mc-refusals-20261010/selected.json,0,json,.length,22
+p-mc-refusals-20261010/selected.json,0,json,[0],__early_make_pgtable
+p-mc-refusals-20261010/selected.json,0,json,[1],exc_debug
+p-mc-refusals-20261010/selected.json,0,json,[2],noist_exc_debug
+p-mc-refusals-20261010/selected.json,0,json,[3],write_cr0
+p-mc-refusals-20261010/selected.json,0,json,[4],patch_site
+p-mc-refusals-20261010/selected.json,0,json,[5],alt_reloc_selftest
+p-mc-refusals-20261010/selected.json,0,json,[6],text_poke_early
+p-mc-refusals-20261010/selected.json,0,json,[7],do_sync_core
+p-mc-refusals-20261010/selected.json,0,json,[8],__static_call_transform
+p-mc-refusals-20261010/selected.json,0,json,[9],cache_disable
+p-mc-refusals-20261010/selected.json,0,json,[10],native_write_cr0
+p-mc-refusals-20261010/selected.json,0,json,[11],native_write_cr4
+p-mc-refusals-20261010/selected.json,0,json,[12],ftrace_modify_code_direct
+p-mc-refusals-20261010/selected.json,0,json,[13],disable_trace_on_warning
+p-mc-refusals-20261010/selected.json,0,json,[14],bpf_ebpfos_x86_reload_cr3
+p-mc-refusals-20261010/selected.json,0,json,[15],sha256_blocks_phe
+p-mc-refusals-20261010/selected.json,0,json,[16],delay_halt_tpause
+p-mc-refusals-20261010/selected.json,0,json,[17],get_segment_selector
+p-mc-refusals-20261010/selected.json,0,json,[18],__memcpy_flushcache
+p-mc-refusals-20261010/selected.json,0,json,[19],sized_strscpy
+p-mc-refusals-20261010/selected.json,0,json,[20],copy_from_kernel_nofault
+p-mc-refusals-20261010/selected.json,0,json,[21],_prb_read_valid
+p-mc-refusals-20261010/baseline-sites.csv,0,json,rows,61
+p-mc-refusals-20261010/baseline-sites.csv,0,json,columns.length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,columns[0],function
+p-mc-refusals-20261010/baseline-sites.csv,0,json,columns[1],site
+p-mc-refusals-20261010/baseline-sites.csv,0,json,columns[2],requirement
+p-mc-refusals-20261010/baseline-sites.csv,0,json,malformed_rows,0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,header_recognized,true
+p-mc-refusals-20261010/baseline-sites.csv,0,json,preface.length,0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,schema_known,true
+p-mc-refusals-20261010/baseline-sites.csv,0,json,schema_source,named header
+p-mc-refusals-20261010/baseline-sites.csv,0,json,outcomes.length,0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows.length,61
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[0].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[0][0],__early_make_pgtable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[0][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[0][2],opcode=MOV64rc; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[1].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[1][0],__early_make_pgtable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[1][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[1][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[2].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[2][0],__early_make_pgtable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[2][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[2][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[3].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[3][0],__early_make_pgtable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[3][1],3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[3][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[4].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[4][0],exc_debug
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[4][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[4][2],opcode=MOV64rd; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[5].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[5][0],exc_debug
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[5][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[5][2],opcode=MOV64dr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[6].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[6][0],noist_exc_debug
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[6][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[6][2],opcode=MOV64rd; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[7].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[7][0],noist_exc_debug
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[7][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[7][2],opcode=MOV64dr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[8].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[8][0],write_cr0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[8][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[8][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[9].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[9][0],patch_site
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[9][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[9][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[10].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[10][0],patch_site
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[10][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[10][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[11].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[11][0],patch_site
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[11][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[11][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[12].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[12][0],alt_reloc_selftest
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[12][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[12][2],opcode=LEA64r; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[13].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[13][0],text_poke_early
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[13][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[13][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[14].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[14][0],text_poke_early
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[14][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[14][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[15].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[15][0],text_poke_early
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[15][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[15][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[16].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[16][0],do_sync_core
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[16][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[16][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[17].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[17][0],do_sync_core
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[17][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[17][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[18].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[18][0],do_sync_core
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[18][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[18][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[19].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[19][0],__static_call_transform
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[19][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[19][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[20].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[20][0],__static_call_transform
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[20][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[20][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[21].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[21][0],__static_call_transform
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[21][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[21][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[22].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[22][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[22][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[22][2],opcode=MOV64rc; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[23].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[23][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[23][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[23][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[24].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[24][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[24][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[24][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[25].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[25][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[25][1],3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[25][2],opcode=WBINVD; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[26].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[26][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[26][1],4
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[26][2],opcode=MOV64rc; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[27].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[27][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[27][1],5
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[27][2],segmented opcode=MOV32rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[28].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[28][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[28][1],6
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[28][2],opcode=PUSHF64; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[29].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[29][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[29][1],7
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[29][2],segmented opcode=MOV16rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[30].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[30][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[30][1],8
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[30][2],opcode=MOV64rc; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[31].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[31][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[31][1],9
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[31][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[32].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[32][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[32][1],10
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[32][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[33].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[33][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[33][1],11
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[33][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[34].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[34][0],cache_disable
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[34][1],12
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[34][2],opcode=WBINVD; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[35].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[35][0],native_write_cr0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[35][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[35][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[36].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[36][0],native_write_cr4
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[36][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[36][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[37].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[37][0],native_write_cr4
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[37][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[37][2],opcode=MOV64cr; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[38].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[38][0],ftrace_modify_code_direct
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[38][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[38][2],opcode=JMP_1; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[39].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[39][0],ftrace_modify_code_direct
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[39][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[39][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[40].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[40][0],ftrace_modify_code_direct
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[40][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[40][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[41].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[41][0],_prb_read_valid
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[41][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[41][2],segmented opcode=MOV32rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[42].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[42][0],disable_trace_on_warning
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[42][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[42][2],opcode=LEA64r; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[43].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[43][0],bpf_ebpfos_x86_reload_cr3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[43][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[43][2],opcode=MOV64rc; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[44].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[44][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[44][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[44][2],segmented opcode=MOV64rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[45].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[45][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[45][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[45][2],exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[46].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[46][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[46][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[46][2],exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[47].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[47][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[47][1],3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[47][2],exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[48].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[48][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[48][1],4
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[48][2],exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[49].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[49][0],sha256_blocks_phe
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[49][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[49][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[50].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[50][0],sized_strscpy
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[50][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[50][2],exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[51].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[51][0],delay_halt_tpause
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[51][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[51][2],MC instruction parse failed
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[52].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[52][0],get_segment_selector
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[52][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[52][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[53].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[53][0],get_segment_selector
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[53][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[53][2],opcode=MOV32rs; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[54].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[54][0],get_segment_selector
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[54][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[54][2],segmented opcode=MOV32rs; typed CPU/context storage binding required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[55].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[55][0],get_segment_selector
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[55][1],3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[55][2],segmented opcode=MOV32rs; typed CPU/context storage binding required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[56].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[56][0],__memcpy_flushcache
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[56][1],0
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[56][2],opcode=DS_PREFIX; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[57].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[57][0],__memcpy_flushcache
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[57][1],1
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[57][2],opcode=MOV64rm; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[58].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[58][0],__memcpy_flushcache
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[58][1],2
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[58][2],opcode=MOV64rm; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[59].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[59][0],__memcpy_flushcache
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[59][1],3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[59][2],opcode=MOV32rm; instruction or operand lowering required
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[60].length,3
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[60][0],__memcpy_flushcache
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[60][1],4
+p-mc-refusals-20261010/baseline-sites.csv,0,json,small_rows[60][2],opcode=DS_PREFIX; instruction or operand lowering required
+p-mc-refusals-20261010/extract-command.json,0,json,.length,26
+p-mc-refusals-20261010/extract-command.json,0,json,[0],llvm-extract-18
+p-mc-refusals-20261010/extract-command.json,0,json,[1],--func=__early_make_pgtable
+p-mc-refusals-20261010/extract-command.json,0,json,[2],--func=exc_debug
+p-mc-refusals-20261010/extract-command.json,0,json,[3],--func=noist_exc_debug
+p-mc-refusals-20261010/extract-command.json,0,json,[4],--func=write_cr0
+p-mc-refusals-20261010/extract-command.json,0,json,[5],--func=patch_site
+p-mc-refusals-20261010/extract-command.json,0,json,[6],--func=alt_reloc_selftest
+p-mc-refusals-20261010/extract-command.json,0,json,[7],--func=text_poke_early
+p-mc-refusals-20261010/extract-command.json,0,json,[8],--func=do_sync_core
+p-mc-refusals-20261010/extract-command.json,0,json,[9],--func=__static_call_transform
+p-mc-refusals-20261010/extract-command.json,0,json,[10],--func=cache_disable
+p-mc-refusals-20261010/extract-command.json,0,json,[11],--func=native_write_cr0
+p-mc-refusals-20261010/extract-command.json,0,json,[12],--func=native_write_cr4
+p-mc-refusals-20261010/extract-command.json,0,json,[13],--func=ftrace_modify_code_direct
+p-mc-refusals-20261010/extract-command.json,0,json,[14],--func=disable_trace_on_warning
+p-mc-refusals-20261010/extract-command.json,0,json,[15],--func=bpf_ebpfos_x86_reload_cr3
+p-mc-refusals-20261010/extract-command.json,0,json,[16],--func=sha256_blocks_phe
+p-mc-refusals-20261010/extract-command.json,0,json,[17],--func=delay_halt_tpause
+p-mc-refusals-20261010/extract-command.json,0,json,[18],--func=get_segment_selector
+p-mc-refusals-20261010/extract-command.json,0,json,[19],--func=__memcpy_flushcache
+p-mc-refusals-20261010/extract-command.json,0,json,[20],--func=sized_strscpy
+p-mc-refusals-20261010/extract-command.json,0,json,[21],--func=copy_from_kernel_nofault
+p-mc-refusals-20261010/extract-command.json,0,json,[22],--func=_prb_read_valid
+p-mc-refusals-20261010/extract-command.json,0,json,[23],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+p-mc-refusals-20261010/extract-command.json,0,json,[24],-o
+p-mc-refusals-20261010/extract-command.json,0,json,[25],results/p-mc-refusals-20261010/selected.bc
+p-mc-refusals-20261010/candidate-sites.csv,0,json,rows,61
+p-mc-refusals-20261010/candidate-sites.csv,0,json,columns.length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,columns[0],function
+p-mc-refusals-20261010/candidate-sites.csv,0,json,columns[1],site
+p-mc-refusals-20261010/candidate-sites.csv,0,json,columns[2],requirement
+p-mc-refusals-20261010/candidate-sites.csv,0,json,malformed_rows,0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,header_recognized,true
+p-mc-refusals-20261010/candidate-sites.csv,0,json,preface.length,0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,schema_known,true
+p-mc-refusals-20261010/candidate-sites.csv,0,json,schema_source,named header
+p-mc-refusals-20261010/candidate-sites.csv,0,json,outcomes.length,0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows.length,61
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[0].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[0][0],__early_make_pgtable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[0][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[0][2],opcode=MOV64rc; effect instruction requires its lowering: MOV64rc
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[1].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[1][0],__early_make_pgtable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[1][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[1][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[2].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[2][0],__early_make_pgtable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[2][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[2][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[3].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[3][0],__early_make_pgtable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[3][1],3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[3][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[4].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[4][0],exc_debug
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[4][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[4][2],opcode=MOV64rd; effect instruction requires its lowering: MOV64rd
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[5].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[5][0],exc_debug
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[5][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[5][2],opcode=MOV64dr; effect instruction requires its lowering: MOV64dr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[6].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[6][0],noist_exc_debug
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[6][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[6][2],opcode=MOV64rd; effect instruction requires its lowering: MOV64rd
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[7].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[7][0],noist_exc_debug
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[7][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[7][2],opcode=MOV64dr; effect instruction requires its lowering: MOV64dr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[8].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[8][0],write_cr0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[8][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[8][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[9].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[9][0],patch_site
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[9][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[9][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[10].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[10][0],patch_site
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[10][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[10][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[11].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[11][0],patch_site
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[11][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[11][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[12].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[12][0],alt_reloc_selftest
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[12][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[12][2],opcode=LEA64r; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[13].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[13][0],text_poke_early
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[13][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[13][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[14].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[14][0],text_poke_early
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[14][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[14][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[15].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[15][0],text_poke_early
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[15][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[15][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[16].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[16][0],do_sync_core
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[16][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[16][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[17].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[17][0],do_sync_core
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[17][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[17][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[18].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[18][0],do_sync_core
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[18][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[18][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[19].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[19][0],__static_call_transform
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[19][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[19][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[20].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[20][0],__static_call_transform
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[20][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[20][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[21].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[21][0],__static_call_transform
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[21][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[21][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[22].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[22][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[22][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[22][2],opcode=MOV64rc; effect instruction requires its lowering: MOV64rc
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[23].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[23][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[23][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[23][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[24].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[24][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[24][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[24][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[25].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[25][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[25][1],3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[25][2],opcode=WBINVD; memory instruction requires its lowering: WBINVD
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[26].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[26][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[26][1],4
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[26][2],opcode=MOV64rc; effect instruction requires its lowering: MOV64rc
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[27].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[27][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[27][1],5
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[27][2],segmented opcode=MOV32rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[28].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[28][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[28][1],6
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[28][2],opcode=PUSHF64; effect instruction requires its lowering: PUSHF64
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[29].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[29][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[29][1],7
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[29][2],segmented opcode=MOV16rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[30].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[30][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[30][1],8
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[30][2],opcode=MOV64rc; effect instruction requires its lowering: MOV64rc
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[31].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[31][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[31][1],9
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[31][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[32].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[32][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[32][1],10
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[32][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[33].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[33][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[33][1],11
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[33][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[34].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[34][0],cache_disable
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[34][1],12
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[34][2],opcode=WBINVD; memory instruction requires its lowering: WBINVD
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[35].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[35][0],native_write_cr0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[35][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[35][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[36].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[36][0],native_write_cr4
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[36][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[36][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[37].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[37][0],native_write_cr4
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[37][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[37][2],opcode=MOV64cr; effect instruction requires its lowering: MOV64cr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[38].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[38][0],ftrace_modify_code_direct
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[38][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[38][2],opcode=JMP_1; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[39].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[39][0],ftrace_modify_code_direct
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[39][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[39][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[40].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[40][0],ftrace_modify_code_direct
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[40][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[40][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[41].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[41][0],_prb_read_valid
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[41][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[41][2],segmented opcode=MOV32rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[42].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[42][0],disable_trace_on_warning
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[42][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[42][2],opcode=LEA64r; non-general-purpose memory base requires typed data binding
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[43].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[43][0],bpf_ebpfos_x86_reload_cr3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[43][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[43][2],opcode=MOV64rc; effect instruction requires its lowering: MOV64rc
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[44].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[44][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[44][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[44][2],segmented opcode=MOV64rm; typed CPU/context storage binding required
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[45].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[45][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[45][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[45][2],exception opcode=MOV64rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[46].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[46][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[46][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[46][2],exception opcode=MOV32rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[47].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[47][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[47][1],3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[47][2],exception opcode=MOV16rm type=3 data=3 fixup=.text:5; recovery successor and register result require binding
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[48].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[48][0],copy_from_kernel_nofault
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[48][1],4
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[48][2],exception opcode=MOV8rm type=3 data=3 fixup=.text:4; recovery successor and register result require binding
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[49].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[49][0],sha256_blocks_phe
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[49][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[49][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[50].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[50][0],sized_strscpy
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[50][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[50][2],exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[51].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[51][0],delay_halt_tpause
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[51][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[51][2],MC instruction parse failed
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[52].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[52][0],get_segment_selector
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[52][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[52][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[53].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[53][0],get_segment_selector
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[53][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[53][2],opcode=MOV32rs; effect instruction requires its lowering: MOV32rs
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[54].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[54][0],get_segment_selector
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[54][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[54][2],segmented opcode=MOV32rs; typed CPU/context storage binding required
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[55].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[55][0],get_segment_selector
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[55][1],3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[55][2],segmented opcode=MOV32rs; typed CPU/context storage binding required
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[56].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[56][0],__memcpy_flushcache
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[56][1],0
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[56][2],opcode=DS_PREFIX; configured machine features required for alternatives
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[57].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[57][0],__memcpy_flushcache
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[57][1],1
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[57][2],opcode=MOVNTI_64mr; missing KOperation descriptor: MOVNTI_64mr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[58].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[58][0],__memcpy_flushcache
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[58][1],2
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[58][2],opcode=MOVNTI_64mr; missing KOperation descriptor: MOVNTI_64mr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[59].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[59][0],__memcpy_flushcache
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[59][1],3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[59][2],opcode=MOVNTImr; missing KOperation descriptor: MOVNTImr
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[60].length,3
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[60][0],__memcpy_flushcache
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[60][1],4
+p-mc-refusals-20261010/candidate-sites.csv,0,json,small_rows[60][2],opcode=DS_PREFIX; configured machine features required for alternatives
+p-mc-refusals-20261010/host-tests.log,3,observation,text,Ran 5 tests in 0.464s
+p-mc-refusals-20261010/host-tests.log,5,observation,text,OK
+p-mc-refusals-20261010:artifact-counts,0,json,regular_files,10
+p-mc-refusals-20261010:artifact-counts,0,json,member_bytes,30322429
+p-mc-refusals-20261010:artifact-counts,0,json,extensions..json,2
+p-mc-refusals-20261010:artifact-counts,0,json,extensions..bc,3
+p-mc-refusals-20261010:artifact-counts,0,json,extensions..csv,2
+p-mc-refusals-20261010:artifact-counts,0,json,extensions..log,3
