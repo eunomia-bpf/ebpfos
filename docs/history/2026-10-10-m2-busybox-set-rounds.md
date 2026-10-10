@@ -11667,3 +11667,15 @@ the saved V type-regression archive, 15:34:25 UTC; it is still younger than a da
 ### M2 maintenance detail before the 15:30 UTC handoff
 
 | M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | [STATUS/CSVs](../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../experiments/m2-busybox-set/CORE.md) retain the completed join. Active `132432` [ready-object checkpoint/CSV](history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) is linked as partial feedback: +34 admissions/+33 closures, zero selected losses; full-image delta pending, earlier overlapping gains not summed. [Data index](history/data/INDEX.md): eight prior V archives and three SC ambiguous-effects records retired. Six further October 8 V archives now have both saved snapshots’ named table schemas and writer/consumer evidence; every companion CSV was pushed before raw retirement. [Cursor-result analysis/CSV](history/data/v-cursor-offset-results-20261009.tar.gz.md) is retired after its actual one-day cutoff. Saved failures, untested extraction controls and missing input identities remain in the linked records. No uncovered aged run or eligible unheld raw at this check; other documented holds and active WK/tool inputs remain. [Earlier detail](history/2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1458-utc) preserves prior technical records. No M2 compiler/KVM run or per-rule admission attribution. |
+
+
+### Writer-span raw availability correction — 2026-10-10 15:32 UTC
+
+The final availability check found the writer-span archive already removed by
+concurrent cleanup; the published index records retirement after push
+`7dfc970a`. The earlier handoff's retention statement described the intended
+hold, not current raw availability. [The corrected analysis and table review](data/v-type-writer-spans-20261008.tar.gz.md)
+retain every positional cell, the build argv, both bounded comparisons and
+the unresolved source-defined schema. Missing producer source remains missing;
+no fresh raw read or schema resolution is claimed. The existing table lesson
+and M2 plan row now distinguish availability from interpretation.

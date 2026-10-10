@@ -16,4 +16,4 @@ The unnamed `changed-contracts.tsv` remains unresolved. Its saved build argv nam
 
 ## Retention
 
-Keep raw for the unresolved table schema. The [INDEX](INDEX.md) records the hold; age and successful publication do not remove this documented reason to retain it.
+The published [INDEX](INDEX.md) records raw removed after push `7dfc970a` by concurrent cleanup. The schema remains unresolved. The table review preserves every positional cell and the build argv; no raw reread or recovery of the missing producer can now be promised. Saved comparison/check data remains available in both CSVs.
