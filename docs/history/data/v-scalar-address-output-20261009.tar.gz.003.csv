@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4307].function,perf_trace_pci_hp_event
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4307].lowering_status,not_lowered
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4308].function,perf_trace_pci_hp_event
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4308].lowering_status,not_lowered
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4309].function,acpi_os_read_memory
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4309].lowering_status,not_lowered
@@ -624,6 +627,7 @@ v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kerne
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -870,6 +874,7 @@ v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rul
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -1746,6 +1751,7 @@ v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kerne
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -1837,6 +1843,7 @@ v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kerne
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -2174,6 +2181,7 @@ v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kerne
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -5403,10 +5411,3 @@ v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kerne
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1610].lowering_status,not_lowered
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1611].function,__trace_array_vprintk
 v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1611].lowering_status,not_lowered
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1612].function,__trace_array_vprintk
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1612].lowering_status,not_lowered
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1613].function,trace_vbprintk
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1613].lowering_status,not_lowered
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1614].function,trace_vbprintk
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1614].lowering_status,not_lowered
-v-scalar-address-output-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1615].function,trace_vbprintk

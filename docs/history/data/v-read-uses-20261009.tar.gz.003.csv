@@ -1,4 +1,15 @@
 member,line_in_preview,record,key,value
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PUSHF64,1
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.CLI,1
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.POPF64,1
+v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.STI,1
 v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.MOV64rc,4
 v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.MOV64cr,1
 v-read-uses-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.RDTSC,1

@@ -21,3 +21,6 @@ docs-archive-root-20261010/root-resolution.json,0,json,checks[5].script,experime
 docs-archive-root-20261010/root-resolution.json,0,json,checks[5].root,/workspaces/repository
 docs-archive-root-20261010/root-resolution.json,0,json,checks[5].pass,true
 docs-archive-root-20261010/root-resolution.json,0,json,inventory_not_run,true
+docs-archive-root-20261010.tar.gz:artifact-counts,0,json,regular_files,1
+docs-archive-root-20261010.tar.gz:artifact-counts,0,json,member_bytes,1004
+docs-archive-root-20261010.tar.gz:artifact-counts,0,json,extensions..json,1

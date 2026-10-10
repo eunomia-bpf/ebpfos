@@ -242,6 +242,7 @@ v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -299,6 +300,7 @@ v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/k
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -386,6 +388,7 @@ v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/k
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -570,6 +573,7 @@ v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/k
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -5200,6 +5204,3 @@ v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/k
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2311].function,__bpf_prog_enter_sleepable
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2311].lowering_status,not_lowered
 v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2312].function,__bpf_prog_enter_sleepable
-v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2312].lowering_status,not_lowered
-v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2313].function,__bpf_prog_exit_recur
-v-numeric-call-reads-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2313].lowering_status,not_lowered

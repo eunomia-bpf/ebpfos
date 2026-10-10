@@ -189,3 +189,8 @@ checks.json,0,json,wk_counts_checked.admitted,2829
 checks.json,0,json,wk_counts_checked.closure_complete,2602
 checks.json,0,json,new_compiler_runs,0
 checks.json,0,json,new_kvm_runs,0
+docs-cleanup-core-evidence-links-20261010.tar.gz:artifact-counts,0,json,regular_files,6
+docs-cleanup-core-evidence-links-20261010.tar.gz:artifact-counts,0,json,member_bytes,24365
+docs-cleanup-core-evidence-links-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+docs-cleanup-core-evidence-links-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+docs-cleanup-core-evidence-links-20261010.tar.gz:artifact-counts,0,json,extensions..json,1

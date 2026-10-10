@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1416].lowering_status,not_lowered
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1417].function,get_futex_key
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1417].lowering_status,not_lowered
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1418].function,futex_unqueue
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1418].lowering_status,not_lowered
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1419].function,futex_unqueue
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1419].lowering_status,not_lowered
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1420].function,futex_q_lockptr_lock
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1420].lowering_status,not_lowered
+v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1421].function,futex_q_lockptr_lock
 v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1421].lowering_status,not_lowered
 v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1422].function,exit_robust_list
 v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1422].lowering_status,not_lowered
@@ -5435,12 +5445,3 @@ v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inp
 v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4138].function,kernfs_notify_workfn
 v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4138].lowering_status,not_lowered
 v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4139].function,kernfs_notify_workfn
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4139].lowering_status,not_lowered
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4140].function,kernfs_notify_workfn
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4140].lowering_status,not_lowered
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4141].function,kernfs_should_drain_open_files
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4141].lowering_status,not_lowered
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4142].function,kernfs_should_drain_open_files
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4142].lowering_status,not_lowered
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4143].function,kernfs_fop_open
-v-type-views-20261009/compiler-sources/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4143].lowering_status,not_lowered

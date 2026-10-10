@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1816].function,trace_event_raw_event_xdp_bulk_tx
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1816].lowering_status,not_lowered
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1817].function,perf_trace_xdp_bulk_tx
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1817].lowering_status,not_lowered
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1818].function,perf_trace_xdp_bulk_tx
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1818].lowering_status,not_lowered
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1819].function,trace_event_raw_event_mem_disconnect
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1819].lowering_status,not_lowered
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1820].function,trace_event_raw_event_mem_disconnect
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1820].lowering_status,not_lowered
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1821].function,perf_trace_mem_disconnect
@@ -5296,11 +5304,3 @@ v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperatio
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4467].function,uart_set_iso7816_config
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4467].lowering_status,not_lowered
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4468].function,uart_set_iso7816_config
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4468].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4469].function,uart_get_iso7816_config
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4469].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4470].function,uart_get_iso7816_config
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4470].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4471].function,read_zero
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4471].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4472].function,read_zero

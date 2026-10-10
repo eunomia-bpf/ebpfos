@@ -1,4 +1,10 @@
 member,line_in_preview,record,key,value
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].lowering_status,not_lowered
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].function,therm_throt_device_show_package_power_limit_count
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].lowering_status,not_lowered
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].function,therm_throt_device_show_package_throttle_total_time_ms
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].lowering_status,not_lowered
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].function,therm_throt_device_show_package_throttle_total_time_ms
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].lowering_status,not_lowered
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].function,therm_throt_device_show_package_throttle_max_time_ms
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].lowering_status,not_lowered
@@ -186,6 +192,7 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1

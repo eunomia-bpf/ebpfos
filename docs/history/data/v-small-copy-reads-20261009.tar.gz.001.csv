@@ -1134,6 +1134,7 @@ v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,colu
 v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/scalar-unit/functions-0.tsv,0,json,outcomes.length,0
@@ -1237,6 +1238,7 @@ v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,column
 v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/inventory/functions-0.tsv,0,json,outcomes.length,0
@@ -1369,6 +1371,7 @@ v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,column
 v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/copy-unit/functions-0.tsv,0,json,outcomes.length,0
@@ -1395,6 +1398,7 @@ v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,
 v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/callback_choice/functions-0.tsv,0,json,outcomes.length,0
@@ -1424,6 +1428,7 @@ v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,col
 v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/unknown-unit/functions-0.tsv,0,json,outcomes.length,0
@@ -1479,6 +1484,7 @@ v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,
 v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/callback_result/functions-0.tsv,0,json,outcomes.length,0
@@ -1499,6 +1505,7 @@ v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,columns[3],
 v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,columns[4],assembly
 v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,malformed_rows,0
 v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,header_recognized,true
+v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,preface.length,0
 v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,schema_known,true
 v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,schema_source,named header
 v-type-cluster-20261009/copy-tests-final/unit/functions-0.tsv,0,json,outcomes.length,0
@@ -1828,3 +1835,20 @@ v-type-cluster-20261009/copy-baseline-kvm-final/commands.json,0,json,[7].argv[5]
 v-type-cluster-20261009/copy-baseline-kvm-final/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-type-cluster-20261009/copy-baseline-kvm-final/program.o
 v-type-cluster-20261009/copy-baseline-kvm-final/commands.json,0,json,[7].returncode,1
 v-type-cluster-20261009/copy-baseline-kvm-final/bpf-object.log,1,observation,text,"error: tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c:42:15: in function small_byte_copy i64 (ptr, i64): A call to built-in function 'memcpy' is not supported."
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,regular_files,198
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,member_bytes,34591269
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..log,77
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..json,16
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..ll,6
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..c,5
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..h,1
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..py,2
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..diff,1
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..so,26
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..bc,39
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..tsv,7
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,extensions..o,9
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,26
+v-small-copy-reads-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,9

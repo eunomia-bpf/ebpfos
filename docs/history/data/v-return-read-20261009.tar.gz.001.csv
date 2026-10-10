@@ -2367,6 +2367,7 @@ v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv
 v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/core/after/pgd_page_get_mm/functions-0.tsv,0,json,outcomes.length,0
@@ -2386,6 +2387,7 @@ v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.
 v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/core/after/task_active_pid_ns/functions-0.tsv,0,json,outcomes.length,0
@@ -2405,6 +2407,7 @@ v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,jso
 v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/core/after/xas_start/functions-0.tsv,0,json,outcomes.length,0
@@ -2424,6 +2427,7 @@ v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.ts
 v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/core/before/pgd_page_get_mm/functions-0.tsv,0,json,outcomes.length,0
@@ -2443,6 +2447,7 @@ v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0
 v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/core/before/task_active_pid_ns/functions-0.tsv,0,json,outcomes.length,0
@@ -2462,6 +2467,7 @@ v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,js
 v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/core/before/xas_start/functions-0.tsv,0,json,outcomes.length,0
@@ -2481,6 +2487,7 @@ v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,col
 v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,outcomes.length,0
@@ -2494,6 +2501,7 @@ v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,co
 v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,outcomes.length,0
@@ -2507,6 +2515,7 @@ v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,
 v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,columns[4],assembly
 v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/inventory-verified/functions-0.tsv,0,json,outcomes.length,0
@@ -2567,6 +2576,7 @@ v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,js
 v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-return-read-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -2624,6 +2634,7 @@ v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperatio
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -2711,6 +2722,7 @@ v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperatio
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -2895,6 +2907,7 @@ v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperatio
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -6532,11 +6545,3 @@ v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperatio
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1814].lowering_status,not_lowered
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1815].function,trace_event_raw_event_xdp_bulk_tx
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1815].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1816].function,trace_event_raw_event_xdp_bulk_tx
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1816].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1817].function,perf_trace_xdp_bulk_tx
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1817].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1818].function,perf_trace_xdp_bulk_tx
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1818].lowering_status,not_lowered
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1819].function,trace_event_raw_event_mem_disconnect
-v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1819].lowering_status,not_lowered

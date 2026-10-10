@@ -1,330 +1,4 @@
 member,line_in_preview,record,key,value
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,3,observation,text,Build and run the C++ LLVM pass with the matching native BTF:
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,8,observation,text,-load-pass-plugin=.build/v-btf-types/btf-types.so \
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,8,field,load-pass-plugin,.build/v-btf-types/btf-types.so
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,25,observation,text,"When its prototype changes, the C++ pass updates both"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,37,observation,text,and ordinary compiled-call type checking. Unsupported signature declaration tags cause
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,40,observation,text,"parameter, value and unknown declaration annotations remain unsupported."
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,60,observation,text,edges. Unsupported members also invalidate graphs reached through cached
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,79,observation,text,"pointer field loads and homogeneous joins, the pass records:"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,102,observation,text,and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,141,observation,text,other native declaration annotations remain unsupported. The marker stays
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,154,observation,text,no generated non-null `arg:untrusted` contract. The C++ pass follows direct
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,157,observation,text,"calls pass NULL for an unused pointer operand, avoiding stock's whole-record"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,183,observation,text,[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/BTF-TYPES.md,186,observation,text,"and tags, a skipped ABI mismatch, and repeated-pass idempotence:"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/field-write-table.md,38,observation,text,KVM differential result.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,76,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,96,observation,text,A record writer may pass an exact source record or subobject to an ordinary
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,158,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,170,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,175,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/idioms/README.md,187,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,29,observation,text,this summary does not lower an instruction or grant pointer authority.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,66,observation,text,"For a copy from a known global object, the source summary includes only that"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,87,observation,text,mappings are not guessed. An IR ABI verdict is only reported for an actual
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,112,observation,text,"must use a supported representation. Unsupported address observations,"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,119,observation,text,unsupported.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,122,observation,text,identities; a collision is a compiler error. The source's function equality
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,127,observation,text,Unknown writes/values are rejected by completeness analysis before this
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/indirect_calls/README.md,142,observation,text,versions and serialize publication at the design's drained epoch; this pass
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/static_calls/README.md,24,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/static_calls/README.md,63,observation,text,Exact object addresses pass through private actual arguments and defined
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,68,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,91,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,rows,6
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,columns.length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows.length,6
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0].length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1].length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2].length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3].length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4].length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5].length,1
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
-v-saved-read-calls-20261009/baseline-source/tools/componentizer/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
-v-saved-read-calls-20261009/diagnostics.txt,1,observation,text,"The first representative stock load accepted all three globals, but the harness queried the plain source name after the current subprogram pass encoded it; no paired comparison completed. initial-name-query/ retains those raw logs. differential/ uses the actual BTF FUNC name and records 4096 paired cases with zero differences. baseline-differential/ uses the same source/stages/image with only the previous type pass and rejects nullable memory. No kernel unit was loaded outside WK. Whole-image before/after applies the shared record analysis and verifies LLVM, not stock admissions; the full prepared modules are temporary and are not archived. Canonical IR/BTF/images remain referenced in place."
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,before_profiles,758
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,after_profiles,759
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,changed_functions,1
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,gains.set_default_d_op.before.length,0
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,gains.set_default_d_op.after.length,1
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,gains.set_default_d_op.after[0],1280
-v-saved-read-calls-20261009/whole-writer-comparison.json,0,json,stock_admissions_measured,false
-v-saved-read-calls-20261009/core-summary.json,0,json,function,set_default_d_op
-v-saved-read-calls-20261009/core-summary.json,0,json,source_extent_bytes,1280
-v-saved-read-calls-20261009/core-summary.json,0,json,executable_sections_identical,true
-v-saved-read-calls-20261009/core-summary.json,0,json,compiled_before_and_after,true
-v-saved-read-calls-20261009/core-summary.json,0,json,stock_admission_measured,false
-v-saved-read-calls-20261009/baseline-differential/bpf-argument-types.log,1,observation,text,"{""call_parameters"":20,""container_relations"":0,""field_accesses"":4,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":6,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
-v-saved-read-calls-20261009/baseline-differential/bpf-kvm.log,13,observation,text,libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
-v-saved-read-calls-20261009/baseline-differential/bpf-kvm.log,14,observation,text,libbpf: prog '__v_scalar_driver': failed to load: -EACCES
-v-saved-read-calls-20261009/baseline-differential/bpf-kvm.log,15,observation,text,libbpf: failed to load object '/program.o'
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,.length,14
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].label,native-source
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv.length,9
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[0],clang-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[1],-fno-delete-null-pointer-checks
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[2],-O2
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[3],-g
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[4],-emit-llvm
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[5],-c
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[6],/workspaces/repository/results/v-saved-read-calls-20261009/saved-read-control.c
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[7],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/native.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[0].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].label,bpf-source
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].argv.length,4
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].argv[0],opt-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].argv[1],-passes=verify
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/bpf.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].argv[3],-disable-output
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[1].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].label,build-export-driver
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv.length,15
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[0],clang++-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[2],-std=c++17
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[3],-fno-exceptions
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[4],-funwind-tables
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[9],-O2
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[11],-L/usr/lib/llvm-18/lib
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[12],-lLLVM-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[13],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].argv[14],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/driver
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[2].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].label,bpf-export-test-helper
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv.length,8
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/driver
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[1],--export-only
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[2],--input
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/bpf.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[4],--entry
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[5],v_saved_read_calls
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[6],--out
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/export.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[3].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].label,bpf-full-fences
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv.length,7
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[0],opt-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[1],-load-pass-plugin
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[2],.build/v-saved-read-calls-20261009/compiler/fences.so
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[3],"-passes=ebpfos-bpf-fences,verify"
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/export.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[5],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/fences.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[4].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].label,bpf-argument-types
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv.length,7
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[0],opt-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[1],-load-pass-plugin
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-saved-read-calls-20261009/compiler/baseline-types.so
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[3],"-passes=ebpfos-btf-types,verify"
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/fences.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[5],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].argv[6],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/argument-types.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[5].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].label,bpf-register-abi
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv.length,8
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[0],opt-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[1],-mtriple=bpf
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[2],-load-pass-plugin
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/abi.so
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[4],"-passes=ebpfos-abi-debug,verify"
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/argument-types.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[6],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].argv[7],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/register-abi.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[6].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].label,bpf-scalar-packets
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv.length,7
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[0],opt-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[1],-load-pass-plugin
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/arg-packets.so
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/register-abi.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[5],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/packets.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[7].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].label,bpf-export-linkage
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv.length,8
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[0],opt-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[1],-mtriple=bpf
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[2],-load-pass-plugin
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[3],/workspaces/repository/.build/wk-whole-kernel/20261009T181325Z/subprograms.so
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[4],"-passes=ebpfos-component-subprograms,verify"
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/packets.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[6],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/fixed.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[8].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].label,bpf-object
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv.length,7
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[0],llc-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[1],-mtriple=bpf
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[2],-mcpu=v3
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[3],-filetype=obj
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/fixed.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[5],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/program.o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[9].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].label,native-runner
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv.length,8
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[0],clang-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[1],-O2
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[2],-static
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[3],-DNATIVE_ORACLE
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[5],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/native.bc
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[6],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].argv[7],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/native
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[10].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].label,bpf-runner
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv.length,14
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[0],clang-18
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[1],-O2
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[2],-static
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[4],-I
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[5],/workspaces/repository/kernel/tools/lib
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[6],-I
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[7],/workspaces/repository/kernel/tools/include
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[9],-lelf
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[10],-lz
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[11],-lzstd
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[12],-o
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].argv[13],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/bpf
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[11].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].label,native-kvm
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv.length,16
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[0],qemu-system-x86_64
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[1],-enable-kvm
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[2],-cpu
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[3],host
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[4],-smp
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[5],4
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[6],-m
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[7],1024
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[8],-kernel
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[10],-initrd
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[11],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/native-initramfs.gz
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[12],-append
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[14],-nographic
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].argv[15],-no-reboot
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[12].stopped_after_marker,true
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].label,bpf-kvm
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv.length,16
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[0],qemu-system-x86_64
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[1],-enable-kvm
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[2],-cpu
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[3],host
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[4],-smp
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[5],4
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[6],-m
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[7],1024
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[8],-kernel
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[10],-initrd
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[11],/workspaces/repository/.build/v-saved-read-calls-20261009/baseline-differential/bpf-initramfs.gz
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[12],-append
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[14],-nographic
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].argv[15],-no-reboot
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].returncode,0
-v-saved-read-calls-20261009/baseline-differential/commands.json,0,json,[13].stopped_after_marker,true
-v-saved-read-calls-20261009/baseline-differential/stock-verifier.log,409,observation,text,R7 invalid mem access 'mem_or_null'
 v-saved-read-calls-20261009/baseline-differential/stock-verifier.log,410,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 5 peak_states 5 mark_read 0
 v-saved-read-calls-20261009/baseline-differential-run.log,9,observation,text,RuntimeError: bpf KVM did not complete; see raw serial
 v-saved-read-calls-20261009/wk-prior-rows.json,0,json,.length,2
@@ -490,6 +164,7 @@ v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/kop
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -581,6 +256,7 @@ v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/kop
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,columns[10],host_guard
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,malformed_rows,0
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,header_recognized,true
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,preface.length,0
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_known,true
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,schema_source,named header
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/opcode-manifest.tsv,0,json,counts.mc_opcode.PAUSE,1
@@ -918,6 +594,7 @@ v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/kop
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -5325,3 +5002,237 @@ v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/kop
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2199].lowering_status,not_lowered
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2200].function,bpf_lru_pop_free
 v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2200].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2201].function,bpf_lru_pop_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2201].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2202].function,bpf_lru_pop_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2202].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2203].function,bpf_lru_pop_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2203].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2204].function,bpf_lru_pop_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2204].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2205].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2205].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2206].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2206].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2207].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2207].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2208].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2208].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2209].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2209].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2210].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2210].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2211].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2211].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2212].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2212].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2213].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2213].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2214].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2214].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2215].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2215].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2216].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2216].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2217].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2217].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2218].function,bpf_lru_push_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2218].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2219].function,trie_update_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2219].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2220].function,trie_update_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2220].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2221].function,trie_update_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2221].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2222].function,trie_update_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2222].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2223].function,trie_delete_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2223].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2224].function,trie_delete_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2224].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2225].function,trie_delete_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2225].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2226].function,trie_delete_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2226].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2227].function,queue_stack_map_push_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2227].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2228].function,queue_stack_map_push_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2228].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2229].function,queue_stack_map_push_elem
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2229].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2230].function,__queue_map_get
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2230].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2231].function,__queue_map_get
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2231].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2232].function,__queue_map_get
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2232].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2233].function,__stack_map_get
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2233].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2234].function,__stack_map_get
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2234].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2235].function,__stack_map_get
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2235].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2236].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2236].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2237].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2237].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2238].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2238].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2239].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2239].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2240].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2240].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2241].function,__bpf_ringbuf_reserve
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2241].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2242].function,bpf_selem_link_map
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2242].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2243].function,bpf_selem_link_map
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2243].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2244].function,bpf_selem_link_map
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2244].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2245].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2245].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2246].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2246].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2247].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2247].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2248].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2248].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2249].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2249].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2250].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2250].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2251].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2251].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2252].function,bpf_selem_unlink
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2252].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2253].function,__bpf_local_storage_insert_cache
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2253].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2254].function,__bpf_local_storage_insert_cache
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2254].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2255].function,__bpf_local_storage_insert_cache
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2255].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2256].function,bpf_local_storage_alloc
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2256].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2257].function,bpf_local_storage_alloc
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2257].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2258].function,bpf_local_storage_alloc
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2258].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2259].function,bpf_local_storage_alloc
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2259].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2260].function,bpf_local_storage_alloc
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2260].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2261].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2261].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2262].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2262].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2263].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2263].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2264].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2264].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2265].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2265].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2266].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2266].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2267].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2267].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2268].function,bpf_local_storage_update
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2268].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2269].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2269].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2270].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2270].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2271].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2271].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2272].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2272].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2273].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2273].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2274].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2274].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2275].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2275].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2276].function,bpf_selem_unlink_nofail
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2276].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2277].function,bpf_local_storage_map_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2277].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2278].function,bpf_local_storage_map_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2278].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2279].function,bpf_local_storage_map_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2279].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2280].function,bpf_local_storage_map_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2280].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2281].function,bpf_task_storage_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2281].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2282].function,bpf_task_storage_free
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2282].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2283].function,bpf_check_btf_line
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2283].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2284].function,bpf_check_btf_line
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2284].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2285].function,bpf_check_btf_info_early
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2285].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2286].function,bpf_check_btf_info_early
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2286].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2287].function,bpf_check_btf_info
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2287].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2288].function,bpf_check_btf_info
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2288].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2289].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2289].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2290].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2290].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2291].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2291].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2292].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2292].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2293].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2293].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2294].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2294].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2295].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2295].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2296].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2296].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2297].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2297].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2298].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2298].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2299].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2299].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2300].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2300].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2301].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2301].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2302].function,bpf_mprog_query
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2302].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2303].function,__bpf_prog_enter_sleepable_recur
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2303].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2304].function,__bpf_prog_enter_sleepable_recur
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2304].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2305].function,__bpf_prog_exit_sleepable_recur
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2305].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2306].function,__bpf_prog_exit_sleepable_recur
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2306].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2307].function,__bpf_tramp_enter
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2307].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2308].function,__bpf_tramp_enter
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2308].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2309].function,__bpf_tramp_exit
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2309].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2310].function,__bpf_tramp_exit
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2310].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2311].function,__bpf_prog_enter_sleepable
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2311].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2312].function,__bpf_prog_enter_sleepable
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2312].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2313].function,__bpf_prog_exit_recur
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2313].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2314].function,__bpf_prog_exit_recur
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2314].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2315].function,__bpf_prog_exit
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2315].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2316].function,__bpf_prog_exit
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2316].lowering_status,not_lowered
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2317].function,__bpf_prog_exit_sleepable
+v-saved-read-calls-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[2317].lowering_status,not_lowered

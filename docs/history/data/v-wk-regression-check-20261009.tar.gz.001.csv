@@ -2209,3 +2209,22 @@ v-wk-regression-check-20261009/seq_put_decimal_ull-btf.txt,1,field,linkage,1
 v-wk-regression-check-20261009/seq_put_decimal_ull-btf.txt,5,observation,text,function=seq_put_decimal_ull_width linkage=2
 v-wk-regression-check-20261009/seq_put_decimal_ull-btf.txt,5,field,function,seq_put_decimal_ull_width
 v-wk-regression-check-20261009/seq_put_decimal_ull-btf.txt,5,field,linkage,2
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,regular_files,268
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,member_bytes,37150321
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..txt,16
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..json,38
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..log,61
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..bc,38
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],16
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..ll,7
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..verifier,7
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..libbpf,7
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..gz,7
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..o,12
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,3
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..h,30
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..c,1
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..py,3
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,extensions..so,22
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,12
+v-wk-regression-check-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,22

@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,37,observation,text,and ordinary compiled-call type checking. Unsupported signature declaration tags cause
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,40,observation,text,"parameter, value and unknown declaration annotations remain unsupported."
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,60,observation,text,edges. Unsupported members also invalidate graphs reached through cached
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,79,observation,text,"pointer field loads and homogeneous joins, the pass records:"
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,102,observation,text,and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,141,observation,text,other native declaration annotations remain unsupported. The marker stays
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,154,observation,text,no generated non-null `arg:untrusted` contract. The C++ pass follows direct
+v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,157,observation,text,"calls pass NULL for an unused pointer operand, avoiding stock's whole-record"
 v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
 v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
 v-pointer-joins-20261009/compiler-source/tools/componentizer/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
@@ -62,6 +70,7 @@ v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0
 v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-pointer-joins-20261009/compiler-source/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0

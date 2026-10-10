@@ -818,6 +818,7 @@ v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,c
 v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/extracted-read-graphs/inventory/functions-0.tsv,0,json,outcomes.length,0
@@ -903,6 +904,7 @@ v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json
 v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/extracted-read-graphs/scalar-unit/functions-0.tsv,0,json,outcomes.length,0
@@ -939,6 +941,7 @@ v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,column
 v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/extracted-read-graphs/unit/functions-0.tsv,0,json,outcomes.length,0
@@ -961,6 +964,7 @@ v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,jso
 v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/extracted-read-graphs/unknown-unit/functions-0.tsv,0,json,outcomes.length,0
@@ -1899,6 +1903,7 @@ v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.ts
 v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/core/after/xas_find_marked/functions-0.tsv,0,json,outcomes.length,0
@@ -1918,6 +1923,7 @@ v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.t
 v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/core/before/xas_find_marked/functions-0.tsv,0,json,outcomes.length,0
@@ -1937,6 +1943,7 @@ v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,co
 v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/inventory-after/functions-0.tsv,0,json,outcomes.length,0
@@ -1950,6 +1957,7 @@ v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,c
 v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,columns[4],assembly
 v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/inventory-before/functions-0.tsv,0,json,outcomes.length,0
@@ -2010,6 +2018,7 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,j
 v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,columns[0],column_1
 v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,header_recognized,false
+v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,schema_known,false
 v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,schema_source,unknown
 v-read-cursors-20261009/build-evidence/tools/componentizer/migrate/rules.tsv,0,json,outcomes.length,0
@@ -2067,6 +2076,7 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,columns[1],column_2
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,header_recognized,false
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_known,false
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,schema_source,unknown
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv,0,json,outcomes.length,0
@@ -2154,6 +2164,7 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
@@ -2338,6 +2349,7 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,columns[7],lowering_status
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,malformed_rows,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,header_recognized,true
+v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,preface.length,0
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_known,true
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,schema_source,named header
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,counts.mc_opcode.MOV64rr,4615
@@ -6121,10 +6133,3 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1887].lowering_status,not_lowered
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1888].function,bpf_obj_get_info_by_fd
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1888].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].function,bpf_obj_get_info_by_fd
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1889].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1890].function,bpf_obj_get_info_by_fd
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1890].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1891].function,bpf_obj_get_info_by_fd
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1891].lowering_status,not_lowered
-v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1892].function,bpf_obj_get_info_by_fd

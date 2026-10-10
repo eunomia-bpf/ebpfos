@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1811].function,trace_event_raw_event_xdp_cpumap_enqueue
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1811].lowering_status,not_lowered
+v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1812].function,trace_event_raw_event_xdp_cpumap_enqueue
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1812].lowering_status,not_lowered
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1813].function,perf_trace_xdp_cpumap_enqueue
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1813].lowering_status,not_lowered
@@ -4988,6 +4991,3 @@ v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kerne
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4305].lowering_status,not_lowered
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4306].function,trace_event_raw_event_pci_hp_event
 v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4306].lowering_status,not_lowered
-v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4307].function,perf_trace_pci_hp_event
-v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4307].lowering_status,not_lowered
-v-scalar-address-output-20261009/baseline-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4308].function,perf_trace_pci_hp_event
