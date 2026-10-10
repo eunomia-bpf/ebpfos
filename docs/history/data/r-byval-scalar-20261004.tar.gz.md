@@ -39,3 +39,5 @@ Current assessment: the observed outputs remain historical facts for this source
 Inspection listed 6 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 CSV extracts: [r-byval-scalar-20261004.tar.gz.001.csv](r-byval-scalar-20261004.tar.gz.001.csv).
+
+Diagnostic review streamed the retained console again. Lines 906–907 report an invalid BPF map reference and `BPF map '.data..ro_after' is referenced but wasn't created`. This failed load concerns a missing map; the experiment name does not establish a by-value argument failure. The earlier CSV had omitted the numbered diagnostic while retaining the failed load. Corrected source statements: [r-byval-scalar-20261004.tar.gz.diagnostics.csv](r-byval-scalar-20261004.tar.gz.diagnostics.csv).

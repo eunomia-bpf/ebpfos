@@ -75,7 +75,7 @@ def inspect_one(row):
     else:
         if preview.exists():
             try:
-                if json.loads(preview.read_text()).get("inspection_version", 1) >= 6:
+                if json.loads(preview.read_text()).get("inspection_version", 1) >= 7:
                     return
             except json.JSONDecodeError:
                 pass
@@ -126,13 +126,13 @@ def record(batch_size, jobs, cleanup_after_batch=False):
 
 def refresh(batch_size, jobs):
     pending = [row for row in records.read_inventory()
-               if row["analysis"] and "further review" in row["raw_status"]
+               if row["analysis"]
                and row["lane"] != "WK" and not row["run"].startswith(".wk")
                and "M2 reviewed" not in row["raw_status"]
                and not row["raw_status"].startswith(("deleted", "missing"))
                and (ROOT / "results" / row["run"]).exists()
                and not (ROOT / "results" / row["run"]).is_symlink()
-               and "Logs were streamed in full" not in (ROOT / row["analysis"]).read_text()]
+               and "Reader inspection version: 7." not in (ROOT / row["analysis"]).read_text()]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
         with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -162,7 +162,7 @@ def cleanup(streamed_only=False):
             continue
         if row["raw_status"].startswith(("deleted", "missing")) or "further review" in row["raw_status"]:
             continue
-        if streamed_only and "Logs were streamed in full" not in (ROOT / row["analysis"]).read_text():
+        if streamed_only and "Reader inspection version: 7." not in (ROOT / row["analysis"]).read_text():
             continue
         raw = ROOT / "results" / name
         if raw.is_symlink() or not raw.exists():

@@ -327,13 +327,13 @@ def inspect(names):
                 newest = path.stat().st_mtime
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 6, "members": members, "observations": observations,
+        output.write_text(json.dumps({"run": name, "inspection_version": 7, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
 
 ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|.)")
-SKIP_LOG_BYTES = re.compile(rb"(?:\d+[:;]|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)")
+SKIP_LOG_BYTES = re.compile(rb"(?:\d+:\s*\([0-9a-fA-F]{2}\)|\d+;|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)")
 IMPORTANT = re.compile(r"(?:\b(?:PASS|FAIL|RESULT|SUMMARY|ERROR|VERDICT)\b|_[A-Z]*(?:PASS|FAIL|RESULT)|"
                        r"\b(?:error|fatal|rejected|admitted|verified|processed|elapsed|duration|mismatch|"
                        r"divergence|timeout|panic|invalid|unbounded|unsupported|passed|failed|"
@@ -344,7 +344,7 @@ SOURCE_DIRS = {"node_modules", ".git", "include", "src", "source", "pinned-sourc
 
 def key_log_line(member, line, base=None):
     # Instruction/register dumps are raw verifier logs, not a verdict table.
-    if re.match(r"(?:\d+[:;]|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)", line):
+    if re.match(r"(?:\d+:\s*\([0-9a-fA-F]{2}\)|\d+;|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)", line):
         return False
     if "Command line:" in line or "Kernel command line:" in line:
         return False
@@ -354,6 +354,7 @@ def key_log_line(member, line, base=None):
     is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
     return bool(is_input or is_summary or IMPORTANT.search(line) or
                 re.search(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line) or
+                re.search(r"!read_ok|\bexpected=|wasn't created|misaligned|prohibited|jump out of range|unknown (?:opcode|func)|stack of .*too deep", line) or
                 re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line) or
                 re.match(r"(?:case|function|name|status|verdict|count|total|rows|calls|iterations|median|p99|elapsed|duration)=", line))
 
@@ -373,7 +374,7 @@ def analyze(names, refresh=False):
         if row["analysis"] and not refresh:
             continue
         old_extracts = [p for p in row["extract"].split(";") if p] if refresh else []
-        supplements = [p for p in old_extracts if p.endswith((".header-audit.csv", ".exceptions.csv"))]
+        supplements = [p for p in old_extracts if p.endswith((".header-audit.csv", ".exceptions.csv", ".diagnostics.csv"))]
         if refresh:
             row["raw_status"] = row["raw_status"].replace(" (further review retained)", "")
         preview = Path("/tmp") / ("ebpfos-da-" + name + ".json")
@@ -562,6 +563,7 @@ def analyze(names, refresh=False):
         # and separates source members, so reruns and failures remain visible.
         distinct = list(dict.fromkeys(findings))
         failure = [(m, s) for m, s in distinct if re.search(r"FAIL|error:|fatal|rejected|mismatch|not allowed|divergence", s, re.I)]
+        failure.sort(key=lambda item: ("ACPI Error" in item[1], "BTF loading error" in item[1]))
         shown = list(dict.fromkeys(failure[:2] + distinct[:3] + distinct[-3:]))
         if shown:
             lines += ["Observed results (source statements, including failed attempts):", ""]
@@ -593,6 +595,7 @@ def analyze(names, refresh=False):
                   f"{len(data['observations']):,} selected text members. Images, IR, BTF and objects were not copied. "
                   + coordinate +
                   "They preserve key observations rather than large raw logs.", ""]
+        lines += [f"Reader inspection version: {data.get('inspection_version', 1)}.", ""]
         if limitations:
             lines += ["Extraction limitations; raw is retained for further review:", ""]
             unique = list(dict.fromkeys(limitations))

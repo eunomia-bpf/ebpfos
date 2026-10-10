@@ -1,0 +1,3 @@
+member,line_in_preview,record,key,value
+r-byval-scalar-20261004/twentyfive/console.log,906,observation,text,31: <invalid BPF map reference>
+r-byval-scalar-20261004/twentyfive/console.log,907,observation,text,BPF map '.data..ro_after' is referenced but wasn't created

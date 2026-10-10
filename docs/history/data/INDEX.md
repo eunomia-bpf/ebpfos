@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T04:46:02.984899+00:00. 2484 entries.
+Inventory updated 2026-10-10T04:46:53.171099+00:00. 2484 entries.
 
 Recorded raw storage: 68,337,815,552 allocated bytes (63.645 GiB). Freed by this lane: 7,095,562,240 allocated bytes (6.608 GiB).
 
@@ -744,7 +744,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | q-switch-mm-selected-20261004.tar.gz | 2,879,488 | 2026-10-04 | Q: q-switch-mm-selected-20261004 | [q-switch-mm-selected-20261004.tar.gz.md](../../../docs/history/data/q-switch-mm-selected-20261004.tar.gz.md) | [q-switch-mm-selected-20261004.tar.gz.001.csv](../../../docs/history/data/q-switch-mm-selected-20261004.tar.gz.001.csv), [q-switch-mm-selected-20261004.tar.gz.002.csv](../../../docs/history/data/q-switch-mm-selected-20261004.tar.gz.002.csv) | retained archive |
 | r-avg-vruntime-20261004.tar.gz | 12,288 | 2026-10-04 | R: r-avg-vruntime-20261004 | [r-avg-vruntime-20261004.tar.gz.md](../../../docs/history/data/r-avg-vruntime-20261004.tar.gz.md) | [r-avg-vruntime-20261004.tar.gz.001.csv](../../../docs/history/data/r-avg-vruntime-20261004.tar.gz.001.csv) | retained archive |
 | r-bool-arg-20261004.tar.gz | 16,384 | 2026-10-04 | R: r-bool-arg-20261004 | [r-bool-arg-20261004.tar.gz.md](../../../docs/history/data/r-bool-arg-20261004.tar.gz.md) | [r-bool-arg-20261004.tar.gz.001.csv](../../../docs/history/data/r-bool-arg-20261004.tar.gz.001.csv) | retained archive |
-| r-byval-scalar-20261004.tar.gz | 20,480 | 2026-10-04 | R: r-byval-scalar-20261004 | [r-byval-scalar-20261004.tar.gz.md](../../../docs/history/data/r-byval-scalar-20261004.tar.gz.md) | [r-byval-scalar-20261004.tar.gz.001.csv](../../../docs/history/data/r-byval-scalar-20261004.tar.gz.001.csv) | retained archive |
+| r-byval-scalar-20261004.tar.gz | 20,480 | 2026-10-04 | R: r-byval-scalar-20261004 | [r-byval-scalar-20261004.tar.gz.md](../../../docs/history/data/r-byval-scalar-20261004.tar.gz.md) | [r-byval-scalar-20261004.tar.gz.001.csv](../../../docs/history/data/r-byval-scalar-20261004.tar.gz.001.csv), [r-byval-scalar-20261004.tar.gz.diagnostics.csv](../../../docs/history/data/r-byval-scalar-20261004.tar.gz.diagnostics.csv) | retained archive |
 | r-empty-barrier-20261004.tar.gz | 12,288 | 2026-10-04 | R: r-empty-barrier-20261004 | [r-empty-barrier-20261004.tar.gz.md](../../../docs/history/data/r-empty-barrier-20261004.tar.gz.md) | [r-empty-barrier-20261004.tar.gz.001.csv](../../../docs/history/data/r-empty-barrier-20261004.tar.gz.001.csv) | retained archive |
 | r-entry-inline-20261004.tar.gz | 24,576 | 2026-10-04 | R: r-entry-inline-20261004 |  |  | retained archive |
 | r-exact-lock-20261004.tar.gz | 12,288 | 2026-10-04 | R: r-exact-lock-20261004 |  |  | retained archive |

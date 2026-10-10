@@ -20,3 +20,5 @@ the committed historical extract needs the observed reason and outcome,
 with the original experiment's scope. The implementation is
 [results-records.py](../../scripts/results-records.py). The evidence/storage
 rule remains in [AGENTS.md](../../AGENTS.md); LS owns the lesson index.
+
+A later raw-console spot check found that excluding every numbered line was too broad. In `results/r-byval-scalar-20261004.tar.gz`, console lines 906–907 say `31: <invalid BPF map reference>` and that `.data..ro_after` was referenced but not created. The failed load was present in the earlier extract, but these two diagnostics were absent. They were recovered from the retained archive in its adjacent diagnostics CSV before cleanup. The trace filter now recognizes numbered instruction encodings, preserving numbered failure text. This is a map-creation failure in the named attempt; its experiment name does not establish a by-value calling-convention failure. Older retained records are reread; there is no new guest execution.
