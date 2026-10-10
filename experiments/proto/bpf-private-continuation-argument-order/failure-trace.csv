@@ -1,0 +1,53 @@
+entry,line_number,text
+first40,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+first40,2,0: R1=ctx() R10=fp0
+first40,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:37
+first40,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+first40,5,1: (55) if r1 != 0x27 goto pc+32      ; R1=39
+first40,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:38
+first40,2278,"94: (79) r2 = *(u64 *)(r3 +8)         ; frame2: R2=scalar() R3=map_value(ks=4,vs=6448,imm=264)"
+first40,2279,95: (79) r3 = *(u64 *)(r3 +16)        ; frame2: R3=scalar()
+first40,2280,"96: (57) r3 &= 7                      ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+first40,2281,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+first40,2282,"97: (65) if r3 s> 0x3 goto pc+4       ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+first40,2283,"98: (65) if r3 s> 0x1 goto pc+7       ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+first40,2284,"99: (15) if r3 == 0x0 goto pc+12 112: frame2: R1=scalar() R2=scalar() R3=0 R4=11 R5=scalar(id=1,smin=umin=smin32=umin32=38,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0"
+first40,2285,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+first40,2286,112: (85) call pc+303
+first40,2287,Func#7 ('inline_rec0') is global and assumed valid.
+first40,2288,113: frame2: R0=scalar()
+first40,2289,113: (05) goto pc+5
+first40,2290,; } @ entries.c:14
+first40,2291,119: (95) exit
+first40,2292,returning from callee:
+first40,2293, frame2: R0=scalar() R10=fp0
+first40,2294,to caller at 74:
+first40,2295," frame1: R0=scalar() R6=11 R7=37 R8=scalar(id=32580) R9=0 R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6144) fp-16=scalar(id=1,smin=umin=smin32=umin32=38,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=fp[0]-24"
+first40,2296,BPF program is too large. Processed 1000001 insn
+first40,2297,processed 1000001 insns (limit 1000000) max_states_per_insn 52 total_states 32390 peak_states 494 mark_read 0
+last40,1,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+last40,2,0: R1=ctx() R10=fp0
+last40,3,; if (((unsigned long *)ctx)[1] != 39) return 0; @ entries.c:37
+last40,4,0: (79) r1 = *(u64 *)(r1 +8)          ; R1=scalar()
+last40,5,1: (55) if r1 != 0x27 goto pc+32      ; R1=39
+last40,6,; unsigned end = (unsigned)data.records & 255; @ entries.c:38
+last40,2278,"94: (79) r2 = *(u64 *)(r3 +8)         ; frame2: R2=scalar() R3=map_value(ks=4,vs=6448,imm=264)"
+last40,2279,95: (79) r3 = *(u64 *)(r3 +16)        ; frame2: R3=scalar()
+last40,2280,"96: (57) r3 &= 7                      ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))"
+last40,2281,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+last40,2282,"97: (65) if r3 s> 0x3 goto pc+4       ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))"
+last40,2283,"98: (65) if r3 s> 0x1 goto pc+7       ; frame2: R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))"
+last40,2284,"99: (15) if r3 == 0x0 goto pc+12 112: frame2: R1=scalar() R2=scalar() R3=0 R4=11 R5=scalar(id=1,smin=umin=smin32=umin32=38,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R10=fp0"
+last40,2285,"; if (selected == 0) return NAME(rec0)(n,x); @ entries.c:10"
+last40,2286,112: (85) call pc+303
+last40,2287,Func#7 ('inline_rec0') is global and assumed valid.
+last40,2288,113: frame2: R0=scalar()
+last40,2289,113: (05) goto pc+5
+last40,2290,; } @ entries.c:14
+last40,2291,119: (95) exit
+last40,2292,returning from callee:
+last40,2293, frame2: R0=scalar() R10=fp0
+last40,2294,to caller at 74:
+last40,2295," frame1: R0=scalar() R6=11 R7=37 R8=scalar(id=32580) R9=0 R10=fp0 fp-8=map_value(ks=4,vs=6448,imm=6144) fp-16=scalar(id=1,smin=umin=smin32=umin32=38,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) fp-24=fp[0]-24"
+last40,2296,BPF program is too large. Processed 1000001 insn
+last40,2297,processed 1000001 insns (limit 1000000) max_states_per_insn 52 total_states 32390 peak_states 494 mark_read 0
