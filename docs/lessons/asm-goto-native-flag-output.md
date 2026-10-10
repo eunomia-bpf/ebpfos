@@ -18,5 +18,5 @@ Inspect whether the native compiler actually materializes every observed
 result on every successor. Preserve a failed oracle separately when revising
 the representative. A matching revised fixture cannot supply admission
 credit for unchanged image functions. The source rule remains in the
-[assembly compiler](../../tools/componentizer/plan/asm_mc.h), and the
+[assembly compiler](../../tools/componentizer/plan/x86_ir_pass.cpp), and the
 [implementation plan](../implementation.md) owns the admission headline.
