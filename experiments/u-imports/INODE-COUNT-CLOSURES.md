@@ -32,6 +32,6 @@ assertions. No live native inode is supplied, copied, replaced or routed.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/u-inode-count-closures-20261007.tar.gz`, `results/u-inode-count-closures-20261007/repeat`.
+Recorded raw evidence: [results/u-inode-count-closures-20261007.tar.gz](../../results/u-inode-count-closures-20261007.tar.gz), `results/u-inode-count-closures-20261007/repeat`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#inode-count-closures).

@@ -34,6 +34,6 @@ does **not** mean 322 new functions passed the verifier.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/u-c775-final-round-20261005.tar.gz`, `results/u-c775-retain-round-20261005.tar.gz`, `results/u-provider-c775-20261005.tar.gz`, `results/u-inline-trial-20261005.tar.gz`.
+Recorded raw evidence: [results/u-c775-final-round-20261005.tar.gz](../../results/u-c775-final-round-20261005.tar.gz), [results/u-c775-retain-round-20261005.tar.gz](../../results/u-c775-retain-round-20261005.tar.gz), [results/u-provider-c775-20261005.tar.gz](../../results/u-provider-c775-20261005.tar.gz), [results/u-inline-trial-20261005.tar.gz](../../results/u-inline-trial-20261005.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#final-cut-authority).

@@ -37,6 +37,6 @@ adapter, cast, runtime lookup, native binding or verifier pointer trust is added
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/u-key-erasure-closures-20261007.tar.gz`, `results/u-key-erasure-closures-20261007`.
+Recorded raw evidence: [results/u-key-erasure-closures-20261007.tar.gz](../../results/u-key-erasure-closures-20261007.tar.gz), `results/u-key-erasure-closures-20261007`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#key-erasure-closures).

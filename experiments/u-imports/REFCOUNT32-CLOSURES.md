@@ -36,6 +36,6 @@ private observations do not establish races, alias invalidation or ownership.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/u-refcount32-closures-20261007.tar.gz`, `results/u-refcount32-closures-20261007/repeat`.
+Recorded raw evidence: [results/u-refcount32-closures-20261007.tar.gz](../../results/u-refcount32-closures-20261007.tar.gz), `results/u-refcount32-closures-20261007/repeat`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#refcount32-closures).

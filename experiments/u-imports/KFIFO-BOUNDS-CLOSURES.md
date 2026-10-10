@@ -41,6 +41,6 @@ The current 318 M2 host tests pass.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/u-kfifo-tight-20261007/repeat`, `results/u-kfifo-tight-20261007/repeat/native-kvm.log`, `results/u-kfifo-tight-20261007/repeat/bpf-kvm.log`, `results/u-kfifo-tight-20261007.tar.gz`.
+Recorded raw evidence: `results/u-kfifo-tight-20261007/repeat`, `results/u-kfifo-tight-20261007/repeat/native-kvm.log`, `results/u-kfifo-tight-20261007/repeat/bpf-kvm.log`, [results/u-kfifo-tight-20261007.tar.gz](../../results/u-kfifo-tight-20261007.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#kfifo-bounds-closures).
