@@ -1,5 +1,7 @@
 # e1-upstream-tags2-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/e1-upstream-tags2-20261001.tar.gz`. Run date 2026-10-01 (name); lane E1; stored allocation 6,799,360 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -30,4 +32,4 @@ Extraction limitations; raw is retained for further review:
 
 - e1-upstream-tags2-20261001/guest.log: 4263391 bytes of text not read
 
-CSV extracts: [e1-upstream-tags2-20261001.tar.gz.001.csv](e1-upstream-tags2-20261001.tar.gz.001.csv).
+CSV extracts: [e1-upstream-tags2-20261001.tar.gz.key-001.csv](e1-upstream-tags2-20261001.tar.gz.key-001.csv).

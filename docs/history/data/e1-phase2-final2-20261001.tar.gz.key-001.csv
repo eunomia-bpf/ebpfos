@@ -1,0 +1,26 @@
+member,line_in_preview,record,key,value
+e1-phase2-final2-20261001/qemu-exit-code.txt,1,observation,text,1
+e1-phase2-final2-20261001/guest.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Thu Oct  1 07:43:39 UTC 2026"
+e1-phase2-final2-20261001/guest.log,317,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+e1-phase2-final2-20261001/guest.log,321,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+e1-phase2-final2-20261001/guest.log,385,observation,text,processed 122 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+e1-phase2-final2-20261001/guest.log,391,observation,text,PROGRAM e1_pipe_poll PASS fd=5
+e1-phase2-final2-20261001/guest.log,391,field,fd,5
+e1-phase2-final2-20261001/guest.log,393,observation,text,LOAD_RESULT 0
+e1-phase2-final2-20261001/guest.log,407,observation,text,processed 264 insns (limit 1000000) max_states_per_insn 2 total_states 26 peak_states 32 mark_read 0
+e1-phase2-final2-20261001/guest.log,413,observation,text,PROGRAM e1_pipe_release PASS fd=5
+e1-phase2-final2-20261001/guest.log,413,field,fd,5
+e1-phase2-final2-20261001/guest.log,415,observation,text,LOAD_RESULT 0
+e1-phase2-final2-20261001/guest.log,429,observation,text,processed 584 insns (limit 1000000) max_states_per_insn 3 total_states 48 peak_states 48 mark_read 0
+e1-phase2-final2-20261001/guest.log,435,observation,text,PROGRAM e1_pipe_read PASS fd=5
+e1-phase2-final2-20261001/guest.log,435,field,fd,5
+e1-phase2-final2-20261001/guest.log,437,observation,text,LOAD_RESULT 0
+e1-phase2-final2-20261001/guest.log,451,observation,text,processed 4159 insns (limit 1000000) max_states_per_insn 9 total_states 198 peak_states 224 mark_read 0
+e1-phase2-final2-20261001/guest.log,457,observation,text,PROGRAM e1_pipe_write PASS fd=5
+e1-phase2-final2-20261001/guest.log,457,field,fd,5
+e1-phase2-final2-20261001/guest.log,459,observation,text,LOAD_RESULT 0
+e1-phase2-final2-20261001/kernel-head.txt,1,observation,text,55e146e066c68bde95f9cbc628c1b119b1b2192c
+e1-phase2-final2-20261001/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-phase2-final2-20261001/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-phase2-final2-20261001/clang-version.txt,3,observation,text,Thread model: posix
+e1-phase2-final2-20261001/clang-version.txt,4,observation,text,InstalledDir: /usr/bin

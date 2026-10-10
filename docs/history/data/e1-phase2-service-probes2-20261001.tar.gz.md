@@ -1,5 +1,7 @@
 # e1-phase2-service-probes2-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/e1-phase2-service-probes2-20261001.tar.gz`. Run date 2026-10-01 (name); lane E1; stored allocation 6,615,040 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -51,10 +53,10 @@ Observed results (source statements, including failed attempts):
 - `e1-phase2-service-probes2-20261001/guest.log`: processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 - `e1-phase2-service-probes2-20261001/guest.log`: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 
-The extract contains 128 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 28 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 44 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [e1-phase2-service-probes2-20261001.tar.gz.001.csv](e1-phase2-service-probes2-20261001.tar.gz.001.csv).
+CSV extracts: [e1-phase2-service-probes2-20261001.tar.gz.key-001.csv](e1-phase2-service-probes2-20261001.tar.gz.key-001.csv).

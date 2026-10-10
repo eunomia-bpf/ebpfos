@@ -1,15 +1,6 @@
 member,line_in_preview,record,key,value
 e1-admitted-l1-20261001/qemu-exit-code.txt,1,observation,text,1
 e1-admitted-l1-20261001/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00119-ge5f1ed9f621a-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #6 SMP PREEMPT_DYNAMIC Thu Oct  1 09:14:06 UTC 2026"
-e1-admitted-l1-20261001/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-e1-admitted-l1-20261001/guest.log,16,field,console,ttyS0
-e1-admitted-l1-20261001/guest.log,16,field,init,/init
-e1-admitted-l1-20261001/guest.log,16,field,panic,-1
-e1-admitted-l1-20261001/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-e1-admitted-l1-20261001/guest.log,76,observation,text,[    0.002540] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-e1-admitted-l1-20261001/guest.log,82,observation,text,[    0.003260] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-e1-admitted-l1-20261001/guest.log,224,observation,text,"[    1.611893]   ""trace_clock=local"""
-e1-admitted-l1-20261001/guest.log,224,field,trace_clock,"local"""
 e1-admitted-l1-20261001/guest.log,228,observation,text,[    1.621041] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 e1-admitted-l1-20261001/guest.log,252,observation,text,[    1.643131] # ebpfos-effect-services: pass:2 fail:0 skip:0 total:2
 e1-admitted-l1-20261001/guest.log,254,observation,text,[    1.645141] # Totals: pass:2 fail:0 skip:0 total:2

@@ -1,7 +1,0 @@
-member,line_in_preview,record,key,value
-e1-persistent-20261001/run.log,1,observation,text,E1_RUN=/workspaces/repository/results/e1-persistent-kvm-20261001 QEMU_RC=1
-e1-persistent-20261001/run.log,1,field,E1_RUN,/workspaces/repository/results/e1-persistent-kvm-20261001
-e1-persistent-20261001/run.log,1,field,QEMU_RC,1
-e1-persistent-20261001/local-run.log,1,observation,text,E1_RUN=/workspaces/repository/results/e1-persistent-local-libbpf-kvm-20261001 QEMU_RC=1
-e1-persistent-20261001/local-run.log,1,field,E1_RUN,/workspaces/repository/results/e1-persistent-local-libbpf-kvm-20261001
-e1-persistent-20261001/local-run.log,1,field,QEMU_RC,1

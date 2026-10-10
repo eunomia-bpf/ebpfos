@@ -1,0 +1,48 @@
+member,line_in_preview,record,key,value
+e1-locked-20261001/kernel-build-retry.log,304,observation,text,CC      arch/x86/boot/compressed/error.o
+e1-locked-20261001/kernel-build-retry.log,338,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+e1-locked-20261001/kernel-build.log,136,observation,text,make[3]: *** [/workspaces/repository/kernel/scripts/Makefile.build:548: kernel] Error 2
+e1-locked-20261001/kernel-build.log,166,observation,text,CC      block/blk-timeout.o
+e1-locked-20261001/kernel-build.log,343,observation,text,make[2]: *** [/workspaces/repository/kernel/Makefile:2165: .] Error 2
+e1-locked-20261001/kernel-build.log,344,observation,text,make[1]: *** [/workspaces/repository/kernel/Makefile:248: __sub-make] Error 2
+e1-locked-20261001/kernel-build.log,346,observation,text,make: *** [Makefile:248: __sub-make] Error 2
+e1-locked-20261001/kvm-probe-final/qemu-exit-code.txt,1,observation,text,1
+e1-locked-20261001/kvm-probe-final/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00152-g7c786b7f4d8b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Thu Oct  1 12:02:46 UTC 2026"
+e1-locked-20261001/kvm-probe-final/guest.log,292,observation,text,[    1.463264] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
+e1-locked-20261001/kvm-probe-final/guest.log,294,observation,text,[    1.465224] # Totals: pass:4 fail:0 skip:0 total:4
+e1-locked-20261001/kvm-probe-final/guest.log,344,observation,text,POLICY_ACTIVATE_PASS
+e1-locked-20261001/kvm-probe-final/guest.log,356,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+e1-locked-20261001/kvm-probe-final/guest.log,362,observation,text,PROGRAM e1_probe_locked_section PASS fd=5
+e1-locked-20261001/kvm-probe-final/guest.log,362,field,fd,5
+e1-locked-20261001/kvm-probe-final/guest.log,364,observation,text,LOAD_RESULT 0
+e1-locked-20261001/kvm-probe-final/kernel-head.txt,1,observation,text,6ecf1860f2e0996152454b98952e27edc93480aa
+e1-locked-20261001/kvm-probe-final/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-locked-20261001/kvm-probe-final/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-locked-20261001/kvm-probe-final/clang-version.txt,3,observation,text,Thread model: posix
+e1-locked-20261001/kvm-probe-final/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-locked-20261001/arena-probe/qemu-exit-code.txt,1,observation,text,1
+e1-locked-20261001/arena-probe/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-locked-20261001/arena-probe/guest.log,285,observation,text,POLICY_ACTIVATE_PASS
+e1-locked-20261001/arena-probe/guest.log,355,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+e1-locked-20261001/arena-probe/guest.log,361,observation,text,PROGRAM e1_probe_irq_arena FAIL fd=-2
+e1-locked-20261001/arena-probe/guest.log,361,field,fd,-2
+e1-locked-20261001/arena-probe/guest.log,363,observation,text,LOAD_RESULT -13
+e1-locked-20261001/arena-probe/kernel-head.txt,1,observation,text,3b78781ef84c8c1d309b38932f49d4783caaa532
+e1-locked-20261001/arena-probe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-locked-20261001/arena-probe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-locked-20261001/arena-probe/clang-version.txt,3,observation,text,Thread model: posix
+e1-locked-20261001/arena-probe/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-locked-20261001/kvm-probe/qemu-exit-code.txt,1,observation,text,1
+e1-locked-20261001/kvm-probe/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00152-g7c786b7f4d8b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Thu Oct  1 12:02:46 UTC 2026"
+e1-locked-20261001/kvm-probe/guest.log,290,observation,text,[    1.318870] # ebpfos-effect-services: pass:4 fail:0 skip:0 total:4
+e1-locked-20261001/kvm-probe/guest.log,292,observation,text,[    1.320844] # Totals: pass:4 fail:0 skip:0 total:4
+e1-locked-20261001/kvm-probe/guest.log,342,observation,text,POLICY_ACTIVATE_PASS
+e1-locked-20261001/kvm-probe/guest.log,354,observation,text,processed 22[    1.690577] e1-load (97) used greatest stack depth: 13032 bytes left
+e1-locked-20261001/kvm-probe/guest.log,362,observation,text,PROGRAM e1_probe_locked_section PASS fd=6
+e1-locked-20261001/kvm-probe/guest.log,362,field,fd,6
+e1-locked-20261001/kvm-probe/guest.log,364,observation,text,LOAD_RESULT 0
+e1-locked-20261001/kvm-probe/kernel-head.txt,1,observation,text,6ecf1860f2e0996152454b98952e27edc93480aa
+e1-locked-20261001/kvm-probe/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-locked-20261001/kvm-probe/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-locked-20261001/kvm-probe/clang-version.txt,3,observation,text,Thread model: posix
+e1-locked-20261001/kvm-probe/clang-version.txt,4,observation,text,InstalledDir: /usr/bin

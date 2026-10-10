@@ -1,33 +1,8 @@
 member,line_in_preview,record,key,value
 e1-canonical-frame-stock-20261001/qemu-exit-code.txt,1,observation,text,1
 e1-canonical-frame-stock-20261001/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Thu Oct  1 07:43:39 UTC 2026"
-e1-canonical-frame-stock-20261001/guest.log,16,observation,text,Command line: console=ttyS0 init=/init panic=-1
-e1-canonical-frame-stock-20261001/guest.log,16,field,console,ttyS0
-e1-canonical-frame-stock-20261001/guest.log,16,field,init,/init
-e1-canonical-frame-stock-20261001/guest.log,16,field,panic,-1
-e1-canonical-frame-stock-20261001/guest.log,60,observation,text,last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-e1-canonical-frame-stock-20261001/guest.log,70,observation,text,last_pfn = 0x140000 max_arch_pfn = 0x400000000
-e1-canonical-frame-stock-20261001/guest.log,76,observation,text,last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-e1-canonical-frame-stock-20261001/guest.log,198,observation,text,Kernel command line: console=ttyS0 init=/init panic=-1
-e1-canonical-frame-stock-20261001/guest.log,198,field,console,ttyS0
-e1-canonical-frame-stock-20261001/guest.log,198,field,init,/init
-e1-canonical-frame-stock-20261001/guest.log,198,field,panic,-1
-e1-canonical-frame-stock-20261001/guest.log,202,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
-e1-canonical-frame-stock-20261001/guest.log,226,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
-e1-canonical-frame-stock-20261001/guest.log,226,field,vector,0x30
-e1-canonical-frame-stock-20261001/guest.log,226,field,apic1,0
-e1-canonical-frame-stock-20261001/guest.log,226,field,pin1,2
-e1-canonical-frame-stock-20261001/guest.log,226,field,apic2,-1
-e1-canonical-frame-stock-20261001/guest.log,226,field,pin2,-1
-e1-canonical-frame-stock-20261001/guest.log,230,observation,text,Calibrating delay loop (skipped) preset value.. 4400.00 BogoMIPS (lpj=8800000)
-e1-canonical-frame-stock-20261001/guest.log,230,field,lpj,8800000)
 e1-canonical-frame-stock-20261001/guest.log,318,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 e1-canonical-frame-stock-20261001/guest.log,322,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-e1-canonical-frame-stock-20261001/guest.log,340,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
-e1-canonical-frame-stock-20261001/guest.log,340,field,timestamp_bits,62
-e1-canonical-frame-stock-20261001/guest.log,340,field,max_order,20
-e1-canonical-frame-stock-20261001/guest.log,340,field,bucket_order,0
-e1-canonical-frame-stock-20261001/guest.log,344,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
 e1-canonical-frame-stock-20261001/guest.log,386,observation,text,processed 122 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
 e1-canonical-frame-stock-20261001/guest.log,392,observation,text,PROGRAM e1_pipe_poll PASS fd=5
 e1-canonical-frame-stock-20261001/guest.log,392,field,fd,5

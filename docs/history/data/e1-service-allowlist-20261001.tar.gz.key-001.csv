@@ -4,15 +4,6 @@ e1-service-allowlist-20261001/kunit-build-final.log,304,observation,text,CC     
 e1-service-allowlist-20261001/kunit-build-final.log,331,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#5)
 e1-service-allowlist-20261001/after-r-build.log,64,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#6)
 e1-service-allowlist-20261001/kunit-guest/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00118-g7cdde962e973-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #5 SMP PREEMPT_DYNAMIC Thu Oct  1 09:11:34 UTC 2026"
-e1-service-allowlist-20261001/kunit-guest/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-e1-service-allowlist-20261001/kunit-guest/guest.log,16,field,console,ttyS0
-e1-service-allowlist-20261001/kunit-guest/guest.log,16,field,init,/init
-e1-service-allowlist-20261001/kunit-guest/guest.log,16,field,panic,-1
-e1-service-allowlist-20261001/kunit-guest/guest.log,66,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-e1-service-allowlist-20261001/kunit-guest/guest.log,76,observation,text,[    0.002383] last_pfn = 0x140000 max_arch_pfn = 0x400000000
-e1-service-allowlist-20261001/kunit-guest/guest.log,82,observation,text,[    0.003104] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-e1-service-allowlist-20261001/kunit-guest/guest.log,264,observation,text,"[    1.656703]   ""trace_clock=local"""
-e1-service-allowlist-20261001/kunit-guest/guest.log,264,field,trace_clock,"local"""
 e1-service-allowlist-20261001/kunit-guest/guest.log,268,observation,text,[    1.664744] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
 e1-service-allowlist-20261001/kunit-guest/guest.log,292,observation,text,[    1.685676] # ebpfos-effect-services: pass:2 fail:0 skip:0 total:2
 e1-service-allowlist-20261001/kunit-guest/guest.log,294,observation,text,[    1.687435] # Totals: pass:2 fail:0 skip:0 total:2
