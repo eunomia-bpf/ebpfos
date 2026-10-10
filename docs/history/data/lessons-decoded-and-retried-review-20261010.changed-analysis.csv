@@ -1,0 +1,17 @@
+source,path,paragraphs
+changed-analysis-scope.json.gz,docs/history/data/lessons-merges-and-delivery-review-20261010.md,6
+changed-analysis-scope.json.gz,docs/history/data/p-byte-regions-20261009.tar.gz.md,8
+changed-analysis-scope.json.gz,docs/history/data/p-encoded-refusals-20261010.md,6
+changed-analysis-scope.json.gz,docs/history/data/p-encoded-refusals-20261010.tar.gz.md,7
+changed-analysis-scope.json.gz,docs/history/data/proto-bpf-loop-record-static-at-35-20261010.md,8
+changed-analysis-scope.json.gz,docs/history/data/px1-completion-result-owner-20261010a.md,7
+changed-analysis-scope.json.gz,docs/history/data/px3-bextr-start-length-domain-20261010-01.md,7
+changed-analysis-scope.json.gz,docs/history/data/px3-bextr-start-length-domain-20261010-02.md,7
+changed-analysis-scope.json.gz,docs/history/data/q-candidate-source-proof-20261004.tar.gz.md,8
+changed-analysis-scope.json.gz,docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md,10
+changed-analysis-scope.json.gz,docs/history/data/q-pushf-pinned-cut-20261004.tar.gz.md,9
+changed-analysis-scope.json.gz,docs/history/data/sc-ambiguous-storage-effects-20261009-archive-audit.json.md,7
+changed-analysis-scope.json.gz,docs/history/data/sc-ambiguous-storage-effects-20261009-commit.json.md,7
+changed-analysis-scope.json.gz,docs/history/data/sc-ambiguous-storage-effects-20261009.tar.gz.md,7
+changed-analysis-scope.json.gz,docs/history/data/sc-read-alternatives-20261010.tar.gz.md,7
+changed-analysis-scope.json.gz,docs/history/data/v-bounded-writer-loops-20261009.tar.gz.md,8
