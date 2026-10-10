@@ -1,29 +1,15 @@
-# sc-source-pointer-storage-20261009.tar.audit.json
+# Source-pointer storage: archive integrity audit
 
-Recorded 2026-10-10 from `results/sc-source-pointer-storage-20261009.tar.audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-source-pointer-storage-20261009.tar.audit.json`. CSV: [sc-source-pointer-storage-20261009.tar.audit.json.001.csv](sc-source-pointer-storage-20261009.tar.audit.json.001.csv), [sc-source-pointer-storage-20261009.tar.audit.json.inspection.csv](sc-source-pointer-storage-20261009.tar.audit.json.inspection.csv). The inspection CSV preserves the complete saved JSON and prior analysis; the original extract retains its parsed observations.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc source pointer storage 20261009.tar.audit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Record | Current result | Execution scope |
+| --- | --- | --- |
+| archive integrity audit | Historical artifact statement retained | No admission or differential test |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+It records archive/member hash and gzip checks and no canonical copy. These are artifact-integrity observations, not verifier or workload execution.
 
-Observed results (source statements, including failed attempts):
+The [archive analysis](sc-source-pointer-storage-20261009.tar.gz.md) records the source-pointer candidate, failed coverage/writer-retention checks, actual input distinction and open problems. This review ran no compiler, guest or whole-image batch.
 
-- `sc-source-pointer-storage-20261009.tar.audit.json`: gzip_crc_pass=true
-- `sc-source-pointer-storage-20261009.tar.audit.json:artifact-counts`: regular_files=1
-- `sc-source-pointer-storage-20261009.tar.audit.json:artifact-counts`: member_bytes=330
+## Retention
 
-The extract contains 11 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-source-pointer-storage-20261009.tar.audit.json.001.csv](sc-source-pointer-storage-20261009.tar.audit.json.001.csv).
+Raw is eligible for retirement after this analysis and all linked extracts are pushed and indexed.

@@ -1,0 +1,1416 @@
+"member","line_in_preview","record","key","value"
+"sc-source-pointer-storage-20261009/before-run.json","0","json_document","complete_saved_document","{
+  ""argv"": [
+    ""opt-18"",
+    ""-load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded.so"",
+    ""-load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/kop-bindings.so"",
+    ""-load-pass-plugin=/workspaces/repository/results/sc-optimized-local-storage-20261009/asm-files.so"",
+    ""-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-indirect-discovery,verify"",
+    ""-disable-output"",
+    ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc""
+  ],
+  ""exit"": 0,
+  ""elapsed_seconds"": 158.95083005260676,
+  ""compiler_inputs"": {
+    ""guarded.so"": ""13a901be1f7c81aa83372d7ff00972565a7a5308119d0d49cadb4ad955d47cdf"",
+    ""kop-bindings.so"": ""40b40fe6cef2f553105caab88672afafbb761dc93a196fb8062e2dc7016747c2"",
+    ""asm-files.so"": ""9791230b4516631ddd447a63137a2ad496b05df702441c112bbfe3354015868d"",
+    ""guarded-compiler/indirect_calls/asm_control_effects.h"": ""d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070"",
+    ""guarded-compiler/static_calls/indirect_calls.h"": ""9c807fdf5b106947ec7abb499d5a611eaa8e8f4b94e602300120332ecf372cf7"",
+    ""guarded-compiler/indirect_calls/lower.h"": ""c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275"",
+    ""guarded-compiler/static_calls/pass.cpp"": ""3a3a8714b9c20fc7eb6450db71e1ee5cbbbd037d0994fab674c27bae88092607""
+  },
+  ""compiler_inputs_unchanged"": true,
+  ""compiler_source"": ""5865b17e fixed-dependency baseline plus optimized whole-storage address declarations"",
+  ""environment"": {
+    ""EBPFOS_STATIC_CALL_BTF"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"",
+    ""EBPFOS_TYPE_BTF"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"",
+    ""EBPFOS_INDIRECT_OUT"": ""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-discovery.json"",
+    ""EBPFOS_STATIC_BINDINGS_OUT"": ""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-static.json"",
+    ""EBPFOS_FIELD_BINDINGS_OUT"": ""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-fields.json"",
+    ""EBPFOS_ASM_FILES_CATALOG"": ""/workspaces/repository/results/sc-optimized-local-storage-20261009/catalog.json"",
+    ""EBPFOS_ASM_FILES_FEATURES"": ""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv"",
+    ""EBPFOS_ASM_FILES_IMAGE"": ""-"",
+    ""EBPFOS_ASM_FILES_REPORT"": ""/workspaces/repository/results/sc-optimized-local-storage-20261009/guarded-assembly.json""
+  }
+}
+"
+"sc-source-pointer-storage-20261009/candidate-summary.json","0","json_document","complete_saved_document","{
+  ""unattributed_before"": 19406,
+  ""unattributed_candidate"": 19347,
+  ""resolved_sites"": 69,
+  ""resolved_writers"": 29,
+  ""new_uncertain_sites"": 10,
+  ""refined_existing_sites"": 0,
+  ""resolved_core_sites"": 5,
+  ""resolved_core_writers"": 2,
+  ""new_core_uncertain_sites"": 0,
+  ""core_resolved_by_function"": {
+    ""trace_pid_list_clear"": 3,
+    ""trace_pid_list_set"": 2
+  },
+  ""new_uncertain_by_function"": {
+    ""acpi_ns_root_initialize"": 10
+  },
+  ""scoped_before"": 642,
+  ""scoped_candidate"": 645,
+  ""closed_fields"": 0,
+  ""fields"": 1608,
+  ""unresolved_calls"": 3514,
+  ""dispatches_unchanged"": true,
+  ""candidate"": ""deferred; neither largest allocation/scheduler writer group nor APIC/clocksource target set closes"",
+  ""product_unchanged"": true,
+  ""credited_admissions"": 0,
+  ""differential"": ""not executed""
+}
+"
+"sc-source-pointer-storage-20261009/checks-failed-coverage.json","0","json_document","complete_saved_document","{
+  ""whole_image_llvm_verify_pass"": true,
+  ""candidate_inputs_unchanged"": true,
+  ""static_compiler_controls_pass"": true,
+  ""indirect_compiler_controls_pass"": true,
+  ""previous_control_builds"": true,
+  ""previous_control_fails_observed_missing_view"": true,
+  ""unique_source_site_ids"": true,
+  ""balanced_source_site_counts"": true,
+  ""no_refined_sites_counted_as_gains"": true,
+  ""no_added_core_uncertainty"": true,
+  ""field_identity_sets_retained"": true,
+  ""field_targets_and_prototypes_unchanged"": true,
+  ""field_uncertainty_retained"": true,
+  ""field_null_producers_retained"": true,
+  ""field_sources_retained"": true,
+  ""calls_unchanged"": true,
+  ""object_identity_sets_retained"": true,
+  ""object_targets_and_unknown_retained"": true,
+  ""scoped_writes_and_fields_retained"": false,
+  ""static_bindings_unchanged"": true,
+  ""binding_fields_change_only_by_additional_writers"": false,
+  ""parameters_unchanged"": true,
+  ""dispatches_and_specializations_unchanged"": true,
+  ""largest_inspection_completed"": true,
+  ""storage_inspection_completed"": true,
+  ""product_cpp_unchanged"": true
+}
+"
+"sc-source-pointer-storage-20261009/coverage-failures.json","0","json_document","complete_saved_document","{
+  ""scoped_sites_lost"": [
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:103"",
+      ""btf_object"": 30534,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 0,
+          ""name"": ""struct .implementation"",
+          ""record"": 11394
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 104,
+      ""line"": 169,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""@acpi_ut_osi_implementation""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:109"",
+      ""btf_object"": 30534,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 7,
+          ""name"": ""struct acpi_object_addr_handler.handler"",
+          ""record"": 30496
+        },
+        {
+          ""member"": 5,
+          ""name"": ""struct acpi_object_data.handler"",
+          ""record"": 30503
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 110,
+      ""line"": 176,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:108""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:119"",
+      ""btf_object"": 30534,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 7,
+          ""name"": ""struct acpi_object_addr_handler.handler"",
+          ""record"": 30496
+        },
+        {
+          ""member"": 5,
+          ""name"": ""struct acpi_object_data.handler"",
+          ""record"": 30503
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 120,
+      ""line"": 184,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:112""
+    }
+  ],
+  ""scoped_sites_added"": [
+    {
+      ""address"": ""acpi_ds_create_buffer_field:instruction:94"",
+      ""btf_object"": 0,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 0,
+          ""name"": ""struct .implementation"",
+          ""record"": 11394
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/dsfield.c"",
+      ""function"": ""acpi_ds_create_buffer_field"",
+      ""instruction"": 95,
+      ""line"": 225,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ds_create_buffer_field:instruction:93""
+    },
+    {
+      ""address"": ""acpi_ds_create_buffer_field:instruction:98"",
+      ""btf_object"": 0,
+      ""bytes"": 4,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 11,
+          ""name"": ""struct acpi_object_addr_handler.setup"",
+          ""record"": 30496
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/dsfield.c"",
+      ""function"": ""acpi_ds_create_buffer_field"",
+      ""instruction"": 99,
+      ""line"": 226,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ds_create_buffer_field:instruction:97""
+    },
+    {
+      ""address"": ""acpi_ex_prep_field_value:instruction:212"",
+      ""btf_object"": 0,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 0,
+          ""name"": ""struct .implementation"",
+          ""record"": 11394
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/exprep.c"",
+      ""function"": ""acpi_ex_prep_field_value"",
+      ""instruction"": 213,
+      ""line"": 514,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ex_prep_field_value:instruction:211""
+    },
+    {
+      ""address"": ""acpi_ex_prep_field_value:instruction:217"",
+      ""btf_object"": 0,
+      ""bytes"": 4,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 11,
+          ""name"": ""struct acpi_object_addr_handler.setup"",
+          ""record"": 30496
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/exprep.c"",
+      ""function"": ""acpi_ex_prep_field_value"",
+      ""instruction"": 218,
+      ""line"": 517,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ex_prep_field_value:instruction:216""
+    },
+    {
+      ""address"": ""acpi_ns_repair_CST:instruction:123"",
+      ""btf_object"": 0,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 7,
+          ""name"": ""struct acpi_object_addr_handler.handler"",
+          ""record"": 30496
+        },
+        {
+          ""member"": 5,
+          ""name"": ""struct acpi_object_data.handler"",
+          ""record"": 30503
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsrepair2.c"",
+      ""function"": ""acpi_ns_repair_CST"",
+      ""instruction"": 124,
+      ""line"": 463,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_repair_CST:instruction:118""
+    },
+    {
+      ""address"": ""acpi_remove_address_space_handler:instruction:61"",
+      ""btf_object"": 0,
+      ""bytes"": 8,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""fields"": [
+        {
+          ""member"": 7,
+          ""name"": ""struct acpi_object_notify_handler.handler"",
+          ""record"": 30516
+        }
+      ],
+      ""file"": ""kernel-src/drivers/acpi/acpica/evxfregn.c"",
+      ""function"": ""acpi_remove_address_space_handler"",
+      ""instruction"": 103,
+      ""line"": 231,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_remove_address_space_handler:instruction:102""
+    }
+  ],
+  ""lost_sites_now_global"": [
+    {
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 104,
+      ""reason"": ""unmapped_code_residence"",
+      ""address"": ""acpi_ns_root_initialize:instruction:103""
+    },
+    {
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 110,
+      ""reason"": ""unmapped_code_residence"",
+      ""address"": ""acpi_ns_root_initialize:instruction:109""
+    },
+    {
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 120,
+      ""reason"": ""unmapped_code_residence"",
+      ""address"": ""acpi_ns_root_initialize:instruction:119""
+    }
+  ],
+  ""binding_writer_losses"": [
+    {
+      ""field"": ""struct .implementation"",
+      ""removed_writers"": [
+        ""acpi_ns_root_initialize""
+      ],
+      ""closed"": false
+    },
+    {
+      ""field"": ""struct acpi_object_addr_handler.handler"",
+      ""removed_writers"": [
+        ""acpi_ns_root_initialize""
+      ],
+      ""closed"": false
+    },
+    {
+      ""field"": ""struct acpi_object_data.handler"",
+      ""removed_writers"": [
+        ""acpi_ns_root_initialize""
+      ],
+      ""closed"": false
+    }
+  ],
+  ""candidate_not_applied"": true
+}
+"
+"sc-source-pointer-storage-20261009/decision.json","0","json_document","complete_saved_document","{
+  ""decision"": ""defer; no product changes"",
+  ""reason"": [
+    ""No leading APIC/clocksource target set closes"",
+    ""Only five CORE writes resolved, outside the largest allocation/scheduler groups"",
+    ""Two comparison checks fail: scoped effect coverage and binding writer retention""
+  ],
+  ""compiler_controls"": ""both suites pass; previous-analysis control builds and fails the new positive case"",
+  ""canonical_LLVM_verification"": ""pass"",
+  ""WK_acceptance"": ""no gains credited; latest full stock run pending"",
+  ""native_BPF_differential"": ""not executed"",
+  ""larger_core_cause"": ""Known child-node extents do not cover the accesses; every incoming path must retain its containing native object and overlays"",
+  ""evidence_identity"": {
+    ""inspected_sites"": 49,
+    ""matches_original_report_address_file_line"": 49,
+    ""all_match"": true
+  }
+}
+"
+"sc-source-pointer-storage-20261009/guarded-run.json","0","json_document","complete_saved_document","{
+  ""argv"": [
+    ""opt-18"",
+    ""-load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so"",
+    ""-load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/kop-bindings.so"",
+    ""-load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/asm-files.so"",
+    ""-passes=ebpfos-koperation-bindings,ebpfos-asm-file-batch,ebpfos-static-call-lower,ebpfos-indirect-lower,ebpfos-indirect-discovery,verify"",
+    ""-disable-output"",
+    ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc""
+  ],
+  ""exit"": 0,
+  ""elapsed_seconds"": 151.8650895683095,
+  ""compiler_inputs"": {
+    ""guarded.so"": ""7678b135caf7fd8bbfea70c9d1d97f743ab069cff6a935045013b8a6b54d54df"",
+    ""kop-bindings.so"": ""40b40fe6cef2f553105caab88672afafbb761dc93a196fb8062e2dc7016747c2"",
+    ""asm-files.so"": ""9791230b4516631ddd447a63137a2ad496b05df702441c112bbfe3354015868d"",
+    ""guarded-compiler/indirect_calls/asm_control_effects.h"": ""d9c38705d91734364a8e246614cd195cb1dfa4df33afe88e7b9ab5d02c7c7070"",
+    ""guarded-compiler/static_calls/indirect_calls.h"": ""9c807fdf5b106947ec7abb499d5a611eaa8e8f4b94e602300120332ecf372cf7"",
+    ""guarded-compiler/indirect_calls/lower.h"": ""c86e0b725191f3468bd0692c61956b67302e2943aec3346665e5e37db4932275"",
+    ""guarded-compiler/static_calls/pass.cpp"": ""f633993513151bcd6cc70e5c44ec044a1dfffa2d2cfd117748037a4a7c1d7a41""
+  },
+  ""compiler_inputs_unchanged"": true,
+  ""compiler_source"": ""4e3a2f29 fixed-dependency baseline plus storage-only retained pointer declarations"",
+  ""environment"": {
+    ""EBPFOS_STATIC_CALL_BTF"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"",
+    ""EBPFOS_TYPE_BTF"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"",
+    ""EBPFOS_INDIRECT_OUT"": ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded-discovery.json"",
+    ""EBPFOS_STATIC_BINDINGS_OUT"": ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded-static.json"",
+    ""EBPFOS_FIELD_BINDINGS_OUT"": ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded-fields.json"",
+    ""EBPFOS_ASM_FILES_CATALOG"": ""/workspaces/repository/results/sc-source-pointer-storage-20261009/catalog.json"",
+    ""EBPFOS_ASM_FILES_FEATURES"": ""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv"",
+    ""EBPFOS_ASM_FILES_IMAGE"": ""-"",
+    ""EBPFOS_ASM_FILES_REPORT"": ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded-assembly.json""
+  }
+}
+"
+"sc-source-pointer-storage-20261009/indirect_calls-suite-run.json","0","json_document","complete_saved_document","{
+  ""argv"": [
+    ""/usr/bin/python3"",
+    ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded-compiler/indirect_calls/test.py"",
+    ""--plugin"",
+    ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so"",
+    ""--out"",
+    ""/workspaces/repository/results/sc-source-pointer-storage-20261009/indirect_calls-suite""
+  ],
+  ""exit"": 0,
+  ""elapsed_seconds"": 85.17868437245488
+}
+"
+"sc-source-pointer-storage-20261009/input-provenance.json","0","json_document","complete_saved_document","{
+  ""canonical"": {
+    ""/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc"": {
+      ""sha256"": ""d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea"",
+      ""bytes"": 140173176
+    },
+    ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"": {
+      ""sha256"": ""2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798"",
+      ""bytes"": 2573062
+    },
+    ""/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv"": {
+      ""sha256"": ""20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321"",
+      ""bytes"": 9254
+    }
+  },
+  ""assembly_image"": {
+    ""reference"": ""results/p-asm-files-20261007.tar.gz:p-asm-files-20261007/image.elf"",
+    ""sha256"": ""6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4"",
+    ""used_in_memory_only"": true,
+    ""same_before_after"": true
+  },
+  ""canonical_native_image"": {
+    ""reference"": ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux"",
+    ""sha256"": ""ebbb08d17f531b88dcb3432e55c9f4615a7faeac5b2505a75af45717b15fb29b""
+  },
+  ""images_equal"": false,
+  ""limitation"": ""Assembly-file lifting uses the identical pre-existing P ELF before and after; its identity differs from canonical native vmlinux. No native/BPF execution or admission attributed to this measurement."",
+  ""canonical_copied"": false
+}
+"
+"sc-source-pointer-storage-20261009/inspection-identity-check.json","0","json_document","complete_saved_document","{
+  ""inspected_sites"": 49,
+  ""matches_original_report_address_file_line"": 49,
+  ""all_match"": true
+}
+"
+"sc-source-pointer-storage-20261009/product-unchanged.json","0","json_document","complete_saved_document","{
+  ""pass.cpp"": true,
+  ""indirect_calls.h"": true,
+  ""test_object_types.cpp"": true
+}
+"
+"sc-source-pointer-storage-20261009/regression-review.json","0","json_document","complete_saved_document","{
+  ""completed_run"": ""wk-20261009T121314Z"",
+  ""completed_admission_loss_owners"": [
+    ""U"",
+    ""V""
+  ],
+  ""completed_sc_owned_losses"": 0,
+  ""latest_compiler_losses_previously_admitted"": 0,
+  ""latest_stock_admission"": ""pending""
+}
+"
+"sc-source-pointer-storage-20261009/site-delta.json","0","json_document","complete_saved_document","{
+  ""resolved"": [
+    {
+      ""address"": ""__static_call_transform:instruction:45"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_transform"",
+      ""instruction"": 51,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-24""
+    },
+    {
+      ""address"": ""__static_call_transform:instruction:57"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_transform"",
+      ""instruction"": 58,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""__static_call_transform:instruction:56""
+    },
+    {
+      ""address"": ""__static_call_transform:instruction:78"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_transform"",
+      ""instruction"": 84,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-23""
+    },
+    {
+      ""address"": ""__static_call_transform:instruction:90"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_transform"",
+      ""instruction"": 91,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""__static_call_transform:instruction:89""
+    },
+    {
+      ""address"": ""__static_call_transform:instruction:107"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_transform"",
+      ""instruction"": 113,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""__static_call_transform:instruction:26""
+    },
+    {
+      ""address"": ""__static_call_transform:instruction:119"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_transform"",
+      ""instruction"": 120,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""__static_call_transform:instruction:118""
+    },
+    {
+      ""address"": ""__static_call_update_early:instruction:20"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_update_early"",
+      ""instruction"": 25,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-23""
+    },
+    {
+      ""address"": ""__static_call_update_early:instruction:31"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""__static_call_update_early"",
+      ""instruction"": 32,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""__static_call_update_early:instruction:30""
+    },
+    {
+      ""address"": ""acpi_ds_build_internal_package_obj:instruction:142"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dspkginit.c"",
+      ""function"": ""acpi_ds_build_internal_package_obj"",
+      ""instruction"": 164,
+      ""line"": 186,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""45""
+    },
+    {
+      ""address"": ""acpi_ds_build_internal_package_obj:instruction:233"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dspkginit.c"",
+      ""function"": ""acpi_ds_build_internal_package_obj"",
+      ""instruction"": 238,
+      ""line"": 274,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""null""
+    },
+    {
+      ""address"": ""acpi_ds_create_buffer_field:instruction:94"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dsfield.c"",
+      ""function"": ""acpi_ds_create_buffer_field"",
+      ""instruction"": 95,
+      ""line"": 225,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ds_create_buffer_field:instruction:93""
+    },
+    {
+      ""address"": ""acpi_ds_create_buffer_field:instruction:98"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dsfield.c"",
+      ""function"": ""acpi_ds_create_buffer_field"",
+      ""instruction"": 99,
+      ""line"": 226,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ds_create_buffer_field:instruction:97""
+    },
+    {
+      ""address"": ""acpi_ds_init_field_objects:instruction:84"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dsfield.c"",
+      ""function"": ""acpi_ds_init_field_objects"",
+      ""instruction"": 85,
+      ""line"": 647,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ds_init_field_objects:instruction:82""
+    },
+    {
+      ""address"": ""acpi_ds_init_package_element:instruction:44"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dspkginit.c"",
+      ""function"": ""acpi_ds_init_package_element"",
+      ""instruction"": 118,
+      ""line"": 473,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""1""
+    },
+    {
+      ""address"": ""acpi_ds_init_package_element:instruction:61"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/dspkginit.c"",
+      ""function"": ""acpi_ds_init_package_element"",
+      ""instruction"": 120,
+      ""line"": 474,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ds_init_package_element:instruction:117""
+    },
+    {
+      ""address"": ""acpi_ex_prep_field_value:instruction:212"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/exprep.c"",
+      ""function"": ""acpi_ex_prep_field_value"",
+      ""instruction"": 213,
+      ""line"": 514,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ex_prep_field_value:instruction:211""
+    },
+    {
+      ""address"": ""acpi_ex_prep_field_value:instruction:217"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/exprep.c"",
+      ""function"": ""acpi_ex_prep_field_value"",
+      ""instruction"": 218,
+      ""line"": 517,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ex_prep_field_value:instruction:216""
+    },
+    {
+      ""address"": ""acpi_ex_release_all_mutexes:instruction:50"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/exmutex.c"",
+      ""function"": ""acpi_ex_release_all_mutexes"",
+      ""instruction"": 51,
+      ""line"": 500,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""0""
+    },
+    {
+      ""address"": ""acpi_ex_release_all_mutexes:instruction:52"",
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/exmutex.c"",
+      ""function"": ""acpi_ex_release_all_mutexes"",
+      ""instruction"": 54,
+      ""line"": 501,
+      ""reason"": ""memory_intrinsic""
+    },
+    {
+      ""address"": ""acpi_extract_apple_properties:instruction:213"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/x86/apple.c"",
+      ""function"": ""acpi_extract_apple_properties"",
+      ""instruction"": 220,
+      ""line"": 101,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""4""
+    },
+    {
+      ""address"": ""acpi_extract_apple_properties:instruction:221"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/x86/apple.c"",
+      ""function"": ""acpi_extract_apple_properties"",
+      ""instruction"": 222,
+      ""line"": 102,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_extract_apple_properties:instruction:173""
+    },
+    {
+      ""address"": ""acpi_extract_apple_properties:instruction:224"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/x86/apple.c"",
+      ""function"": ""acpi_extract_apple_properties"",
+      ""instruction"": 225,
+      ""line"": 103,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_extract_apple_properties:instruction:223""
+    },
+    {
+      ""address"": ""acpi_extract_properties:instruction:77"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/property.c"",
+      ""function"": ""acpi_extract_properties"",
+      ""instruction"": 81,
+      ""line"": 471,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""4""
+    },
+    {
+      ""address"": ""acpi_extract_properties:instruction:83"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/property.c"",
+      ""function"": ""acpi_extract_properties"",
+      ""instruction"": 84,
+      ""line"": 472,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_extract_properties:instruction:82""
+    },
+    {
+      ""address"": ""acpi_extract_properties:instruction:85"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/property.c"",
+      ""function"": ""acpi_extract_properties"",
+      ""instruction"": 87,
+      ""line"": 474,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""0""
+    },
+    {
+      ""address"": ""acpi_extract_properties:instruction:85"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/property.c"",
+      ""function"": ""acpi_extract_properties"",
+      ""instruction"": 166,
+      ""line"": 528,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_extract_properties:instruction:165""
+    },
+    {
+      ""address"": ""acpi_ns_repair_CST:instruction:123"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsrepair2.c"",
+      ""function"": ""acpi_ns_repair_CST"",
+      ""instruction"": 124,
+      ""line"": 463,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_repair_CST:instruction:118""
+    },
+    {
+      ""address"": ""acpi_processor_set_pdc:instruction:36"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/processor_pdc.c"",
+      ""function"": ""acpi_processor_set_pdc"",
+      ""instruction"": 126,
+      ""line"": 54,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""3""
+    },
+    {
+      ""address"": ""acpi_processor_set_pdc:instruction:127"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/processor_pdc.c"",
+      ""function"": ""acpi_processor_set_pdc"",
+      ""instruction"": 128,
+      ""line"": 55,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""12""
+    },
+    {
+      ""address"": ""acpi_processor_set_pdc:instruction:129"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/processor_pdc.c"",
+      ""function"": ""acpi_processor_set_pdc"",
+      ""instruction"": 130,
+      ""line"": 56,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_processor_set_pdc:instruction:48""
+    },
+    {
+      ""address"": ""acpi_ps_alloc_op:instruction:84"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/psutils.c"",
+      ""function"": ""acpi_ps_alloc_op"",
+      ""instruction"": 85,
+      ""line"": 122,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ps_alloc_op:argument:1""
+    },
+    {
+      ""address"": ""acpi_ps_alloc_op:instruction:86"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/psutils.c"",
+      ""function"": ""acpi_ps_alloc_op"",
+      ""instruction"": 87,
+      ""line"": 123,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ps_alloc_op:instruction:75""
+    },
+    {
+      ""address"": ""acpi_ps_complete_this_op:instruction:153"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/psparse.c"",
+      ""function"": ""acpi_ps_complete_this_op"",
+      ""instruction"": 160,
+      ""line"": 258,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ps_complete_this_op:instruction:108""
+    },
+    {
+      ""address"": ""acpi_ps_complete_this_op:instruction:153"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/psparse.c"",
+      ""function"": ""acpi_ps_complete_this_op"",
+      ""instruction"": 166,
+      ""line"": 264,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ps_complete_this_op:instruction:165""
+    },
+    {
+      ""address"": ""acpi_remove_address_space_handler:instruction:61"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/evxfregn.c"",
+      ""function"": ""acpi_remove_address_space_handler"",
+      ""instruction"": 103,
+      ""line"": 231,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_remove_address_space_handler:instruction:102""
+    },
+    {
+      ""address"": ""acpi_ut_allocate_object_desc_dbg:instruction:28"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utobject.c"",
+      ""function"": ""acpi_ut_allocate_object_desc_dbg"",
+      ""instruction"": 29,
+      ""line"": 369,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""14""
+    },
+    {
+      ""address"": ""acpi_ut_copy_ielement_to_eelement:instruction:35"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utcopy.c"",
+      ""function"": ""acpi_ut_copy_ielement_to_eelement"",
+      ""instruction"": 47,
+      ""line"": 248,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""4""
+    },
+    {
+      ""address"": ""acpi_ut_copy_ielement_to_eelement:instruction:50"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utcopy.c"",
+      ""function"": ""acpi_ut_copy_ielement_to_eelement"",
+      ""instruction"": 51,
+      ""line"": 249,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_copy_ielement_to_eelement:instruction:49""
+    },
+    {
+      ""address"": ""acpi_ut_copy_ielement_to_eelement:instruction:53"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utcopy.c"",
+      ""function"": ""acpi_ut_copy_ielement_to_eelement"",
+      ""instruction"": 54,
+      ""line"": 250,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_copy_ielement_to_eelement:instruction:52""
+    },
+    {
+      ""address"": ""acpi_ut_copy_iobject_to_eobject:instruction:10"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utcopy.c"",
+      ""function"": ""acpi_ut_copy_iobject_to_eobject"",
+      ""instruction"": 29,
+      ""line"": 322,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_copy_iobject_to_eobject:instruction:28""
+    },
+    {
+      ""address"": ""acpi_ut_copy_iobject_to_eobject:instruction:32"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utcopy.c"",
+      ""function"": ""acpi_ut_copy_iobject_to_eobject"",
+      ""instruction"": 33,
+      ""line"": 323,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_copy_iobject_to_eobject:instruction:31""
+    },
+    {
+      ""address"": ""acpi_ut_copy_iobject_to_eobject:instruction:34"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utcopy.c"",
+      ""function"": ""acpi_ut_copy_iobject_to_eobject"",
+      ""instruction"": 35,
+      ""line"": 324,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_copy_iobject_to_eobject:instruction:22""
+    },
+    {
+      ""address"": ""acpi_ut_create_generic_state:instruction:34"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utstate.c"",
+      ""function"": ""acpi_ut_create_generic_state"",
+      ""instruction"": 35,
+      ""line"": 94,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""2""
+    },
+    {
+      ""address"": ""acpi_ut_create_internal_object_dbg:instruction:34"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utobject.c"",
+      ""function"": ""acpi_ut_create_internal_object_dbg"",
+      ""instruction"": 35,
+      ""line"": 91,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""28""
+    },
+    {
+      ""address"": ""acpi_ut_create_internal_object_dbg:instruction:36"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utobject.c"",
+      ""function"": ""acpi_ut_create_internal_object_dbg"",
+      ""instruction"": 37,
+      ""line"": 92,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""1""
+    },
+    {
+      ""address"": ""acpi_ut_create_internal_object_dbg:instruction:16"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utobject.c"",
+      ""function"": ""acpi_ut_create_internal_object_dbg"",
+      ""instruction"": 38,
+      ""line"": 96,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_create_internal_object_dbg:instruction:25""
+    },
+    {
+      ""address"": ""acpi_ut_create_internal_object_dbg:instruction:41"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utobject.c"",
+      ""function"": ""acpi_ut_create_internal_object_dbg"",
+      ""instruction"": 42,
+      ""line"": 107,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ut_create_internal_object_dbg:instruction:40""
+    },
+    {
+      ""address"": ""acpi_ut_create_internal_object_dbg:instruction:43"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/utobject.c"",
+      ""function"": ""acpi_ut_create_internal_object_dbg"",
+      ""instruction"": 44,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""1""
+    },
+    {
+      ""address"": ""arch_ftrace_update_trampoline:instruction:194"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""arch_ftrace_update_trampoline"",
+      ""instruction"": 200,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-24""
+    },
+    {
+      ""address"": ""arch_ftrace_update_trampoline:instruction:206"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""arch_ftrace_update_trampoline"",
+      ""instruction"": 207,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""arch_ftrace_update_trampoline:instruction:205""
+    },
+    {
+      ""address"": ""arch_uprobe_optimize:instruction:355"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""arch_uprobe_optimize"",
+      ""instruction"": 361,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-24""
+    },
+    {
+      ""address"": ""arch_uprobe_optimize:instruction:367"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""arch_uprobe_optimize"",
+      ""instruction"": 368,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""arch_uprobe_optimize:instruction:366""
+    },
+    {
+      ""address"": ""ftrace_call_replace:instruction:22"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""ftrace_call_replace"",
+      ""instruction"": 28,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-23""
+    },
+    {
+      ""address"": ""ftrace_call_replace:instruction:42"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""ftrace_call_replace"",
+      ""instruction"": 48,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-24""
+    },
+    {
+      ""address"": ""ftrace_call_replace:instruction:58"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""ftrace_call_replace"",
+      ""instruction"": 59,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""ftrace_call_replace:instruction:57""
+    },
+    {
+      ""address"": ""kmem_cache_iter_seq_start:instruction:10"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/bpf/kmem_cache_iter.c"",
+      ""function"": ""kmem_cache_iter_seq_start"",
+      ""instruction"": 125,
+      ""line"": 148,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""kmem_cache_iter_seq_start:instruction:91""
+    },
+    {
+      ""address"": ""optimize_nops:instruction:95"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""optimize_nops"",
+      ""instruction"": 111,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-21""
+    },
+    {
+      ""address"": ""optimize_nops:instruction:104"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""optimize_nops"",
+      ""instruction"": 116,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""optimize_nops:instruction:115""
+    },
+    {
+      ""address"": ""optimize_nops:instruction:95"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""optimize_nops"",
+      ""instruction"": 128,
+      ""line"": 108,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""-23""
+    },
+    {
+      ""address"": ""optimize_nops:instruction:104"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/text-patching.h"",
+      ""function"": ""optimize_nops"",
+      ""instruction"": 133,
+      ""line"": 111,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""optimize_nops:instruction:132""
+    },
+    {
+      ""address"": ""radix_tree_cpu_dead:instruction:14"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/lib/radix-tree.c"",
+      ""function"": ""radix_tree_cpu_dead"",
+      ""instruction"": 20,
+      ""line"": 1587,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""radix_tree_cpu_dead:instruction:19""
+    },
+    {
+      ""address"": ""radix_tree_cpu_dead:instruction:10"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/lib/radix-tree.c"",
+      ""function"": ""radix_tree_cpu_dead"",
+      ""instruction"": 25,
+      ""line"": 1589,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""radix_tree_cpu_dead:instruction:24""
+    },
+    {
+      ""address"": ""trace_pid_list_alloc:instruction:57"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/trace/pid_list.c"",
+      ""function"": ""trace_pid_list_alloc"",
+      ""instruction"": 63,
+      ""line"": 441,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""trace_pid_list_alloc:instruction:43""
+    },
+    {
+      ""address"": ""trace_pid_list_alloc:instruction:93"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/trace/pid_list.c"",
+      ""function"": ""trace_pid_list_alloc"",
+      ""instruction"": 98,
+      ""line"": 452,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""trace_pid_list_alloc:instruction:81""
+    },
+    {
+      ""callee"": ""asm sideeffect \"".pushsection .smp_locks,\\22a\\22\\0A.balign 4\\0A.long 671f - .\\0A.popsection\\0A671:\\0A\\09lock  btrq  $1,$0\"", \""*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}\"""",
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/bitops.h"",
+      ""function"": ""trace_pid_list_clear"",
+      ""instruction"": 54,
+      ""line"": 79,
+      ""reason"": ""opaque_call_memory_effect""
+    },
+    {
+      ""address"": ""trace_pid_list_clear:instruction:42"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/trace/pid_list.c"",
+      ""function"": ""trace_pid_list_clear"",
+      ""instruction"": 106,
+      ""line"": 66,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""trace_pid_list_clear:instruction:105""
+    },
+    {
+      ""address"": ""trace_pid_list_clear:instruction:33"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/trace/pid_list.c"",
+      ""function"": ""trace_pid_list_clear"",
+      ""instruction"": 162,
+      ""line"": 76,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""trace_pid_list_clear:instruction:161""
+    },
+    {
+      ""address"": ""trace_pid_list_set:instruction:68"",
+      ""btf_object"": 0,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/kernel/trace/pid_list.c"",
+      ""function"": ""trace_pid_list_set"",
+      ""instruction"": 95,
+      ""line"": 201,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""trace_pid_list_set:instruction:76""
+    },
+    {
+      ""callee"": ""asm sideeffect \"".pushsection .smp_locks,\\22a\\22\\0A.balign 4\\0A.long 671f - .\\0A.popsection\\0A671:\\0A\\09lock  btsq  $1,$0\"", \""*m,Ir,~{memory},~{dirflag},~{fpsr},~{flags}\"""",
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/arch/x86/include/asm/bitops.h"",
+      ""function"": ""trace_pid_list_set"",
+      ""instruction"": 107,
+      ""line"": 60,
+      ""reason"": ""opaque_call_memory_effect""
+    }
+  ],
+  ""new"": [
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:95"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 96,
+      ""line"": 155,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:94""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:97"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 100,
+      ""line"": 157,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:99""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:101"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 102,
+      ""line"": 167,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""2""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:103"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 104,
+      ""line"": 169,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""@acpi_ut_osi_implementation""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:109"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 110,
+      ""line"": 176,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:108""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:116"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 117,
+      ""line"": 183,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:115""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:119"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 120,
+      ""line"": 184,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:112""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:121"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 124,
+      ""line"": 185,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:123""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:126"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 127,
+      ""line"": 190,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:50""
+    },
+    {
+      ""address"": ""acpi_ns_root_initialize:instruction:133"",
+      ""btf_object"": 30534,
+      ""directory"": ""/workspaces/repository/.build/m2-canonical-de109"",
+      ""file"": ""kernel-src/drivers/acpi/acpica/nsaccess.c"",
+      ""function"": ""acpi_ns_root_initialize"",
+      ""instruction"": 134,
+      ""line"": 191,
+      ""reason"": ""unmapped_code_residence"",
+      ""value"": ""acpi_ns_root_initialize:instruction:132""
+    }
+  ]
+}
+"
+"sc-source-pointer-storage-20261009/static_calls-suite-run.json","0","json_document","complete_saved_document","{
+  ""argv"": [
+    ""/usr/bin/python3"",
+    ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded-compiler/static_calls/test.py"",
+    ""--plugin"",
+    ""/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so"",
+    ""--out"",
+    ""/workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite""
+  ],
+  ""exit"": 0,
+  ""elapsed_seconds"": 2.695653441362083
+}
+"
+"sc-source-pointer-storage-20261009/summary.json","0","json_document","complete_saved_document","{
+  ""unattributed_before"": 19406,
+  ""unattributed_candidate"": 19347,
+  ""resolved_sites"": 69,
+  ""resolved_writers"": 29,
+  ""new_uncertain_sites"": 10,
+  ""refined_existing_sites"": 0,
+  ""resolved_core_sites"": 5,
+  ""resolved_core_writers"": 2,
+  ""new_core_uncertain_sites"": 0,
+  ""core_resolved_by_function"": {
+    ""trace_pid_list_clear"": 3,
+    ""trace_pid_list_set"": 2
+  },
+  ""new_uncertain_by_function"": {
+    ""acpi_ns_root_initialize"": 10
+  },
+  ""scoped_before"": 642,
+  ""scoped_candidate"": 645,
+  ""closed_fields"": 0,
+  ""fields"": 1608,
+  ""unresolved_calls"": 3514,
+  ""dispatches_unchanged"": true,
+  ""candidate"": ""deferred; neither largest allocation/scheduler writer group nor APIC/clocksource target set closes"",
+  ""product_unchanged"": true,
+  ""credited_admissions"": 0,
+  ""differential"": ""not executed"",
+  ""failed_comparison_checks"": [
+    ""scoped_writes_and_fields_retained"",
+    ""binding_fields_change_only_by_additional_writers""
+  ],
+  ""scoped_sites_lost"": 3,
+  ""scoped_sites_added"": 6,
+  ""binding_writer_loss_fields"": 3,
+  ""product_changed"": false
+}
+"
+"sc-source-pointer-storage-20261009.tar.gz.md","0","previous_analysis","complete_preserved_technical_content","# sc-source-pointer-storage-20261009.tar.gz
+
+Recorded 2026-10-10 from `results/sc-source-pointer-storage-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,688,896 bytes.
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc source pointer storage 20261009. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `sc-source-pointer-storage-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite/lowered.bc -disable-output
+- `sc-source-pointer-storage-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite/lowered.bc -disable-output
+- `sc-source-pointer-storage-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite/fields-lowered.bc -disable-output
+
+Observed results (source statements, including failed attempts):
+
+- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
+- `sc-source-pointer-storage-20261009/checks-failed-coverage.json`: previous_control_fails_observed_missing_view=true
+- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
+- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
+- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
+- `sc-source-pointer-storage-20261009.tar.gz:artifact-counts`: member_bytes=331616561
+- `sc-source-pointer-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=4
+- `sc-source-pointer-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 647 regular files and read 158 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [sc-source-pointer-storage-20261009.tar.gz.001.csv](sc-source-pointer-storage-20261009.tar.gz.001.csv), [sc-source-pointer-storage-20261009.tar.gz.002.csv](sc-source-pointer-storage-20261009.tar.gz.002.csv), [sc-source-pointer-storage-20261009.tar.gz.003.csv](sc-source-pointer-storage-20261009.tar.gz.003.csv), [sc-source-pointer-storage-20261009.tar.gz.004.csv](sc-source-pointer-storage-20261009.tar.gz.004.csv), [sc-source-pointer-storage-20261009.tar.gz.005.csv](sc-source-pointer-storage-20261009.tar.gz.005.csv).
+"

@@ -20,6 +20,10 @@ candidate and applies no product code. No KVM differential or subsequent
 whole-image acceptance was run for it. The evidence does not decide whether
 the candidate or the existing control has the correct source-domain argument.
 
+## Later storage-declaration comparison
+
+The [saved source-pointer storage candidate](../history/data/sc-source-pointer-storage-20261009.tar.gz.md) repeats the danger of crediting fewer unknown writes without preserving their source coverage. Both compiler suites pass, yet its scoped-effect and binding-writer comparisons fail: `acpi_ns_root_initialize` stores move from scoped rows to global unknowns while three field bindings lose that writer. The candidate is deferred with unchanged product C++, no closed leading target set and no admission or differential credit. The linked inspection CSV preserves every lost/added site and the saved decision. This recurrence concerns where an effect is represented, so a successful positive control or net reduction cannot establish complete binding coverage.
+
 ## Root cause
 
 The inferred disagreement is over which source accesses contribute unknown

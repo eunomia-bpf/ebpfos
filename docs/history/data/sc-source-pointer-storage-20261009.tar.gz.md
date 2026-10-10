@@ -1,42 +1,19 @@
-# sc-source-pointer-storage-20261009.tar.gz
+# Source-pointer storage: deferred historical candidate
 
-Recorded 2026-10-10 from `results/sc-source-pointer-storage-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,688,896 bytes.
+Raw: `results/sc-source-pointer-storage-20261009.tar.gz`. CSV: [sc-source-pointer-storage-20261009.tar.gz.001.csv](sc-source-pointer-storage-20261009.tar.gz.001.csv), [sc-source-pointer-storage-20261009.tar.gz.002.csv](sc-source-pointer-storage-20261009.tar.gz.002.csv), [sc-source-pointer-storage-20261009.tar.gz.003.csv](sc-source-pointer-storage-20261009.tar.gz.003.csv), [sc-source-pointer-storage-20261009.tar.gz.004.csv](sc-source-pointer-storage-20261009.tar.gz.004.csv), [sc-source-pointer-storage-20261009.tar.gz.005.csv](sc-source-pointer-storage-20261009.tar.gz.005.csv), [sc-source-pointer-storage-20261009.tar.gz.inspection.csv](sc-source-pointer-storage-20261009.tar.gz.inspection.csv). Existing extracts preserve selected commands, compiler/assembly identities, table fields and diagnostics; the inspection extract retains complete saved decisions, source-site changes, failed coverage checks and the previous analysis's technical content.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc source pointer storage 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Retained source pointer declarations for storage analysis | None credited; candidate deferred, product C++ unchanged | Not executed; saved host compiler controls only |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `sc-source-pointer-storage-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-source-pointer-storage-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-source-pointer-storage-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-source-pointer-storage-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-source-pointer-storage-20261009/static_calls-suite/fields-lowered.bc -disable-output
+The candidate resolves reported writes in `trace_pid_list_clear` and `trace_pid_list_set`, but no leading APIC/clocksource target set or field closes. Fewer unattributed writes do not settle the largest allocation/scheduler barriers. Both compiler suites and canonical LLVM verification pass, while scoped-effect coverage and binding-writer retention comparisons fail. The lost `acpi_ns_root_initialize` scoped sites reappear as global unknowns; their binding writer losses remain recorded. These failures were not discarded or repaired by this review.
 
-Observed results (source statements, including failed attempts):
+Before/after commands retain their actual frozen compiler inputs (`5865b17e` baseline, `4e3a2f29` candidate). Canonical linked IR/BTF identities are recorded separately from the older P assembly ELF: those images differ. No stock admission or native/BPF execution is attributed to this host measurement. Saved WK review identifies its contemporary completed run and pending stock check; it is not today's full-run verdict.
 
-- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-source-pointer-storage-20261009/checks-failed-coverage.json`: previous_control_fails_observed_missing_view=true
-- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
-- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
-- `sc-source-pointer-storage-20261009/baseline-control/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
-- `sc-source-pointer-storage-20261009.tar.gz:artifact-counts`: member_bytes=331616561
-- `sc-source-pointer-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=4
-- `sc-source-pointer-storage-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+Only selected key observations from large reports/artifacts are retained, rather than their complete report ordering, IR or objects. The containing native object and overlays must remain valid on every incoming path; known child-node extents alone do not cover the accesses. No compiler, verifier, whole-image batch or guest ran in this review, and no canonical IR/BTF/image was copied. Boot and BusyBox remain unmeasured here.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 647 regular files and read 158 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-source-pointer-storage-20261009.tar.gz.001.csv](sc-source-pointer-storage-20261009.tar.gz.001.csv), [sc-source-pointer-storage-20261009.tar.gz.002.csv](sc-source-pointer-storage-20261009.tar.gz.002.csv), [sc-source-pointer-storage-20261009.tar.gz.003.csv](sc-source-pointer-storage-20261009.tar.gz.003.csv), [sc-source-pointer-storage-20261009.tar.gz.004.csv](sc-source-pointer-storage-20261009.tar.gz.004.csv), [sc-source-pointer-storage-20261009.tar.gz.005.csv](sc-source-pointer-storage-20261009.tar.gz.005.csv).
+Raw is eligible for retirement once this analysis and every linked extract are pushed and indexed; no current tool consumer or unresolved extract-format hold was found.
