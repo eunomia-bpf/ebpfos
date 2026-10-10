@@ -15,6 +15,7 @@
 | Distinguish scalar port I/O from callback-storage writes | Pending WK; [clock-source effects](port-memory-effects.md) | Existing host MC controls pass; KVM not executed |
 | Decode safe MSR exception records when classifying callback-storage effects | Pending WK; [two scoped effects removed](safe-msr-effects.md) | Existing host MC controls and product build pass; KVM not executed |
 | Preserve modular field positions when classifying callback storage | Pending WK; [correctness repair](record-effect-wrap.md) | Paired existing host compiler controls and product plugin check pass; KVM not executed |
+| Retain exact native aggregate member identities | 0; [candidate withheld](native-subrecord-effects.md): no changed write effects in eight core/hub functions | Paired C++ source analysis; KVM not executed |
 
 The source type walk now follows fixed-array record elements and the first
 record in a flexible tail. The canonical tracepoint registration writer gains

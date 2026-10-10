@@ -38,6 +38,14 @@ The earlier [September 8 stored-pointer rule](https://github.com/eunomia-bpf/ebp
 
 ## Root cause
 
+The subsequent SC [exact subrecord check](../../experiments/sc-static-calls/native-subrecord-effects.md)
+recovered six native identities through constant aggregate member addresses,
+but changed no write classification or callback-field set in 132 stores from
+eight core/hub functions. The product edit was removed before adding a fixture
+or claiming admission progress. Its adjacent CSV and
+`results/sc-native-subrecord-effects-20261010.tar.gz` retain the paired C++
+diagnostics; no KVM run occurred.
+
 Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.
 
 ## Options and trade-offs
