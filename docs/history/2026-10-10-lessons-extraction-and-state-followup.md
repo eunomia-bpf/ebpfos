@@ -78,7 +78,7 @@ writer and corrected live writer print loops were read as excerpts, not
 whole sources. The fixed-source first-run assessment remains distinguishable
 from the later two-run producer. LS deletes no lesson or raw artifact.
 
-Completed [shared-map timing](../lessons/px2-shared-data-does-not-remove-load-variation.md)
+Completed [shared-map timing](../lessons/px2-resident-jit-timing-spread.md#px2-shared-data-does-not-remove-load-variation)
 and [retained-load phase timing](../lessons/px2-retained-load-ranking-across-phases.md)
 files preserve map IDs, stock work, JIT bytes, actual placement and descriptive
 quartiles. The [shared-map producer](../../experiments/proto/bpf-private-continuation-shared-map-loads/README.md)

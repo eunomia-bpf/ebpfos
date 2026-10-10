@@ -118,7 +118,7 @@ One new and six completed files, plus three related updates, are published
 in small steps. Eight index entries are added by hand and one existing
 physical-result title/summary is corrected. Four later lesson bodies are read
 only for indexing: [pipe ring capacity](../lessons/px1-pipe-ring-resize-preserves-cache.md),
-[shared-data timing](../lessons/px2-shared-data-does-not-remove-load-variation.md),
+[shared-data timing](../lessons/px2-resident-jit-timing-spread.md#px2-shared-data-does-not-remove-load-variation),
 [XGETBV](../lessons/xgetbv-needs-control-state-and-index-specific-semantics.md)
 and [XSETBV](../lessons/xsetbv-masks-have-dependencies-and-read-write-asymmetry.md).
 Some generic saved raw assessments appear before their later producer

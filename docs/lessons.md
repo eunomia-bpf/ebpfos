@@ -900,7 +900,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Measurement
 
 - [Differential request words were mislabeled as call arguments](lessons/differential-request-words-versus-call-arguments.md) — An extract shifted names across transport words and omitted caller masks, misdescribing the domain of a matching four-argument comparison.
-- [Shared data did not remove load-dependent argument costs](lessons/px2-shared-data-does-not-remove-load-variation.md) — A shared map kept repeated recurrence code identical while argument rankings still varied, without isolating one CPU cause.
 - [Retained BPF loads can preserve rankings across timing phases](lessons/px2-retained-load-ranking-across-phases.md) — Rankings persisted in two sweeps of retained programs while loaded copies still disagreed and temporal controls supplied no universal argument order.
 - [Reversing group order retained copy-dependent argument rankings](lessons/px2-group-reversal-does-not-select-argument-order.md) — Retained copies kept sampled signs across group-order sweeps while still disagreeing, and a negative adjusted TSC window remained distinct from perf cycles.
 - [Native continuation cost depends on work and loop organization](lessons/px2-native-continuation-size-and-cost.md) — Direct-call steps amortized state work differently across workloads, and fewer entries did not always reduce cycles.
