@@ -5908,3 +5908,5 @@ v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_ke
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1286].lowering_status,not_lowered
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1287].function,perf_trace_dma_alloc_sgt
 v-cursor-member-regression-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1287].lowering_status,not_lowered
+v-cursor-member-regression-20261009.tar.gz,0,retention,freed_allocated_bytes,36544512
+v-cursor-member-regression-20261009.tar.gz,0,retention,deleted_after_pushed_commit,220d1f2d66bca3b497866b7ecf4f9e9152e31f85
