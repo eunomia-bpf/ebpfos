@@ -46,6 +46,9 @@ def main():
                          '/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a',
                          '-lelf', '-lz', '-lzstd']
             run(argv)
+            if args.btf and (probe/'layouts.c').exists():
+                run(['clang', '-target', 'bpf', '-O2', '-g', '-c', probe/'layouts.c',
+                     '-o', fs/'layouts.o'])
             launch = '/probe'
         else:
             mod = work/'module'
