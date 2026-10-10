@@ -1047,3 +1047,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Retired signatures, unrelated digests and a byte-distinct role rule exceeded the actual safety properties their controls checked.
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 - [Adding timing overflowed the compact cause-ranked report](lessons/report-timing-page-budget.md) — Appending another section exceeded the existing one-page publication limit.
+
+- [Union pointers and expired RCU pointers share a trust modifier](lessons/union-pointers-and-expired-rcu-share-trust.md) — Ordinary insertion admits, but the actual LRU writer and expired RCU store both carry PTR_UNTRUSTED; accepting the modifier indiscriminately breaks the lifetime negative.
+- [A prepared retry reused an obsolete native oracle](lessons/prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.

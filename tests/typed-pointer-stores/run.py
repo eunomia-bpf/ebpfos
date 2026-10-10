@@ -102,6 +102,16 @@ def main():
       command('native-prepare', [a.build / 'prepare', source, 'device_is_bound',
                                'native', a.build / 'native.bc'])
       command('native-build', ['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'])
+      command('native-lru-prepare', [a.build / 'prepare', source, '__bpf_lru_node_move_to_free',
+                                   'native-export', a.build / 'native-lru.bc'])
+      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
+                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+
+    # Rebuild the native driver on a prepared retry: the source initializer
+    # may have changed even though the selected canonical IR has not.
+    if a.prepared:
+      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
+                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
 
     if a.prepare_only:
         print('Prepared selected functions; no KVM guest started.')
@@ -118,7 +128,8 @@ def main():
                  '/bin/busybox mount -t sysfs sysfs /sys',
                  'echo CONTROL_CPUS=$(/bin/busybox nproc)', 'cd /']
         if native:
-            lines += ['/native', 'echo NATIVE_RC=$?']
+            shutil.copy2(a.build / 'native-lists', fs / 'native-lists')
+            lines += ['/native', 'echo NATIVE_RC=$?', '/native-lists', 'echo NATIVE_LISTS_RC=$?']
         else:
             for name, _, _ in ([] if a.nullability_only else compiled_cases):
                 for suffix in ('.o', '.fields'):
@@ -126,7 +137,7 @@ def main():
                 lines += [f'/control {name}.o {name}.fields ' + ('run' if name == 'chain-untrusted' else 'load')]
             if not a.nullability_only:
                 shutil.copy2(a.build / 'list-write.o', fs / 'list-write-missing.o')
-            lines += (['/control nullability'] if a.nullability_only else ['/control list-write-missing.o empty.fields load', 'if /control matrix; then /control calibrate; else echo UNSAFE_ADMISSION_STOP; fi']) + [
+            lines += (['/control nullability'] if a.nullability_only else ['/control list-write-missing.o empty.fields load', 'if /control matrix; then /control calibrate; /control list-write.o list-write.fields effects; /control insertion; else echo UNSAFE_ADMISSION_STOP; fi']) + [
                       'echo VERIFIER_LOGS_BEGIN',
                       '/bin/busybox tar -cf - *.verifier | /bin/busybox gzip -c | /bin/busybox base64',
                       'echo VERIFIER_LOGS_END']
@@ -180,8 +191,16 @@ def main():
                'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
                'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
                'vcpus': 4, 'verifier_rules_changed': True, 'limits_changed': False,
-               'scope': 'fail-closed generic pointer-store candidate; independent source globals; read differential only'}
+               'scope': 'generic typed-store diagnostic; independent source globals; reads and insertion effects; real LRU rejected'}
     (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
+    summary['writer_native'] = [s for s in native.splitlines() if s.startswith('NATIVE_EFFECT ')]
+    summary['writer_bpf'] = [s for s in bpf.splitlines() if s.startswith('BPF_EFFECT ')]
+    summary['writer_cases'] = {}
+    for name in ('lru','insertion'):
+      n = [s.replace('NATIVE_EFFECT ', '') for s in summary['writer_native'] if 'case='+name+' ' in s]
+      b = [s.replace('BPF_EFFECT ', '').replace(' rc=0', '') for s in summary['writer_bpf'] if 'case='+name+' ' in s]
+      summary['writer_cases'][name] = {'native':len(n), 'bpf':len(b), 'match':len(b)==64 and n==b}
+    summary['writer_match'] = all(x['match'] for x in summary['writer_cases'].values())
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
 

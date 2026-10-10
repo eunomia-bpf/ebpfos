@@ -49,3 +49,15 @@ Archive retirement also caught a member-root mismatch: the validation used
 `results/<run>/...` although tar members began at `<run>/...`. The failed lookup
 kept raw intact; relative lookup then verified every byte before deletion.
 [Retirement extract](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv).
+
+## Approved lifetime boundary and later control
+
+The earlier retry's same-allocation restriction on every publication exceeded
+[the approved design](../design.md#verification). Only lifetimes actually modeled
+by the verifier require its resource proof; ordinary Linux objects follow the
+preserved source discipline. The later control corrects that restriction and
+matches 64/64 ordinary insertion topology snapshots, while still rejecting
+expired references/RCU and acquired-reference escape. It does not prove general
+object lifetime. The actual LRU writer rejects a union-derived untrusted value,
+a distinct [stock typing gap](union-pointers-and-expired-rcu-share-trust.md).
+[Later matrix and scope](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).

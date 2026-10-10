@@ -1,9 +1,13 @@
 # Typed memory model: combined control and decision
 
-**Current, 2026-10-10:** the renewed generic typed-store control
-[rejects the wrong-NULL probes but still rejects valid publication](memory-model.md).
-The kernel diagnostic patch is removed; no pointer-write rollout. The matrix below is the earlier,
-rejected destination-only candidate, retained as historical evidence.
+**Current, 2026-10-10:** the [modeled-lifetime control](memory-model.md)
+passes required negatives and matches 64/64 loaded-pointer insertion topology
+snapshots. The real LRU writer still rejects a union-derived `PTR_UNTRUSTED`
+value. Per-CPU struct read/write loads admit; current-task slots and scalar
+CPU writes remain open. The temporary kernel patch is removed; no rollout.
+The matrix below is the earlier rejected destination-only candidate,
+retained as historical evidence.
+
 ## Candidate and complete verdicts
 
 Component arguments are `PTR_TO_BTF_ID`, trusted only where entry/caller

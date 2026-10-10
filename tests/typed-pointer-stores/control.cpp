@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Load diagnostics, and execution only of the private-object read case.
+// Load diagnostics; execute valid private-object reads/insertion only after negatives.
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -20,7 +20,7 @@ static int member_offset(const btf *types,int id,const char *name);
 static void log(const std::string &name) {
   std::ofstream file(name+".verifier");file<<logbuf.data();
 }
-static int object(const char *path,const char *fieldpath,bool run) {
+static int object(const char *path,const char *fieldpath,bool run,bool effects=false) {
   LIBBPF_OPTS(bpf_object_open_opts, options,
     .kernel_log_buf=logbuf.data(),.kernel_log_size=logbuf.size(),.kernel_log_level=2);
   auto *obj=bpf_object__open_file(path,&options);
@@ -58,9 +58,15 @@ static int object(const char *path,const char *fieldpath,bool run) {
   }
   if(!rc && run)for(unsigned n=0;n<64;n++) {
     __u64 value=n;
-    LIBBPF_OPTS(bpf_test_run_opts,opts,.ctx_in=&value,.ctx_size_in=sizeof(value));
+    __u64 state[24]={};
+    LIBBPF_OPTS(bpf_test_run_opts,opts,.ctx_in=&value,.ctx_out=effects?state:nullptr,
+      .ctx_size_in=sizeof(value),.ctx_size_out=effects?static_cast<__u32>(sizeof(state)):0);
     int err=bpf_prog_test_run_opts(bpf_program__fd(program),&opts);
-    printf("BPF input=%u result=%u rc=%d\n",n,opts.retval,err);
+    if(effects) {
+      printf("BPF_EFFECT case=lru input=%u state=",n);
+      for(unsigned i=0;i<24;i++)printf("%s%llu",i?",":"",(unsigned long long)state[i]);
+      printf(" rc=%d\n",err);
+    }else printf("BPF input=%u result=%u rc=%d\n",n,opts.retval,err);
     if(err)rc=err;
   }
   if(!libbpf_get_error(obj))bpf_object__close(obj);
@@ -206,6 +212,42 @@ static void matrix(const btf *kernel) {
   }
   btf__free(types);
 }
+static int insertion(const btf *kernel) {
+  int list=btf__find_by_name_kind(kernel,"list_head",BTF_KIND_STRUCT);
+  auto *types=btf__new_empty();int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+  int pointer=btf__add_ptr(types,0),proto=btf__add_func_proto(types,integer);
+  btf__add_func_param(types,"ctx",pointer);
+  int entry=btf__add_func(types,"control",BTF_FUNC_GLOBAL,proto);
+  int writer=btf__add_func(types,"writer",BTF_FUNC_GLOBAL,proto);
+  btf__add_decl_tag(types,"arg:ctx",writer,0);
+  if(list<=0 || btf__load_into_kernel(types)<0)return 2;
+  bpf_func_info info[]={{0,static_cast<__u32>(entry)},{2,static_cast<__u32>(writer)}};
+  std::vector<bpf_insn> code={op(BPF_JMP|BPF_CALL,0,BPF_PSEUDO_CALL,0,1),op(BPF_JMP|BPF_EXIT,0,0,0,0),
+    op(BPF_LDX|BPF_DW|BPF_MEM,2,1,16,0),op(BPF_LDX|BPF_DW|BPF_MEM,3,2,0,0),
+    op(BPF_LDX|BPF_DW|BPF_MEM,4,1,56,0),op(BPF_STX|BPF_DW|BPF_MEM,3,4,8,0),
+    op(BPF_STX|BPF_DW|BPF_MEM,4,3,0,0),op(BPF_STX|BPF_DW|BPF_MEM,4,2,8,0),
+    op(BPF_STX|BPF_DW|BPF_MEM,2,4,0,0),op(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),
+    op(BPF_JMP|BPF_EXIT,0,0,0,0)};
+  bpf_ebpfos_field_access fields[]={{static_cast<__u32>(list),0,8,1},{static_cast<__u32>(list),8,8,1}};
+  bpf_prog_load_opts options={};options.sz=sizeof(options);options.log_level=2;
+  options.log_size=logbuf.size();options.log_buf=logbuf.data();options.prog_btf_fd=btf__fd(types);
+  options.func_info=info;options.func_info_cnt=2;options.func_info_rec_size=sizeof(info[0]);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.ebpfos_field_accesses=fields;options.ebpfos_field_access_cnt=2;
+  memset(logbuf.data(),0,logbuf.size());
+  int fd=bpf_prog_load(static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),"insertion","GPL",code.data(),code.size(),&options);
+  printf("MATRIX case=insertion admitted=%d errno=%d btf_fd=%d executed=%u\n",fd>=0,fd<0?errno:0,btf__fd(types),fd>=0?64:0);
+  log("matrix-insertion");
+  if(fd>=0)for(unsigned n=0;n<64;n++) {
+    __u64 value=n,state[24]={};
+    LIBBPF_OPTS(bpf_test_run_opts,opts,.ctx_in=&value,.ctx_out=state,
+      .ctx_size_in=sizeof(value),.ctx_size_out=sizeof(state));
+    int err=bpf_prog_test_run_opts(fd,&opts);
+    printf("BPF_EFFECT case=insertion input=%u state=",n);
+    for(unsigned i=0;i<24;i++)printf("%s%llu",i?",":"",(unsigned long long)state[i]);
+    printf(" rc=%d\n",err);if(err)return 2;
+  }
+  if(fd>=0)close(fd);btf__free(types);return fd>=0?0:2;
+}
 static int member_offset(const btf *types,int id,const char *name) {
   auto *t=btf__type_by_id(types,id);
   for(unsigned i=0;i<btf_vlen(t);i++)
@@ -272,7 +314,7 @@ static void lifetime_matrix(const btf *kernel,bool nullability_only=false) {
     int fd=bpf_prog_load(static_cast<bpf_prog_type>(BPF_PROG_TYPE_NETFILTER+1),"lifetime","GPL",code.data(),code.size(),&opts);
     printf("MATRIX case=%s admitted=%d errno=%d btf_fd=%d executed=0\n",name,fd>=0,fd<0?errno:0,btf__fd(types));
     log("matrix-"+mode);if(fd>=0)close(fd);
-    if(fd>=0 && (null_case || mode.find("expired")!=std::string::npos))std::exit(3);
+    if(fd>=0 && (null_case || mode.find("expired")!=std::string::npos || mode=="live-reference-publication"))std::exit(3);
   }
   btf__free(types);
 }
@@ -285,10 +327,14 @@ int main(int argc,char **argv) {
     auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
     matrix(kernel);lifetime_matrix(kernel);btf__free(kernel);return 0;
   }
+  if(argc==2 && std::string(argv[1])=="insertion") {
+    auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
+    int rc=insertion(kernel);btf__free(kernel);return rc;
+  }
   if(argc==2 && std::string(argv[1])=="calibrate") {
     auto *kernel=btf__load_vmlinux_btf();if(libbpf_get_error(kernel))return 2;
     calibrate(kernel);btf__free(kernel);return 0;
   }
   if(argc!=4)return 2;
-  object(argv[1],argv[2],std::string(argv[3])=="run");return 0;
+  return object(argv[1],argv[2],std::string(argv[3])=="run" || std::string(argv[3])=="effects",std::string(argv[3])=="effects");
 }

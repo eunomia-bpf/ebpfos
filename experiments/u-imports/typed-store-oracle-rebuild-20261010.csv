@@ -1,0 +1,3 @@
+stage,case,pairs,matched,reason
+stale native driver,insertion,64,48,prepared retry reused old native initializer
+rebuilt native driver,insertion,64,64,native driver rebuilt from current initializer

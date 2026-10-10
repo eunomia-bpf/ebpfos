@@ -127,7 +127,7 @@ int main(int argc,char **argv) {
   }
   auto *ptr=PointerType::getUnqual(c);auto *u64=Type::getInt64Ty(c);
   auto *u32=Type::getInt32Ty(c);IRBuilder<> b(c);
-  if(mode=="native" || mode=="native-task") {
+  if(mode=="native" || mode=="native-task" || mode=="native-export") {
     // Kernel IR overrides the stack alignment to eight bytes. The separate
     // user-space oracle calls libc, whose SysV ABI requires sixteen.
     auto *flags=m->getNamedMetadata("llvm.module.flags");
@@ -135,7 +135,11 @@ int main(int argc,char **argv) {
     for(auto *n:flags->operands())
       if(cast<MDString>(n->getOperand(1))->getString()!="override-stack-alignment")kept.push_back(n);
     flags->clearOperands();for(auto *n:kept)flags->addOperand(n);
-    if(mode=="native-task") {
+    if(mode=="native-export") {
+      f->setName("native_lru");
+      f->setLinkage(GlobalValue::ExternalLinkage);
+      f->setCallingConv(CallingConv::C);
+    } else if(mode=="native-task") {
       auto *task=StructType::getTypeByName(c,"struct.task_struct");
       auto types=f->getSubprogram()->getType()->getTypeArray();
       DIType *type=cast<DIType>(types[1]);
@@ -205,7 +209,7 @@ int main(int argc,char **argv) {
         if(mode=="percpu") {args.push_back(ConstantPointerNull::get(ptr));continue;}
         unsigned offset=name=="device_is_bound"?0:name=="__bpf_lru_node_move_to_free"?32+8*a.getArgNo():8;
         args.push_back(b.CreateLoad(ptr,b.CreateGEP(b.getInt8Ty(),entry->getArg(0),b.getInt64(offset))));
-      }else args.push_back(ConstantInt::get(a.getType(),0));
+      }else args.push_back(ConstantInt::get(a.getType(),name=="__bpf_lru_node_move_to_free"?2:0));
     }
     if(mode=="current" || mode=="current-kop" || mode=="current-kop-inline") {
       auto *helper=ConstantExpr::getIntToPtr(b.getInt64(158),ptr);
