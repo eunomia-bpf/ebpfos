@@ -17,6 +17,14 @@ Product edits were removed. No stock admission or KVM differential was run.
 Raw: `results/sc-hub-key-domains-20261010.tar.gz` (`summary.json`, `checks.json`,
 baseline/candidate schema and field comparisons).
 
+A subsequent C++ probe checked SSA transport of literal function addresses
+through PHI/select, freeze, casts, pointer offsets and integer operations.
+All 316 stores in 14 APIC, clock, tracepoint and core memory functions matched
+the current producer classification. SC withheld the product change before
+building a compiler-control fixture or claiming an admission gain. Raw:
+`results/sc-core-code-producers-20261010.tar.gz` (`command.json`,
+`stores.jsonl`, `checks.json`, `probe.cpp`); [analysis and CSV](../../experiments/sc-static-calls/STATUS.md).
+
 ## Root cause
 
 Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.

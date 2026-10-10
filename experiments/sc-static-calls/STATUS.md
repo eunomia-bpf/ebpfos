@@ -48,3 +48,12 @@ for the leading hubs. Existing IR-only cache records are recomputed once;
 no compiler pass or admission rule changes. Raw host controls and tested
 sources: `results/sc-wk-binding-reports-20261010.tar.gz`;
 [CSV](wk-binding-report-controls-20261010.csv). No SC image batch was run.
+
+| Candidate | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Follow SSA transport of literal code addresses in writer classification | Withheld: 0 changed producers in 316 stores / 14 core and hub functions | Read-only C++ IR probe; KVM not run |
+
+Raw: `results/sc-core-code-producers-20261010.tar.gz` (`probe.cpp`, build
+logs, `command.json`, `stores.jsonl`, `checks.json`);
+[CSV](core-code-producers-20261010.csv). No product change. WK 035509's new
+source reports are available; its admission results remain pending.

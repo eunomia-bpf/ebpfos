@@ -1,0 +1,15 @@
+function,stores,literal_code_producers,transported_code_producers,changed_producers,verdict
+__static_call_update,3,0,0,0,withheld: no applicability
+update_static_calls,0,0,0,0,withheld: no applicability
+restore_override_callbacks,14,0,0,0,withheld: no applicability
+tk_setup_internals,26,0,0,0,withheld: no applicability
+register_refined_jiffies,3,0,0,0,withheld: no applicability
+tracepoint_add_func,10,2,2,0,withheld: no applicability
+get_page_from_freelist,61,0,0,0,withheld: no applicability
+__dequeue_entity,35,0,0,0,withheld: no applicability
+__rmqueue_pcplist,43,0,0,0,withheld: no applicability
+try_to_claim_block,32,0,0,0,withheld: no applicability
+reclaim_list_global,31,0,0,0,withheld: no applicability
+__free_one_page,15,0,0,0,withheld: no applicability
+__schedule,35,0,0,0,withheld: no applicability
+try_to_wake_up,8,0,0,0,withheld: no applicability
