@@ -8,6 +8,17 @@ On 2026-10-10 this lessons continuation added links for scalar muxes in [239a437
 
 `results/lessons-effects-and-context-review-20261010/` retains the compressed inventory and documentation checks, cited by [the continuation analysis and CSV](../history/2026-10-10-lessons-effects-and-context-followup.md). This is a documentation error and correction, not compiler or guest execution.
 
+On 2026-10-10 [1f97c558e](https://github.com/eunomia-bpf/ebpfos/commit/1f97c558e6)
+added another extraction-range link even though
+[439f16f41's source index](https://github.com/eunomia-bpf/ebpfos/blob/439f16f410a4bfacbbcccaa6517dda4b5a8d11cb/docs/lessons.md)
+already contained that exact target. The continuation's uniqueness check
+refused the duplicate. Literal removal preserves the producer's original
+summary, and [the review analysis/CSV](../history/2026-10-10-lessons-extraction-and-state-followup.md)
+cites `results/lessons-extraction-and-state-review-20261010/`, retaining the
+failed check and actual blame evidence. No generator or foreign-line overwrite
+is used. An index-only membership set can hide multiplicity; count exact
+occurrences before treating a target as absent or uniquely indexed.
+
 ## Root cause
 
 The continuation assumed that newly encountered lesson files were unindexed without searching their exact targets. The frozen index establishes that the lines already existed; concurrent work was not the cause of these two duplicates.
