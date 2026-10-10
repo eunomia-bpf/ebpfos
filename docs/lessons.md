@@ -170,7 +170,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A relocation outside a function changed its opcode](lessons/relocation-overlap-instruction.md) — Relocation write intervals could cross a decoded function boundary.
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
-- [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
+- [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting; unmodeled port effects still preserve the incoming DF fact.
 - [An integer union appeared as an initialized byte array](lessons/initialized-array-atomic-span.md) — The locked-byte matcher needed exact initialized array spans rather than only explicit word cells.
 - [A replacement wrapper changed the caller observed by source code](lessons/source-caller-observations.md) — RETURNADDR needed the source caller context across nested and resumable calls.
 - [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
@@ -433,6 +433,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Moving translations can leave two owners of original file methods](lessons/px1-mapping-dontunmap-owners.md) — Retaining the source VMA allowed original refaults while source and destination independently kept the file methods alive.
 - [Removing a middle range can increase surviving mapping owners](lessons/px1-mapping-dontunmap-partial.md) — Unmapping the source middle split its surviving fragments while the moved destination retained another original-method owner.
 - [Source rollback did not restore the previous fixed destination](lessons/px1-mapping-move-rollback.md) — A failed driver callback restored source translations but left the previous destination mapping and its reader removed.
+- [Failed callback cleanup did not reverse its workqueue effect](lessons/px1-mapping-failed-work.md) — Pending original work survived remap failure and final reader release unless its separate inverse canceled it.
 - [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
 - [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
 - [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
