@@ -215,7 +215,7 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 - [Derived addresses lost the callable-storage effect](lessons/callable-storage-derived-pointers.md) — A variable record address was classified as data-only after its source object transported code.
 - [Integer address operations erased a callback-storage refusal](lessons/numeric-code-storage-origin.md) — Numeric representation changes dropped an unresolved source effect without establishing pointer identity.
 - [A missing producer write looked like a pointer-verifier failure](lessons/dropped-out-parameter-effects.md) — The caller read a zero-initialized field because the transformed callee never wrote it.
-- [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — An effect tracker stopped attributing the callee write after a frame pointer was spilled and reloaded.
+- [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — Lost slot/frame facts and a genuine pointer-or-NULL join needed distinct explanations; more bindings did not close the named blocker.
 - [Widening an unsigned value lost the intended 32-bit sign](lessons/signed-width-after-widening.md) — The retired executor treated signed 32-bit shifts and comparisons as positive 64-bit values.
 - [Internal device numbers did not match the userspace map-key ABI](lessons/device-number-abi-encoding.md) — Kernel s_dev and stat st_dev encoded the same device differently.
 - [LLVM’s stack diagnostic included the valid 512-byte boundary](lessons/px2-stack-diagnostic-boundary.md) — Three diagnosed frames equalled the stock limit rather than exceeding it.
