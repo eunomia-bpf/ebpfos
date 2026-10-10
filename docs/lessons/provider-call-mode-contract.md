@@ -1,0 +1,23 @@
+# A provider load mode rejected the calls its source required
+
+Program type and image-specific load mode determine which callees are available. Source compilation or a result labelled stock does not establish that the measured provider uses an unchanged upstream execution contract.
+
+## What happened
+
+On 2026-10-01, 2fd155b3 retained `results/e3-provider-20261001T084437Z/`, rejected before instruction one with “eBPFOS provider programs cannot call kernel functions”. The later 557ca443 run on effect-scoped substrate kernel `3edb90a78` loaded V1 with seven L1 effect kfuncs at `results/e3-provider-20261001T091921Z/`. Its loader selected syscall, sleepable and `EBPFOS_BPF_F_COMPONENT`, activated the old policy interface and supplied seven BTF-ID relocations. Its printed `verifier=stock` label describes that substrate run; it is not evidence for an untouched upstream image or a completed source closure. No publication or live-object execution followed. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
+
+## Root cause
+
+The first provider’s required effect calls were disallowed by its measured mode/image. The later diagnostic changed the substrate contract and image; admission movement cannot be assigned to compiler lowering alone. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
+
+## Options and trade-offs
+
+Using registered native effects can unblock a historical bounded provider with modest registration work, but retains native locking, copying and waiting implementations and their boundary costs. Dropping required calls changes Linux behavior. Weakening verifier checks is excluded. Today’s solution compiles the real callee/runtime implementations and uses only policy-free single-instruction KOperations where required; stock type/context checking still decides admission. This requires more closure work, and no performance result was measured here. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
+
+## Decision and rule location
+
+The record kept the initial rejection and identified the later image. [Design Not part of the design](../design.md) retires native provider routes and service imports; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities and unchanged verifier semantics. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).
+
+## Notice it early
+
+Record actual program type, flags, permitted callees and image before interpreting a load. Preserve the first rejected call; do not treat a diagnostic’s stock label as proof of unchanged image or execution context. [Whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md), [later status](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/STATUS.md), [actual loader](https://github.com/eunomia-bpf/ebpfos/blob/557ca443/experiments/e3-replace/provider-load.c).

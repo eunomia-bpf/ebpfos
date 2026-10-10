@@ -276,6 +276,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map and arena address substitutions changed physical-address calculations and object identity.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
 - [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
+- [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
 - [The runtime BTF retained a function signature but lost its effect tags](lessons/effect-tags-lost-at-btf-emission.md) — Final signatures do not establish that source effect annotations survived emission.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
 - [Pointer canonicalization erased an explicit first-field path](lessons/zero-offset-member-path.md) — Equal byte addresses can retain different source member paths.
@@ -786,6 +787,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
 - [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
 - [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
+- [A shared cleanup removed another lane’s route source](lessons/shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
 - [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Relative includes escaped an archived subdirectory and bypassed header identity guards.
@@ -822,6 +824,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 - [An arena probe cast a map immediate instead of its mapped address](lessons/arena-probe-address-origin.md) — The wrong input address made a coherence failure uninterpretable.
 - [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
 - [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
+- [The historical component loader required freezing its state map](lessons/component-state-freeze-before-load.md) — Initialized storage still needs the actual consumer’s load contract; historical component policy is not today’s architecture.
 - [Clang and llc used different stack-metadata option spellings](lessons/stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
 - [Callback-field initialization did not initialize wait-entry links](lessons/px1-wait-entry-initialization.md) — The prototype’s wait helper left NULL list links that later detachment dereferenced.
 - [Relative artifact paths changed meaning inside workload children](lessons/workload-artifact-path-bases.md) — Bazel, nginx and Spindle setup used artifact paths under a different directory or prefix.
