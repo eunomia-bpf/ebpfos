@@ -1,34 +1,41 @@
-# m2-wk-retention-recheck-20261009.tar.gz
+# Historical WK retention/report recheck
 
-Recorded 2026-10-10 from `results/m2-wk-retention-recheck-20261009.tar.gz`. Run date 2026-10-09 (name); lane M2; stored allocation 28,672 bytes.
+Raw: `results/m2-wk-retention-recheck-20261009.tar.gz`.
+[CSV extract](m2-wk-retention-recheck-20261009.tar.gz.001.csv) preserves the
+saved join measurements, graph/core scope, identities, limitations and report
+observations. This is a report of completed WK `20261009T091650Z`, not the
+current `110731` headline. This review ran no compiler or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is m2 wk retention recheck 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| M2 reads retained WK outcomes and recomputes report counts | 0 compiler gains; prior-batch comparison explicitly skipped | Saved WK/M2 closure-count agreement; no new execution or source-equivalence test. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The historical original-function cohort has 20,965 measured bodies: 13,572
+compiled, 2,676 own-body admitted and 2,492 closure-complete. Its saved
+auxiliaries report 355 measured, 223 compiled, 11 admitted and ten
+closure-complete. The frozen configured-image view reports 21,462 names,
+20,994 measured, 2,684 admitted and 2,500 closure-complete. The historical
+core archive contains 2,081 image members; this recheck reports 2,079
+measured, 738 compiled, 52 admitted and 45 closure-complete. Those old graph
+measurements are preserved without re-ranking or replacing today's CORE.
 
-Observed results (source statements, including failed attempts):
+The saved previous run is `wk-20261009T061904Z`. WK-reported deltas are −13
+compiled, +76 admitted and +77 closure-complete. M2 skipped its independent
+prior-batch comparison, so those deltas do not establish named gains/losses
+or per-rule attribution here. The report records per-subprogram measurement,
+external shared state, log level 2 and ordinary BPF sections; no collection
+recovery or attribution correction is recorded.
 
-- `m2-wk-retention-recheck-20261009/STATUS.md`: | libbpf_failure | 9,265 | unresolved_symbol: 9,247; elf_section: 18 |
-- `m2-wk-retention-recheck-20261009/STATUS.md`: | types | 2,169 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,167 |
-- `m2-wk-retention-recheck-20261009/STATUS.md`: **Stock own-body admitted 2,676/20,965 (12.76%);
-- `m2-wk-retention-recheck-20261009/STATUS.md`: | Own-body admitted / closure-complete | 2676 / 2492 |
-- `m2-wk-retention-recheck-20261009/STATUS.md`: | Auxiliary measured / compiled / admitted | 355 / 223 / 11 |
-- `m2-wk-retention-recheck-20261009/joined-summary.json`: wk_delta.admitted=76
-- `m2-wk-retention-recheck-20261009.tar.gz:artifact-counts`: regular_files=5
-- `m2-wk-retention-recheck-20261009.tar.gz:artifact-counts`: member_bytes=101265
+Saved failures include unresolved symbols and ELF sections, unresolved
+indirect targets, and the other classes retained in the CSV. A successful
+named-body check does not imply an executed entry or admitted callee closure.
+Compiler identity is Ubuntu LLVM 18.1.3; canonical stock image/BTF digests
+are `b068d04e3e74` / `2148e80a7b61`. Full identities and paths remain in the
+extract. These are the saved measurement inputs, not a fresh identity check
+or an all-eBPF BusyBox boot.
 
-The extract contains 178 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [m2-wk-retention-recheck-20261009.tar.gz.001.csv](m2-wk-retention-recheck-20261009.tar.gz.001.csv).
+Prior reader-v9 inspection streamed selected text in full. Repeated identical
+log lines retain counts and source coordinates rather than repetition order;
+artifact classifications remain build diagnostics. Earlier bounded-reader
+history remains in Git. Canonical IR/BTF/images and objects were not copied;
+CSV observations are unchanged.
