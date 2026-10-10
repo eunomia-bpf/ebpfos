@@ -203,6 +203,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A libbpf C initializer failed the strict C++ build](lessons/libbpf-options-cxx-initialization.md) — Partial options initialization stopped the host harness before KVM, while explicit zero initialization preserved the API defaults.
 - [The first map was not the arena map](lessons/map-role-versus-position.md) — Multi-map requests exposed a positional loader assumption.
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — The generated successor halted on addresses described but never mapped.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
