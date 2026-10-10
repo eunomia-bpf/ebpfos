@@ -223,7 +223,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains **open**.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained **open**.
-- **09-09:** [Success markers hid a failed QEMU process](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains **open**.
+- **09-09:** [QEMU exit status was confused with the guest outcome](../lessons/qemu-exit-ignored-after-success-markers.md) — Runner repaired; real full compiled-workload completion remains **open**.
 - **09-09:** [A shadowed local variable stopped slab image generation](../lessons/generator-variable-shadowing.md) — Historical local defect repaired; exact historical variable diagnosis remains **open**.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.

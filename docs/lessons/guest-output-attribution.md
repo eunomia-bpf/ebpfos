@@ -4,6 +4,8 @@ Kernel printk and partial guest shutdown can split structured result lines. Trea
 
 ## What happened
 
+On 2026-09-22 [1d46971e](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05) records the asynchronous PS/2 probe printing inside a workload token. The compiler runner also exported its artifact as base64 over that same UART. The repair reduced kernel console output before either export; the commit reports real four-vCPU KVM controls, but does not name their raw directory. This historical observation establishes interference between two output producers, not a verifier rejection or proof that console-level suppression excludes every later emergency message. The later shutdown recurrences below show that limitation. Keeping kernel diagnostics separate from framed workload/artifact output costs orchestration work and protects measurement without changing the compiled Linux operations or stock admission.
+
 [Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) record a split RC line undercounting `irq_fpu_usable` on 2026-10-03. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) records poweroff interleaving, three bitmap loaders killed before results, `WK_COMPLETE` host shutdown and retries of only missing records. Raw controls: `results/wk-transport-state-controls-20261008/`. Original partial compressed output remains retained.
 
 The [syscall user-memory prototype](../../experiments/proto/syscall-user-memory/README.md)
