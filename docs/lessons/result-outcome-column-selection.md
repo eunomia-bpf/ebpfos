@@ -65,3 +65,6 @@ The reader now selects unittest's exact `Ran … tests in …s` and `OK` summary
 The retained AVX probe's [capped late-member omission](extract-cap-hides-later-members.md), [e4555247](https://github.com/eunomia-bpf/ebpfos/commit/e4555247), now has a separate lesson. The reread preserves earlier failures and source-summary scope; no missing SSE guest log is supplied, and empty codegen logs establish no success.
 
 The later [host-summary lesson](host-test-summary-extraction.md) owns [d46a365f](https://github.com/eunomia-bpf/ebpfos/commit/d46a365f)'s generic exact-line repair and the retained failed/passing suite controls. Selecting a host result line and assigning its evidentiary meaning remain different decisions.
+
+
+The [optimized-save history record](../history/data/px3-xsaveopt-save-history-20261010-01.md) retains another host report failure after successful guest execution: the first group audit selects `reference_changed`, while the actual extracted column is `ref_changed`. Its failed-audit CSV preserves the KeyError. Selecting the real source-defined column lets the audit finish; every scalar and byte-change map matches compressed guest records. No save operation or guest rerun was repaired, and the failed host report is not a failed native instruction.
