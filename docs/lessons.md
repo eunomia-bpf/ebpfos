@@ -237,6 +237,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Module-wide packet counts did not describe one function's stack](lessons/module-packet-count-versus-frame.md) — Fifteen sites across nine functions did not predict reusable storage or compilation of the selected root.
 - [The released image and test patch assumed different source states](lessons/patched-image-versus-test-patch-input.md) — A test script that applies a patch requires a compatible initial tree.
 - [Exported agent transcripts lacked explicit replay commands](lessons/trajectory-transcript-without-replay-actions.md) — A downloadable transcript can retain observations while omitting the command invocations needed for deterministic workload replay.
 - [The observer opened a database still owned by the mounted writer](lessons/sqlite-mounted-writer-observation.md) — A separate command can fail to inspect a filesystem’s backing database while the mounted service holds its required database locks.

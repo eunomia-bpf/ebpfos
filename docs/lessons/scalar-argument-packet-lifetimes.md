@@ -16,12 +16,8 @@ source objects or authorize moving them into shared storage. Both positive
 and negative logs are in `results/u-packet-core-replay-20261010.tar.gz`, with
 a retained `summary.json`; original-body admission and execution await WK.
 
-The frozen `bpf_is_state_visited` replay also remains a stack failure with
-either plugin. Its fifteen packet sites span nine functions, so the
-module-wide packet count does not establish reusable storage in the root's
-frame. This single-function negative is retained in
-`results/u-packet-state-replay-20261010.tar.gz` and `summary.json`; no object
-was emitted or loaded. Packet follow-up checks ended after this result.
+The later `bpf_is_state_visited` negative and its distinct measurement trap
+are recorded in [module packet counts versus one frame](module-packet-count-versus-frame.md).
 
 ## Root cause
 
