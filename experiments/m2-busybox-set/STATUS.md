@@ -2,10 +2,10 @@
 
 **Stock own-body admitted 2,856/20,965 (13.62%);
 closure-complete 2,650/20,965 (12.64%)
-over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
+over WK's current full-batch graph.** All-eBPF boot/BusyBox untested.
 
 
-| Metric | Last completed batch (`wk-20261010T073245Z`) |
+| Metric | Current WK full batch (`wk-20261010T073245Z`) |
 | --- | ---: |
 | Original IR functions measured / compiled | 20,965 / 13,885 |
 | Own-body admitted / closure-complete | 2856 / 2650 |
@@ -51,6 +51,7 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Whole-batch change | 17 gained, 1 lost; net +16. No per-rule attribution. | Owner's representative native/BPF KVM test required |
+| WK `loop-counts.so` comparison `103220` | Net +5 own-body; closure-complete −1. Full-batch headline above remains `073245`. | Stock-load comparison; entries not executed. [Analysis/CSV](../../docs/history/wk-runs/wk-20261010T103220Z.md) |
 
 Raw WK rows/graph/KVM logs:`results/wk-20261010T073245Z`; [M2 join](../../results/m2-wk-joined-073245-20261010.tar.gz).
 Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261010T073245Z --out results/m2-wk-joined-073245-20261010 --publish`.

@@ -1,6 +1,6 @@
 # Common core — 2026-10-10
 
-**WK's last completed (`073245`) preparation graph has a minimal lock-dependent set of 2,051
+**WK's current full batch (`073245`) preparation graph has a minimal lock-dependent set of 2,051
 nodes: 1,928 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
