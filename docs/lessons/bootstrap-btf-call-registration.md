@@ -39,7 +39,7 @@ All nine admitted executions preserved IRQ/preemption state; invalid scopes
 never executed. The [history report](../history/2026-10-10-proto-bootstrap-btf-kfunc-rounds.md)
 retains the full controls. Initial native build failure remains in run `-01`.
 
-The port-I/O MC rule encountered the same distinction on 2026-10-10.
+The port-I/O MC rule encountered the same distinction on 2026-10-10 in [23a0c901](https://github.com/eunomia-bpf/ebpfos/commit/23a0c901).
 Its matching image exposed all six new descriptor signatures in BTF and the
 compiler found 68 bindings, but the first KVM load rejected at zero processed
 instructions: `kfunc btf_id 32686 is not registered as a KOperation`.
@@ -48,8 +48,7 @@ their typed proof-service sets. Adding both registrations and the existing
 component filter bindings repaired availability; stock admission processed
 560 instructions and 1,024 separate native/eBPF cases matched. No verifier
 analysis or limit changed. The first rejected producer object was not retained;
-its logs are diagnostic evidence only. The family runner now preserves actual
-producer IR/objects on failures too. Final objects, paired outputs and both
+its logs are diagnostic evidence only. The separate [failure-path retention lesson](failed-producer-object-retention.md) records that evidence gap and the family runner repair. Final objects, paired outputs and both
 attempts are in `results/p-port-io-20261010.tar.gz`; the short
 [assembly report and CSV](../../experiments/p-asm-files/BATCH.md) identify
 13 independently admitted original bodies, rather than promoting pre-body
@@ -99,3 +98,5 @@ the real image identity. Avoid treating initcall order as a proven dependency.
 [descriptor publication dependency](bootstrap-file-descriptor-publication.md),
 [inherited protection versus local release](inherited-protection-and-local-unlock.md),
 [instruction format](native-bpf-instruction-array.md).
+
+[Failed producer retention](failed-producer-object-retention.md), [mixed compiler snapshot headers](partial-source-snapshot-mixed-headers.md), [configured feature probes](feature-probe-configuration-mismatch.md).

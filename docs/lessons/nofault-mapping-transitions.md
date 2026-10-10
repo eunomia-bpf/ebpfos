@@ -5,8 +5,8 @@ A retained virtual address can change readability, write permission and physical
 ## What happened
 
 On 2026-10-10 [3a10af08](https://github.com/eunomia-bpf/ebpfos/commit/3a10af08) published both runs of
-The [TLB transition prototype](../../experiments/proto/nofault-tlb-transitions/README.md)
-ran in real four-vCPU KVM on 2026-10-10. At one test-owned `vmap` address it
+the [TLB transition prototype](../../experiments/proto/nofault-tlb-transitions/README.md).
+It ran in real four-vCPU KVM. At one test-owned `vmap` address it
 changed the PTE through page A/read-only, absent, page B/writable and page
 A/writable for 16 rounds. Both physical pages stayed allocated. Four CPUs
 were probed serially before and after explicit synchronous `INVLPG`; the
