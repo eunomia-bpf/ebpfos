@@ -52,3 +52,5 @@ Extraction limitations; raw is retained for further review:
 - r-composed-wide-20261003/kop-current.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [r-composed-wide-20261003.tar.gz.key-001.csv](r-composed-wide-20261003.tar.gz.key-001.csv).
+
+Extract review: 4 exception/termination observations were recovered from the previously committed CSV at `1ffe4976`, not from a fresh raw read. They remain failed or diagnostic attempts at their original scope. Supplement: [r-composed-wide-20261003.tar.gz.exceptions.csv](r-composed-wide-20261003.tar.gz.exceptions.csv).

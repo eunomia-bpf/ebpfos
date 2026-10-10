@@ -1,0 +1,2 @@
+member,line_in_preview,record,key,value
+m3-batch-raise-20261001/compile-trial.log,10,observation,text,"subprocess.CalledProcessError: Command '['nice', '-n', '10', 'make', '-C', '/workspaces/repository/kernel', 'O=/workspaces/repository/.build/kernel-x86_64', '-j4', 'bzImage', 'modules']' returned non-zero exit status 2."

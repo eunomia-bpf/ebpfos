@@ -28,7 +28,8 @@ def git(arguments):
         result = subprocess.run(["git", *arguments], cwd=ROOT, capture_output=True, text=True)
         if not result.returncode:
             return result.stdout.strip()
-        if any(message in result.stderr for message in ("index.lock", "cannot lock ref", "failed to push")):
+        if any(message in result.stderr for message in ("index.lock", "cannot lock ref", "failed to push",
+                                                        "remote: error: unable to write file")):
             print("Git retry:", arguments[0], result.stderr[:200], flush=True)
             time.sleep(1)
             continue

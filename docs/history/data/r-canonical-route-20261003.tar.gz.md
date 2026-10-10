@@ -53,3 +53,5 @@ Extraction limitations; raw is retained for further review:
 - r-canonical-route-20261003/fiftytwo-scan/console.log: 4743991 bytes of text not read
 
 CSV extracts: [r-canonical-route-20261003.tar.gz.key-001.csv](r-canonical-route-20261003.tar.gz.key-001.csv).
+
+Extract review: 2 exception/termination observations were recovered from the previously committed CSV at `1ffe4976`, not from a fresh raw read. They remain failed or diagnostic attempts at their original scope. Supplement: [r-canonical-route-20261003.tar.gz.exceptions.csv](r-canonical-route-20261003.tar.gz.exceptions.csv).

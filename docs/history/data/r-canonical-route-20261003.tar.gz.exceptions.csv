@@ -1,0 +1,3 @@
+member,line_in_preview,record,key,value
+r-canonical-route-20261003/build-failures/irq_fpu_usable.log,31,observation,text,"subprocess.CalledProcessError: Command '('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '.build/r-canonical-route/objects-candidates/function-trimmed.bc', '-o', '.build/r-canonical-route/objects-candidates/function-entry.s')' returned non-zero exit status 1."
+r-canonical-route-20261003/build-failures/rcu_is_cpu_rrupt_from_idle.log,30,observation,text,"subprocess.CalledProcessError: Command '('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=asm', '.build/r-canonical-route/objects-candidates/function-trimmed.bc', '-o', '.build/r-canonical-route/objects-candidates/function-entry.s')' returned non-zero exit status 1."
