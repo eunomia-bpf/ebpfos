@@ -40,6 +40,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
 - [Forceattrs retained a native entry string attribute](lessons/native-string-attribute-removal.md) — Direct codegen still carried FEntry instrumentation; the normal C++ diagnostic prefix removed it.
 - [Native entry instrumentation survived BPF retargeting](lessons/native-instrumentation-on-bpf-target.md) — A native fentry backend attribute caused MCInst 26 without source assembly.
+- [A generated native bridge used SIMD before FPU setup](lessons/native-bridge-target-attributes.md) — New functions needed the source target constraints without stale purity promises.
 - [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
 - [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
@@ -176,6 +177,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Read calls advanced the call sequence without changing file state](lessons/call-sequence-state-frontier.md) — Total call order and mutation progress are different quantities.
 - [Reader failure after writer commit could invite a duplicate append](lessons/committed-writer-reader-recovery.md) — When one provider has committed an append, returning an ordinary retryable failure or replaying that writer can duplicate completed work.
 - [Separate route updates exposed a mixed provider graph](lessons/graph-publication-atomicity.md) — Local compatibility of two replacements does not preserve a coupled Linux object if a caller can observe one new role and one old role during publication.
+- [Failed quiesce left a partially acquired gate closed](lessons/failed-quiesce-partial-gates.md) — Cleanup had to account for acquisitions made before a callback failed.
+- [Resume failed after publication had committed](lessons/publication-success-resume-failure.md) — Report the reopening error while preserving the actual new epoch and live resources.
 - [Matching roles did not identify the publisher owning live FDs](lessons/role-identity-not-publisher-ownership.md) — A role number or equal program bytes identifies what can be called, not who holds the live resources.
 - [Enabling interrupts exposed inherited timer state](lessons/inherited-interrupt-handoff.md) — A new root can publish successfully while its interrupt handlers and inherited hardware state are not ready.
 - [Cold CPU entry was invoked on CPUs already online](lessons/cold-entry-on-online-cpu.md) — A cold boot routine’s calling arguments and lifecycle assumptions cannot be replaced with zero defaults or replayed onto an already initialized CPU.
