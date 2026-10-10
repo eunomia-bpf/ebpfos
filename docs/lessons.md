@@ -38,10 +38,12 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [NULL contracts across argument packing](lessons/nullable-contract-argument-packing.md) — Map source parameters through aggregate and hidden-result lowering.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
+- [Native entry instrumentation survived BPF retargeting](lessons/native-instrumentation-on-bpf-target.md) — A native fentry backend attribute caused MCInst 26 without source assembly.
 - [Separate architecture source layouts](lessons/arch-port-source-layout.md) — Avoid changing the configured Linux type/effect environment to bypass assembly.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
 - [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
 - [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
+- [Global binding erased per-CPU storage classification](lessons/global-binding-erased-storage-class.md) — Source-section facts had to survive import rewriting for later machine lowering.
 - [Extracting a caller left its source global as an extern](lessons/extracted-global-definition.md) — A retained declaration lacked the initializer and storage definition needed by the differential load.
 - [Linking entries collided on compiler-private storage names](lessons/compiler-private-storage-identity.md) — Private result maps needed distinct identity while shared source globals stayed shared.
 - [Exception-table types had different recovery semantics](lessons/exception-table-types.md) — User-copy, padded-word and MSR fixups could not share one generic recovery rule.
@@ -420,6 +422,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
 - [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
+- [A retained encoder loaded an older shared library](lessons/frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
 - [One process OOM killed the whole Workspace](lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
 - [Deleting the devcontainer broke the Workspace bootstrap](lessons/workspace-dev-image.md) — Repository cleanup removed an external Workspace configuration dependency.
