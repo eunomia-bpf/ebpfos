@@ -1,0 +1,665 @@
+member,line_in_preview,record,key,value
+v-record-sentinel-20261010/commands.json,0,json,.length,2
+v-record-sentinel-20261010/commands.json,0,json,[0].argv.length,11
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[0],/workspaces/repository/results/v-record-sentinel-20261010/compiler/linker
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[1],--input
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261010T181917Z/prepared/linked.bc
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[3],--members
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[4],/workspaces/repository/.build/v-record-sentinel-20261010/members
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[5],--entry
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[6],regs_query_register_offset
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[7],--out
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[8],/workspaces/repository/results/v-record-sentinel-20261010/source.bc
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[9],--graph
+v-record-sentinel-20261010/commands.json,0,json,[0].argv[10],/workspaces/repository/results/v-record-sentinel-20261010/graph.tsv
+v-record-sentinel-20261010/commands.json,0,json,[0].returncode,0
+v-record-sentinel-20261010/commands.json,0,json,[0].stdout,
+v-record-sentinel-20261010/commands.json,0,json,[0].stderr,
+v-record-sentinel-20261010/commands.json,0,json,[1].argv.length,9
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[0],/workspaces/repository/results/v-record-sentinel-20261010/compiler/driver
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[1],--input
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[2],/workspaces/repository/results/v-record-sentinel-20261010/source.bc
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[3],--entry
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[4],regs_query_register_offset
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[5],--btf
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[7],--out
+v-record-sentinel-20261010/commands.json,0,json,[1].argv[8],/workspaces/repository/results/v-record-sentinel-20261010/driver.bc
+v-record-sentinel-20261010/commands.json,0,json,[1].returncode,0
+v-record-sentinel-20261010/commands.json,0,json,[1].stdout,
+v-record-sentinel-20261010/commands.json,0,json,[1].stderr,
+v-record-sentinel-20261010/differential/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=203
+v-record-sentinel-20261010/differential/bpf-kvm.log,12,field,btf,13
+v-record-sentinel-20261010/differential/bpf-kvm.log,12,field,functions,3
+v-record-sentinel-20261010/differential/bpf-kvm.log,12,field,globals,3
+v-record-sentinel-20261010/differential/bpf-kvm.log,12,field,instructions,203
+v-record-sentinel-20261010/differential/commands.json,0,json,.length,9
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].label,native-source
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].argv.length,4
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].argv[0],opt-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-record-sentinel-20261010/differential/commands.json,0,json,[0].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].argv.length,4
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].argv[0],opt-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-record-sentinel-20261010/differential/commands.json,0,json,[1].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].label,bpf-constant-tables
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-record-sentinel-20261010/differential/tables.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[2].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv.length,8
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[0],opt-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-record-sentinel-20261010/compiler/subprograms.so
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-record-sentinel-20261010/differential/tables.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[6],-o
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-record-sentinel-20261010/differential/fixed.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[3].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].label,bpf-object
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv.length,7
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[0],llc-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-record-sentinel-20261010/differential/fixed.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[5],-o
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-record-sentinel-20261010/differential/program.o
+v-record-sentinel-20261010/differential/commands.json,0,json,[4].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].label,native-runner
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv.length,8
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native.bc
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[6],-o
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native
+v-record-sentinel-20261010/differential/commands.json,0,json,[5].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].label,bpf-runner
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv.length,14
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[0],clang-18
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[1],-O2
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[2],-static
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[4],-I
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[6],-I
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[9],-lelf
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[10],-lz
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[12],-o
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf
+v-record-sentinel-20261010/differential/commands.json,0,json,[6].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].label,native-kvm
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native-initramfs.gz
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].label,bpf-kvm
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv.length,16
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[2],-cpu
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[3],host
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[4],-smp
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[5],4
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[6],-m
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[7],1024
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[8],-kernel
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[10],-initrd
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf-initramfs.gz
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[12],-append
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[14],-nographic
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].returncode,0
+v-record-sentinel-20261010/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-record-sentinel-20261010/differential/comparison.json,0,json,entry,zero_record_lookup
+v-record-sentinel-20261010/differential/comparison.json,0,json,paired_cases,4096
+v-record-sentinel-20261010/differential/comparison.json,0,json,differences,0
+v-record-sentinel-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-record-sentinel-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-record-sentinel-20261010/differential/comparison.json,0,json,observation_start,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,observation_selector,false
+v-record-sentinel-20261010/differential/comparison.json,0,json,writer_view,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_7a65726f5f7265636f72645f6c6f6f6b7570
+v-record-sentinel-20261010/differential/comparison.json,0,json,distinct_results.length,1524
+v-record-sentinel-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-record-sentinel-20261010/differential/comparison.json,0,json,first_argument_range[0],0
+v-record-sentinel-20261010/differential/comparison.json,0,json,first_argument_range[1],23
+v-record-sentinel-20261010/differential/comparison.json,0,json,vcpus,4
+v-record-sentinel-20261010/differential/comparison.json,0,json,input_seed_stride,1
+v-record-sentinel-20261010/differential/comparison.json,0,json,scalar_global_words.length,0
+v-record-sentinel-20261010/differential/comparison.json,0,json,linker_map,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,linker_map_sha256,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-record-sentinel-20261010/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-record-sentinel-20261010/native-control.bc
+v-record-sentinel-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-record-sentinel-20261010/differential/comparison.json,0,json,bpf_unit,null
+v-record-sentinel-20261010/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-record-sentinel-20261010/bpf-control.bc
+v-record-sentinel-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-sentinel-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-record-sentinel-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-sentinel-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-record-sentinel-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-record-sentinel-20261010/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-record-sentinel-20261010/differential/stock-verifier.log,24528,observation,text,processed 3051 insns (limit 1000000) max_states_per_insn 4 total_states 243 peak_states 119 mark_read 0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,.length,13
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].label,assemble
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].argv.length,4
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].argv[0],llvm-as-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].argv[1],results/v-record-sentinel-20261010/host-zero/source.ll
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].argv[2],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].argv[3],results/v-record-sentinel-20261010/host-zero/source.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[0].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].label,lower
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv.length,6
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv[0],opt-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv[3],results/v-record-sentinel-20261010/host-zero/source.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv[4],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].argv[5],results/v-record-sentinel-20261010/host-zero/fixed.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[1].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].label,fixed-ir
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].argv.length,4
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].argv[1],results/v-record-sentinel-20261010/host-zero/fixed.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].argv[2],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].argv[3],-
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[2].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].label,repeat
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv.length,6
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv[0],opt-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv[3],results/v-record-sentinel-20261010/host-zero/fixed.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv[4],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].argv[5],results/v-record-sentinel-20261010/host-zero/twice.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[3].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].label,repeat-ir
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].argv.length,4
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].argv[1],results/v-record-sentinel-20261010/host-zero/twice.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].argv[2],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].argv[3],-
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[4].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].label,source-object
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv.length,7
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[0],llc-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[3],-filetype=obj
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[4],results/v-record-sentinel-20261010/host-zero/source.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[5],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].argv[6],results/v-record-sentinel-20261010/host-zero/source.o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[5].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].label,source-library
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].argv.length,5
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].argv[0],clang-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].argv[1],-shared
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].argv[2],results/v-record-sentinel-20261010/host-zero/source.o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].argv[3],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].argv[4],results/v-record-sentinel-20261010/host-zero/source.so
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[6].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].label,fixed-object
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv.length,7
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[0],llc-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[3],-filetype=obj
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[4],results/v-record-sentinel-20261010/host-zero/fixed.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[5],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].argv[6],results/v-record-sentinel-20261010/host-zero/fixed.o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[7].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].label,fixed-library
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].argv.length,5
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].argv[0],clang-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].argv[1],-shared
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].argv[2],results/v-record-sentinel-20261010/host-zero/fixed.o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].argv[3],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].argv[4],results/v-record-sentinel-20261010/host-zero/fixed.so
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[8].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].label,native-input
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].argv.length,5
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].argv[0],opt-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].argv[2],results/v-record-sentinel-20261010/host-zero/source.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].argv[3],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].argv[4],results/v-record-sentinel-20261010/host-zero/native.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[9].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].label,native-preservation
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv.length,6
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv[0],opt-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv[3],results/v-record-sentinel-20261010/host-zero/native.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv[4],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].argv[5],results/v-record-sentinel-20261010/host-zero/native-fixed.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[10].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].label,native-ir
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].argv.length,4
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].argv[1],results/v-record-sentinel-20261010/host-zero/native.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].argv[2],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].argv[3],-
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[11].rc,0
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].label,native-fixed-ir
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].argv.length,4
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].argv[1],results/v-record-sentinel-20261010/host-zero/native-fixed.bc
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].argv[2],-o
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].argv[3],-
+v-record-sentinel-20261010/host-zero/commands.json,0,json,[12].rc,0
+v-record-sentinel-20261010/host-zero/summary.json,0,json,host_pairs,66
+v-record-sentinel-20261010/host-zero/summary.json,0,json,differences,0
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive.length,11
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[0],zero_i8_1
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[1],zero_i8_3
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[2],zero_i16_1
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[3],zero_i16_3
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[4],zero_i32_1
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[5],zero_i32_3
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[6],zero_i64_1
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[7],zero_i64_3
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[8],zero_ptr_1
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[9],zero_ptr_3
+v-record-sentinel-20261010/host-zero/summary.json,0,json,positive[10],live_null
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions.length,13
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[0],keep_mutable
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[1],keep_weak
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[2],keep_external_init
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[3],keep_tls
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[4],keep_volatile
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[5],keep_atomic
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[6],keep_missing
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[7],keep_middle
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[8],keep_skip
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[9],keep_reverse
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[10],keep_poison
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[11],keep_undef
+v-record-sentinel-20261010/host-zero/summary.json,0,json,exclusions[12],keep_weak_address
+v-record-sentinel-20261010/host-zero/summary.json,0,json,live_payload_preserved,true
+v-record-sentinel-20261010/host-zero/summary.json,0,json,native_unchanged,true
+v-record-sentinel-20261010/host-zero/summary.json,0,json,repeat_stable,true
+v-record-sentinel-20261010/graph.tsv,0,json,rows,1
+v-record-sentinel-20261010/graph.tsv,0,json,columns.length,3
+v-record-sentinel-20261010/graph.tsv,0,json,columns[0],caller
+v-record-sentinel-20261010/graph.tsv,0,json,columns[1],callee
+v-record-sentinel-20261010/graph.tsv,0,json,columns[2],kind
+v-record-sentinel-20261010/graph.tsv,0,json,malformed_rows,0
+v-record-sentinel-20261010/graph.tsv,0,json,header_recognized,true
+v-record-sentinel-20261010/graph.tsv,0,json,preface.length,0
+v-record-sentinel-20261010/graph.tsv,0,json,schema_known,true
+v-record-sentinel-20261010/graph.tsv,0,json,schema_source,named header
+v-record-sentinel-20261010/graph.tsv,0,json,counts.kind.compiled_direct,1
+v-record-sentinel-20261010/graph.tsv,0,json,outcomes.length,0
+v-record-sentinel-20261010/graph.tsv,0,json,small_rows.length,1
+v-record-sentinel-20261010/graph.tsv,0,json,small_rows[0].length,3
+v-record-sentinel-20261010/graph.tsv,0,json,small_rows[0][0],regs_query_register_offset
+v-record-sentinel-20261010/graph.tsv,0,json,small_rows[0][1],strcmp
+v-record-sentinel-20261010/graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-record-sentinel-20261010/host-records/commands.json,0,json,.length,12
+v-record-sentinel-20261010/host-records/commands.json,0,json,[0].argv.length,4
+v-record-sentinel-20261010/host-records/commands.json,0,json,[0].argv[0],llvm-as-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[0].argv[1],results/v-record-sentinel-20261010/host-records/source.ll
+v-record-sentinel-20261010/host-records/commands.json,0,json,[0].argv[2],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[0].argv[3],results/v-record-sentinel-20261010/host-records/source.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[0].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv.length,6
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv[0],opt-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv[3],results/v-record-sentinel-20261010/host-records/source.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv[4],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].argv[5],results/v-record-sentinel-20261010/host-records/fixed.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[1].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[2].argv.length,4
+v-record-sentinel-20261010/host-records/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[2].argv[1],results/v-record-sentinel-20261010/host-records/fixed.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[2].argv[2],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[2].argv[3],-
+v-record-sentinel-20261010/host-records/commands.json,0,json,[2].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv.length,6
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv[0],opt-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv[3],results/v-record-sentinel-20261010/host-records/fixed.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv[4],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].argv[5],results/v-record-sentinel-20261010/host-records/twice.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[3].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv.length,7
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[0],llc-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[2],-relocation-model=pic
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[3],-filetype=obj
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[4],results/v-record-sentinel-20261010/host-records/source.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[5],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].argv[6],results/v-record-sentinel-20261010/host-records/source.o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[4].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].argv.length,5
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].argv[0],clang-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].argv[1],-shared
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].argv[2],results/v-record-sentinel-20261010/host-records/source.o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].argv[3],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].argv[4],results/v-record-sentinel-20261010/host-records/source.so
+v-record-sentinel-20261010/host-records/commands.json,0,json,[5].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv.length,7
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[0],llc-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[2],-relocation-model=pic
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[3],-filetype=obj
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[4],results/v-record-sentinel-20261010/host-records/fixed.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[5],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].argv[6],results/v-record-sentinel-20261010/host-records/fixed.o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[6].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].argv.length,5
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].argv[0],clang-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].argv[1],-shared
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].argv[2],results/v-record-sentinel-20261010/host-records/fixed.o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].argv[3],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].argv[4],results/v-record-sentinel-20261010/host-records/fixed.so
+v-record-sentinel-20261010/host-records/commands.json,0,json,[7].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].argv.length,5
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].argv[0],opt-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].argv[2],results/v-record-sentinel-20261010/host-records/source.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].argv[3],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].argv[4],results/v-record-sentinel-20261010/host-records/native.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[8].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv.length,6
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv[0],opt-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv[3],results/v-record-sentinel-20261010/host-records/native.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv[4],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].argv[5],results/v-record-sentinel-20261010/host-records/native-fixed.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[9].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[10].argv.length,4
+v-record-sentinel-20261010/host-records/commands.json,0,json,[10].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[10].argv[1],results/v-record-sentinel-20261010/host-records/native.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[10].argv[2],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[10].argv[3],-
+v-record-sentinel-20261010/host-records/commands.json,0,json,[10].returncode,0
+v-record-sentinel-20261010/host-records/commands.json,0,json,[11].argv.length,4
+v-record-sentinel-20261010/host-records/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-record-sentinel-20261010/host-records/commands.json,0,json,[11].argv[1],results/v-record-sentinel-20261010/host-records/native-fixed.bc
+v-record-sentinel-20261010/host-records/commands.json,0,json,[11].argv[2],-o
+v-record-sentinel-20261010/host-records/commands.json,0,json,[11].argv[3],-
+v-record-sentinel-20261010/host-records/commands.json,0,json,[11].returncode,0
+v-record-sentinel-20261010/host-records/summary.json,0,json,exact_non_power_of_two_record_walk,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,original_atomic_updates_preserved,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,host_comparisons,969
+v-record-sentinel-20261010/host-records/summary.json,0,json,readonly_nested_predicate_outlined,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,writes_and_ssa_outputs_not_outlined,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,latch_sentinel_and_interior_terminator,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,no_terminator_and_middle_start_excluded,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,skipped_read_wrap_excluded,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,non_unit_and_reverse_steps_excluded,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,mutable_interposable_atomic_volatile_and_poison_fields_excluded,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,native_unchanged,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,idempotent,true
+v-record-sentinel-20261010/host-records/summary.json,0,json,stock_admission_claim,false
+v-record-sentinel-20261010/scoped.json,0,json,0.rc,-13
+v-record-sentinel-20261010/scoped.json,0,json,0.errno,13
+v-record-sentinel-20261010/scoped.json,0,json,0.stage,load
+v-record-sentinel-20261010/scoped.json,0,json,0.load_instructions,56
+v-record-sentinel-20261010/scoped.json,0,json,0.global_functions,0
+v-record-sentinel-20261010/scoped.json,0,json,0.verifier_log,"invalid access to map value, value_size=352 off=352 size=8
+processed 312 insns (limit 1000000) max_states_per_insn 4 total_states 9 peak_states 9 mark_read 0"
+v-record-sentinel-20261010/scoped.json,0,json,0.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/0.o'
+"
+v-record-sentinel-20261010/scoped.json,0,json,1.rc,-22
+v-record-sentinel-20261010/scoped.json,0,json,1.errno,22
+v-record-sentinel-20261010/scoped.json,0,json,1.stage,load
+v-record-sentinel-20261010/scoped.json,0,json,1.load_instructions,60
+v-record-sentinel-20261010/scoped.json,0,json,1.global_functions,0
+v-record-sentinel-20261010/scoped.json,0,json,1.verifier_log,"infinite loop detected at insn 56
+processed 453 insns (limit 1000000) max_states_per_insn 4 total_states 19 peak_states 19 mark_read 0"
+v-record-sentinel-20261010/scoped.json,0,json,1.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/1.o'
+"
+v-record-sentinel-20261010/first-unrolled/bpf-kvm.log,12,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=138
+v-record-sentinel-20261010/first-unrolled/bpf-kvm.log,12,field,btf,13
+v-record-sentinel-20261010/first-unrolled/bpf-kvm.log,12,field,functions,3
+v-record-sentinel-20261010/first-unrolled/bpf-kvm.log,12,field,globals,3
+v-record-sentinel-20261010/first-unrolled/bpf-kvm.log,12,field,instructions,138
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,.length,9
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].label,native-source
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].argv.length,4
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].argv[0],opt-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].argv[1],-passes=verify
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].argv[3],-disable-output
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[0].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].label,bpf-source
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].argv.length,4
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].argv[0],opt-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].argv[1],-passes=verify
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].argv[3],-disable-output
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[1].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].label,bpf-constant-tables
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv.length,8
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[0],opt-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-record-sentinel-20261010/compiler/candidate-tables.so
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[4],"-passes=ebpfos-constant-table-loads,verify"
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[6],-o
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-record-sentinel-20261010/differential/tables.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[2].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].label,bpf-export-linkage
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv.length,8
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[0],opt-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-record-sentinel-20261010/compiler/subprograms.so
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-record-sentinel-20261010/differential/tables.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[6],-o
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-record-sentinel-20261010/differential/fixed.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[3].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].label,bpf-object
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv.length,7
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[0],llc-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[3],-filetype=obj
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-record-sentinel-20261010/differential/fixed.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[5],-o
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-record-sentinel-20261010/differential/program.o
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[4].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].label,native-runner
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv.length,8
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[0],clang-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[1],-O2
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[2],-static
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native.bc
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[6],-o
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[5].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].label,bpf-runner
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv.length,14
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[0],clang-18
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[1],-O2
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[2],-static
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[4],-I
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[6],-I
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[9],-lelf
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[10],-lz
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[11],-lzstd
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[12],-o
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[6].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].label,native-kvm
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv.length,16
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[1],-enable-kvm
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[2],-cpu
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[3],host
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[4],-smp
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[5],4
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[6],-m
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[7],1024
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[8],-kernel
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[10],-initrd
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-record-sentinel-20261010/differential/native-initramfs.gz
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[12],-append
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[14],-nographic
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].argv[15],-no-reboot
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[7].stopped_after_marker,true
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].label,bpf-kvm
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv.length,16
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[1],-enable-kvm
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[2],-cpu
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[3],host
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[4],-smp
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[5],4
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[6],-m
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[7],1024
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[8],-kernel
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[10],-initrd
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-record-sentinel-20261010/differential/bpf-initramfs.gz
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[12],-append
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[14],-nographic
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].argv[15],-no-reboot
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].returncode,0
+v-record-sentinel-20261010/first-unrolled/commands.json,0,json,[8].stopped_after_marker,true
+v-record-sentinel-20261010/first-unrolled/stock-verifier.log,755,observation,text,processed 192 insns (limit 1000000) max_states_per_insn 4 total_states 20 peak_states 18 mark_read 0
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.full_first,171
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.full_last,170
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.full_miss,510
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.full_after_sentinel,340
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.short_first,256
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.short_last,736
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.short_miss,2400
+v-record-sentinel-20261010/extract-summary.json,0,json,coverage.short_after_sentinel,1312
+v-record-sentinel-20261010/extract-summary.json,0,json,key_rows,119
+v-record-sentinel-20261010/extract-summary.json,0,json,paired_cases,4096
+v-record-sentinel-20261010/extract-summary.json,0,json,differences,0
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,regular_files,154
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,member_bytes,85197545
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..json,10
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..bc,32
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..log,45
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..o,8
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..py,2
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..so,30
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..ll,2
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..gz,16
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,1
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,4
+v-record-sentinel-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,30
