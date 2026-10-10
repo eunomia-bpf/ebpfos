@@ -385,6 +385,7 @@ The [private-frames review](history/2026-10-10-lessons-private-frames-followup.m
 
 ## Components and switching
 
+- [Receive shutdown reports readability without a queued datagram](lessons/receive-shutdown-readiness-with-empty-queue.md) — Shutdown readiness survived queue consumption while actual nonblocking receive returned EAGAIN.
 - [A truncated MSG_PEEK does not discard the queued file suffix](lessons/px1-scm-rights-partial-peek.md) — Partial peek installation destroyed only the copied list, leaving both original queued owners for a later receive.
 - [Read shutdown does not release queued file owners](lessons/px1-scm-rights-read-shutdown.md) — Receive shutdown retained existing datagrams and their file references until consumption or final socket release.
 - [Closing a socket descriptor does not destroy an aliased receive queue](lessons/px1-scm-rights-socket-alias.md) — Another descriptor kept the same socket file and its queued reader owners alive after the first close.
