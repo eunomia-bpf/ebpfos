@@ -1,5 +1,7 @@
 # r-dead-entry-prune-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/r-dead-entry-prune-20261003.tar.gz`. Run date 2026-10-03 (name); lane R; stored allocation 2,469,888 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -35,7 +37,7 @@ Observed results (source statements, including failed attempts):
 - `r-dead-entry-prune-20261003/control/coverage.tsv`: numeric.donor_calls.count=993
 - `r-dead-entry-prune-20261003/control/coverage.tsv`: numeric.indirect_calls.count=993
 
-The extract contains 77,150 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 51,313 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -50,4 +52,4 @@ Extraction limitations; raw is retained for further review:
 - r-dead-entry-prune-20261003/control/guests/0.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
 - r-dead-entry-prune-20261003/control/guests/1.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
 
-CSV extracts: [r-dead-entry-prune-20261003.tar.gz.001.csv](r-dead-entry-prune-20261003.tar.gz.001.csv), [r-dead-entry-prune-20261003.tar.gz.002.csv](r-dead-entry-prune-20261003.tar.gz.002.csv), [r-dead-entry-prune-20261003.tar.gz.003.csv](r-dead-entry-prune-20261003.tar.gz.003.csv), [r-dead-entry-prune-20261003.tar.gz.004.csv](r-dead-entry-prune-20261003.tar.gz.004.csv), [r-dead-entry-prune-20261003.tar.gz.005.csv](r-dead-entry-prune-20261003.tar.gz.005.csv), [r-dead-entry-prune-20261003.tar.gz.006.csv](r-dead-entry-prune-20261003.tar.gz.006.csv), [r-dead-entry-prune-20261003.tar.gz.007.csv](r-dead-entry-prune-20261003.tar.gz.007.csv), [r-dead-entry-prune-20261003.tar.gz.008.csv](r-dead-entry-prune-20261003.tar.gz.008.csv).
+CSV extracts: [r-dead-entry-prune-20261003.tar.gz.key-001.csv](r-dead-entry-prune-20261003.tar.gz.key-001.csv), [r-dead-entry-prune-20261003.tar.gz.key-002.csv](r-dead-entry-prune-20261003.tar.gz.key-002.csv), [r-dead-entry-prune-20261003.tar.gz.key-003.csv](r-dead-entry-prune-20261003.tar.gz.key-003.csv), [r-dead-entry-prune-20261003.tar.gz.key-004.csv](r-dead-entry-prune-20261003.tar.gz.key-004.csv), [r-dead-entry-prune-20261003.tar.gz.key-005.csv](r-dead-entry-prune-20261003.tar.gz.key-005.csv).

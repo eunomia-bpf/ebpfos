@@ -1,0 +1,355 @@
+member,line_in_preview,record,key,value
+r-canonical-route-20261003/build-failures/irq_fpu_usable.log,13,observation,text,error: couldn't allocate output register for constraint 'q' at line 2159540675
+r-canonical-route-20261003/build-failures/irq_fpu_usable.log,14,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-canonical-route-20261003/build-failures/irq_fpu_usable.log,18,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-canonical-route-20261003/build-failures/rcu_is_cpu_rrupt_from_idle.log,13,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-canonical-route-20261003/build-failures/rcu_is_cpu_rrupt_from_idle.log,17,observation,text,<inline asm>:1:2: error: invalid register/token name
+r-canonical-route-20261003/const-table-one/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/const-table-one/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/const-table-one/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/const-table-one/console.log,409,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=1 compiled_calls=22 trace_calls=31971 native_trace_calls=32639 share=0.000688 first_divergence=-1
+r-canonical-route-20261003/const-table-one/console.log,409,field,selected,1
+r-canonical-route-20261003/const-table-one/console.log,409,field,substituted,1
+r-canonical-route-20261003/const-table-one/console.log,409,field,exercised,1
+r-canonical-route-20261003/const-table-one/console.log,409,field,compiled_calls,22
+r-canonical-route-20261003/const-table-one/console.log,409,field,trace_calls,31971
+r-canonical-route-20261003/const-table-one/console.log,409,field,native_trace_calls,32639
+r-canonical-route-20261003/const-table-one/console.log,409,field,share,0.000688
+r-canonical-route-20261003/const-table-one/console.log,409,field,first_divergence,-1
+r-canonical-route-20261003/const-table-one/guest-result.txt,1,observation,text,done_second=3
+r-canonical-route-20261003/const-table-one/guest-result.txt,1,field,done_second,3
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 22:32:45 UTC 2026"
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,320,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,324,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,412,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,562,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,562,field,type_id,0
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,562,field,linkage,1
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,568,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,720,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,804,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,804,field,type_id,0
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,804,field,linkage,1
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,810,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,observation,text,COMPOSED_RESULT selected=19 substituted=19 exercised=18 compiled_calls=971 trace_calls=86919 native_trace_calls=73677 share=0.011171 first_divergence=-1
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,selected,19
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,substituted,19
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,exercised,18
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,compiled_calls,971
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,trace_calls,86919
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,native_trace_calls,73677
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,share,0.011171
+r-canonical-route-20261003/nineteen-inout-nullable/console.log,892,field,first_divergence,-1
+r-canonical-route-20261003/nineteen-inout-nullable/guest-result.txt,1,observation,text,done_second=12
+r-canonical-route-20261003/nineteen-inout-nullable/guest-result.txt,1,field,done_second,12
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,317,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,321,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,407,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,495,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,495,field,type_id,0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,495,field,linkage,1
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,501,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,885,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,6993,observation,text,processed 335 insns (limit 1000000) max_states_per_insn 1 total_states 26 peak_states 26 mark_read 0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,7005,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,7155,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,7155,field,type_id,0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,7155,field,linkage,1
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,7161,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,7701,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8009,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8011,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8765,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8777,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8861,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8861,field,type_id,0
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8861,field,linkage,1
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8867,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,observation,text,COMPOSED_RESULT selected=24 substituted=18 exercised=17 compiled_calls=585 trace_calls=67382 native_trace_calls=76682 share=0.008682 first_divergence=-1
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,selected,24
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,substituted,18
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,exercised,17
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,compiled_calls,585
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,trace_calls,67382
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,native_trace_calls,76682
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,share,0.008682
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8947,field,first_divergence,-1
+r-canonical-route-20261003/twentyfour-x86-scan/console.log,8949,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 22:32:45 UTC 2026"
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,409,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,559,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,559,field,type_id,0
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,559,field,linkage,1
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,565,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,717,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,801,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,801,field,type_id,0
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,801,field,linkage,1
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,807,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,observation,text,COMPOSED_RESULT selected=19 substituted=19 exercised=17 compiled_calls=476 trace_calls=82069 native_trace_calls=74100 share=0.005800 first_divergence=-1
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,selected,19
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,substituted,19
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,exercised,17
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,compiled_calls,476
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,trace_calls,82069
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,native_trace_calls,74100
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,share,0.005800
+r-canonical-route-20261003/nineteen-inout-llvm/console.log,889,field,first_divergence,-1
+r-canonical-route-20261003/nineteen-inout-llvm/guest-result.txt,1,observation,text,done_second=9
+r-canonical-route-20261003/nineteen-inout-llvm/guest-result.txt,1,field,done_second,9
+r-canonical-route-20261003/one-closure/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/one-closure/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/one-closure/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/one-closure/console.log,756,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-canonical-route-20261003/one-closure/console.log,782,observation,text,COMPOSED_RESULT selected=1 substituted=0 exercised=0 compiled_calls=0 trace_calls=32346 native_trace_calls=32411 share=0.000000 first_divergence=-1
+r-canonical-route-20261003/one-closure/console.log,782,field,selected,1
+r-canonical-route-20261003/one-closure/console.log,782,field,substituted,0
+r-canonical-route-20261003/one-closure/console.log,782,field,exercised,0
+r-canonical-route-20261003/one-closure/console.log,782,field,compiled_calls,0
+r-canonical-route-20261003/one-closure/console.log,782,field,trace_calls,32346
+r-canonical-route-20261003/one-closure/console.log,782,field,native_trace_calls,32411
+r-canonical-route-20261003/one-closure/console.log,782,field,share,0.000000
+r-canonical-route-20261003/one-closure/console.log,782,field,first_divergence,-1
+r-canonical-route-20261003/one-closure/console.log,784,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-canonical-route-20261003/nineteen-inout-scan/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #2 SMP PREEMPT Sat Oct  3 22:26:31 UTC 2026"
+r-canonical-route-20261003/nineteen-inout-scan/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/nineteen-inout-scan/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/fiftytwo-scan/console.log,0,limitation,unread_bytes,4743991
+r-canonical-route-20261003/twelve-machine/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/twelve-machine/console.log,322,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/twelve-machine/console.log,326,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/twelve-machine/console.log,414,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twelve-machine/console.log,564,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twelve-machine/console.log,564,field,type_id,0
+r-canonical-route-20261003/twelve-machine/console.log,564,field,linkage,1
+r-canonical-route-20261003/twelve-machine/console.log,570,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twelve-machine/console.log,662,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twelve-machine/console.log,746,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twelve-machine/console.log,746,field,type_id,0
+r-canonical-route-20261003/twelve-machine/console.log,746,field,linkage,1
+r-canonical-route-20261003/twelve-machine/console.log,752,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twelve-machine/console.log,812,observation,text,COMPOSED_RESULT selected=12 substituted=12 exercised=12 compiled_calls=1165 trace_calls=66130 native_trace_calls=60682 share=0.017617 first_divergence=-1
+r-canonical-route-20261003/twelve-machine/console.log,812,field,selected,12
+r-canonical-route-20261003/twelve-machine/console.log,812,field,substituted,12
+r-canonical-route-20261003/twelve-machine/console.log,812,field,exercised,12
+r-canonical-route-20261003/twelve-machine/console.log,812,field,compiled_calls,1165
+r-canonical-route-20261003/twelve-machine/console.log,812,field,trace_calls,66130
+r-canonical-route-20261003/twelve-machine/console.log,812,field,native_trace_calls,60682
+r-canonical-route-20261003/twelve-machine/console.log,812,field,share,0.017617
+r-canonical-route-20261003/twelve-machine/console.log,812,field,first_divergence,-1
+r-canonical-route-20261003/twelve-machine/guest-result.txt,1,observation,text,done_second=11
+r-canonical-route-20261003/twelve-machine/guest-result.txt,1,field,done_second,11
+r-canonical-route-20261003/nineteen-inout-guard/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Sat Oct  3 22:37:02 UTC 2026"
+r-canonical-route-20261003/nineteen-inout-guard/console.log,318,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/nineteen-inout-guard/console.log,322,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/nineteen-inout-guard/console.log,396,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nineteen-inout-guard/console.log,546,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nineteen-inout-guard/console.log,546,field,type_id,0
+r-canonical-route-20261003/nineteen-inout-guard/console.log,546,field,linkage,1
+r-canonical-route-20261003/nineteen-inout-guard/console.log,552,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nineteen-inout-guard/console.log,708,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nineteen-inout-guard/console.log,792,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nineteen-inout-guard/console.log,792,field,type_id,0
+r-canonical-route-20261003/nineteen-inout-guard/console.log,792,field,linkage,1
+r-canonical-route-20261003/nineteen-inout-guard/console.log,798,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,observation,text,COMPOSED_RESULT selected=19 substituted=19 exercised=18 compiled_calls=509 trace_calls=82041 native_trace_calls=71072 share=0.006204 first_divergence=-1
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,selected,19
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,substituted,19
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,exercised,18
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,compiled_calls,509
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,trace_calls,82041
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,native_trace_calls,71072
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,share,0.006204
+r-canonical-route-20261003/nineteen-inout-guard/console.log,886,field,first_divergence,-1
+r-canonical-route-20261003/nineteen-inout-guard/guest-result.txt,1,observation,text,done_second=6
+r-canonical-route-20261003/nineteen-inout-guard/guest-result.txt,1,field,done_second,6
+r-canonical-route-20261003/nine-strict/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/nine-strict/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/nine-strict/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/nine-strict/console.log,383,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nine-strict/console.log,533,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nine-strict/console.log,533,field,type_id,0
+r-canonical-route-20261003/nine-strict/console.log,533,field,linkage,1
+r-canonical-route-20261003/nine-strict/console.log,539,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nine-strict/console.log,615,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/nine-strict/console.log,699,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/nine-strict/console.log,699,field,type_id,0
+r-canonical-route-20261003/nine-strict/console.log,699,field,linkage,1
+r-canonical-route-20261003/nine-strict/console.log,705,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/nine-strict/console.log,763,observation,text,COMPOSED_RESULT selected=9 substituted=9 exercised=9 compiled_calls=176 trace_calls=61965 native_trace_calls=59537 share=0.002840 first_divergence=-1
+r-canonical-route-20261003/nine-strict/console.log,763,field,selected,9
+r-canonical-route-20261003/nine-strict/console.log,763,field,substituted,9
+r-canonical-route-20261003/nine-strict/console.log,763,field,exercised,9
+r-canonical-route-20261003/nine-strict/console.log,763,field,compiled_calls,176
+r-canonical-route-20261003/nine-strict/console.log,763,field,trace_calls,61965
+r-canonical-route-20261003/nine-strict/console.log,763,field,native_trace_calls,59537
+r-canonical-route-20261003/nine-strict/console.log,763,field,share,0.002840
+r-canonical-route-20261003/nine-strict/console.log,763,field,first_divergence,-1
+r-canonical-route-20261003/nine-strict/guest-result.txt,1,observation,text,done_second=5
+r-canonical-route-20261003/nine-strict/guest-result.txt,1,field,done_second,5
+r-canonical-route-20261003/ten-const/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/ten-const/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/ten-const/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/ten-const/console.log,395,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/ten-const/console.log,545,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/ten-const/console.log,545,field,type_id,0
+r-canonical-route-20261003/ten-const/console.log,545,field,linkage,1
+r-canonical-route-20261003/ten-const/console.log,551,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/ten-const/console.log,625,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/ten-const/console.log,709,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/ten-const/console.log,709,field,type_id,0
+r-canonical-route-20261003/ten-const/console.log,709,field,linkage,1
+r-canonical-route-20261003/ten-const/console.log,715,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/ten-const/console.log,777,observation,text,COMPOSED_RESULT selected=10 substituted=10 exercised=10 compiled_calls=199 trace_calls=62444 native_trace_calls=59514 share=0.003187 first_divergence=-1
+r-canonical-route-20261003/ten-const/console.log,777,field,selected,10
+r-canonical-route-20261003/ten-const/console.log,777,field,substituted,10
+r-canonical-route-20261003/ten-const/console.log,777,field,exercised,10
+r-canonical-route-20261003/ten-const/console.log,777,field,compiled_calls,199
+r-canonical-route-20261003/ten-const/console.log,777,field,trace_calls,62444
+r-canonical-route-20261003/ten-const/console.log,777,field,native_trace_calls,59514
+r-canonical-route-20261003/ten-const/console.log,777,field,share,0.003187
+r-canonical-route-20261003/ten-const/console.log,777,field,first_divergence,-1
+r-canonical-route-20261003/ten-const/guest-result.txt,1,observation,text,done_second=5
+r-canonical-route-20261003/ten-const/guest-result.txt,1,field,done_second,5
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,rows,8
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,columns.length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,columns[0],function
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,columns[1],reason
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,malformed_rows,0
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,header_recognized,true
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,counts.reason.BTF type 121 is a by-value STRUCT,1
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,"counts.reason.entity_lag: expected one BTF FUNC, found 0",1
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,counts.reason.BTF type 1257 is a by-value STRUCT,1
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,counts.reason.BTF type 48378 is a by-value STRUCT,1
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,counts.reason.BTF type 46041 is a by-value STRUCT,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,"counts.reason.sane_fdtable_size: expected one BTF FUNC, found 0",1
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,"counts.reason.init_once.15443: expected one BTF FUNC, found 0",1
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,outcomes.length,0
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows.length,8
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[0].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[0][0],in_group_p
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[0][1],BTF type 121 is a by-value STRUCT
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[1].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[1][0],entity_lag
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[1][1],"entity_lag: expected one BTF FUNC, found 0"
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[2].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[2][0],mprotect_folio_pte_batch
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[2][1],BTF type 1257 is a by-value STRUCT
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[3].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[3][0],count
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[3][1],BTF type 48378 is a by-value STRUCT
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[4].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[4][0],current_time
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[4][1],BTF type 46041 is a by-value STRUCT
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[5].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[5][0],timestamp_truncate
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[5][1],BTF type 46041 is a by-value STRUCT
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[6].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[6][0],sane_fdtable_size
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[6][1],"sane_fdtable_size: expected one BTF FUNC, found 0"
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[7].length,2
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[7][0],init_once.15443
+r-canonical-route-20261003/selection-preview/unsupported.tsv,0,json,small_rows[7][1],"init_once.15443: expected one BTF FUNC, found 0"
+r-canonical-route-20261003/eighteen-admitted/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/eighteen-admitted/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/eighteen-admitted/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/eighteen-admitted/console.log,393,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/eighteen-admitted/console.log,543,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/eighteen-admitted/console.log,543,field,type_id,0
+r-canonical-route-20261003/eighteen-admitted/console.log,543,field,linkage,1
+r-canonical-route-20261003/eighteen-admitted/console.log,549,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/eighteen-admitted/console.log,697,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/eighteen-admitted/console.log,781,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/eighteen-admitted/console.log,781,field,type_id,0
+r-canonical-route-20261003/eighteen-admitted/console.log,781,field,linkage,1
+r-canonical-route-20261003/eighteen-admitted/console.log,787,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/eighteen-admitted/console.log,873,observation,text,COMPOSED_RESULT selected=18 substituted=18 exercised=17 compiled_calls=497 trace_calls=67349 native_trace_calls=59485 share=0.007379 first_divergence=-1
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,selected,18
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,substituted,18
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,exercised,17
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,compiled_calls,497
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,trace_calls,67349
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,native_trace_calls,59485
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,share,0.007379
+r-canonical-route-20261003/eighteen-admitted/console.log,873,field,first_divergence,-1
+r-canonical-route-20261003/eighteen-admitted/guest-result.txt,1,observation,text,done_second=6
+r-canonical-route-20261003/eighteen-admitted/guest-result.txt,1,field,done_second,6
+r-canonical-route-20261003/one-canonical-ir/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/one-canonical-ir/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/one-canonical-ir/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/one-canonical-ir/console.log,405,observation,text,COMPOSED_RESULT selected=1 substituted=0 exercised=0 compiled_calls=0 trace_calls=32050 native_trace_calls=34476 share=0.000000 first_divergence=-1
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,selected,1
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,substituted,0
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,exercised,0
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,compiled_calls,0
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,trace_calls,32050
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,native_trace_calls,34476
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,share,0.000000
+r-canonical-route-20261003/one-canonical-ir/console.log,405,field,first_divergence,-1
+r-canonical-route-20261003/one-canonical-ir/console.log,407,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,rows,8
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,columns.length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,columns[0],function
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,columns[1],reason
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,malformed_rows,0
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,header_recognized,true
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,counts.reason.BTF type 121 is a by-value STRUCT,1
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,"counts.reason.entity_lag: expected one BTF FUNC, found 0",1
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,counts.reason.BTF type 1257 is a by-value STRUCT,1
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,counts.reason.BTF type 49018 is a by-value STRUCT,1
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,counts.reason.BTF type 46681 is a by-value STRUCT,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,"counts.reason.sane_fdtable_size: expected one BTF FUNC, found 0",1
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,"counts.reason.init_once.15443: expected one BTF FUNC, found 0",1
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,outcomes.length,0
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows.length,8
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[0].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[0][0],in_group_p
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[0][1],BTF type 121 is a by-value STRUCT
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[1].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[1][0],entity_lag
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[1][1],"entity_lag: expected one BTF FUNC, found 0"
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[2].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[2][0],mprotect_folio_pte_batch
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[2][1],BTF type 1257 is a by-value STRUCT
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[3].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[3][0],count
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[3][1],BTF type 49018 is a by-value STRUCT
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[4].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[4][0],current_time
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[4][1],BTF type 46681 is a by-value STRUCT
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[5].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[5][0],timestamp_truncate
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[5][1],BTF type 46681 is a by-value STRUCT
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[6].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[6][0],sane_fdtable_size
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[6][1],"sane_fdtable_size: expected one BTF FUNC, found 0"
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[7].length,2
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[7][0],init_once.15443
+r-canonical-route-20261003/selection-image/unsupported.tsv,0,json,small_rows[7][1],"init_once.15443: expected one BTF FUNC, found 0"
+r-canonical-route-20261003/twelve-integrated/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 21:40:37 UTC 2026"
+r-canonical-route-20261003/twelve-integrated/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-canonical-route-20261003/twelve-integrated/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-canonical-route-20261003/twelve-integrated/console.log,417,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twelve-integrated/console.log,567,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twelve-integrated/console.log,567,field,type_id,0
+r-canonical-route-20261003/twelve-integrated/console.log,567,field,linkage,1
+r-canonical-route-20261003/twelve-integrated/console.log,573,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twelve-integrated/console.log,665,observation,text,libbpf: BTF loading error: -22
+r-canonical-route-20261003/twelve-integrated/console.log,749,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-canonical-route-20261003/twelve-integrated/console.log,749,field,type_id,0
+r-canonical-route-20261003/twelve-integrated/console.log,749,field,linkage,1
+r-canonical-route-20261003/twelve-integrated/console.log,755,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-canonical-route-20261003/twelve-integrated/console.log,813,observation,text,COMPOSED_RESULT selected=12 substituted=12 exercised=12 compiled_calls=334 trace_calls=64418 native_trace_calls=60955 share=0.005185 first_divergence=-1
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,selected,12
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,substituted,12
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,exercised,12
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,compiled_calls,334
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,trace_calls,64418
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,native_trace_calls,60955
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,share,0.005185
+r-canonical-route-20261003/twelve-integrated/console.log,813,field,first_divergence,-1
+r-canonical-route-20261003/twelve-integrated/guest-result.txt,1,observation,text,done_second=8
+r-canonical-route-20261003/twelve-integrated/guest-result.txt,1,field,done_second,8

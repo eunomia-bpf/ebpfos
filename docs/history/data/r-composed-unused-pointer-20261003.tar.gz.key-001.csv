@@ -1,0 +1,29 @@
+member,line_in_preview,record,key,value
+r-composed-unused-pointer-20261003/five/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-unused-pointer-20261003/five/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-unused-pointer-20261003/five/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-unused-pointer-20261003/five/console.log,450,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-composed-unused-pointer-20261003/five/console.log,482,observation,text,COMPOSED_RESULT selected=5 substituted=4 exercised=3 compiled_calls=169 trace_calls=39325 native_trace_calls=42594 share=0.004298 first_divergence=-1
+r-composed-unused-pointer-20261003/five/console.log,482,field,selected,5
+r-composed-unused-pointer-20261003/five/console.log,482,field,substituted,4
+r-composed-unused-pointer-20261003/five/console.log,482,field,exercised,3
+r-composed-unused-pointer-20261003/five/console.log,482,field,compiled_calls,169
+r-composed-unused-pointer-20261003/five/console.log,482,field,trace_calls,39325
+r-composed-unused-pointer-20261003/five/console.log,482,field,native_trace_calls,42594
+r-composed-unused-pointer-20261003/five/console.log,482,field,share,0.004298
+r-composed-unused-pointer-20261003/five/console.log,482,field,first_divergence,-1
+r-composed-unused-pointer-20261003/five/console.log,484,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-composed-unused-pointer-20261003/five-gpl/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-composed-unused-pointer-20261003/five-gpl/console.log,317,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-composed-unused-pointer-20261003/five-gpl/console.log,321,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,observation,text,COMPOSED_RESULT selected=5 substituted=5 exercised=4 compiled_calls=204 trace_calls=40374 native_trace_calls=39021 share=0.005053 first_divergence=-1
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,selected,5
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,substituted,5
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,exercised,4
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,compiled_calls,204
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,trace_calls,40374
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,native_trace_calls,39021
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,share,0.005053
+r-composed-unused-pointer-20261003/five-gpl/console.log,471,field,first_divergence,-1
+r-composed-unused-pointer-20261003/five-gpl/guest-result.txt,1,observation,text,done_second=6
+r-composed-unused-pointer-20261003/five-gpl/guest-result.txt,1,field,done_second,6

@@ -1,5 +1,7 @@
 # r-entry-inline-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/r-entry-inline-20261003.tar.gz`. Run date 2026-10-03 (name); lane R; stored allocation 1,617,920 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -44,4 +46,4 @@ Extraction limitations; raw is retained for further review:
 - r-entry-inline-20261003/merged/candidate-shared/guest-0.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
 - r-entry-inline-20261003/merged/candidate-shared/guest-2.log.gz: decompressed text exceeds 2000000 bytes bytes of text not read
 
-CSV extracts: [r-entry-inline-20261003.tar.gz.001.csv](r-entry-inline-20261003.tar.gz.001.csv), [r-entry-inline-20261003.tar.gz.002.csv](r-entry-inline-20261003.tar.gz.002.csv), [r-entry-inline-20261003.tar.gz.003.csv](r-entry-inline-20261003.tar.gz.003.csv), [r-entry-inline-20261003.tar.gz.004.csv](r-entry-inline-20261003.tar.gz.004.csv).
+CSV extracts: [r-entry-inline-20261003.tar.gz.key-001.csv](r-entry-inline-20261003.tar.gz.key-001.csv), [r-entry-inline-20261003.tar.gz.key-002.csv](r-entry-inline-20261003.tar.gz.key-002.csv), [r-entry-inline-20261003.tar.gz.key-003.csv](r-entry-inline-20261003.tar.gz.key-003.csv), [r-entry-inline-20261003.tar.gz.key-004.csv](r-entry-inline-20261003.tar.gz.key-004.csv).
