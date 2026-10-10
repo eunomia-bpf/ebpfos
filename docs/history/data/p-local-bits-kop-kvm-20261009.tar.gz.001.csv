@@ -212,3 +212,5 @@ p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..bc,5
 p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..o,3
 p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
 p-local-bits-kop-kvm-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3
+p-local-bits-kop-kvm-20261009.tar.gz,0,retention,freed_allocated_bytes,192512
+p-local-bits-kop-kvm-20261009.tar.gz,0,retention,deleted_after_pushed_commit,e43cf1e57ba40a6dc51b4949829e3f3efdad93a2
