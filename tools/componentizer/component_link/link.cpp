@@ -43,6 +43,8 @@ static cl::opt<std::string> Input("input"), Units("units"), Members("members"),
 static cl::list<std::string> Entries("entry", cl::ZeroOrMore);
 static cl::list<std::string> UnitPlugins("unit-pass-plugin", cl::ZeroOrMore);
 static cl::opt<bool> Scalar("scalar-diagnostic", cl::init(false));
+static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
+    cl::desc("Deserialize only selected input bitcode function bodies"));
 static constexpr Attribute::AttrKind ABIAttributes[] = {
   Attribute::SExt, Attribute::ZExt, Attribute::InReg, Attribute::StructRet,
   Attribute::ByVal, Attribute::ByRef, Attribute::InAlloca, Attribute::Preallocated,
@@ -719,8 +721,22 @@ int main(int argc, char **argv) {
   if (names.empty()) return 1;
   LLVMContext context;
   SMDiagnostic diagnostic;
-  auto source = Units.empty() ? parseIRFile(Input, diagnostic, context) : readUnits(context, names);
+  auto source = Units.empty()
+      ? (LazyInput ? getLazyIRFileModule(Input, diagnostic, context)
+                   : parseIRFile(Input, diagnostic, context))
+      : readUnits(context, names);
   if (!source) { if (Units.empty()) diagnostic.print(argv[0], errs()); return 1; }
+  // Alias/storage discovery and cloning must see every selected real body.
+  // Metadata remains eagerly loaded: declarations outside this selection
+  // still carry the same source prototypes and debug contracts.
+  if (LazyInput && Units.empty())
+    for (const auto &name : names)
+      if (auto *function = source->getFunction(name))
+        if (auto error = function->materialize()) {
+          errs() << "cannot materialize member " << name << ": "
+                 << toString(std::move(error)) << '\n';
+          return 1;
+        }
   if (!resolveDataAliases(*source,names)) return 1;
   if (!StaticMembers.empty()) {
     std::ifstream input(StaticMembers); std::string name;

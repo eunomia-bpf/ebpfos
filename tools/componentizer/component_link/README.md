@@ -10,6 +10,9 @@ For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
 --graph CALLS.tsv`, or `--input INPUT.bc` with the same member selection.
 `--static-members` keeps selected helpers in caller context. `--entry` names
 component boundaries for placement; it creates no native caller adapter.
+Image bitcode reading materializes only selected function bodies by default;
+prototypes, metadata and referenced storage remain intact. `--lazy-input=false`
+retains the eager reader for comparison. Text IR and `--units` remain supported.
 The subprogram plugin also exposes `ebpfos-inline-stack-borrows`. After source
 write-contract analysis and internalization, it uses LLVM's ordinary inliner
 for nonrecursive private constructors that store a typed argument subobject

@@ -71,6 +71,21 @@ The 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786)
 
 ## Notice it early
 
+The October 10 [lazy image-reader control](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md)
+found another preparation cost: every missed closed-source link eagerly
+deserialized the whole 135 MB prepared image. LLVM's lazy bitcode reader
+materializes selected real bodies before storage/alias discovery, keeping
+metadata eager for import prototypes. Three actual one-, two- and five-body
+groups produce byte-identical bitcode and call graphs with eager and lazy
+readers; summed host link time is 78.079460 versus 50.545921 seconds. Six
+focused controls and seven existing data-alias controls pass; the final
+default-reader binary also reproduces the five-body result. Raw scripts,
+outputs and their independent hash audit are compressed under
+`results/wk-20261010T073245Z/lazy-link-input/`, with the adjacent CSV retaining
+timings and equality. This is selected host preparation, not KVM admission,
+changed-rule full latency or a demonstrated whole-image speedup. The sole
+active batch retains its frozen eager linker; future builds adopt lazy reading.
+
 The 2026-10-10 [f1de5a65](https://github.com/eunomia-bpf/ebpfos/commit/f1de5a65) prepared-load control, [analysis/CSV](../history/wk-runs/wk-20261010T035509Z-ready-preparation-reuse.md), restores 8,604 selected complete load objects in 257.022220 seconds with six workers and zero compiler/stock loads. Its 22.150967-second byte audit is separate. Selection hashing excludes incompletely written gzip before timing; actual loaded callees/prototypes/data match. Source graph labels (2,783 closed leaves, 447 closed roots, 5,374 open graphs) differ from actual linking routes (702 reused source links, 8,604 drivers, 7,902 direct driver codegen results). ELF externs can require a link even for a source leaf. This is unchanged preparation of a selected subset, not full-inventory admission, closure completion or changed-rule latency. Raw: `results/wk-20261010T035509Z/ready-preparation-reuse/`; the existing analysis retains timing exclusions and publication-before-cleanup.
 
 Change a pass, callee, image or log protocol independently and confirm only valid unchanged evidence is reused. Missing/killed outputs stay missing until measured.

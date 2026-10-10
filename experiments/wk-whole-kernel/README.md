@@ -57,6 +57,10 @@ Load preparation shares immutable source closures among mutually recursive
 functions. It retains every source member, unavailable callee and indirect
 edge, while avoiding repeated walks through the same recursive group. It
 does not change the independently compiled bodies or stock-load keys.
+The image linker also reads only selected bitcode bodies, with eager metadata
+for source prototypes. [Reader comparison](../../docs/history/wk-runs/wk-20261010T073245Z-lazy-link-input.md)
+records exact eager/lazy output equality and scoped host preparation timings;
+changed-rule full rerun latency remains separately measured.
 
 The queued single-pass replay records total elapsed time including reporting
 and audit in `results/wk-cache/single-pass-timing.json.gz`. Its phase times
