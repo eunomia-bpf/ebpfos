@@ -1,25 +1,11 @@
-# wk-typed-store-image-094d11884
+# WK typed-store image preparation is a protected host-build record
 
-Recorded 2026-10-10 from `results/wk-typed-store-image-094d11884`. Run date 2026-10-10T19:01:42.020277+00:00 (raw mtime (run date unknown)); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Indexed from `results/wk-typed-store-image-094d11884/` without inspecting its payload. The pushed [WK preparation report](../../wk-runs/wk-typed-store-image-094d11884.md) and [published host extract](wk-typed-store-image-094d11884.published-host-preparation.csv) preserve the committed generic kernel pin, build/configuration/queue state and actual host recipe. The build uses a committed kernel archive to exclude the shared checkout's private test-fixture changes without overwriting them. Canonical IR/BTF/images remain referenced in place; the report identifies the copied configuration separately.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is wk typed store image 094d11884. The commands, tables and diagnostics below define the recoverable scope.
+At the published report's observation window the image is building and no controller request is installed. LLVM 18 and the existing global-function pahole/Kbuild recipe are host preparation. A ready build would still be distinct from a real KVM admission or execution result. The intended controller change follows the current stock arm's named-verdict publication and fresh compilation against new image-local BTF; numeric descriptor bindings cannot be reused across images.
 
-Recorded command/input/tool observations:
+Current assessment: this establishes no L1 verdict, closure, compiled kernel execution, boot or BusyBox result. The [measurement-cohort lesson](../../lessons/measurement-identity-drift.md) remains relevant to any later paired comparison. DA copied only the producer's small committed CSV, never raw WK data or canonical assets. Active WK payload is excluded from inspection and deletion; later build/controller outcomes belong in its producer report.
 
-- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
-
-Key-data format revision: 2.
-
-Reader inspection version: 1.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
-
-CSV extracts: [wk-typed-store-image-094d11884.001.csv](wk-typed-store-image-094d11884.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

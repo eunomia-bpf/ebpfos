@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T19:06:17.378597+00:00. 3106 entries.
+Inventory updated 2026-10-10T19:06:22.630827+00:00. 3106 entries.
 
 Recorded retained storage: 21,166,489,600 allocated bytes (19.713 GiB). Raw storage freed and recorded in this inventory: 64,795,635,712 allocated bytes (60.346 GiB).
 
@@ -3115,4 +3115,4 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-20261010T162136Z | 545,431,552 | 2026-10-10T16:21:36Z | WK: wk-20261010T162136Z | [wk-20261010T162136Z.md](../../../docs/history/data/wk-20261010T162136Z.md) | [wk-20261010T162136Z.001.csv](../../../docs/history/data/wk-20261010T162136Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-history | 1,472,798,720 | 2026-10-10T18:18:01.450052+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T181917Z | 3,275,141,120 | 2026-10-10T18:19:17Z | WK: wk-20261010T181917Z | [wk-20261010T181917Z.md](../../../docs/history/data/wk-20261010T181917Z.md) | [wk-20261010T181917Z.001.csv](../../../docs/history/data/wk-20261010T181917Z.001.csv), [wk-20261010T181917Z.inspection-scope.csv](../../../docs/history/data/wk-20261010T181917Z.inspection-scope.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-typed-store-image-094d11884 | 1,134,592 | 2026-10-10T19:01:42.020277+00:00 | WK: wk-typed-store-image-094d11884 | [wk-typed-store-image-094d11884.md](../../../docs/history/data/wk-typed-store-image-094d11884.md) | [wk-typed-store-image-094d11884.001.csv](../../../docs/history/data/wk-typed-store-image-094d11884.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-typed-store-image-094d11884 | 1,134,592 | 2026-10-10T19:01:42.020277+00:00 | WK: wk-typed-store-image-094d11884 | [wk-typed-store-image-094d11884.md](../../../docs/history/data/wk-typed-store-image-094d11884.md) | [wk-typed-store-image-094d11884.001.csv](../../../docs/history/data/wk-typed-store-image-094d11884.001.csv), [wk-typed-store-image-094d11884.published-host-preparation.csv](../../../docs/history/data/wk-typed-store-image-094d11884.published-host-preparation.csv) | retained WK (excluded from cleanup); committed image preparation is host-only; use WK producer report |
