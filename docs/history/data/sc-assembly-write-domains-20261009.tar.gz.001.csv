@@ -7878,3 +7878,5 @@ docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md,33,prior_analysis
 docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md,34,prior_analysis,text,
 docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md,35,prior_analysis,text,"Raw retained: 3 extraction limitations. sc-assembly-write-domains-20261009/before-discovery.json: 119023316 sc-assembly-write-domains-20261009/guarded-discovery.json: 119025886 Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV."
 docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md,36,prior_analysis,text,
+sc-assembly-write-domains-20261009.tar.gz,0,retention,freed_allocated_bytes,22044672
+sc-assembly-write-domains-20261009.tar.gz,0,retention,deleted_after_pushed_commit,70db37c997edd0642bfdf30ffa7e344fde0f714a
