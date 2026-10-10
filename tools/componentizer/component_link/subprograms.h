@@ -20,6 +20,23 @@ inline bool finalizeSubprograms(llvm::Module &module) {
   bool changed = false;
   for (Function &function : module) {
     if (function.isDeclaration()) continue;
+    // A BTF-global entry is checked with unconstrained scalar registers.
+    // Native signext/zeroext attributes promise caller-provided high bits;
+    // BTF integer widths do not establish that promise for an independent
+    // check. Drop it after optimization/ABI packing so the BPF backend emits
+    // the source-width normalization itself. Calls, logical types and static
+    // helpers retain their original ABI; no value or pointer authority changes.
+    if (Triple(module.getTargetTriple()).isBPF() && !function.hasLocalLinkage())
+      for (Argument &argument : function.args())
+        if (auto *integer = dyn_cast<IntegerType>(argument.getType());
+            integer && integer->getBitWidth() < 64)
+          for (auto kind : {Attribute::SExt, Attribute::ZExt})
+            if (argument.hasAttribute(kind)) {
+              function.removeParamAttr(argument.getArgNo(), kind);
+              errs() << "global_argument_extension " << function.getName() << ' '
+                     << argument.getArgNo() << ' ' << integer->getBitWidth() << '\n';
+              changed = true;
+            }
     bool privateHelper = function.hasPrivateLinkage();
     if (privateHelper) {
       function.setLinkage(GlobalValue::InternalLinkage);
