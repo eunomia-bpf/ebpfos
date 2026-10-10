@@ -12465,3 +12465,27 @@ holds, active WK and canonical inputs remain. This turn ran no compiler,
 verifier, whole-image batch or guest and copied no canonical IR/BTF/images.
 The shared TODO has another lane's uncommitted change; its row was not included
 in this handoff publication.
+
+## Saved-read schemas resolved and raw retired — 2026-10-10 18:38 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Historical saved-read calls | Representative globals only; `set_default_d_op` whole-image gain unmeasured | [Analysis/CSVs](data/v-saved-read-calls-20261009.tar.gz.md): final saved native/eBPF cases match; plain-name attempt and old-type-pass nullable-memory refusal preserved. |
+| Completed WK `162136` audited join | Same six admission and three closure gains; no exclusive attribution | [Audited WK delta/CSV](wk-runs/wk-20261010T162136Z-delta.md); STATUS/CORE links refreshed, active `181917` has no joined verdicts. |
+
+Archived writers/consumers resolve both copies of the four unnamed tables;
+fixture IDs retain their historical scope. Small schemas, original technical
+observations, representative source and actual final case lines were pushed
+in `f9f483828`, selected index links in `658156ec1`. The existing name-attribution
+lesson retains the failed harness query (`18559d392`). M2 removed this raw only
+after every companion was pushed/indexed and its actual cutoff passed;
+retirement analysis/CSV/index publication: `ae181b529`. A concurrent refresh
+briefly marked the already removed path as unexplained absence; the selected
+retirement row restores its actual cleanup without replacing observations.
+
+[STATUS](../../experiments/m2-busybox-set/STATUS.md) and
+[CORE](../../experiments/m2-busybox-set/CORE.md) remain one page, with frozen
+membership and completed counts unchanged (`31b75ae4a`). Next actual cutoff:
+V pointer-joins at 18:58:05 UTC. No uncovered eligible/unrecorded run remains;
+documented holds and active WK/canonical inputs stay retained. No M2 compiler,
+verifier, whole-image round or guest ran; boot/BusyBox remains untested.
