@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [call-register, instruction-predicate and probe-preparation follow-up](2026-10-10-lessons-register-and-predicate-followup.md) continues through source `08329749`: five new traps, two completed records and four related updates. Three existing-file index omissions are restored by hand. Its adjacent CSV and compressed checks retain inventory, publication and execution boundaries.
+
 The [metadata, source-address and instruction-boundary follow-up](2026-10-10-lessons-metadata-and-source-address-followup.md) continues through source `b4e4b9f5`: five new traps, eight completed records (three explicit later-publication completions and a later measured metadata repair) and three related updates. Five existing-file index omissions were restored by hand; the adjacent CSV and compressed checks preserve source, publication and execution boundaries.
 
 The [CPU effects, write permission and reader follow-up](2026-10-10-lessons-cpu-and-write-permission-followup.md) continues through source `346111eb`: three new traps, six completed records (four explicit later-publication completions) and three related updates. Five existing-file index omissions were restored by hand; its adjacent CSV and compressed checks preserve source, publication and execution boundaries.
