@@ -1,0 +1,4 @@
+source,line,program,expected_unsigned_return,input,writer,consumer
+control/test-returns.tsv,1,root,7,context unused; constant root return,072b381e:tools/componentizer/component_link/test-preempt-binding.py:111,072b381e:experiments/lk-component-linker/component-admit.c:79; fscanf %255s %u; compare opts.retval
+current-control/test-returns.tsv,1,root,7,context unused; constant root return,072b381e:tools/componentizer/component_link/test-preempt-binding.py:111,072b381e:experiments/lk-component-linker/component-admit.c:79; fscanf %255s %u; compare opts.retval
+kvm/test-returns.tsv,1,root,7,context unused; constant root return,072b381e:tools/componentizer/component_link/test-preempt-binding.py:111,072b381e:experiments/lk-component-linker/component-admit.c:79; fscanf %255s %u; compare opts.retval

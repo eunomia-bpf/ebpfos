@@ -196,3 +196,6 @@ The [October 5 indirect-member archive](../history/data/lk-indirect-members-2026
 
 
 The [parameter-debug archive](../history/data/lk-parameter-debug-20261005.tar.gz.md) resolves expected-return and address tables from its retained Python writer at `072b381e2` and actual C/C++ consumers. Expected-return records are program name plus unsigned decimal result, consumed by `fscanf("%255s %u")` and compared with test-run return values. Address records are symbol plus hexadecimal text parsed with base sixteen; they are synthetic dispatch identities, not measured native code addresses. Named extracts preserve each context and first record without reconstructing a header from values.
+
+
+The [preemption-binding archive](../history/data/lk-preempt-binding-20261005.tar.gz.md) resolves its `control`, `current-control` and `kvm/test-returns.tsv` from the historical C++-pipeline fixture writer and C admission runner at `072b381e`. Each table is program name followed by unsigned decimal expected return; `root 7` follows the retained constant-return C source. The runner parses `%255s %u`, matches the actual program name and compares `opts.retval`. Separate host and guest contexts remain named in the extract; repeating a constant fixture across CPU affinities does not create distinct Linux source inputs.

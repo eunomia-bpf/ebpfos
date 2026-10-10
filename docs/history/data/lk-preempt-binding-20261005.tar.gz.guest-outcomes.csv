@@ -1,0 +1,17 @@
+source,line,record,raw_record,object,program,symbol,linkage,comparisons,cpus,rc,object_programs,programs_loaded,admitted_functions,global,static,member_copies,verification_load_wall_ns,per_call_cost,composed_count,execution,active,LK_COMPONENT_GUEST_EXIT
+kvm/console.log,10,guest_identity,"c[?7l[2J[    0.000000] Linux version 7.1.8-00303-g48cdc9785170 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026",,,,,,,,,,,,,,,,,,,
+kvm/console.log,398,guest_identity,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux,,,,,,,,,,,,,,,,,,,
+kvm/console.log,399,LK_COMPONENT_CPUS,LK_COMPONENT_CPUS 4,,,,,,,,,,,,,,,,,,,
+kvm/console.log,400,LK_COMPONENT_LIBBPF,LK_COMPONENT_LIBBPF v1.8,,,,,,,,,,,,,,,,,,,
+kvm/console.log,401,LK_COMPONENT_FLAGS,LK_COMPONENT_FLAGS 0,,,,,,,,,,,,,,,,,,,
+kvm/console.log,405,LK_COMPONENT_VERIFIER_BEGIN,LK_COMPONENT_VERIFIER_BEGIN object=/object-0.o program=root,/object-0.o,root,,,,,,,,,,,,,,,,,
+kvm/console.log,410,LK_COMPONENT_VERIFIER_END,LK_COMPONENT_VERIFIER_END,,,,,,,,,,,,,,,,,,,
+kvm/console.log,411,LK_COMPONENT_FUNCTION,LK_COMPONENT_FUNCTION program=root symbol=root linkage=1,,root,root,1,,,,,,,,,,,,,,,
+kvm/console.log,412,LK_COMPONENT_FUNCTION,LK_COMPONENT_FUNCTION program=root symbol=open_scope linkage=0,,root,open_scope,0,,,,,,,,,,,,,,,
+kvm/console.log,413,LK_COMPONENT_FUNCTION,LK_COMPONENT_FUNCTION program=root symbol=close_scope linkage=0,,root,close_scope,0,,,,,,,,,,,,,,,
+kvm/console.log,414,LK_COMPONENT_EXECUTION,LK_COMPONENT_EXECUTION program=root comparisons=24 cpus=4,,root,,,24,4,,,,,,,,,,,,,
+kvm/console.log,415,LK_COMPONENT_RESULT,LK_COMPONENT_RESULT object=/object-0.o rc=0 object_programs=1 programs_loaded=1 admitted_functions=3 global=1 static=2 member_copies=3 verification_load_wall_ns=7129650 per_call_cost=unmeasured composed_count=0 execution=fixture_test_run comparisons=24,/object-0.o,,,,24,,0,1,1,3,1,2,3,7129650,unmeasured,0,fixture_test_run,,
+kvm/console.log,416,LK_COMPONENT_TOTAL,LK_COMPONENT_TOTAL programs_loaded=1 active=1 admitted_functions=3 per_call_cost=unmeasured composed_count=0 execution=fixture_test_run comparisons=24,,,,,24,,,,1,3,,,,,unmeasured,0,fixture_test_run,1,
+kvm/console.log,417,LK_COMPONENT_DIAGNOSTIC_DONE,LK_COMPONENT_DIAGNOSTIC_DONE,,,,,,,,,,,,,,,,,,,
+kvm/console.log,419,LK_COMPONENT_GUEST_EXIT=0,LK_COMPONENT_GUEST_EXIT=0,,,,,,,,,,,,,,,,,,,0
+kvm/guest-command.txt,,guest_invocation,qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot,,,,,,,,,,,,,,,,,,,

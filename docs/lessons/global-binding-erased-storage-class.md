@@ -21,3 +21,6 @@ The historical passes preserved the source section; [Design compilation and in-p
 ## Notice it early
 
 Run early, late and repeated pass orders on the same per-CPU source. Inspect which storage fact survives, compare executable output and retain a case whose origin is unknown.
+
+
+The [retained preemption-binding handoff](../history/data/lk-preempt-binding-20261005.tar.gz.md) supplies a separate scope-inventory recurrence from the same early-binding problem. Both original and bound source describe one opening helper and one closing helper from actual GS preemption assembly. With preserved `ebpfos.native.section`, early/repeated and late orders produce the same executable sections and one split-scope join, with private helpers and a global root. Ordinary storage and a different symbol still fail code generation rather than gaining the special preemption effect. The real `cut:_raw_read_lock` component instead stops at `get_fs_type`'s unknown interface type version after assembly lowering, so planned placement is not admission. Separate #108 KVM executes only the synthetic constant-return fixture. The retired native-import route supplies no current whole-kernel result; preserving source storage facts remains relevant.

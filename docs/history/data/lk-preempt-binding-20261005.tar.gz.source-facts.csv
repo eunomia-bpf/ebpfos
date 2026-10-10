@@ -1,0 +1,16 @@
+source,line,text
+control/source.c,2,"unsigned int __preempt_count __attribute__((section("".data..percpu""))) = 0;"
+control/source.c,3,"register unsigned long current_stack_pointer asm(""rsp"");"
+control/source.c,4,__attribute__((noinline)) void open_scope(void) {
+control/source.c,5,"    asm volatile(""incl %%gs:%0"" : ""+m""(__preempt_count));"
+control/source.c,6,}
+control/source.c,7,__attribute__((noinline)) void close_scope(void) {
+control/source.c,8,    unsigned char flag;
+control/source.c,9,"    asm volatile(""decl %%gs:%0"" : ""+m""(__preempt_count), ""=@cce""(flag) : : ""memory"");"
+control/source.c,10,    if (flag)
+control/source.c,11,"        asm volatile(""call preempt_schedule_thunk"" : ""+r""(current_stack_pointer));"
+control/source.c,12,}
+control/source.c,13,"__attribute__((section(""syscall""),used)) int root(void *ctx) {"
+control/source.c,14,    open_scope(); close_scope(); return 7;
+control/source.c,15,}
+control/source.c,16,"const char lk_license[] __attribute__((section(""license""),used)) = ""GPL"";"

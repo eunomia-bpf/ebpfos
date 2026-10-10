@@ -33,3 +33,6 @@ Compile a minimal fixture and inspect the first assembler error before blaming t
 ## Related lessons
 
 [prototype module toolchain](prototype-module-toolchain.md), [assembly backend residue](assembly-backend-residue.md).
+
+
+The earlier [October 5 preemption-binding setup](../history/data/lk-preempt-binding-20261005.tar.gz.md) retained the same section/global-name collision: host assembly reports `license changed binding to STB_GLOBAL` and `symbol 'license' is already defined`. The saved corrected fixture names its variable `lk_license` while retaining the `license` section and GPL contents. Its failed-attempt extract keeps this initial preparation failure separate from expected assembly-refusal controls and later stock fixture execution. This is the same assembler namespace problem, not a verifier rejection or a new product transformation.
