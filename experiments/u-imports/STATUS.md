@@ -1,10 +1,11 @@
 # U — effect compiler rules, 2026-10-10
 
 [WK](../wk-whole-kernel/STATUS.md) is the sole whole-image run. Last completed default-compiler run:
-`110731Z`: **13,896 compiled / 2,866 own-body admitted / 2,659 closure-complete**
-of 20,965. Compared with `073245Z`: +11 compiled, +10 admitted (10 gained,
-0 lost), +9 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
-[Completed U follow-up and 22-row CSV](wk-110731-effects-20261010.md).
+`132432Z`: **13,932 compiled / 2,904 own-body admitted / 2,696 closure-complete**
+of 20,965. Compared with `110731Z`: +36 compiled, +38 admitted (38 gained,
+0 lost), +37 closed. No exclusive U attribution; all-eBPF boot/BusyBox untested.
+[Completed U follow-up and 22-row CSV](wk-132432-effects-20261010.md): every
+selected own-body verdict and closure status is unchanged.
 
 `tk_xtime_add` now admits and is closure-complete; the existing 256/256 source
 differential satisfies acceptance for that body. SHA compilation is restored
