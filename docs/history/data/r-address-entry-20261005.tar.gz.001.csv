@@ -1,0 +1,970 @@
+member,line_in_preview,record,key,value
+r-address-entry-20261005/test.log,3,observation,text,PASS: address analysis and 2084 native frame differentials; BPF emitted
+r-address-entry-20261005/all-available/console.log,203,repeated_observation,occurrences,60
+r-address-entry-20261005/all-available/console.log,203,repeated_observation,last_source_line,63638
+r-address-entry-20261005/all-available/console.log,247,repeated_observation,occurrences,4
+r-address-entry-20261005/all-available/console.log,247,repeated_observation,last_source_line,63409
+r-address-entry-20261005/all-available/console.log,250,repeated_observation,occurrences,60
+r-address-entry-20261005/all-available/console.log,250,repeated_observation,last_source_line,63911
+r-address-entry-20261005/all-available/console.log,251,repeated_observation,occurrences,89
+r-address-entry-20261005/all-available/console.log,251,repeated_observation,last_source_line,64044
+r-address-entry-20261005/all-available/console.log,252,repeated_observation,occurrences,89
+r-address-entry-20261005/all-available/console.log,252,repeated_observation,last_source_line,64045
+r-address-entry-20261005/all-available/console.log,471,repeated_observation,occurrences,5
+r-address-entry-20261005/all-available/console.log,471,repeated_observation,last_source_line,63630
+r-address-entry-20261005/all-available/console.log,648,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,648,repeated_observation,last_source_line,63807
+r-address-entry-20261005/all-available/console.log,1208,repeated_observation,occurrences,4
+r-address-entry-20261005/all-available/console.log,1208,repeated_observation,last_source_line,62610
+r-address-entry-20261005/all-available/console.log,1209,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,1209,repeated_observation,last_source_line,31993
+r-address-entry-20261005/all-available/console.log,1451,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,1451,repeated_observation,last_source_line,63357
+r-address-entry-20261005/all-available/console.log,1458,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,1458,repeated_observation,last_source_line,36250
+r-address-entry-20261005/all-available/console.log,1696,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,1696,repeated_observation,last_source_line,37553
+r-address-entry-20261005/all-available/console.log,1991,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,1991,repeated_observation,last_source_line,46425
+r-address-entry-20261005/all-available/console.log,2230,repeated_observation,occurrences,4
+r-address-entry-20261005/all-available/console.log,2230,repeated_observation,last_source_line,62124
+r-address-entry-20261005/all-available/console.log,3427,repeated_observation,occurrences,14
+r-address-entry-20261005/all-available/console.log,3427,repeated_observation,last_source_line,24656
+r-address-entry-20261005/all-available/console.log,6915,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,6915,repeated_observation,last_source_line,33885
+r-address-entry-20261005/all-available/console.log,6916,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,6916,repeated_observation,last_source_line,60763
+r-address-entry-20261005/all-available/console.log,7614,repeated_observation,occurrences,8
+r-address-entry-20261005/all-available/console.log,7614,repeated_observation,last_source_line,64215
+r-address-entry-20261005/all-available/console.log,7615,repeated_observation,occurrences,8
+r-address-entry-20261005/all-available/console.log,7615,repeated_observation,last_source_line,64216
+r-address-entry-20261005/all-available/console.log,7772,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,7772,repeated_observation,last_source_line,43409
+r-address-entry-20261005/all-available/console.log,7898,repeated_observation,occurrences,5
+r-address-entry-20261005/all-available/console.log,7898,repeated_observation,last_source_line,58606
+r-address-entry-20261005/all-available/console.log,8070,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,8070,repeated_observation,last_source_line,43724
+r-address-entry-20261005/all-available/console.log,8201,repeated_observation,occurrences,4
+r-address-entry-20261005/all-available/console.log,8201,repeated_observation,last_source_line,64038
+r-address-entry-20261005/all-available/console.log,8921,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,8921,repeated_observation,last_source_line,16676
+r-address-entry-20261005/all-available/console.log,9599,repeated_observation,occurrences,5
+r-address-entry-20261005/all-available/console.log,9599,repeated_observation,last_source_line,62611
+r-address-entry-20261005/all-available/console.log,9969,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,9969,repeated_observation,last_source_line,35809
+r-address-entry-20261005/all-available/console.log,10301,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,10301,repeated_observation,last_source_line,62123
+r-address-entry-20261005/all-available/console.log,10302,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,10302,repeated_observation,last_source_line,25881
+r-address-entry-20261005/all-available/console.log,12916,repeated_observation,occurrences,4
+r-address-entry-20261005/all-available/console.log,12916,repeated_observation,last_source_line,25465
+r-address-entry-20261005/all-available/console.log,16184,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,16184,repeated_observation,last_source_line,41484
+r-address-entry-20261005/all-available/console.log,20746,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,20746,repeated_observation,last_source_line,44902
+r-address-entry-20261005/all-available/console.log,30251,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,30251,repeated_observation,last_source_line,32007
+r-address-entry-20261005/all-available/console.log,31619,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,31619,repeated_observation,last_source_line,58431
+r-address-entry-20261005/all-available/console.log,34793,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,34793,repeated_observation,last_source_line,58605
+r-address-entry-20261005/all-available/console.log,36007,repeated_observation,occurrences,4
+r-address-entry-20261005/all-available/console.log,36007,repeated_observation,last_source_line,56314
+r-address-entry-20261005/all-available/console.log,36244,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,36244,repeated_observation,last_source_line,64207
+r-address-entry-20261005/all-available/console.log,38038,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,38038,repeated_observation,last_source_line,38230
+r-address-entry-20261005/all-available/console.log,43221,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,43221,repeated_observation,last_source_line,56815
+r-address-entry-20261005/all-available/console.log,43492,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,43492,repeated_observation,last_source_line,43496
+r-address-entry-20261005/all-available/console.log,44044,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,44044,repeated_observation,last_source_line,53741
+r-address-entry-20261005/all-available/console.log,47880,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,47880,repeated_observation,last_source_line,49708
+r-address-entry-20261005/all-available/console.log,53742,repeated_observation,occurrences,3
+r-address-entry-20261005/all-available/console.log,53742,repeated_observation,last_source_line,57378
+r-address-entry-20261005/all-available/console.log,57655,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,57655,repeated_observation,last_source_line,58473
+r-address-entry-20261005/all-available/console.log,58006,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,58006,repeated_observation,last_source_line,58105
+r-address-entry-20261005/all-available/console.log,61016,repeated_observation,occurrences,2
+r-address-entry-20261005/all-available/console.log,61016,repeated_observation,last_source_line,61743
+r-address-entry-20261005/all-available/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
+r-address-entry-20261005/all-available/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-address-entry-20261005/all-available/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-address-entry-20261005/all-available/console.log,203,observation,text,libbpf: BTF loading error: -EINVAL
+r-address-entry-20261005/all-available/console.log,247,observation,text,[25] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,247,field,type_id,0
+r-address-entry-20261005/all-available/console.log,247,field,linkage,1
+r-address-entry-20261005/all-available/console.log,250,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-address-entry-20261005/all-available/console.log,251,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-address-entry-20261005/all-available/console.log,252,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-address-entry-20261005/all-available/console.log,253,observation,text,libbpf: failed to load object '/opt/__anon_vma_interval_tree_augment_rotate.o'
+r-address-entry-20261005/all-available/console.log,471,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,648,observation,text,[89] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,648,field,size,8
+r-address-entry-20261005/all-available/console.log,648,field,vlen,2
+r-address-entry-20261005/all-available/console.log,1021,observation,text,[90] FUNC __anon_vma_prepare type_id=87 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,1021,field,type_id,87
+r-address-entry-20261005/all-available/console.log,1027,observation,text,libbpf: failed to load object '/opt/__anon_vma_prepare.o'
+r-address-entry-20261005/all-available/console.log,1208,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
+r-address-entry-20261005/all-available/console.log,1209,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,1261,observation,text,[30] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,1261,field,type_id,0
+r-address-entry-20261005/all-available/console.log,1261,field,linkage,1
+r-address-entry-20261005/all-available/console.log,1267,observation,text,libbpf: failed to load object '/opt/__file_ref_put.o'
+r-address-entry-20261005/all-available/console.log,1450,observation,text,misaligned access off (0x0; 0xffffffffffffffff)+0 size 8
+r-address-entry-20261005/all-available/console.log,1451,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,1458,observation,text,libbpf: failed to find BTF for extern 'phys_base': -2
+r-address-entry-20261005/all-available/console.log,1696,observation,text,[116] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,1696,field,size,16
+r-address-entry-20261005/all-available/console.log,1696,field,vlen,2
+r-address-entry-20261005/all-available/console.log,1819,observation,text,[117] FUNC __hrtimer_get_next_event type_id=114 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,1819,field,type_id,114
+r-address-entry-20261005/all-available/console.log,1825,observation,text,libbpf: failed to load object '/opt/__hrtimer_get_next_event.o'
+r-address-entry-20261005/all-available/console.log,1990,observation,text,calling kernel function hrtimer_bases_first is not allowed
+r-address-entry-20261005/all-available/console.log,1991,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,2001,observation,text,libbpf: failed to load object '/opt/__hrtimer_setup.o'
+r-address-entry-20261005/all-available/console.log,2230,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,2439,observation,text,[101] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,2439,field,size,4
+r-address-entry-20261005/all-available/console.log,2439,field,vlen,1
+r-address-entry-20261005/all-available/console.log,2590,observation,text,[102] FUNC __kmem_cache_free_bulk type_id=99 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,2590,field,type_id,99
+r-address-entry-20261005/all-available/console.log,2596,observation,text,libbpf: failed to load object '/opt/__kmem_cache_free_bulk.o'
+r-address-entry-20261005/all-available/console.log,2764,observation,text,calling kernel function build_detached_freelist is not allowed
+r-address-entry-20261005/all-available/console.log,2765,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,2832,observation,text,[37] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,2832,field,size,8
+r-address-entry-20261005/all-available/console.log,2832,field,vlen,2
+r-address-entry-20261005/all-available/console.log,2918,observation,text,[38] FUNC __legitimize_mnt type_id=35 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,2918,field,type_id,35
+r-address-entry-20261005/all-available/console.log,2924,observation,text,libbpf: failed to load object '/opt/__legitimize_mnt.o'
+r-address-entry-20261005/all-available/console.log,3427,observation,text,timeout type_id=23 bits_offset=128
+r-address-entry-20261005/all-available/console.log,3427,field,type_id,23
+r-address-entry-20261005/all-available/console.log,3427,field,bits_offset,128
+r-address-entry-20261005/all-available/console.log,5302,observation,text,[625] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,5302,field,size,8
+r-address-entry-20261005/all-available/console.log,5302,field,vlen,2
+r-address-entry-20261005/all-available/console.log,6787,observation,text,[626] FUNC __ptrace_may_access type_id=623 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,6787,field,type_id,623
+r-address-entry-20261005/all-available/console.log,6793,observation,text,libbpf: failed to load object '/opt/__ptrace_may_access.o'
+r-address-entry-20261005/all-available/console.log,6915,observation,text,"R8 pointer arithmetic on rcu_ptr_or_null_ prohibited, null-check it first"
+r-address-entry-20261005/all-available/console.log,6916,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,7137,observation,text,[91] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,7137,field,size,4
+r-address-entry-20261005/all-available/console.log,7137,field,vlen,1
+r-address-entry-20261005/all-available/console.log,7287,observation,text,[92] FUNC __sigqueue_free type_id=89 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,7287,field,type_id,89
+r-address-entry-20261005/all-available/console.log,7293,observation,text,libbpf: failed to load object '/opt/__sigqueue_free.o'
+r-address-entry-20261005/all-available/console.log,7507,observation,text,calling kernel function do_dec_rlimit_put_ucounts is not allowed
+r-address-entry-20261005/all-available/console.log,7508,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,7605,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,7605,field,type_id,0
+r-address-entry-20261005/all-available/console.log,7605,field,linkage,1
+r-address-entry-20261005/all-available/console.log,7614,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EINVAL
+r-address-entry-20261005/all-available/console.log,7615,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EINVAL
+r-address-entry-20261005/all-available/console.log,7616,observation,text,libbpf: failed to load object '/opt/__zone_watermark_ok.o'
+r-address-entry-20261005/all-available/console.log,7772,observation,text,math between trusted_ptr_ pointer and register with unbounded min value is not allowed
+r-address-entry-20261005/all-available/console.log,7773,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,7783,observation,text,libbpf: failed to load object '/opt/_raw_read_unlock.o'
+r-address-entry-20261005/all-available/console.log,7898,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,7908,observation,text,libbpf: failed to load object '/opt/_raw_spin_trylock.o'
+r-address-entry-20261005/all-available/console.log,8070,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,8080,observation,text,libbpf: failed to load object '/opt/_raw_spin_unlock.o'
+r-address-entry-20261005/all-available/console.log,8201,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+r-address-entry-20261005/all-available/console.log,8530,observation,text,[154] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,8530,field,size,4
+r-address-entry-20261005/all-available/console.log,8530,field,vlen,1
+r-address-entry-20261005/all-available/console.log,8706,observation,text,[155] FUNC anon_pipe_put_page type_id=152 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,8706,field,type_id,152
+r-address-entry-20261005/all-available/console.log,8712,observation,text,libbpf: failed to load object '/opt/anon_pipe_buf_release.o'
+r-address-entry-20261005/all-available/console.log,8920,observation,text,R4 bitwise operator &= on pointer prohibited
+r-address-entry-20261005/all-available/console.log,8921,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,9102,observation,text,[93] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,9102,field,size,8
+r-address-entry-20261005/all-available/console.log,9102,field,vlen,2
+r-address-entry-20261005/all-available/console.log,9409,observation,text,[94] FUNC anon_vma_fork type_id=91 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,9409,field,type_id,91
+r-address-entry-20261005/all-available/console.log,9415,observation,text,libbpf: failed to load object '/opt/anon_vma_fork.o'
+r-address-entry-20261005/all-available/console.log,9599,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,9614,observation,text,libbpf: failed to load object '/opt/avg_vruntime.o'
+r-address-entry-20261005/all-available/console.log,9771,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,9806,observation,text,libbpf: failed to load object '/opt/cap_task_prctl.o'
+r-address-entry-20261005/all-available/console.log,9968,observation,text,R5 invalid mem access 'rcu_ptr_or_null_'
+r-address-entry-20261005/all-available/console.log,9969,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,9979,observation,text,libbpf: failed to load object '/opt/chacha_block_generic.o'
+r-address-entry-20261005/all-available/console.log,10052,observation,text,processed 432 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-address-entry-20261005/all-available/console.log,10062,observation,text,libbpf: failed to load object '/opt/chacha_permute.o'
+r-address-entry-20261005/all-available/console.log,10116,observation,text,processed 339 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,10126,observation,text,libbpf: failed to load object '/opt/change_protection.o'
+r-address-entry-20261005/all-available/console.log,10301,observation,text,calling kernel function bpf_ebpfos_effect_fatal_bug is not allowed
+r-address-entry-20261005/all-available/console.log,10302,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,10575,observation,text,[90] FUNC check_vma_flags type_id=87 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,10575,field,type_id,87
+r-address-entry-20261005/all-available/console.log,10581,observation,text,libbpf: failed to load object '/opt/check_vma_flags.o'
+r-address-entry-20261005/all-available/console.log,10744,observation,text,calling kernel function vma_needs_dirty_tracking is not allowed
+r-address-entry-20261005/all-available/console.log,10745,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-address-entry-20261005/all-available/console.log,12916,observation,text,[617] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,12916,field,size,8
+r-address-entry-20261005/all-available/console.log,12916,field,vlen,2
+r-address-entry-20261005/all-available/console.log,13193,observation,text,[618] FUNC copy_files type_id=615 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,13193,field,type_id,615
+r-address-entry-20261005/all-available/console.log,13199,observation,text,libbpf: failed to load object '/opt/copy_files.o'
+r-address-entry-20261005/all-available/console.log,13422,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault.o'
+r-address-entry-20261005/all-available/console.log,13615,observation,text,calling kernel function bpf_ebpfos_effect_cpu_feature is not allowed
+r-address-entry-20261005/all-available/console.log,13616,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,15989,observation,text,[618] FUNC copy_fs type_id=615 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,15989,field,type_id,615
+r-address-entry-20261005/all-available/console.log,15995,observation,text,libbpf: failed to load object '/opt/copy_fs.o'
+r-address-entry-20261005/all-available/console.log,16184,observation,text,calling kernel function _raw_spin_lock is not allowed
+r-address-entry-20261005/all-available/console.log,16279,observation,text,[48] FUNC ebpfos_function_result_ptr type_id=47
+r-address-entry-20261005/all-available/console.log,16279,field,type_id,47
+r-address-entry-20261005/all-available/console.log,16281,observation,text,[50] FUNC bpf_ebpfos_function_result_dae32a388e07 type_id=49
+r-address-entry-20261005/all-available/console.log,16281,field,type_id,49
+r-address-entry-20261005/all-available/console.log,16334,observation,text,[79] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,16334,field,size,16
+r-address-entry-20261005/all-available/console.log,16334,field,vlen,2
+r-address-entry-20261005/all-available/console.log,16477,observation,text,[80] FUNC copy_fs_struct type_id=77 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,16477,field,type_id,77
+r-address-entry-20261005/all-available/console.log,16483,observation,text,libbpf: failed to load object '/opt/copy_fs_struct.o'
+r-address-entry-20261005/all-available/console.log,16626,observation,text,116: .12....... (85) call bpf_ebpfos_function_result_dae32a388e07#30253
+r-address-entry-20261005/all-available/console.log,20552,observation,text,[618] FUNC copy_mm type_id=615 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,20552,field,type_id,615
+r-address-entry-20261005/all-available/console.log,20558,observation,text,libbpf: failed to load object '/opt/copy_mm.o'
+r-address-entry-20261005/all-available/console.log,20746,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,22912,observation,text,[617] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,22912,field,size,4
+r-address-entry-20261005/all-available/console.log,22912,field,vlen,1
+r-address-entry-20261005/all-available/console.log,23113,observation,text,[618] FUNC copy_oom_score_adj type_id=615 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,23113,field,type_id,615
+r-address-entry-20261005/all-available/console.log,23119,observation,text,libbpf: failed to load object '/opt/copy_oom_score_adj.o'
+r-address-entry-20261005/all-available/console.log,23298,observation,text,calling kernel function __mutex_lock_slowpath is not allowed
+r-address-entry-20261005/all-available/console.log,25704,observation,text,[618] FUNC copy_signal type_id=615 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,25704,field,type_id,615
+r-address-entry-20261005/all-available/console.log,25710,observation,text,libbpf: failed to load object '/opt/copy_signal.o'
+r-address-entry-20261005/all-available/console.log,26026,observation,text,[63] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,26026,field,size,8
+r-address-entry-20261005/all-available/console.log,26026,field,vlen,2
+r-address-entry-20261005/all-available/console.log,26175,observation,text,[64] FUNC copy_strings type_id=61 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,26175,field,type_id,61
+r-address-entry-20261005/all-available/console.log,26181,observation,text,libbpf: failed to load object '/opt/copy_strings.o'
+r-address-entry-20261005/all-available/console.log,26301,observation,text,calling kernel function strnlen_user is not allowed
+r-address-entry-20261005/all-available/console.log,26302,observation,text,processed 84 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
+r-address-entry-20261005/all-available/console.log,26312,observation,text,libbpf: failed to load object '/opt/count_mounts.o'
+r-address-entry-20261005/all-available/console.log,26468,observation,text,R5 is ptr_list_head invalid negative access: off=-16
+r-address-entry-20261005/all-available/console.log,26468,field,off,-16
+r-address-entry-20261005/all-available/console.log,26469,observation,text,processed 65 insns (limit 1000000) max_states_per_insn 1 total_states 7 peak_states 7 mark_read 0
+r-address-entry-20261005/all-available/console.log,26638,observation,text,[87] FUNC ebpfos_function_result_ptr type_id=86
+r-address-entry-20261005/all-available/console.log,26638,field,type_id,86
+r-address-entry-20261005/all-available/console.log,26640,observation,text,[89] FUNC bpf_ebpfos_function_result_5dfb039dbaf6 type_id=88
+r-address-entry-20261005/all-available/console.log,26640,field,type_id,88
+r-address-entry-20261005/all-available/console.log,26760,observation,text,[149] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,26760,field,size,16
+r-address-entry-20261005/all-available/console.log,26760,field,vlen,2
+r-address-entry-20261005/all-available/console.log,27395,observation,text,[150] FUNC d_alloc type_id=147 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,27395,field,type_id,147
+r-address-entry-20261005/all-available/console.log,27401,observation,text,libbpf: failed to load object '/opt/d_alloc.o'
+r-address-entry-20261005/all-available/console.log,27527,observation,text,95: .12....... (85) call bpf_ebpfos_function_result_5dfb039dbaf6#30247
+r-address-entry-20261005/all-available/console.log,27593,observation,text,calling kernel function __d_alloc is not allowed
+r-address-entry-20261005/all-available/console.log,27594,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,28227,observation,text,[264] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,28227,field,size,4
+r-address-entry-20261005/all-available/console.log,28227,field,vlen,1
+r-address-entry-20261005/all-available/console.log,28522,observation,text,[265] FUNC d_instantiate type_id=262 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,28522,field,type_id,262
+r-address-entry-20261005/all-available/console.log,28528,observation,text,libbpf: failed to load object '/opt/d_instantiate.o'
+r-address-entry-20261005/all-available/console.log,29258,observation,text,[220] FUNC ebpfos_function_result_ptr type_id=219
+r-address-entry-20261005/all-available/console.log,29258,field,type_id,219
+r-address-entry-20261005/all-available/console.log,29260,observation,text,[222] FUNC bpf_ebpfos_function_result_6c586fb41aa1 type_id=221
+r-address-entry-20261005/all-available/console.log,29260,field,type_id,221
+r-address-entry-20261005/all-available/console.log,29616,observation,text,[384] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,29616,field,size,16
+r-address-entry-20261005/all-available/console.log,29616,field,vlen,2
+r-address-entry-20261005/all-available/console.log,30241,observation,text,[385] FUNC d_splice_alias_ops type_id=382 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,30241,field,type_id,382
+r-address-entry-20261005/all-available/console.log,30247,observation,text,libbpf: failed to load object '/opt/d_splice_alias_ops.o'
+r-address-entry-20261005/all-available/console.log,30250,observation,text,The function _printk with variable args is unsupported.
+r-address-entry-20261005/all-available/console.log,30251,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-address-entry-20261005/all-available/console.log,30832,observation,text,[254] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,30832,field,size,4
+r-address-entry-20261005/all-available/console.log,30832,field,vlen,1
+r-address-entry-20261005/all-available/console.log,30878,observation,text,[255] FUNC delayed_uprobe_remove type_id=252 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,30878,field,type_id,252
+r-address-entry-20261005/all-available/console.log,30884,observation,text,libbpf: failed to load object '/opt/delayed_uprobe_remove.o'
+r-address-entry-20261005/all-available/console.log,31091,observation,text,R1 pointer |= pointer prohibited
+r-address-entry-20261005/all-available/console.log,31316,observation,text,[100] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,31316,field,size,8
+r-address-entry-20261005/all-available/console.log,31316,field,vlen,2
+r-address-entry-20261005/all-available/console.log,31430,observation,text,[101] FUNC dequeue_signal type_id=98 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,31430,field,type_id,98
+r-address-entry-20261005/all-available/console.log,31436,observation,text,libbpf: failed to load object '/opt/dequeue_signal.o'
+r-address-entry-20261005/all-available/console.log,31619,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,31758,observation,text,[82] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,31758,field,size,4
+r-address-entry-20261005/all-available/console.log,31758,field,vlen,1
+r-address-entry-20261005/all-available/console.log,31810,observation,text,[83] FUNC do_dec_rlimit_put_ucounts type_id=80 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,31810,field,type_id,80
+r-address-entry-20261005/all-available/console.log,31816,observation,text,libbpf: failed to load object '/opt/do_dec_rlimit_put_ucounts.o'
+r-address-entry-20261005/all-available/console.log,31992,observation,text,"R1 is ptr_ucounts invalid variable offset: off=120, var_off=(0x0; 0x7fffffff8)"
+r-address-entry-20261005/all-available/console.log,31992,field,off,"120,"
+r-address-entry-20261005/all-available/console.log,31992,field,var_off,(0x0;
+r-address-entry-20261005/all-available/console.log,32003,observation,text,libbpf: failed to load object '/opt/do_new_mount.o'
+r-address-entry-20261005/all-available/console.log,32006,observation,text,The function logfc with variable args is unsupported.
+r-address-entry-20261005/all-available/console.log,32065,observation,text,[36] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,32065,field,size,8
+r-address-entry-20261005/all-available/console.log,32065,field,vlen,2
+r-address-entry-20261005/all-available/console.log,32253,observation,text,[37] FUNC do_readlinkat type_id=34 Invalid arg#5
+r-address-entry-20261005/all-available/console.log,32253,field,type_id,34
+r-address-entry-20261005/all-available/console.log,32259,observation,text,libbpf: failed to load object '/opt/do_readlinkat.o'
+r-address-entry-20261005/all-available/console.log,32426,observation,text,calling kernel function do_getname is not allowed
+r-address-entry-20261005/all-available/console.log,32427,observation,text,processed 44 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,32520,observation,text,[59] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,32520,field,size,8
+r-address-entry-20261005/all-available/console.log,32520,field,vlen,2
+r-address-entry-20261005/all-available/console.log,32821,observation,text,timeout type_id=28 bits_offset=128
+r-address-entry-20261005/all-available/console.log,32821,field,type_id,28
+r-address-entry-20261005/all-available/console.log,32821,field,bits_offset,128
+r-address-entry-20261005/all-available/console.log,33640,observation,text,[400] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,33640,field,size,4
+r-address-entry-20261005/all-available/console.log,33640,field,vlen,1
+r-address-entry-20261005/all-available/console.log,33782,observation,text,[60] FUNC do_sigaction type_id=57 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,33782,field,type_id,57
+r-address-entry-20261005/all-available/console.log,33788,observation,text,libbpf: failed to load object '/opt/do_sigaction.o'
+r-address-entry-20261005/all-available/console.log,33886,observation,text,processed 56 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-address-entry-20261005/all-available/console.log,34172,observation,text,[144] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,34172,field,size,4
+r-address-entry-20261005/all-available/console.log,34172,field,vlen,1
+r-address-entry-20261005/all-available/console.log,34318,observation,text,[145] FUNC dput type_id=142 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,34318,field,type_id,142
+r-address-entry-20261005/all-available/console.log,34324,observation,text,libbpf: failed to load object '/opt/dput.o'
+r-address-entry-20261005/all-available/console.log,34547,observation,text,calling kernel function fast_dput is not allowed
+r-address-entry-20261005/all-available/console.log,34548,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,34558,observation,text,libbpf: failed to load object '/opt/exact_lock.o'
+r-address-entry-20261005/all-available/console.log,34793,observation,text,R1 invalid mem access 'scalar_or_null'
+r-address-entry-20261005/all-available/console.log,34873,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,34873,field,type_id,0
+r-address-entry-20261005/all-available/console.log,34873,field,linkage,1
+r-address-entry-20261005/all-available/console.log,34906,observation,text,[13] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,34906,field,type_id,0
+r-address-entry-20261005/all-available/console.log,34906,field,linkage,1
+r-address-entry-20261005/all-available/console.log,35086,observation,text,[94] FUNC ebpfos_function_result_ptr type_id=93
+r-address-entry-20261005/all-available/console.log,35086,field,type_id,93
+r-address-entry-20261005/all-available/console.log,35088,observation,text,[96] FUNC bpf_ebpfos_function_result_50c89004073f type_id=95
+r-address-entry-20261005/all-available/console.log,35088,field,type_id,95
+r-address-entry-20261005/all-available/console.log,35111,observation,text,[112] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,35111,field,size,16
+r-address-entry-20261005/all-available/console.log,35111,field,vlen,2
+r-address-entry-20261005/all-available/console.log,35429,observation,text,[260] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,35429,field,size,4
+r-address-entry-20261005/all-available/console.log,35429,field,vlen,1
+r-address-entry-20261005/all-available/console.log,35660,observation,text,[113] FUNC filename_create type_id=110 Invalid arg#5
+r-address-entry-20261005/all-available/console.log,35660,field,type_id,110
+r-address-entry-20261005/all-available/console.log,35666,observation,text,libbpf: failed to load object '/opt/filename_create.o'
+r-address-entry-20261005/all-available/console.log,35712,observation,text,390: .12....... (85) call bpf_ebpfos_function_result_50c89004073f#30244
+r-address-entry-20261005/all-available/console.log,35808,observation,text,invalid size of register spill
+r-address-entry-20261005/all-available/console.log,35819,observation,text,libbpf: failed to load object '/opt/find_submount.o'
+r-address-entry-20261005/all-available/console.log,36007,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,36017,observation,text,libbpf: failed to load object '/opt/fpstate_reset.o'
+r-address-entry-20261005/all-available/console.log,36244,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,36258,observation,text,libbpf: failed to find BTF for extern '__per_cpu_start': -2
+r-address-entry-20261005/all-available/console.log,36430,observation,text,[90] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,36430,field,size,4
+r-address-entry-20261005/all-available/console.log,36430,field,vlen,1
+r-address-entry-20261005/all-available/console.log,36611,observation,text,[91] FUNC free_uid type_id=88 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,36611,field,type_id,88
+r-address-entry-20261005/all-available/console.log,36617,observation,text,libbpf: failed to load object '/opt/free_uid.o'
+r-address-entry-20261005/all-available/console.log,36815,observation,text,calling kernel function refcount_dec_and_lock_irqsave is not allowed
+r-address-entry-20261005/all-available/console.log,36816,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,36874,observation,text,libbpf: failed to load object '/opt/free_vmap_area_rb_augment_cb_rotate.o'
+r-address-entry-20261005/all-available/console.log,37102,observation,text,libbpf: failed to load object '/opt/get_pid_task.o'
+r-address-entry-20261005/all-available/console.log,37255,observation,text,48: .12....... (85) call bpf_ebpfos_function_result_c1a7e6823178#30252
+r-address-entry-20261005/all-available/console.log,37312,observation,text,"R7 is ptr_pid invalid variable offset: off=48, var_off=(0x0; 0x7fffffff8)"
+r-address-entry-20261005/all-available/console.log,37312,field,off,"48,"
+r-address-entry-20261005/all-available/console.log,37312,field,var_off,(0x0;
+r-address-entry-20261005/all-available/console.log,37655,observation,text,[117] FUNC hrtimer_update_next_event type_id=114 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,37655,field,type_id,114
+r-address-entry-20261005/all-available/console.log,37661,observation,text,libbpf: failed to load object '/opt/hrtimer_update_next_event.o'
+r-address-entry-20261005/all-available/console.log,37867,observation,text,calling kernel function __hrtimer_get_next_event is not allowed
+r-address-entry-20261005/all-available/console.log,37878,observation,text,libbpf: failed to load object '/opt/in_group_p.o'
+r-address-entry-20261005/all-available/console.log,38038,observation,text,R1 invalid mem access 'rcu_ptr_or_null_'
+r-address-entry-20261005/all-available/console.log,38039,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+r-address-entry-20261005/all-available/console.log,38049,observation,text,libbpf: failed to load object '/opt/inode_init_owner.o'
+r-address-entry-20261005/all-available/console.log,38231,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,38725,observation,text,[207] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,38725,field,size,8
+r-address-entry-20261005/all-available/console.log,38725,field,vlen,2
+r-address-entry-20261005/all-available/console.log,39049,observation,text,timeout type_id=76 bits_offset=128
+r-address-entry-20261005/all-available/console.log,39049,field,type_id,76
+r-address-entry-20261005/all-available/console.log,39049,field,bits_offset,128
+r-address-entry-20261005/all-available/console.log,39927,observation,text,[208] FUNC inode_newsize_ok type_id=205 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,39927,field,type_id,205
+r-address-entry-20261005/all-available/console.log,39933,observation,text,libbpf: failed to load object '/opt/inode_newsize_ok.o'
+r-address-entry-20261005/all-available/console.log,40103,observation,text,calling kernel function do_send_sig_info is not allowed
+r-address-entry-20261005/all-available/console.log,40104,observation,text,processed 66 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+r-address-entry-20261005/all-available/console.log,40121,observation,text,libbpf: failed to load object '/opt/io_serial_in.o'
+r-address-entry-20261005/all-available/console.log,40255,observation,text,calling kernel function bpf_ebpfos_effect_io_port_read8 is not allowed
+r-address-entry-20261005/all-available/console.log,40266,observation,text,libbpf: failed to load object '/opt/io_serial_out.o'
+r-address-entry-20261005/all-available/console.log,40409,observation,text,calling kernel function bpf_ebpfos_effect_io_port_write8 is not allowed
+r-address-entry-20261005/all-available/console.log,40435,observation,text,libbpf: failed to load object '/opt/kernel_init_pages.o'
+r-address-entry-20261005/all-available/console.log,40606,observation,text,R1 pointer arithmetic with <<= operator prohibited
+r-address-entry-20261005/all-available/console.log,40607,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,40659,observation,text,[20] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,40659,field,size,8
+r-address-entry-20261005/all-available/console.log,40659,field,vlen,2
+r-address-entry-20261005/all-available/console.log,40868,observation,text,[21] FUNC ksys_dup3 type_id=18 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,40868,field,type_id,18
+r-address-entry-20261005/all-available/console.log,40874,observation,text,libbpf: failed to load object '/opt/ksys_dup3.o'
+r-address-entry-20261005/all-available/console.log,41025,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,41126,observation,text,[47] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,41126,field,size,4
+r-address-entry-20261005/all-available/console.log,41126,field,vlen,1
+r-address-entry-20261005/all-available/console.log,41300,observation,text,[48] FUNC maybe_free_mountpoint type_id=45 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,41300,field,type_id,45
+r-address-entry-20261005/all-available/console.log,41306,observation,text,libbpf: failed to load object '/opt/maybe_free_mountpoint.o'
+r-address-entry-20261005/all-available/console.log,41485,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,41495,observation,text,libbpf: failed to load object '/opt/memfd_check_seals_mmap.o'
+r-address-entry-20261005/all-available/console.log,41708,observation,text,R1 is ptr_inode invalid negative access: off=-108
+r-address-entry-20261005/all-available/console.log,41708,field,off,-108
+r-address-entry-20261005/all-available/console.log,41709,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-address-entry-20261005/all-available/console.log,41767,observation,text,libbpf: failed to load object '/opt/min_vruntime_cb_rotate.o'
+r-address-entry-20261005/all-available/console.log,42472,observation,text,[213] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,42472,field,size,8
+r-address-entry-20261005/all-available/console.log,42472,field,vlen,2
+r-address-entry-20261005/all-available/console.log,42893,observation,text,[214] FUNC mlock_future_ok type_id=211 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,42893,field,type_id,211
+r-address-entry-20261005/all-available/console.log,42899,observation,text,libbpf: failed to load object '/opt/mlock_future_ok.o'
+r-address-entry-20261005/all-available/console.log,43091,observation,text,calling kernel function cap_capable is not allowed
+r-address-entry-20261005/all-available/console.log,43092,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,43102,observation,text,libbpf: failed to load object '/opt/mmap_action_prepare.o'
+r-address-entry-20261005/all-available/console.log,43221,observation,text,math between fp pointer and register with unbounded min value is not allowed
+r-address-entry-20261005/all-available/console.log,43222,observation,text,processed 93 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-address-entry-20261005/all-available/console.log,43232,observation,text,libbpf: failed to load object '/opt/mprotect_folio_pte_batch.o'
+r-address-entry-20261005/all-available/console.log,43410,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,43418,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -ENOSPC
+r-address-entry-20261005/all-available/console.log,43419,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -ENOSPC
+r-address-entry-20261005/all-available/console.log,43420,observation,text,libbpf: failed to load object '/opt/name_to_int.o'
+r-address-entry-20261005/all-available/console.log,43486,observation,text,processed 53307 insns (limit 1000000) max_states_per_insn 4 total_states 620 peak_states 620 mark_read 0
+r-address-entry-20261005/all-available/console.log,43492,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_send_IPI': -2
+r-address-entry-20261005/all-available/console.log,43504,observation,text,libbpf: failed to load object '/opt/pcpu_block_update.o'
+r-address-entry-20261005/all-available/console.log,43734,observation,text,libbpf: failed to load object '/opt/pid_child_should_wake.o'
+r-address-entry-20261005/all-available/console.log,43904,observation,text,"R3 is ptr_signal_struct invalid variable offset: off=0, var_off=(0x0; 0xffffffff8)"
+r-address-entry-20261005/all-available/console.log,43904,field,off,"0,"
+r-address-entry-20261005/all-available/console.log,43904,field,var_off,(0x0;
+r-address-entry-20261005/all-available/console.log,43905,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+r-address-entry-20261005/all-available/console.log,43915,observation,text,libbpf: failed to load object '/opt/pid_delete_dentry.o'
+r-address-entry-20261005/all-available/console.log,44044,observation,text,R1 is ptr_inode invalid negative access: off=-72
+r-address-entry-20261005/all-available/console.log,44044,field,off,-72
+r-address-entry-20261005/all-available/console.log,44055,observation,text,libbpf: failed to load object '/opt/pid_vnr.o'
+r-address-entry-20261005/all-available/console.log,44251,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-address-entry-20261005/all-available/console.log,44251,field,off,"136,"
+r-address-entry-20261005/all-available/console.log,44251,field,var_off,(0x0;
+r-address-entry-20261005/all-available/console.log,44471,observation,text,[109] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,44471,field,size,4
+r-address-entry-20261005/all-available/console.log,44471,field,vlen,1
+r-address-entry-20261005/all-available/console.log,44643,observation,text,[187] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,44643,field,size,4
+r-address-entry-20261005/all-available/console.log,44643,field,vlen,1
+r-address-entry-20261005/all-available/console.log,44665,observation,text,[110] FUNC __mutex_lock_slowpath type_id=107 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,44665,field,type_id,107
+r-address-entry-20261005/all-available/console.log,44671,observation,text,libbpf: failed to load object '/opt/pipe_lock.o'
+r-address-entry-20261005/all-available/console.log,44912,observation,text,libbpf: failed to load object '/opt/place_entity.o'
+r-address-entry-20261005/all-available/console.log,45052,observation,text,processed 69 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-address-entry-20261005/all-available/console.log,45062,observation,text,libbpf: failed to load object '/opt/prep_compound_page.o'
+r-address-entry-20261005/all-available/console.log,45315,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,45653,observation,text,[145] FUNC ebpfos_function_result_ptr type_id=144
+r-address-entry-20261005/all-available/console.log,45653,field,type_id,144
+r-address-entry-20261005/all-available/console.log,45655,observation,text,[147] FUNC bpf_ebpfos_function_result_69676ca4ea16 type_id=146
+r-address-entry-20261005/all-available/console.log,45655,field,type_id,146
+r-address-entry-20261005/all-available/console.log,45950,observation,text,[269] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,45950,field,size,16
+r-address-entry-20261005/all-available/console.log,45950,field,vlen,2
+r-address-entry-20261005/all-available/console.log,46233,observation,text,[272] FUNC proc_pid_get_link type_id=267 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,46233,field,type_id,267
+r-address-entry-20261005/all-available/console.log,46239,observation,text,libbpf: failed to load object '/opt/proc_pid_get_link.o'
+r-address-entry-20261005/all-available/console.log,46348,observation,text,84: .12....... (85) call bpf_ebpfos_function_result_69676ca4ea16#30249
+r-address-entry-20261005/all-available/console.log,46424,observation,text,calling kernel function call_proc_get_link is not allowed
+r-address-entry-20261005/all-available/console.log,46763,observation,text,[144] FUNC ebpfos_function_result_ptr type_id=143
+r-address-entry-20261005/all-available/console.log,46763,field,type_id,143
+r-address-entry-20261005/all-available/console.log,46765,observation,text,[146] FUNC bpf_ebpfos_function_result_565c0a4c2aeb type_id=145
+r-address-entry-20261005/all-available/console.log,46765,field,type_id,145
+r-address-entry-20261005/all-available/console.log,47880,observation,text,timeout type_id=71 bits_offset=128
+r-address-entry-20261005/all-available/console.log,47880,field,type_id,71
+r-address-entry-20261005/all-available/console.log,47880,field,bits_offset,128
+r-address-entry-20261005/all-available/console.log,48319,observation,text,[761] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,48319,field,size,16
+r-address-entry-20261005/all-available/console.log,48319,field,vlen,2
+r-address-entry-20261005/all-available/console.log,53543,observation,text,[762] FUNC proc_pident_lookup type_id=759 Invalid arg#5
+r-address-entry-20261005/all-available/console.log,53543,field,type_id,759
+r-address-entry-20261005/all-available/console.log,53549,observation,text,libbpf: failed to load object '/opt/proc_tgid_base_lookup.o'
+r-address-entry-20261005/all-available/console.log,53690,observation,text,158: .12....... (85) call bpf_ebpfos_function_result_565c0a4c2aeb#30245
+r-address-entry-20261005/all-available/console.log,53742,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,53943,observation,text,[107] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,53943,field,size,4
+r-address-entry-20261005/all-available/console.log,53943,field,vlen,1
+r-address-entry-20261005/all-available/console.log,54125,observation,text,[108] FUNC put_pid type_id=105 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,54125,field,type_id,105
+r-address-entry-20261005/all-available/console.log,54131,observation,text,libbpf: failed to load object '/opt/put_pid.o'
+r-address-entry-20261005/all-available/console.log,54348,observation,text,"R2 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
+r-address-entry-20261005/all-available/console.log,54348,field,off,"136,"
+r-address-entry-20261005/all-available/console.log,54348,field,var_off,(0x0;
+r-address-entry-20261005/all-available/console.log,54399,observation,text,[20] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,54399,field,size,16
+r-address-entry-20261005/all-available/console.log,54399,field,vlen,2
+r-address-entry-20261005/all-available/console.log,54413,observation,text,[21] FUNC randomize_page type_id=18 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,54413,field,type_id,18
+r-address-entry-20261005/all-available/console.log,54419,observation,text,libbpf: failed to load object '/opt/randomize_page.o'
+r-address-entry-20261005/all-available/console.log,54613,observation,text,calling kernel function get_random_u64 is not allowed
+r-address-entry-20261005/all-available/console.log,54614,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,54791,observation,text,[87] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,54791,field,size,4
+r-address-entry-20261005/all-available/console.log,54791,field,vlen,1
+r-address-entry-20261005/all-available/console.log,54812,observation,text,kswapd_failures type_id=118 bits_offset=31424
+r-address-entry-20261005/all-available/console.log,54812,field,type_id,118
+r-address-entry-20261005/all-available/console.log,54812,field,bits_offset,31424
+r-address-entry-20261005/all-available/console.log,55092,observation,text,kswapd_failures type_id=202 bits_offset=31424
+r-address-entry-20261005/all-available/console.log,55092,field,type_id,202
+r-address-entry-20261005/all-available/console.log,55092,field,bits_offset,31424
+r-address-entry-20261005/all-available/console.log,55236,observation,text,[88] FUNC __free_slab type_id=85 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,55236,field,type_id,85
+r-address-entry-20261005/all-available/console.log,55242,observation,text,libbpf: failed to load object '/opt/rcu_free_slab.o'
+r-address-entry-20261005/all-available/console.log,55457,observation,text,R7 is ptr_callback_head invalid negative access: off=-16
+r-address-entry-20261005/all-available/console.log,55457,field,off,-16
+r-address-entry-20261005/all-available/console.log,55458,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,55468,observation,text,libbpf: failed to load object '/opt/rcu_gpnum_ovf.o'
+r-address-entry-20261005/all-available/console.log,55700,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_accelerate.o'
+r-address-entry-20261005/all-available/console.log,55853,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+r-address-entry-20261005/all-available/console.log,55863,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_advance.o'
+r-address-entry-20261005/all-available/console.log,56072,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,56082,observation,text,libbpf: failed to load object '/opt/rcu_segcblist_extract_done_cbs.o'
+r-address-entry-20261005/all-available/console.log,56374,observation,text,[35] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,56374,field,size,4
+r-address-entry-20261005/all-available/console.log,56374,field,vlen,1
+r-address-entry-20261005/all-available/console.log,56546,observation,text,[36] FUNC release_pages type_id=33 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,56546,field,type_id,33
+r-address-entry-20261005/all-available/console.log,56552,observation,text,libbpf: failed to load object '/opt/release_pages.o'
+r-address-entry-20261005/all-available/console.log,56689,observation,text,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-address-entry-20261005/all-available/console.log,56690,observation,text,processed 77 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,56700,observation,text,libbpf: failed to load object '/opt/reusable_anon_vma.o'
+r-address-entry-20261005/all-available/console.log,56816,observation,text,processed 87 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,57117,observation,text,[148] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,57117,field,size,4
+r-address-entry-20261005/all-available/console.log,57117,field,vlen,1
+r-address-entry-20261005/all-available/console.log,57138,observation,text,[165] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,57138,field,size,8
+r-address-entry-20261005/all-available/console.log,57138,field,vlen,2
+r-address-entry-20261005/all-available/console.log,57171,observation,text,[149] FUNC d_lru_del type_id=146 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,57171,field,type_id,146
+r-address-entry-20261005/all-available/console.log,57177,observation,text,libbpf: failed to load object '/opt/select_collect.o'
+r-address-entry-20261005/all-available/console.log,57377,observation,text,R7 invalid mem access 'scalar_or_null'
+r-address-entry-20261005/all-available/console.log,57428,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,57428,field,type_id,0
+r-address-entry-20261005/all-available/console.log,57428,field,linkage,1
+r-address-entry-20261005/all-available/console.log,57439,observation,text,libbpf: failed to load object '/opt/set_tracefs_inode_owner.o'
+r-address-entry-20261005/all-available/console.log,57613,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/all-available/console.log,57655,observation,text,[17] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/all-available/console.log,57655,field,type_id,0
+r-address-entry-20261005/all-available/console.log,57655,field,linkage,1
+r-address-entry-20261005/all-available/console.log,57661,observation,text,libbpf: failed to load object '/opt/shmem_init_inode.o'
+r-address-entry-20261005/all-available/console.log,58006,observation,text,FS_CONTEXT_FAILED val=6
+r-address-entry-20261005/all-available/console.log,58006,field,val,6
+r-address-entry-20261005/all-available/console.log,58109,observation,text,[115] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,58109,field,size,8
+r-address-entry-20261005/all-available/console.log,58109,field,vlen,2
+r-address-entry-20261005/all-available/console.log,58214,observation,text,[116] FUNC shmem_parse_monolithic type_id=113 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,58214,field,type_id,113
+r-address-entry-20261005/all-available/console.log,58220,observation,text,libbpf: failed to load object '/opt/shmem_parse_monolithic.o'
+r-address-entry-20261005/all-available/console.log,58430,observation,text,calling kernel function vfs_parse_monolithic_sep is not allowed
+r-address-entry-20261005/all-available/console.log,58479,observation,text,libbpf: failed to load object '/opt/sighand_ctor.o'
+r-address-entry-20261005/all-available/console.log,58943,observation,text,[173] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,58943,field,size,8
+r-address-entry-20261005/all-available/console.log,58943,field,vlen,2
+r-address-entry-20261005/all-available/console.log,59126,observation,text,[174] FUNC simple_offset_add type_id=171 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,59126,field,type_id,171
+r-address-entry-20261005/all-available/console.log,59132,observation,text,libbpf: failed to load object '/opt/simple_offset_add.o'
+r-address-entry-20261005/all-available/console.log,59279,observation,text,R1 bitwise operator &= on pointer prohibited
+r-address-entry-20261005/all-available/console.log,59280,observation,text,processed 73 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-address-entry-20261005/all-available/console.log,59656,observation,text,[156] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,59656,field,size,4
+r-address-entry-20261005/all-available/console.log,59656,field,vlen,1
+r-address-entry-20261005/all-available/console.log,59782,observation,text,[157] FUNC tty_kref_put type_id=154 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,59782,field,type_id,154
+r-address-entry-20261005/all-available/console.log,59788,observation,text,libbpf: failed to load object '/opt/tty_kref_put.o'
+r-address-entry-20261005/all-available/console.log,60019,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+r-address-entry-20261005/all-available/console.log,60374,observation,text,[175] STRUCT ebpfos_indirect_result size=8 vlen=2
+r-address-entry-20261005/all-available/console.log,60374,field,size,8
+r-address-entry-20261005/all-available/console.log,60374,field,vlen,2
+r-address-entry-20261005/all-available/console.log,60552,observation,text,[176] FUNC unshare_fd type_id=173 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,60552,field,type_id,173
+r-address-entry-20261005/all-available/console.log,60558,observation,text,libbpf: failed to load object '/opt/unshare_fd.o'
+r-address-entry-20261005/all-available/console.log,60762,observation,text,calling kernel function dup_fd is not allowed
+r-address-entry-20261005/all-available/console.log,60773,observation,text,libbpf: failed to load object '/opt/update_deadline.o'
+r-address-entry-20261005/all-available/console.log,60966,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,61016,observation,text,[28] STRUCT ebpfos_indirect_result size=4 vlen=1
+r-address-entry-20261005/all-available/console.log,61016,field,size,4
+r-address-entry-20261005/all-available/console.log,61016,field,vlen,1
+r-address-entry-20261005/all-available/console.log,61070,observation,text,kswapd_failures type_id=82 bits_offset=31424
+r-address-entry-20261005/all-available/console.log,61070,field,type_id,82
+r-address-entry-20261005/all-available/console.log,61070,field,bits_offset,31424
+r-address-entry-20261005/all-available/console.log,61360,observation,text,kswapd_failures type_id=173 bits_offset=31424
+r-address-entry-20261005/all-available/console.log,61360,field,type_id,173
+r-address-entry-20261005/all-available/console.log,61360,field,bits_offset,31424
+r-address-entry-20261005/all-available/console.log,61505,observation,text,[29] FUNC vfree type_id=26 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,61505,field,type_id,26
+r-address-entry-20261005/all-available/console.log,61511,observation,text,libbpf: failed to load object '/opt/vfree.o'
+r-address-entry-20261005/all-available/console.log,61692,observation,text,calling kernel function vfree_atomic is not allowed
+r-address-entry-20261005/all-available/console.log,61693,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,61898,observation,text,[29] FUNC vfree_atomic type_id=26 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,61898,field,type_id,26
+r-address-entry-20261005/all-available/console.log,61904,observation,text,libbpf: failed to load object '/opt/vfree_atomic.o'
+r-address-entry-20261005/all-available/console.log,62232,observation,text,[53] FUNC ebpfos_function_result_ptr type_id=52
+r-address-entry-20261005/all-available/console.log,62232,field,type_id,52
+r-address-entry-20261005/all-available/console.log,62234,observation,text,[55] FUNC bpf_ebpfos_function_result_660afb24cfad type_id=54
+r-address-entry-20261005/all-available/console.log,62234,field,type_id,54
+r-address-entry-20261005/all-available/console.log,62300,observation,text,[88] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,62300,field,size,16
+r-address-entry-20261005/all-available/console.log,62300,field,vlen,2
+r-address-entry-20261005/all-available/console.log,62415,observation,text,[89] FUNC vm_area_dup type_id=86 Invalid arg#2
+r-address-entry-20261005/all-available/console.log,62415,field,type_id,86
+r-address-entry-20261005/all-available/console.log,62421,observation,text,libbpf: failed to load object '/opt/vm_area_dup.o'
+r-address-entry-20261005/all-available/console.log,62562,observation,text,120: .12....... (85) call bpf_ebpfos_function_result_660afb24cfad#30248
+r-address-entry-20261005/all-available/console.log,62779,observation,text,[79] FUNC ebpfos_function_result_ptr type_id=78
+r-address-entry-20261005/all-available/console.log,62779,field,type_id,78
+r-address-entry-20261005/all-available/console.log,62781,observation,text,[81] FUNC bpf_ebpfos_function_result_f1acffcb0c1b type_id=80
+r-address-entry-20261005/all-available/console.log,62781,field,type_id,80
+r-address-entry-20261005/all-available/console.log,62851,observation,text,[117] STRUCT ebpfos_indirect_result size=16 vlen=2
+r-address-entry-20261005/all-available/console.log,62851,field,size,16
+r-address-entry-20261005/all-available/console.log,62851,field,vlen,2
+r-address-entry-20261005/all-available/console.log,63017,observation,text,[119] FUNC vm_normal_page type_id=115 Invalid arg#4
+r-address-entry-20261005/all-available/console.log,63017,field,type_id,115
+r-address-entry-20261005/all-available/console.log,63023,observation,text,libbpf: failed to load object '/opt/vm_normal_page.o'
+r-address-entry-20261005/all-available/console.log,63162,observation,text,processed 50 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-address-entry-20261005/all-available/console.log,63172,observation,text,libbpf: failed to load object '/opt/vm_stat_account.o'
+r-address-entry-20261005/all-available/console.log,63415,observation,text,libbpf: failed to load object '/opt/vma_interval_tree_augment_rotate.o'
+r-address-entry-20261005/all-available/console.log,63908,observation,text,[92] FUNC vma_wants_writenotify type_id=87 Invalid arg#3
+r-address-entry-20261005/all-available/console.log,63908,field,type_id,87
+r-address-entry-20261005/all-available/console.log,63914,observation,text,libbpf: failed to load object '/opt/vma_wants_writenotify.o'
+r-address-entry-20261005/all-available/console.log,64026,observation,text,calling kernel function vma_fs_can_writeback is not allowed
+r-address-entry-20261005/all-available/console.log,64027,observation,text,processed 72 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+r-address-entry-20261005/all-available/console.log,64046,observation,text,libbpf: failed to load object '/opt/wq_worker_running.o'
+r-address-entry-20261005/all-available/console.log,64206,observation,text,R6 invalid mem access 'scalar'
+r-address-entry-20261005/all-available/console.log,64217,observation,text,libbpf: failed to load object '/opt/xattr_resolve_name.o'
+r-address-entry-20261005/all-available/console.log,64369,observation,text,74: .12....... (85) call bpf_ebpfos_function_result_3f5a80063de8#30243
+r-address-entry-20261005/all-available/console.log,64440,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+r-address-entry-20261005/all-available/console.log,64480,observation,text,COMPOSED_RESULT selected=144 substituted=28 exercised=26 compiled_calls=1183 fallbacks=0 native_imports=0 trace_calls=52773 native_trace_calls=38373 share=0.022417 first_divergence=-1
+r-address-entry-20261005/all-available/console.log,64480,field,selected,144
+r-address-entry-20261005/all-available/console.log,64480,field,substituted,28
+r-address-entry-20261005/all-available/console.log,64480,field,exercised,26
+r-address-entry-20261005/all-available/console.log,64480,field,compiled_calls,1183
+r-address-entry-20261005/all-available/console.log,64480,field,fallbacks,0
+r-address-entry-20261005/all-available/console.log,64480,field,native_imports,0
+r-address-entry-20261005/all-available/console.log,64480,field,trace_calls,52773
+r-address-entry-20261005/all-available/console.log,64480,field,native_trace_calls,38373
+r-address-entry-20261005/all-available/console.log,64480,field,share,0.022417
+r-address-entry-20261005/all-available/console.log,64480,field,first_divergence,-1
+r-address-entry-20261005/all-available/console.log,64481,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-address-entry-20261005/selection/unsupported.tsv,0,json,rows,1
+r-address-entry-20261005/selection/unsupported.tsv,0,json,columns.length,2
+r-address-entry-20261005/selection/unsupported.tsv,0,json,columns[0],function
+r-address-entry-20261005/selection/unsupported.tsv,0,json,columns[1],reason
+r-address-entry-20261005/selection/unsupported.tsv,0,json,malformed_rows,0
+r-address-entry-20261005/selection/unsupported.tsv,0,json,header_recognized,true
+r-address-entry-20261005/selection/unsupported.tsv,0,json,schema_known,true
+r-address-entry-20261005/selection/unsupported.tsv,0,json,schema_source,named header
+r-address-entry-20261005/selection/unsupported.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
+r-address-entry-20261005/selection/unsupported.tsv,0,json,outcomes.length,1
+r-address-entry-20261005/selection/unsupported.tsv,0,json,outcomes[0].function,slab_alloc_node
+r-address-entry-20261005/selection/unsupported.tsv,0,json,outcomes[0].reason,"slab_alloc_node: expected one BTF FUNC, found 0"
+r-address-entry-20261005/selection/unsupported.tsv,0,json,small_rows.length,1
+r-address-entry-20261005/selection/unsupported.tsv,0,json,small_rows[0].length,2
+r-address-entry-20261005/selection/unsupported.tsv,0,json,small_rows[0][0],slab_alloc_node
+r-address-entry-20261005/selection/unsupported.tsv,0,json,small_rows[0][1],"slab_alloc_node: expected one BTF FUNC, found 0"
+r-address-entry-20261005/control/console.log,200,repeated_observation,occurrences,4
+r-address-entry-20261005/control/console.log,200,repeated_observation,last_source_line,664
+r-address-entry-20261005/control/console.log,280,repeated_observation,occurrences,4
+r-address-entry-20261005/control/console.log,280,repeated_observation,last_source_line,709
+r-address-entry-20261005/control/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
+r-address-entry-20261005/control/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-address-entry-20261005/control/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-address-entry-20261005/control/console.log,200,observation,text,libbpf: BTF loading error: -EINVAL
+r-address-entry-20261005/control/console.log,277,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/control/console.log,277,field,type_id,0
+r-address-entry-20261005/control/console.log,277,field,linkage,1
+r-address-entry-20261005/control/console.log,280,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-address-entry-20261005/control/console.log,322,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+r-address-entry-20261005/control/console.log,323,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+r-address-entry-20261005/control/console.log,324,observation,text,libbpf: failed to load object '/opt/copy_from_kernel_nofault_allowed.o'
+r-address-entry-20261005/control/console.log,492,observation,text,"R2 pointer arithmetic on scalar_or_null prohibited, null-check it first"
+r-address-entry-20261005/control/console.log,493,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+r-address-entry-20261005/control/console.log,582,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/control/console.log,582,field,type_id,0
+r-address-entry-20261005/control/console.log,582,field,linkage,1
+r-address-entry-20261005/control/console.log,615,observation,text,[13] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/control/console.log,615,field,type_id,0
+r-address-entry-20261005/control/console.log,615,field,linkage,1
+r-address-entry-20261005/control/console.log,706,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/control/console.log,706,field,type_id,0
+r-address-entry-20261005/control/console.log,706,field,linkage,1
+r-address-entry-20261005/control/console.log,771,observation,text,COMPOSED_RESULT selected=28 substituted=27 exercised=24 compiled_calls=1003 fallbacks=0 native_imports=0 trace_calls=53021 native_trace_calls=38247 share=0.018917 first_divergence=-1
+r-address-entry-20261005/control/console.log,771,field,selected,28
+r-address-entry-20261005/control/console.log,771,field,substituted,27
+r-address-entry-20261005/control/console.log,771,field,exercised,24
+r-address-entry-20261005/control/console.log,771,field,compiled_calls,1003
+r-address-entry-20261005/control/console.log,771,field,fallbacks,0
+r-address-entry-20261005/control/console.log,771,field,native_imports,0
+r-address-entry-20261005/control/console.log,771,field,trace_calls,53021
+r-address-entry-20261005/control/console.log,771,field,native_trace_calls,38247
+r-address-entry-20261005/control/console.log,771,field,share,0.018917
+r-address-entry-20261005/control/console.log,771,field,first_divergence,-1
+r-address-entry-20261005/control/console.log,772,observation,text,"COMPOSED_FAIL divergence, incomplete admission, or no compiled calls"
+r-address-entry-20261005/final/console.log,201,repeated_observation,occurrences,4
+r-address-entry-20261005/final/console.log,201,repeated_observation,last_source_line,485
+r-address-entry-20261005/final/console.log,279,repeated_observation,occurrences,4
+r-address-entry-20261005/final/console.log,279,repeated_observation,last_source_line,530
+r-address-entry-20261005/final/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Sun Oct  4 22:34:48 UTC 2026"
+r-address-entry-20261005/final/console.log,160,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-address-entry-20261005/final/console.log,162,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-address-entry-20261005/final/console.log,201,observation,text,libbpf: BTF loading error: -EINVAL
+r-address-entry-20261005/final/console.log,276,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/final/console.log,276,field,type_id,0
+r-address-entry-20261005/final/console.log,276,field,linkage,1
+r-address-entry-20261005/final/console.log,279,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+r-address-entry-20261005/final/console.log,403,observation,text,[47] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/final/console.log,403,field,type_id,0
+r-address-entry-20261005/final/console.log,403,field,linkage,1
+r-address-entry-20261005/final/console.log,436,observation,text,[13] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/final/console.log,436,field,type_id,0
+r-address-entry-20261005/final/console.log,436,field,linkage,1
+r-address-entry-20261005/final/console.log,527,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-address-entry-20261005/final/console.log,527,field,type_id,0
+r-address-entry-20261005/final/console.log,527,field,linkage,1
+r-address-entry-20261005/final/console.log,602,observation,text,COMPOSED_RESULT selected=28 substituted=28 exercised=25 compiled_calls=739 fallbacks=0 native_imports=0 trace_calls=53859 native_trace_calls=38675 share=0.013721 first_divergence=-1
+r-address-entry-20261005/final/console.log,602,field,selected,28
+r-address-entry-20261005/final/console.log,602,field,substituted,28
+r-address-entry-20261005/final/console.log,602,field,exercised,25
+r-address-entry-20261005/final/console.log,602,field,compiled_calls,739
+r-address-entry-20261005/final/console.log,602,field,fallbacks,0
+r-address-entry-20261005/final/console.log,602,field,native_imports,0
+r-address-entry-20261005/final/console.log,602,field,trace_calls,53859
+r-address-entry-20261005/final/console.log,602,field,native_trace_calls,38675
+r-address-entry-20261005/final/console.log,602,field,share,0.013721
+r-address-entry-20261005/final/console.log,602,field,first_divergence,-1
+r-address-entry-20261005/final/guest-result.txt,1,observation,text,done_second=7
+r-address-entry-20261005/final/guest-result.txt,1,field,done_second,7
+r-address-entry-20261005/final/calls.tsv,0,json,rows,28
+r-address-entry-20261005/final/calls.tsv,0,json,columns.length,6
+r-address-entry-20261005/final/calls.tsv,0,json,columns[0],function
+r-address-entry-20261005/final/calls.tsv,0,json,columns[1],compiled_calls
+r-address-entry-20261005/final/calls.tsv,0,json,columns[2],fallbacks
+r-address-entry-20261005/final/calls.tsv,0,json,columns[3],native_imports
+r-address-entry-20261005/final/calls.tsv,0,json,columns[4],provider
+r-address-entry-20261005/final/calls.tsv,0,json,columns[5],epoch
+r-address-entry-20261005/final/calls.tsv,0,json,malformed_rows,0
+r-address-entry-20261005/final/calls.tsv,0,json,header_recognized,true
+r-address-entry-20261005/final/calls.tsv,0,json,schema_known,true
+r-address-entry-20261005/final/calls.tsv,0,json,schema_source,named header
+r-address-entry-20261005/final/calls.tsv,0,json,outcomes.length,0
+r-address-entry-20261005/final/calls.tsv,0,json,numeric.compiled_calls.count,28
+r-address-entry-20261005/final/calls.tsv,0,json,numeric.compiled_calls.min,0.0
+r-address-entry-20261005/final/calls.tsv,0,json,numeric.compiled_calls.max,232.0
+r-address-entry-20261005/final/calls.tsv,0,json,numeric.compiled_calls.sum,739.0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows.length,28
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0][0],__accumulate_pelt_segments
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0][1],20
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0][4],3
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[0][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1][0],__x64_sys_rseq
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1][1],4
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1][4],5
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[1][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2][0],arch_cpu_idle_exit
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2][1],54
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2][4],7
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[2][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3][0],bprm_stack_limits
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3][1],4
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3][4],9
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[3][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4][0],calc_wheel_index
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4][1],5
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4][4],11
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[4][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5][0],can_vma_merge_left
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5][1],30
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5][4],13
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[5][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6][0],can_vma_merge_right
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6][1],18
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6][4],15
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[6][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7][0],choose_idle_cpu
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7][1],18
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7][4],17
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[7][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8][0],copy_from_kernel_nofault_allowed
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8][1],8
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8][4],19
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[8][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9][0],d_flags_for_inode
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9][1],6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9][4],21
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[9][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10][0],d_op_flags
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10][1],4
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10][4],23
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[10][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11][0],exact_match
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11][1],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11][4],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[11][5],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12][0],fast_mix
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12][1],2
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12][4],27
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[12][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13][0],fault_in_kernel_space
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13][1],232
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13][4],29
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[13][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14][0],inode_just_drop
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14][1],4
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14][4],31
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[14][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15][0],irq_fpu_usable
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15][1],2
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15][4],33
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[15][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16][0],is_mergeable_anon_vma
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16][1],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16][4],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[16][5],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17][0],is_valid_gup_args
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17][1],12
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17][4],37
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[17][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18][0],kernfs_active
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18][1],20
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18][4],39
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[18][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19][0],ksoftirqd_should_run
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19][1],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19][4],41
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[19][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20][0],rcu_is_cpu_rrupt_from_idle
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20][1],129
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20][4],43
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[20][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21][0],rw_verify_area
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21][1],58
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21][4],45
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[21][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22][0],set_normalized_timespec64
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22][1],6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22][4],47
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[22][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23][0],shmem_file_open
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23][1],5
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23][4],49
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[23][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24][0],sigaction_compat_abi
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24][1],13
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24][4],51
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[24][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25][0],timestamp_truncate
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25][1],47
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25][4],53
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[25][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26][0],tracefs_d_revalidate
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26][1],18
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26][4],55
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[26][5],1
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27].length,6
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27][0],vruntime_eligible
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27][1],20
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27][2],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27][3],0
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27][4],57
+r-address-entry-20261005/final/calls.tsv,0,json,small_rows[27][5],1
+r-address-entry-20261005/address-arguments.json,0,json,copy_from_kernel_nofault_allowed.length,1
+r-address-entry-20261005/address-arguments.json,0,json,copy_from_kernel_nofault_allowed[0],0
