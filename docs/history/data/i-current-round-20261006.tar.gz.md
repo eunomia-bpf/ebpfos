@@ -28,24 +28,28 @@ Observed results (source statements, including failed attempts):
 - `i-current-round-20261006/compose/build.tsv`: rows=735
 - `i-current-round-20261006/compose/build.tsv`: counts.stage.built=556
 - `i-current-round-20261006/compose/build.tsv`: counts.stage.codegen=111
-- `i-current-round-20261006/stock/stock-loads.tsv`: outcomes[555].failure=native_kfunc_permission
-- `i-current-round-20261006/stock/verification.json`: open_or_resolve_failures=0
-- `i-current-round-20261006/stock/verification.json`: stock_admitted=15
+- `i-current-round-20261006.tar.gz:artifact-counts`: regular_files=72
+- `i-current-round-20261006.tar.gz:artifact-counts`: member_bytes=9475511
+- `i-current-round-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=15
 
-The extract contains 44,436 observation/field/table rows from 37 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 44,448 observation/field/table rows from 38 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 72 regular files and read 49 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 72 regular files and read 50 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - i-current-round-20261006/stock/candidate-inventory.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - i-current-round-20261006/stock/compiler-sha256.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - i-current-round-20261006/stock/object-sha256.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [i-current-round-20261006.tar.gz.001.csv](i-current-round-20261006.tar.gz.001.csv), [i-current-round-20261006.tar.gz.002.csv](i-current-round-20261006.tar.gz.002.csv), [i-current-round-20261006.tar.gz.003.csv](i-current-round-20261006.tar.gz.003.csv), [i-current-round-20261006.tar.gz.004.csv](i-current-round-20261006.tar.gz.004.csv), [i-current-round-20261006.tar.gz.005.csv](i-current-round-20261006.tar.gz.005.csv).

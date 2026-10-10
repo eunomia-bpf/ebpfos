@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[271].function,fpu_xstate_prctl
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[271].lowering_status,not_lowered
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[272].function,arch_ptrace
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[272].lowering_status,not_lowered
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[273].function,arch_ptrace
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[273].lowering_status,not_lowered
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[274].function,genregs_set
+i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[274].lowering_status,not_lowered
 i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[275].function,genregs_set
 i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[275].lowering_status,not_lowered
 i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[276].function,arch_stack_walk_user
@@ -8153,10 +8161,3 @@ i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes
 i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4350].lowering_status,not_lowered
 i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4351].function,trace_event_raw_event_pci_hp_event
 i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4351].lowering_status,not_lowered
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4352].function,perf_trace_pci_hp_event
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4352].lowering_status,not_lowered
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4353].function,perf_trace_pci_hp_event
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4353].lowering_status,not_lowered
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4354].function,acpi_os_read_memory
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4354].lowering_status,not_lowered
-i-codegen-runtime-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4355].function,acpi_os_read_memory

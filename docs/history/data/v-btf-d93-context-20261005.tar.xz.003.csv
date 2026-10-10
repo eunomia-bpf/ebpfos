@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[54].length,3
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[54][0],12919
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[54][1],exact_match
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[54][2],/workspaces/repository/.build/r-f696-route/unified/units/units/12919.bc
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[55].length,3
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[55][0],12984
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[55][1],set_dumpable
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[55][2],/workspaces/repository/.build/r-f696-route/unified/units/units/12984.bc
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[56].length,3
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[56][0],12995
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[56][1],bprm_stack_limits
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[56][2],/workspaces/repository/.build/r-f696-route/unified/units/units/12995.bc
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[57].length,3
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[57][0],13277
+results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[57][1],d_op_flags
 results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[57][2],/workspaces/repository/.build/r-f696-route/unified/units/units/13277.bc
 results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[58].length,3
 results/v-btf-d93-context-20261005/old-functions.tsv,0,json,small_rows[58][0],13290
@@ -317,6 +332,8 @@ results/v-btf-d93-context-20261005/canonical.json,0,json,koperation_ids_sha256,e
 results/v-btf-d93-context-20261005/canonical.json,0,json,libbpf_static,/workspaces/canonical/20261005-d93da09c4/libbpf-current-cc0b.a
 results/v-btf-d93-context-20261005/canonical.json,0,json,libbpf_static_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
 results/v-btf-d93-context-20261005/canonical.json,0,json,libbpf_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+results/v-btf-d93-context-20261005/entry-tests-final.log,5,observation,text,Ran 11 tests in 3.707s
+results/v-btf-d93-context-20261005/entry-tests-final.log,7,observation,text,OK
 results/v-btf-d93-context-20261005/gain-source-accesses.json,0,json,.length,5
 results/v-btf-d93-context-20261005/gain-source-accesses.json,0,json,[0].function,choose_idle_cpu
 results/v-btf-d93-context-20261005/gain-source-accesses.json,0,json,[0].geps,6
@@ -6305,14 +6322,3 @@ results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/cut-auth
 results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/cut-authority-src/tools/componentizer/whole_kernel/split.cpp,3199fcdc12126c0e6c6131a4be7ecb7414735788b09321f55c566cc033265933
 results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/cut-authority-src/tools/ownership/btf_model.cpp,50eb08b987666bc722904675d091b588d708d929a3df5f5689d5cf02cf7abacb
 results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/cut-authority-src/tools/ownership/btf_model.h,83ffb7ca31bc39c7ebd67bc6b8b3b6a88fe18407229322aea66da992a772aa7f
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/cut-splitter,15f6c83bbd82d91e52104e7d454f2e4fdd58016ee636b8077c1b14afc921b1cc
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/function_route/route_btf.h,df4f44e6d58cd9b26b3da0cffc442b4d57acf6a8477ffdfa589afdc0c4220e4c
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/indirect.cpp,be3b46e504c5d993b409c01e227507b8e7c280cbc4ec213234845b5331bfc020
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/indirect.so,52b4be0ff031ba9de8ae6dcedaf8633ff1de57819d8dd5130fc821cd65e18b42
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/koperation_data.h,29e213e8856d57151b07dc46267d1112c659a58c07709d5e8c9179cae7a014e1
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/lifter.cpp,91cec3c5e586faf31688d23069990ad322c3bdd54ef9e6d9b5e5765470af0961
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/lifter.so,2ea32bf53b43510ec53c2dbf59188f8322815a59cdbbf3b3059c193d394aed99
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/loop_iterators.h,f50f3983921924521a3533bd295d167874e30562ae45896b10de08e6f81fe53a
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/loops.cpp,4012c2dc7852bc0d264c5d7c701604f7e803076fb2abc47404deef3d260e186e
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/loops.so,ba18c01bcc782029a5d264c1b900b950b925f85a842daf34526015f8e7115e5a
-results/v-btf-d93-context-20261005/artifact-sha256.json,0,json,compiler/machine.cpp,e414553e305043b8c715878a268821f51b22b3ad5fff6110fa3a2fee7eae9a81

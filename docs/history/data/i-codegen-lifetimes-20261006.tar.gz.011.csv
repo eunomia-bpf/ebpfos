@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+i-codegen-lifetimes-20261006/koperation-data/core-btf-bindings.tsv,0,json,small_rows[7][1],bpf_ebpfos_kop_current_task
+i-codegen-lifetimes-20261006/koperation-data/core-btf-bindings.tsv,0,json,small_rows[8].length,2
+i-codegen-lifetimes-20261006/koperation-data/core-btf-bindings.tsv,0,json,small_rows[8][0],cmp_mask
+i-codegen-lifetimes-20261006/koperation-data/core-btf-bindings.tsv,0,json,small_rows[8][1],bpf_ebpfos_kop_cmp_mask
+i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,rows,4662
+i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns.length,8
+i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[0],function
+i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[1],intrinsic
+i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[2],register
 i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[3],mc_opcode
 i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[4],encoding_hex
 i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,columns[5],recipe_id
@@ -8015,11 +8024,3 @@ i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcom
 i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4000].lowering_status,not_lowered
 i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4001].function,timerslack_ns_write
 i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4001].lowering_status,not_lowered
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4002].function,timerslack_ns_write
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4002].lowering_status,not_lowered
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4003].function,timerslack_ns_write
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4003].lowering_status,not_lowered
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4004].function,timerslack_ns_show
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4004].lowering_status,not_lowered
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4005].function,timerslack_ns_show
-i-codegen-lifetimes-20261006/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4005].lowering_status,not_lowered

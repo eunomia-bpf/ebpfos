@@ -7,3 +7,6 @@ v-btf-record-access-20261005-archive-check.json,0,json,gzip_crc_verified,true
 v-btf-record-access-20261005-archive-check.json,0,json,manifest_sha256,80ea4526d95c54557d7d84224196df17997edf528d195f41e9020766cd82c1ed
 v-btf-record-access-20261005-archive-check.json,0,json,expanded_results_removed,true
 v-btf-record-access-20261005-archive-check.json,0,json,owned_build_removed,true
+v-btf-record-access-20261005-archive-check.json:artifact-counts,0,json,regular_files,1
+v-btf-record-access-20261005-archive-check.json:artifact-counts,0,json,member_bytes,377
+v-btf-record-access-20261005-archive-check.json:artifact-counts,0,json,extensions..json,1

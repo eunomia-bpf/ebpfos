@@ -1,4 +1,16 @@
 member,line_in_preview,record,key,value
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[944].compiler_emitted,1
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[945].function,vfs_parse_fs_qstr
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[945].first_failure_stage,codegen
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[945].first_failure,"error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation"
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[945].compiler_emitted,0
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[946].function,vfs_parse_monolithic_sep
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[946].first_failure_stage,load
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[946].first_failure,btf_argument_type_incomplete
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[946].compiler_emitted,1
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[947].function,vfs_read
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[947].first_failure_stage,load
+i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[947].first_failure,native_kfunc_permission
 i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[947].compiler_emitted,1
 i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[948].function,vfs_readlink
 i-boundary-unified-20261006/paired-baseline/report/end-to-end.tsv,0,json,outcomes[948].first_failure_stage,codegen
@@ -7906,16 +7918,3 @@ i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[37].first_fail
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[37].first_failure,"error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x6093a1fff480: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments"
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[37].compiler_emitted,0
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].function,__get_user_pages
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].first_failure_stage,load
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].first_failure,native_kfunc_permission
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].compiler_emitted,1
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].function,__get_vm_area_node
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].first_failure_stage,codegen
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].first_failure,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5af602f08da0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments"
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].compiler_emitted,0
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].function,__handle_irq_event_percpu
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].first_failure_stage,codegen
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].first_failure,<inline asm>:1:2: error: invalid register/token name
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].compiler_emitted,0
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[41].function,__hrtimer_get_next_event
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[41].first_failure_stage,load

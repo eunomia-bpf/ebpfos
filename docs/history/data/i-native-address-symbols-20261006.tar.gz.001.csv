@@ -87,6 +87,8 @@ i-native-address-symbols-20261006/build.log,3,observation,text,clang++: error: l
 i-native-address-symbols-20261006/canonical-probe-ir-sha256.json,0,json,roots.ll,8be3ecc2633c174c945101ab015f0d058e8f4055456dc8c4a29996872717c3ea
 i-native-address-symbols-20261006/canonical-probe-ir-sha256.json,0,json,roots-fixed.bc,54a79eddd76cc80a58a9c0b015cfd2ee3addb95ccbbb9891bf59bab0cf0948f2
 i-native-address-symbols-20261006/canonical-probe-ir-sha256.json,0,json,roots.bc,409fa356a93ad60f698d6bbec828fd50eea5487eea7fbc8e72171f94f3df2be6
+i-native-address-symbols-20261006/existing-globals-test.log,3,observation,text,Ran 1 test in 0.261s
+i-native-address-symbols-20261006/existing-globals-test.log,5,observation,text,OK
 i-native-address-symbols-20261006/files-sha256.json,0,json,existing-globals-test.log,e45dab7385621e0932b90f5cfd96ac8b1400e7118338bedacc228a1ad8e10c1a
 i-native-address-symbols-20261006/files-sha256.json,0,json,host-test.log,613f41ee637a7848517952acead7e9fa25516b1dcc6f93f124cd5f0cfbed7ce2
 i-native-address-symbols-20261006/files-sha256.json,0,json,fixture-driver.log,94b143537a0aa438117568604f8a65a851a1e82808d5ccf6b13089743c97eaf2
@@ -249,3 +251,23 @@ i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,small_rows.length,
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,small_rows[0].length,2
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,small_rows[0][0],__end_rodata
 i-native-address-symbols-20261006/fixtures/symbols.tsv,0,json,small_rows[0][1],ffffffff82834000
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,regular_files,40
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,member_bytes,2170997
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..json,6
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..log,12
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..1,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,2
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..so,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..py,2
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..sh,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..c,3
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..txt,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],2
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..S,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..o,4
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,2
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2
+i-native-address-symbols-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[908].function,balance_push
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[908].lowering_status,not_lowered
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[909].function,schedule_tail
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[909].lowering_status,not_lowered
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[910].function,schedule_tail
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[910].lowering_status,not_lowered
+results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[911].function,schedule_tail
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[911].lowering_status,not_lowered
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[912].function,schedule_tail
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[912].lowering_status,not_lowered
@@ -6901,10 +6908,3 @@ results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcode
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4361].function,acpi_os_write_memory
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4361].lowering_status,not_lowered
 results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4362].function,tty_ioctl
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4362].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4363].function,tty_ioctl
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4363].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4364].function,tty_ioctl
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4364].lowering_status,not_lowered
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4365].function,tty_ioctl
-results/v-btf-global-imports-20261005/candidate/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4365].lowering_status,not_lowered

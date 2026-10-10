@@ -29,24 +29,26 @@ Observed results (source statements, including failed attempts):
 - `i-codegen-lifetimes-20261006/10538-codegen.log`: <inline asm>:1:2: error: invalid register/token name
 - `i-codegen-lifetimes-20261006/1070-codegen.log`: error: kernel-src/mm/vma.c:0:0: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
 - `i-codegen-lifetimes-20261006/1070-codegen.log`: error: kernel-src/mm/vma.c:2849:11: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
-- `i-codegen-lifetimes-20261006/whole-0.log`: indirect_candidates	tty_ldisc_failto	2938	2	struct.tty_ldisc_ops:2
-- `i-codegen-lifetimes-20261006/whole-0.log`: indirect_candidates	input_pass_values	3617	74	type
 - `i-codegen-lifetimes-20261006/whole-0.log`: indirect_candidates	input_pass_values	3618	74	type
+- `i-codegen-lifetimes-20261006.tar.gz:artifact-counts`: regular_files=36093
+- `i-codegen-lifetimes-20261006.tar.gz:artifact-counts`: member_bytes=45161145
 
-The extract contains 100,867 observation/field/table rows from 1860 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 103,954 observation/field/table rows from 1861 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 36,093 regular files and read 18,972 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 36,093 regular files and read 18,973 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - i-codegen-lifetimes-20261006/context-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- i-codegen-lifetimes-20261006/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- i-codegen-lifetimes-20261006/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [i-codegen-lifetimes-20261006.tar.gz.001.csv](i-codegen-lifetimes-20261006.tar.gz.001.csv), [i-codegen-lifetimes-20261006.tar.gz.002.csv](i-codegen-lifetimes-20261006.tar.gz.002.csv), [i-codegen-lifetimes-20261006.tar.gz.003.csv](i-codegen-lifetimes-20261006.tar.gz.003.csv), [i-codegen-lifetimes-20261006.tar.gz.004.csv](i-codegen-lifetimes-20261006.tar.gz.004.csv), [i-codegen-lifetimes-20261006.tar.gz.005.csv](i-codegen-lifetimes-20261006.tar.gz.005.csv), [i-codegen-lifetimes-20261006.tar.gz.006.csv](i-codegen-lifetimes-20261006.tar.gz.006.csv), [i-codegen-lifetimes-20261006.tar.gz.007.csv](i-codegen-lifetimes-20261006.tar.gz.007.csv), [i-codegen-lifetimes-20261006.tar.gz.008.csv](i-codegen-lifetimes-20261006.tar.gz.008.csv), [i-codegen-lifetimes-20261006.tar.gz.009.csv](i-codegen-lifetimes-20261006.tar.gz.009.csv), [i-codegen-lifetimes-20261006.tar.gz.010.csv](i-codegen-lifetimes-20261006.tar.gz.010.csv), [i-codegen-lifetimes-20261006.tar.gz.011.csv](i-codegen-lifetimes-20261006.tar.gz.011.csv), [i-codegen-lifetimes-20261006.tar.gz.012.csv](i-codegen-lifetimes-20261006.tar.gz.012.csv), [i-codegen-lifetimes-20261006.tar.gz.013.csv](i-codegen-lifetimes-20261006.tar.gz.013.csv), [i-codegen-lifetimes-20261006.tar.gz.014.csv](i-codegen-lifetimes-20261006.tar.gz.014.csv).

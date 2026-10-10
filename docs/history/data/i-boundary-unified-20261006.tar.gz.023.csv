@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].first_failure_stage,load
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].first_failure,native_kfunc_permission
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[38].compiler_emitted,1
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].function,__get_vm_area_node
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].first_failure_stage,codegen
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].first_failure,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5af602f08da0: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments"
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[39].compiler_emitted,0
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].function,__handle_irq_event_percpu
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].first_failure_stage,codegen
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].first_failure,<inline asm>:1:2: error: invalid register/token name
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[40].compiler_emitted,0
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[41].function,__hrtimer_get_next_event
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[41].first_failure_stage,load
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[41].first_failure,native_kfunc_permission
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[41].compiler_emitted,1
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,outcomes[42].function,__hrtimer_run_queues
@@ -9412,19 +9425,3 @@ i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[935][3],call
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[935][4],1
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936].length,5
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][0],user_path_at
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][1],load
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][2],native_kfunc_permission
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][3],calling kernel function do_getname is not allowed
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][4],1
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937].length,5
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][0],va_alloc
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][1],entry
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][2],native_btf_function_count_0
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][3],native_btf_function_count_0
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][4],0
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938].length,5
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][0],vdso_fault
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][1],load
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][2],instruction_at_verifier_log_end
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][3],42: (7b) *(u64 *)(r3 +80) = r2
-i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][4],1

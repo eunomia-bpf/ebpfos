@@ -8249,3 +8249,10 @@ i-module-asm-cut-check-20261006/frozen-unit-sha256.tsv,0,json,small_rows[978].le
 i-module-asm-cut-check-20261006/frozen-unit-sha256.tsv,0,json,small_rows[978][0],19139
 i-module-asm-cut-check-20261006/frozen-unit-sha256.tsv,0,json,small_rows[978][1],329570bea90a567d580cb6a6c7eeb8263132683e28c33d9573f5380c3346022c
 i-module-asm-cut-check-20261006/note.txt,1,observation,text,"Host diagnostic only: same original address table for both cuts, before the 69 source-origin aliases used in the measured full round. Not an executed corrected-pass canonical round. Both cuts ran serially under the shared kernel-build lock. Restart-interrupted attempts are not counted."
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,regular_files,19
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,member_bytes,10904776
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,extensions..json,6
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,7
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,extensions..log,4
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,extensions..py,1
+i-module-asm-cut-check-20261006.tar.gz:artifact-counts,0,json,extensions..txt,1

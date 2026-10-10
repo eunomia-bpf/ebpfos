@@ -6632,3 +6632,13 @@ i-current-variables-20261006/summary.json,0,json,native_identity_unavailable,0
 i-current-variables-20261006/summary.json,0,json,verifier_admitted,null
 i-current-variables-20261006/summary.json,0,json,composed_running,null
 i-current-variables-20261006/summary.json,0,json,control_scope,cross-image name coverage only; not verifier admission or a paired cohort
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,regular_files,25
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,member_bytes,7307576
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..txt,4
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..c,1
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..log,4
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,5
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..json,6
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..btf,2
+i-current-variables-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,2

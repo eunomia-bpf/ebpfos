@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][1],load
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][2],native_kfunc_permission
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][3],calling kernel function do_getname is not allowed
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[936][4],1
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937].length,5
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][0],va_alloc
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][1],entry
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][2],native_btf_function_count_0
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][3],native_btf_function_count_0
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[937][4],0
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938].length,5
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][0],vdso_fault
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][1],load
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][2],instruction_at_verifier_log_end
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][3],42: (7b) *(u64 *)(r3 +80) = r2
+i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[938][4],1
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[939].length,5
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[939][0],vfs_create_mount
 i-boundary-unified-20261006/report/end-to-end.tsv,0,json,small_rows[939][1],load
@@ -9358,3 +9374,22 @@ i-boundary-unified-20261006/whole-0.log,2090,observation,text,indirect_candidate
 i-boundary-unified-20261006/whole-0.log,2940,observation,text,indirect_candidates	tty_ldisc_failto	2939	2	struct.tty_ldisc_ops:2
 i-boundary-unified-20261006/whole-0.log,3619,observation,text,indirect_candidates	input_pass_values	3618	74	type
 i-boundary-unified-20261006/whole-0.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,regular_files,33124
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,member_bytes,52667018
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..log,15591
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,15615
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..json,1775
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..gz,40
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,19
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..1,1
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,21
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..so,18
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..py,10
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..sh,2
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..c,3
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..txt,5
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..h,19
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..md,2
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,extensions..config,1
+i-boundary-unified-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,18

@@ -8120,3 +8120,13 @@ i-current-cluster-20261006/sha256.json,0,json,round/report/summary.json,98db2fff
 i-current-cluster-20261006/sha256.json,0,json,round/round-summary.json,3d06a3c1e2594836797380d07e0f3f50ff583370fb1e70d410bed75e2107bfb7
 i-current-cluster-20261006/sha256.json,0,json,round/stock-loads.tsv,40d0c15afc37f886f3d94966f8988fcb42551dc2991f3afb4e3591003c9e8b62
 i-current-cluster-20261006/sha256.json,0,json,round/whole-0.log,257f2aff723812c4814375eea2c385bd7f766f1910c24d9e845c4294d2ee97f3
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,regular_files,79
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,member_bytes,13895872
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..json,35
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,11
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..o,22
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..log,6
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..txt,2
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,extensions..md,1
+i-current-cluster-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,22

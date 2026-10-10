@@ -26,22 +26,26 @@ Observed results (source statements, including failed attempts):
 - `u-tracing-atomic-20261005/kernel-build.log`: Kernel: arch/x86/boot/bzImage is ready  (#13)
 - `u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv`: rows=1
 - `u-tracing-atomic-20261005/guest/after.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `u-tracing-atomic-20261005/guest/baseline.log`: calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
-- `u-tracing-atomic-20261005/guest/baseline.log`: processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-- `u-tracing-atomic-20261005/guest/baseline.log`: KFUNC_LOAD flags=1024 result=-13
+- `u-tracing-atomic-20261005.tar.gz:artifact-counts`: regular_files=26
+- `u-tracing-atomic-20261005.tar.gz:artifact-counts`: member_bytes=16203386
+- `u-tracing-atomic-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2
 
-The extract contains 73 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 86 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 26 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 26 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [u-tracing-atomic-20261005.tar.gz.001.csv](u-tracing-atomic-20261005.tar.gz.001.csv).

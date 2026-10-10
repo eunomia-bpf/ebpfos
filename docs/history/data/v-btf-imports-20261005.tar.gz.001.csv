@@ -8990,3 +8990,18 @@ v-btf-imports-20261005/load-results.json,0,json,[299].decision_class,a
 v-btf-imports-20261005/load-results.json,0,json,[299].terminal_kind,verifier
 v-btf-imports-20261005/load-results.json,0,json,[299].message,R1 invalid mem access 'scalar'
 v-btf-imports-20261005/load-results.json,0,json,[299].evidence,/workspaces/repository/results/v-btf-imports-20261005/context/guests/2/guest.log
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,regular_files,1505
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,member_bytes,318022089
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..py,4
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..json,23
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..log,751
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..sh,1
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..bc,400
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..txt,10
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,10
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..o,300
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..h,2
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,1
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,extensions..c,1
+v-btf-imports-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,300

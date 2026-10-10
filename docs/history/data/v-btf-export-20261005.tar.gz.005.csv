@@ -1,0 +1,1253 @@
+member,line_in_preview,record,key,value
+results/v-btf-export-20261005/load-results.json,0,json,[148].variant,control
+results/v-btf-export-20261005/load-results.json,0,json,[148].id,3502
+results/v-btf-export-20261005/load-results.json,0,json,[148].function,wq_worker_running
+results/v-btf-export-20261005/load-results.json,0,json,[148].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[148].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[148].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[148].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[148].evidence,/workspaces/repository/results/v-btf-export-20261005/control/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[149].variant,control
+results/v-btf-export-20261005/load-results.json,0,json,[149].id,13756
+results/v-btf-export-20261005/load-results.json,0,json,[149].function,xattr_resolve_name
+results/v-btf-export-20261005/load-results.json,0,json,[149].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[149].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[149].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[149].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[149].evidence,/workspaces/repository/results/v-btf-export-20261005/control/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[150].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[150].id,4609
+results/v-btf-export-20261005/load-results.json,0,json,[150].function,__accumulate_pelt_segments
+results/v-btf-export-20261005/load-results.json,0,json,[150].accepted,1
+results/v-btf-export-20261005/load-results.json,0,json,[150].decision_class,admitted
+results/v-btf-export-20261005/load-results.json,0,json,[150].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[150].message,Func#1 ('ebpfos_function_entry') is safe for any args that match its prototype
+results/v-btf-export-20261005/load-results.json,0,json,[150].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[151].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[151].id,11776
+results/v-btf-export-20261005/load-results.json,0,json,[151].function,__anon_vma_interval_tree_augment_rotate
+results/v-btf-export-20261005/load-results.json,0,json,[151].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[151].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[151].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[151].message,access beyond the end of member __rb_parent_color (mend:8) in struct rb_node with off 0 size 24
+results/v-btf-export-20261005/load-results.json,0,json,[151].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[152].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[152].id,13289
+results/v-btf-export-20261005/load-results.json,0,json,[152].function,__d_instantiate
+results/v-btf-export-20261005/load-results.json,0,json,[152].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[152].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[152].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[152].message,access beyond the end of member d_flags (mend:4) in struct dentry with off 0 size 192
+results/v-btf-export-20261005/load-results.json,0,json,[152].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[153].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[153].id,13296
+results/v-btf-export-20261005/load-results.json,0,json,[153].function,__d_lookup_unhash
+results/v-btf-export-20261005/load-results.json,0,json,[153].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[153].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[153].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[153].message,kfunc btf_id 29730 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[153].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[154].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[154].id,13520
+results/v-btf-export-20261005/load-results.json,0,json,[154].function,__file_ref_put
+results/v-btf-export-20261005/load-results.json,0,json,[154].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[154].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[154].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[154].message,R1 invalid mem access 'mem_or_null'
+results/v-btf-export-20261005/load-results.json,0,json,[154].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[155].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[155].id,6346
+results/v-btf-export-20261005/load-results.json,0,json,[155].function,__hrtimer_get_next_event
+results/v-btf-export-20261005/load-results.json,0,json,[155].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[155].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[155].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[155].message,access beyond struct raw_spinlock at off 0 size 640
+results/v-btf-export-20261005/load-results.json,0,json,[155].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[156].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[156].id,6360
+results/v-btf-export-20261005/load-results.json,0,json,[156].function,__hrtimer_setup
+results/v-btf-export-20261005/load-results.json,0,json,[156].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[156].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[156].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[156].message,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[156].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[157].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[157].id,13566
+results/v-btf-export-20261005/load-results.json,0,json,[157].function,__lookup_mnt
+results/v-btf-export-20261005/load-results.json,0,json,[157].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[157].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[157].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[157].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[157].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[158].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[158].id,11458
+results/v-btf-export-20261005/load-results.json,0,json,[158].function,__mod_zone_page_state
+results/v-btf-export-20261005/load-results.json,0,json,[158].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[158].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[158].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[158].message,kfunc btf_id 29723 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[158].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[159].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[159].id,3932
+results/v-btf-export-20261005/load-results.json,0,json,[159].function,__ns_ref_active_get
+results/v-btf-export-20261005/load-results.json,0,json,[159].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[159].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[159].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[159].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[159].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[160].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[160].id,3931
+results/v-btf-export-20261005/load-results.json,0,json,[160].function,__ns_ref_active_put
+results/v-btf-export-20261005/load-results.json,0,json,[160].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[160].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[160].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[160].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[160].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[161].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[161].id,13502
+results/v-btf-export-20261005/load-results.json,0,json,[161].function,__put_unused_fd
+results/v-btf-export-20261005/load-results.json,0,json,[161].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[161].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[161].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[161].message,access beyond struct (anon) at off 0 size 704
+results/v-btf-export-20261005/load-results.json,0,json,[161].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[162].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[162].id,6343
+results/v-btf-export-20261005/load-results.json,0,json,[162].function,__remove_hrtimer
+results/v-btf-export-20261005/load-results.json,0,json,[162].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[162].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[162].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[162].message,access beyond struct timerqueue_linked_node at off 0 size 80
+results/v-btf-export-20261005/load-results.json,0,json,[162].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[163].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[163].id,3551
+results/v-btf-export-20261005/load-results.json,0,json,[163].function,__task_pid_nr_ns
+results/v-btf-export-20261005/load-results.json,0,json,[163].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[163].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[163].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[163].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[163].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[164].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[164].id,3899
+results/v-btf-export-20261005/load-results.json,0,json,[164].function,__x64_sys_rseq
+results/v-btf-export-20261005/load-results.json,0,json,[164].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[164].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[164].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[164].message,access beyond the end of member r15 (mend:8) in struct pt_regs with off 0 size 168
+results/v-btf-export-20261005/load-results.json,0,json,[164].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[165].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[165].id,5051
+results/v-btf-export-20261005/load-results.json,0,json,[165].function,_raw_read_unlock
+results/v-btf-export-20261005/load-results.json,0,json,[165].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[165].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[165].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[165].message,access beyond struct (anon) at off 0 size 8
+results/v-btf-export-20261005/load-results.json,0,json,[165].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[166].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[166].id,5043
+results/v-btf-export-20261005/load-results.json,0,json,[166].function,_raw_spin_trylock
+results/v-btf-export-20261005/load-results.json,0,json,[166].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[166].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[166].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[166].message,R6 invalid mem access 'mem_or_null'
+results/v-btf-export-20261005/load-results.json,0,json,[166].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[167].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[167].id,5041
+results/v-btf-export-20261005/load-results.json,0,json,[167].function,_raw_spin_unlock
+results/v-btf-export-20261005/load-results.json,0,json,[167].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[167].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[167].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[167].message,R1 invalid mem access 'mem_or_null'
+results/v-btf-export-20261005/load-results.json,0,json,[167].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[168].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[168].id,4685
+results/v-btf-export-20261005/load-results.json,0,json,[168].function,account_process_tick
+results/v-btf-export-20261005/load-results.json,0,json,[168].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[168].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[168].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[168].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[168].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[169].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[169].id,4681
+results/v-btf-export-20261005/load-results.json,0,json,[169].function,account_system_time
+results/v-btf-export-20261005/load-results.json,0,json,[169].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[169].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[169].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[169].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[169].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[170].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[170].id,4556
+results/v-btf-export-20261005/load-results.json,0,json,[170].function,arch_cpu_idle_exit
+results/v-btf-export-20261005/load-results.json,0,json,[170].accepted,1
+results/v-btf-export-20261005/load-results.json,0,json,[170].decision_class,admitted
+results/v-btf-export-20261005/load-results.json,0,json,[170].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[170].message,Func#2 ('arch_cpu_idle_exit') is safe for any args that match its prototype
+results/v-btf-export-20261005/load-results.json,0,json,[170].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[171].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[171].id,3414
+results/v-btf-export-20261005/load-results.json,0,json,[171].function,assign_work
+results/v-btf-export-20261005/load-results.json,0,json,[171].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[171].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[171].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[171].message,access beyond struct (anon) at off 0 size 32
+results/v-btf-export-20261005/load-results.json,0,json,[171].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[172].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[172].id,13377
+results/v-btf-export-20261005/load-results.json,0,json,[172].function,atime_needs_update
+results/v-btf-export-20261005/load-results.json,0,json,[172].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[172].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[172].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[172].message,calling kernel function bpf_ebpfos_effect_time_real_ts64 is not allowed
+results/v-btf-export-20261005/load-results.json,0,json,[172].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[173].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[173].id,4448
+results/v-btf-export-20261005/load-results.json,0,json,[173].function,avg_vruntime
+results/v-btf-export-20261005/load-results.json,0,json,[173].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[173].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[173].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[173].message,access beyond struct load_weight at off 0 size 256
+results/v-btf-export-20261005/load-results.json,0,json,[173].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[174].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[174].id,12995
+results/v-btf-export-20261005/load-results.json,0,json,[174].function,bprm_stack_limits
+results/v-btf-export-20261005/load-results.json,0,json,[174].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[174].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[174].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[174].message,cannot access ptr member vma with moff 0 in struct linux_binprm with off 0 size 408
+results/v-btf-export-20261005/load-results.json,0,json,[174].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[175].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[175].id,4883
+results/v-btf-export-20261005/load-results.json,0,json,[175].function,calc_global_load
+results/v-btf-export-20261005/load-results.json,0,json,[175].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[175].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[175].terminal_kind,libbpf_open
+results/v-btf-export-20261005/load-results.json,0,json,[175].message,libbpf: failed to find BTF for extern 'jiffies': -2
+results/v-btf-export-20261005/load-results.json,0,json,[175].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[176].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[176].id,4884
+results/v-btf-export-20261005/load-results.json,0,json,[176].function,calc_global_load_tick
+results/v-btf-export-20261005/load-results.json,0,json,[176].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[176].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[176].terminal_kind,libbpf_open
+results/v-btf-export-20261005/load-results.json,0,json,[176].message,libbpf: failed to find BTF for extern 'jiffies': -2
+results/v-btf-export-20261005/load-results.json,0,json,[176].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[177].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[177].id,6309
+results/v-btf-export-20261005/load-results.json,0,json,[177].function,calc_wheel_index
+results/v-btf-export-20261005/load-results.json,0,json,[177].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[177].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[177].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[177].message,R3 type=scalar expected=fp
+results/v-btf-export-20261005/load-results.json,0,json,[177].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[178].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[178].id,12312
+results/v-btf-export-20261005/load-results.json,0,json,[178].function,can_vma_merge_left
+results/v-btf-export-20261005/load-results.json,0,json,[178].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[178].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[178].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[178].message,cannot access ptr member mm with moff 0 in struct vma_merge_struct with off 0 size 136
+results/v-btf-export-20261005/load-results.json,0,json,[178].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[179].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[179].id,12313
+results/v-btf-export-20261005/load-results.json,0,json,[179].function,can_vma_merge_right
+results/v-btf-export-20261005/load-results.json,0,json,[179].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[179].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[179].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[179].message,cannot access ptr member mm with moff 0 in struct vma_merge_struct with off 0 size 136
+results/v-btf-export-20261005/load-results.json,0,json,[179].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[180].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[180].id,15385
+results/v-btf-export-20261005/load-results.json,0,json,[180].function,chacha_block_generic
+results/v-btf-export-20261005/load-results.json,0,json,[180].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[180].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[180].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[180].message,R2 type=scalar expected=fp
+results/v-btf-export-20261005/load-results.json,0,json,[180].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[181].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[181].id,15384
+results/v-btf-export-20261005/load-results.json,0,json,[181].function,chacha_permute
+results/v-btf-export-20261005/load-results.json,0,json,[181].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[181].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[181].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[181].message,R1 invalid mem access 'mem_or_null'
+results/v-btf-export-20261005/load-results.json,0,json,[181].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[182].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[182].id,11818
+results/v-btf-export-20261005/load-results.json,0,json,[182].function,check_vma_flags
+results/v-btf-export-20261005/load-results.json,0,json,[182].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[182].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[182].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[182].message,access beyond struct (anon) at off 0 size 192
+results/v-btf-export-20261005/load-results.json,0,json,[182].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[183].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[183].id,4499
+results/v-btf-export-20261005/load-results.json,0,json,[183].function,choose_idle_cpu
+results/v-btf-export-20261005/load-results.json,0,json,[183].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[183].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[183].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[183].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[183].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[184].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[184].id,2507
+results/v-btf-export-20261005/load-results.json,0,json,[184].function,choose_new_asid
+results/v-btf-export-20261005/load-results.json,0,json,[184].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[184].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[184].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[184].message,The function choose_new_asid return type STRUCT is unsupported.
+results/v-btf-export-20261005/load-results.json,0,json,[184].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[185].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[185].id,10983
+results/v-btf-export-20261005/load-results.json,0,json,[185].function,copy_from_kernel_nofault
+results/v-btf-export-20261005/load-results.json,0,json,[185].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[185].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[185].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[185].message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[185].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[186].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[186].id,2541
+results/v-btf-export-20261005/load-results.json,0,json,[186].function,copy_from_kernel_nofault_allowed
+results/v-btf-export-20261005/load-results.json,0,json,[186].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[186].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[186].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[186].message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[186].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[187].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[187].id,13641
+results/v-btf-export-20261005/load-results.json,0,json,[187].function,count_mounts
+results/v-btf-export-20261005/load-results.json,0,json,[187].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[187].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[187].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[187].message,access beyond struct ns_common at off 0 size 384
+results/v-btf-export-20261005/load-results.json,0,json,[187].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[188].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[188].id,13290
+results/v-btf-export-20261005/load-results.json,0,json,[188].function,d_flags_for_inode
+results/v-btf-export-20261005/load-results.json,0,json,[188].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[188].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[188].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[188].message,access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+results/v-btf-export-20261005/load-results.json,0,json,[188].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[189].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[189].id,13277
+results/v-btf-export-20261005/load-results.json,0,json,[189].function,d_op_flags
+results/v-btf-export-20261005/load-results.json,0,json,[189].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[189].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[189].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[189].message,cannot access ptr member d_revalidate with moff 0 in struct dentry_operations with off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[189].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/0/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[190].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[190].id,5009
+results/v-btf-export-20261005/load-results.json,0,json,[190].function,down_read_trylock
+results/v-btf-export-20261005/load-results.json,0,json,[190].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[190].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[190].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[190].message,access beyond struct (anon) at off 0 size 32
+results/v-btf-export-20261005/load-results.json,0,json,[190].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[191].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[191].id,12920
+results/v-btf-export-20261005/load-results.json,0,json,[191].function,exact_lock
+results/v-btf-export-20261005/load-results.json,0,json,[191].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[191].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[191].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[191].message,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[191].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[192].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[192].id,12919
+results/v-btf-export-20261005/load-results.json,0,json,[192].function,exact_match
+results/v-btf-export-20261005/load-results.json,0,json,[192].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[192].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[192].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[192].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[192].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[193].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[193].id,18346
+results/v-btf-export-20261005/load-results.json,0,json,[193].function,fast_mix
+results/v-btf-export-20261005/load-results.json,0,json,[193].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[193].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[193].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[193].message,R1 type=scalar expected=fp
+results/v-btf-export-20261005/load-results.json,0,json,[193].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[194].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[194].id,2422
+results/v-btf-export-20261005/load-results.json,0,json,[194].function,fault_in_kernel_space
+results/v-btf-export-20261005/load-results.json,0,json,[194].accepted,1
+results/v-btf-export-20261005/load-results.json,0,json,[194].decision_class,admitted
+results/v-btf-export-20261005/load-results.json,0,json,[194].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[194].message,Func#2 ('fault_in_kernel_space') is safe for any args that match its prototype
+results/v-btf-export-20261005/load-results.json,0,json,[194].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[195].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[195].id,13519
+results/v-btf-export-20261005/load-results.json,0,json,[195].function,file_close_fd_locked
+results/v-btf-export-20261005/load-results.json,0,json,[195].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[195].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[195].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[195].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[195].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[196].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[196].id,12836
+results/v-btf-export-20261005/load-results.json,0,json,[196].function,file_init_path
+results/v-btf-export-20261005/load-results.json,0,json,[196].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[196].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[196].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[196].message,access beyond struct spinlock at off 0 size 168
+results/v-btf-export-20261005/load-results.json,0,json,[196].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[197].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[197].id,13548
+results/v-btf-export-20261005/load-results.json,0,json,[197].function,find_filesystem
+results/v-btf-export-20261005/load-results.json,0,json,[197].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[197].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[197].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[197].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[197].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[198].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[198].id,12342
+results/v-btf-export-20261005/load-results.json,0,json,[198].function,find_mergeable_anon_vma
+results/v-btf-export-20261005/load-results.json,0,json,[198].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[198].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[198].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[198].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[198].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[199].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[199].id,13317
+results/v-btf-export-20261005/load-results.json,0,json,[199].function,find_submount
+results/v-btf-export-20261005/load-results.json,0,json,[199].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[199].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[199].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[199].message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[199].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[200].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[200].id,3570
+results/v-btf-export-20261005/load-results.json,0,json,[200].function,find_task_by_pid_ns
+results/v-btf-export-20261005/load-results.json,0,json,[200].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[200].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[200].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[200].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[200].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[201].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[201].id,12177
+results/v-btf-export-20261005/load-results.json,0,json,[201].function,folio_add_new_anon_rmap
+results/v-btf-export-20261005/load-results.json,0,json,[201].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[201].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[201].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[201].message,kfunc btf_id 29723 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[201].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[202].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[202].id,1354
+results/v-btf-export-20261005/load-results.json,0,json,[202].function,fpstate_reset
+results/v-btf-export-20261005/load-results.json,0,json,[202].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[202].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[202].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[202].message,access beyond the end of member last_cpu (mend:4) in struct fpu with off 0 size 4224
+results/v-btf-export-20261005/load-results.json,0,json,[202].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[203].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[203].id,12234
+results/v-btf-export-20261005/load-results.json,0,json,[203].function,free_vmap_area_rb_augment_cb_rotate
+results/v-btf-export-20261005/load-results.json,0,json,[203].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[203].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[203].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[203].message,access beyond the end of member __rb_parent_color (mend:8) in struct rb_node with off 0 size 24
+results/v-btf-export-20261005/load-results.json,0,json,[203].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[204].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[204].id,13438
+results/v-btf-export-20261005/load-results.json,0,json,[204].function,get_next_ino
+results/v-btf-export-20261005/load-results.json,0,json,[204].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[204].decision_class,b
+results/v-btf-export-20261005/load-results.json,0,json,[204].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[204].message,R0 cannot write into rdonly_mem
+results/v-btf-export-20261005/load-results.json,0,json,[204].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[205].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[205].id,3546
+results/v-btf-export-20261005/load-results.json,0,json,[205].function,get_pid_task
+results/v-btf-export-20261005/load-results.json,0,json,[205].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[205].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[205].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[205].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[205].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[206].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[206].id,3545
+results/v-btf-export-20261005/load-results.json,0,json,[206].function,get_task_pid
+results/v-btf-export-20261005/load-results.json,0,json,[206].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[206].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[206].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[206].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[206].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[207].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[207].id,3404
+results/v-btf-export-20261005/load-results.json,0,json,[207].function,get_work_pool
+results/v-btf-export-20261005/load-results.json,0,json,[207].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[207].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[207].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[207].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[207].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[208].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[208].id,6341
+results/v-btf-export-20261005/load-results.json,0,json,[208].function,hrtimer_active
+results/v-btf-export-20261005/load-results.json,0,json,[208].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[208].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[208].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[208].message,kfunc btf_id 29730 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[208].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[209].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[209].id,6345
+results/v-btf-export-20261005/load-results.json,0,json,[209].function,hrtimer_update_next_event
+results/v-btf-export-20261005/load-results.json,0,json,[209].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[209].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[209].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[209].message,access beyond struct raw_spinlock at off 0 size 640
+results/v-btf-export-20261005/load-results.json,0,json,[209].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[210].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[210].id,4104
+results/v-btf-export-20261005/load-results.json,0,json,[210].function,in_group_p
+results/v-btf-export-20261005/load-results.json,0,json,[210].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[210].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[210].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[210].message,Arg#0 type STRUCT in ebpfos_function_entry() is not supported yet.
+results/v-btf-export-20261005/load-results.json,0,json,[210].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[211].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[211].id,13390
+results/v-btf-export-20261005/load-results.json,0,json,[211].function,inode_init_always_gfp
+results/v-btf-export-20261005/load-results.json,0,json,[211].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[211].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[211].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[211].message,access beyond struct list_head at off 0 size 1280
+results/v-btf-export-20261005/load-results.json,0,json,[211].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[212].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[212].id,13420
+results/v-btf-export-20261005/load-results.json,0,json,[212].function,inode_init_owner
+results/v-btf-export-20261005/load-results.json,0,json,[212].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[212].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[212].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[212].message,arg#0 reference type('FWD mnt_idmap') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[212].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[213].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[213].id,13419
+results/v-btf-export-20261005/load-results.json,0,json,[213].function,inode_just_drop
+results/v-btf-export-20261005/load-results.json,0,json,[213].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[213].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[213].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[213].message,access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+results/v-btf-export-20261005/load-results.json,0,json,[213].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[214].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[214].id,12238
+results/v-btf-export-20261005/load-results.json,0,json,[214].function,insert_vmap_area
+results/v-btf-export-20261005/load-results.json,0,json,[214].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[214].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[214].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[214].message,access beyond the end of member va_start (mend:8) in struct vmap_area with off 0 size 72
+results/v-btf-export-20261005/load-results.json,0,json,[214].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[215].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[215].id,18230
+results/v-btf-export-20261005/load-results.json,0,json,[215].function,io_serial_in
+results/v-btf-export-20261005/load-results.json,0,json,[215].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[215].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[215].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[215].message,access beyond struct spinlock at off 0 size 528
+results/v-btf-export-20261005/load-results.json,0,json,[215].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[216].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[216].id,18237
+results/v-btf-export-20261005/load-results.json,0,json,[216].function,io_serial_out
+results/v-btf-export-20261005/load-results.json,0,json,[216].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[216].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[216].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[216].message,access beyond struct spinlock at off 0 size 528
+results/v-btf-export-20261005/load-results.json,0,json,[216].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[217].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[217].id,3003
+results/v-btf-export-20261005/load-results.json,0,json,[217].function,irq_enter_rcu
+results/v-btf-export-20261005/load-results.json,0,json,[217].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[217].decision_class,b
+results/v-btf-export-20261005/load-results.json,0,json,[217].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[217].message,R0 cannot write into rdonly_mem
+results/v-btf-export-20261005/load-results.json,0,json,[217].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[218].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[218].id,1347
+results/v-btf-export-20261005/load-results.json,0,json,[218].function,irq_fpu_usable
+results/v-btf-export-20261005/load-results.json,0,json,[218].accepted,1
+results/v-btf-export-20261005/load-results.json,0,json,[218].decision_class,admitted
+results/v-btf-export-20261005/load-results.json,0,json,[218].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[218].message,Func#2 ('irq_fpu_usable') is safe for any args that match its prototype
+results/v-btf-export-20261005/load-results.json,0,json,[218].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[219].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[219].id,12320
+results/v-btf-export-20261005/load-results.json,0,json,[219].function,is_mergeable_anon_vma
+results/v-btf-export-20261005/load-results.json,0,json,[219].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[219].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[219].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[219].message,cannot access ptr member mm with moff 0 in struct vma_merge_struct with off 0 size 136
+results/v-btf-export-20261005/load-results.json,0,json,[219].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[220].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[220].id,11824
+results/v-btf-export-20261005/load-results.json,0,json,[220].function,is_valid_gup_args
+results/v-btf-export-20261005/load-results.json,0,json,[220].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[220].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[220].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[220].message,R1 type=scalar expected=fp
+results/v-btf-export-20261005/load-results.json,0,json,[220].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[221].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[221].id,12394
+results/v-btf-export-20261005/load-results.json,0,json,[221].function,kernel_init_pages
+results/v-btf-export-20261005/load-results.json,0,json,[221].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[221].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[221].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[221].message,access beyond struct (anon) at off 0 size 64
+results/v-btf-export-20261005/load-results.json,0,json,[221].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[222].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[222].id,14783
+results/v-btf-export-20261005/load-results.json,0,json,[222].function,kernfs_active
+results/v-btf-export-20261005/load-results.json,0,json,[222].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[222].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[222].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[222].message,access beyond struct (anon) at off 0 size 136
+results/v-btf-export-20261005/load-results.json,0,json,[222].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[223].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[223].id,3001
+results/v-btf-export-20261005/load-results.json,0,json,[223].function,ksoftirqd_should_run
+results/v-btf-export-20261005/load-results.json,0,json,[223].accepted,1
+results/v-btf-export-20261005/load-results.json,0,json,[223].decision_class,admitted
+results/v-btf-export-20261005/load-results.json,0,json,[223].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[223].message,Func#1 ('ebpfos_function_entry') is safe for any args that match its prototype
+results/v-btf-export-20261005/load-results.json,0,json,[223].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[224].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[224].id,6439
+results/v-btf-export-20261005/load-results.json,0,json,[224].function,ktime_expiry_to_cycles
+results/v-btf-export-20261005/load-results.json,0,json,[224].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[224].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[224].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[224].message,kfunc btf_id 29730 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[224].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[225].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[225].id,6422
+results/v-btf-export-20261005/load-results.json,0,json,[225].function,ktime_get
+results/v-btf-export-20261005/load-results.json,0,json,[225].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[225].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[225].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[225].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[225].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[226].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[226].id,6452
+results/v-btf-export-20261005/load-results.json,0,json,[226].function,ktime_get_coarse_real_ts64_mg
+results/v-btf-export-20261005/load-results.json,0,json,[226].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[226].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[226].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[226].message,access beyond the end of member tv_sec (mend:8) in struct timespec64 with off 0 size 16
+results/v-btf-export-20261005/load-results.json,0,json,[226].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[227].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[227].id,6455
+results/v-btf-export-20261005/load-results.json,0,json,[227].function,ktime_get_update_offsets_now
+results/v-btf-export-20261005/load-results.json,0,json,[227].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[227].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[227].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[227].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[227].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[228].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[228].id,6402
+results/v-btf-export-20261005/load-results.json,0,json,[228].function,ktime_get_with_offset
+results/v-btf-export-20261005/load-results.json,0,json,[228].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[228].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[228].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[228].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[228].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[229].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[229].id,14232
+results/v-btf-export-20261005/load-results.json,0,json,[229].function,lookup_constant
+results/v-btf-export-20261005/load-results.json,0,json,[229].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[229].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[229].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[229].message,cannot access ptr member name with moff 0 in struct constant_table with off 0 size 16
+results/v-btf-export-20261005/load-results.json,0,json,[229].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/1/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[230].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[230].id,13623
+results/v-btf-export-20261005/load-results.json,0,json,[230].function,make_visible
+results/v-btf-export-20261005/load-results.json,0,json,[230].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[230].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[230].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[230].message,access beyond struct hlist_node at off 0 size 312
+results/v-btf-export-20261005/load-results.json,0,json,[230].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[231].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[231].id,12218
+results/v-btf-export-20261005/load-results.json,0,json,[231].function,memalloc_apply_gfp_scope
+results/v-btf-export-20261005/load-results.json,0,json,[231].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[231].decision_class,b
+results/v-btf-export-20261005/load-results.json,0,json,[231].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[231].message,only read is supported
+results/v-btf-export-20261005/load-results.json,0,json,[231].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[232].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[232].id,12696
+results/v-btf-export-20261005/load-results.json,0,json,[232].function,memfd_check_seals_mmap
+results/v-btf-export-20261005/load-results.json,0,json,[232].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[232].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[232].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[232].message,access beyond struct spinlock at off 0 size 168
+results/v-btf-export-20261005/load-results.json,0,json,[232].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[233].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[233].id,4488
+results/v-btf-export-20261005/load-results.json,0,json,[233].function,min_vruntime_cb_rotate
+results/v-btf-export-20261005/load-results.json,0,json,[233].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[233].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[233].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[233].message,access beyond the end of member __rb_parent_color (mend:8) in struct rb_node with off 0 size 24
+results/v-btf-export-20261005/load-results.json,0,json,[233].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[234].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[234].id,11406
+results/v-btf-export-20261005/load-results.json,0,json,[234].function,mmap_action_prepare
+results/v-btf-export-20261005/load-results.json,0,json,[234].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[234].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[234].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[234].message,cannot access ptr member mm with moff 0 in struct vm_area_desc with off 0 size 144
+results/v-btf-export-20261005/load-results.json,0,json,[234].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[235].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[235].id,13570
+results/v-btf-export-20261005/load-results.json,0,json,[235].function,mnt_add_to_ns
+results/v-btf-export-20261005/load-results.json,0,json,[235].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[235].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[235].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[235].message,access beyond struct ns_common at off 0 size 384
+results/v-btf-export-20261005/load-results.json,0,json,[235].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[236].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[236].id,13595
+results/v-btf-export-20261005/load-results.json,0,json,[236].function,mnt_get_write_access
+results/v-btf-export-20261005/load-results.json,0,json,[236].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[236].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[236].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[236].message,kfunc btf_id 29730 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[236].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[237].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[237].id,13598
+results/v-btf-export-20261005/load-results.json,0,json,[237].function,mnt_put_write_access
+results/v-btf-export-20261005/load-results.json,0,json,[237].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[237].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[237].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[237].message,cannot access ptr member mnt_root with moff 0 in struct vfsmount with off 0 size 32
+results/v-btf-export-20261005/load-results.json,0,json,[237].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[238].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[238].id,11453
+results/v-btf-export-20261005/load-results.json,0,json,[238].function,mod_node_page_state
+results/v-btf-export-20261005/load-results.json,0,json,[238].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[238].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[238].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[238].message,kfunc btf_id 29723 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[238].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[239].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[239].id,3418
+results/v-btf-export-20261005/load-results.json,0,json,[239].function,move_linked_works
+results/v-btf-export-20261005/load-results.json,0,json,[239].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[239].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[239].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[239].message,access beyond struct (anon) at off 0 size 32
+results/v-btf-export-20261005/load-results.json,0,json,[239].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[240].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[240].id,12073
+results/v-btf-export-20261005/load-results.json,0,json,[240].function,mprotect_folio_pte_batch
+results/v-btf-export-20261005/load-results.json,0,json,[240].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[240].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[240].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[240].message,Arg#2 type STRUCT in ebpfos_function_entry() is not supported yet.
+results/v-btf-export-20261005/load-results.json,0,json,[240].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[241].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[241].id,4957
+results/v-btf-export-20261005/load-results.json,0,json,[241].function,mutex_trylock
+results/v-btf-export-20261005/load-results.json,0,json,[241].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[241].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[241].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[241].message,access beyond struct (anon) at off 0 size 24
+results/v-btf-export-20261005/load-results.json,0,json,[241].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[242].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[242].id,14652
+results/v-btf-export-20261005/load-results.json,0,json,[242].function,name_to_int
+results/v-btf-export-20261005/load-results.json,0,json,[242].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[242].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[242].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[242].message,access beyond struct (anon) at off 0 size 16
+results/v-btf-export-20261005/load-results.json,0,json,[242].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[243].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[243].id,11618
+results/v-btf-export-20261005/load-results.json,0,json,[243].function,pcpu_alloc_area
+results/v-btf-export-20261005/load-results.json,0,json,[243].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[243].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[243].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[243].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[243].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[244].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[244].id,11626
+results/v-btf-export-20261005/load-results.json,0,json,[244].function,pcpu_block_update
+results/v-btf-export-20261005/load-results.json,0,json,[244].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[244].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[244].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[244].message,access beyond the end of member scan_hint (mend:4) in struct pcpu_block_md with off 0 size 32
+results/v-btf-export-20261005/load-results.json,0,json,[244].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[245].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[245].id,11640
+results/v-btf-export-20261005/load-results.json,0,json,[245].function,pcpu_block_update_hint_alloc
+results/v-btf-export-20261005/load-results.json,0,json,[245].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[245].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[245].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[245].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[245].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[246].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[246].id,11627
+results/v-btf-export-20261005/load-results.json,0,json,[246].function,pcpu_chunk_refresh_hint
+results/v-btf-export-20261005/load-results.json,0,json,[246].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[246].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[246].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[246].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[246].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[247].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[247].id,11619
+results/v-btf-export-20261005/load-results.json,0,json,[247].function,pcpu_chunk_relocate
+results/v-btf-export-20261005/load-results.json,0,json,[247].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[247].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[247].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[247].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[247].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[248].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[248].id,11617
+results/v-btf-export-20261005/load-results.json,0,json,[248].function,pcpu_find_block_fit
+results/v-btf-export-20261005/load-results.json,0,json,[248].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[248].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[248].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[248].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[248].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[249].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[249].id,11623
+results/v-btf-export-20261005/load-results.json,0,json,[249].function,pcpu_free_area
+results/v-btf-export-20261005/load-results.json,0,json,[249].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[249].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[249].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[249].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[249].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[250].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[250].id,11642
+results/v-btf-export-20261005/load-results.json,0,json,[250].function,pcpu_next_fit_region
+results/v-btf-export-20261005/load-results.json,0,json,[250].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[250].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[250].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[250].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[250].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[251].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[251].id,11628
+results/v-btf-export-20261005/load-results.json,0,json,[251].function,pcpu_next_md_free_region
+results/v-btf-export-20261005/load-results.json,0,json,[251].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[251].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[251].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[251].message,access beyond struct list_head at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[251].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[252].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[252].id,2936
+results/v-btf-export-20261005/load-results.json,0,json,[252].function,pid_child_should_wake
+results/v-btf-export-20261005/load-results.json,0,json,[252].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[252].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[252].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[252].message,access beyond the end of member wo_type (mend:4) in struct wait_opts with off 0 size 88
+results/v-btf-export-20261005/load-results.json,0,json,[252].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[253].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[253].id,14478
+results/v-btf-export-20261005/load-results.json,0,json,[253].function,pid_delete_dentry
+results/v-btf-export-20261005/load-results.json,0,json,[253].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[253].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[253].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[253].message,access beyond the end of member d_flags (mend:4) in struct dentry with off 0 size 192
+results/v-btf-export-20261005/load-results.json,0,json,[253].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[254].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[254].id,3542
+results/v-btf-export-20261005/load-results.json,0,json,[254].function,pid_vnr
+results/v-btf-export-20261005/load-results.json,0,json,[254].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[254].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[254].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[254].message,access beyond struct refcount_struct at off 0 size 128
+results/v-btf-export-20261005/load-results.json,0,json,[254].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[255].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[255].id,4516
+results/v-btf-export-20261005/load-results.json,0,json,[255].function,place_entity
+results/v-btf-export-20261005/load-results.json,0,json,[255].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[255].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[255].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[255].message,access beyond struct load_weight at off 0 size 256
+results/v-btf-export-20261005/load-results.json,0,json,[255].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[256].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[256].id,4456
+results/v-btf-export-20261005/load-results.json,0,json,[256].function,post_init_entity_util_avg
+results/v-btf-export-20261005/load-results.json,0,json,[256].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[256].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[256].terminal_kind,libbpf_open
+results/v-btf-export-20261005/load-results.json,0,json,[256].message,libbpf: prog 'post_init_entity_util_avg': bad map relo against '__fair_sched_class' in section '__fair_sched_class'
+results/v-btf-export-20261005/load-results.json,0,json,[256].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[257].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[257].id,12395
+results/v-btf-export-20261005/load-results.json,0,json,[257].function,prep_compound_page
+results/v-btf-export-20261005/load-results.json,0,json,[257].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[257].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[257].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[257].message,access beyond struct (anon) at off 0 size 64
+results/v-btf-export-20261005/load-results.json,0,json,[257].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[258].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[258].id,12393
+results/v-btf-export-20261005/load-results.json,0,json,[258].function,prep_new_page
+results/v-btf-export-20261005/load-results.json,0,json,[258].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[258].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[258].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[258].message,access beyond struct (anon) at off 0 size 64
+results/v-btf-export-20261005/load-results.json,0,json,[258].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[259].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[259].id,5826
+results/v-btf-export-20261005/load-results.json,0,json,[259].function,rcu_gpnum_ovf
+results/v-btf-export-20261005/load-results.json,0,json,[259].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[259].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[259].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[259].message,access beyond struct raw_spinlock at off 0 size 640
+results/v-btf-export-20261005/load-results.json,0,json,[259].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[260].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[260].id,5812
+results/v-btf-export-20261005/load-results.json,0,json,[260].function,rcu_is_cpu_rrupt_from_idle
+results/v-btf-export-20261005/load-results.json,0,json,[260].accepted,1
+results/v-btf-export-20261005/load-results.json,0,json,[260].decision_class,admitted
+results/v-btf-export-20261005/load-results.json,0,json,[260].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[260].message,Func#1 ('ebpfos_function_entry') is safe for any args that match its prototype
+results/v-btf-export-20261005/load-results.json,0,json,[260].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[261].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[261].id,5950
+results/v-btf-export-20261005/load-results.json,0,json,[261].function,rcu_segcblist_accelerate
+results/v-btf-export-20261005/load-results.json,0,json,[261].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[261].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[261].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[261].message,cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 120
+results/v-btf-export-20261005/load-results.json,0,json,[261].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[262].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[262].id,5949
+results/v-btf-export-20261005/load-results.json,0,json,[262].function,rcu_segcblist_advance
+results/v-btf-export-20261005/load-results.json,0,json,[262].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[262].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[262].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[262].message,cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 120
+results/v-btf-export-20261005/load-results.json,0,json,[262].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[263].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[263].id,5944
+results/v-btf-export-20261005/load-results.json,0,json,[263].function,rcu_segcblist_extract_done_cbs
+results/v-btf-export-20261005/load-results.json,0,json,[263].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[263].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[263].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[263].message,cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 120
+results/v-btf-export-20261005/load-results.json,0,json,[263].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[264].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[264].id,5887
+results/v-btf-export-20261005/load-results.json,0,json,[264].function,rcu_watching_snap_save
+results/v-btf-export-20261005/load-results.json,0,json,[264].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[264].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[264].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[264].message,access beyond the end of member gp_seq (mend:8) in struct rcu_data with off 0 size 528
+results/v-btf-export-20261005/load-results.json,0,json,[264].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[265].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[265].id,3162
+results/v-btf-export-20261005/load-results.json,0,json,[265].function,recalc_sigpending
+results/v-btf-export-20261005/load-results.json,0,json,[265].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[265].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[265].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[265].message,calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
+results/v-btf-export-20261005/load-results.json,0,json,[265].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[266].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[266].id,3163
+results/v-btf-export-20261005/load-results.json,0,json,[266].function,recalc_sigpending_tsk
+results/v-btf-export-20261005/load-results.json,0,json,[266].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[266].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[266].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[266].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[266].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[267].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[267].id,12343
+results/v-btf-export-20261005/load-results.json,0,json,[267].function,reusable_anon_vma
+results/v-btf-export-20261005/load-results.json,0,json,[267].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[267].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[267].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[267].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[267].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[268].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[268].id,12769
+results/v-btf-export-20261005/load-results.json,0,json,[268].function,rw_verify_area
+results/v-btf-export-20261005/load-results.json,0,json,[268].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[268].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[268].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[268].message,access beyond struct spinlock at off 0 size 168
+results/v-btf-export-20261005/load-results.json,0,json,[268].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[269].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[269].id,12984
+results/v-btf-export-20261005/load-results.json,0,json,[269].function,set_dumpable
+results/v-btf-export-20261005/load-results.json,0,json,[269].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[269].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[269].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[269].message,access beyond struct (anon) at off 0 size 1216
+results/v-btf-export-20261005/load-results.json,0,json,[269].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/2/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[270].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[270].id,4748
+results/v-btf-export-20261005/load-results.json,0,json,[270].function,set_next_task_idle
+results/v-btf-export-20261005/load-results.json,0,json,[270].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[270].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[270].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[270].message,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+results/v-btf-export-20261005/load-results.json,0,json,[270].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[271].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[271].id,6198
+results/v-btf-export-20261005/load-results.json,0,json,[271].function,set_normalized_timespec64
+results/v-btf-export-20261005/load-results.json,0,json,[271].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[271].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[271].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[271].message,access beyond the end of member tv_sec (mend:8) in struct timespec64 with off 0 size 16
+results/v-btf-export-20261005/load-results.json,0,json,[271].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[272].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[272].id,747
+results/v-btf-export-20261005/load-results.json,0,json,[272].function,set_personality_64bit
+results/v-btf-export-20261005/load-results.json,0,json,[272].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[272].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[272].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[272].message,calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+results/v-btf-export-20261005/load-results.json,0,json,[272].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[273].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[273].id,4491
+results/v-btf-export-20261005/load-results.json,0,json,[273].function,set_task_max_allowed_capacity
+results/v-btf-export-20261005/load-results.json,0,json,[273].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[273].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[273].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[273].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[273].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[274].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[274].id,14951
+results/v-btf-export-20261005/load-results.json,0,json,[274].function,set_tracefs_inode_owner
+results/v-btf-export-20261005/load-results.json,0,json,[274].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[274].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[274].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[274].message,access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+results/v-btf-export-20261005/load-results.json,0,json,[274].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[275].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[275].id,11330
+results/v-btf-export-20261005/load-results.json,0,json,[275].function,shmem_file_open
+results/v-btf-export-20261005/load-results.json,0,json,[275].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[275].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[275].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[275].message,access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+results/v-btf-export-20261005/load-results.json,0,json,[275].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[276].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[276].id,11391
+results/v-btf-export-20261005/load-results.json,0,json,[276].function,shmem_init_inode
+results/v-btf-export-20261005/load-results.json,0,json,[276].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[276].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[276].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[276].message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[276].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[277].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[277].id,3257
+results/v-btf-export-20261005/load-results.json,0,json,[277].function,sigaction_compat_abi
+results/v-btf-export-20261005/load-results.json,0,json,[277].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[277].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[277].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[277].message,cannot access ptr member sa_handler with moff 0 in struct sigaction with off 0 size 32
+results/v-btf-export-20261005/load-results.json,0,json,[277].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[278].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[278].id,2770
+results/v-btf-export-20261005/load-results.json,0,json,[278].function,sighand_ctor
+results/v-btf-export-20261005/load-results.json,0,json,[278].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[278].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[278].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[278].message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+results/v-btf-export-20261005/load-results.json,0,json,[278].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[279].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[279].id,12044
+results/v-btf-export-20261005/load-results.json,0,json,[279].function,special_mapping_close
+results/v-btf-export-20261005/load-results.json,0,json,[279].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[279].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[279].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[279].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[279].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[280].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[280].id,12047
+results/v-btf-export-20261005/load-results.json,0,json,[280].function,special_mapping_fault
+results/v-btf-export-20261005/load-results.json,0,json,[280].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[280].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[280].terminal_kind,libbpf_load
+results/v-btf-export-20261005/load-results.json,0,json,[280].message,libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+results/v-btf-export-20261005/load-results.json,0,json,[280].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[281].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[281].id,10860
+results/v-btf-export-20261005/load-results.json,0,json,[281].function,splice_folio_into_pipe
+results/v-btf-export-20261005/load-results.json,0,json,[281].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[281].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[281].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[281].message,access beyond struct mutex at off 0 size 168
+results/v-btf-export-20261005/load-results.json,0,json,[281].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[282].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[282].id,4472
+results/v-btf-export-20261005/load-results.json,0,json,[282].function,task_fork_fair
+results/v-btf-export-20261005/load-results.json,0,json,[282].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[282].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[282].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[282].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[282].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[283].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[283].id,14958
+results/v-btf-export-20261005/load-results.json,0,json,[283].function,tracefs_d_revalidate
+results/v-btf-export-20261005/load-results.json,0,json,[283].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[283].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[283].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[283].message,access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+results/v-btf-export-20261005/load-results.json,0,json,[283].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[284].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[284].id,11820
+results/v-btf-export-20261005/load-results.json,0,json,[284].function,try_grab_folio
+results/v-btf-export-20261005/load-results.json,0,json,[284].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[284].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[284].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[284].message,kfunc btf_id 29722 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[284].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[285].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[285].id,2722
+results/v-btf-export-20261005/load-results.json,0,json,[285].function,try_release_thread_stack_to_cache
+results/v-btf-export-20261005/load-results.json,0,json,[285].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[285].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[285].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[285].message,access beyond struct (anon) at off 0 size 72
+results/v-btf-export-20261005/load-results.json,0,json,[285].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[286].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[286].id,12353
+results/v-btf-export-20261005/load-results.json,0,json,[286].function,unmapped_area_topdown
+results/v-btf-export-20261005/load-results.json,0,json,[286].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[286].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[286].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[286].message,access beyond the end of member flags (mend:8) in struct vm_unmapped_area_info with off 0 size 56
+results/v-btf-export-20261005/load-results.json,0,json,[286].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[287].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[287].id,4483
+results/v-btf-export-20261005/load-results.json,0,json,[287].function,update_deadline
+results/v-btf-export-20261005/load-results.json,0,json,[287].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[287].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[287].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[287].message,access beyond struct load_weight at off 0 size 256
+results/v-btf-export-20261005/load-results.json,0,json,[287].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[288].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[288].id,4303
+results/v-btf-export-20261005/load-results.json,0,json,[288].function,update_rq_clock
+results/v-btf-export-20261005/load-results.json,0,json,[288].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[288].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[288].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[288].message,access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+results/v-btf-export-20261005/load-results.json,0,json,[288].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[289].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[289].id,6624
+results/v-btf-export-20261005/load-results.json,0,json,[289].function,update_vsyscall
+results/v-btf-export-20261005/load-results.json,0,json,[289].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[289].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[289].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[289].message,access beyond struct tk_read_base at off 0 size 304
+results/v-btf-export-20261005/load-results.json,0,json,[289].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[290].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[290].id,10733
+results/v-btf-export-20261005/load-results.json,0,json,[290].function,uprobe_deny_signal
+results/v-btf-export-20261005/load-results.json,0,json,[290].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[290].decision_class,b
+results/v-btf-export-20261005/load-results.json,0,json,[290].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[290].message,only read is supported
+results/v-btf-export-20261005/load-results.json,0,json,[290].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[291].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[291].id,129
+results/v-btf-export-20261005/load-results.json,0,json,[291].function,vdso_fault
+results/v-btf-export-20261005/load-results.json,0,json,[291].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[291].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[291].terminal_kind,libbpf_open
+results/v-btf-export-20261005/load-results.json,0,json,[291].message,libbpf: failed to find BTF for extern 'phys_base': -2
+results/v-btf-export-20261005/load-results.json,0,json,[291].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[292].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[292].id,12042
+results/v-btf-export-20261005/load-results.json,0,json,[292].function,vm_stat_account
+results/v-btf-export-20261005/load-results.json,0,json,[292].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[292].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[292].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[292].message,access beyond struct (anon) at off 0 size 1216
+results/v-btf-export-20261005/load-results.json,0,json,[292].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[293].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[293].id,11769
+results/v-btf-export-20261005/load-results.json,0,json,[293].function,vma_interval_tree_augment_rotate
+results/v-btf-export-20261005/load-results.json,0,json,[293].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[293].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[293].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[293].message,access beyond the end of member __rb_parent_color (mend:8) in struct rb_node with off 0 size 24
+results/v-btf-export-20261005/load-results.json,0,json,[293].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[294].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[294].id,12015
+results/v-btf-export-20261005/load-results.json,0,json,[294].function,vma_set_page_prot
+results/v-btf-export-20261005/load-results.json,0,json,[294].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[294].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[294].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[294].message,access beyond struct (anon) at off 0 size 192
+results/v-btf-export-20261005/load-results.json,0,json,[294].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[295].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[295].id,12346
+results/v-btf-export-20261005/load-results.json,0,json,[295].function,vma_wants_writenotify
+results/v-btf-export-20261005/load-results.json,0,json,[295].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[295].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[295].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[295].message,Arg#1 type STRUCT in ebpfos_function_entry() is not supported yet.
+results/v-btf-export-20261005/load-results.json,0,json,[295].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[296].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[296].id,4450
+results/v-btf-export-20261005/load-results.json,0,json,[296].function,vruntime_eligible
+results/v-btf-export-20261005/load-results.json,0,json,[296].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[296].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[296].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[296].message,access beyond struct load_weight at off 0 size 256
+results/v-btf-export-20261005/load-results.json,0,json,[296].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[297].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[297].id,11804
+results/v-btf-export-20261005/load-results.json,0,json,[297].function,workingset_activation
+results/v-btf-export-20261005/load-results.json,0,json,[297].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[297].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[297].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[297].message,kfunc btf_id 29723 is not registered as a KOperation
+results/v-btf-export-20261005/load-results.json,0,json,[297].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[298].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[298].id,3502
+results/v-btf-export-20261005/load-results.json,0,json,[298].function,wq_worker_running
+results/v-btf-export-20261005/load-results.json,0,json,[298].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[298].decision_class,a
+results/v-btf-export-20261005/load-results.json,0,json,[298].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[298].message,access beyond struct thread_info at off 0 size 2368
+results/v-btf-export-20261005/load-results.json,0,json,[298].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/load-results.json,0,json,[299].variant,candidate
+results/v-btf-export-20261005/load-results.json,0,json,[299].id,13756
+results/v-btf-export-20261005/load-results.json,0,json,[299].function,xattr_resolve_name
+results/v-btf-export-20261005/load-results.json,0,json,[299].accepted,0
+results/v-btf-export-20261005/load-results.json,0,json,[299].decision_class,c
+results/v-btf-export-20261005/load-results.json,0,json,[299].terminal_kind,verifier
+results/v-btf-export-20261005/load-results.json,0,json,[299].message,Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+results/v-btf-export-20261005/load-results.json,0,json,[299].evidence,/workspaces/repository/results/v-btf-export-20261005/candidate/guests/3/guest.log
+results/v-btf-export-20261005/final-load.log,1,observation,text,"final 0 Counter({'a': 18, 'c': 17, 'b': 3, 'admitted': 2})"
+results/v-btf-export-20261005/final-load.log,2,observation,text,"final 1 Counter({'c': 39, 'a': 30, 'b': 6, 'admitted': 5})"
+results/v-btf-export-20261005/final-load.log,3,observation,text,"final 2 Counter({'a': 60, 'c': 46, 'b': 8, 'admitted': 6})"
+results/v-btf-export-20261005/final-load.log,4,observation,text,"final 3 Counter({'a': 77, 'c': 56, 'b': 10, 'admitted': 7})"
+results/v-btf-export-20261005/stock-argument-implementation.txt,124,repeated_observation,occurrences,4
+results/v-btf-export-20261005/stock-argument-implementation.txt,124,repeated_observation,last_source_line,204
+results/v-btf-export-20261005/stock-argument-implementation.txt,22,observation,text,if (!is_global) /* not fatal for static funcs */
+results/v-btf-export-20261005/stock-argument-implementation.txt,48,observation,text,"bpf_log(log, ""Invalid type of function %s()\n"", tname);"
+results/v-btf-export-20261005/stock-argument-implementation.txt,90,observation,text,"bpf_log(log, ""arg#%d type tag is not supported in static functions\n"", i);"
+results/v-btf-export-20261005/stock-argument-implementation.txt,107,observation,text,"bpf_log(log, ""arg#%d has unsupported set of tags\n"", i);"
+results/v-btf-export-20261005/stock-argument-implementation.txt,124,observation,text,"bpf_log(log, ""arg#%d has invalid combination of tags\n"", i);"
+results/v-btf-export-20261005/call-types-load.log,1,observation,text,"call-types 0 Counter({'a': 18, 'c': 17, 'b': 3, 'admitted': 2})"
+results/v-btf-export-20261005/call-types-load.log,2,observation,text,"call-types 1 Counter({'c': 39, 'a': 30, 'b': 6, 'admitted': 5})"
+results/v-btf-export-20261005/call-types-load.log,3,observation,text,"call-types 2 Counter({'a': 60, 'c': 46, 'b': 8, 'admitted': 6})"
+results/v-btf-export-20261005/call-types-load.log,4,observation,text,"call-types 3 Counter({'a': 77, 'c': 56, 'b': 10, 'admitted': 7})"
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,regular_files,20044
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,member_bytes,335014894
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..json,1411
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..log,8897
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..txt,41
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,8799
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..so,15
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..py,8
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..patch,2
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..sh,1
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,15
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,18
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..o,626
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..c,2
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..ll,1
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..bc,189
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,11
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..md,3
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,extensions..h,5
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,15
+v-btf-export-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,626

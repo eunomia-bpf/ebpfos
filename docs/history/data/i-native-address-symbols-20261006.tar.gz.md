@@ -25,23 +25,27 @@ Observed results (source statements, including failed attempts):
 - `i-native-address-symbols-20261006/build-shared.log`: clang++: error: linker command failed with exit code 1 (use -v to see invocation)
 - `i-native-address-symbols-20261006/build.log`: /usr/bin/ld: failed to set dynamic section sizes: bad value
 - `i-native-address-symbols-20261006/build.log`: clang++: error: linker command failed with exit code 1 (use -v to see invocation)
-- `i-native-address-symbols-20261006/fixture/kvm/console.log`: libbpf: failed to load object '/memory.o'
-- `i-native-address-symbols-20261006/fixtures/host/symbols.tsv`: rows=11
-- `i-native-address-symbols-20261006/fixtures/symbols.tsv`: rows=1
+- `i-native-address-symbols-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
+- `i-native-address-symbols-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=2
+- `i-native-address-symbols-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2
 
-The extract contains 250 observation/field/table rows from 8 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 272 observation/field/table rows from 9 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 40 regular files and read 21 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 40 regular files and read 22 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - i-native-address-symbols-20261006/fixtures/host/symbols.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - i-native-address-symbols-20261006/fixtures/symbols.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [i-native-address-symbols-20261006.tar.gz.001.csv](i-native-address-symbols-20261006.tar.gz.001.csv).

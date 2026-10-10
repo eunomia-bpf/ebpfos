@@ -25,31 +25,25 @@ Observed results (source statements, including failed attempts):
 
 - `results/v-btf-d93-context-20261005/replay/outcomes.tsv`: counts.first_failure_stage.=9
 - `results/v-btf-d93-context-20261005/replay/outcomes.tsv`: counts.first_failure.=9
-- `results/v-btf-d93-context-20261005/replay/koperation-data/opcode-manifest.tsv`: rows=21
-- `results/v-btf-d93-context-20261005/replay/koperation-data/intrinsic-opcodes.tsv`: rows=4660
-- `results/v-btf-d93-context-20261005/replay/koperation-data/intrinsic-opcodes.tsv`: counts.mc_opcode.MOV64rr=4660
-- `results/v-btf-d93-context-20261005/entry-tests.log`: run('opt','-load-pass-plugin='+str(self.plugins/'route_globals.so'),
-- `results/v-btf-d93-context-20261005/entry-tests.log`: subprocess.CalledProcessError: Command '['opt', '-load-pass-plugin=/workspaces/repository/results/v-btf-d93-context-20261005/new-source/route_globals.so', '-load-pass-plugin=/workspaces/repository/results/v-btf-d93-context-20261005/new-source/route_publish.so', '-passes=ebpfos-native-globals,internalize,globaldce,ebpfos-route-finalize-maps,verify', '-internalize-public-api-list=ebpfos_program,ebpfos_entry_license', '/tmp/route-publish-zrfq7uca/borrowed.bc', '-o', '/tmp/route-publish-zrfq7uca/borrowed.bc']' returned non-zero exit status 1.
-- `results/v-btf-d93-context-20261005/entry-tests.log`: FAILED (errors=1)
+- `results/v-btf-d93-context-20261005/replay/koperation-data/opcode-manifest.tsv`: rows=20
+- `results/v-btf-d93-context-20261005/replay/koperation-data/opcode-manifest.tsv`: counts.mc_opcode.PAUSE=1
+- `results/v-btf-d93-context-20261005/replay/koperation-data/opcode-manifest.tsv`: counts.mc_opcode.PUSHF64=1
+- `v-btf-d93-context-20261005.tar.xz:artifact-counts`: member_bytes=287799147
+- `v-btf-d93-context-20261005.tar.xz:artifact-counts`: elf_headers.class_2_machine_62_type_3=35
+- `v-btf-d93-context-20261005.tar.xz:artifact-counts`: elf_headers.class_2_machine_247_type_1=369
 
-The extract contains 62,930 observation/field/table rows from 905 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 73,276 observation/field/table rows from 906 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 14,869 regular files and read 7,553 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 14,869 regular files and read 7,554 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Extraction limitations; raw is retained for further review:
+Reader inspection version: 9.
 
-- results/v-btf-d93-context-20261005/replay/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- results/v-btf-d93-context-20261005/replay/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- results/v-btf-d93-context-20261005/compiler/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- results/v-btf-d93-context-20261005/candidate/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- results/v-btf-d93-context-20261005/candidate/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- results/v-btf-d93-context-20261005/control/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- results/v-btf-d93-context-20261005/control/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [v-btf-d93-context-20261005.tar.xz.001.csv](v-btf-d93-context-20261005.tar.xz.001.csv), [v-btf-d93-context-20261005.tar.xz.002.csv](v-btf-d93-context-20261005.tar.xz.002.csv), [v-btf-d93-context-20261005.tar.xz.003.csv](v-btf-d93-context-20261005.tar.xz.003.csv), [v-btf-d93-context-20261005.tar.xz.004.csv](v-btf-d93-context-20261005.tar.xz.004.csv), [v-btf-d93-context-20261005.tar.xz.005.csv](v-btf-d93-context-20261005.tar.xz.005.csv), [v-btf-d93-context-20261005.tar.xz.006.csv](v-btf-d93-context-20261005.tar.xz.006.csv), [v-btf-d93-context-20261005.tar.xz.007.csv](v-btf-d93-context-20261005.tar.xz.007.csv), [v-btf-d93-context-20261005.tar.xz.008.csv](v-btf-d93-context-20261005.tar.xz.008.csv), [v-btf-d93-context-20261005.tar.xz.009.csv](v-btf-d93-context-20261005.tar.xz.009.csv).
+CSV extracts: [v-btf-d93-context-20261005.tar.xz.001.csv](v-btf-d93-context-20261005.tar.xz.001.csv), [v-btf-d93-context-20261005.tar.xz.002.csv](v-btf-d93-context-20261005.tar.xz.002.csv), [v-btf-d93-context-20261005.tar.xz.003.csv](v-btf-d93-context-20261005.tar.xz.003.csv), [v-btf-d93-context-20261005.tar.xz.004.csv](v-btf-d93-context-20261005.tar.xz.004.csv), [v-btf-d93-context-20261005.tar.xz.005.csv](v-btf-d93-context-20261005.tar.xz.005.csv), [v-btf-d93-context-20261005.tar.xz.006.csv](v-btf-d93-context-20261005.tar.xz.006.csv), [v-btf-d93-context-20261005.tar.xz.007.csv](v-btf-d93-context-20261005.tar.xz.007.csv), [v-btf-d93-context-20261005.tar.xz.008.csv](v-btf-d93-context-20261005.tar.xz.008.csv), [v-btf-d93-context-20261005.tar.xz.009.csv](v-btf-d93-context-20261005.tar.xz.009.csv), [v-btf-d93-context-20261005.tar.xz.010.csv](v-btf-d93-context-20261005.tar.xz.010.csv).

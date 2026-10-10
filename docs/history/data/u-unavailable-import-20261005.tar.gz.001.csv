@@ -1,2 +1,4 @@
 member,line_in_preview,record,key,value
-u-unavailable-import-20261005.tar.gz,0,scope,outcomes,no result observations extracted
+u-unavailable-import-20261005.tar.gz:artifact-counts,0,json,regular_files,1
+u-unavailable-import-20261005.tar.gz:artifact-counts,0,json,member_bytes,133
+u-unavailable-import-20261005.tar.gz:artifact-counts,0,json,extensions..txt,1

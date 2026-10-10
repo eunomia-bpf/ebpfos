@@ -25,22 +25,26 @@ Observed results (source statements, including failed attempts):
 - `i-native-prototypes-20261006/9.log`: indirect_target	__SCT__amd_pmu_branch_add	hw_failure_emergency_action_func	native_import
 - `i-native-prototypes-20261006/9.log`: indirect_target	call_timer_fn.step	error	native_import
 - `i-native-prototypes-20261006/9.log`: indirect_target	__SCT__amd_pmu_branch_add	error	native_import
-- `i-native-prototypes-20261006/summary.json`: main_latest_lane_counts.delta_this_step[0]=0
-- `i-native-prototypes-20261006/summary.json`: main_latest_lane_counts.delta_this_step[1]=0
-- `i-native-prototypes-20261006/summary.json`: main_latest_lane_counts.delta_this_step[2]=0
+- `i-native-prototypes-20261006.tar.gz:artifact-counts`: member_bytes=36586161
+- `i-native-prototypes-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=3
+- `i-native-prototypes-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=10
 
-The extract contains 3,805 observation/field/table rows from 15 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 3,821 observation/field/table rows from 16 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 78 regular files and read 43 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 78 regular files and read 44 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - i-native-prototypes-20261006/current-candidate-sites.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [i-native-prototypes-20261006.tar.gz.001.csv](i-native-prototypes-20261006.tar.gz.001.csv).
