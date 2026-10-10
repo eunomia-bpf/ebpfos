@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [dispatch linkage, rollback and instruction-boundary follow-up](2026-10-10-lessons-linkage-and-rollback-followup.md) continues through source `673ca9bb`: ten completed records and two related updates. Nine surviving publication omissions are restored by hand; four later owner publications are included only for indexing. Its adjacent CSV and retained compressed checks separate fixed-source review, publication membership and actual execution scope.
+
 The [linked-assembly, notifier and instruction-state follow-up](2026-10-10-lessons-linked-and-notifier-followup.md) continues through source `c808525f`: two new traps, thirteen completed records and one related update. Seven publication omissions are restored by individual manual edits, with later indexing separated from fixed-source review. Its adjacent CSV and retained compressed checks distinguish source, publication and execution limits.
 
 The [allocation-ranges, assembled-bodies and deferred-release follow-up](2026-10-10-lessons-ranges-and-release-followup.md) continues through source `1ec7a172`: five new traps, ten completed records and seven related updates. Fourteen surviving publication omissions are restored by hand, while a concurrently consolidated completion duplicate remains removed. Its adjacent CSV and compressed checks retain source, publication and execution boundaries.
