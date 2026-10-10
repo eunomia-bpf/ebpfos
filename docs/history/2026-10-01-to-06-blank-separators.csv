@@ -1,0 +1,10 @@
+source_archive,source_member,metric,value
+results/u-cut-register-20261004.tar.gz,u-cut-register-20261004/denied-ir-attrs.tsv,parsed_records_excluding_header,442
+results/u-cut-register-20261004.tar.gz,u-cut-register-20261004/denied-ir-attrs.tsv,empty_separator_records,221
+results/u-cut-register-20261004.tar.gz,u-cut-register-20261004/denied-ir-attrs.tsv,nonempty_records,221
+results/u-cut-register-20261004.tar.gz,u-cut-register-20261004/denied-ir-attrs.tsv,expected_columns,3
+results/u-cut-register-20261004.tar.gz,u-cut-register-20261004/denied-ir-attrs.tsv,original_reader_width_mismatches,221
+results/u-cut-register-20261004.tar.gz,u-cut-register-20261004/denied-ir-attrs.tsv,corrected_reader_width_mismatches,0
+host_csv_boundary_control,inline TSV diagnostic,separated_complete_record_retained,1
+host_csv_boundary_control,inline TSV diagnostic,explicit_empty_cells_retained,1
+host_csv_boundary_control,inline TSV diagnostic,quoted_field_blank_lines_retained,1
