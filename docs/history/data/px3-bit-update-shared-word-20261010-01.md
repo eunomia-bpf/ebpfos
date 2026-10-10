@@ -1,41 +1,13 @@
-# px3-bit-update-shared-word-20261010-01
+# Concurrent distinct-bit updates can lose changes in one shared word
 
-Recorded 2026-10-10 from `results/px3-bit-update-shared-word-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-bit-update-shared-word-20261010-01/`. GCC 13.3.0 builds a native module against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC, built with GNU ld 2.42; the guest reports AMD EPYC 7R12. This is native instruction execution, with no LLVM lowering, BPF verifier or JIT result.
 
-The existing committed document records experiment context and inputs:
+Workers pinned to CPUs 0–3 begin together, execute one 64-bit register-indexed BTS/BTR/BTC with or without LOCK, then immediately capture CF. They select either the same bit or distinct low bits in the same aligned ordinary-RAM word. Guards, unrelated bits and context are checked; completion and joins precede removal. Native and independent saved analysis enumerate every worker order and compare the complete final word together with every returned old-bit carry.
 
-Experiment context and CSV data: [experiments/proto/bit-update-shared-word/README.md](../../../experiments/proto/bit-update-shared-word/README.md).
+The [trial observations](px3-bit-update-shared-word-20261010-01.cases.csv) and [grouped audit](px3-bit-update-shared-word-20261010-01.grouped-audit.csv) retain memory, carries, worker assignments, guards, timings and verdicts. All LOCK observations fit a complete serial order. An unprefixed distinct-bit BTR case returns each correct old bit but loses some clears; unprefixed shared-bit BTC cases also fit no serial order. Other unprefixed samples fitting an order do not grant atomicity. Correct carry values alone cannot establish that all memory changes survived. The [producer report](../../../experiments/proto/bit-update-shared-word/README.md) and [shared-word lesson](../../lessons/distinct-bit-updates-share-a-memory-word.md) retain that distinction.
 
-Recorded command/input/tool observations:
+Current assessment: distinct logical bits share a read/modify/write footprint. The compiler must preserve opcode, prefix, selected bit, carry and memory effects together; adding LOCK changes an unlocked source contract. This bounded sample establishes no universal frequency, software expansion equivalence, other widths, faults, MMIO, interrupt entry or compiled replacement. Operation windows include dispatch, SETC, clocks and contention, with zero-resolution readings and untraced outliers; they establish no cycle cost, speed ranking, native/BPF overhead or WK gain.
 
-- `px3-bit-update-shared-word-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-bit-update-shared-word-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-bit-update-shared-word-20261010-01/audit-summary.json.gz`: totals.memory_mismatches=3
-- `px3-bit-update-shared-word-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-bit-update-shared-word-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-bit-update-shared-word-20261010-01/audit-summary.json.gz`: totals.cases=1536
-- `px3-bit-update-shared-word-20261010-01/audit-summary.json.gz`: totals.operations=6144
-- `px3-bit-update-shared-word-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.356948] busybox (69) used greatest stack depth: 13840 bytes left
-- `px3-bit-update-shared-word-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.762738] PX3_BITMEM_RESULT cases=1536 operations=6144 nonserial_cases=3 memory_mismatches=3 hidden_cases=0 failures=0
-- `px3-bit-update-shared-word-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.764657] busybox (74) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-bit-update-shared-word-20261010-01.001.csv](px3-bit-update-shared-word-20261010-01.001.csv), [px3-bit-update-shared-word-20261010-01.002.csv](px3-bit-update-shared-word-20261010-01.002.csv), [px3-bit-update-shared-word-20261010-01.003.csv](px3-bit-update-shared-word-20261010-01.003.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
