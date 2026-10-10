@@ -139,7 +139,7 @@ def refresh(batch_size, jobs):
         print("Refreshed", start + len(batch), "/", len(pending), flush=True)
 
 
-def cleanup():
+def cleanup(streamed_only=False):
     rows = records.read_inventory()
     published = git(["rev-parse", "origin/main"])
     changes = 0
@@ -149,6 +149,8 @@ def cleanup():
         if row["lane"] == "WK" or name.startswith(".wk") or not row["analysis"] or not row["extract"]:
             continue
         if row["raw_status"].startswith(("deleted", "missing")) or "further review" in row["raw_status"]:
+            continue
+        if streamed_only and "Logs were streamed in full" not in (ROOT / row["analysis"]).read_text():
             continue
         raw = ROOT / "results" / name
         if not name.endswith((".tar.gz", ".tar.xz")) or raw.is_symlink() or not raw.is_file():
@@ -198,10 +200,11 @@ if __name__ == "__main__":
     parser.add_argument("command", choices=["record", "refresh", "cleanup"])
     parser.add_argument("--batch-size", type=int, default=40)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--streamed-only", action="store_true")
     args = parser.parse_args()
     if args.command == "record":
         record(args.batch_size, args.jobs)
     elif args.command == "refresh":
         refresh(args.batch_size, args.jobs)
     else:
-        cleanup()
+        cleanup(streamed_only=args.streamed_only)
