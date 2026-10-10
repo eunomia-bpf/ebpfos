@@ -16,6 +16,8 @@ The distinct 2026-10-10 [invalid whole-variable fragment control](debug-fragment
 is recorded separately, with its host failure and corrected partial metadata.
 It supplies no pointer authority, stock admission or execution evidence.
 
+The same [October 6 callable-linkage audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-CALLABLE-LINKAGE.md) identified two residual losses without claiming a landed enclosing-pointer repair. Its source described anon_vma_chain and mount outer records, but strict nested-graph matching rejected incomplete child graphs; complete outer records with retained nested forward declarations matched. A mount view also shared the original vfsmount SSA value while carrying a debug expression offset of minus 32: ignoring that expression lost the actual enclosing view. Raw `results/v-container-6531-20261006.tar.gz`, with four explicitly retained diagnostic IR samples. Relaxing unrelated fields or assigning the outer record by name would invent layout/authority; preserving the actual expression and checking complete available outer fields is more precise at compiler-analysis effort. Neither diagnosis supplied enclosing allocation, lifetime or writes, nor changed measured counts. Include nonzero debug expressions and nested FWDs in source-description controls before interpreting a missing view as absent source evidence.
+
 ## Root cause
 
 The 2026-10-10 [type ABI regression repair](../../experiments/v-verifier/REGRESSIONS-20261010.md)
