@@ -1,0 +1,14 @@
+source,line,observation
+lk-import-results-20261005/plan-controls.log,1,"LK_CPP_PLAN_HOST_PASS typed bindings, refusals, SCC order, members, counted-native separation"
+lk-import-results-20261005/cut-baseline-observation.log,9,"AssertionError: ('before-cut', [0, 0, 0, 0, 0, 0, 0, 0], 8)"
+lk-import-results-20261005/current-only.log,1,LK_IMPORT_NONNULL_HOST_PASS replacement NULL checks preserved; calls retained; native/cut controls and BTF match; import boundary protected; stock KVM unmeasured; caches unchanged
+lk-import-results-20261005/nonnull-only.log,9,"AssertionError: ('after-strong', [0, 0, 0, 0, 0, 0, 0, 0], 8)"
+lk-import-results-20261005/before.log,9,"AssertionError: ('after-source', [0, 0, 0, 0, 0, 0, 0, 0], 8)"
+lk-import-results-20261005/collection.log,1,"LK_COLLECTION_HOST_PASS actual extern import BTF, absent refused imports and local members omitted, stale caller width/layout refused, represented-import dependency order, actual SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution"
+lk-import-results-20261005/effects.log,1,LK_IMPORT_EFFECTS_HOST_PASS source and actual U-cut member calls survive LLVM O2; typed component import preserved; KVM unmeasured
+lk-import-results-20261005/kvm.log,1,LK_COMPONENT_ADMISSION_DIAGNOSTIC_DONE /workspaces/repository/results/lk-import-results-20261005/kvm
+lk-import-results-20261005/returned.log,1,LK_IMPORT_RETURNED_HOST_PASS 18 native/cut replacement and native-only comparisons
+lk-import-results-20261005/returned.log,2,LK_IMPORT_RETURNED_HOST_PASS native/cut component replacement results corrected; provider calls retained; native-only result unchanged; caches unchanged; KVM unmeasured
+lk-import-results-20261005/import-retry-refusal.log,8,RuntimeError: COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/import-results/control/middle-static.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/import-results/control/static.bc
+lk-import-results-20261005/import-retry-refusal.log,9,"caller-context retry requires a global member, not an entry or import: imported"
+lk-import-results-20261005/control.log,1,LK_IMPORT_NONNULL_HOST_PASS replacement NULL checks preserved; calls retained; native/cut controls and BTF match; import boundary protected; stock KVM unmeasured; caches unchanged

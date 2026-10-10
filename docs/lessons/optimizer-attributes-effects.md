@@ -47,3 +47,5 @@ Distinguish an observed parameter write from absence of all effects. Inspect whe
 ## Related lessons
 
 [shared state extraction](shared-state-extraction.md), [source less admissions](source-less-admissions.md), [bpf call abi](bpf-call-abi.md).
+
+The [import-result archive review](../history/data/lk-import-results-20261005.tar.gz.md) resolves the [expected-return inputs](../history/data/lk-import-results-20261005.tar.gz.expected-returns.csv) from the historical fixture writers. They are distinct from [observed host comparisons](../history/data/lk-import-results-20261005.tar.gz.host-differentials.csv): retaining every provider call did not retain its caller's NULL check, and dropping only `nonnull` still failed with inferred alignment/dereferenceability. The [stock observations](../history/data/lk-import-results-20261005.tar.gz.stock-observations.csv) retain both pointer-return global rejections and zero executed comparisons. A host semantic repair, unchanged BTF and a successful diagnostic guest exit establish no admitted or executed replacement.

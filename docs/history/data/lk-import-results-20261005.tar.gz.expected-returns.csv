@@ -1,0 +1,5 @@
+source,line,program,expected_decimal_return,meaning,writer
+lk-import-results-20261005/returned/test-returns.tsv,1,root,0,fixture input; no stock return observed because load rejected,35d59ef2c:tools/componentizer/component_link/test-import-returned.py
+lk-import-results-20261005/kvm/test-returns.tsv,1,root,1,fixture input; no stock return observed because load rejected,35d59ef2c:tools/componentizer/component_link/test-import-nonnull.py
+lk-import-results-20261005/current-only/test-returns.tsv,1,root,1,fixture input; no stock return observed because load rejected,35d59ef2c:tools/componentizer/component_link/test-import-nonnull.py
+lk-import-results-20261005/control/test-returns.tsv,1,root,1,fixture input; no stock return observed because load rejected,35d59ef2c:tools/componentizer/component_link/test-import-nonnull.py
