@@ -228,10 +228,10 @@ def status(result, run):
 
 **{admission_label} {result['admitted']:,}/{n:,} ({100*result['admitted']/n:.2f}%);
 closure-complete {result['closure_complete']:,}/{n:,} ({100*result['closure_complete']/n:.2f}%)
-over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
+over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
 {state_limitation}
 
-| Metric | Current full batch |
+| Metric | Last completed batch (`212020`) |
 | --- | ---: |
 | Original IR functions measured / compiled | {result['measured']:,} / {result['compiled']:,} |
 | {metric_label} / closure-complete | {result['admitted']} / {result['closure_complete']} |
@@ -240,7 +240,8 @@ over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 
 Compiler: `{result.get('llvm_identity', 'see raw identity')}`. {guest_description}
 Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
-[WK report](../wk-whole-kernel/STATUS.md).
+[WK report](../wk-whole-kernel/STATUS.md) carries active compilation-only results;
+they do not replace these completed stock verdicts.
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
 closure-complete {image['closure_complete']:,}/{image['total']:,} ({100*image['closure_complete']/image['total']:.2f}%),
 including auxiliaries. {image['measured']:,} image names measured; other bodies
@@ -259,7 +260,7 @@ source equivalence remains untested.
 
 ## Core and closure join
 
-[CORE.md](CORE.md) tracks current dependencies; this batch uses {c['total']:,} core functions.
+[CORE.md](CORE.md) tracks this completed graph's dependencies; this batch uses {c['total']:,} core functions.
 Coverage conjoins all reachable source and auxiliary bodies through cycles;
 missing bodies and open targets block callers.
 WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.

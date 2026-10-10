@@ -1,6 +1,6 @@
 # Common core — 2026-10-10
 
-**WK's current preparation graph has a minimal lock-dependent set of 2,052
+**WK's last completed (`212020`) preparation graph has a minimal lock-dependent set of 2,052
 nodes: 1,929 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
@@ -47,4 +47,4 @@ Graph ranking does not establish admission or source equivalence.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |
-| Current WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |
+| Completed WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |

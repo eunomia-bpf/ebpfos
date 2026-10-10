@@ -2,10 +2,10 @@
 
 **Stock own-body admitted 2,829/20,965 (13.49%);
 closure-complete 2,602/20,965 (12.41%)
-over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
+over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
 
 
-| Metric | Current full batch |
+| Metric | Last completed batch (`212020`) |
 | --- | ---: |
 | Original IR functions measured / compiled | 20,965 / 13,893 |
 | Own-body admitted / closure-complete | 2829 / 2602 |
@@ -15,7 +15,8 @@ over the batch's recorded graph.** All-eBPF boot/BusyBox untested.
 Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
 Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
 Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
-[WK report](../wk-whole-kernel/STATUS.md).
+[WK report](../wk-whole-kernel/STATUS.md) carries active compilation-only results;
+they do not replace these completed stock verdicts.
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
 closure-complete 2,610/21,462 (12.16%),
 including auxiliaries. 20,994 image names measured; other bodies
@@ -41,7 +42,7 @@ source equivalence remains untested.
 
 ## Core and closure join
 
-[CORE.md](CORE.md) tracks current dependencies; this batch uses 1,929 core functions.
+[CORE.md](CORE.md) tracks this completed graph's dependencies; this batch uses 1,929 core functions.
 Coverage conjoins all reachable source and auxiliary bodies through cycles;
 missing bodies and open targets block callers.
 WK/M2 closure count agreement: True. Historical fixtures add no coverage.
