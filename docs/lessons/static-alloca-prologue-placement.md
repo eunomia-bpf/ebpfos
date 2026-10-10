@@ -21,4 +21,3 @@ The C++ ABI clone preserves original static entry storage and leaves conditional
 ## Notice it early
 
 Inspect the first block after ABI cloning and again after inlining. Pair original-entry fixed allocations with conditional and variable-size negative controls, then retain the next real loader/verifier result. [Dated V status and ABI evidence](https://github.com/eunomia-bpf/ebpfos/blob/40e7c774/experiments/v-verifier/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/40e7c774).
-

@@ -93,7 +93,9 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
 - [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
 - [Recursive type comparison revisited the same graph pairs](lessons/btf-graph-comparison-complexity.md) — Shared visited pairs repaired an abandoned exponential traversal.
+- [LLVM and BTF described the same flexible array differently](lessons/btf-flexible-array-representation.md) — Normalize equivalent zero-storage encodings without inferring tail bounds.
 - [A recovered function prototype disagreed with its parameter nodes](lessons/recovered-parameter-node-consistency.md) — Signature repair also needed retained argument variables and debug uses updated.
+- [Recovering a declaration type used the wrong LLVM metadata storage](lessons/declaration-debug-node-storage.md) — Declaration reconstruction must respect uniqued versus distinct metadata.
 - [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
@@ -295,6 +297,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Rollback preserved state but lost a suppressed work invocation](lessons/px1-rollback-pending-work.md) — Enabling the drained old item did not recreate its rejected tail enqueue.
 - [A work enqueue result did not account for source requests](lessons/px1-work-enqueue-not-request.md) — False scheduling returns covered both pending and disabled work while distinct requests still needed retention.
 - [Equal BTF layouts did not establish a native call convention](lessons/btf-layout-versus-call-alignment.md) — Over-alignment changed register, hidden-return and stack placement without changing printed BTF layout.
+- [Discarded bitfield widths made a valid aggregate appear overlapping](lessons/btf-bitfield-spans-versus-storage-width.md) — Member occupancy and integer storage are different ABI facts.
 - [Retained requests were stranded by a stale reopening check](lessons/px1-work-reopen-empty-check.md) — Preserving a request FIFO did not resume work whose scheduling decision used an obsolete empty check.
 - [Re-adding a wake entry did not wake its already sleeping task](lessons/px1-wait-rebind-wakeup-gap.md) — A readiness condition survived replacement while its absent notification entry lost the wakeup.
 - [Inherited execution did not make the child the policy owner](lessons/cgroup-registration-owner-order.md) — Exact-parent registration needed the attached program and registry to share an owner.

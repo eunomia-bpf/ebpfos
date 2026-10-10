@@ -21,4 +21,3 @@ The empty launches remain diagnostics; only actual complete loads enter the meas
 ## Notice it early
 
 Compare the expected object list with files inside the guest before boot. Report absent inputs separately from stock rejections, and require an actual program FD for an admission. [Complete incomplete-graph record](https://github.com/eunomia-bpf/ebpfos/blob/d7925cea/experiments/v-verifier/BTF-INCOMPLETE-GRAPHS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/d7925cea).
-

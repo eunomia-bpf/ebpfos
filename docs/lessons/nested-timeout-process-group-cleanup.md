@@ -21,4 +21,3 @@ The historical harness cleaned only its own completed guest. [AGENTS.md shared-w
 ## Notice it early
 
 Inspect child PIDs and process groups when a timeout wrapper is used. Confirm the owned QEMU exited after completed evidence is collected; preserve partial case output if termination happens earlier. [Complete parameter-graph report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/BTF-PARAMETER-GRAPHS.md).
-
