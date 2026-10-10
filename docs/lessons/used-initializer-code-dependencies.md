@@ -1,0 +1,78 @@
+# A call-only graph missed function values in used data
+
+A source body can need a compiled function through a referenced initializer,
+alias or instruction operand even when it never directly calls that function.
+A call-only unit inventory can consequently report an unavailable import for a
+callback that the image already compiled, and misdescribe its closure.
+
+## What happened
+
+On 2026-10-10 [84135ee8a](https://github.com/eunomia-bpf/ebpfos/commit/84135ee8a7722adab7e2e531281de163876fd6db)
+published the shared C++ collector and [SC report with CSV](../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md).
+WK `132432` had reported missing callback imports in RCU, ftrace and firmware
+paths. A host query over 34 selected roots recovered the reported import in
+31 roots, adding 222 edges and removing none. The 24 distinct added functions
+include `rcu_sr_normal_gp_cleanup_work`, `ftrace_stub` and
+`acpi_fwnode_device_is_available`. Three remaining firmware roots reach the
+import through callees and require the existing transitive closure walk.
+Indirect-call and assembly counts remain unchanged. Raw:
+`results/sc-code-dependencies-20261010.tar.gz`.
+
+C++ controls pass for initializer cycles, aliases, function values,
+declarations and exclusion of unused retention/debug references. They query
+both cycle entries after caching the first entry. Existing extraction controls
+also pass; initial build commands missing `bpf/btf.h` remain in the archive.
+This is host dependency accounting, with no new image compilation round,
+KVM load, executed callback or per-rule admission gain. Neither the RCU nor
+ACPI provider has a checked own-body verdict in that saved run.
+[Producer scope](../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md),
+[saved preparation assessment](../history/data/sc-code-dependencies-20261010.md).
+
+## Root cause
+
+The inventory followed calls without following function values in the data
+actually used by a body. A second potential trap appears in cyclic initializer
+walks: caching a recursive prefix can omit targets when another cycle entry
+is queried. The [collector](../../tools/componentizer/component_link/code_dependencies.h)
+caches only completed walks; the [cycle control](../../tools/componentizer/whole_kernel/test_code_dependencies.cpp)
+checks repeated entries. This describes an observed missing-edge repair and
+a source-backed preventive control, not a newly observed executed cycle bug.
+
+## Options and trade-offs
+
+Following calls alone is cheap but omits actual Linux code dependencies.
+Including every module function, retention list and debug reference avoids
+some omissions but expands units with unrelated bodies and obscures the
+source denominator. Following instruction constants and referenced
+initializers preserves actual function values, with traversal, cycle handling
+and completed-cache effort. Sharing that collector between inventory and
+splitter prevents two dependency definitions. Function bodies are still
+visited by the transitive closure walk; merely recording a value does not
+close a mutable callback set or supply pointer authority. Every required
+body must compile and pass the stock verifier with its actual prototype and
+dependencies. Traversal reuse can save compiler work; no runtime or full-batch
+speed was measured. These are design trade-offs inferred from the implementation
+and controls, consistent with P3/P4/P9's real source closure and cached work.
+
+## Decision and rule location
+
+The shared [C++ collector](../../tools/componentizer/component_link/code_dependencies.h)
+feeds the [whole-image inventory and source splitter](../../tools/componentizer/whole_kernel/README.md).
+[Design Compilation and Measurement](../design.md) require actual dependencies
+and closure-complete stock admission. The source fix changes graph accounting;
+the next WK run owns any resulting compilation/admission delta.
+
+## Notice it early
+
+For an unavailable import whose symbol already exists, inspect the body-used
+data and constant operands before assuming a missing compiler body. Compare
+inventory and splitter edges; query every entry of a cyclic initializer after
+the first cached query. Keep unused module/debug references excluded and
+missing transitive callees explicit. [Named deltas and controls](../../experiments/sc-static-calls/code-dependencies-20261010.csv).
+
+## Related lessons
+
+[Resolved names and incomplete target graphs](barrier-dependency-closure.md),
+[static-call bindings](static-call-bindings.md),
+[indirect callx](indirect-callx.md),
+[separate extractions and shared state](separate-extractions-duplicate-state.md).

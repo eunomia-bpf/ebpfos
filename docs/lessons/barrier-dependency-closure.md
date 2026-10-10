@@ -33,23 +33,5 @@ Recompute the complete transitive graph after resolving a node. Record reclassif
 
 ## Related lessons
 
-[static call bindings](static-call-bindings.md), [indirect callx](indirect-callx.md), [failure cause clustering](failure-cause-clustering.md).
-
-## Function values in used initializers also need compiled dependencies
-
-On 2026-10-10, WK `132432` reported unavailable imports of already compiled
-callback symbols in RCU, ftrace and firmware paths. The batch graph followed
-calls but missed code references in the data those bodies used. A scoped C++
-comparison recovers the reported reference in 31/34 roots, adds 222 edges and
-removes none; indirect and assembly counts stay identical. Three remaining
-firmware roots need the existing transitive callee walk. [Report and CSV](../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md);
-raw `results/sc-code-dependencies-20261010.tar.gz`.
-
-The shared [collector](../../tools/componentizer/component_link/code_dependencies.h)
-follows actual instruction constants and referenced initializers. Its cycle
-control checks both entries after caching the first one: memoizing an unfinished
-recursive walk would lose a function reference on the second entry. Unused
-retention lists and debug metadata are excluded. Recording an initializer
-dependency does not close a mutable field, supply an unavailable body, or prove
-its stock admission. Existing extractor controls pass; WK acceptance and KVM
-differential execution remain pending.
+[static call bindings](static-call-bindings.md), [indirect callx](indirect-callx.md), [failure cause clustering](failure-cause-clustering.md),
+[function values in used initializers](used-initializer-code-dependencies.md).
