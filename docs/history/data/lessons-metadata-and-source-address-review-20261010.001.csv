@@ -1,0 +1,448 @@
+member,line_in_preview,record,key,value
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,.length,17
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].path,docs/history/data/lessons-cpu-and-write-permission-review-20261010.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].paragraphs_total,16
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs.length,16
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[0],# lessons-cpu-and-write-permission-review-20261010
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[1],Recorded 2026-10-10 from `results/lessons-cpu-and-write-permission-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[2],"This is an LS source/history review artifact. The CSV preserves the retained inventory, source identities and review observations. It is review evidence, with no new compiler, verifier or KVM execution claim; later changes lie outside the captured source snapshot."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[3],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is lessons cpu and write permission review 20261010. The commands, tables and diagnostics below define the recoverable scope."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[4],No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[5],"Observed results (source statements, including failed attempts):"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[6],"- `lessons-cpu-and-write-permission-review-20261010/delta-commit-bodies.txt.gz`: proto: measure compare-exchange write faults on mismatch
+- `lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz`: [0].paragraphs_total=15
+- `lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz`: [1].paragraphs_total=15
+- `lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz`: [2].paragraphs_total=16
+- `lessons-cpu-and-write-permission-review-20261010/changed-data-unique-paragraphs.json.gz`: [18].paragraphs_total=19
+- `lessons-cpu-and-write-permission-review-20261010/delta-commit-bodies.txt.gz`: docs: checkpoint countdown contracts and stage verdict origins"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[7],"The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[8],"Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[9],"Inspection listed 3 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[10],Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[11],"Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[12],Key-data format revision: 2.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[13],Reader inspection version: 9.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[14],Table format revision: 2.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[0].unique_paragraphs[15],"CSV extracts: [lessons-cpu-and-write-permission-review-20261010.001.csv](lessons-cpu-and-write-permission-review-20261010.001.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].path,docs/history/data/p-cmp-kop-20261009.tar.gz.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].paragraphs_total,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[0],# Scalar locked compare/exchange — 2026-10-09
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[1],Saved host run: `results/p-cmp-kop-20261009.tar.gz`. This review ran no compiler or guest.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[2],"| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Bind unproved-alignment scalar LOCK CMPXCHG32/64 to opcode descriptors; derive ZF from the observed old word and preserve typed pointer exchanges | WK admission unmeasured. Saved assembly comparison removes sites from 21 functions, six core; no functions re-enter. | 55 host controls pass. [Separate saved KVM comparison](p-cmp-kop-kvm-20261009.tar.gz.md): 1,024 native/eBPF pairs, zero differences; canonical stock admission; misaligned words rejected. |"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[3],"The [CSV pages](INDEX.md) retain baseline/candidate assembly and core deltas, source observations, commands and diagnostic coordinates. CMPXCHG32 sites change from 81 to 9 and CMPXCHG64 from 575 to 32. Core functions leaving assembly are `__file_ref_put`, `_raw_spin_lock`, `data_push_tail`, `desc_make_final`, `nbcon_emit_next_record` and `put_ucounts`; these are diagnostic removals, not newly admitted functions."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[4],"The baseline host control fails because `cmpxchgl` remains in the output; its assertion and original IR observation remain in CSV. Final host success does not establish arbitrary alignment, concurrent atomicity, interruption behavior, whole-kernel closure or BusyBox boot. Identities are only those saved in the extracts; missing invocation or outcome evidence stays missing."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[5],"All indexed CSV pages are unchanged. The prior reader correction remains in Git history. Repeated log observations retain counts and first/last coordinates rather than repetition ordering. No canonical IR/BTF/images or objects were copied.
+## Retention"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[1].unique_paragraphs[6],"Raw removed after this analysis and its CSV were pushed (commit `cf35c5c3`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].path,docs/history/data/p-port-busybox-20261002.tar.gz.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].paragraphs_total,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[0],# Matching-image BusyBox port-I/O diagnostic
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[1],"This record analyzes `results/p-port-busybox-20261002.tar.gz`, including its earlier unresolved-call attempt and later paired control. The [original experiment analysis](../../../experiments/p-planner/io-port/STATUS.md) identifies the BusyBox KVM trace, matching Linux image and selected IR functions. The [inventory](INDEX.md) records storage and raw availability."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[2],"Clang/LLVM 18.1.3 compiled the selected functions with and without the exact 8-bit port-I/O forms. The retained control and `port-btf-paired` input records name the same IR/image, saved compiler revision, options and operation-ID digest. The archived runner substitutes its saved P-pass and splitter snapshots. This is a historical selected cohort, not today's whole-image batch. The guest identifies Linux `7.1.8+` built with Clang/LLD 18.1.3; the original report records image SHA-256 `9ca0983c1b0fda29c4252b4d64e6e145103fe359f84e12026ff20e687251364a`."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[3],"The [per-function CSV](p-port-busybox-20261002.tar.gz.outcomes.csv) preserves both complete coverage tables' code-generation, load and verifier outcomes. Only `io_serial_in` and `io_serial_out` change: unmapped-operation compilation failures become emitted BPF objects, followed by invalid-access rejections. The admitted function sets agree. No port call executes. The [diagnostic CSV](p-port-busybox-20261002.tar.gz.diagnostics.csv) retains distributions, input facts, the earlier unresolved-external-BTF comparison and later guest failures. In the later guest, libbpf resolves both port call declarations, then the synthetic entry passes scalar zero as the device pointer and the first device-field access rejects. Resolving a call does not establish the caller's pointer contract."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[4],"The formerly unnamed `effect-ids.tsv` contains operation name and decimal BTF function ID. Both pairs agree with the guest's resolved `bpf_ebpfos_effect_<operation>` records. The [historical BTF lookup utility](https://github.com/eunomia-bpf/ebpfos/blob/1c8a2f4e4/tools/componentizer/plan/koperation_btf_id.c) prints a BTF_KIND_FUNC lookup ID, and the [historical compiler change](https://github.com/eunomia-bpf/ebpfos/blob/1c8a2f4e4/tools/componentizer/plan/x86_ir_pass.cpp) creates the declarations' `.ksyms` section and debug function types before BTF emission. The supplemental extract names these input cells; the earlier positional extracts and header audit remain intact."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[5],"The conclusion still holds for the recorded source/tool/image: emitting and resolving the port calls clears an earlier compiler/linking obstacle without admitting the serial bodies. This era's native effect helpers, synthetic entries and arena route are retired by the [current design](../../design.md). Its configured image is not presented as today's stock admission image, and these outputs establish neither current compiler progress nor a compiled kernel boot. This data review streamed selected tables and logs, copied no IR/BTF/image/object and ran no compiler or guest."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[2].unique_paragraphs[6],"Earlier extracts: [part 1](p-port-busybox-20261002.tar.gz.001.csv), [part 2](p-port-busybox-20261002.tar.gz.002.csv), [header audit](p-port-busybox-20261002.tar.gz.header-audit.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].path,docs/history/data/p-xadd32-kop-20261009.tar.gz.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].paragraphs_total,6
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs.length,6
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[0],# XADD32 descriptor host comparison — 2026-10-09
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[1],Saved run: `results/p-xadd32-kop-20261009.tar.gz`. This review reads the historical compiler comparison and host controls; no compiler or guest was run.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[2],"| Rule / attempt | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Bind unproved-alignment LOCK XADD32 to the existing atomic32 fetch-add recipe; preserve source operands, old word and clobbers | Unmeasured by this host replay. 172 functions leave assembly, eleven core, including `_raw_read_lock`, `rwsem_mark_wake`, `wake_up_q`; none re-enter | Final host controls pass; matched opcode observations fall from 410 XADD32 sites to 58. |
+| Baseline descriptor refusal control | Not admitted | Expected lowering is absent: `xaddl` remains and the host assertion fails. Failure evidence is preserved. |"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[3],"[Saved CSV pages](INDEX.md) show baseline/candidate observations, per-function frontier changes, controls, failures and saved inputs. All adjacent pages remain linked in this run’s index entry; their observations are unchanged by condensation. Invocations and tool/image identities are only those saved in the extract; missing evidence remains missing. Artifact/ELF classifications describe inputs/builds, not admission."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[4],"The separate [XADD32 guest analysis and CSV](p-xadd32-kop-kvm-20261009.tar.gz.md) retain bounded native/eBPF comparisons, canonical stock-load verdicts and both deliberately misaligned word rejections. Host success does not establish execution or attribution of today’s WK gains. Whole-kernel boot, interruption/concurrency behavior and universal equivalence remain unproved. Streamed repetitions retain counts and first/last source coordinates, without repetition ordering. Earlier reader revisions remain in Git history. No canonical images, IR/BTF or objects were copied.
+## Retention"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[3].unique_paragraphs[5],"Raw removed after this analysis and its CSV were pushed (commit `61a84b35`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].path,docs/history/data/p-xchg-kop-20261009.tar.gz.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].paragraphs_total,6
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs.length,6
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[0],# Scalar memory exchange — 2026-10-09
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[1],Saved host run: `results/p-xchg-kop-20261009.tar.gz`. This review ran no compiler or guest.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[2],"| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Bind unproved-alignment scalar XCHG32/64 to exchange descriptors, preserving implicit LOCK, old words, source clobbers and typed pointer exchanges | WK admission unmeasured. Seven functions leave the saved assembly frontier, three core; none re-enter. | 56 host controls pass. [Separate saved KVM comparison](p-xchg-kop-kvm-20261009.tar.gz.md): 1,024 native/eBPF pairs, zero differences; canonical stock admission; misaligned words rejected. |"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[3],"[CSV pages](INDEX.md) preserve baseline/candidate source and assembly observations, full named deltas, commands and failed-control diagnostics. XCHG32 sites change from 51 to 1 and XCHG64 from 39 to 26. The core functions leaving assembly are `kswapd_clear_hopeless`, `ptep_clear_flush` and `shrink_slab`. These diagnostic removals are not newly admitted functions."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[4],"The baseline control fails because `xchgl` remains in its output; that assertion and original IR observation remain in CSV. Host success does not establish arbitrary alignment, concurrent atomicity, interrupt behavior, whole-kernel closure or BusyBox boot. Saved identities and missing invocation/outcome evidence keep their original scope."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[4].unique_paragraphs[5],"All indexed extract pages are unchanged; prior reader corrections remain in Git history. Repeated observations retain counts and first/last coordinates rather than repetition ordering. No canonical IR/BTF/images or objects were copied.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].path,docs/history/data/p-xchg-kop-kvm-20261009.tar.gz.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].paragraphs_total,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs.length,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[0],# Scalar memory exchange: saved KVM comparison
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[1],"Saved run: `results/p-xchg-kop-kvm-20261009.tar.gz`, using canonical stock BTF/image paths recorded in the [CSV](p-xchg-kop-kvm-20261009.tar.gz.001.csv). This review ran no compiler or guest."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[2],"| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Scalar XCHG32/64 exchange descriptor | Original family control loads on stock and canonical guests; no WK function gain measured | 1,024 separate native/eBPF cases, zero differences. Implicitly locked and explicit-LOCK forms retain old values, intermediate/final words and unchanged neighbors. |
+| Descriptor alignment refusal | No admission | Deliberately misaligned 32/64-bit words reject loading `write_closure_driver` with `-EACCES`; refusal is not successful execution. |
+| Optimized register-derived address | Family control only | Saved late-memory observation is enabled; following-alignment inference is disabled. The bounded comparison supplies no concurrency stress proof. |"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[3],"The CSV retains summary fields, guest observations, commands, actual admission diagnostics and original source coordinates. The [host record](p-xchg-kop-20261009.tar.gz.md) separately retains the baseline failure and compiler controls. Source clobbers and pointer exchanges remain distinct from this scalar descriptor control; no arbitrary alignment, ownership, interleaving, whole-kernel closure or BusyBox boot is proved. Missing identities or outcomes are not inferred from success flags."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[5].unique_paragraphs[4],"CSV observations are unchanged. Prior reader revisions remain in Git history. Repeated logs retain counts and first/last coordinates rather than repetition ordering; no canonical IR/BTF/images were copied.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].path,docs/history/data/proto-bpf-loop-paired-command-pointer-20261010.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].paragraphs_total,16
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[0],# proto-bpf-loop-paired-command-pointer-20261010
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[1],Recorded 2026-10-10 from `results/proto-bpf-loop-paired-command-pointer-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[2],This command-pointer fixture snapshot preserves the selected source/input and build observations. No completed guest-result document was present at inspection; later outcome review remains required before retirement.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[3],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop paired command pointer 20261010. The commands, tables and diagnostics below define the recoverable scope."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[4],"- `proto-bpf-loop-paired-command-pointer-20261010/parameters.json.gz`: count_widths[0]=64
+- `proto-bpf-loop-paired-command-pointer-20261010/parameters.json.gz`: count_widths[1]=64
+- `proto-bpf-loop-paired-command-pointer-20261010/parameters.json.gz`: count_widths[2]=64
+- `proto-bpf-loop-paired-command-pointer-20261010/parameters.json.gz`: count_widths[5]=64
+- `proto-bpf-loop-paired-command-pointer-20261010/parameters.json.gz`: counts[0]=0
+- `proto-bpf-loop-paired-command-pointer-20261010/parameters.json.gz`: counts[1]=112"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[5],"Inspection listed 103 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[6].unique_paragraphs[6],"CSV extracts: [proto-bpf-loop-paired-command-pointer-20261010.001.csv](proto-bpf-loop-paired-command-pointer-20261010.001.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].path,docs/history/data/proto-bpf-loop-paired-ordinal-width-20261010-2.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].paragraphs_total,16
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[0],# proto-bpf-loop-paired-ordinal-width-20261010-2
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[1],Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010-2`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[2],"This circular-traversal KVM fixture compares command-ordinal widths in a two-visit countdown loop. The CSV preserves the captured parameters, load verdicts, verifier work, code/stack facts and bounded native/BPF observations. Each run remains a separate attempt. Its results concern these fixture inputs and compiled source forms; they give no Linux work bound, whole-image gain or general correctness proof. This lane only reads saved outputs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[3],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop paired ordinal width 20261010 2. The commands, tables and diagnostics below define the recoverable scope."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[4],"- `proto-bpf-loop-paired-ordinal-width-20261010-2/parameters.json.gz`: count_widths[0]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010-2/parameters.json.gz`: count_widths[1]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010-2/parameters.json.gz`: count_widths[2]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010-2/results.json.gz`: verification.w31_guard_inline.statistics[0].total_states=17185
+- `proto-bpf-loop-paired-ordinal-width-20261010-2/results.json.gz`: verification.w32_guard_inline.statistics[0].total_states=20675
+- `proto-bpf-loop-paired-ordinal-width-20261010-2/results.json.gz`: verification.w33_guard_inline.statistics[0].total_states=20675"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[5],"Inspection listed 211 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[7].unique_paragraphs[6],"CSV extracts: [proto-bpf-loop-paired-ordinal-width-20261010-2.001.csv](proto-bpf-loop-paired-ordinal-width-20261010-2.001.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].path,docs/history/data/proto-bpf-loop-paired-ordinal-width-20261010.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].paragraphs_total,16
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[0],# proto-bpf-loop-paired-ordinal-width-20261010
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[1],Recorded 2026-10-10 from `results/proto-bpf-loop-paired-ordinal-width-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[2],This command-ordinal-width run was captured during fixture preparation. Its CSV preserves the available input/build observations; no completed guest result was captured. The growing raw remains held for review of subsequent verdicts and execution output before retirement.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[3],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop paired ordinal width 20261010. The commands, tables and diagnostics below define the recoverable scope."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[4],"- `proto-bpf-loop-paired-ordinal-width-20261010/parameters.json.gz`: count_widths[0]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010/parameters.json.gz`: count_widths[1]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010/parameters.json.gz`: count_widths[2]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010/parameters.json.gz`: count_widths[5]=64
+- `proto-bpf-loop-paired-ordinal-width-20261010/parameters.json.gz`: counts[0]=0
+- `proto-bpf-loop-paired-ordinal-width-20261010/parameters.json.gz`: counts[1]=112"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[5],"Inspection listed 78 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[8].unique_paragraphs[6],"CSV extracts: [proto-bpf-loop-paired-ordinal-width-20261010.001.csv](proto-bpf-loop-paired-ordinal-width-20261010.001.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].path,docs/history/data/proto-bpf-loop-paired-unmasked-ordinal-20261010.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].paragraphs_total,15
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs.length,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[0],# proto-bpf-loop-paired-unmasked-ordinal-20261010
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[1],Recorded 2026-10-10 from `results/proto-bpf-loop-paired-unmasked-ordinal-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[2],"This completed stock KVM fixture compares advancing volatile command pointers with unmasked unsigned-long command ordinals in odd-first, paired-countdown circular traversals at bounds 31/32/33. The captured results report admission for every variant and matching bounded native/BPF/oracle batches. The CSV preserves load verdicts, verifier work, compiled-code facts and input scope separately. These branch-based fixture results establish neither a general Linux traversal bound nor WK admission gain; source spelling alone does not explain the measured proof work. This lane reads saved output only."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[3],"- `proto-bpf-loop-paired-unmasked-ordinal-20261010/parameters.json.gz`: count_widths[0]=64
+- `proto-bpf-loop-paired-unmasked-ordinal-20261010/parameters.json.gz`: count_widths[1]=64
+- `proto-bpf-loop-paired-unmasked-ordinal-20261010/parameters.json.gz`: count_widths[2]=64
+- `proto-bpf-loop-paired-unmasked-ordinal-20261010/results.json.gz`: verification.u31_guard_inline.statistics[0].total_states=17461
+- `proto-bpf-loop-paired-unmasked-ordinal-20261010/results.json.gz`: verification.u32_guard_inline.statistics[0].total_states=20124
+- `proto-bpf-loop-paired-unmasked-ordinal-20261010/results.json.gz`: verification.u33_guard_inline.statistics[0].total_states=20124"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[9].unique_paragraphs[4],"CSV extracts: [proto-bpf-loop-paired-unmasked-ordinal-20261010.001.csv](proto-bpf-loop-paired-unmasked-ordinal-20261010.001.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].path,docs/history/data/px3-interrupt-smap-access-flag-20261010-01.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].paragraphs_total,6
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs.length,6
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[0],# SMAP access flag at native interrupt entry
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[1],"This record analyzes `results/px3-interrupt-smap-access-flag-20261010-01/`. The [experiment analysis](../../../experiments/proto/interrupt-smap-access-flag/README.md) documents the native module, commands, guest and controls. Storage and retention are recorded in the [inventory](INDEX.md)."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[2],"A worker pinned to CPU 1 in a KVM guest arms a pinned hard timer, then leaves the x86 AC bit clear or sets it in a bounded assembly window. CR4.SMAP is enabled. The callback reads its live flags and the saved interrupt frame, checks a checksum of ordinary kernel words, and records its execution context. Assembly closes the access window before worker C resumes and restores the original IRQ and preemption state. The guest uses Linux `7.1.8-00269-gb809cfaaf37b-dirty`, GCC 13.3.0 and GNU ld 2.42; the captured guest exit is zero."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[3],"The [measurement CSV](../../../experiments/proto/interrupt-smap-access-flag/measurements.csv) preserves setup, per-interrupt flags, context checks, checksums, wait timings, the aggregate verdict, CPU/exit facts and a clock-watchdog notice. Both caller modes complete their checks without recorded context errors or timeouts. In the set mode, the saved frame retains AC set while the callback's live AC is clear before and after its body; interrupt return restores the caller's set flag. The clear mode stays clear. The [artifact extract](px3-interrupt-smap-access-flag-20261010-01.001.csv) also preserves the captured commands and guest diagnostics. These are saved results; this data lane did not rerun the guest."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[4],"The conclusion still applies to the recorded native image: the callback's active access state and the caller's saved return state have different roles. The [existing lesson](../../lessons/smap-access-window-versus-interrupt-frame.md) explains the compiler consequence. Source inspection identifies Linux entry normalization but the fixture does not trace the exact instruction that first changes AC. Kernel-only checksum reads do not establish user-page access permission or pointer validity. No syscall entry, NMI nesting, compiler lowering, BPF admission or compiled component was exercised. Wait timings include the timer and guest scheduling, so they are not isolated instruction or interrupt costs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[10].unique_paragraphs[5],"Raw remains retained because this run is younger than a day. The earlier data-record snapshot mislabeled this completed native test as command-ordinal preparation; this analysis corrects that scope using the captured guest records and the subsequently published experiment analysis.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].path,docs/history/data/px3-sti-interrupt-delay-20261010-01.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].paragraphs_total,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs.length,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[0],# Native pending-interrupt recognition after STI
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[1],"This record analyzes `results/px3-sti-interrupt-delay-20261010-01/`. The [CSV](px3-sti-interrupt-delay-20261010-01.001.csv) preserves the saved commands, guest identity, pending-timer setup, per-case marker/context observations, aggregate result and guest exit. Storage and raw availability are in the [inventory](INDEX.md). This data review ran no guest."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[2],"A native module in a KVM guest prepares a pending local timer interrupt, then compares short assembly windows: STI followed immediately by CLI, STI followed by a marker store and CLI, POPF restoring enabled IF followed by the store and CLI, and repeated STI followed by that store and CLI. The retained module disassembly contains those instruction forms. A separate labelled fallback window joins a delayed callback before observation storage is reused. Linux is `7.1.8-00269-gb809cfaaf37b-dirty` #63, built with GCC 13.3.0 and GNU ld 2.42."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[3],"In the captured cases, immediate STI/CLI leaves the callback for the fallback window. STI/store/CLI delivers after the marker store. POPF and repeated-STI windows deliver before that store. Saved frames have enabled IF while callbacks have disabled IF; task and callback CPU identities agree within each case. CPU identities vary across later cases, so this snapshot does not establish one fixed CPU for the entire run. Recorded context errors and timeouts are zero, the aggregate reports no failures and the guest exits zero. The CSV retains preparation and wait times as guest observations, not isolated instruction costs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[11].unique_paragraphs[4],"The result supports a distinction between the IF bit and recognition of a pending interrupt in these tested instruction sequences. It remains a native observation on the recorded image. No BPF compiler lowering, verifier admission, compiled entry, NMI or general interrupt-order proof was tested. Current experiment source may have changed after this capture; source intent cannot replace the recorded instruction forms, CPU observations or verdicts. Young raw remains retained.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].path,docs/history/data/sc-descriptor-write-effects-20261010.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].paragraphs_total,16
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[0],# sc-descriptor-write-effects-20261010
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[1],Recorded 2026-10-10 from `results/sc-descriptor-write-effects-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[2],"This snapshot prepares paired C++ assembly-effect queries for cpu_init, cpu_init_exception_handling, page_fault_oops, insn_get_seg_base, ktime_get_with_offset and setup_arch against the canonical IR/BTF read in place. The saved command explicitly excludes callback discovery, a full-image compiler batch and verifier execution. The CSV preserves requested inputs and available build/report facts. No completed query or guest outcome was present at inspection; subsequent output needs review before retirement. These source-effect prerequisites supply no immediate admission gain."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[3],"No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc descriptor write effects 20261010. The commands, tables and diagnostics below define the recoverable scope."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[4],"- `sc-descriptor-write-effects-20261010/probe-build-before-first.log`: /workspaces/repository/results/sc-descriptor-write-effects-20261010/baseline-pass.cpp:9:10: fatal error: '/workspaces/repository/tools/componentizer/static_calls/llvm/BinaryFormat/Dwarf.h' file not found
+- `sc-descriptor-write-effects-20261010/command.json`: reason=Memory-write attribution prerequisite for open bindings; original functions retain their own assembly barriers.
+- `sc-descriptor-write-effects-20261010/probe-build-before-first.log`: 1 error generated.
+- `sc-descriptor-write-effects-20261010/controls.log`: MC callback memory effects: scalar and bit-string footprints, per-CPU operands, changed/indexed refusals and existing controls pass
+- `sc-descriptor-write-effects-20261010/plugin-build.log`: In file included from /workspaces/repository/tools/componentizer/static_calls/pass.cpp:6:"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[5],"Inspection listed 17 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[12].unique_paragraphs[6],"CSV extracts: [sc-descriptor-write-effects-20261010.001.csv](sc-descriptor-write-effects-20261010.001.csv).
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].path,docs/history/data/sc-merge-flow-effects-20261009-archive-audit.json.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].paragraphs_total,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs.length,4
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[0],# Merged-flow effects: archive audit
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[1],Saved record: `results/sc-merge-flow-effects-20261009-archive-audit.json`. This is historical archive audit; this review ran no compiler or guest.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[2],"The [CSV extract](sc-merge-flow-effects-20261009-archive-audit.json.001.csv) preserves archive/member classifications, compiler-suite and refusal-control verdicts, and owned-file hashes. Every JSON scalar was checked against its published CSV before retirement. These observations describe the saved publication, not a fresh source check, current compiler/verifier identities, admission or execution."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[13].unique_paragraphs[3],"The [archive analysis](sc-merge-flow-effects-20261009.tar.gz.md) and its indexed CSV pages retain the host comparison, controls, unknowns and failures. No missing invocation or outcome is inferred from a commit, digest or success flag.
+## Retention"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].path,docs/history/data/sc-merge-flow-effects-20261009-commit.json.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].paragraphs_total,5
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs.length,4
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[0],# Merged-flow effects: publication metadata
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[1],Saved record: `results/sc-merge-flow-effects-20261009-commit.json`. This is historical publication metadata; this review ran no compiler or guest.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[2],"The [CSV extract](sc-merge-flow-effects-20261009-commit.json.001.csv) preserves source commit, archive identity and committed owned-file hashes. Every JSON scalar was checked against its published CSV before retirement. These observations describe the saved publication, not a fresh source check, current compiler/verifier identities, admission or execution."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[14].unique_paragraphs[3],"Raw removed after this analysis and its CSV were pushed (commit `cc5093d9`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].path,docs/history/data/v-integer-observations-20261010.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].paragraphs_total,14
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs.length,7
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[0],# v-integer-observations-20261010
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[1],Recorded 2026-10-10 from `results/v-integer-observations-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[2],This growing run currently captures baseline address/numeric-observation headers and baseline/candidate build commands. The adjacent CSV records preparation and stored input facts; no stock-verifier or KVM execution outcome was present at inspection. Raw remains held for review of subsequent compiler and guest output before retirement.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[3],No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[4],"Inspection listed 6 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[5],CSV extracts: [v-integer-observations-20261010.001.csv](v-integer-observations-20261010.001.csv).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[15].unique_paragraphs[6],"The later [completed archive record](v-integer-observations-20261010.tar.gz.md) analyzes subsequently captured compiler and guest results. This initial preparation snapshot supplies no such execution evidence.
+"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].path,docs/history/data/v-integer-observations-20261010.tar.gz.md
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].paragraphs_total,20
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs.length,12
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[0],# v-integer-observations-20261010.tar.gz
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[1],Recorded 2026-10-10 from `results/v-integer-observations-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[2],"This completed archive follows the earlier preparation directory. Numeric address bits observed only in declared integer fields use the existing scalar argument tail while preserving stores and logical prototypes. The original bpf_image_ksym_init body reproduces its baseline reference-size refusal and independently admits in scoped stock KVM after repair; that Linux diagnostic entry is never executed. Separate native/eBPF fixture guests compare record words through independently safe construct/capture/observe exports. Initial loaded-but-zero-BPF-case attempts, mixed-plugin interference, missing typedef widths and host target-attribute failures remain distinct from the corrected executed run. The CSV also preserves host positive/exclusion, extraction, stale-descriptor and repeat controls. A containing WK admission delta and pointer authority remain unestablished."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[3],The existing committed document records experiment context and inputs:
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[4],From [experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md):
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[5],"> CSV. Raw `results/v-integer-observations-20261010/`, retained as `results/v-integer-observations-20261010.tar.gz`: `stock/` contains the single Linux body's before/after checks; `generic-executed/` contains separate guest comparisons; `host-final/` contains six positive profiles, 15 exclusions, 480 matching field/effect pairs, extraction, stale-descriptor and repeat checks; `derived/` retains scoped inputs and tools. The Linux diagnostic entry was never executed. LLVM 18.1.3/BPF v3, stock canonical and test-run #108 identities in CSV; limits unchanged. No pointer-read, writer or per-CPU rule changes."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[6],Recorded command/input/tool observations:
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[7],"- `v-integer-observations-20261010/host-before-stale-control/after-host-ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+- `v-integer-observations-20261010/host-before-stale-control/after-host-ir.log`: !17 = !{!""Ubuntu clang version 18.1.3 (1ubuntu1)""}
+- `v-integer-observations-20261010/host-before-stale-control/array_bits-ir.log`: !5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[8],"- `v-integer-observations-20261010/host-retarget-failure/before-host.log`: fatal error: error in backend: 64-bit code requested on a subtarget that doesn't support it!
+- `v-integer-observations-20261010/host-retarget-failure/before-host.log`: clang-18: error: clang frontend command failed with exit code 70 (use -v to see invocation)
+- `v-integer-observations-20261010/baseline-types.log`: {""call_parameters"":1,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+- `v-integer-observations-20261010/candidate-types.log`: {""call_parameters"":1,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+- `v-integer-observations-20261010/generic/bpf-argument-types.log`: {""call_parameters"":2,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":1,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+- `v-integer-observations-20261010/stock/serial.log`: libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+- `v-integer-observations-20261010/stock/serial.log`: libbpf: prog '__wk_load_test': failed to load: -EINVAL
+- `v-integer-observations-20261010/stock/serial.log`: libbpf: failed to load object '/baseline.o'"
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[9],"Inspection listed 559 regular files and read 227 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs."
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[10],CSV extracts: [v-integer-observations-20261010.tar.gz.001.csv](v-integer-observations-20261010.tar.gz.001.csv).
+lessons-metadata-and-source-address-review-20261010/changed-data-unique-paragraphs.json.gz,0,json,[16].unique_paragraphs[11],"Published [experiment analysis](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md) and [experiment CSV](../../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.csv) preserve the scoped before/after outcomes and failed preliminary diagnostics.
+"
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.source,b4e4b9f5c1c6795d23c285e3b900f334624b175a
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.base,346111ebd1bcf1ab2672e8061e10661522f135a7
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,55
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6907
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3849
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12552
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3354
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6141478289
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,48
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,records.length,12584
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,chronology.length,6907
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,55
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],b62f6d7baaf8c00ab87a1ef5de15b3b262c314bf 2026-10-10 docs: checkpoint backend operand and LLVM upgrade evidence
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],e2a92468d7c906641c683e3fe20c3928cff426c9 2026-10-10 docs(data): record subsequent published shared census retirements
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],a52bc380c2d5f2ee7582ba519674d975d2bf51a0 2026-10-10 docs: condense M2 lane status and archive maintenance detail
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],0cf6dff904b9e7208911bd89428af1b5762b3d3d 2026-10-10 wk: lazily read selected IR units with exact extraction controls
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],7978b5ca3b8fdb6dfca53424654d078defe86243 2026-10-10 docs: condense saved XADD32 host descriptor comparison
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],8b59b41523ba39690e0c41ef18638bffd5a40b2e 2026-10-10 docs: separate CPU state effects and future table observer traps
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],a560755f1454a19b13a4e8d98be63f5f91a952dc 2026-10-10 wk: retire published reader-control units and private build
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],61a84b35bfca3e18ce0e568bacc53a6c553f0c5a 2026-10-10 docs(data): record current CPU-permission review and ordinal-width attempts
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],912f7f9a567960396687b1a654364abb1399a4a5 2026-10-10 docs: retire published XADD32 host raw after age cutoff
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],c99545b02e5f67c262fa3d1ce10f3e8af2fcc027 2026-10-10 docs: index retired XADD32 host evidence
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],ec4955511c610b6d4e195b062411d567378255a2 2026-10-10 docs: refresh M2 aged-data queue and XADD32 retirement status
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],66566341ffdad68b00b50dd413a6bfb2bcd913e3 2026-10-10 docs: record DWARF reference closure in slab layout extraction
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],afffaf2118fcf533eaf1601e352286ed8de87dbe 2026-10-10 proto: measure paired-loop command ordinal width in KVM
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],88f886f937c5ee595afa1cbf7df67d4b00c78fd6 2026-10-10 proto: measure SMAP access state at interrupt entry
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],54ce34a08041843009ea47d4d8e51947b7bcf891 2026-10-10 docs: retain exact slab geometry and live pointer-array controls
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],0e7c884908cade5fd1591f1d9f8063c7f9fae8ba 2026-10-10 docs: record the selected-reader materializer lookup failure
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],a2b083c9a8f910c7203e48848515e9a55b5432ed 2026-10-10 docs(data): correct completed native SMAP interrupt scope and link measurements
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],f48b21edde28a70a8ef7c399b0ba76b559857ed9 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],598929301d8a16b8c0df11314eaf11133c9048eb 2026-10-10 docs: checkpoint slab layout references and array evidence
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],6bed0012d69cafbd8c3f8182d54d9ea41ac3d04c 2026-10-10 docs(data): record final newly aged published writer retirement
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],527401f249947b7aa50548f2004296841c8b7827 2026-10-10 docs(data): record newly started command-pointer fixture snapshot
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],444e494e8cd101fcf61ad45abbde808dcd91f7e9 2026-10-10 docs: complete compare-exchange authority and odd-visit trade-offs
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],ff96e0d606b0dff390e1942a987c111b6eb7681e 2026-10-10 docs: complete the reader payload publication race lesson
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],703532e653efff14a6d6e0a07280571b207c81f2 2026-10-10 docs: link separate effect traps and expand lazy-reader choices
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],69bd88a992a718c6e44592a00cf85e208af98f1d 2026-10-10 docs(data): record descriptor-write source-effect preparation
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],cf21c80272d7d7404c55fdf4e41af81e88582422 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],9f3304a805862e0e6caa4849cfcff2eb14748708 2026-10-10 proto: measure command-pointer progress in paired BPF loops
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],16db842e1ba90265b7a9953a0f110a23e9f921ba 2026-10-10 docs: complete later ordinal-width and fixture-renaming records
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],25d0e5328e8246da6237c127adb56c4fa6099a60 2026-10-10 docs: complete saved and live SMAP interrupt-state trade-offs
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],ab8bd87ea38d2661c9bc87c8854afdc77c47d9a1 2026-10-10 WK: publish completed compile checkpoint and metadata cache miss evidence
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],cf35c5c31930be7d56e6f7e9f4edc249bf77c1ca 2026-10-10 docs: condense saved compare and merged-flow metadata records
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],4b0528454691ea9eef53c7f83cd1dd9f218f2850 2026-10-10 docs: record retirement of pushed compare and flow-audit raw
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],c77fcaef39aee19f32c971f9970cb5aaf08b4258 2026-10-10 docs: distinguish UART output from process termination
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],cc5093d938f5b0f2d45b78f94bf1ab558dc0f7c4 2026-10-10 docs: index pushed compare and flow-audit retirements
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],23db2e87f82cb12c014ce27a16ea1fc09ca82cde 2026-10-10 docs: record pushed merged-flow publication metadata retirement
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],5f6e64d731d88165d0d56a38b72baf59fa716478 2026-10-10 docs: index merged-flow publication metadata retirement
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],7ac200cdc055b4ca6b2eea850ef06e85ed408c2b 2026-10-10 docs(data): recover port-call image IDs and paired failure outcomes
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],852699bf1c9961075778698d8becbd85904e5408 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],05f8da2aa3f0adf9cc0283e2976ae81742e8e004 2026-10-10 compiler: transport address observations in exact integer fields
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],a968c77dbd47dad63359d265e93016559ff8c108 2026-10-10 docs: distinguish init boot from its script oracle
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],3cb8e0c63f365ea184ae8667e834ce434d056519 2026-10-10 docs: correct reader source links and ordinal wording
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],c83bc04bfd3b8d2e61432687fbeffb302052504f 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],d8f57956322b37385091aef6db7175d108300f91 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],9a4dcf7a54ba2901a241d7aa06697851336c70af 2026-10-10 docs: link pending WK compilation checkpoint without admission attribution
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],10275807f0789f5f8905c5a4897ba31d6011117a 2026-10-10 docs: distinguish hardlink data sharing from archive size
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],d3994031c7388d8d00588d6f55b127f45b51e709 2026-10-10 docs: condense saved memory-exchange host and KVM records
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],0fe8edd4ef0d86ecce7eaebe912aa4a35113a599 2026-10-10 docs: publish CPU-effects and write-permission history review with data
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],2a267a6783395ab6723d92bdd43203af08ff0cf7 2026-10-10 componentizer: attribute descriptor stores to full source spans
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],9a8d5e656414130e572a4c1ad4f60f724d4a7399 2026-10-10 docs: keep late metadata lesson in the infrastructure index group
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],c2f973ce78700a89b637ebbb59d91ee4b74dcd4d 2026-10-10 docs: update LS coverage and evidence through the CPU-effect review
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],72ce9f1d563ab1c0d723bc7737d149b92e41e3f6 2026-10-10 proto: measure unmasked paired-loop command ordinals in KVM
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],55ad57c888456e582782bdff7cf66f039e181174 2026-10-10 docs: retain missing BusyBox cases and applet invocation requirements
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],7fb8834aa15c4f03bfc2497f1a9f70f98f1b2641 2026-10-10 docs: restore September workload entries to date order
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],"b23736385e3e6ae2100fb1770e39e0990df96f08 2026-10-10 docs(data): describe new integer-field, loop and interrupt controls within their executed scope"
+lessons-metadata-and-source-address-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],b4e4b9f5c1c6795d23c285e3b900f334624b175a 2026-10-10 docs: checkpoint BusyBox workload and exit evidence audit
+lessons-metadata-and-source-address-review-20261010:artifact-counts,0,json,regular_files,3
+lessons-metadata-and-source-address-review-20261010:artifact-counts,0,json,member_bytes,767812
+lessons-metadata-and-source-address-review-20261010:artifact-counts,0,json,extensions..gz,3
