@@ -1,0 +1,5 @@
+case,admitted,errno,expected,insns,jited_bytes,processed,instruction_limit,rejection,attached,executed
+local_frame,1,0,1,6,56,6,1000000,,0,0
+assign_frame_pointer,0,13,0,4,0,2,1000000,frame pointer is read only,0,0
+saved_sp_scalar,1,0,1,4,55,4,1000000,,0,0
+saved_sp_dereference,0,13,0,5,0,3,1000000,R0 invalid mem access 'scalar',0,0

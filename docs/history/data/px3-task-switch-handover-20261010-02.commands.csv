@@ -1,0 +1,11 @@
+ordinal,argv
+0,"[""clang++-18"", ""--version""]"
+1,"[""uname"", ""-a""]"
+2,"[""qemu-system-x86_64"", ""--version""]"
+3,"[""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-ffreestanding"", ""-fno-exceptions"", ""-fno-rtti"", ""-fno-stack-protector"", ""-fno-pic"", ""-no-pie"", ""-mno-red-zone"", ""-mno-sse"", ""-mno-mmx"", ""-nostdlib"", ""-Wl,-T,/workspaces/repository/experiments/proto/task-switch-handover/guest.ld"", ""-Wl,--build-id=none"", ""/workspaces/repository/experiments/proto/task-switch-handover/guest.cpp"", ""-o"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/guest.elf""]"
+4,"[""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-ffreestanding"", ""-fno-exceptions"", ""-fno-rtti"", ""-fno-stack-protector"", ""-fno-pic"", ""-mno-red-zone"", ""-mno-sse"", ""-mno-mmx"", ""-S"", ""-emit-llvm"", ""/workspaces/repository/experiments/proto/task-switch-handover/guest.cpp"", ""-o"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/guest.ll""]"
+5,"[""llvm-objcopy-18"", ""-O"", ""binary"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/guest.elf"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/guest.bin""]"
+6,"[""llvm-objdump-18"", ""-d"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/guest.elf""]"
+7,"[""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""/workspaces/repository/experiments/proto/task-switch-handover/kvm.cpp"", ""-o"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/kvm""]"
+8,"[""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/kvm"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/guest.bin""]"
+9,"[""clang++-18"", ""-O2"", ""-Wall"", ""-Wextra"", ""-Werror"", ""-static"", ""-I/workspaces/repository/kernel/tools/lib"", ""-I/workspaces/repository/kernel/tools/include"", ""/workspaces/repository/experiments/proto/task-switch-handover/typing.cpp"", ""/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a"", ""-lelf"", ""-lz"", ""-lzstd"", ""-o"", ""/workspaces/repository/results/px3-task-switch-handover-20261010-02/build-ddzf8d78/typing""]"
