@@ -119,6 +119,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [An agent translation loop changed the compilation problem](lessons/agent-rewriting-versus-unmodified-compilation.md) — A brief design proposal used per-component source rewriting and oracle coverage; the operator required generic compilation of unchanged Linux.
 - [Synthetic entry memory](lessons/synthetic-entry-memory.md) — NULL and bounded map inputs test a fixture contract, not the actual Linux object closure.
 - [Separate census and execution pipelines produced incomparable counts](lessons/two-pipelines.md) — One compiler path needed to carry the same source object through measurement.
+- [Passing source pilots did not prove the whole idiom family](lessons/scoped-pilots-versus-family-coverage.md) — A shared candidate label did not extend tested operation, entry or callee contracts to other functions.
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
 - [A volatile-load fixture expected a stronger memory summary than LLVM supplied](lessons/volatile-load-effect-summary.md) — Conservative mayWriteToMemory labels can exceed source load direction; they grant no write authority.
 - [Inlining erased API names from callee-effect classification](lessons/inlined-api-effect-census.md) — Retained inlined scopes expose source effects but supply neither paired-state proofs nor native-call authority.
