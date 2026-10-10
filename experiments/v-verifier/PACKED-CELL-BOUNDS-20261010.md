@@ -33,5 +33,7 @@ Raw `results/v-packed-cell-bounds-20261010/`, compressed as
 `results/v-packed-cell-bounds-20261010.tar.gz`, retains scoped objects,
 compiler inputs, commands and guest logs, including failed snapshot/retry
 preparation. Canonical IR/BTF/images were referenced in place.
+The first publication's whitespace check flags CSV CRLF but does not stop
+its commit; a follow-up converts both extracts to LF with all cells unchanged.
 [Key CSV](PACKED-CELL-BOUNDS-20261010.csv) and
 [case CSV](PACKED-CELL-BOUNDS-20261010-cases.csv) retain verdicts and all pairs.

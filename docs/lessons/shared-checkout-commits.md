@@ -80,6 +80,14 @@ The October 5 repair restored the implementation already exercised in the guest.
 
 ## Notice it early
 
+The [packed-result publication/CSVs](../../experiments/v-verifier/PACKED-CELL-BOUNDS-20261010.md)
+repeats the unchecked-command sequence in `d06a1fb36`: Python's CSV writer
+emits CRLF, the staged whitespace check fails, and the following explicit-path
+commit still runs. Only V paths are captured. The follow-up normalizes its
+two CSVs to LF, preserves all measurements, and runs the check separately
+before its dependent commit. Raw `results/v-packed-cell-bounds-20261010.tar.gz`
+retains the reproduced original whitespace failure; no guest rerun is needed.
+
 On 2026-10-10, LS's [storage/destination review and CSV](../history/2026-10-10-lessons-storage-and-destination-followup.md) caught a bookkeeping recurrence: reading `HEAD` after its commit helper returned recorded [4c9ce0b13](https://github.com/eunomia-bpf/ebpfos/commit/4c9ce0b131f48457b0f632312fefcf295ab09926), the concurrent data commit that directly followed LS's actual [e56eec92f](https://github.com/eunomia-bpf/ebpfos/commit/e56eec92f9fca8285704fa3ae9ac6639f081acb0). Only the uncommitted audit label was wrong; it was corrected before publication. A shared branch tip is not the identity of the commit a command just created. Retain the identity from that commit's output when reporting the step, while checking remote ancestry separately. This adds no product gate or runtime cost.
 
 Recheck status and staged paths immediately before the commit. Retry actual locks; never remove another process’s lock or force a remote update.
