@@ -1,41 +1,13 @@
-# px3-pte-access-dirty-rearm-20261010-02
+# Cleared PTE accessed/dirty bits need a fresh translation to rearm
 
-Recorded 2026-10-10 from `results/px3-pte-access-dirty-rearm-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-pte-access-dirty-rearm-20261010-02/`. GCC 13.3.0 builds a native module against frozen `b809cfaaf37b` headers. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC with GNU ld 2.42; the guest reports AMD EPYC 7R12. This is native instruction/page-table evidence, with no LLVM/BPF/verifier/JIT replacement.
 
-The existing committed document records experiment context and inputs:
+A private page has a writable 4-KiB vmap alias used only on CPU 1. Each task/hard-timer case resets the PTE, locally invalidates its translation and warms it with a same-value byte store. The fixture clears hardware accessed/dirty bits only, then either retains the cached translation or executes INVLPG before NOP, byte load, same-value byte store, CLFLUSH, PREFETCHT0 or PREFETCHNTA. Local IRQs stay masked inside the sampled window; after MFENCE, PTE sampling precedes cleanup and page inspection through a different alias. Cleanup restores the PTE and invalidates locally; timers and workers join before reuse/removal.
 
-Experiment context and CSV data: [experiments/proto/pte-access-dirty-rearm/README.md](../../../experiments/proto/pte-access-dirty-rearm/README.md).
+The [calls, PTEs and verdicts](px3-pte-access-dirty-rearm-20261010-02.cases.csv) and [grouped observations/timings](px3-pte-access-dirty-rearm-20261010-02.grouped-audit.csv) show cleared bits remaining clear without invalidation, including ordinary loads and stores. After invalidation, NOP leaves them clear; load, cache flush and both tested prefetches set accessed alone, while same-value store sets accessed and dirty. All page bytes remain unchanged: a store can still be a write without changing their value. Only ordinary load/store after invalidation have required expected A/D verdicts; cache instructions remain measured observations. Unrelated PTE bits, guards, registers and incoming contexts match the independent producer audit.
 
-Recorded command/input/tool observations:
+Current assessment: changing memory's PTE bits does not reset a cached translation's bookkeeping. The [producer report](../../../experiments/proto/pte-access-dirty-rearm/README.md) and [translation lesson](../../lessons/cleared-pte-bits-do-not-reset-cached-translation.md) support this bounded single-CPU result. MFENCE does not promise hint completion. The native fixture proves no remote shootdown, concurrent page-table update, user/EPT/NMI behavior, reclamation or compiled replacement. Timing windows include clocks, MFENCE and PTE reads; warmup/invalidation are outside them. No isolated cycle cost, native/BPF overhead or WK gain follows. The [first build](px3-pte-access-dirty-rearm-20261010-01.md) remains a host failure.
 
-- `px3-pte-access-dirty-rearm-20261010-02/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-pte-access-dirty-rearm-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px3-pte-access-dirty-rearm-20261010-02/audit-summary.json.gz`: totals.failures=0
-- `px3-pte-access-dirty-rearm-20261010-02/probe-disassembly.log.gz`: 292: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-pte-access-dirty-rearm-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-pte-access-dirty-rearm-20261010-02/audit-summary.json.gz`: totals.cases=384
-- `px3-pte-access-dirty-rearm-20261010-02/audit-summary.json.gz`: totals.interrupts=192
-- `px3-pte-access-dirty-rearm-20261010-02/guest-logs.tar.gz:kernel.log`: [    1.290336] PX3_PTEAD_TAIL context=1 mode=1 kind=5 trial=14 pte_errors=0 value_errors=0 elapsed_ns=160 wait_ns=542650 context_errors=0 timeout=0
-- `px3-pte-access-dirty-rearm-20261010-02/guest-logs.tar.gz:kernel.log`: [    1.290906] PX3_PTEAD_TAIL context=1 mode=1 kind=5 trial=15 pte_errors=0 value_errors=0 elapsed_ns=150 wait_ns=561080 context_errors=0 timeout=0
-- `px3-pte-access-dirty-rearm-20261010-02/guest-logs.tar.gz:kernel.log`: [    1.290907] PX3_PTEAD_RESULT cases=384 interrupts=192 accessed_cases=160 dirty_cases=32 failures=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [px3-pte-access-dirty-rearm-20261010-02.001.csv](px3-pte-access-dirty-rearm-20261010-02.001.csv), [px3-pte-access-dirty-rearm-20261010-02.002.csv](px3-pte-access-dirty-rearm-20261010-02.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
