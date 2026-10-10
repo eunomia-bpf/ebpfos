@@ -33,6 +33,4 @@ copied. No whole-image round, new stock-image result or BusyBox run is claimed.
 
 ## Retention
 
-No unresolved extract schema or documented input consumer holds this raw.
-It remains until its analysis and CSV are pushed and the archive is older
-than a day.
+Raw removed after this analysis and its CSV were pushed (commit `28b869ad`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
