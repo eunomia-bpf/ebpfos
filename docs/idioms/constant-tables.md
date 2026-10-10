@@ -16,6 +16,16 @@ trailing zero indices. No separate row/column clamp is imposed: defined LLVM
 addresses that cross a row or wrap back into the allocation retain their values.
 Planned indices follow LLVM value replacement when another table folds first.
 
+Integer loads may also use a chain of GEPs into a row or record. The compiler
+collects each GEP's byte offset at the index width, adds them modulo that width,
+and converts the complete aligned offset into a cell index. The root GEP must
+describe the actual global's LLVM type. Arrays and records can be flattened
+only when every leaf has the exact loaded integer type, every field begins
+at the next cell and the allocation has no intervening or trailing padding.
+All constant and variable byte offsets must be multiples of the cell stride.
+The same 32-word selection budget applies. Mixed records, partial scalar loads,
+misaligned offsets and address graphs other than these GEP chains remain loads.
+
 Each valid source element returns its exact integer value. GEP index arithmetic
 is normalized modulo the pointer/index width, including wrapped valid addresses.
 Out-of-object loads are undefined; their replacement adds no valid source behavior

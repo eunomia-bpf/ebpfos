@@ -31,10 +31,11 @@ static uint64_t edge(unsigned n) {
   return n < 32 ? n : special[(n - 32) & 31];
 }
 int main(int argc, char **argv) {
-  if (argc != 5) return 2;
+  if (argc != 5 && argc != 6) return 2;
   unsigned count = strtoul(argv[1], NULL, 0);
   uint64_t first_min = strtoull(argv[2], NULL, 0), first_max = strtoull(argv[3], NULL, 0);
-  if (!count || first_min > first_max || first_max - first_min == UINT64_MAX) return 2;
+  uint64_t seed_stride = argc == 6 ? strtoull(argv[5], NULL, 0) : 1;
+  if (!count || !seed_stride || first_min > first_max || first_max - first_min == UINT64_MAX) return 2;
 #ifndef NATIVE_ORACLE
   // Record-heavy global checks exceeded the old diagnostic buffer. This
   // stores the stock log; it changes no verifier analysis or budget.
@@ -74,9 +75,12 @@ int main(int argc, char **argv) {
 #endif
   for (unsigned seed = 0; seed < count; ++seed) {
     struct input input = {};
-    input.argument[0] = first_min + seed % (first_max - first_min + 1);
-    input.argument[1] = edge((seed / (first_max - first_min + 1)) & 127);
-    for (unsigned arg = 2; arg < 5; ++arg) input.argument[arg] = edge((seed + 13 * arg) & 127);
+    // A stride scatters a bounded sample across both mixed-radix inputs.
+    // Sequential seeds can hold the second input fixed for a wide first range.
+    uint64_t sample = (uint64_t)seed * seed_stride;
+    input.argument[0] = first_min + sample % (first_max - first_min + 1);
+    input.argument[1] = edge((sample / (first_max - first_min + 1)) & 127);
+    for (unsigned arg = 2; arg < 5; ++arg) input.argument[arg] = edge((sample + 13 * arg) & 127);
 #ifdef NATIVE_ORACLE
     if (__v_scalar_driver(&input)) return 1;
 #else

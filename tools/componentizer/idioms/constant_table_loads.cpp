@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Select the actual contents of small immutable tables, retaining pointer roots.
 #include "constant_record_tables.h"
+#include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -37,7 +38,81 @@ struct Table {
   SmallVector<bool, 32> reachable;
   SmallVector<std::pair<WeakTrackingVH, uint64_t>, 4> terms;
   bool nested = false;
+  uint64_t offset = 0;
 };
+// A row or record address can be formed separately from the final cell
+// address. Recover the complete byte offset, rather than interpreting the
+// last GEP's spelling as a new allocation. Only dense homogeneous integer
+// storage is folded here; padding and mixed fields keep their source loads.
+std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
+  Type *scalar = load.getType();
+  if (!scalar->isIntegerTy() || scalar->getIntegerBitWidth() > 64 ||
+      load.isVolatile() || load.isAtomic() || load.getPointerAddressSpace())
+    return std::nullopt;
+  auto bytes = layout.getTypeAllocSize(scalar);
+  if (bytes.isScalable() || !isPowerOf2_64(bytes.getFixedValue()) ||
+      bytes.getFixedValue() > 8) return std::nullopt;
+  uint64_t stride = bytes.getFixedValue();
+  APInt constant(64, 0);
+  MapVector<Value *, APInt> variables;
+  Value *base = load.getPointerOperand();
+  Type *rootType = nullptr;
+  unsigned depth = 0;
+  while (auto *gep = dyn_cast<GEPOperator>(base)) {
+    if (++depth > 32 || gep->getPointerAddressSpace()) return std::nullopt;
+    APInt offset(64, 0);
+    MapVector<Value *, APInt> terms;
+    if (!gep->collectOffset(layout, 64, terms, offset)) return std::nullopt;
+    constant += offset;
+    for (auto &[index, scale] : terms) {
+      auto [found, inserted] = variables.try_emplace(index, APInt(64, 0));
+      found->second += scale;
+    }
+    base = gep->getPointerOperand();
+    rootType = gep->getSourceElementType();
+  }
+  auto *global = dyn_cast<GlobalVariable>(base);
+  if (!depth || !global || !global->isConstant() || !global->hasDefinitiveInitializer() ||
+      global->isThreadLocal() || global->getAddressSpace() ||
+      rootType != global->getValueType()) return std::nullopt;
+  Table result{nullptr, stride, {}, {}, {}, false};
+  unsigned cells = isPowerOf2_64(scalar->getIntegerBitWidth()) ?
+      64 / scalar->getIntegerBitWidth() : 1;
+  // A structural check ties every flattened cell to its actual LLVM storage
+  // offset. No padding, partial loads, pointer fields or byte reinterpretation.
+  auto flatten = [&](auto &&self, Constant *value, unsigned nesting) -> bool {
+    if (!value || nesting > 32 || result.values.size() >= 32 * cells) return false;
+    Type *type = value->getType();
+    if (type == scalar) {
+      if (!isa<ConstantInt>(value)) return false;
+      result.values.push_back(value); result.reachable.push_back(true); return true;
+    }
+    auto *array = dyn_cast<ArrayType>(type);
+    auto *record = dyn_cast<StructType>(type);
+    if ((!array && !record) || (record && record->isOpaque())) return false;
+    uint64_t count = array ? array->getNumElements() : record->getNumElements();
+    if (!count || count > 32 * cells) return false;
+    uint64_t begin = result.values.size();
+    const StructLayout *fields = record ? layout.getStructLayout(record) : nullptr;
+    for (unsigned i = 0; i < count; ++i) {
+      if (fields && fields->getElementOffset(i) != (result.values.size() - begin) * stride)
+        return false;
+      if (!self(self, value->getAggregateElement(i), nesting + 1)) return false;
+    }
+    auto extent = layout.getTypeAllocSize(type);
+    return !extent.isScalable() && extent.getFixedValue() ==
+        (result.values.size() - begin) * stride;
+  };
+  if (!flatten(flatten, global->getInitializer(), 0)) return std::nullopt;
+  unsigned shift = Log2_64(stride);
+  if (!(constant & APInt(64, stride - 1)).isZero()) return std::nullopt;
+  result.offset = constant.lshr(shift).getZExtValue();
+  for (auto &[index, scale] : variables) {
+    if (!(scale & APInt(64, stride - 1)).isZero()) return std::nullopt;
+    if (!scale.isZero()) result.terms.emplace_back(index, scale.lshr(shift).getZExtValue());
+  }
+  return result;
+}
 std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
   if (load.isVolatile() || load.isAtomic() || load.getPointerAddressSpace() != 0)
     return std::nullopt;
@@ -149,12 +224,16 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
       SmallVector<std::pair<LoadInst *, Table>, 8> loads;
       for (Instruction &instruction : instructions(function))
         if (auto *load = dyn_cast<LoadInst>(&instruction))
-          if (auto source = table(*load, layout)) loads.emplace_back(load, *source);
+          {
+            auto source = table(*load, layout);
+            if (!source) source = storageTable(*load, layout);
+            if (source) loads.emplace_back(load, *source);
+          }
       bool changed = records!=0;
       for (auto &[load, sourceValue] : loads) {
         Table *source = &sourceValue;
         IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());
-        Value *index = builder.getInt64(0);
+        Value *index = builder.getInt64(source->offset);
         for (auto [term, scale] : source->terms)
           index = builder.CreateAdd(index, builder.CreateMul(
               builder.CreateSExtOrTrunc(term, builder.getInt64Ty()), builder.getInt64(scale)));

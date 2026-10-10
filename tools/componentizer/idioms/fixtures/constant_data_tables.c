@@ -1,7 +1,42 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef NESTED_POINTER_TABLES
+#ifdef CHAINED_SCALAR_TABLES
+static const unsigned char byte_rows[3][65] = {
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+,",
+};
+struct pair { unsigned low, high; };
+static const struct pair record_rows[16][2] = {
+  {{3,7},{20,38}}, {{37,69},{54,100}}, {{71,131},{88,162}}, {{105,193},{122,224}},
+  {{139,255},{156,286}}, {{173,317},{190,348}}, {{207,379},{224,410}}, {{241,441},{258,472}},
+  {{275,503},{292,534}}, {{309,565},{326,596}}, {{343,627},{360,658}}, {{377,689},{394,720}},
+  {{411,751},{428,782}}, {{445,813},{462,844}}, {{479,875},{496,906}}, {{513,937},{530,968}},
+};
+__attribute__((noinline)) word chained_byte(word row, word column) {
+  const unsigned char *p = byte_rows[row];
+  return p[column];
+}
+__attribute__((noinline)) word record_cell(word row, word column, word field) {
+  const struct pair *p = &record_rows[row][column];
+  return p->high ^ field;
+}
+__attribute__((noinline)) word record_four(word row) {
+  const struct pair *p = record_rows[row];
+  return p[0].low + 17UL*p[0].high + 31UL*p[1].low + 67UL*p[1].high;
+}
+struct request { word input[5], result; };
+__attribute__((section("syscall"), used)) int __v_scalar_driver(struct request *request) {
+  word a = chained_byte(request->input[0] % 3, request->input[1] % 65);
+  word b = record_cell(request->input[2] & 15, request->input[3] & 1, request->input[4]);
+  word c = record_four(request->input[0] & 15);
+  request->input[3] = a;
+  request->input[4] = b;
+  request->result = a + 17*b + 31*c;
+  return 0;
+}
+#elif defined(NESTED_POINTER_TABLES)
 static const word nested_a[8] = {11, 23, 37, 41, 59, 61, 73, 89};
 static const word nested_b[8] = {101, 103, 107, 109, 113, 127, 131, 137};
 static const word nested_c[8] = {149, 151, 157, 163, 167, 173, 179, 181};

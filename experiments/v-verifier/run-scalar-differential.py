@@ -74,7 +74,11 @@ def main():
     parser.add_argument('--cases', type=int, default=4096)
     parser.add_argument('--first-min', type=int, default=1)
     parser.add_argument('--first-max', type=int, default=64)
+    parser.add_argument('--input-seed-stride', type=int, default=1,
+                        help='sample both scalar-input axes without enumerating their whole product')
     a = parser.parse_args()
+    if not 0 < a.input_seed_stride < 1 << 64:
+        parser.error('--input-seed-stride must fit a positive uint64')
     for name in ('canonical', 'bpf_unit', 'plugin', 'image', 'build', 'out', 'control_source', 'bpf_control_bitcode', 'native_control_bitcode', 'packet_plugin', 'type_plugin', 'table_plugin', 'varargs_plugin', 'abi_plugin', 'callsite_plugin', 'wide_integer_plugin', 'instruction_plugin', 'operation_plugin'):
         if getattr(a, name) is not None:
             setattr(a, name, getattr(a, name).resolve())
@@ -210,7 +214,7 @@ def main():
             '-passes=verify', a.build / 'promoted.bc', '-o', a.build / 'promoted-bpf.bc'])
         current = a.build / 'promoted-bpf.bc'
     if a.table_plugin:
-        command('bpf-constant-tables', ['opt-18', '-load-pass-plugin', a.table_plugin,
+        command('bpf-constant-tables', ['opt-18', '-mtriple=bpf', '-load-pass-plugin', a.table_plugin,
             '-passes=ebpfos-constant-table-loads,verify', current, '-o', a.build / 'tables.bc'])
         current = a.build / 'tables.bc'
     if a.wide_integer_plugin:
@@ -263,7 +267,8 @@ def main():
 echo V_CPUS=$(/bin/busybox nproc)
 ''' + shlex.join(([] if a.pin_cpu is None else ['/bin/busybox','taskset','-c',str(a.pin_cpu)]) +
                 ['/run', str(a.cases), str(a.first_min), str(a.first_max),
-                 (a.verifier_entry or a.entry) if mode == 'bpf' else a.entry]) + '\n' + '''status=$?
+                 (a.verifier_entry or a.entry) if mode == 'bpf' else a.entry,
+                 str(a.input_seed_stride)]) + '\n' + '''status=$?
 if [ -f /verifier.log ]; then
   echo VERIFIER_GZIP_BASE64_BEGIN
   /bin/busybox gzip -c /verifier.log | /bin/busybox base64
@@ -328,6 +333,7 @@ while true; do /bin/busybox sleep 60; done
         'verifier_entry': a.verifier_entry or a.entry,
         'distinct_results': sorted({line.split()[-1] for line in native}),
         'first_argument_range': [a.first_min, a.first_max], 'vcpus': 4,
+        'input_seed_stride': a.input_seed_stride,
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
         'native_control_bitcode': str(a.native_control_bitcode) if a.native_control_bitcode else None,
         'native_scalar_global_inputs': [dict(global_name=value.split('=',1)[0],

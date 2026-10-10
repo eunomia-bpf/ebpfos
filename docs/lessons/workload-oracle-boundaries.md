@@ -6,6 +6,15 @@ A differential runner can fail because of packaging, permissions, parsing or the
 
 In the 2026-07-29 log, [233688d1](https://github.com/eunomia-bpf/ebpfos/commit/233688d1) repairs the Spindle workload oracle, [6fae06d0](https://github.com/eunomia-bpf/ebpfos/commit/6fae06d0) repairs the source-task pytest adapter, and [3e4e35ba](https://github.com/eunomia-bpf/ebpfos/commit/3e4e35ba) accounts for readdir buffer retries. [The phase record](../history/2026-06-to-09-phases.md) limits reviewed workflow claims. The later [differential README](../history/toolchain-before-end-state/difftest/README.md) compares complete byte streams; [M2 history](../history/2026-10-10-m2-busybox-set-rounds.md) records controls rejecting identical but incorrect states and a BusyBox executable-mode loss before source execution.
 
+On 2026-10-10, sequential scalar-test seeds held the second argument at zero
+when the first argument's range exceeded the number of cases. A wider small-
+value sample exercised all decoder rows but still produced only zero returns.
+An optional seed stride now scatters samples across both input axes; the default
+corpus is unchanged. `HUF_selectDecoder` then matched 4,096 separate KVM pairs
+covering all 16 table rows, 256 scale values and both returns (281 ones).
+The earlier restricted samples and a 128-case default-input comparison remain
+in `results/v-type-next-20261010.tar.gz`. Case count alone did not show coverage.
+
 ## Root cause
 
 Inference: setup success, parseable output or mutual equality was sometimes insufficient to establish the intended oracle’s behavior. The cited repairs are distinct failures, not one assumed root cause.
