@@ -1,36 +1,19 @@
-# sc-enclosing-source-effects-20261009.tar.gz
+# sc enclosing source effects 20261009
 
-Reviewed 2026-10-10 from `results/sc-enclosing-source-effects-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+Raw: `results/sc-enclosing-source-effects-20261009.tar.gz`. [Recovered key CSV](sc-enclosing-source-effects-20261009.tar.gz.001.csv) and its [companion pages](INDEX.md) preserve the saved evidence. [Earlier key selection](sc-enclosing-source-effects-20261009.tar.gz.key.csv) retains the original capped observations with historical limits labelled. This review reads retained raw only; no compiler, verifier or guest is launched.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Bound unknown writes by the complete native record span; retain unknown producers on all overlapping callback fields, including union alternatives | 0 credited; saved WK acceptance pending | Host compiler controls recorded; saved KVM differential pending. |
 
-Retained sc enclosing source effects 20261009 experiment output.
+## Current result and open problems
 
-Recorded invocation/tool observation (`sc-enclosing-source-effects-20261009/static_calls-tests/__SCK__open-rejection.log`):
+The recovered pages record saved discovery fields, source and callback effects, unresolved-call distributions, compiler controls and failures. Large dependency/witness lists retain labelled collection lengths and per-field aggregates; sums over saved rows may overlap and do not measure distinct-function coverage. The earlier key extract remains as historical selection; its prior reader limits are labelled historical and are resolved by this raw reread. All current pages pass the reader's JSON/table/log inspection with no extraction limitations.
 
-0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-enclosing-source-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-enclosing-source-effects-20261009/static_calls-tests/lowered.bc -disable-output
+The saved summary credits no newly admitted functions or closed call sets. Effect changes describe more precise accounting, not admission. Its WK and CORE references identify the original snapshot, not today's completed join. Static field/call reports remain unchanged where the saved checks say so. Compiler-control success is host evidence; a process exit or verifier processing line establishes no KVM differential. Full WK acceptance and KVM differential remain pending in this historical record.
 
-Static effect audit: 304 scoped unknown writes, zero discarded unknown writes, 170 scoped owners and 43 scoped core effects. It records 36 lowered and 3,514 unresolved indirect calls, 374 bindings, zero newly closed target sets and zero newly admitted functions.
-
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `sc-enclosing-source-effects-20261009/summary.json` | `functions_newly_admitted` | 0 |
-| `sc-enclosing-source-effects-20261009/summary.json` | `initial_test_failure` | Existing copy/clear tests expected partial writes to be globally unattributed; assertions now check exact affected fields while keeping sets open. Initial failed log retained. |
-| `sc-enclosing-source-effects-20261009/checks.json` | `initial_failures_retained\[0]` | initial-indirect_calls-tests.log |
-| `sc-enclosing-source-effects-20261009/checks.json` | `initial_failures_retained\[1]` | initial-indirect_calls-tests.json |
-| `sc-enclosing-source-effects-20261009/guarded-run.json` | `elapsed_seconds` | 155.65469964407384 |
-| `sc-enclosing-source-effects-20261009/core-members.tsv` | `counts.kind.defined` | 2140 |
-
-
-[Key extract](sc-enclosing-source-effects-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 636 regular members; 147 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The original technical report and its recorded diagnostics remain in the recovered CSV. Original identities, null and false fields remain explicit; missing identities stay unknown. Selected repeated log lines retain occurrence counts and first/last source coordinates without their full ordering.
 
 ## Retention
 
-Raw retained: 3 extraction limitations. sc-enclosing-source-effects-20261009/before-discovery.json: 118350814 sc-enclosing-source-effects-20261009/guarded-discovery.json: 118432468 Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV.
-
+The earlier reader-size and capped-extract holds are resolved. Raw can be retired after this short analysis and every companion CSV are pushed and indexed. Historical raw paths identify the original run.
