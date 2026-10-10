@@ -169,6 +169,9 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Verification model
 
+- [Narrowing an equality loop's source bound did not narrow its comparison](lessons/px2-paired-byte-bound.md) — A representable source-bound cast left optimized widths, emitted bytes and proof work unchanged.
+- [Less total proof work did not mean fewer states per instruction](lessons/px2-loop-quartets.md) — Quartet grouping reduced processed work while adding remainder code and changing local state counts differently across callers.
+
 - [An admitted byte-source loop actually used a widened 64-bit counter](lessons/px2-paired-byte-up-counter.md) — Optimized progress width prevented an admitted source-byte loop from answering the retained-byte admission question.
 - [A masked byte equality loop admitted but amplified caller-context work](lessons/px2-paired-byte-equality.md) — Successful loads retained a 40.6-fold static proof-work difference for reversed caller masks.
 

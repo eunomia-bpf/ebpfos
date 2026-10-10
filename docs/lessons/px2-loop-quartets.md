@@ -1,5 +1,10 @@
 # Less total proof work did not mean fewer states per instruction
 
+Grouping pure recurrence steps can reduce processed verifier work while increasing code size or a local state statistic. These quantities answer different questions and cannot be summarized as one uniform verification or execution improvement.
+
+## What happened
+
+On 2026-10-10 [137cc1bf](https://github.com/eunomia-bpf/ebpfos/commit/137cc1bf) published the
 [Prototype and analysis](../../experiments/proto/loop-quartets/README.md),
 [eight-row CSV](../../experiments/proto/loop-quartets/results.csv), raw
 `results/proto-loop-quartets-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -31,6 +36,12 @@ The aggregate counters do not locate or explain individual pruning choices,
 and smaller proof work or JIT size differences do not establish execution
 speed. Cycles and verification time were not measured.
 
+## Root cause
+
+Four source steps fold into one arithmetic update, reducing iterations, while two remainder branches add code. In the ascending caller case, less aggregate processed work coexists with a larger maximum states-per-instruction value. Aggregate statistics do not establish the exact pruning decisions or identify which instruction accounts for that maximum.
+
+## Options and trade-offs
+
 The measured trade-off is lower processed work, larger remainder code
 and context-dependent changes in state counts. Report these separately.
 Grouping real Linux iterations additionally has to preserve intermediate
@@ -39,3 +50,17 @@ scalar does not establish that argument. No product rule or WK admission
 gain follows. [AGENTS.md](../../AGENTS.md) and
 [design P2–P4 and Measurement](../design.md) own source preservation,
 unchanged stock limits and evidence scope; LS owns the lesson index.
+
+Grouping two steps has smaller remainder code and more iterations here; four steps reduce measured proof work but add nine slots and 40 JIT bytes. These observations cost controlled compilation/load comparisons and preserve this bounded pure scalar's semantics. Effectful Linux loops need a separate faithful-lowering argument, not an assumed gain from fewer iterations. Unchanged stock limits and ordinary arithmetic optimization fit P2–P4; no cycles or elapsed verification time were measured.
+
+## Decision and rule location
+
+The prototype records processed instructions, total/peak states, maximum states per instruction and code size separately. [Design Verification/Performance/Measurement](../design.md) owns the distinct objectives, and [AGENTS.md](../../AGENTS.md) owns bounded claims. No product loop rule was installed.
+
+## Notice it early
+
+Compare the full statistic vector, remainder paths and final emitted loop body across caller masks. Cover all four remainders and zero/nonzero groups against native single-step work. Measure timing independently before asserting that smaller proof counters make execution faster.
+
+## Related lessons
+
+[Pairing](px2-loop-pairing.md), [odd-step placement](px2-paired-odd-placement.md), [caller bounds](px2-shared-call-loop-bounds.md), [byte equality](px2-paired-byte-equality.md).

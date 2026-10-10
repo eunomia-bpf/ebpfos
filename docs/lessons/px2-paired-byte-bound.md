@@ -1,5 +1,10 @@
 # Narrowing an equality loop's source bound did not narrow its comparison
 
+Giving a loop counter and its source bound the same narrow type does not guarantee that optimization will compare narrow values. A source-only change can leave the emitted exit test and verifier workload entirely unchanged.
+
+## What happened
+
+On 2026-10-10 [eba81ef1](https://github.com/eunomia-bpf/ebpfos/commit/eba81ef1) published the
 [Prototype and analysis](../../experiments/proto/paired-byte-bound/README.md),
 [eight-row CSV](../../experiments/proto/paired-byte-bound/results.csv), raw
 `results/proto-paired-byte-bound-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -29,6 +34,8 @@ three for either arrangement. No stock limit was reached; cycles and
 verification time were unmeasured. These counts do not identify individual
 state-pruning choices.
 
+## Root cause
+
 Equal source widths for the bound and counter did not remove the masked
 exit copy or the costly caller arrangement. A source cast is insufficient
 evidence for a different verifier-visible progress representation. Inspect
@@ -36,3 +43,21 @@ optimized IR and emitted registers before attributing an admission or cost
 change to local types. This control adds no product rule or WK gain.
 [AGENTS.md](../../AGENTS.md) and [design P2–P4](../design.md) own evidence,
 semantic preservation and unchanged stock verification; LS owns the index.
+
+The evidence establishes unchanged final forms, not which individual LLVM pass selected the i64 bound. The verifier sees those final forms rather than the cast's source spelling.
+
+## Options and trade-offs
+
+Narrowing the source bound is valid within this representable 0–31 domain and requires little effort, but saves no measured code or proof work. A different emitted exit representation would need a compiler argument and a controlled comparison. Changing arbitrary Linux bounds can truncate work or alter wrap behavior. Keeping both zero-gain cases in the report preserves fidelity and exposes the unchanged caller cost; it fits [Design P2–P4/P9](../design.md) and leaves stock limits intact. Runtime timing remains unmeasured.
+
+## Decision and rule location
+
+The prototype records source types and optimized widths separately; its CSV retains byte equality and complete proof statistics. [Design Measurement](../design.md) and [AGENTS.md](../../AGENTS.md) own measured gain and unchanged stock checking. No product rule resulted.
+
+## Notice it early
+
+Before another guest test, compare optimized bounds and emitted exit bytes. A successful load's saved errno is not its verdict: these controls return rc=0 with stale errno 22. Retain representative caller contexts even when local source casts appear equivalent.
+
+## Related lessons
+
+[Retained byte equality](px2-paired-byte-equality.md), [upward widening](px2-paired-byte-up-counter.md), [zero-gain probes](zero-gain-probes.md).
