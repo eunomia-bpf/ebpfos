@@ -1,0 +1,5 @@
+source,host_comparisons,source_members,objects,candidate_copies_per_entry,native_target_calls,host_counted_native_control_calls,kvm_admitted,kvm_running,per_call_cost_ns,linked_busybox_composed,source_caches_unchanged
+host-summary.json,72,3,3,1,0,6,,,,0,True
+host-final-verified.log,54,3,3,1,0,,,,,0,True
+host-test-verified.log,54,3,3,1,0,,,,,0,True
+host-with-native-control.log,72,3,3,1,0,6,,,,0,True

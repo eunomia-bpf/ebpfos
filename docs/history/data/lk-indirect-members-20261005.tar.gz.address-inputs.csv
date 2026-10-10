@@ -1,0 +1,5 @@
+source,symbol,address_hex,address_u64,meaning,writer,consumer
+entry-unit-control/addresses.tsv,first,1000,4096,"synthetic fixture identity, not measured live code address",e230ec168:tools/componentizer/component_link/test-units.py,e230ec168:tools/componentizer/component_link/link.cpp readNativeAddresses
+entry-unit-control/addresses.tsv,second,2000,8192,"synthetic fixture identity, not measured live code address",e230ec168:tools/componentizer/component_link/test-units.py,e230ec168:tools/componentizer/component_link/link.cpp readNativeAddresses
+entry-unit-control/addresses.tsv,shared,3000,12288,"synthetic fixture identity, not measured live code address",e230ec168:tools/componentizer/component_link/test-units.py,e230ec168:tools/componentizer/component_link/link.cpp readNativeAddresses
+entry-unit-control/addresses.tsv,unrelated,4000,16384,"synthetic fixture identity, not measured live code address",e230ec168:tools/componentizer/component_link/test-units.py,e230ec168:tools/componentizer/component_link/link.cpp readNativeAddresses

@@ -1,0 +1,9 @@
+function,input_exists
+__ns_ref_active_put,False
+__ns_ref_active_get,False
+ktime_get_with_offset,False
+ktime_get,False
+ktime_get_update_offsets_now,False
+special_mapping_close,False
+special_mapping_fault,False
+__vfs_getxattr,False

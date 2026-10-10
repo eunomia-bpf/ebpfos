@@ -1,0 +1,44 @@
+source,diagnostic,scope
+host-test.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 138, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 61, in main
+    cached = {name: unit.read_bytes() for name, unit in units.items()}
+                    ^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3.12/pathlib.py"", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3.12/pathlib.py"", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '.'
+",host preparation or deliberate refusal; no guest outcome
+host-test-complete.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 139, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 98, in main
+    run('clang', '-shared', '-fPIC', lowered, '-o', work / (mode + '.so'))
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 30, in run
+    raise RuntimeError(result.stdout + result.stderr)
+RuntimeError: /usr/bin/ld: /tmp/global-lowered-9ce987.o: warning: relocation against `value' in read-only section `syscall'
+/usr/bin/ld: /tmp/global-lowered-9ce987.o: relocation R_X86_64_PC32 against symbol `current' can not be used when making a shared object; recompile with -fPIC
+/usr/bin/ld: final link failed: bad value
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+",host preparation or deliberate refusal; no guest outcome
+host-test-final.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 138, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 84, in main
+    run(args.linker.resolve(), *common, *policy, '--out', linked,
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-members.py"", line 30, in run
+    raise RuntimeError(result.stdout + result.stderr)
+RuntimeError: native binding requires image-btf or native-btf-functions
+
+",host preparation or deliberate refusal; no guest outcome
+before-refusal.log,"component member needs typed indirect lowering: a
+",host preparation or deliberate refusal; no guest outcome
+missing-address-refusal.log,"component member address identity unavailable: b
+",host preparation or deliberate refusal; no guest outcome
+stale-abi-refusal.log,"component unit ABI mismatch: a
+",host preparation or deliberate refusal; no guest outcome

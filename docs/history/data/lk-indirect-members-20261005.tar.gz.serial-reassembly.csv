@@ -1,0 +1,3 @@
+source,inserted_fragment,reconstructed_field,meaning
+console.log,"[    1.900700] runner (86) used greatest stack depth: 13032 bytes left
+",duplication=1.0,exact notice removed to join the original explicit-static result
