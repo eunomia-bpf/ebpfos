@@ -98,6 +98,21 @@ headline: the canonical 13,932/2,904/2,696 stays unchanged. It establishes no
 isolated heuristic attribution or causal speedup over the earlier 35.10-minute
 control with a different prepared baseline. The few-minute goal remains unmet.
 
+The later [5008f73cb artifact diagnosis](https://github.com/eunomia-bpf/ebpfos/commit/5008f73cb9a1445284c692974c51e8e7aa37467d),
+2026-10-10, separates the deliberately prior plugin from the current rule.
+The [U analysis and five-row artifact CSV](../../experiments/u-imports/subtraction-loops-20261010.md)
+read back the saved hashes: canonical `132432` uses `fcdfd7aa…`, while replay
+`155611` uses `87d2925b…`. The earlier host registration check accepts
+`ebpfos-subtraction-loops` only in the canonical artifact; it was not rerun
+for this readback. Replay's `tk_xtime_add` rejects at instruction 35,
+matching the deliberately older control. Current-source `162136` restores
+the canonical artifact, with its verdict pending at this source cut. This
+diagnoses a replay loss without claiming a regression in the current source,
+a new U gain or a repaired prior artifact. Inferred trade-off: preserving the
+older artifact makes the ablation reviewable but requires keeping intentional
+feature losses separate from production regressions and from the plugin's
+other heuristic changes. No additional compiler or KVM run occurred.
+
 The [current-source start and CSV](../history/wk-runs/wk-20261010T162136Z-start.md)
 then record six changed compiler artifacts and zero canonical input-hash
 changes. That invocation has no completed result at this review's cutoff;

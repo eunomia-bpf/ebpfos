@@ -54,6 +54,17 @@ need source-effect refinement. This is a graph repair with zero predicted
 immediate admissions and no KVM execution. Raw:
 `results/sc-binding-dependencies-20261010.tar.gz`.
 
+The published correction is
+[3243dfbea](https://github.com/eunomia-bpf/ebpfos/commit/3243dfbeade2abc73ccecf989c19a281b26a6dda),
+2026-10-10. The actual eight-body WK `162136` inventory adds 1,313 edges
+across those three bodies and none in the other five. Direct collector
+candidate totals are a separate measurement: some candidates were already
+present in the unit inventory. The
+[completed saved archive and named CSVs](../history/data/sc-binding-dependencies-20261010.tar.gz.md)
+retain the prepared module's IDs, all unchanged unresolved-call/assembly
+counts and the initial missing `WK_UNITS` host-selection failure. That
+failure is neither a Linux-body refusal nor a guest result.
+
 ## Options and trade-offs
 
 Following calls alone is cheap but omits actual Linux code dependencies.
@@ -69,6 +80,17 @@ body must compile and pass the stock verifier with its actual prototype and
 dependencies. Traversal reuse can save compiler work; no runtime or full-batch
 speed was measured. These are design trade-offs inferred from the implementation
 and controls, consistent with P3/P4/P9's real source closure and cached work.
+
+Following only a binding's currently selected body is cheaper but drops
+unselected runtime candidates. Traversing its existing candidate metadata
+keeps those source obligations visible and can enlarge units substantially;
+650 tracepoint targets per body remain a broad, open analysis, not proof
+that every target can be stored. Treating that conservative graph as a closed
+dispatch would hide unknown writes and fabricate admission. Refinement must
+come from the actual source effects rather than trimming candidates to pass.
+These additional trade-offs are inferred from the
+[paired inventory and controls](../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md);
+there is no measured runtime cost and immediate WK gain is predicted zero.
 
 ## Decision and rule location
 
