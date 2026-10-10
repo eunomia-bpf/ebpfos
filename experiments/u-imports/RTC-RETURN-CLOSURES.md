@@ -29,7 +29,7 @@ and the LLVM storage layout. No other pointer argument receives a contract
 without its source prototype. Ambiguous, signed-mismatched, nested or pointer
 records are refused by this fallback. Coerced aggregate returns and general
 by-value arguments remain unsupported. See the [design and soundness
-argument](../../docs/idioms/kernel-writes.md#caller-owned-aggregate-return-storage).
+argument](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#caller-owned-aggregate-return-storage).
 
 ## Open problems and evidence
 

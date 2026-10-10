@@ -18,7 +18,7 @@ original LTO body. It occurs in the historical BusyBox trace (20 events).
 No undefined object symbols or external source implementations remain.
 There is no native function binding, substitution or kernel change.
 
-The [design](../../docs/idioms/kernel-writes.md#locked-global-counter-update-pilot-design)
+The [design](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#locked-global-counter-update-pilot-design)
 preceded the pilot. The C++ LLVM MC lifter recognizes one naturally aligned
 32/64-bit LOCK ADD/SUB/OR/INC/DEC with identical memory operands, matching
 integer element types, unused flags and the source's full memory clobber.

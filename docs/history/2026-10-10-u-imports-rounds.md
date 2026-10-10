@@ -717,7 +717,7 @@ ordinary source-layout object, not a verifier-owned BPF dynptr resource.
 Neither storing nor clearing its pointer consumes an owned reference. Shared
 publication, ownership transfer, allocation/destruction, synchronization and
 arbitrary caller contexts remain unproven.
-[Design and limits](../idioms/kernel-writes.md#private-pointer-argument-retention).
+[Design and limits](2026-10-10-kernel-writes-before-typed-control.md#private-pointer-argument-retention).
 
 Source IR, saved raw BTF, config and admission image are canonical Linux
 `2d3e88d9f` / LLVM18.1.3. Execution uses the separately identified post-removal
@@ -1992,7 +1992,7 @@ witness: no native address, object import, function binding or runtime lookup
 enters the output. Both source clock names use one compiled data definition.
 No per-function spelling case is present in either compiler rule.
 
-The [design](../idioms/kernel-writes.md#defined-source-globals-pilot-design)
+The [design](2026-10-10-kernel-writes-before-typed-control.md#defined-source-globals-pilot-design)
 preceded the pilot. The driver owns an isolated instance of all four source
 globals, initializes its test inputs directly, calls both original exports
 in each order, and records the complete final 48-byte state plus two
@@ -2397,7 +2397,7 @@ selects. Repeated SSA values retain their correlation. LLVM constant folding
 evaluates every assignment; source LLVM ranges/known bits overapproximate the
 leaves, and every private caller contributes. Unsupported/oversized domains
 are declined rather than sampled. Only a proven constant identity is emitted.
-[Design and limits](../idioms/kernel-writes.md#retaining-a-constructors-finite-scalar-correlation).
+[Design and limits](2026-10-10-kernel-writes-before-typed-control.md#retaining-a-constructors-finite-scalar-correlation).
 
 The source constructor's mask becomes bounded by 15, rather than the previous
 broad mask fact. Five observations, each with two selector assignments, cover
@@ -2542,7 +2542,7 @@ output byte paths, one source stack cell and three four-byte output-buffer
 writes. Section/MC lowering resolves seven assembly sites with zero unresolved
 forms; four original memcpy operations become loops. Existing private scalar
 analysis recovers 35 caller facts. No product compiler or L1 rule is changed.
-[Design and soundness boundary](../idioms/kernel-writes.md#linear-fifo-tail-outputs-pilot-design).
+[Design and soundness boundary](2026-10-10-kernel-writes-before-typed-control.md#linear-fifo-tail-outputs-pilot-design).
 
 <a id="kfifo-linear-closures-admission-and-execution"></a>
 ## Admission and execution
@@ -2671,7 +2671,7 @@ stores through the descriptor's data cell, two output byte paths, one stack
 cell and one four-byte length-output write. The existing private scalar
 analysis recovers 27 facts across every caller. Source stores, loads, lengths,
 branches, signatures and barriers remain. No kernel/verifier change or new
-L1 operation is needed. [Design and limits](../idioms/kernel-writes.md#record-headers-truncated-consumption-and-skip).
+L1 operation is needed. [Design and limits](2026-10-10-kernel-writes-before-typed-control.md#record-headers-truncated-consumption-and-skip).
 
 <a id="kfifo-record-closures-execution-and-independent-review"></a>
 ## Execution and independent review
@@ -2804,7 +2804,7 @@ for each source split-copy distance. The existing constant identity mask
 carries that bound to the stock checker. It neither clips the actual length
 nor introduces a runtime admission check. Explicit undefined intrinsic
 operands are excluded before optimizations can erase them.
-The [design and limits](../idioms/kernel-writes.md#borrowed-buffer-cells-and-minimum-distances)
+The [design and limits](2026-10-10-kernel-writes-before-typed-control.md#borrowed-buffer-cells-and-minimum-distances)
 explain the access declarations and identities.
 
 <a id="kfifo-source-closures-execution-and-independent-review"></a>
@@ -2920,7 +2920,7 @@ configured-image closure credit, not newly executed BusyBox code.
 <a id="load-export-closures-written-design-and-execution-form"></a>
 ## Written design and execution form
 
-The [design](../idioms/kernel-writes.md#folding-and-exporting-the-same-private-instance-pilot-design)
+The [design](2026-10-10-kernel-writes-before-typed-control.md#folding-and-exporting-the-same-private-instance-pilot-design)
 preceded the run. Existing C++ LLVM/BTF analysis keeps the source operations
 and derives twelve write records: the eight prior tick/timer/average records,
 one eight-byte `rq.calc_load_active` leaf from folding, and three eight-byte
@@ -3043,7 +3043,7 @@ There is no native function binding, substitution or kernel change.
 <a id="load-tick-closures-compiler-form"></a>
 ## Compiler form
 
-The [design](../idioms/kernel-writes.md#locked-global-counter-update-pilot-design)
+The [design](2026-10-10-kernel-writes-before-typed-control.md#locked-global-counter-update-pilot-design)
 preceded the pilot. The C++ LLVM MC lifter recognizes one naturally aligned
 32/64-bit LOCK ADD/SUB/OR/INC/DEC with identical memory operands, matching
 integer element types, unused flags and the source's full memory clobber.
@@ -3390,7 +3390,7 @@ nor implements destruction, ownership transfer, reference publication or
 shared-object authority. The descriptor fixture is ordinary private memory,
 not a verifier-owned resource disguised as a dynptr. Full source lifecycle
 and caller contexts remain necessary before applying this subset elsewhere.
-[Design and limits](../idioms/kernel-writes.md#private-pointer-clearing).
+[Design and limits](2026-10-10-kernel-writes-before-typed-control.md#private-pointer-clearing).
 
 Source IR/raw BTF/config and admission image: canonical Linux `2d3e88d9f` /
 LLVM18.1.3. Differential execution reuses the separately identified post-removal
@@ -3994,7 +3994,7 @@ closure credit, not additional measured BusyBox execution.
 <a id="queue-init-closures-compiler-form-and-soundness"></a>
 ## Compiler form and soundness
 
-The [written design](../idioms/kernel-writes.md#private-self-pointer-construction-pilot-design)
+The [written design](2026-10-10-kernel-writes-before-typed-control.md#private-self-pointer-construction-pilot-design)
 preceded the pilot. The C++ LLVM/libbpf analysis retains each original
 four-byte lock initialization and both volatile eight-byte self-pointer
 stores. It records six source writes: two complete numeric-union zero
@@ -4415,7 +4415,7 @@ and the LLVM storage layout. No other pointer argument receives a contract
 without its source prototype. Ambiguous, signed-mismatched, nested or pointer
 records are refused by this fallback. Coerced aggregate returns and general
 by-value arguments remain unsupported. See the [design and soundness
-argument](../idioms/kernel-writes.md#caller-owned-aggregate-return-storage).
+argument](2026-10-10-kernel-writes-before-typed-control.md#caller-owned-aggregate-return-storage).
 
 The source graph contains exactly two definitions and the wrapper-to-calendar
 call. The final graph adds the fixture and its two source calls. There are
@@ -5017,7 +5017,7 @@ bytes are compared, including flags, protection and every unrelated byte;
 VMA guards are checked. Copies into the answer buffer are observations only,
 not source-object copy-in or staged writeback.
 
-The [design and limits](../idioms/kernel-writes.md#private-vma-protection-update-pilot-design)
+The [design and limits](2026-10-10-kernel-writes-before-typed-control.md#private-vma-protection-update-pilot-design)
 preceded the measured pilot. Actual bounded caller allocations supply the
 stock verifier's writable pointer facts. L1 needs no additional operation
 for this private subset. General shared write authority, mmap synchronization,

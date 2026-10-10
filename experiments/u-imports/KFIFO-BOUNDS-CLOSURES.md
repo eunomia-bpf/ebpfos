@@ -17,7 +17,7 @@ selects. Repeated SSA values retain their correlation. LLVM constant folding
 evaluates every assignment; source LLVM ranges/known bits overapproximate the
 leaves, and every private caller contributes. Unsupported/oversized domains
 are declined rather than sampled. Only a proven constant identity is emitted.
-[Design and limits](../../docs/idioms/kernel-writes.md#retaining-a-constructors-finite-scalar-correlation).
+[Design and limits](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#retaining-a-constructors-finite-scalar-correlation).
 
 The source constructor's mask becomes bounded by 15, rather than the previous
 broad mask fact. Five observations, each with two selector assignments, cover

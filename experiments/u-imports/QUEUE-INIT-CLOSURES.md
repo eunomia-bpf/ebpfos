@@ -17,7 +17,7 @@ are `ffffffff812a5820` and `ffffffff812a5840`, respectively. Neither function
 occurs in the historical 1,012-function BusyBox trace. This is configured-image
 closure credit, not additional measured BusyBox execution.
 
-The [written design](../../docs/idioms/kernel-writes.md#private-self-pointer-construction-pilot-design)
+The [written design](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#private-self-pointer-construction-pilot-design)
 preceded the pilot. The C++ LLVM/libbpf analysis retains each original
 four-byte lock initialization and both volatile eight-byte self-pointer
 stores. It records six source writes: two complete numeric-union zero
