@@ -10098,3 +10098,5 @@ p-xadd-kop-20261009/baseline-mc.json,0,json,opcodes[63].sites,17
 p-xadd-kop-20261009/baseline-mc.json,0,json,opcodes[64].function_names.length,9
 p-xadd-kop-20261009/baseline-mc.json,0,json,opcodes[64].function_names[0],arch_install_hw_breakpoint
 p-xadd-kop-20261009/baseline-mc.json,0,json,opcodes[64].function_names[1],arch_uninstall_hw_breakpoint
+p-xadd-kop-20261009.tar.gz,0,retention,freed_allocated_bytes,3203072
+p-xadd-kop-20261009.tar.gz,0,retention,deleted_after_pushed_commit,972165c37fa4ea01b7959ea1d0d6816cf696471c
