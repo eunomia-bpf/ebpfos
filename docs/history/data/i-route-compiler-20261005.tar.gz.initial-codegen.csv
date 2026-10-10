@@ -1,0 +1,1032 @@
+source,source_line,function,first_failure_stage,first_failure,detail
+i-route-compiler-20261005/codegen/outcomes.tsv,2,____fput,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,3,___d_drop,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,4,___free_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,5,___slab_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,6,___task_rq_lock,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,7,__accumulate_pelt_segments,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,8,__alloc_frozen_pages_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,9,__anon_vma_interval_tree_augment_rotate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,10,__anon_vma_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,11,__cleanup_sighand,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,12,__common_interrupt,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,13,__d_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,14,__d_free,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,15,__d_instantiate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,16,__d_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,17,__d_lookup_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,18,__d_lookup_unhash,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,19,__d_rehash,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,20,__default_send_IPI_dest_field,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,21,__dentry_kill,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,22,__dequeue_entity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,23,__dequeue_signal,entry,native_parameter_type,native_parameter_type
+i-route-compiler-20261005/codegen/outcomes.tsv,24,__do_fault,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,25,__do_pipe_flags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,26,__do_softirq,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,27,__do_wait,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,28,__enqueue_entity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,29,__file_ref_put,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,30,__filename_parentat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,31,__flush_smp_call_function_queue,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,32,__folio_batch_add_and_move,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,33,__follow_mount_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,34,__fput,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,35,__fput_deferred,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,36,__free_frozen_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,37,__free_slab,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,38,__fs_parse,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,39,__get_file_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,40,__get_pfnblock_flags_mask,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,41,__get_unmapped_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,42,__get_user_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,43,__get_vm_area_node,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,44,__handle_irq_event_percpu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,45,__hrtimer_get_next_event,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,46,__hrtimer_run_queues,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,47,__hrtimer_setup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,48,__kernel_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,49,__kmalloc_cache_node_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,50,__kmalloc_cache_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,51,__kmalloc_node_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,52,__kmalloc_node_track_caller_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,53,__kmalloc_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,54,__kmem_cache_free_bulk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,55,__kvmalloc_node_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,56,__legitimize_mnt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,57,__legitimize_path,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,58,__local_bh_enable_ip,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,59,__lookup_mnt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,60,__lookup_slow,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,61,__mark_inode_dirty,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,62,__mmap_complete,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,63,__mmdrop,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,64,__mod_zone_page_state,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,65,__note_gp_changes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,66,__ns_ref_active_get,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,67,__ns_ref_active_put,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,68,__page_cache_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,69,__pmd_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,70,__pte_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,71,__pte_offset_map,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,72,__ptrace_may_access,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,73,__pud_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,74,__put_anon_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,75,__put_cred,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,76,__put_unused_fd,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,77,__queue_delayed_work,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,78,__queue_work,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,79,__remove_hrtimer,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,80,__remove_shared_vm_struct,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,81,__resched_curr,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,82,__sched_balance_update_blocked_averages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,83,__sched_fork,entry,native_btf_function_count_0,native_btf_function_count_0
+i-route-compiler-20261005/codegen/outcomes.tsv,84,__send_signal_locked,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,85,__set_current_blocked,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,86,__set_task_blocked,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,87,__set_task_comm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,88,__sigqueue_free,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,89,__smp_call_single_queue,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,90,__split_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,91,__start_dirop,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,92,__sysvec_apic_timer_interrupt,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,93,__sysvec_call_function_single,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,94,__task_pid_nr_ns,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,95,__timekeeping_advance,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,96,__tlb_gather_mmu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,97,__tlb_remove_folio_pages_size,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,98,__traverse_mounts,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,99,__try_to_del_timer_sync,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,100,__uart_start,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,101,__unlock_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,102,__update_load_avg_blocked_se,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,103,__update_load_avg_cfs_rq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,104,__update_load_avg_se,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,105,__vfs_getxattr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,106,__vm_enough_memory,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,107,__vm_munmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,108,__vma_link_file,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,109,__vma_start_exclude_readers,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,110,__vma_start_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,111,__vmalloc_node_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,112,__vmalloc_node_range_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,113,__vmap_pages_range_noflush,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,114,__vmf_anon_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,115,__vunmap_range_noflush,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,116,__wake_up_bit,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,117,__wake_up_common,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,118,__wake_up_common_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,119,__x64_sys_arch_prctl,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,120,__x64_sys_brk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,121,__x64_sys_clone,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,122,__x64_sys_close,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,123,__x64_sys_dup2,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,124,__x64_sys_execve,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,125,__x64_sys_exit_group,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,126,__x64_sys_fcntl,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,127,__x64_sys_getppid,entry,native_btf_function_count_0,native_btf_function_count_0
+i-route-compiler-20261005/codegen/outcomes.tsv,128,__x64_sys_getrandom,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,129,__x64_sys_mmap,codegen,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5fa3c5b2e0c0: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments","error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5fa3c5b2e0c0: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments"
+i-route-compiler-20261005/codegen/outcomes.tsv,130,__x64_sys_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,131,__x64_sys_newfstatat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,132,__x64_sys_newuname,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089044,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-route-compiler-20261005/codegen/outcomes.tsv,133,__x64_sys_openat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,134,__x64_sys_prctl,codegen,"error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.","error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported."
+i-route-compiler-20261005/codegen/outcomes.tsv,135,__x64_sys_prlimit64,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089044,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-route-compiler-20261005/codegen/outcomes.tsv,136,__x64_sys_rseq,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,137,__x64_sys_rt_sigaction,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089044,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-route-compiler-20261005/codegen/outcomes.tsv,138,__x64_sys_rt_sigreturn,entry,native_btf_function_count_0,native_btf_function_count_0
+i-route-compiler-20261005/codegen/outcomes.tsv,139,__x64_sys_sendfile64,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,140,__x64_sys_symlink,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,141,__x64_sys_wait4,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089044,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-route-compiler-20261005/codegen/outcomes.tsv,142,__zap_vma_range,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,143,__zone_watermark_ok,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,144,_get_random_bytes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,145,_install_special_mapping,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,146,_raw_read_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,147,_raw_read_unlock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,148,_raw_spin_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,149,_raw_spin_lock_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,150,_raw_spin_lock_irqsave,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,151,_raw_spin_trylock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,152,_raw_spin_unlock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,153,_raw_spin_unlock_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,154,_raw_spin_unlock_irqrestore,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,155,_raw_write_lock_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,156,_raw_write_unlock_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,157,account_process_tick,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,158,account_system_time,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,159,acct_arg_size,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,160,activate_task,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,161,add_device_randomness,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,162,add_interrupt_randomness,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,163,add_timer_on,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,164,add_wait_queue,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,165,alloc_bprm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,166,alloc_empty_file,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,167,alloc_fd,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,168,alloc_file,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,169,alloc_file_clone,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,170,alloc_file_pseudo,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,171,alloc_from_pcs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,172,alloc_fs_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,173,alloc_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,174,alloc_new_pud,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,175,alloc_pid,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,176,alloc_pipe_info,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,177,alloc_vfsmnt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,178,alloc_vmap_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,179,anon_pipe_buf_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,180,anon_pipe_put_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,181,anon_pipe_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,182,anon_pipe_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,183,anon_vma_clone,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,184,anon_vma_fork,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,185,anon_vma_interval_tree_insert,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,186,anon_vma_interval_tree_remove,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,187,apic_ack_edge,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,188,apic_ack_irq,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,189,arch_align_stack,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,190,arch_cpu_idle_exit,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,191,arch_do_signal_or_restart,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,192,arch_get_unmapped_area_topdown,codegen,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x6483950a9c70: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments","error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x6483950a9c70: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments"
+i-route-compiler-20261005/codegen/outcomes.tsv,193,arch_pick_mmap_layout,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,194,arch_scale_freq_tick,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,195,arch_setup_new_exec,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,196,arch_uprobe_clear_state,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,197,assign_work,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,198,atime_needs_update,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,199,attach_entity_load_avg,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,200,attach_recursive_mnt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,201,autoremove_wake_function,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,202,avg_vruntime,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,203,begin_new_exec,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,204,blake2s_compress,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,205,blake2s_update,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,206,bprm_execve,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,207,bprm_stack_limits,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,208,calc_global_load,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,209,calc_global_load_tick,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,210,calc_wheel_index,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,211,calculate_sigpending,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,212,call_function_single_prep_ipi,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,213,call_proc_get_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,214,call_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,215,call_timer_fn,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,216,can_vma_merge_left,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,217,can_vma_merge_right,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,218,cap_bprm_creds_from_file,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,219,cap_capable,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,220,cap_mmap_addr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,221,cap_task_prctl,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,222,chacha_block_generic,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,223,chacha_permute,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,224,change_protection,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,225,check_brk_limits,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,226,check_vma_flags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,227,child_wait_callback,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,228,choose_idle_cpu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,229,choose_new_asid,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,230,chrdev_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,231,clear_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,232,clockevents_program_event,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,233,commit_creds,codegen,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315
+i-route-compiler-20261005/codegen/outcomes.tsv,234,commit_merge,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,235,complete_walk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,236,copy_creds,codegen,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315
+i-route-compiler-20261005/codegen/outcomes.tsv,237,copy_files,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,238,copy_fpstate_to_sigframe,codegen,"error: kernel-src/arch/x86/include/asm/trace/fpu.h:47:1: in function __do_trace_x86_fpu_regs_activated.1377 void (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.","error: kernel-src/arch/x86/include/asm/trace/fpu.h:47:1: in function __do_trace_x86_fpu_regs_activated.1377 void (ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+i-route-compiler-20261005/codegen/outcomes.tsv,239,copy_from_kernel_nofault,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,240,copy_from_kernel_nofault_allowed,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,241,copy_fs,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,242,copy_fs_struct,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,243,copy_mm,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,244,copy_namespaces,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,245,copy_oom_score_adj,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,246,copy_page_range,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,247,copy_process,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,248,copy_sighand,codegen,"error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.","error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+i-route-compiler-20261005/codegen/outcomes.tsv,249,copy_signal,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,250,copy_string_kernel,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,251,copy_strings,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,252,copy_thread,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,253,count,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,254,count_mounts,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,255,cp_new_stat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,256,cpu_util,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,257,cputime_adjust,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,258,create_elf_tables,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,259,create_init_stack_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,260,create_pipe_files,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,261,crng_fast_key_erasure,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,262,crng_make_state,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,263,crng_reseed,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,264,current_save_fsgs,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,265,current_time,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,266,d_add,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,267,d_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,268,d_alloc_parallel,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,269,d_find_any_alias,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,270,d_flags_for_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,271,d_instantiate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,272,d_invalidate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,273,d_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,274,d_lru_add,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,275,d_lru_del,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,276,d_make_persistent,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,277,d_op_flags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,278,d_path,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,279,d_same_name,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,280,d_set_mounted,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,281,d_splice_alias_ops,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,282,d_walk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,283,deactivate_super,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,284,default_send_IPI_single_phys,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,285,delayed_put_pid,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,286,delayed_put_task_struct,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,287,delayed_uprobe_remove,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,288,delayed_vfree_work,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,289,delayed_work_timer_fn,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,290,dentry_free,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,291,dentry_needs_remove_privs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,292,dentry_unlink_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,293,dequeue_entities,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,294,dequeue_signal,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,295,dequeue_task_fair,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,296,destroy_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,297,detach_if_pending,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,298,detach_task_ctx_data,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,299,devtmpfs_get_tree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,300,devtmpfs_init_fs_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,301,direct_file_splice_eof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,302,direct_splice_actor,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,303,disassociate_ctty,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,304,dl_server_start,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,305,dl_server_update_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,306,do_add_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,307,do_arch_prctl_64,codegen,error: couldn't allocate output register for constraint '{cx}' at line 2158715819,error: couldn't allocate output register for constraint '{cx}' at line 2158715819
+i-route-compiler-20261005/codegen/outcomes.tsv,308,do_brk_flags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,309,do_close_on_exec,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,310,do_dec_rlimit_put_ucounts,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,311,do_dentry_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,312,do_dup2,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,313,do_execveat_common,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,314,do_exit,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,315,do_file_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,316,do_getname,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,317,do_group_exit,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,318,do_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,319,do_lock_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,320,do_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,321,do_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,322,do_mprotect_pkey,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,323,do_new_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,324,do_notify_parent,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,325,do_open_execat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,326,do_output_char,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,327,do_pipe2,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,328,do_prlimit,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,329,do_readlinkat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,330,do_sendfile,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,331,do_sigaction,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,332,do_sigaltstack,entry,native_argument_count,native_argument_count
+i-route-compiler-20261005/codegen/outcomes.tsv,333,do_softirq,codegen,error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,error: couldn't allocate output register for constraint '{rsp}' at line 2158881549
+i-route-compiler-20261005/codegen/outcomes.tsv,334,do_splice_direct_actor,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,335,do_splice_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,336,do_sys_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,337,do_sys_openat2,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,338,do_task_dead,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,339,do_truncate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,340,do_vmi_align_munmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,341,do_vmi_munmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,342,do_wait,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,343,down_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,344,down_read_killable,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,345,down_read_trylock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,346,down_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,347,down_write_killable,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,348,downgrade_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,349,dput,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,350,dput_to_list,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,351,dup_fd,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,352,dup_mm_exe_file,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,353,dup_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,354,dup_task_struct,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,355,dup_user_cpus_ptr,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,356,elf_load,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,357,end_creating_path,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,358,end_dirop,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,359,enqueue_task_fair,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,360,enqueue_timer,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,361,entity_lag,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,362,evict,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,363,exact_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,364,exact_match,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,365,exec_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,366,exec_task_namespaces,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,367,exit_files,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,368,exit_fs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,369,exit_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,370,exit_robust_list,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,371,exit_signals,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,372,exit_tasks_rcu_finish,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,373,exit_tasks_rcu_start,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,374,expand_downwards,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,375,expand_files,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,376,extract_entropy,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,377,f_dupfd,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,378,fast_mix,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,379,fault_in_kernel_space,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,380,fc_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,381,fd_install,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,382,fdget,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,383,fdget_pos,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,384,fdget_raw,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,385,file_close_fd,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,386,file_close_fd_locked,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,387,file_f_owner_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,388,file_init_path,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,389,file_tty_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,390,filemap_get_entry,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,391,filemap_map_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,392,filename_create,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,393,filename_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,394,filename_symlinkat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,395,filp_flush,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,396,finalize_exec,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,397,find_extend_vma_locked,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,398,find_filesystem,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,399,find_mergeable_anon_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,400,find_submount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,401,find_task_by_pid_ns,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,402,find_unlink_vmap_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,403,find_vmap_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,404,finish_dput,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,405,finish_fault,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,406,finish_rcuwait,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,407,finish_swait,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,408,finish_task_switch,entry,native_return_type,native_return_type
+i-route-compiler-20261005/codegen/outcomes.tsv,409,finish_wait,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,410,flush_sigqueue,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,411,flush_sigqueue_mask,entry,native_btf_function_count_0,native_btf_function_count_0
+i-route-compiler-20261005/codegen/outcomes.tsv,412,flush_smp_call_function_queue,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,413,flush_thread,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,414,flush_tlb_batched_pending,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,415,flush_tlb_func,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,416,flush_tlb_mm_range,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,417,flush_tlb_one_user,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,418,folio_activate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,419,folio_add_file_rmap_ptes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,420,folio_add_lru_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,421,folio_add_new_anon_rmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,422,folio_batch_move_lru,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,423,folio_mark_accessed,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,424,folio_remove_rmap_ptes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,425,folios_put_refs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,426,fpregs_mark_activate,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,427,fpstate_reset,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,428,fpu__clear_user_states,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,429,fpu__drop,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,430,fpu__restore_sig,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5861966,error: couldn't allocate output register for constraint '{cx}' at line 5861966
+i-route-compiler-20261005/codegen/outcomes.tsv,431,fpu_clone,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,432,fpu_flush_thread,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,433,fput,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,434,fput_close,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,435,fput_close_sync,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,436,free_bprm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,437,free_frozen_page_commit,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,438,free_fs_struct,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,439,free_inode_nonrcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,440,free_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,441,free_percpu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,442,free_pgd_range,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,443,free_pgtables,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,444,free_pid,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,445,free_pipe_info,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,446,free_slab,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,447,free_tail_page_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,448,free_to_partial_list,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,449,free_to_pcs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,450,free_uid,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,451,free_unref_folios,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,452,free_vmap_area_noflush,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,453,free_vmap_area_rb_augment_cb_rotate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,454,futex_cleanup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,455,futex_cleanup_begin,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,456,futex_exec_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,457,futex_exit_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,458,futex_hash_free,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,459,generic_fillattr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,460,generic_permission,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,461,generic_update_time,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,462,get_arg_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,463,get_free_pages_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,464,get_fs_type,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,465,get_mm_exe_file,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,466,get_mountpoint,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,467,get_next_ino,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,468,get_old_pud,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,469,get_page_from_freelist,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,470,get_pid_task,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,471,get_random_bytes_user,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,472,get_random_u16,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,473,get_random_u32,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,474,get_random_u64,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,475,get_sigframe,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,476,get_signal,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,477,get_task_exe_file,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,478,get_task_pid,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,479,get_user_pages_remote,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,480,get_vfs_caps_from_disk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,481,get_work_pool,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,482,graft_tree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,483,gup_vma_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,484,handle_dots,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,485,handle_edge_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,486,handle_irq_event,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,487,handle_irq_event_percpu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,488,handle_mm_fault,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,489,handle_softirqs,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,490,has_pid_permissions,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,491,hrtimer_active,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,492,hrtimer_reprogram,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,493,hrtimer_run_queues,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,494,hrtimer_setup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,495,hrtimer_start_range_ns,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,496,hrtimer_try_to_cancel,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,497,hrtimer_update_next_event,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,498,i_callback,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,499,igrab,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,500,in_group_p,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,501,inc_rlimit_get_ucounts,codegen,error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847
+i-route-compiler-20261005/codegen/outcomes.tsv,502,init_dl_entity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,503,init_file,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,504,inode_init_always_gfp,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,505,inode_init_owner,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,506,inode_io_list_del,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,507,inode_just_drop,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,508,inode_newsize_ok,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,509,inode_permission,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,510,inode_set_ctime_current,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,511,inode_set_ctime_to_ts,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,512,inode_update_time,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,513,inode_wait_for_writeback,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,514,insert_vm_struct,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,515,insert_vmap_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,516,insert_vmap_area_augment,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,517,internal_add_timer,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,518,invoke_rcu_core,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,519,io_serial_in,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,520,io_serial_out,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,521,iput,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,522,irq_can_handle_pm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,523,irq_chip_ack_parent,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,524,irq_enter_rcu,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,525,irq_exit_rcu,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,526,irq_fpu_usable,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,527,is_mergeable_anon_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,528,is_valid_gup_args,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,529,iter_file_splice_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,530,kernel_clone,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,531,kernel_fpu_begin_mask,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,532,kernel_fpu_end,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,533,kernel_init_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,534,kernel_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,535,kernel_wait4,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,536,kernfs_active,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,537,kernfs_dop_revalidate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,538,kernfs_iop_permission,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,539,kernfs_refresh_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,540,kfree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,541,kfree_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,542,kick_pool,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,543,kick_process,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,544,kill_fasync,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,545,kill_orphaned_pgrp,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,546,kmem_cache_alloc_from_sheaf_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,547,kmem_cache_alloc_lru_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,548,kmem_cache_alloc_node_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,549,kmem_cache_alloc_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,550,kmem_cache_free,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,551,kmem_cache_free_bulk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,552,kmem_cache_prefill_sheaf,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,553,kmem_cache_return_sheaf,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,554,kobj_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,555,ksoftirqd_should_run,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,556,kstrdup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,557,ksys_dup3,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,558,ksys_mmap_pgoff,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,559,ksys_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,560,ksys_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,561,ktime_expiry_to_cycles,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,562,ktime_get,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,563,ktime_get_coarse_real_ts64_mg,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,564,ktime_get_update_offsets_now,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,565,ktime_get_with_offset,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,566,kvfree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,567,kvfree_call_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,568,kvfree_rcu_cb,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,569,lapic_next_deadline,codegen,error: couldn't allocate input reg for constraint '{cx}' at line 3823723,error: couldn't allocate input reg for constraint '{cx}' at line 3823723
+i-route-compiler-20261005/codegen/outcomes.tsv,570,ldsem_down_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,571,legitimize_links,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,572,legitimize_root,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,573,link_path_walk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,574,list_lru_add,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,575,list_lru_del,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,576,load_elf_binary,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,577,load_elf_phdrs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,578,load_script,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,579,lock_for_kill,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,580,lock_hrtimer_base,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,581,lock_mm_and_find_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,582,lock_timer_base,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,583,lock_vma_under_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,584,lookup_constant,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,585,lookup_dcache,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,586,lookup_fast,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,587,lookup_mnt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,588,lookup_one_qstr_excl,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,589,lookup_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,590,lookup_slow,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,591,lru_activate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,592,lru_add,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,593,lru_add_drain,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,594,lru_add_drain_cpu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,595,make_visible,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,596,map_anon_folio_pte_nopf,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,597,map_anon_folio_pte_pf,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,598,map_vdso,codegen,"error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x5a8888638470: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments","error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x5a8888638470: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments"
+i-route-compiler-20261005/codegen/outcomes.tsv,599,may_create_dentry,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,600,may_expand_vm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,601,may_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,602,may_setattr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,603,maybe_free_mountpoint,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,604,memalloc_apply_gfp_scope,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,605,memdup_user,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,606,memfd_check_seals_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,607,memory_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,608,migrate_task_rq_fair,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,609,min_vruntime_cb_rotate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,610,mix_interrupt_randomness,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,611,mix_pool_bytes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,612,mlock_drain_local,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,613,mlock_future_ok,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,614,mm_alloc,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,615,mm_free_global_asid,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,616,mm_get_unmapped_area_vmflags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,617,mm_init,entry,native_argument_count,native_argument_count
+i-route-compiler-20261005/codegen/outcomes.tsv,618,mm_release,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,619,mmap_action_complete,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,620,mmap_action_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,621,mmap_read_lock_maybe_expand,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,622,mmap_region,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,623,mnt_add_to_ns,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,624,mnt_drop_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,625,mnt_get_write_access,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,626,mnt_put_write_access,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,627,mnt_want_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,628,mnt_warn_timestamp_expiry,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,629,mntput_no_expire,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,630,mod_node_page_state,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,631,mount_capable,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,632,mount_too_revealing,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,633,move_linked_works,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,634,move_page_tables,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,635,mprotect_fixup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,636,mprotect_folio_pte_batch,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,637,mutex_trylock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,638,n_tty_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,639,name_to_int,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,640,namespace_unlock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,641,native_send_call_func_single_ipi,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,642,native_smp_send_reschedule,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,643,nd_jump_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,644,nd_jump_root,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,645,new_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,646,new_slab,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,647,next_uptodate_folio,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,648,note_gp_changes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,649,note_interrupt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,650,notifier_call_chain,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,651,notify_change,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,652,override_release,codegen,error: couldn't allocate output register for constraint '{cx}' at line 5089044,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+i-route-compiler-20261005/codegen/outcomes.tsv,653,page_cache_pipe_buf_confirm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,654,page_cache_pipe_buf_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,655,path_get,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,656,path_init,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,657,path_lookupat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,658,path_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,659,path_openat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,660,path_parentat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,661,path_put,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,662,pcpu_alloc_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,663,pcpu_alloc_noprof,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,664,pcpu_block_refresh_hint,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,665,pcpu_block_update,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,666,pcpu_block_update_hint_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,667,pcpu_chunk_refresh_hint,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,668,pcpu_chunk_relocate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,669,pcpu_find_block_fit,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,670,pcpu_free_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,671,pcpu_next_fit_region,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,672,pcpu_next_md_free_region,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,673,perf_adjust_freq_unthr_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,674,perf_event_comm,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,675,perf_event_exec,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,676,perf_event_exit_task,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,677,perf_event_exit_task_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,678,perf_event_fork,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,679,perf_event_init_task,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,680,perf_event_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,681,perf_event_namespaces,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,682,perf_event_task,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,683,perf_event_task_tick,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,684,perf_lock_task_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,685,perf_pin_task_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,686,pgd_alloc,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,687,pgd_free,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,688,pick_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,689,pick_next_entity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,690,pick_next_task_fair,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,691,pick_task_fair,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,692,pid_child_should_wake,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,693,pid_delete_dentry,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,694,pid_revalidate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,695,pid_vnr,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,696,pidfs_add_pid,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,697,pidfs_exit,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,698,pidfs_free_pid,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,699,pidfs_remove_pid,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,700,pipe_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,701,pipe_release,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,702,pipe_unlock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,703,place_entity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,704,pmd_install,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,705,post_init_entity_util_avg,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,706,prep_compound_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,707,prep_new_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,708,prepare_creds,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,709,prepare_to_swait_event,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,710,prepare_to_wait_event,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,711,prepend,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,712,prepend_name,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,713,prepend_path,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,714,proc_alloc_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,715,proc_evict_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,716,proc_exe_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,717,proc_free_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,718,proc_invalidate_siblings_dcache,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,719,proc_pid_evict_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,720,proc_pid_get_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,721,proc_pid_instantiate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,722,proc_pid_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,723,proc_pid_make_base_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,724,proc_pid_make_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,725,proc_pid_permission,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,726,proc_pid_readlink,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,727,proc_pident_instantiate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,728,proc_pident_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,729,proc_root_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,730,proc_self_get_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,731,proc_tgid_base_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,732,process_echoes,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,733,process_scheduled_works,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,734,process_timeout,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,735,pte_alloc_one,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,736,pte_offset_map_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,737,pte_offset_map_rw_nolock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,738,ptep_clear_flush,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,739,ptrace_may_access,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,740,put_arg_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,741,put_cred_rcu,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,742,put_files_struct,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,743,put_fs_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,744,put_pid,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,745,put_pipe_info,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,746,put_prev_task_fair,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,747,put_prev_task_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,748,put_task_stack,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,749,put_task_struct_rcu_user,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,750,put_ucounts,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,751,putname,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,752,pwq_activate_first_inactive,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,753,pwq_dec_nr_in_flight,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,754,pwq_tryinc_nr_active,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,755,queue_delayed_work_on,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,756,queue_work_on,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,757,queued_spin_lock_slowpath,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,758,raise_softirq,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,759,randomize_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,760,randomize_stack_top,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,761,raw_irqentry_exit_cond_resched,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,762,rcu_accelerate_cbs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,763,rcu_advance_cbs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,764,rcu_core,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,765,rcu_core_si,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,766,rcu_free_slab,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,767,rcu_gp_cleanup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,768,rcu_gp_fqs_loop,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,769,rcu_gp_init,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,770,rcu_gp_kthread_wake,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,771,rcu_gp_slow,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,772,rcu_gpnum_ovf,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,773,rcu_is_cpu_rrupt_from_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,774,rcu_note_context_switch,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,775,rcu_qs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,776,rcu_report_qs_rdp,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,777,rcu_report_qs_rnp,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,778,rcu_sched_clock_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,779,rcu_segcblist_accelerate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,780,rcu_segcblist_advance,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,781,rcu_segcblist_extract_done_cbs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,782,rcu_softirq_qs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,783,rcu_stall_kick_kthreads,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,784,rcu_start_this_gp,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,785,rcu_watching_snap_save,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,786,read_hpet,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,787,recalc_sigpending,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,788,recalc_sigpending_tsk,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,789,redirected_tty_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,790,release_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,791,release_task,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,792,relocate_vma_down,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,793,remove_entity_load_avg,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,794,remove_vm_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,795,remove_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,796,restore_altstack,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,797,restore_fpregs_from_fpstate,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,798,restore_nameidata,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,799,ret_from_fork,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,800,reusable_anon_vma,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,801,run_ksoftirqd,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,802,run_timer_softirq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,803,rw_verify_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,804,sane_fdtable_size,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,805,save_fpregs_to_fpstate,codegen,error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,error: couldn't allocate input reg for constraint '{ax}' at line 2158922357
+i-route-compiler-20261005/codegen/outcomes.tsv,806,sched_balance_rq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,807,sched_balance_softirq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,808,sched_balance_trigger,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,809,sched_cgroup_fork,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,810,sched_exec,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,811,sched_fork,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,812,sched_tick,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,813,sched_ttwu_pending,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,814,sched_use_asym_prio,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,815,schedule,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,816,schedule_tail,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,817,schedule_timeout,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,818,select_collect,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,819,select_task_rq_fair,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,820,serial8250_default_handle_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,821,serial8250_handle_irq,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,822,serial8250_handle_irq_locked,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,823,serial8250_interrupt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,824,serial8250_modem_status,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,825,serial8250_start_tx,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,826,serial8250_tx_chars,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,827,set_cred_ucounts,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,828,set_dumpable,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,829,set_mm_exe_file,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,830,set_next_task_fair,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,831,set_next_task_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,832,set_normalized_timespec64,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,833,set_personality_64bit,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,834,set_pte_range,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,835,set_root.14189,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,836,set_task_cpu,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,837,set_task_max_allowed_capacity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,838,set_tracefs_inode_owner,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,839,setattr_copy,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,840,setattr_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,841,setattr_should_drop_sgid,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,842,setattr_should_drop_suidgid,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,843,setup_arg_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,844,setup_mnt,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,845,setup_new_exec,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,846,shmem_alloc_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,847,shmem_fault,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,848,shmem_file_open,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,849,shmem_file_read_iter,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,850,shmem_file_splice_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,851,shmem_free_fc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,852,shmem_get_folio_gfp,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,853,shmem_get_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,854,shmem_get_unmapped_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,855,shmem_getattr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,856,shmem_init_fs_context,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,857,shmem_init_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,858,shmem_mmap_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,859,shmem_parse_monolithic,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,860,shmem_parse_one,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,861,shmem_reserve_inode,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,862,shmem_symlink,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,863,shrink_dcache_tree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,864,shrink_dentry_list,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,865,sigaction_compat_abi,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,866,sighand_ctor,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,867,signal_setup_done,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,868,signal_wake_up_state,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,869,simple_lookup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,870,simple_offset_add,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,871,simple_read_from_buffer,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,872,simple_setattr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,873,slab_alloc_node,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,874,slab_free,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,875,special_mapping_close,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,876,special_mapping_fault,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,877,splice_direct_to_actor,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,878,splice_file_to_pipe,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,879,splice_folio_into_pipe,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,880,splice_from_pipe_next,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,881,start_dl_timer,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,882,start_thread,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,883,step_into_slowpath,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,884,strndup_user,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,885,swake_up_locked,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,886,swake_up_one,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,887,switch_fpu_return,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,888,switch_mm_irqs_off,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,889,switch_task_namespaces,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,890,sync_lazytime,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,891,task_clear_jobctl_pending,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,892,task_dead_fair,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,893,task_dump_owner,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,894,task_fork_fair,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,895,task_tick_fair,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,896,task_tick_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,897,task_work_add,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,898,task_work_run,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,899,tear_down_vmas,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,900,terminate_walk,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,901,thread_group_cputime,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,902,thread_stack_free_rcu,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,903,tick_handle_periodic,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,904,tick_periodic,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,905,timekeeping_update_from_shadow,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,906,timestamp_truncate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,907,tlb_finish_mmu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,908,tlb_flush_mmu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,909,tlb_remove_table,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,910,tlb_remove_table_rcu,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,911,tlb_table_flush,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,912,to_shrink_list,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,913,touch_atime,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,914,tracefs_d_revalidate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,915,tracefs_permission,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,916,tracefs_setattr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,917,truncate_inode_pages_final,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,918,truncate_inode_pages_range,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,919,truncate_pagecache,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,920,truncate_setsize,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,921,try_grab_folio,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,922,try_release_thread_stack_to_cache,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,923,try_to_unlazy,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,924,try_to_wake_up,codegen,error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,error: couldn't allocate output register for constraint '{@cce}' at line 2149599163
+i-route-compiler-20261005/codegen/outcomes.tsv,925,tsc_verify_tsc_adjust,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,926,ttwu_do_activate,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,927,ttwu_queue_wakelist,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,928,tty_kref_put,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,929,tty_ldisc_ref_wait,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,930,tty_port_default_wakeup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,931,tty_port_tty_get,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,932,tty_update_time,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,933,tty_wakeup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,934,tty_write_lock,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,935,uart_flush_chars,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,936,uart_start,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,937,uart_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,938,uart_write_room,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,939,unlink_anon_vmas,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,940,unlink_file_vma_batch_add,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,941,unlink_file_vma_batch_process,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,942,unlock_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,943,unmap_mapping_pages,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,944,unmap_region,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,945,unmap_vmas,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,946,unmapped_area_topdown,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,947,unshare_fd,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,948,unshare_files,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,949,unshare_sighand,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,950,unwind_deferred_task_exit,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,951,up_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,952,up_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,953,update_curr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,954,update_curr_dl_se,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,955,update_deadline,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,956,update_dl_rq_load_avg,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,957,update_group_capacity,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,958,update_other_load_avgs,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,959,update_process_times,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,960,update_rq_clock,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,961,update_rt_rq_load_avg,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,962,update_se,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,963,update_vsyscall,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,964,update_wall_time,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,965,uprobe_clear_state,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,966,uprobe_copy_process,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,967,uprobe_deny_signal,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,968,uprobe_end_dup_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,969,uprobe_free_utask,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,970,uprobe_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,971,uprobe_munmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,972,uprobe_start_dup_mmap,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,973,user_disable_single_step,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,974,user_path_at,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,975,va_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,976,vdso_fault,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,977,vfree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,978,vfree_atomic,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,979,vfs_create_mount,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,980,vfs_fstatat,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,981,vfs_get_tree,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,982,vfs_getattr_nosec,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,983,vfs_parse_fs_param,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,984,vfs_parse_fs_param_source,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,985,vfs_parse_fs_qstr,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,986,vfs_parse_monolithic_sep,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,987,vfs_read,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,988,vfs_readlink,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,989,vfs_statx,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,990,vfs_statx_path,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,991,vfs_write,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,992,vm_area_alloc,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,993,vm_area_dup,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,994,vm_area_free,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,995,vm_brk_flags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,996,vm_mmap_pgoff,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,997,vm_normal_page,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,998,vm_stat_account,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,999,vm_unmapped_area,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1000,vma_complete,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1001,vma_expand,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1002,vma_interval_tree_augment_rotate,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1003,vma_interval_tree_insert,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1004,vma_interval_tree_insert_after,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1005,vma_interval_tree_remove,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1006,vma_link,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1007,vma_link_file,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1008,vma_merge_new_range,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1009,vma_modify,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1010,vma_modify_flags,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1011,vma_prepare,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1012,vma_set_page_prot,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1013,vma_shrink,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1014,vma_wants_writenotify,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1015,vms_complete_munmap_vmas,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1016,vms_gather_munmap_vmas,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1017,vruntime_eligible,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,1018,wait_consider_task,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,1019,wait_for_space,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1020,wake_up_new_task,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,1021,wakeup_preempt,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,1022,wakeup_preempt_fair,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,1023,wakeup_preempt_idle,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1024,woken_wake_function,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1025,worker_enter_idle,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,1026,workingset_activation,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1027,would_dump,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1028,wq_worker_running,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,1029,wq_worker_sleeping,link,LLVM ERROR: indirect fault entry must return integer status,LLVM ERROR: indirect fault entry must return integer status
+i-route-compiler-20261005/codegen/outcomes.tsv,1030,x64_setup_rt_frame,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>
+i-route-compiler-20261005/codegen/outcomes.tsv,1031,xattr_resolve_name,extract,source unit missing from C++ cut,source unit missing from C++ cut
+i-route-compiler-20261005/codegen/outcomes.tsv,1032,zap_other_threads,codegen,LLVM ERROR: Not supported instr: <MCInst 26>,LLVM ERROR: Not supported instr: <MCInst 26>

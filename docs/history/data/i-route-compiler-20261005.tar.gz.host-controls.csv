@@ -1,0 +1,171 @@
+source,scope,observation
+i-route-compiler-20261005/entry-preservation-tests.log,saved host diagnostic,"...........
+----------------------------------------------------------------------
+Ran 11 tests in 1.589s
+
+OK
+"
+i-route-compiler-20261005/entry-dispatch-packing-tests.log,saved host diagnostic,"indirect_candidates	static_entry	0	2	static:__SCK__fixture:installed
+indirect_candidates	query_entry	1	2	static:__SCK__fixture:installed
+indirect_candidates	selected_query_entry	2	3	static:__SCK__fixture|__SCK__other:installed
+indirect_candidates	relay_entry	3	1	static:__SCK__relay:installed
+indirect_candidates	wide_entry	4	1	type
+indirect_candidates	inner	5	4	struct.ops:0
+indirect_candidates	inner	6	1	struct.ops:1
+indirect_candidates	open_entry	7	7	type
+indirect_target	static_entry	a	compiled_subprogram
+indirect_target	static_entry	b	compiled_subprogram
+indirect_target	query_entry	a	compiled_subprogram
+indirect_target	query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	a	compiled_subprogram
+indirect_target	selected_query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	c	compiled_subprogram
+indirect_target	relay_entry	__SCT__fixture	static_adapter
+indirect_target	wide_entry	wide	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	inner	a	compiled_subprogram
+indirect_target	inner	b	compiled_subprogram
+indirect_target	inner	d	native_import
+indirect_target	inner	component_e	component_export
+indirect_target	inner	c	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	open_entry	__SCT__fixture	compiled_subprogram
+indirect_target	open_entry	__SCT__relay	static_adapter
+indirect_target	open_entry	a	compiled_subprogram
+indirect_target	open_entry	b	compiled_subprogram
+indirect_target	open_entry	c	compiled_subprogram
+indirect_target	open_entry	d	native_import
+indirect_target	open_entry	component_e	component_export
+indirect_target	__SCT__fixture	a	compiled_subprogram
+indirect_target	__SCT__fixture	b	compiled_subprogram
+indirect_target	__SCT__relay	__SCT__fixture	compiled_subprogram
+PASS static call: live key changed target; installed set excludes unrelated same-type function; null faults
+PASS extracted transitive static adapter: relay follows live target and propagates fault
+PASS selected live keys: union of installed target sets; each selected key supplies its current pointer
+PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects
+EBPFOS_ARGUMENT_FRAME_TYPES	wide	6
+EBPFOS_ARGUMENT_FRAME_TYPES	wide_args	6
+PASS static call: live key changed target; installed set excludes unrelated same-type function; null faults
+PASS extracted transitive static adapter: relay follows live target and propagates fault
+PASS selected live keys: union of installed target sets; each selected key supplies its current pointer
+PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects
+warning: Linking two modules of different data layouts: '/tmp/ebpfos-indirect-rkuulvw1/helper.bc' is 'e-m:e-p:64:64-i64:64-i128:128-n32:64-S128' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+
+indirect_target	static_entry	a	compiled_subprogram
+indirect_target	static_entry	b	compiled_subprogram
+indirect_target	query_entry	a	compiled_subprogram
+indirect_target	query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	a	compiled_subprogram
+indirect_target	selected_query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	c	compiled_subprogram
+indirect_target	relay_entry	__SCT__fixture	static_adapter
+indirect_target	wide_entry	wide	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	inner	a	compiled_subprogram
+indirect_target	inner	b	compiled_subprogram
+indirect_target	inner	d	native_import
+indirect_target	inner	component_e	component_export
+indirect_target	inner	c	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	open_entry	__SCT__fixture	compiled_subprogram
+indirect_target	open_entry	__SCT__relay	static_adapter
+indirect_target	open_entry	a	compiled_subprogram
+indirect_target	open_entry	b	compiled_subprogram
+indirect_target	open_entry	c	compiled_subprogram
+indirect_target	open_entry	d	native_import
+indirect_target	open_entry	component_e	component_export
+indirect_target	__SCT__fixture	a	compiled_subprogram
+indirect_target	__SCT__fixture	b	compiled_subprogram
+indirect_target	__SCT__relay	__SCT__fixture	compiled_subprogram
+EBPFOS_ARGUMENT_FRAME_TYPES	wide	6
+EBPFOS_ARGUMENT_FRAME_TYPES	wide_args	6
+PASS BPF backend: no callx; stock verifier admission is measured in KVM
+"
+i-route-compiler-20261005/entry-abi-frame-tests.log,saved host diagnostic,"packed typed frames: 100000 native differential inputs
+packed typed frames: 100000 native differential inputs
+BTF frame offsets and pointer members retained; absent source types remain unspecified; BPF ELF emitted
+"
+i-route-compiler-20261005/typed-boundary-tests.log,saved host diagnostic,".........
+----------------------------------------------------------------------
+Ran 9 tests in 1.213s
+
+OK
+"
+i-route-compiler-20261005/host-tests.log,saved host diagnostic,".......
+----------------------------------------------------------------------
+Ran 7 tests in 0.642s
+
+OK
+"
+i-route-compiler-20261005/legacy-dispatch-tests.log,saved host diagnostic,"indirect_candidates	static_entry	0	2	static:__SCK__fixture:installed
+indirect_candidates	query_entry	1	2	static:__SCK__fixture:installed
+indirect_candidates	selected_query_entry	2	3	static:__SCK__fixture|__SCK__other:installed
+indirect_candidates	relay_entry	3	1	static:__SCK__relay:installed
+indirect_candidates	wide_entry	4	1	type
+indirect_candidates	inner	5	4	struct.ops:0
+indirect_candidates	inner	6	1	struct.ops:1
+indirect_candidates	open_entry	7	7	type
+indirect_target	static_entry	a	compiled_subprogram
+indirect_target	static_entry	b	compiled_subprogram
+indirect_target	query_entry	a	compiled_subprogram
+indirect_target	query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	a	compiled_subprogram
+indirect_target	selected_query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	c	compiled_subprogram
+indirect_target	relay_entry	__SCT__fixture	static_adapter
+indirect_target	wide_entry	wide	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	inner	a	compiled_subprogram
+indirect_target	inner	b	compiled_subprogram
+indirect_target	inner	d	native_import
+indirect_target	inner	component_e	component_export
+indirect_target	inner	c	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	open_entry	__SCT__fixture	compiled_subprogram
+indirect_target	open_entry	__SCT__relay	static_adapter
+indirect_target	open_entry	a	compiled_subprogram
+indirect_target	open_entry	b	compiled_subprogram
+indirect_target	open_entry	c	compiled_subprogram
+indirect_target	open_entry	d	native_import
+indirect_target	open_entry	component_e	component_export
+indirect_target	__SCT__fixture	a	compiled_subprogram
+indirect_target	__SCT__fixture	b	compiled_subprogram
+indirect_target	__SCT__relay	__SCT__fixture	compiled_subprogram
+PASS static call: live key changed target; installed set excludes unrelated same-type function; null faults
+PASS extracted transitive static adapter: relay follows live target and propagates fault
+PASS selected live keys: union of installed target sets; each selected key supplies its current pointer
+PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects
+PASS static call: live key changed target; installed set excludes unrelated same-type function; null faults
+PASS extracted transitive static adapter: relay follows live target and propagates fault
+PASS selected live keys: union of installed target sets; each selected key supplies its current pointer
+PASS 2001 inputs: compiled, bound export and native targets, six-argument compiled callback, native call counter, open callback, pointer identity, propagated faults before caller effects
+warning: Linking two modules of different data layouts: '/tmp/ebpfos-indirect-vbejphr9/helper.bc' is 'e-m:e-p:64:64-i64:64-i128:128-n32:64-S128' whereas 'llvm-link' is 'e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128'
+
+indirect_target	static_entry	a	compiled_subprogram
+indirect_target	static_entry	b	compiled_subprogram
+indirect_target	query_entry	a	compiled_subprogram
+indirect_target	query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	a	compiled_subprogram
+indirect_target	selected_query_entry	b	compiled_subprogram
+indirect_target	selected_query_entry	c	compiled_subprogram
+indirect_target	relay_entry	__SCT__fixture	static_adapter
+indirect_target	wide_entry	wide	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	inner	a	compiled_subprogram
+indirect_target	inner	b	compiled_subprogram
+indirect_target	inner	d	native_import
+indirect_target	inner	component_e	component_export
+indirect_target	inner	c	compiled_subprogram
+indirect_abi_prototype	d	IR scalar ABI; pointee types unknown
+indirect_target	open_entry	__SCT__fixture	compiled_subprogram
+indirect_target	open_entry	__SCT__relay	static_adapter
+indirect_target	open_entry	a	compiled_subprogram
+indirect_target	open_entry	b	compiled_subprogram
+indirect_target	open_entry	c	compiled_subprogram
+indirect_target	open_entry	d	native_import
+indirect_target	open_entry	component_e	component_export
+indirect_target	__SCT__fixture	a	compiled_subprogram
+indirect_target	__SCT__fixture	b	compiled_subprogram
+indirect_target	__SCT__relay	__SCT__fixture	compiled_subprogram
+PASS BPF backend: no callx; stock verifier admission is measured in KVM
+"
