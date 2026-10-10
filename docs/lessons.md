@@ -119,6 +119,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Equal BTF layouts did not establish a native call convention](lessons/btf-layout-versus-call-alignment.md) — Over-alignment changed register, hidden-return and stack placement without changing printed BTF layout.
 - [Retained requests were stranded by a stale reopening check](lessons/px1-work-reopen-empty-check.md) — Preserving a request FIFO did not resume work whose scheduling decision used an obsolete empty check.
 - [Re-adding a wake entry did not wake its already sleeping task](lessons/px1-wait-rebind-wakeup-gap.md) — A readiness condition survived replacement while its absent notification entry lost the wakeup.
+- [Inherited execution did not make the child the policy owner](lessons/cgroup-registration-owner-order.md) — Exact-parent registration needed the attached program and registry to share an owner.
 
 
 ## Measurement
@@ -185,6 +186,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Relative artifact paths changed meaning inside workload children](lessons/workload-artifact-path-bases.md) — Bazel, nginx and Spindle setup used artifact paths under a different directory or prefix.
 - [Nginx’s default worker owner did not fit the mapped guest filesystem](lessons/nginx-mapped-guest-ownership.md) — Physical validation failed on chown before pathname selection was exercised.
 - [Skipping a test suite did not make its unreadable fixtures disposable](lessons/spindle-write-only-fixtures.md) — Spindle’s serial workload still needed regular-file existence to distinguish EINVAL from ENOENT.
+- [The collector looked for direct boot observations at nested depth](lessons/readdir-observation-depth.md) — All guest cells completed but a mistaken optional argument blocked publication.
+- [BTF did not imply an fexit attachment site existed](lessons/tracing-btf-without-ftrace-site.md) — The retirement probe loaded but could not install a trampoline in the configured kernel.
 
 
 ## Process
