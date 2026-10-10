@@ -1,0 +1,1230 @@
+member,line_in_preview,record,key,value
+v-packed-cell-bounds-20261010/identity.json,0,json,base_commit,6a59ded16c68f4d62a516ac3ffcd9975fa22781d
+v-packed-cell-bounds-20261010/identity.json,0,json,wk_frozen,20261010T181917Z
+v-packed-cell-bounds-20261010/identity.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-packed-cell-bounds-20261010/identity.json,0,json,selected_root,acpi_ps_get_arg
+v-packed-cell-bounds-20261010/identity.json,0,json,unit,16930
+v-packed-cell-bounds-20261010/differential/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=3 globals=3 instructions=137
+v-packed-cell-bounds-20261010/differential/bpf-kvm.log,10,field,btf,13
+v-packed-cell-bounds-20261010/differential/bpf-kvm.log,10,field,functions,3
+v-packed-cell-bounds-20261010/differential/bpf-kvm.log,10,field,globals,3
+v-packed-cell-bounds-20261010/differential/bpf-kvm.log,10,field,instructions,137
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,.length,9
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].label,native-source
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].argv.length,4
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].argv[0],opt-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].argv[1],-passes=verify
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-btf-sizes-20261010/differential/native.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].argv[3],-disable-output
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[0].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].argv.length,4
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].argv[0],opt-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].argv[1],-passes=verify
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-btf-sizes-20261010/differential/bpf.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].argv[3],-disable-output
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[1].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].label,bpf-constant-tables
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/tables-candidate.so
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-btf-sizes-20261010/differential/bpf.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-btf-sizes-20261010/differential/tables.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[2].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].label,bpf-export-linkage
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv.length,8
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[0],opt-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/subprograms.so
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-btf-sizes-20261010/differential/tables.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[6],-o
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-btf-sizes-20261010/differential/fixed.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[3].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].label,bpf-object
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv.length,7
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[0],llc-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-btf-sizes-20261010/differential/fixed.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[5],-o
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-btf-sizes-20261010/differential/program.o
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[4].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].label,native-runner
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv.length,8
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-btf-sizes-20261010/differential/native.bc
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[6],-o
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-btf-sizes-20261010/differential/native
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[5].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].label,bpf-runner
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv.length,14
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[0],clang-18
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[1],-O2
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[2],-static
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[4],-I
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[6],-I
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[9],-lelf
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[10],-lz
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[11],-lzstd
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[12],-o
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-btf-sizes-20261010/differential/bpf
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[6].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].label,native-kvm
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-btf-sizes-20261010/differential/native-initramfs.gz
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].label,bpf-kvm
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv.length,16
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[0],qemu-system-x86_64
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[1],-enable-kvm
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[2],-cpu
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[3],host
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[4],-smp
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[5],4
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[6],-m
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[7],1024
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[8],-kernel
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[10],-initrd
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[11],/workspaces/repository/.build/v-btf-sizes-20261010/differential/bpf-initramfs.gz
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[12],-append
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[14],-nographic
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].argv[15],-no-reboot
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].returncode,0
+v-packed-cell-bounds-20261010/differential/commands.json,0,json,[8].stopped_after_marker,true
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,entry,packed_lookup
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,paired_cases,8192
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,differences,0
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,observation_start,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,observation_selector,false
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,writer_view,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_7061636b65645f6c6f6f6b7570
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,distinct_results.length,5671
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,first_argument_range[0],0
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,first_argument_range[1],255
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,vcpus,4
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,input_seed_stride,1
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,scalar_global_words.length,0
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,linker_map,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,linker_map_sha256,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,native_control_bitcode,/workspaces/repository/.build/v-btf-sizes-20261010/control-native.bc
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,bpf_unit,null
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,bpf_control_bitcode,/workspaces/repository/.build/v-btf-sizes-20261010/control-bpf.bc
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-packed-cell-bounds-20261010/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-packed-cell-bounds-20261010/differential/stock-verifier.log,11641,observation,text,processed 1767 insns (limit 1000000) max_states_per_insn 5 total_states 98 peak_states 72 mark_read 0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,.length,11
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].name,assemble
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].argv.length,4
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].argv[0],llvm-as-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].argv[1],results/v-packed-cell-bounds-20261010/test-selected/source.ll
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].argv[2],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].argv[3],results/v-packed-cell-bounds-20261010/test-selected/source.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[0].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].name,lower
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv.length,6
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv[3],results/v-packed-cell-bounds-20261010/test-selected/source.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv[4],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].argv[5],results/v-packed-cell-bounds-20261010/test-selected/fixed.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[1].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].name,fixed-ir
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].argv.length,4
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].argv[1],results/v-packed-cell-bounds-20261010/test-selected/fixed.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].argv[2],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].argv[3],-
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[2].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].name,repeat
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv.length,6
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv[3],results/v-packed-cell-bounds-20261010/test-selected/fixed.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv[4],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].argv[5],results/v-packed-cell-bounds-20261010/test-selected/twice.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[3].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].name,twice-ir
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].argv.length,4
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].argv[1],results/v-packed-cell-bounds-20261010/test-selected/twice.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].argv[2],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].argv[3],-
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[4].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].name,source-object
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv.length,7
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[4],results/v-packed-cell-bounds-20261010/test-selected/source.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[5],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].argv[6],results/v-packed-cell-bounds-20261010/test-selected/source.o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[5].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].name,source-library
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].argv.length,5
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].argv[1],-shared
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].argv[2],results/v-packed-cell-bounds-20261010/test-selected/source.o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].argv[3],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].argv[4],results/v-packed-cell-bounds-20261010/test-selected/source.so
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[6].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].name,fixed-object
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv.length,7
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[4],results/v-packed-cell-bounds-20261010/test-selected/fixed.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[5],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].argv[6],results/v-packed-cell-bounds-20261010/test-selected/fixed.o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[7].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].name,fixed-library
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].argv.length,5
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].argv[1],-shared
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].argv[2],results/v-packed-cell-bounds-20261010/test-selected/fixed.o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].argv[3],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].argv[4],results/v-packed-cell-bounds-20261010/test-selected/fixed.so
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[8].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].name,native
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].argv.length,5
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].argv[2],results/v-packed-cell-bounds-20261010/test-selected/source.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].argv[3],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].argv[4],results/v-packed-cell-bounds-20261010/test-selected/native.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[9].rc,0
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].name,native-after
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv.length,6
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv[3],results/v-packed-cell-bounds-20261010/test-selected/native.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv[4],-o
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].argv[5],results/v-packed-cell-bounds-20261010/test-selected/native-after.bc
+v-packed-cell-bounds-20261010/test-selected/commands.json,0,json,[10].rc,0
+v-packed-cell-bounds-20261010/test-selected/summary.json,0,json,host_pairs,191
+v-packed-cell-bounds-20261010/test-selected/summary.json,0,json,excluded,18
+v-packed-cell-bounds-20261010/test-selected/summary.json,0,json,idempotent,true
+v-packed-cell-bounds-20261010/test-selected/summary.json,0,json,native_unchanged,true
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.rc,-13
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.errno,13
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.stage,load
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.load_instructions,254
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.global_functions,0
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.verifier_log,"func#0 @0
+func#1 @5
+topo_order[0] = __wk_btf_616370695f70735f6765745f6f70636f64655f6e616d65
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+R4 max value is outside of the allowed memory range
+processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0"
+v-packed-cell-bounds-20261010/phi-only-verdict.json.gz,0,json,169172.libbpf_log,"libbpf: elf: skipping relo section(8) .rel.data.rel.ro for section(7) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/169172.o'
+"
+v-packed-cell-bounds-20261010/snapshot-initial-failure.txt,2,observation,text,clang++-18 failed with:
+v-packed-cell-bounds-20261010/snapshot-initial-failure.txt,3,observation,text,results/v-packed-cell-bounds-20261010/compiler-source/constant_record_tables.h:3:10: fatal error: ../debug_linkage.h file not found
+v-packed-cell-bounds-20261010/snapshot-initial-failure.txt,5,observation,text,An orchestration retry also stopped at Python SyntaxError: expected else after if expression (else169301). No compiler or guest ran in that retry.
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,28,repeated_observation,occurrences,16
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,28,repeated_observation,last_source_line,183
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,48,repeated_observation,occurrences,3
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,48,repeated_observation,last_source_line,134
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,53,repeated_observation,occurrences,4
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,53,repeated_observation,last_source_line,190
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,57,repeated_observation,occurrences,4
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,57,repeated_observation,last_source_line,194
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,28,observation,text,br label %table.result
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,48,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,53,observation,text,read:                                             ; preds = %table.result
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,57,observation,text,missing:                                          ; preds = %table.result
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,185,observation,text,"table.result:                                     ; preds = %table.next6, %table.element5, %table.element3, %table.element"
+v-packed-cell-bounds-20261010/test-nested/twice-ir.log,259,observation,text,ret i64 %result
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,.length,13
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].label,assemble
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].argv.length,4
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].argv[0],llvm-as-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].argv[1],results/v-packed-cell-bounds-20261010/test-nested/source.ll
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].argv[2],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].argv[3],results/v-packed-cell-bounds-20261010/test-nested/source.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[0].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].label,lower
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv.length,6
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv[3],results/v-packed-cell-bounds-20261010/test-nested/source.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv[4],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].argv[5],results/v-packed-cell-bounds-20261010/test-nested/fixed.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[1].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].label,fixed-ir
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].argv.length,4
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].argv[1],results/v-packed-cell-bounds-20261010/test-nested/fixed.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].argv[2],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].argv[3],-
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[2].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].label,repeat
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv.length,6
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv[3],results/v-packed-cell-bounds-20261010/test-nested/fixed.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv[4],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].argv[5],results/v-packed-cell-bounds-20261010/test-nested/twice.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[3].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].label,twice-ir
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].argv.length,4
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].argv[1],results/v-packed-cell-bounds-20261010/test-nested/twice.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].argv[2],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].argv[3],-
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[4].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].label,source-object
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv.length,7
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[4],results/v-packed-cell-bounds-20261010/test-nested/source.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[5],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].argv[6],results/v-packed-cell-bounds-20261010/test-nested/source.o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[5].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].label,source-library
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].argv.length,5
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].argv[1],-shared
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].argv[2],results/v-packed-cell-bounds-20261010/test-nested/source.o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].argv[3],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].argv[4],results/v-packed-cell-bounds-20261010/test-nested/source.so
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[6].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].label,fixed-object
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv.length,7
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[4],results/v-packed-cell-bounds-20261010/test-nested/fixed.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[5],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].argv[6],results/v-packed-cell-bounds-20261010/test-nested/fixed.o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[7].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].label,fixed-library
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].argv.length,5
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].argv[1],-shared
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].argv[2],results/v-packed-cell-bounds-20261010/test-nested/fixed.o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].argv[3],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].argv[4],results/v-packed-cell-bounds-20261010/test-nested/fixed.so
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[8].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].label,native
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].argv.length,5
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].argv[2],results/v-packed-cell-bounds-20261010/test-nested/source.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].argv[3],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].argv[4],results/v-packed-cell-bounds-20261010/test-nested/native.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[9].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].label,native-unchanged
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv.length,6
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv[3],results/v-packed-cell-bounds-20261010/test-nested/native.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv[4],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].argv[5],results/v-packed-cell-bounds-20261010/test-nested/native-fixed.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[10].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].label,native-ir
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].argv.length,4
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].argv[1],results/v-packed-cell-bounds-20261010/test-nested/native.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].argv[2],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].argv[3],-
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[11].rc,0
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].label,native-fixed-ir
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].argv.length,4
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].argv[1],results/v-packed-cell-bounds-20261010/test-nested/native-fixed.bc
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].argv[2],-o
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].argv[3],-
+v-packed-cell-bounds-20261010/test-nested/commands.json,0,json,[12].rc,0
+v-packed-cell-bounds-20261010/test-nested/native-fixed-ir.log,83,observation,text,ret i64 %result
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,28,repeated_observation,occurrences,16
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,28,repeated_observation,last_source_line,183
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,48,repeated_observation,occurrences,3
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,48,repeated_observation,last_source_line,134
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,53,repeated_observation,occurrences,4
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,53,repeated_observation,last_source_line,190
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,57,repeated_observation,occurrences,4
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,57,repeated_observation,last_source_line,194
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,28,observation,text,br label %table.result
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,48,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,53,observation,text,read:                                             ; preds = %table.result
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,57,observation,text,missing:                                          ; preds = %table.result
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,185,observation,text,"table.result:                                     ; preds = %table.next6, %table.element5, %table.element3, %table.element"
+v-packed-cell-bounds-20261010/test-nested/fixed-ir.log,259,observation,text,ret i64 %result
+v-packed-cell-bounds-20261010/test-nested/native-ir.log,83,observation,text,ret i64 %result
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,host_pairs,181
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,nested_pointer_loads,4
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,nested_integer_loads,1
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,chained_lookup_indices_retained,true
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,modular_and_cross_row_addresses,true
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,implicit_trailing_zero,true
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,narrow_signed_indices,true
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,exclusions,9
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,native_unchanged,true
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,idempotent,true
+v-packed-cell-bounds-20261010/test-nested/summary.json,0,json,stock_admission_claim,false
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,37,repeated_observation,occurrences,11
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,37,repeated_observation,last_source_line,132
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,56,repeated_observation,occurrences,2
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,56,repeated_observation,last_source_line,134
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,61,repeated_observation,occurrences,2
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,61,repeated_observation,last_source_line,139
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,156,repeated_observation,occurrences,3
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,156,repeated_observation,last_source_line,164
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,37,observation,text,br label %table.result
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,56,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,61,observation,text,read:                                             ; preds = %table.result
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,65,observation,text,empty:                                            ; preds = %table.result
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,94,observation,text,"table.result:                                     ; preds = %table.next2, %table.element1, %table.element"
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,143,observation,text,"empty:                                            ; preds = %table.result, %0"
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,156,observation,text,br label %array.read.result
+v-packed-cell-bounds-20261010/test-tables/twice-ir.log,166,observation,text,"array.read.result:                                ; preds = %array.read.cell3, %array.read.cell1, %array.read.cell"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,.length,29
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[0].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[0].argv[0],llvm-as-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[0].argv[1],results/v-packed-cell-bounds-20261010/test-tables/source.ll
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[0].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[0].argv[3],results/v-packed-cell-bounds-20261010/test-tables/source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[0].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv[3],results/v-packed-cell-bounds-20261010/test-tables/source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].argv[5],results/v-packed-cell-bounds-20261010/test-tables/fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[1].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv[3],results/v-packed-cell-bounds-20261010/test-tables/fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].argv[5],results/v-packed-cell-bounds-20261010/test-tables/twice.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[2].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[3].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[3].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[3].argv[1],results/v-packed-cell-bounds-20261010/test-tables/fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[3].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[3].argv[3],-
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[3].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[4].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[4].argv[1],results/v-packed-cell-bounds-20261010/test-tables/twice.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[4].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[4].argv[3],-
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[4].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv.length,7
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[4],results/v-packed-cell-bounds-20261010/test-tables/source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[5],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].argv[6],results/v-packed-cell-bounds-20261010/test-tables/source.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[5].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].argv[1],-shared
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].argv[2],results/v-packed-cell-bounds-20261010/test-tables/source.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].argv[4],results/v-packed-cell-bounds-20261010/test-tables/source.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[6].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv.length,7
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[4],results/v-packed-cell-bounds-20261010/test-tables/fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[5],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].argv[6],results/v-packed-cell-bounds-20261010/test-tables/fixed.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[7].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].argv[1],-shared
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].argv[2],results/v-packed-cell-bounds-20261010/test-tables/fixed.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].argv[4],results/v-packed-cell-bounds-20261010/test-tables/fixed.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[8].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].argv[2],results/v-packed-cell-bounds-20261010/test-tables/source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].argv[4],results/v-packed-cell-bounds-20261010/test-tables/native.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[9].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv[3],results/v-packed-cell-bounds-20261010/test-tables/native.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].argv[5],results/v-packed-cell-bounds-20261010/test-tables/native-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[10].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[11].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[11].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[11].argv[1],results/v-packed-cell-bounds-20261010/test-tables/native.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[11].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[11].argv[3],-
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[11].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[12].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[12].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[12].argv[1],results/v-packed-cell-bounds-20261010/test-tables/native-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[12].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[12].argv[3],-
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[12].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[13].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[13].argv[0],llvm-as-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[13].argv[1],results/v-packed-cell-bounds-20261010/test-tables/packed-source.ll
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[13].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[13].argv[3],results/v-packed-cell-bounds-20261010/test-tables/packed-source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[13].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv[3],results/v-packed-cell-bounds-20261010/test-tables/packed-source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].argv[5],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[14].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[15].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[15].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[15].argv[1],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[15].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[15].argv[3],-
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[15].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv[3],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].argv[5],results/v-packed-cell-bounds-20261010/test-tables/packed-twice.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[16].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv.length,7
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[4],results/v-packed-cell-bounds-20261010/test-tables/packed-source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[5],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].argv[6],results/v-packed-cell-bounds-20261010/test-tables/packed-source.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[17].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].argv[1],-shared
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].argv[2],results/v-packed-cell-bounds-20261010/test-tables/packed-source.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].argv[4],results/v-packed-cell-bounds-20261010/test-tables/packed-source.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[18].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv.length,7
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[4],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[5],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].argv[6],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[19].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].argv[1],-shared
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].argv[2],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].argv[4],results/v-packed-cell-bounds-20261010/test-tables/packed-fixed.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[20].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[21].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[21].argv[0],llvm-as-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[21].argv[1],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.ll
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[21].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[21].argv[3],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[21].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv[3],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].argv[5],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[22].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[23].argv.length,4
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[23].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[23].argv[1],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[23].argv[2],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[23].argv[3],-
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[23].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv.length,6
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv[3],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv[4],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].argv[5],results/v-packed-cell-bounds-20261010/test-tables/bounded-twice.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[24].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv.length,7
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[4],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[5],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].argv[6],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[25].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].argv[1],-shared
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].argv[2],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].argv[4],results/v-packed-cell-bounds-20261010/test-tables/bounded-source.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[26].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv.length,7
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[4],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.bc
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[5],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].argv[6],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[27].returncode,0
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].argv.length,5
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].argv[1],-shared
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].argv[2],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].argv[3],-o
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].argv[4],results/v-packed-cell-bounds-20261010/test-tables/bounded-fixed.so
+v-packed-cell-bounds-20261010/test-tables/commands.json,0,json,[28].returncode,0
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,37,repeated_observation,occurrences,11
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,37,repeated_observation,last_source_line,132
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,56,repeated_observation,occurrences,2
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,56,repeated_observation,last_source_line,134
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,61,repeated_observation,occurrences,2
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,61,repeated_observation,last_source_line,139
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,156,repeated_observation,occurrences,3
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,156,repeated_observation,last_source_line,164
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,37,observation,text,br label %table.result
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,56,observation,text,"table.result:                                     ; preds = %table.next4, %table.element3, %table.element1, %table.element"
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,61,observation,text,read:                                             ; preds = %table.result
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,65,observation,text,empty:                                            ; preds = %table.result
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,94,observation,text,"table.result:                                     ; preds = %table.next2, %table.element1, %table.element"
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,143,observation,text,"empty:                                            ; preds = %table.result, %0"
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,156,observation,text,br label %array.read.result
+v-packed-cell-bounds-20261010/test-tables/fixed-ir.log,166,observation,text,"array.read.result:                                ; preds = %array.read.cell3, %array.read.cell1, %array.read.cell"
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,pointer_origins_preserved,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,scalar_values_preserved,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,modular_gep_indices_preserved,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,host_comparisons,39
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,source_index_based_null_test_preserved,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,mutable_weak_volatile_atomic_and_undefined_objects_excluded,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,actual_allocation_preserved_through_array_views,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,function_tables_excluded,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,native_unchanged,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,idempotent,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,packed_integer_host_cases,867
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,packed_selection_limit,32
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,bounded_cell_host_cases,1320
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,packed_capacity_partial_volatile_atomic_excluded,true
+v-packed-cell-bounds-20261010/test-tables/summary.json,0,json,stock_admission_claim,false
+v-packed-cell-bounds-20261010/opcode-scoped.json,0,json,before.id,169170
+v-packed-cell-bounds-20261010/opcode-scoped.json,0,json,before.slots,26
+v-packed-cell-bounds-20261010/opcode-scoped.json,0,json,after.id,169171
+v-packed-cell-bounds-20261010/opcode-scoped.json,0,json,after.slots,252
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.rc,-13
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.errno,13
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.stage,load
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.load_instructions,31
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.global_functions,0
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.verifier_log,"func#0 @0
+func#1 @5
+topo_order[0] = __wk_btf_616370695f70735f6765745f6f70636f64655f6e616d65
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+R4 max value is outside of the allowed memory range
+processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169170.libbpf_log,"libbpf: elf: skipping relo section(8) .rel.data.rel.ro for section(7) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/169170.o'
+"
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.rc,0
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.errno,22
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.stage,load
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.load_instructions,255
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.global_functions,2
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.verifier_log,"func#0 @0
+func#1 @5
+topo_order[0] = __wk_btf_616370695f70735f6765745f6f70636f64655f6e616d65
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_616370695f70735f6765745f6f70636f64655f6e616d65') is safe for any args that match its prototype
+processed 963 insns (limit 1000000) max_states_per_insn 5 total_states 64 peak_states 55 mark_read 0"
+v-packed-cell-bounds-20261010/opcode-verdicts.json.gz,0,json,169171.libbpf_log,"libbpf: elf: skipping relo section(8) .rel.data.rel.ro for section(7) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(27) .eh_frame
+libbpf: elf: skipping relo section(28) .rel.eh_frame for section(27) .eh_frame
+"
+v-packed-cell-bounds-20261010/scoped.json,0,json,before.id,169300
+v-packed-cell-bounds-20261010/scoped.json,0,json,before.slots,84
+v-packed-cell-bounds-20261010/scoped.json,0,json,after.id,169301
+v-packed-cell-bounds-20261010/scoped.json,0,json,after.slots,310
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,.length,33
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[0].id,1423
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[0].function,regs_query_register_offset
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[0].verifier_message,"invalid access to map value, value_size=352 off=352 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[0].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[0].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[0].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[1].id,1424
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[1].function,regs_query_register_name
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[1].verifier_message,"invalid access to map value, value_size=352 off=352 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[1].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[1].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[1].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[2].id,1456
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[2].function,cache_ap_offline
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[2].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[2].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[2].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[2].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[3].id,1536
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[3].function,x86_match_cpu
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[3].verifier_message,"invalid access to map value, value_size=1096 off=8992 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[3].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[3].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[3].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[4].id,1554
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[4].function,l1d_flush_parse_cmdline
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[4].verifier_message,"invalid access to map value, value_size=9 off=9 size=1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[4].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[4].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[4].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[5].id,1916
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[5].function,set_cpu_sibling_map
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[5].verifier_message,"invalid access to map value, value_size=804 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[5].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[5].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[5].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[6].id,2065
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[6].function,default_cpu_present_to_apicid
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[6].verifier_message,"invalid access to map value, value_size=84 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[6].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[6].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[6].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[7].id,2647
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[7].function,jit_fill_hole
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[7].verifier_message,"invalid access to map value, value_size=4 off=0 size=-1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[7].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[7].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[7].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[8].id,2793
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[8].function,test_taint
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[8].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[8].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[8].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[8].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[9].id,2918
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[9].function,set_cpu_online
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[9].verifier_message,"invalid access to map value, value_size=25 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[9].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[9].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[9].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[10].id,2919
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[10].function,set_cpu_possible
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[10].verifier_message,"invalid access to map value, value_size=25 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[10].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[10].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[10].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[11].id,4878
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[11].function,dirty_sched_domain_sysctl
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[11].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[11].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[11].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[11].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[12].id,8360
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[12].function,bpf_jit_fill_hole_with_zero
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[12].verifier_message,"invalid access to map value, value_size=4 off=0 size=-1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[12].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[12].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[12].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[13].id,9222
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[13].function,htab_map_get_next_key
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[13].verifier_message,"invalid access to map value, value_size=329 off=328 size=-1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[13].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[13].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[13].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[14].id,9758
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[14].function,hash_cands
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[14].verifier_message,"invalid access to map value, value_size=12 off=0 size=16"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[14].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[14].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[14].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[15].id,9925
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[15].function,bpf_struct_ops_map_sys_lookup_elem
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[15].verifier_message,"invalid access to map value, value_size=328 off=320 size=-1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[15].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[15].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[15].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[16].id,11557
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[16].function,need_update
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[16].verifier_message,"invalid access to map value, value_size=4740 off=5008 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[16].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[16].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[16].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[17].id,11638
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[17].function,pfn_range_intersects_zones
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[17].verifier_message,"invalid access to map value, value_size=4696 off=5000 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[17].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[17].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[17].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[18].id,11830
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[18].function,kmalloc_size_roundup
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[18].verifier_message,"invalid access to map value, value_size=120 off=2040 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[18].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[18].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[18].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[19].id,11844
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[19].function,si_mem_available
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[19].verifier_message,"invalid access to map value, value_size=5288 off=6088 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[19].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[19].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[19].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[20].id,12314
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[20].function,addr_to_vb_xa
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[20].verifier_message,"invalid access to map value, value_size=128 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[20].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[20].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[20].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[21].id,14727
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[21].function,get_idle_time
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[21].verifier_message,"invalid access to map value, value_size=24 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[21].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[21].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[21].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[22].id,14788
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[22].function,sysctl_is_alias
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[22].verifier_message,"invalid access to map value, value_size=80 off=80 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[22].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[22].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[22].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[23].id,15792
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[23].function,acpi_get_entry_length
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[23].verifier_message,"invalid access to map value, value_size=12 off=0 size=16"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[23].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[23].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[23].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[24].id,16917
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[24].function,acpi_ps_get_opcode_name
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[24].verifier_message,"invalid access to map value, value_size=3144 off=6120 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[24].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[24].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[24].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[25].id,16930
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[25].function,acpi_ps_get_arg
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[25].verifier_message,"invalid access to map value, value_size=3144 off=6139 size=1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[25].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[25].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[25].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[26].id,17048
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[26].function,acpi_ut_check_and_repair_ascii
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[26].verifier_message,"invalid access to map value, value_size=16 off=0 size=-1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[26].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[26].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[26].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[27].id,18851
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[27].function,get_cpu_device
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[27].verifier_message,"invalid access to map value, value_size=92 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[27].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[27].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[27].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[28].id,18857
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[28].function,cpu_is_hotpluggable
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[28].verifier_message,"invalid access to map value, value_size=92 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[28].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[28].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[28].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[29].id,19655
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[29].function,rtc_ktime_to_tm
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[29].verifier_message,"invalid access to map value, value_size=16 off=0 size=36"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[29].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[29].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[29].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[30].id,20243
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[30].function,cpuidle_governor_latency_req
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[30].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[30].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[30].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[30].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].id,20907
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].function,copy_mc_to_kernel
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].verifier_message,"invalid access to map value, value_size=348 off=336 size=-1"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].blocking_callees.length,1
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].blocking_callees[0],copy_mc_enhanced_fast_string
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[31].own_body_admitted,false
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[32].id,20936
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[32].function,inat_get_xop_attribute
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[32].verifier_message,"invalid access to map value, value_size=192 off=2040 size=8"
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[32].blocking_callees.length,0
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[32].compiled,true
+v-packed-cell-bounds-20261010/wk-map-rows.json,0,json,[32].own_body_admitted,false
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.rc,-13
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.errno,13
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.stage,load
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.load_instructions,98
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.global_functions,0
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.processed.length,1
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.processed[0],55
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.root_safe,false
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169300.terminal,"ree.c:53
+64: (71) r1 = *(u8 *)(r3 +19)
+invalid access to map value, value_size=3144 off=6139 size=1
+R3 max value is outside of the allowed memory range
+processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+"
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.rc,-28
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.errno,28
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.stage,load
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.load_instructions,324
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.global_functions,0
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.processed.length,1
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.processed[0],122730
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.root_safe,false
+v-packed-cell-bounds-20261010/scoped-verdicts.json,0,json,169301.terminal,"b4) w7 = 1
+318: R7=1
+305: (b4) w7 = 1                      ; R7=1
+306: (56) if w6 != 0x0 goto pc+1
+The sequence of 8193 jumps is too complex.
+processed 122730 insns (limit 1000000) max_states_per_insn 4 total_states 1652 peak_states 1652 mark_read 0
+"
+v-packed-cell-bounds-20261010/test-storage/twice-ir.log,171,repeated_observation,occurrences,6
+v-packed-cell-bounds-20261010/test-storage/twice-ir.log,171,repeated_observation,last_source_line,415
+v-packed-cell-bounds-20261010/test-storage/twice-ir.log,171,observation,text,ret i64 %result
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,.length,11
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].name,assemble
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].argv.length,4
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].argv[0],llvm-as-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].argv[1],results/v-packed-cell-bounds-20261010/test-storage/source.ll
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].argv[2],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].argv[3],results/v-packed-cell-bounds-20261010/test-storage/source.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[0].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].name,lower
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv.length,6
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv[3],results/v-packed-cell-bounds-20261010/test-storage/source.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv[4],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].argv[5],results/v-packed-cell-bounds-20261010/test-storage/fixed.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[1].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].name,fixed-ir
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].argv.length,4
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].argv[1],results/v-packed-cell-bounds-20261010/test-storage/fixed.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].argv[2],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].argv[3],-
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[2].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].name,repeat
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv.length,6
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv[3],results/v-packed-cell-bounds-20261010/test-storage/fixed.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv[4],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].argv[5],results/v-packed-cell-bounds-20261010/test-storage/twice.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[3].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].name,twice-ir
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].argv.length,4
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].argv[0],llvm-dis-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].argv[1],results/v-packed-cell-bounds-20261010/test-storage/twice.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].argv[2],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].argv[3],-
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[4].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].name,source-object
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv.length,7
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[4],results/v-packed-cell-bounds-20261010/test-storage/source.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[5],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].argv[6],results/v-packed-cell-bounds-20261010/test-storage/source.o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[5].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].name,source-library
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].argv.length,5
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].argv[1],-shared
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].argv[2],results/v-packed-cell-bounds-20261010/test-storage/source.o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].argv[3],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].argv[4],results/v-packed-cell-bounds-20261010/test-storage/source.so
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[6].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].name,fixed-object
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv.length,7
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[0],llc-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[2],-relocation-model=pic
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[3],-filetype=obj
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[4],results/v-packed-cell-bounds-20261010/test-storage/fixed.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[5],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].argv[6],results/v-packed-cell-bounds-20261010/test-storage/fixed.o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[7].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].name,fixed-library
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].argv.length,5
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].argv[0],clang-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].argv[1],-shared
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].argv[2],results/v-packed-cell-bounds-20261010/test-storage/fixed.o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].argv[3],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].argv[4],results/v-packed-cell-bounds-20261010/test-storage/fixed.so
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[8].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].name,native
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].argv.length,5
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].argv[1],-mtriple=x86_64-pc-linux-gnu
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].argv[2],results/v-packed-cell-bounds-20261010/test-storage/source.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].argv[3],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].argv[4],results/v-packed-cell-bounds-20261010/test-storage/native.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[9].rc,0
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].name,native-after
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv.length,6
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv[0],opt-18
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv[2],"-passes=ebpfos-constant-table-loads,verify"
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv[3],results/v-packed-cell-bounds-20261010/test-storage/native.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv[4],-o
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].argv[5],results/v-packed-cell-bounds-20261010/test-storage/native-after.bc
+v-packed-cell-bounds-20261010/test-storage/commands.json,0,json,[10].rc,0
+v-packed-cell-bounds-20261010/test-storage/fixed-ir.log,171,repeated_observation,occurrences,6
+v-packed-cell-bounds-20261010/test-storage/fixed-ir.log,171,repeated_observation,last_source_line,415
+v-packed-cell-bounds-20261010/test-storage/fixed-ir.log,171,observation,text,ret i64 %result
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,host_pairs,1802
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,folded_loads,11
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,exclusions,5
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,modular_addresses,true
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,scalar_limit_words,32
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,predicate_projection,true
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,scalar_word_masks,true
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,native_unchanged,true
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,idempotent,true
+v-packed-cell-bounds-20261010/test-storage/summary.json,0,json,stock_admission_claim,false
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,2,observation,text,"+seed,index,salt_hex,condition_hex,second_input_hex,native_bpf_a_hex,native_bpf_b_hex,native_bpf_result_hex,all_six_words_equal"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16402,observation,text,"+scoped stock,opcode:169170:processed,24,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16418,observation,text,"+scoped stock,opcode:169171:processed,963,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16434,observation,text,"+scoped stock,phi_only:169172:processed,67,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16450,observation,text,"+scoped stock,argument_reader:169300:processed,55,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16466,observation,text,"+scoped stock,argument_reader:169301:processed,122730,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16470,observation,text,"+scoped stock,new_independent_bodies,1,acpi_ps_get_opcode_name only; acpi_ps_get_arg remains rejected"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16472,observation,text,"+scoped stock,argument_remaining_failure,The sequence of 8193 jumps is too complex.,verifier rules and limits unchanged"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16482,observation,text,"+WK,completed_baseline,20261010T162136Z,13964 compiled / 2910 admitted / 2699 closed; zero losses"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16486,observation,text,"+WK,eligible_first_failure_rows,2,acpi_ps_get_opcode_name and acpi_ps_get_arg; focused gain 1"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16510,observation,text,"+differential,distinct_results,5671,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16518,observation,text,"+differential,processed,1767,"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16612,observation,text,"+initial preparation,snapshot_failure,../debug_linkage.h not found,fixed relative source/header layout; no plugin produced; diagnostic retained"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16614,observation,text,"+initial preparation,orchestration_failure,SyntaxError: expected else after if expression,no compiler or KVM ran in that retry"
+v-packed-cell-bounds-20261010/csv-whitespace-check.log,16652,observation,text,"+compiler,result-codec:sha256,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,"
+v-packed-cell-bounds-20261010/build-commands.json,0,json,.length,5
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv.length,17
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[0],clang++-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[2],-std=c++17
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[3],-fno-exceptions
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[4],-funwind-tables
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[5],-D_GNU_SOURCE
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[9],-O2
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[10],-fPIC
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[11],-shared
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[12],tools/componentizer/idioms/constant_table_loads.cpp
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[14],-lLLVM-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[15],-o
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].argv[16],.build/v-btf-sizes-20261010/tables.so
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[0].returncode,0
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv.length,17
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[0],clang++-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[1],-I/usr/lib/llvm-18/include
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[2],-std=c++17
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[3],-fno-exceptions
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[4],-funwind-tables
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[5],-D_GNU_SOURCE
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[6],-D__STDC_CONSTANT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[7],-D__STDC_FORMAT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[8],-D__STDC_LIMIT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[9],-O2
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[10],-fPIC
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[11],-shared
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[12],results/v-packed-cell-bounds-20261010/compiler-source/idioms/constant_table_loads.cpp
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[13],-L/usr/lib/llvm-18/lib
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[14],-lLLVM-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[15],-o
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].argv[16],results/v-packed-cell-bounds-20261010/compiler/tables.so
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[1].returncode,0
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv.length,17
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[0],clang++-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[1],-I/usr/lib/llvm-18/include
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[2],-std=c++17
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[3],-fno-exceptions
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[4],-funwind-tables
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[5],-D_GNU_SOURCE
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[6],-D__STDC_CONSTANT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[7],-D__STDC_FORMAT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[8],-D__STDC_LIMIT_MACROS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[9],-O2
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[10],-fPIC
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[11],-shared
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[12],results/v-packed-cell-bounds-20261010/compiler-source/idioms/constant_table_loads-phi-only.cpp
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[13],-L/usr/lib/llvm-18/lib
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[14],-lLLVM-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[15],-o
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].argv[16],results/v-packed-cell-bounds-20261010/compiler/tables-phi-only.so
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[2].returncode,0
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv.length,11
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[0],clang-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[1],-target
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[2],bpf
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[3],-O2
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[4],-g
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[5],-emit-llvm
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[6],-c
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[7],-DPACKED_CELL_BOUNDS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[8],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[9],-o
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].argv[10],.build/v-btf-sizes-20261010/control-bpf.bc
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[3].returncode,0
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv.length,9
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[0],clang-18
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[1],-O2
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[2],-g
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[3],-emit-llvm
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[4],-c
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[5],-DPACKED_CELL_BOUNDS
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[6],tools/componentizer/idioms/fixtures/constant_data_tables.c
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[7],-o
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].argv[8],.build/v-btf-sizes-20261010/control-native.bc
+v-packed-cell-bounds-20261010/build-commands.json,0,json,[4].returncode,0
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,regular_files,435
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,member_bytes,31666732
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..bc,61
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..json,16
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..o,18
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..log,75
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..gz,45
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..so,39
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..ll,9
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,4
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..py,9
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..c,2
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..h,149
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,6
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,12
+v-packed-cell-bounds-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,39

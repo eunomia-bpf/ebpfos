@@ -1,0 +1,30 @@
+key,value
+entry,packed_lookup
+paired_cases,8192
+differences,0
+writer_address_input_mask,
+scalar_input_limit,
+scalar_argument_masks,[]
+percpu_scalar_storage,False
+observation_start,
+observation_selector,False
+writer_view,
+pinned_guest_cpu,
+verifier_entry,__wk_btf_7061636b65645f6c6f6f6b7570
+first_argument_range,"[0, 255]"
+vcpus,4
+input_seed_stride,1
+scalar_global_words,[]
+linker_map,
+linker_map_sha256,
+native_source,/workspaces/repository/tools/componentizer/idioms/fixtures/constant_data_tables.c
+native_control_bitcode,/workspaces/repository/.build/v-btf-sizes-20261010/control-native.bc
+native_scalar_global_inputs,[]
+bpf_unit,
+bpf_control_bitcode,/workspaces/repository/.build/v-btf-sizes-20261010/control-bpf.bc
+image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+compiler,Ubuntu LLVM version 18.1.3

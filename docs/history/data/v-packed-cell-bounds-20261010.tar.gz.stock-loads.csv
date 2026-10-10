@@ -1,0 +1,6 @@
+group,id,rc,errno,stage,load_instructions,global_functions,named_global,named_global_safe,processed,terminal,log_scope
+opcode,169170,-13,13,load,31,0,acpi_ps_get_opcode_name,False,24,"invalid access to map value, value_size=3144 off=6120 size=8; R4 max value is outside of the allowed memory range",
+opcode,169171,0,22,load,255,2,acpi_ps_get_opcode_name,True,963,,
+phi_only,169172,-13,13,load,254,0,acpi_ps_get_opcode_name,False,67,"invalid access to map value, value_size=3144 off=6120 size=8; R4 max value is outside of the allowed memory range",
+argument_reader,169300,-13,13,load,98,0,acpi_ps_get_arg,False,55,"invalid access to map value, value_size=3144 off=6139 size=1",complete retained log
+argument_reader,169301,-28,28,load,324,0,acpi_ps_get_arg,False,122730,The sequence of 8193 jumps is too complex.,suffix only
