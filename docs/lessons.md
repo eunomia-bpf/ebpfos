@@ -303,6 +303,7 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 - [A compiled exception path lacked the guest’s unwind support](lessons/bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 - [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
+- [A fixed wait slot did not identify every Linux wait queue](lessons/fixed-wait-slot-versus-queue-identity.md) — A wait marker's fixed slot left actual queue identity, variants and condition/wake protocols unresolved.
 - [A legacy replacement fixture failed in both control and candidate](lessons/legacy-replacement-fixture-shared-failure.md) — A same-image control failed too; unavailable debug exit explains the later timeout, not replacement EIO.
 - [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
@@ -576,6 +577,7 @@ The [entry and transport review](history/2026-10-10-lessons-entry-and-transport-
 - [A compiled callee was absent from its open load group](lessons/missing-load-group-bodies.md) — Inventory emission and loaded body availability differed, leaving the named caller unmeasured.
 - [The verifier driver exhausted its budget before a small root](lessons/verifier-driver-budget-before-root.md) — A generated entry’s jump-limit failure occurred before the named 15-instruction source body was checked.
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
+- [A smaller later failure count concealed earlier pipeline stops](lessons/earlier-stops-mask-later-failure-counts.md) — Follow per-root transitions: a later cluster can shrink through extraction failures or cohort loss.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results, including the register-alternative control.
 - [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.

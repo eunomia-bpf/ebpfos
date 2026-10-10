@@ -1,0 +1,23 @@
+# A smaller later failure count concealed earlier pipeline stops
+
+A first-failure table records only the first stage reached by each function. A later failure cluster can shrink because more functions fail earlier or disappear from the cohort, even when the later obligation remains unresolved.
+
+## What happened
+
+The October 5 whole I report at 9afc9116 compares missing-variable first failures 297 to 53 to three. It explicitly says the last drop is mostly an earlier frontier: of a306's 53 roots, 42 now stopped at extraction, six were absent, three still failed resolution and two reached verifier load. The two, get_next_ino and inode_init_always_gfp, resolved scoped VARs but rejected on an atomic-add instruction and field store. Ten roots associated with the other newly supplied names stopped at extraction. The report named write_ibpb as the extraction hub for 808 roots. Raw: results/i-native-btf-followup-20261005.tar.gz and results/r-unified-260-20261005.tar.gz. The later 7da5f012 unchanged-143-object guest control actually resolved the three remaining names but kept admission 22 to 22, without provider binding or execution. [Whole scoped-VAR follow-up](https://github.com/eunomia-bpf/ebpfos/blob/9afc9116/experiments/i-indirect/GLOBAL-VAR-BTF.md), [whole subsequent image control](https://github.com/eunomia-bpf/ebpfos/blob/7da5f012/experiments/i-indirect/GLOBAL-VAR-BTF.md).
+
+## Root cause
+
+The whole report identifies extraction censoring and changed cohorts, rather than treating every vanished resolution row as repaired code. Inference: subtracting first-failure category totals without per-function transitions confuses absence of an observation with completion of its obligation. This differs from [first emitted failure attribution](first-emitted-failure-attribution.md), where a parser chose the wrong diagnostic within one recorded failure. [Whole scoped-VAR follow-up](https://github.com/eunomia-bpf/ebpfos/blob/9afc9116/experiments/i-indirect/GLOBAL-VAR-BTF.md), [whole subsequent image control](https://github.com/eunomia-bpf/ebpfos/blob/7da5f012/experiments/i-indirect/GLOBAL-VAR-BTF.md).
+
+## Options and trade-offs
+
+A compact first-stage table is useful for prioritization but cannot measure a particular repair by itself. Per-root transition accounting plus unchanged-object controls costs report/guest work and distinguishes resolved, earlier-blocked, absent and later-rejected roots. Retaining every latent dependency is more work but supports complete closure accounting; guessing that unseen later barriers cleared inflates expected gain. Reporting recovery does not change Linux semantics, stock acceptance or runtime performance. Today's [Design Measurement and Compilation](../design.md) still needs every real body/dependency and actual stock verdicts. [Whole scoped-VAR follow-up](https://github.com/eunomia-bpf/ebpfos/blob/9afc9116/experiments/i-indirect/GLOBAL-VAR-BTF.md), [whole subsequent image control](https://github.com/eunomia-bpf/ebpfos/blob/7da5f012/experiments/i-indirect/GLOBAL-VAR-BTF.md).
+
+## Decision and rule location
+
+I preserved the censored rows and declined a causal admission gain from the category drop. [Design Measurement](../design.md), [measurement identity lesson](measurement-identity-drift.md) and [AGENTS.md execution evidence](../../AGENTS.md) own the present rule locations. The reporting distinction was retained correctly; resolving the complete source graph and obtaining stock admission remain **open**. [Whole scoped-VAR follow-up](https://github.com/eunomia-bpf/ebpfos/blob/9afc9116/experiments/i-indirect/GLOBAL-VAR-BTF.md), [whole subsequent image control](https://github.com/eunomia-bpf/ebpfos/blob/7da5f012/experiments/i-indirect/GLOBAL-VAR-BTF.md).
+
+## Notice it early
+
+For each root leaving a cluster, record whether it cleared that stage, stopped earlier, left the cohort or was not attempted. Compare the actual unchanged submitted objects when isolating a metadata change. Do not turn a lower category count into an admission, execution or performance delta. [Whole scoped-VAR follow-up](https://github.com/eunomia-bpf/ebpfos/blob/9afc9116/experiments/i-indirect/GLOBAL-VAR-BTF.md), [whole subsequent image control](https://github.com/eunomia-bpf/ebpfos/blob/7da5f012/experiments/i-indirect/GLOBAL-VAR-BTF.md).
