@@ -1,0 +1,35 @@
+# A pipe merge flag permits append without exclusive page ownership
+
+The [48-case native KVM prototype](../../experiments/proto/splice-moved-page-append/README.md)
+moved or copied an anonymous pipe buffer to another pipe, optionally with an
+earlier `tee` alias. Original descriptors closed before a real destination
+write. All 16 small whole-buffer moves appended into the original page; eight
+did so with a live alias and two page references. All 24 destination tee
+copies and eight full-page moves allocated a different tail page.
+
+Whole moves retained `CAN_MERGE` (16); tee destinations had flag 0. After
+original close, both methods had the same one-reference or two-reference
+original page. The native writer checks merge permission and available
+space, without a uniqueness test at that append point. Shared ownership
+alone therefore did not prevent these source-permitted appends.
+
+The alias's stored length stayed fixed in every case, including shared
+merges. A one-byte seed followed by a one-byte append returned `#A` at the
+moved destination and `#` at its alias, despite sharing the same physical
+page. All byte histories matched: 98,688 returned bytes and 96 EOFs. Shared
+merging append syscalls took 560–850 ns in these eight guest observations.
+
+Inference for migration: retain shared backing together with each buffer's
+own range and flags. A reference count is not a substitute for its append
+permission, and a common page pointer does not make two buffer lengths one
+field. This extends the
+[whole-buffer transfer observation](px1-splice-operations-transfer.md);
+it does not modify the architecture in [the design](../design.md).
+
+[Analysis and adjacent CSV](../../experiments/proto/splice-moved-page-append/analysis.md)
+cover `results/px1-splice-moved-page-append-20261010a/` (missing declaration
+header, no guest) and `results/px1-splice-moved-page-append-20261010b/`
+(48 passing KVM cases). Compressed raw remains retained. The observer takes
+no page reference and changes no methods or buffer metadata. This measures
+sequential native Linux, not concurrent migration, eBPF admission or code
+retirement.

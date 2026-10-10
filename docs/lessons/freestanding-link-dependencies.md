@@ -39,3 +39,18 @@ Compile through each supported actual recipe when adding an API call, and retain
 Compile and link through the deployed build script early, with its generated headers. Preserve the first compiler diagnostic as well as unresolved link symbols; confirm that the diagnostic check becomes successful when the real stage builds. Test the real publication structure independently of provider preparation.
 
 When a new API call extends a previously passing C diagnostic, include that API's declaration and rerun its actual build recipe. A neighboring compiler-test assertion repair can leave this build failure untouched; report those outcomes separately. This is an attributed historical repair, not a build run here. [atoi include repair](https://github.com/eunomia-bpf/ebpfos/commit/c9390832b026fc827eea6aeb7d86345e944286ff).
+
+## Native pipe observer recurrence, October 10
+
+The [moved-page append prototype](../../experiments/proto/splice-moved-page-append/analysis.md)
+first failed its real Kbuild compile at `probe.c:54:13`: implicit declaration
+of `page_ref_count`, under `-Werror=implicit-function-declaration`. Including
+`pipe_fs_i.h` did not declare that API; adding its own `linux/page_ref.h`
+header repaired the build without relaxing warnings. The original failed
+source and compiler output are compressed under
+`results/px1-splice-moved-page-append-20261010a/`; no client or guest ran in
+that attempt. The corrected build's first KVM execution passed 48 actual
+pipe cases under `results/px1-splice-moved-page-append-20261010b/`. The linked
+analysis and adjacent CSV cover both attempts. The compile repair establishes
+a declaration, while the separate guest output establishes the measured
+pipe behavior; neither is stock BPF admission.
