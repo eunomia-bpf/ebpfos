@@ -1,37 +1,14 @@
 # px3-rotate-carry-count-20261010-01
 
-Recorded 2026-10-10 from `results/px3-rotate-carry-count-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Raw: `results/px3-rotate-carry-count-20261010-01/`. Date, storage and raw availability: [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 rotate carry count 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+This native KVM fixture executes fixed CL-count RCL/RCR encodings at 8, 16, 32 and 64 bits. It seeds carry and other arithmetic flags, varies raw counts around operand/ring widths and count masks, and compares task and pinned-hard-timer contexts. GCC 13.3.0 builds against frozen `b809cfaaf37b` headers; the guest is the AMD/KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty #63` diagnostic image.
 
-Recorded command/input/tool observations:
+The linked CSV retains raw count, masked count, reduced carry-ring steps, complete register output, seeded/returned flags, defined-flag masks, context and timings. The nested guest result reports zero failures and a successful exit; its full gzip checksum passes. Masked-zero and nonzero counts reducing to zero ring steps are distinct. The latter can change observed overflow while leaving the reduced value unchanged, so reduced step count alone cannot supply flag semantics. Tested 32-bit zero-step forms clear the upper register half; other widths retain their appropriate enclosing bits. Undefined multibit overflow remains an observation, excluded from the defined-flag verdict.
 
-- `px3-rotate-carry-count-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-rotate-carry-count-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-
-Observed results (source statements, including failed attempts):
-
-- `px3-rotate-carry-count-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.566343] PX3_ROTATE_RESULT cases=960 interrupts=480 zero_steps=360 masked_zero=312 ring_zero=48 zero32=96 zero_upper_cleared=96 zero_full_retained=264 zero_flags_retained=340 one_masked=312 one_step_multibit=48 failures=0
-- `px3-rotate-carry-count-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-rotate-carry-count-20261010-01/audit-summary.json.gz`: counts.cases=960
-- `px3-rotate-carry-count-20261010-01/audit-summary.json.gz`: counts.interrupts=480
-- `px3-rotate-carry-count-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.566337] PX3_ROTATE_CASE context=1 kind=1 width=64 count_slot=9 count=255 masked=63 steps=63 mode=2 trial=1 task_cpu=1 task_pc=1 cpu=1 pc=65537 hard=65536 irq_disabled=1 pf_disabled=0 cpu_after=1 pc_after=65537 hard_after=65536 irq_after=1 pf_after=0 initial=9223372036854775811 initial_arithmetic=64 armed_arithmetic=64 output=13 returned_arithmetic=64 expected_low=13 expected_output=13 expected_carry=0 flag_mask=213 expected_arithmetic=64 value_errors=0 flag_errors=0 upper_cleared=0 full_retained=0 all_flags_retained=1 elapsed_ns=50 wait_ns=528020 context_errors=0 timeout=0
-- `px3-rotate-carry-count-20261010-01/guest-logs.tar.gz:kernel.log`: [    1.566857] busybox (74) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
+The result is scoped to these register encodings, compiler and AMD guest. It supplies no BPF compiler/verifier/JIT result, CPU-independent undefined-flag contract, replacement-lowering proof or Linux admission gain. Operation timings include flag setup/capture and clock reads. This saved-data review ran no compiler or guest.
 
 CSV extracts: [px3-rotate-carry-count-20261010-01.001.csv](px3-rotate-carry-count-20261010-01.001.csv), [px3-rotate-carry-count-20261010-01.002.csv](px3-rotate-carry-count-20261010-01.002.csv), [px3-rotate-carry-count-20261010-01.003.csv](px3-rotate-carry-count-20261010-01.003.csv), [px3-rotate-carry-count-20261010-01.004.csv](px3-rotate-carry-count-20261010-01.004.csv), [px3-rotate-carry-count-20261010-01.005.csv](px3-rotate-carry-count-20261010-01.005.csv).
+
+Reader inspection version: 9.
+Table format revision: 2.
