@@ -1,42 +1,16 @@
-# sc-integer-source-effects-20261009.tar.gz
+# Integer source effects — 2026-10-09
 
-Recorded 2026-10-10 from `results/sc-integer-source-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,377,600 bytes.
+Discarded candidate: the saved audit records zero canonical effect delta.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc integer source effects 20261009. The commands, tables and diagnostics below define the recoverable scope.
+Saved host run: `results/sc-integer-source-effects-20261009.tar.gz`, compared with fixed-dependency `7e39e82d` merged-flow reports using canonical IR/BTF. This review ran no compiler or guest.
 
-Recorded command/input/tool observations:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Recover exact integer source spans in aggregate effect analysis | Unmeasured; original WK acceptance pending | Saved integer-source, exact-bits, dominance, native-overlay and refusal controls pass; no KVM differential was run. |
+| Whole-image host effect comparison | Unmeasured; closure delta unknown | No new complete zero clears or copies; no withdrawn producers, global effects added/removed, replaced scopes or newly closed callback fields. |
 
-- `sc-integer-source-effects-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-integer-source-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-integer-source-effects-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-integer-source-effects-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-integer-source-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-integer-source-effects-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-integer-source-effects-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-integer-source-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-integer-source-effects-20261009/static_calls-suite/fields-lowered.bc -disable-output
+[CSV pages](INDEX.md) retain source/tool observations, baseline/candidate comparisons, actual call/target/dispatch projections, controls, commands and diagnostics. Global unknown writes remain 23,744 and scoped unknown writes 602; unresolved indirect calls remain 3,514 and closed native callback fields zero. Probe candidates are source-analysis opportunities, not new producers or admissions. The leading `struct clocksource.read` ranking uses historical WK/CORE `061904`; the then-active `091650` preparation predates the rule.
 
-Observed results (source statements, including failed attempts):
+The initial `control-diagnostics/indirect_calls-suite.log` nonzero child exit remains alongside final controls. Static-call open and field-selection rejection logs also remain. Unknown writes/values are refused, source copies include only known global spans, and mapping/prototype facts are not guessed. Host verdicts and saved publication checks do not establish stock admission, source equivalence, concurrency, whole-kernel closure or BusyBox boot. Saved identities and missing invocation/outcome evidence retain their original scope.
 
-- `sc-integer-source-effects-20261009/baseline-compiler/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-integer-source-effects-20261009/control-diagnostics/indirect_calls-suite.log`: subprocess.CalledProcessError: Command '['/workspaces/repository/results/sc-integer-source-effects-20261009/indirect_calls-suite/object-types', '/workspaces/repository/results/sc-integer-source-effects-20261009/indirect_calls-suite/fixture.bc', '/workspaces/repository/results/sc-integer-source-effects-20261009/indirect_calls-suite/fixture.o']' returned non-zero exit status 1.
-- `sc-integer-source-effects-20261009/baseline-compiler/indirect_calls/README.md`: For a copy from a known global object, the source summary includes only that
-- `sc-integer-source-effects-20261009/baseline-compiler/indirect_calls/README.md`: mappings are not guessed. An IR ABI verdict is only reported for an actual
-- `sc-integer-source-effects-20261009/baseline-compiler/indirect_calls/README.md`: remain unsupported.
-- `sc-integer-source-effects-20261009.tar.gz:artifact-counts`: member_bytes=317730817
-- `sc-integer-source-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=5
-- `sc-integer-source-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=29
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 661 regular files and read 160 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-integer-source-effects-20261009.tar.gz.001.csv](sc-integer-source-effects-20261009.tar.gz.001.csv), [sc-integer-source-effects-20261009.tar.gz.002.csv](sc-integer-source-effects-20261009.tar.gz.002.csv), [sc-integer-source-effects-20261009.tar.gz.003.csv](sc-integer-source-effects-20261009.tar.gz.003.csv), [sc-integer-source-effects-20261009.tar.gz.004.csv](sc-integer-source-effects-20261009.tar.gz.004.csv), [sc-integer-source-effects-20261009.tar.gz.005.csv](sc-integer-source-effects-20261009.tar.gz.005.csv), [sc-integer-source-effects-20261009.tar.gz.006.csv](sc-integer-source-effects-20261009.tar.gz.006.csv).
+All indexed CSV observations are unchanged; earlier reader corrections remain in Git history. Repeated log observations retain counts and first/last source coordinates rather than repetition ordering. No canonical IR/BTF/images or objects were copied.
