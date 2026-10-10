@@ -1,2 +1,4 @@
 member,line_in_preview,record,key,value
-lessons-current-review-20261010,0,scope,outcomes,no result observations extracted
+lessons-current-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-current-review-20261010:artifact-counts,0,json,member_bytes,476
+lessons-current-review-20261010:artifact-counts,0,json,extensions..gz,1

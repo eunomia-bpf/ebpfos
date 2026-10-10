@@ -21,18 +21,26 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
 - `original-report.md`: Last completed run: compiled **13893/20,965**; own-body admitted **2829/20,965**; closure-complete **2602/20,965**. All-eBPF boot/BusyBox untested.
 - `original-report.md`: Delta from previous full run on the same IR/BTF/guest image: compiled +0 (0 gained/0 lost); own-body admitted +20 (21 gained/1 lost); closure-complete +18 (18 gained/0 lost). No per-rule attribution.
-- `references.txt`: docs/implementation.md:18:`experiments/wk-whole-kernel/STATUS.md`): functions admitted on their own
-- `references.txt`: docs/lessons/python-main-module-state.md:7:On 2026-10-10 [0c524a8f](https://github.com/eunomia-bpf/ebpfos/commit/0c524a8f) found that WK’s timing helper imported a second `run` module with `CACHE = None`. It returned without consuming the queued single-pass marker. The repair passes the active module and resolves the existing watcher’s one-argument call to the matching `__main__`, retaining the in-flight compiler snapshot. Evidence: `results/wk-20261010T001808Z/benchmark-entrypoint-control.json.gz` and `test_cli_benchmark_uses_live_main_cache_instead_of_second_import` in [test_cache.py](../../experiments/wk-whole-kernel/test_cache.p
 - `references.txt`: docs/lessons/report-timing-page-budget.md:7:On 2026-10-10 [d441662f](https://github.com/eunomia-bpf/ebpfos/commit/d441662f) records a saved-full-report layout control: appending timing produced 804 words and 42 lines, exceeding the publication helper’s page limit. The repair puts timing in the existing cache paragraph, keeps cause ranks and named blockers on the page, and leaves examples and idiom/diagnostic breakdowns in the compressed summary. `results/wk-20261010T001808Z/report-layout-control.json.gz` contains explicitly synthetic timing inputs; [the layout test](../../experiments/wk-whole-kernel/test_cache.py) asserts that the p
+- `docs-cleanup-wk-active-report-20261010.tar.gz:artifact-counts`: regular_files=4
+- `docs-cleanup-wk-active-report-20261010.tar.gz:artifact-counts`: member_bytes=13466
 
-The extract contains 30 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [docs-cleanup-wk-active-report-20261010.tar.gz.001.csv](docs-cleanup-wk-active-report-20261010.tar.gz.001.csv).

@@ -2,3 +2,6 @@ member,line_in_preview,record,key,value
 proto-call-live-values-20261010/kvm/timing.missing.json.gz,0,json,missing_ids.length,1
 proto-call-live-values-20261010/kvm/timing.missing.json.gz,0,json,missing_ids[0],0
 proto-call-live-values-20261010/kvm/timing.missing.json.gz,0,json,reason,loader produced no complete measurement record
+proto-call-live-values-20261010:artifact-counts,0,json,regular_files,24
+proto-call-live-values-20261010:artifact-counts,0,json,member_bytes,1788890
+proto-call-live-values-20261010:artifact-counts,0,json,extensions..gz,24

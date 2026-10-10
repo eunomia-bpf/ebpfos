@@ -6,6 +6,7 @@ p-caller-configured-20261010/configured-host-final.log,17,observation,text,Asser
 p-caller-configured-20261010/configured-host-final.log,24,observation,text,"+ ['caller'] : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'no observed caller ABI': 1}, 'functions': [{'abi_failure': 'no observed caller ABI', 'closures_blocked': 0, 'decode_failure': '', 'decoded_instructions': 2, 'direction_flag_clear_on_entry': False, 'failure': 'no observed caller ABI', 'function': 'leaf', 'lifted': False, 'object': '/tmp/tmpy1qn8bdi/input.o', 'opcodes': {'LEA64r': 1, 'RET64': 1}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
 p-caller-configured-20261010/configured-host-final.log,27,observation,text,FAIL: test_replacement_call_has_its_own_incoming_register_state (__main__.ConfiguredCFG.test_replacement_call_has_its_own_incoming_register_state)
 p-caller-configured-20261010/configured-host-final.log,32,observation,text,AssertionError: Lists differ: ['caller'] != []
+p-caller-configured-20261010/configured-host-final.log,42,observation,text,Ran 9 tests in 3.199s
 p-caller-configured-20261010/configured-host-final.log,44,observation,text,FAILED (failures=2)
 p-caller-configured-20261010/configured-host-final.log,44,field,failures,2)
 p-caller-configured-20261010/identity.json,0,json,parent_commit,d4092f539a40a86ae127570ef1fad75ef350a358
@@ -433,6 +434,8 @@ p-caller-configured-20261010/family-report-failure/assembly-report.json,0,json,r
 p-caller-configured-20261010/family-report-failure/assembly-report.json,0,json,schema,1
 p-caller-configured-20261010/family-report-failure/assembly-report.json,0,json,selected,2
 p-caller-configured-20261010/family-report-failure/assembly-report.json,0,json,unavailable,0
+p-caller-configured-20261010/configured-host-complete.log,12,observation,text,Ran 9 tests in 3.198s
+p-caller-configured-20261010/configured-host-complete.log,14,observation,text,OK
 p-caller-configured-20261010/file-admission.json,0,json,.length,1
 p-caller-configured-20261010/file-admission.json,0,json,[0].id,33
 p-caller-configured-20261010/file-admission.json,0,json,[0].function,rep_stos_alternative
@@ -451,6 +454,7 @@ p-caller-configured-20261010/caller-facts.tsv,0,json,columns[2],column_3
 p-caller-configured-20261010/caller-facts.tsv,0,json,columns[3],column_4
 p-caller-configured-20261010/caller-facts.tsv,0,json,malformed_rows,0
 p-caller-configured-20261010/caller-facts.tsv,0,json,header_recognized,false
+p-caller-configured-20261010/caller-facts.tsv,0,json,preface.length,0
 p-caller-configured-20261010/caller-facts.tsv,0,json,schema_known,false
 p-caller-configured-20261010/caller-facts.tsv,0,json,schema_source,unknown
 p-caller-configured-20261010/caller-facts.tsv,0,json,outcomes.length,0
@@ -582,6 +586,7 @@ p-caller-configured-20261010/configured-facts.tsv,0,json,columns[3],column_4
 p-caller-configured-20261010/configured-facts.tsv,0,json,columns[4],column_5
 p-caller-configured-20261010/configured-facts.tsv,0,json,malformed_rows,0
 p-caller-configured-20261010/configured-facts.tsv,0,json,header_recognized,false
+p-caller-configured-20261010/configured-facts.tsv,0,json,preface.length,0
 p-caller-configured-20261010/configured-facts.tsv,0,json,schema_known,false
 p-caller-configured-20261010/configured-facts.tsv,0,json,schema_source,unknown
 p-caller-configured-20261010/configured-facts.tsv,0,json,outcomes.length,0
@@ -676,6 +681,8 @@ p-caller-configured-20261010/configured-facts.tsv,0,json,small_rows[14][1],read_
 p-caller-configured-20261010/configured-facts.tsv,0,json,small_rows[14][2],1
 p-caller-configured-20261010/configured-facts.tsv,0,json,small_rows[14][3],0
 p-caller-configured-20261010/configured-facts.tsv,0,json,small_rows[14][4],1
+p-caller-configured-20261010/configured-host.log,11,observation,text,Ran 8 tests in 3.242s
+p-caller-configured-20261010/configured-host.log,13,observation,text,OK
 p-caller-configured-20261010/family-call-binding-failure/commands.json,0,json,.length,6
 p-caller-configured-20261010/family-call-binding-failure/commands.json,0,json,[0].label,driver
 p-caller-configured-20261010/family-call-binding-failure/commands.json,0,json,[0].argv.length,10
@@ -3130,7 +3137,11 @@ p-caller-configured-20261010/assembly-report.json,0,json,schema,1
 p-caller-configured-20261010/assembly-report.json,0,json,selected,120
 p-caller-configured-20261010/assembly-report.json,0,json,unavailable,39
 p-caller-configured-20261010/batch-host-complete.log,10,observation,text,test_sectioned_register_calls_and_unchanged_result_projection (__main__.AssemblyBatch.test_sectioned_register_calls_and_unchanged_result_projection) ... ok
+p-caller-configured-20261010/batch-host-complete.log,13,observation,text,Ran 10 tests in 5.631s
+p-caller-configured-20261010/batch-host-complete.log,15,observation,text,OK
 p-caller-configured-20261010/batch-host.log,10,observation,text,test_sectioned_register_calls_and_unchanged_result_projection (__main__.AssemblyBatch.test_sectioned_register_calls_and_unchanged_result_projection) ... ok
+p-caller-configured-20261010/batch-host.log,13,observation,text,Ran 10 tests in 6.485s
+p-caller-configured-20261010/batch-host.log,15,observation,text,OK
 p-caller-configured-20261010/file-scope.log,1,observation,text,"rep_stos_alternative False error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"
 p-caller-configured-20261010/expected-gain.json,0,json,reference,wk-20261009T212020Z
 p-caller-configured-20261010/expected-gain.json,0,json,expected_new_lifted_bodies.length,1
@@ -5516,5 +5527,26 @@ p-caller-configured-20261010/batch-host-final.log,10,observation,text,test_secti
 p-caller-configured-20261010/batch-host-final.log,13,observation,text,FAIL: test_sectioned_register_calls_and_unchanged_result_projection (__main__.AssemblyBatch.test_sectioned_register_calls_and_unchanged_result_projection)
 p-caller-configured-20261010/batch-host-final.log,16,observation,text,"File ""/workspaces/repository/tools/componentizer/plan/test_asm_file_batch.py"", line 449, in test_sectioned_register_calls_and_unchanged_result_projection"
 p-caller-configured-20261010/batch-host-final.log,18,observation,text,"AssertionError: 'asm sideeffect ""661:' not found in '; ModuleID = \'/tmp/tmp99tjl91d/input.ll\'\nsource_filename = ""/tmp/tmp99tjl91d/input.ll""\ntarget datalayout = ""e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128""\ntarget triple = ""x86_64-pc-linux-gnu""\n\ndefine { i32, i64 } @caller0(i32 %value, i64 %stack) {\n  %1 = call i32 @plain_helper(i32 %value)\n  %2 = insertvalue { i32, i64 } poison, i32 %1, 0\n  %3 = insertvalue { i32, i64 } %2, i64 %stack, 1\n  ret { i32, i64 } %3\n}\n\ndefine { i32, i64 } @caller1(i32 %value, i64 %stack) {\n  %1 = call i32 @alternative_helper(i32 %value)\n  %2 = insertvalue { i32, i64 } poison, i32 %1, 0\n  %3 = insertvalue { i32, i64 } %2, i64 %stack, 1\n  ret { i32, i64 } %3\n}\n\ndefine { i32, i64 } @caller2(i32 %value, i64 %stack) {\n  %r = call { i32, i64 } asm sideeffect "".byte 0x31,0xff\\0A661:\\0Acall side_helper\\0A662:\\0A.skip 5-(662b-661b),0x90\\0A663:\\0A.pushsection .altinstructions,\\22a\\22\\0A.long 661b-.\\0A.long 664f-.\\0A.long 7\\0A.byte 663b-661b,665f-664f\\0A.popsection\\0A.pushsection .altinstr_replacement,\\22ax\\22\\0A664: movl ${2:k},${0:k}\\0A665:\\0A.popsection\\0A"", ""={ax},={rsp},{di},{rsp},~{flags}""(i32 %value, i64 %stack)\n  ret { i32, i64 } %r\n}\n\ndefine { i32, i64 } @caller3(i32 %value, i64 %stack) {\n  %1 = call { i32, i64 } @changed_helper(i32 %value, i64 %stack)\n  ret { i32, i64 } %1\n}\n\ndefine { i32, i64 } @changed_helper(i32 %arg0, i64 %arg1) #0 !dbg !5 {\nmachine.entry:\n  tail call void @llvm.dbg.value(metadata i64 %arg1, metadata !16, metadata !DIExpression()), !dbg !17\n  tail call void @llvm.dbg.value(metadata i32 %arg0, metadata !15, metadata !DIExpression()), !dbg !17\n  br label %pc.0, !dbg !17\n\npc.0:                                             ; preds = %machine.entry\n  %0 = lshr i32 %arg0, 1, !dbg !17\n  %1 = add i64 %arg1, 1, !dbg !17\n  %2 = insertvalue { i32, i64 } poison, i32 %0, 0, !dbg !17\n  %3 = insertvalue { i32, i64 } %2, i64 %1, 1, !dbg !17\n  ret { i32, i64 } %3, !dbg !17\n}\n\n; Function Attrs: alwaysinline\ndefine i32 @plain_helper(i32 %arg0) #1 !dbg !18 {\nmachine.entry:\n  tail call void @llvm.dbg.value(metadata i32 %arg0, metadata !22, metadata !DIExpression()), !dbg !23\n  br label %pc.0, !dbg !23\n\npc.0:                                             ; preds = %machine.entry\n  %0 = lshr i32 %arg0, 1, !dbg !23\n  ret i32 %0, !dbg !23\n}\n\n; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)\ndeclare void @llvm.dbg.value(metadata, metadata, metadata) #2\n\n; Function Attrs: alwaysinline\ndefine i32 @alternative_helper(i32 %arg0) #1 !dbg !24 {\nmachine.entry:\n  tail call void @llvm.dbg.value(metadata i32 %arg0, metadata !26, metadata !DIExpression()), !dbg !27\n  br label %pc.0, !dbg !27\n\npc.0:                                             ; preds = %machine.entry\n  %0 = lshr i32 %arg0, 1, !dbg !27\n  ret i32 %0, !dbg !27\n}\n\nattributes #0 = { ""ebpfos.asm.register-abi"" }\nattributes #1 = { alwaysinline ""ebpfos.asm.register-abi"" ""ebpfos.asm.stack-identity"" }\nattributes #2 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }\n\n!llvm.dbg.cu = !{!0, !2, !3}\n!llvm.module.flags = !{!4}\n\n!0 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: ""eBPFOS LLVM MC assembly lifter"", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug)\n!1 = !DIFile(filename: ""<invalid>"", directory: """")\n!2 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: ""eBPFOS LLVM MC assembly lifter"", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug)\n!3 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: ""eBPFOS LLVM MC assembly lifter"", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug)\n!4 = !{i32 2, !""Debug Info Version"", i32 3}\n!5 = distinct !DISubprogram(name: ""changed_helper"", linkageName: ""changed_helper"", scope: null, file: !1, type: !6, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !3, retainedNodes: !14)\n!6 = !DISubroutineType(types: !7)\n!7 = !{!8, !11, !13}\n!8 = !DICompositeType(tag: DW_TAG_structure_type, name: ""asm_register_results"", scope: !1, file: !1, size: 128, align: 64, elements: !9)\n!9 = !{!10, !12}\n!10 = !DIDerivedType(tag: DW_TAG_member, name: ""register0"", scope: !1, file: !1, baseType: !11, size: 32, align: 32)\n!11 = !DIBasicType(name: ""unsigned register"", size: 32, encoding: DW_ATE_unsigned)\n!12 = !DIDerivedType(tag: DW_TAG_member, name: ""register1"", scope: !1, file: !1, baseType: !13, size: 64, align: 64, offset: 64)\n!13 = !DIBasicType(name: ""unsigned register"", size: 64, encoding: DW_ATE_unsigned)\n!14 = !{!15, !16}\n!15 = !DILocalVariable(name: ""arg0"", arg: 1, scope: !5, file: !1, type: !11)\n!16 = !DILocalVariable(name: ""arg1"", arg: 2, scope: !5, file: !1, type: !13)\n!17 = !DILocation(line: 0, scope: !5)\n!18 = distinct !DISubprogram(name: ""plain_helper"", linkageName: ""plain_helper"", scope: null, file: !1, type: !19, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !0, retainedNodes: !21)\n!19 = !DISubroutineType(types: !20)\n!20 = !{!11, !11}\n!21 = !{!22}\n!22 = !DILocalVariable(name: ""arg0"", arg: 1, scope: !18, file: !1, type: !11)\n!23 = !DILocation(line: 0, scope: !18)\n!24 = distinct !DISubprogram(name: ""alternative_helper"", linkageName: ""alternative_helper"", scope: null, file: !1, type: !19, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !25)\n!25 = !{!26}\n!26 = !DILocalVariable(name: ""arg0"", arg: 1, scope: !24, file: !1, type: !11)\n!27 = !DILocation(line: 0, scope: !24)\n'"
+p-caller-configured-20261010/batch-host-final.log,21,observation,text,Ran 10 tests in 6.029s
 p-caller-configured-20261010/batch-host-final.log,23,observation,text,FAILED (failures=1)
 p-caller-configured-20261010/batch-host-final.log,23,field,failures,1)
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,regular_files,108
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,member_bytes,3560346
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..log,57
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..json,16
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..bc,7
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..o,3
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..elf,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..map,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..py,5
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..S,1
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..h,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..gz,6
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_2,2
+p-caller-configured-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

@@ -4894,3 +4894,6 @@ proto-call-bound-mask-placement-20261010/global_caller_ascending-loader.txt.gz,4
 proto-call-bound-mask-placement-20261010/global_caller_ascending-loader.txt.gz,4097,field,comparisons,4096
 proto-call-bound-mask-placement-20261010/global_caller_ascending-loader.txt.gz,4097,field,translated_slots,71
 proto-call-bound-mask-placement-20261010/global_caller_ascending-loader.txt.gz,4097,field,jit_bytes,372
+proto-call-bound-mask-placement-20261010:artifact-counts,0,json,regular_files,74
+proto-call-bound-mask-placement-20261010:artifact-counts,0,json,member_bytes,2839347
+proto-call-bound-mask-placement-20261010:artifact-counts,0,json,extensions..gz,74

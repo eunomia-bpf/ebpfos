@@ -4596,3 +4596,6 @@ proto-branch-loop-bounds-20261010/results.json.gz,0,json,caller_pairs_equal_befo
 proto-branch-loop-bounds-20261010/results.json.gz,0,json,comparisons,24576
 proto-branch-loop-bounds-20261010/results.json.gz,0,json,scope,"six prototype programs, stock verifier, no product admission credit"
 proto-branch-loop-bounds-20261010/static_uniform-verifier.txt.gz,1,observation,text,processed 380 insns (limit 1000000) max_states_per_insn 3 total_states 11 peak_states 11 mark_read 0
+proto-branch-loop-bounds-20261010:artifact-counts,0,json,regular_files,58
+proto-branch-loop-bounds-20261010:artifact-counts,0,json,member_bytes,2813938
+proto-branch-loop-bounds-20261010:artifact-counts,0,json,extensions..gz,58

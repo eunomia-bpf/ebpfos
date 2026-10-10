@@ -275,3 +275,6 @@ proto-call-live-values-shared-20261010/timing.txt.gz,1024,field,cycles_per_itera
 proto-call-live-values-shared-20261010/timing.txt.gz,1024,field,ticks_per_iteration,26.167969
 proto-call-live-values-shared-20261010/timing.txt.gz,1024,field,samples,101
 proto-call-live-values-shared-20261010/timing.txt.gz,1024,field,iterations,1024
+proto-call-live-values-shared-20261010:artifact-counts,0,json,regular_files,41
+proto-call-live-values-shared-20261010:artifact-counts,0,json,member_bytes,1844190
+proto-call-live-values-shared-20261010:artifact-counts,0,json,extensions..gz,41

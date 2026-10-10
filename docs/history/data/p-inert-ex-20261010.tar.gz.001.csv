@@ -2351,6 +2351,8 @@ p-inert-ex-20261010/baseline-report.json,0,json,rebound_callers.length,1250
 p-inert-ex-20261010/baseline-report.json,0,json,schema,1
 p-inert-ex-20261010/baseline-report.json,0,json,selected,120
 p-inert-ex-20261010/baseline-report.json,0,json,unavailable,39
+p-inert-ex-20261010/host-pc.log,3,observation,text,Ran 11 tests in 1.656s
+p-inert-ex-20261010/host-pc.log,5,observation,text,OK
 p-inert-ex-20261010/second-lift/assembly-report.json,0,json,admission_measured,false
 p-inert-ex-20261010/second-lift/assembly-report.json,0,json,assembly_aliases,47
 p-inert-ex-20261010/second-lift/assembly-report.json,0,json,auxiliary_definitions.length,1
@@ -4696,12 +4698,14 @@ p-inert-ex-20261010/host-first-failure.log,3,observation,text,FAIL: test_inert_e
 p-inert-ex-20261010/host-first-failure.log,8,observation,text,"AssertionError: 0 != 1 : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'function reads incoming state not bound by its caller ABI: unbound.register.0': 1}, 'functions': [{'abi_failure': '', 'closures_blocked': 0, 'decode_failure': '', 'decoded_instructions': 2, 'direction_flag_clear_on_entry': True, 'failure': 'function reads incoming state not bound by its caller ABI: unbound.register.0', 'function': 'leaf', 'lifted': False, 'object': '/tmp/tmpd4zbu0ix/input.o', 'opcodes': {'ADD64ri8': 1, 'RET64': 1}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
 p-inert-ex-20261010/host-first-failure.log,11,observation,text,FAIL: test_nonfaulting_configured_exception_sites_have_no_recovery_edge (__main__.ConfiguredCFG.test_nonfaulting_configured_exception_sites_have_no_recovery_edge)
 p-inert-ex-20261010/host-first-failure.log,16,observation,text,"AssertionError: 0 != 1 : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'alternative replacement exceeds original span': 1}, 'functions': [{'abi_failure': '', 'closures_blocked': 0, 'decode_failure': 'alternative replacement exceeds original span', 'decoded_instructions': 0, 'direction_flag_clear_on_entry': True, 'failure': 'alternative replacement exceeds original span', 'function': 'leaf', 'lifted': False, 'object': '/tmp/tmpjx80ljys/input.o', 'opcodes': {}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
+p-inert-ex-20261010/host-first-failure.log,19,observation,text,Ran 11 tests in 4.317s
 p-inert-ex-20261010/host-first-failure.log,21,observation,text,FAILED (failures=2)
 p-inert-ex-20261010/host-first-failure.log,21,field,failures,2)
 p-inert-ex-20261010/host.log,3,observation,text,FAIL: test_inert_exception_record_does_not_erase_native_register_facts (__main__.ConfiguredCFG.test_inert_exception_record_does_not_erase_native_register_facts)
 p-inert-ex-20261010/host.log,8,observation,text,"AssertionError: 0 != 1 : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'function reads incoming state not bound by its caller ABI: unbound.register.0': 1}, 'functions': [{'abi_failure': '', 'closures_blocked': 0, 'decode_failure': '', 'decoded_instructions': 2, 'direction_flag_clear_on_entry': True, 'failure': 'function reads incoming state not bound by its caller ABI: unbound.register.0', 'function': 'leaf', 'lifted': False, 'object': '/tmp/tmpd4zbu0ix/input.o', 'opcodes': {'ADD64ri8': 1, 'RET64': 1}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
 p-inert-ex-20261010/host.log,11,observation,text,FAIL: test_nonfaulting_configured_exception_sites_have_no_recovery_edge (__main__.ConfiguredCFG.test_nonfaulting_configured_exception_sites_have_no_recovery_edge)
 p-inert-ex-20261010/host.log,16,observation,text,"AssertionError: 0 != 1 : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'alternative replacement exceeds original span': 1}, 'functions': [{'abi_failure': '', 'closures_blocked': 0, 'decode_failure': 'alternative replacement exceeds original span', 'decoded_instructions': 0, 'direction_flag_clear_on_entry': True, 'failure': 'alternative replacement exceeds original span', 'function': 'leaf', 'lifted': False, 'object': '/tmp/tmpjx80ljys/input.o', 'opcodes': {}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
+p-inert-ex-20261010/host.log,19,observation,text,Ran 11 tests in 4.317s
 p-inert-ex-20261010/host.log,21,observation,text,FAILED (failures=2)
 p-inert-ex-20261010/host.log,21,field,failures,2)
 p-inert-ex-20261010/debug-0/features.tsv,0,json,rows,1
@@ -4709,6 +4713,7 @@ p-inert-ex-20261010/debug-0/features.tsv,0,json,columns.length,1
 p-inert-ex-20261010/debug-0/features.tsv,0,json,columns[0],column_1
 p-inert-ex-20261010/debug-0/features.tsv,0,json,malformed_rows,0
 p-inert-ex-20261010/debug-0/features.tsv,0,json,header_recognized,false
+p-inert-ex-20261010/debug-0/features.tsv,0,json,preface.length,0
 p-inert-ex-20261010/debug-0/features.tsv,0,json,schema_known,false
 p-inert-ex-20261010/debug-0/features.tsv,0,json,schema_source,unknown
 p-inert-ex-20261010/debug-0/features.tsv,0,json,outcomes.length,0
@@ -7134,12 +7139,14 @@ p-inert-ex-20261010/first-lift/assembly-report.json,0,json,selected,120
 p-inert-ex-20261010/first-lift/assembly-report.json,0,json,unavailable,39
 p-inert-ex-20261010/debug-test.log,3,observation,text,FAIL: test_inert_exception_record_does_not_erase_native_register_facts (cfg.ConfiguredCFG.test_inert_exception_record_does_not_erase_native_register_facts)
 p-inert-ex-20261010/debug-test.log,8,observation,text,"AssertionError: 0 != 1 : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'function reads incoming state not bound by its caller ABI: unbound.register.0': 1}, 'functions': [{'abi_failure': '', 'closures_blocked': 0, 'decode_failure': '', 'decoded_instructions': 2, 'direction_flag_clear_on_entry': True, 'failure': 'function reads incoming state not bound by its caller ABI: unbound.register.0', 'function': 'leaf', 'lifted': False, 'object': '/workspaces/repository/results/p-inert-ex-20261010/debug-1/input.o', 'opcodes': {'ADD64ri8': 1, 'RET64': 1}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
+p-inert-ex-20261010/debug-test.log,11,observation,text,Ran 1 test in 0.285s
 p-inert-ex-20261010/debug-test.log,13,observation,text,FAILED (failures=1)
 p-inert-ex-20261010/debug-test.log,13,field,failures,1)
 p-inert-ex-20261010/host-final.log,3,observation,text,FAIL: test_inert_exception_record_does_not_erase_native_register_facts (__main__.ConfiguredCFG.test_inert_exception_record_does_not_erase_native_register_facts)
 p-inert-ex-20261010/host-final.log,8,observation,text,"AssertionError: 0 != 1 : {'admission_measured': False, 'assembly_aliases': 0, 'auxiliary_definitions': [], 'definitions': [], 'existing_ir_bodies': 0, 'failure_clusters': {'function reads incoming state not bound by its caller ABI: unbound.register.0': 1}, 'functions': [{'abi_failure': '', 'closures_blocked': 0, 'decode_failure': '', 'decoded_instructions': 2, 'direction_flag_clear_on_entry': True, 'failure': 'function reads incoming state not bound by its caller ABI: unbound.register.0', 'function': 'leaf', 'lifted': False, 'object': '/tmp/tmpp_8yezo7/input.o', 'opcodes': {'ADD64ri8': 1, 'RET64': 1}, 'rebound_single_call_sites': 0, 'size': 1, 'status': 'unavailable', 'unresolved_inline_call_sites': 0}], 'lifted': 0, 'rebound_callers': [], 'schema': 1, 'selected': 1, 'unavailable': 1}"
 p-inert-ex-20261010/host-final.log,11,observation,text,FAIL: test_nonfaulting_configured_exception_sites_have_no_recovery_edge (__main__.ConfiguredCFG.test_nonfaulting_configured_exception_sites_have_no_recovery_edge)
 p-inert-ex-20261010/host-final.log,16,observation,text,AssertionError: 'descriptor' not found in 'reachable fallthrough outside a decoded code extent'
+p-inert-ex-20261010/host-final.log,19,observation,text,Ran 11 tests in 1.667s
 p-inert-ex-20261010/host-final.log,21,observation,text,FAILED (failures=2)
 p-inert-ex-20261010/host-final.log,21,field,failures,2)
 p-inert-ex-20261010/assembly-report.json,0,json,admission_measured,false
@@ -9533,6 +9540,7 @@ p-inert-ex-20261010/debug-1/features.tsv,0,json,columns.length,1
 p-inert-ex-20261010/debug-1/features.tsv,0,json,columns[0],column_1
 p-inert-ex-20261010/debug-1/features.tsv,0,json,malformed_rows,0
 p-inert-ex-20261010/debug-1/features.tsv,0,json,header_recognized,false
+p-inert-ex-20261010/debug-1/features.tsv,0,json,preface.length,0
 p-inert-ex-20261010/debug-1/features.tsv,0,json,schema_known,false
 p-inert-ex-20261010/debug-1/features.tsv,0,json,schema_source,unknown
 p-inert-ex-20261010/debug-1/features.tsv,0,json,outcomes.length,0
@@ -9808,6 +9816,8 @@ p-inert-ex-20261010/family-linked/native-symbols.log,538,observation,text,000000
 p-inert-ex-20261010/family-linked/native-symbols.log,871,observation,text,000000000028d2a0 0000000000000014 T __stack_chk_fail
 p-inert-ex-20261010/family-linked/native-symbols.log,872,observation,text,000000000028d2a0 0000000000000014 T __stack_chk_fail_local
 p-inert-ex-20261010/family-linked/native-symbols.log,1377,observation,text,0000000000299810 000000000000001a t add_to_global_resize_failure.isra.0
+p-inert-ex-20261010/batch-host.log,3,observation,text,Ran 10 tests in 1.304s
+p-inert-ex-20261010/batch-host.log,5,observation,text,OK
 p-inert-ex-20261010/expected-gain.json,0,json,wk,wk-20261009T212020Z
 p-inert-ex-20261010/expected-gain.json,0,json,expected_new_admissions,0
 p-inert-ex-20261010/expected-gain.json,0,json,repair,Ignore only inert exception records on configured NOPs and internal direct branches. rep_movs_alternative reaches its next real faulting REP MOVSQ requirement.
@@ -9847,3 +9857,23 @@ p-inert-ex-20261010/assembly-delta.json,0,json,changed_failures.length,1
 p-inert-ex-20261010/assembly-delta.json,0,json,changed_failures[0].function,rep_movs_alternative
 p-inert-ex-20261010/assembly-delta.json,0,json,changed_failures[0].old,"exception recovery required at offset 58: type/data 3, fixup section .text offset 60"
 p-inert-ex-20261010/assembly-delta.json,0,json,changed_failures[0].new,"exception recovery required at offset 97: type/data 3, fixup section .text offset 107"
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,regular_files,81
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,member_bytes,4149971
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..log,34
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..json,16
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..so,1
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..S,3
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..h,2
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..ll,4
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..o,4
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..elf,3
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,2
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions..map,3
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,3
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_2,3
+p-inert-ex-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

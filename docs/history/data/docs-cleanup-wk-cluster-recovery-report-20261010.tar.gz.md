@@ -21,18 +21,26 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: | types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
 - `original-report.md`: Last completed `212020`: **13,893/20,965 compiled; 2,829 own-body admitted; 2,602 closure-complete**. Delta: compiled 0; admitted +20 (21 gained/one lost); closed +18 (18 gained/zero lost). Per-rule attribution unavailable; all-eBPF boot/BusyBox untested.
 - `original-report.md`: Early stock checkpoint: **115/512 selected originals own-body admitted** in 248.930s; six gained/nine lost versus `212020` in this cohort (six own CPU-offset rejections; three unmeasured). 494 raw verdicts reusable; 18 saturated 8-MiB logs stay uncached. Full admission/closure delta remains pending. [Checkpoint](../../results/wk-early-stock-20261010T0144/summary.json.gz). Three compilation gains unmeasured: `arg_track_join`/`__free_by_rcu` lack compiled dependencies in open load groups; `clear_stack_for_all_offs` hits a callee return-ABI error, log saturated. Two more raw verdicts reusable. [Rows/causes/blockers](../../results/wk-ne
-- `references.txt`: docs/lessons/missing-load-group-bodies.md:9:`clear_stack_for_all_offs` emitted 320 slots but was not checked after a different global's return-ABI error in a saturated log. Two complete raw verdicts were reusable; the transient log-capacity result remained uncached. Evidence: `results/wk-newly-compiled-stock-20261010/summary.json.gz`, including its explicit `load_scope_note`, and [WK report](../../experiments/wk-whole-kernel/STATUS.md). No placeholder bodies or execution were used.
-- `references.txt`: docs/lessons/partial-stock-cohort-scope.md:9:[d201500e](https://github.com/eunomia-bpf/ebpfos/commit/d201500e) corrected M2's description from active compilation-only results to active partial results, retaining its completed stock coverage. Evidence: `results/wk-early-stock-20261010T0144/summary.json.gz`, [WK report](../../experiments/wk-whole-kernel/STATUS.md), [M2 report](../../experiments/m2-busybox-set/STATUS.md), and [retained WK rounds](../history/2026-10-10-wk-whole-kernel-rounds.md). The lessons lane read the compressed summary; it did not rerun the loads.
 - `checks.json`: rule_table_row_count_unchanged=true
+- `docs-cleanup-wk-cluster-recovery-report-20261010.tar.gz:artifact-counts`: regular_files=4
+- `docs-cleanup-wk-cluster-recovery-report-20261010.tar.gz:artifact-counts`: member_bytes=11314
 
-The extract contains 28 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [docs-cleanup-wk-cluster-recovery-report-20261010.tar.gz.001.csv](docs-cleanup-wk-cluster-recovery-report-20261010.tar.gz.001.csv).

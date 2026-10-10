@@ -78,6 +78,8 @@ p-regression-routing-20261010/load-commands.json,0,json,[1][3],-filetype=obj
 p-regression-routing-20261010/load-commands.json,0,json,[1][4],/workspaces/repository/results/p-regression-routing-20261010/matching-l1/20778/driver.bc
 p-regression-routing-20261010/load-commands.json,0,json,[1][5],-o
 p-regression-routing-20261010/load-commands.json,0,json,[1][6],/workspaces/repository/results/p-regression-routing-20261010/matching-l1/20778/load.o
+p-regression-routing-20261010/report-tests.log,3,observation,text,Ran 44 tests in 0.086s
+p-regression-routing-20261010/report-tests.log,5,observation,text,OK
 p-regression-routing-20261010/load-sized.log,1,observation,text,"{'function': 'sized_strscpy', 'verification': 'verifier_failure', 'rc': -13, 'errno': 13, 'stage': 'load', 'load_instructions': 108, 'global_functions': 0, 'global_root_verified': False, 'admitted': False, 'stock_verifier_attempted': True, 'verifier_message': 'R2 pointer arithmetic on mem_or_null prohibited, null-check it first', 'verifier_instruction': 21, 'verifier_class': 'pointer_provenance', 'load_verification': 'verifier_failure', 'load_verifier_message': 'R2 pointer arithmetic on mem_or_null prohibited, null-check it first', 'load_verifier_instruction': 21, 'load_verifier_class': 'pointer_provenance', 'subprogram_verdicts': [{'function': 'sized_strscpy', 'raw_function': '__wk_btf_73697a65645f73747273637079', 'subprogram': 1, 'verdict': 'rejected', 'message': 'R2 pointer arithmetic on mem_or_null prohibited, null-check it first', 'instruction': 21}], 'failed_subprogram': 'sized_strscpy', 'own_body_verdict': 'rejected'}"
 p-regression-routing-20261010/current/5306/assembly-requirements.log,1,observation,text,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
 p-regression-routing-20261010/current/5306/assembly-requirements.log,1,field,opcode,MOV32rm;
@@ -250,6 +252,7 @@ p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[3],indirect
 p-regression-routing-20261010/units/functions-0.tsv,0,json,columns[4],assembly
 p-regression-routing-20261010/units/functions-0.tsv,0,json,malformed_rows,0
 p-regression-routing-20261010/units/functions-0.tsv,0,json,header_recognized,true
+p-regression-routing-20261010/units/functions-0.tsv,0,json,preface.length,0
 p-regression-routing-20261010/units/functions-0.tsv,0,json,schema_known,true
 p-regression-routing-20261010/units/functions-0.tsv,0,json,schema_source,named header
 p-regression-routing-20261010/units/functions-0.tsv,0,json,outcomes.length,0
@@ -1050,3 +1053,16 @@ p-regression-routing-20261010/check.log,22,field,opcode,MOV64rm
 p-regression-routing-20261010/check.log,22,field,type,20
 p-regression-routing-20261010/check.log,22,field,data,20
 p-regression-routing-20261010/check.log,22,field,fixup,.text:3;
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,regular_files,211
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,member_bytes,7122309
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..log,146
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..json,6
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..bc,38
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..gz,3
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..o,11
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..so,2
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,11
+p-regression-routing-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2

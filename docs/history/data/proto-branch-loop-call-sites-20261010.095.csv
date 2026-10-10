@@ -1385,3 +1385,6 @@ proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field
 proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,comparisons,16384
 proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,translated_slots,182
 proto-branch-loop-call-sites-20261010/static_common_32-loader.txt.gz,16385,field,jit_bytes,1055
+proto-branch-loop-call-sites-20261010:artifact-counts,0,json,regular_files,110
+proto-branch-loop-call-sites-20261010:artifact-counts,0,json,member_bytes,7065191
+proto-branch-loop-call-sites-20261010:artifact-counts,0,json,extensions..gz,110

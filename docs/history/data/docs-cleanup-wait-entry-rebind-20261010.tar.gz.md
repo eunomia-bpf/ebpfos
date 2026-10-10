@@ -20,18 +20,26 @@ Observed results (source statements, including failed attempts):
 - `original-report.md`: The first setup run failed before measurements: `init_waitqueue_func_entry`
 - `original-report.md`: setup. Its compressed crash log is retained as a failed run, not a switch result.
 - `original-report.md`: **Result.** The corrected run completed all 17 cases and unloaded without
-- `current-report.md`: [failed setup logs and failure record](../../../results/px1-wait-rebind-20261010a/).
-- `references.txt`: docs/lessons/px1-wait-entry-initialization.md:7:On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) retained the failed first KVM setup: `init_waitqueue_func_entry` followed by `prepare_to_wait` on a zero-initialized global entry left NULL links; later `list_del_init` faulted and the run ended `PX1_EXIT=137`, with no switch result. Explicit `INIT_LIST_HEAD` before preparation corrected construction; all 17 corrected cases passed. See [the report](../../experiments/proto/wait-entry-rebind/README.md), failed `results/px1-wait-rebind-20261010a/console.log.gz` and passing `results/px1-wait-rebind-20261010b/co
 - `references.txt`: docs/lessons/px1-wait-entry-initialization.md:19:[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy.
+- `docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts`: regular_files=4
+- `docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts`: member_bytes=8849
 
-The extract contains 22 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 4 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [docs-cleanup-wait-entry-rebind-20261010.tar.gz.001.csv](docs-cleanup-wait-entry-rebind-20261010.tar.gz.001.csv).

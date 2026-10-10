@@ -10,3 +10,6 @@ lessons-era-followup-20261010/source-inventory.json.gz,0,json,idiom_files,30
 lessons-era-followup-20261010/source-inventory.json.gz,0,json,bytes_read,70630987
 lessons-era-followup-20261010/source-inventory.json.gz,0,json,design_changes,44
 lessons-era-followup-20261010/source-inventory.json.gz,0,json,design_delta,0
+lessons-era-followup-20261010:artifact-counts,0,json,regular_files,2
+lessons-era-followup-20261010:artifact-counts,0,json,member_bytes,613
+lessons-era-followup-20261010:artifact-counts,0,json,extensions..gz,2

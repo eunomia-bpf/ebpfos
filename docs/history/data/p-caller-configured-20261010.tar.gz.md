@@ -17,23 +17,31 @@ Observed results (source statements, including failed attempts):
 - `p-caller-configured-20261010/configured-host-final.log`: test_fixed_alternative_call_rebinds_only_a_configured_bare_call (__main__.ConfiguredCFG.test_fixed_alternative_call_rebinds_only_a_configured_bare_call) ... FAIL
 - `p-caller-configured-20261010/configured-host-final.log`: test_replacement_call_has_its_own_incoming_register_state (__main__.ConfiguredCFG.test_replacement_call_has_its_own_incoming_register_state) ... FAIL
 - `p-caller-configured-20261010/configured-host-final.log`: FAIL: test_fixed_alternative_call_rebinds_only_a_configured_bare_call (__main__.ConfiguredCFG.test_fixed_alternative_call_rebinds_only_a_configured_bare_call)
-- `p-caller-configured-20261010/batch-host-final.log`: File "/workspaces/repository/tools/componentizer/plan/test_asm_file_batch.py", line 449, in test_sectioned_register_calls_and_unchanged_result_projection
-- `p-caller-configured-20261010/batch-host-final.log`: AssertionError: 'asm sideeffect "661:' not found in '; ModuleID = \'/tmp/tmp99tjl91d/input.ll\'\nsource_filename = "/tmp/tmp99tjl91d/input.ll"\ntarget datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"\ntarget triple = "x86_64-pc-linux-gnu"\n\ndefine { i32, i64 } @caller0(i32 %value, i64 %stack) {\n  %1 = call i32 @plain_helper(i32 %value)\n  %2 = insertvalue { i32, i64 } poison, i32 %1, 0\n  %3 = insertvalue { i32, i64 } %2, i64 %stack, 1\n  ret { i32, i64 } %3\n}\n\ndefine { i32, i64 } @caller1(i32 %value, i64 %stack) {\n  %1 = call i32 @alternative_helper(i32 %value)\n  %2 = insertvalue
-- `p-caller-configured-20261010/batch-host-final.log`: FAILED (failures=1)
+- `p-caller-configured-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_1=2
+- `p-caller-configured-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_2=2
+- `p-caller-configured-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
 
-The extract contains 5,519 observation/field/table rows from 18 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 108 regular files and read 76 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 108 regular files and read 77 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
 
 Extraction limitations; raw is retained for further review:
 
 - p-caller-configured-20261010/caller-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-caller-configured-20261010/configured-facts.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-caller-configured-20261010.tar.gz.001.csv](p-caller-configured-20261010.tar.gz.001.csv).

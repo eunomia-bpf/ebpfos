@@ -21,3 +21,8 @@ preservation.json,0,json,new_kvm_runs,0
 references.txt,1,observation,text,"docs/lessons/px1-wait-entry-initialization.md:7:On 2026-10-10 [b28d53b1](https://github.com/eunomia-bpf/ebpfos/commit/b28d53b1) retained the failed first KVM setup: `init_waitqueue_func_entry` followed by `prepare_to_wait` on a zero-initialized global entry left NULL links; later `list_del_init` faulted and the run ended `PX1_EXIT=137`, with no switch result. Explicit `INIT_LIST_HEAD` before preparation corrected construction; all 17 corrected cases passed. See [the report](../../experiments/proto/wait-entry-rebind/README.md), failed `results/px1-wait-rebind-20261010a/console.log.gz` and passing `results/px1-wait-rebind-20261010b/console.log.gz`."
 references.txt,1,field,PX1_EXIT,"137`,"
 references.txt,2,observation,text,"docs/lessons/px1-wait-entry-initialization.md:19:[AGENTS.md](../../AGENTS.md) owns faithful failed-run reporting. Construction is corrected in the [probe](../../experiments/proto/wait-entry-rebind/probe.c); this is a diagnostic setup fact, not a new product policy."
+docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts,0,json,regular_files,4
+docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts,0,json,member_bytes,8849
+docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts,0,json,extensions..md,2
+docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
+docs-cleanup-wait-entry-rebind-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
