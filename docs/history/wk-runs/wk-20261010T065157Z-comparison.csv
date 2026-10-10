@@ -1,0 +1,268 @@
+scope,metric,function_or_artifact,before,after,unit,detail
+original functions,compiled,,13875,13875,functions,20965 originals
+original functions,admitted,,2840,2846,functions,20965 originals
+original functions,closure_complete,,2639,2639,functions,20965 originals
+single-plugin timing,end_to_end,,,2442.687394711189,seconds,includes first reporting/audit/publication/cleanup; excludes final timing annotation publication
+single-plugin phase,compilation,,,682.6321880118921,seconds,
+single-plugin phase,load_preparation,,,382.23589328769594,seconds,
+single-plugin phase,stock_verdicts,,,825.0062390118837,seconds,
+single-plugin phase,audit,,,107.92881550919265,seconds,
+single-plugin phase,other_preparation_reporting_cleanup,,,444.8842588905245,seconds,total minus timed phases
+cache operation,image/assembly_reused,,,1,operations,
+cache operation,image/bindings_reused,,,1,operations,
+cache operation,image/prepare_reused,,,1,operations,
+cache operation,extraction_reused,,,1,operations,
+cache operation,function_result_executed,,,21322,operations,
+cache operation,lower/idioms_reused,,,22555,operations,
+cache operation,lower/assembly_reused,,,22555,operations,
+cache operation,lower/optimize_executed,,,22555,operations,
+cache operation,lower/types_reused,,,16526,operations,
+cache operation,lower/assembly-requirements_reused,,,15377,operations,
+cache operation,lower/codegen_reused,,,13372,operations,
+cache operation,lower/types_executed,,,6029,operations,
+cache operation,lower/assembly-requirements_executed,,,4886,operations,
+cache operation,lower/codegen_executed,,,2202,operations,
+cache operation,link/driver_reused,,,11829,operations,
+cache operation,link/codegen_reused,,,10609,operations,
+cache operation,link/driver_executed,,,2272,operations,
+cache operation,link/codegen_executed,,,2259,operations,
+cache operation,link/source_reused,,,1233,operations,
+cache operation,stock_load_reused,,,13397,operations,
+cache operation,stock_load_executed,,,631,operations,
+named own-body change,admitted,early_memblock,0,1,boolean,not_checked -> admitted; before: BPF program is too large. Processed 1000001 insn
+named closure state,closure_complete,early_memblock,0,0,boolean,
+named own-body change,admitted,err_pos,0,1,boolean,not_checked -> admitted; before: BPF program is too large. Processed 1000001 insn
+named closure state,closure_complete,err_pos,0,0,boolean,
+named own-body change,admitted,filter_assign_type,0,1,boolean,not_checked -> admitted; before: BPF program is too large. Processed 1000001 insn
+named closure state,closure_complete,filter_assign_type,0,0,boolean,
+named own-body change,admitted,init_rootfs,0,1,boolean,not_checked -> admitted; before: BPF program is too large. Processed 1000001 insn
+named closure state,closure_complete,init_rootfs,0,0,boolean,
+named own-body change,admitted,regex_match_middle,0,1,boolean,not_checked -> admitted; before: BPF program is too large. Processed 1000001 insn
+named closure state,closure_complete,regex_match_middle,0,0,boolean,
+named own-body change,admitted,strict_iomem,0,1,boolean,not_checked -> admitted; before: BPF program is too large. Processed 1000001 insn
+named closure state,closure_complete,strict_iomem,0,0,boolean,
+host publication control,after_stale_queued,,,False,observations,
+host publication control,after_wrong_multiple_artifacts,,,False,observations,
+host publication control,before_stale_queued,,,True,observations,
+host publication control,before_wrong_multiple_artifacts,,,True,observations,
+host publication control,canonical_cause_rows_unchanged,,,True,observations,
+host publication control,canonical_inputs_equal,,,True,observations,
+host publication control,extracted_count_csv_unchanged,,,True,observations,
+host publication control,pass_order_equal,,,True,observations,
+host publication control,publication_tests_passed,,,5,observations,
+host publication control,report_lines,,,38,observations,
+host publication control,report_words,,,608,observations,
+host publication control,tests_passed,,,4,observations,
+changed compiler artifact,plugin,loop-counts.so,6f386daf1b377bdc4678c6f12dc596dd8e0ab4036bf27a819d909b5943c60de3,87d2925b66827b7f2bae5f3d089c838d95b340268aa3b6ecad0076d60f54c0cb,sha256,other artifacts and pass order frozen; canonical IR/BTF/image unchanged
+frozen compiler snapshot,other_artifacts_unchanged,,,27,artifacts,
+loaded-object/cache-miss audit,loaded,,,14028,loads,verdict-miss-breakdown.json.gz
+loaded-object/cache-miss audit,changed_objects,,,428,loads,verdict-miss-breakdown.json.gz
+loaded-object/cache-miss audit,cache_misses,,,631,loads,verdict-miss-breakdown.json.gz
+loaded-object/cache-miss audit,changed_misses,,,428,loads,verdict-miss-breakdown.json.gz
+loaded-object/cache-miss audit,changed_reused,,,0,loads,verdict-miss-breakdown.json.gz
+loaded-object/cache-miss audit,unchanged_misses,,,203,loads,verdict-miss-breakdown.json.gz
+unchanged baseline ENOSPC,not_checked,,,192,functions,errno=28; own_body_admitted=False
+unchanged baseline ENOSPC,admitted,,,11,functions,errno=28; own_body_admitted=True
+unchanged ENOSPC rerun,own_body_admitted,ebpfos_step_calls_native,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,refcount_inc_not_zero,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,perf_output_skip,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,perf_output_copy_aux,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,e820__mapped_any,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,_e820__mapped_any,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,e820__mapped_raw_any,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,e820__mapped_all,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__e820__mapped_all,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,e820__get_entry_type,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,pgdat_balanced,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,inactive_is_low,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,lruvec_lru_size,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,folio_pte_batch,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__next_zones_zonelist,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,calculate_normal_threshold,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,absent_pages_in_range,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__absent_pages_in_range,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,get_pfn_range_for_nid,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,node_map_pfn_alignment,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,calculate_node_totalpages,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,zone_absent_pages_in_node,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,early_calculate_totalpages,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,pcpu_block_update,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,vma_interval_tree_iter_first,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,mprotect_folio_pte_batch,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,vmap_node_shrink_count,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__zone_watermark_ok,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,zone_watermark_ok,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memblock_overlaps_region,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memblock_reserved_kern_size,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memblock_estimated_nr_free_pages,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memblock_is_region_reserved,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,count_mounts,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,seq_hlist_start_rcu,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,seq_hlist_start,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,jhash.14808,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,xfeature_get_offset,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,get_xsave_addr,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__raw_xsave_addr,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,refcount_inc_not_zero.15179,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,refcount_inc_not_zero.15343,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,total_mapping_size,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,maximum_alignment,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,name_to_int,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,init_scattered_cpuid_features,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_weight,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bitmap_find_next_zero_area_off,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bitmap_bitremap,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_weight_andnot,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_weight_and,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_subset,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_or_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_intersects,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__bitmap_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,sg_nents_for_len,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,sg_nents_for_dma,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,sg_nents,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,xas_next_entry,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,iov_iter_npages,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,iov_npages,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bvec_npages,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,iov_iter_gap_alignment,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,iov_iter_alignment,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,iov_iter_alignment_iovec,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__find_nth_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,_find_first_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,_find_first_andnot_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,_find_first_and_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,_find_first_and_and_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__find_nth_and_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__find_nth_and_andnot_bit,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,jhash.16363,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,rhashtable_jhash2,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,iter_div_u64_rem,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,int_sqrt,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,crc32c,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,crc32_le,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,crc32_be,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,hchacha_block_generic,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,chacha_permute,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,chacha_block_generic,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,xxh64_digest,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,xxh64,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,xxh32,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,zlib_adler32,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_get_subtable_type,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_os_name_setup,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_handle_list_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_duplicate_processor_id,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,processor_validated_ids_update,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_data_get_property,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_dev_get_property,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,topology_get_primary_thread,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,topology_reset_possible_cpus_up,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_rs_encode_bitmask,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,intel_detect_tlb,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_tb_get_rsdp_length,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_tb_validate_rsdp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_ut_generate_checksum,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,acpi_ut_checksum,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,pnpacpi_setup,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,tty_termios_encode_baud_rate,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,tty_encode_baud_rate,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ucs_is_zero_width,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cp_in_range16,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cp_in_range32,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ucs_is_double_width,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ucs_get_fallback,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,serial_base_match,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__acpi_release_global_lock,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ps2_is_keyboard_id,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,power_supply_vbat2ri,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__power_supply_is_supplied_by,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,get_MP_intsrc_index,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__resolve_freq,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cpufreq_parse_policy,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cpufreq_driver_resolve_freq,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cpufreq_table_index_unsorted,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cpuidle_find_deepest_state,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,hid_match_id,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,hidinput_count_leds,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,search_extable,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,klist_iter_init_node,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memcmp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,strnlen,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,strncmp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,strncasecmp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,strchr,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memscan,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,memchr,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bcmp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cmdline_find_option_bool,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cmdline_find_option,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,put_dec_full8,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__ebpfos_null_args___btf_resolve_size_3_4_5_6,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,mp_ioapic_registered,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,pfn_range_is_mapped,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,set_max_threads,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__region_intersects,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,jhash,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,llc_populate_cpu_shard_id,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,parameqn,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,cred_fscmp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,dattrs_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__control_devkmsg,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,printk_parse_prefix,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,prb_first_seq,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,adjust_historical_crosststamp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,scale64_check_overflow,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,get_pi_state,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ops_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ring_buffer_desc,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,copy_bootdata,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,ftrace_graph_get_ret_stack,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,regex_match_end,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,regex_match_front,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,irq_work_claim,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_find_linfo,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_prog_mark_insn_arrays_ready,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_record_find,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_record_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_find_containing_subprog,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_find_subprog,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_prog_has_kfunc_call,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_prog_has_kop_call,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,check_attach_modify_return,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,reg_bounds_sync,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,linked_regs_pack,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,mark_ptr_or_null_reg,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,reg_btf_record,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,find_lock_state,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,add_scalar_to_reg,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,coerce_reg_to_size,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_strncmp,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,tnum_sbin,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_stack_slot_alive,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,clear_stack_for_all_offs,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,arg_track_eq,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__htab_map_lookup_elem,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,htab_map_hash,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,jhash.9748,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,htab_map_lookup_elem,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,htab_lru_map_lookup_elem_sys,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,htab_percpu_map_lookup_percpu_elem,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,htab_of_map_lookup_elem,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,array_map_meta_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_map_meta_equal,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bloom_map_peek_elem,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,hash,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,jhash.9831,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,bpf_insn_array_ready,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,scc_visit_lookup,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,regsafe,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,regs_exact,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,__initstub__kmod_trampoline__545_1424_init_trampolines7,1,1,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_ctx_arg_idx,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_resolve_size,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_find_dtor_kfunc,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_find_struct_meta,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_ctx_arg_offset,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_kfunc_id_set_contains,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots
+unchanged ENOSPC rerun,own_body_admitted,btf_kfunc_flags,0,0,boolean,before/after errno 28; complete body verdict unavailable for nonadmitted roots

@@ -62,6 +62,7 @@ def compact_paragraphs(text):
 
 def timed_status(status, data):
     text=status.replace(' Single-pass loop-rule timing queued after initial cache population.','')
+    text=text.replace(' Single-plugin replay is queued.','')
     lines=compact_paragraphs(text).splitlines()
     for n,line in enumerate(lines):
         if line.startswith(('Content-addressed rerun:', 'Initial compile-cache population:', 'Initial cache population:')):

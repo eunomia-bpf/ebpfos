@@ -378,6 +378,7 @@ class Caching(unittest.TestCase):
         lines.extend(['', 'Missing callees: real callee ranking', '', 'Full raw evidence remains linked'])
         lines.extend(['']*(39-len(lines)))
         lines.append('Rerun command. Single-pass loop-rule timing queued after initial cache population.')
+        lines[-1]+=' Single-plugin replay is queued.'
         status='\n'.join(lines)+'\n'
         data=dict(plugin='loop-counts.so',elapsed_seconds=180,operations={},
                   delta={'compiled':0,'admitted':0,'closure_complete':0})

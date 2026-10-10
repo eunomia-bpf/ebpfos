@@ -90,6 +90,8 @@ def render(name, data):
         for metric,value in control.get('archive_metadata',{}).items():
             row('host archive metadata control',metric,value,'observations','evidence-control.json.gz')
     if timing:
+        if 'plugin' in timing:
+            row('completed single-plugin comparison','changed_plugin',timing['plugin'],'artifact','single-pass-timing.json.gz')
         row('completed single-plugin comparison','elapsed',timing['elapsed_seconds'],'seconds','single-pass-timing.json.gz')
         for metric,value in timing.get('phase_seconds',{}).items():row('single-plugin phase',metric,value,'seconds','single-pass-timing.json.gz')
     output = io.StringIO()
@@ -120,7 +122,10 @@ def render(name, data):
     if summary.get('delta'):
         text += f'Delta versus `{summary.get("previous")}`: '+', '.join(
             f'{metric} {value:+d}' for metric,value in summary['delta'].items())+'. '
-        text += 'Multiple compiler changes prevent per-rule attribution.\n\n'
+        if summary.get('benchmark'):
+            text += 'This compares a frozen compiler snapshot with a changed plugin artifact; it does not isolate every heuristic inside that plugin.\n\n'
+        else:
+            text += 'Multiple compiler changes prevent per-rule attribution.\n\n'
     if incremental:
         text += f'The recorded pre-report cache clock is {incremental.get("pre_report_seconds")} seconds; '
         text += 'it excludes later report/audit/publication work and is not a single-rule end-to-end timing.\n\n'

@@ -12,6 +12,8 @@ A second format control on 2026-10-10 found that the independently condensed WK 
 
 ## Root cause
 
+The completed `065157` replay also exposed stale phase prose: the captured canonical page retained “Single-plugin replay is queued” beside its measured 40.71-minute timing. The timing formatter now removes both existing queued phrases before adding the completed measurement; the full-page layout fixture includes both. The actual before/after page and host checks remain under `results/wk-20261010T065157Z/`, cited with the [comparison analysis/CSV](../history/wk-runs/wk-20261010T065157Z-comparison.md). This corrects publication text without changing the recorded timing or KVM verdicts.
+
 The proposed timing section was appended to an already populated report rather than integrated into its existing summary space.
 
 ## Options and trade-offs
