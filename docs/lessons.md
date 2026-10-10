@@ -337,7 +337,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
 - [ENUM64 encoding for map_extra failed before verifier admission](lessons/libbpf-enum64-map-definition.md) — Verify the consumer's actual map encoding before attributing a failure to stock instruction checks.
-- [A socket-filter feature probe failed on a networking-disabled guest](lessons/feature-probe-configuration-mismatch.md) — An available syscall probe exposed the real source rejection without an admission gain.
+- [A BPF diagnostic depended on configured probe and test-run interfaces](lessons/feature-probe-configuration-mismatch.md) — Socket-filter probing and syscall execution have distinct configuration dependencies; a later-stage stub does not explain an earlier load failure.
 - [Requesting four vCPUs did not configure Linux to discover them](lessons/requested-vcpus-versus-online-cpus.md) — The minimal guest requested four CPUs but needed ACPI discovery; launcher flags are not an online-CPU observation.
 - [A newer component flag invalidated every load on the older image](lessons/unsupported-component-load-flag.md) — Load modes must match the actual image and the stated experiment.
 - [Dead-code elimination deleted the program license](lessons/license-load-metadata.md) — Compiler-owned load metadata needed retention through unit merging and GlobalDCE.
