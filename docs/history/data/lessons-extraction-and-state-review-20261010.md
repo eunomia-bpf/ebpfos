@@ -4,7 +4,7 @@ Recorded from `results/lessons-extraction-and-state-review-20261010/`. Compresse
 
 The review separates SC registration pairing from target closure, withdrawn scalar memory-bit admission from source equivalence, native control-state observations from KOperation proof, and WK extraction/early named checks from full-run gains. Supplemental occupied-pipe readings preserve duplicate-key recovery and the surviving lesson consolidation. It reviews other lanes' evidence and documentation checks; LS ran no compiler, verifier or guest and deletes no raw.
 
-Current assessment: these scoped documentation findings remain useful with their fixed source boundaries. Later work and producer execution remain separate. The producer's adjacent CSV records completed document checks when published; no runtime, admission or Linux-equivalence result follows from reading membership. Storage and all linked extracts remain recorded in the inventory.
+Current assessment: these scoped documentation findings remain useful with their fixed source boundaries. Later work and producer execution remain separate. The pushed [document checks](lessons-extraction-and-state-review-20261010.document-checks.csv) retain completed source/publication membership, links and scope validation; no runtime, admission or Linux-equivalence result follows from reading membership. Storage and all linked extracts remain recorded in the inventory.
 
 Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
