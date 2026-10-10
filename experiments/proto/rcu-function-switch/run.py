@@ -58,7 +58,7 @@ def main():
             run(['make', '-s', '-C', ROOT/'kernel', 'O='+str(kernel),
                  'M='+str(mod), '-j2', 'modules'])
             shutil.copy2(mod/'probe.ko', fs/'probe.ko')
-            launch = '/bin/busybox insmod /probe.ko'
+            launch = '/bin/busybox insmod /probe.ko && /bin/busybox rmmod probe'
         (fs/'init').write_text('''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
