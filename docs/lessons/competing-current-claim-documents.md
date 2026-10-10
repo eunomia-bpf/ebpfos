@@ -1,0 +1,23 @@
+# Several documents appeared to own the current claims
+
+Keeping old plans and drafts at active entry points can leave several incompatible descriptions of the project looking authoritative, even when routing comments point to the newest one.
+
+## What happened
+
+The July 2 [layout convergence](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-02-skill-layout-final-convergence.md) and [draft compression](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-02-skill-layout-paper-draft-compression.md) replaced old claim-bearing bodies with routing stubs. The July 12 [cleanup audit](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-12-active-routing-cleanup-completion-audit.md) then archived the active OSDI experiment plan; its [retained record](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-12-archived-osdi-evaluation-plan.md) says the detailed old plan made multiple files appear to own claims. The July 13 [Make alignment](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-13-build-evaluate-make-control-plane-alignment.md) found the same ambiguity in executable target routing. This was document/control-plane convergence, not an execution result.
+
+## Root cause
+
+Old detailed content remained discoverable in current paths after the direction changed. The archived plan explicitly identifies competing claim ownership; inference: a pointer alone could not counter the authority implied by the full old body.
+
+## Options and trade-offs
+
+One current owner with links to dated history reduces drift at modest editing effort. Duplicating the full design across plans, paper and trackers improves local reading but increases maintenance and contradiction risk. Deleting history loses useful failure evidence; retaining it with a historical boundary preserves it. Current source fidelity and stock verifier requirements belong in the active design, not retired manual-provider documents. This organization supplies no performance evidence.
+
+## Decision and rule location
+
+The historical routing was consolidated. [AGENTS.md Rule hygiene](../../AGENTS.md) owns single rule placement: current design, current implementation work, operator quotes and history have separate roles. This lesson adds no competing rule owner.
+
+## Notice it early
+
+Follow the entry points a new contributor would read or execute. When two pages prescribe different present behavior, keep one current prescription and link the other as dated history.

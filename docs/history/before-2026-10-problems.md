@@ -56,6 +56,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
 - **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
 - **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
+- **07-02:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
+- **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
+- **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.

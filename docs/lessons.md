@@ -347,6 +347,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — GNU Make’s dry-run mode can execute recipe lines containing recursive Make invocations.
 - [A source wildcard compiled generated module files](lessons/generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
 - [A booted guest was not ready to run the workload](lessons/guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
 - [The selected QEMU binary lacked the network backend](lessons/qemu-build-missing-network-backend.md) — A VM runner can find QEMU on PATH and still fail before boot because that build lacks the networking mode requested by the guest command.
@@ -449,6 +450,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Process
 
+- [Several documents appeared to own the current claims](lessons/competing-current-claim-documents.md) — Keeping old plans and drafts at active entry points can leave several incompatible descriptions of the project looking authoritative, even when routing comments point to the newest one.
+- [Writing refinement silently narrowed the research goal](lessons/silent-goal-narrowing.md) — A milestone can become a replacement objective when cautious wording and review edits reduce the intended system to the subset already implemented.
 - [An unsuccessful search was mistaken for unavailable code](lessons/search-absence-versus-artifact-absence.md) — Failing to locate an implementation is weaker evidence than checking the implementation repository.
 - [The parent branch name was not the kernel submodule's ref](lessons/submodule-upstream-ref.md) — Publishing the pinned kernel required its existing upstream rather than the parent's branch name.
 - [Existing component interfaces were mistaken for the research gap](lessons/novelty-from-interface-or-execution-format.md) — A typed component interface or a change of execution format does not establish a new live operating-system replacement result.
