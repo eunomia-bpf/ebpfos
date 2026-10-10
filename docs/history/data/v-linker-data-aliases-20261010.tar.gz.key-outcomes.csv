@@ -1,0 +1,69 @@
+kind,function_or_metric,value,detail
+WK previous body,time_init,unrelated placement,libbpf: unrecognized extern section '.init.text'
+WK previous body,delay_with_tsc,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,calc_global_load,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,calc_global_load_tick,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,printk_timed_ratelimit,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,raw_spin_lock_irqsave_check_contention,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,srcu_get_delay,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,rcu_cpu_kthread_setup,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,__round_jiffies_up_relative,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,__round_jiffies_relative,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,timers_prepare_cpu,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,init_timer_cpus,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,do_timer,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,jiffies_read,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,bpf_jiffies64,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,acpi_os_get_timer,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,get_cpu_idle_time,jiffies alias candidate,libbpf: unrecognized extern section '.data..cacheline_aligned'
+WK previous body,cpuidle_poll_state_init,unrelated placement,libbpf: unrecognized extern section '.cpuidle.text'
+WK selection,section_cluster,18,completed132432
+WK selection,jiffies_alias_candidates,16,"expected first diagnostic repair, not16admissions"
+WK acceptance,admitted_delta,pending,next containing full run only
+scoped stock,jiffies_read:before:rc,-2,raw/stock/6516-before.json
+scoped stock,jiffies_read:before:errno,2,raw/stock/6516-before.json
+scoped stock,jiffies_read:before:stage,open,raw/stock/6516-before.json
+scoped stock,jiffies_read:before:load_instructions,0,raw/stock/6516-before.json
+scoped stock,jiffies_read:before:global_functions,0,raw/stock/6516-before.json
+scoped stock,jiffies_read:after:rc,0,raw/stock/6516-after.json
+scoped stock,jiffies_read:after:errno,22,raw/stock/6516-after.json
+scoped stock,jiffies_read:after:stage,load,raw/stock/6516-after.json
+scoped stock,jiffies_read:after:load_instructions,7,raw/stock/6516-after.json
+scoped stock,jiffies_read:after:global_functions,2,raw/stock/6516-after.json
+scoped stock,jiffies_read:after:named_root,__wk_btf_6a6966666965735f72656164,
+scoped stock,jiffies_read:after:processed_instructions,6,
+scoped stock,bpf_jiffies64:before:rc,-2,raw/stock/8989-before.json
+scoped stock,bpf_jiffies64:before:errno,2,raw/stock/8989-before.json
+scoped stock,bpf_jiffies64:before:stage,open,raw/stock/8989-before.json
+scoped stock,bpf_jiffies64:before:load_instructions,0,raw/stock/8989-before.json
+scoped stock,bpf_jiffies64:before:global_functions,0,raw/stock/8989-before.json
+scoped stock,bpf_jiffies64:after:rc,0,raw/stock/8989-after.json
+scoped stock,bpf_jiffies64:after:errno,22,raw/stock/8989-after.json
+scoped stock,bpf_jiffies64:after:stage,load,raw/stock/8989-after.json
+scoped stock,bpf_jiffies64:after:load_instructions,26,raw/stock/8989-after.json
+scoped stock,bpf_jiffies64:after:global_functions,2,raw/stock/8989-after.json
+scoped stock,bpf_jiffies64:after:named_root,__wk_btf_6270665f6a6966666965733634,
+scoped stock,bpf_jiffies64:after:processed_instructions,20,
+differential,paired_cases,4096,
+differential,differences,0,
+differential,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage,
+differential,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,
+differential,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,
+differential,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,
+differential,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,
+differential,scalar_global_words,"[""jiffies_64=1""]","[""jiffies_64=1""]"
+differential,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map,
+differential,linker_map_sha256,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7,
+differential,input_seed_stride,65537,
+differential,first_argument_range,"[0, 63]","[0, 63]"
+independent audit,result_equals_state,4096,every output word equals input word1
+independent audit,distinct_jiffies_states,64,"includes0,UINT64_MAX,2^63andwidthedges"
+independent audit,native_body_sha256,49814bae91435506066bd8813c38b1691241ae7fa6765c5558884d1a9c152fb6,debugger attachments removed; exact symbolic alias canonicalized
+failed differential,native_completed,4096,unlowered ABI attempt
+failed differential,BPF_executed,0,R1 bitwise operator &= on pointer prohibited; corrected compiled ABI input
+host diagnostic,aliases,2,
+host diagnostic,exclusions,"[""wrong_width"", ""expression"", ""address_literal"", ""ambiguous"", ""missing_target"", ""cycle_a"", ""cycle_b"", ""tls_alias"", ""cpu_alias"", ""mutable_alias"", ""defined_alias"", ""nonzero_size"", ""bad_columns"", ""unknown_expression"", ""weak_alias""]","[""wrong_width"", ""expression"", ""address_literal"", ""ambiguous"", ""missing_target"", ""cycle_a"", ""cycle_b"", ""tls_alias"", ""cpu_alias"", ""mutable_alias"", ""defined_alias"", ""nonzero_size"", ""bad_columns"", ""unknown_expression"", ""weak_alias""]"
+host diagnostic,host_pairs,260,
+host diagnostic,differences,0,
+host diagnostic,repeat_stable,True,
+host diagnostic,shared_mutable_storage,True,
