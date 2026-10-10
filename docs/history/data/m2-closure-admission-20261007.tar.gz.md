@@ -18,7 +18,7 @@ The original stock load and info-query control each record 7,826 processed instr
 | `m2-closure-admission-20261007/stock-verifier.log` | `diagnostic` | processed 7826 insns (limit 1000000) max_states_per_insn 7 total_states 604 peak_states 167 mark_read 0 |
 | `m2-closure-admission-20261007/info-query-control/stock-verifier.log` | `diagnostic` | processed 7826 insns (limit 1000000) max_states_per_insn 7 total_states 604 peak_states 167 mark_read 0 |
 
-[Key extract](m2-closure-admission-20261007.tar.gz.key.csv): 77 rows, 7,764 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-closure-admission-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

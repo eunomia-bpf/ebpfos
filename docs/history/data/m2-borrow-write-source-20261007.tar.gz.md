@@ -24,7 +24,7 @@ The private pointer-borrowing control covers `bpf_dynptr_init`, `bpf_dynptr_set_
 | `m2-borrow-write-source-20261007/producer-summary.json` | `compiled` | 4 |
 | `m2-borrow-write-source-20261007/producer-summary.json` | `admitted` | 4 |
 
-[Key extract](m2-borrow-write-source-20261007.tar.gz.key.csv): 468 rows, 46,694 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-borrow-write-source-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

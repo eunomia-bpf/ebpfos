@@ -20,7 +20,7 @@ The read-only known-target analysis closes 4 formerly indirect sites in 4 functi
 | `m2-call-targets-20261007/CALL-TARGETS.md` | `diagnostic` | This C++ LLVM pass only measures. It does not generate dispatch, change instructions, classify a direct BPF call, bind native code, or prove call context/ABI/admission. Target sets contain **all** PHI/select alternatives |
 | `m2-call-targets-20261007/CALL-TARGETS.md` | `diagnostic` | The existing headline and conditional idiom coverage use the original conservative graph. This supplementary known-target graph expands candidate dependencies without assigning an unknown callee an empty idiom set or pro |
 
-[Key extract](m2-call-targets-20261007.tar.gz.key.csv): 114 rows, 12,257 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-call-targets-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
