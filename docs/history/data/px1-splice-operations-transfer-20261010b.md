@@ -1,48 +1,15 @@
-# px1-splice-operations-transfer-20261010b
+# Whole pipe-buffer moves transfer stored methods without reference callbacks
 
-Recorded 2026-10-10 from `results/px1-splice-operations-transfer-20261010b`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-splice-operations-transfer-20261010b/`. GCC/G++ 13.3.0 and GNU ld 2.42 build a native module/client. QEMU 8.2.2 runs four-vCPU/512-MiB KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC. Resident diagnostic method tables count entries and delegate to unchanged Linux methods. No BPF program, verifier/JIT, image change or actual code unload is tested.
 
-The existing committed document records experiment context and inputs:
+Fresh pipes receive anonymous writes or memfd-backed file-page splice. Real pipe-to-pipe splice moves the whole buffer, one byte or half. The client either edits the remaining source binding alone or every live binding, mutates/closes the file, drains/closes the source, completes native RCU, holds briefly, then drains the destination. Mutex-protected edits are sequential with no concurrent pipe user. No observer retains the source file/page between calls.
 
-From [experiments/proto/splice-operations-transfer/README.md](../../../experiments/proto/splice-operations-transfer/README.md):
+The [cases, snapshots, timings and verdicts](px1-splice-operations-transfer-20261010b.cases.csv) show whole moves retaining page, offset, flags and old methods at the destination without get/release callbacks during transfer. Splits add a page reference, leave a source suffix and clear the destination merge flag. Source-only handling leaves future old destination confirm/release entries after grace; editing the destination selects new methods. Both complete source/destination byte histories and EOFs match their controls. No steal method executes.
 
-> **Evidence.** Analysis, key data,
-> transfer lesson and
-> updated build-warning lesson.
-> Raw: `results/px1-splice-operations-transfer-20261010a/` (failed client build,
-> three compressed files, 3,708 bytes) and
-> `results/px1-splice-operations-transfer-20261010b/` (72-case KVM run, five
-> compressed files, 51,751 bytes), both retained. The adjacent CSV has 77
-> records, 79,418 bytes, including the build failure and one console insertion.
-> The second build, first guest execution and first extraction passed.
+The extract retains the exact console insertion used by the producer's parsing view; raw stays unchanged. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. The [failed first build](px1-splice-operations-transfer-20261010a.md) remains separate.
 
-Recorded command/input/tool observations:
+Current assessment: reference acquisition/release callbacks alone miss a whole transfer of a future call target. The [producer analysis](../../../experiments/proto/splice-operations-transfer/analysis.md) and [transfer lesson](../../lessons/px1-splice-operations-transfer.md) retain this native ownership obligation. Resident code and quiescent edits establish no concurrent creation/publication/reclamation protocol or compiled replacement. Timings include clocks, instrumentation, syscalls, scheduling and untraced watchdog/outliers; no isolated store cost, retirement bound or WK gain follows.
 
-- `px1-splice-operations-transfer-20261010b/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px1-splice-operations-transfer-20261010b/console.log.gz`: [    3.653195] x86/mm: Checked W+X mappings: passed, no W+X pages found.
-- `px1-splice-operations-transfer-20261010b/console.log.gz`: [    3.676205] busybox (67) used greatest stack depth: 13848 bytes left
-- `px1-splice-operations-transfer-20261010b/console.log.gz`: [    3.765149] busybox (71) used greatest stack depth: 13800 bytes left
-- `px1-splice-operations-transfer-20261010b/summary.txt.gz`: PX1_CLIENT cases=72 old_future_cases=36 get_entries=48 old_releases=36 new_releases=84 received_bytes=98880 status=pass
-- `px1-splice-operations-transfer-20261010b/summary.txt.gz`: [   40.117895] PX1_RESULT cases=72 calls=732 active=0 status=pass
-- `px1-splice-operations-transfer-20261010b/summary.txt.gz`: PX1_EXIT=0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [px1-splice-operations-transfer-20261010b.001.csv](px1-splice-operations-transfer-20261010b.001.csv), [px1-splice-operations-transfer-20261010b.002.csv](px1-splice-operations-transfer-20261010b.002.csv), [px1-splice-operations-transfer-20261010b.003.csv](px1-splice-operations-transfer-20261010b.003.csv), [px1-splice-operations-transfer-20261010b.004.csv](px1-splice-operations-transfer-20261010b.004.csv), [px1-splice-operations-transfer-20261010b.005.csv](px1-splice-operations-transfer-20261010b.005.csv), [px1-splice-operations-transfer-20261010b.006.csv](px1-splice-operations-transfer-20261010b.006.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
