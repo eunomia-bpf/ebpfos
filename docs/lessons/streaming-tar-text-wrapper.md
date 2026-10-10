@@ -1,5 +1,11 @@
 # A text wrapper queried an absent tar-stream method
 
+Reading archived evidence in place needs an adapter compatible with sequential streams. A text wrapper can assume seekability that the underlying tar stream does not provide, stopping extraction before the data is examined.
+
+## What happened
+
+On 2026-10-10 [f691ca77](https://github.com/eunomia-bpf/ebpfos/commit/f691ca77) recorded this report-orchestration failure and correction.
+
 The data lane's October 10 readback of the October 1 archives used Python
 3.12 `tarfile.open(..., "r|*")`, which decompresses members sequentially
 without installing images, IR or BTF on disk. Wrapping `extractfile()` in
@@ -11,16 +17,32 @@ File "/usr/lib/python3.12/tarfile.py", line 647, in seekable
 AttributeError: '_Stream' object has no attribute 'seekable'
 ```
 
+## Root cause
+
 The failure occurred in report orchestration before the table was read;
 it is neither an experiment failure nor evidence of an empty table.
 The binary member supports sequential line iteration. Feeding decoded lines
 to `csv.DictReader` avoids the wrapper's seekability query and still handles
 quoted fields containing newlines. Archive members remain streamed in place.
 
+## Options and trade-offs
+
 Seeking with ordinary archive mode would also avoid this particular stream
 interface, but repeated random reads of a gzip archive can decompress the
 same large input several times. Sequential iteration keeps disk and read
-costs bounded. The implementation is in
+costs bounded. Installing extracted archives would add disk cost and risk duplicating canonical inputs without helping this reporting task. Decoding each binary line adds a small adapter and preserves CSV records, including quoted multiline fields, without needing random access. These are orchestration choices: Linux source semantics, stock admission and product runtime performance are unchanged. In-place review supports [Design Measurement](../design.md), rather than extending old runs' execution scope.
+
+## Decision and rule location
+
+The implementation is in
 [results-records.py](../../scripts/results-records.py); retention and
 publication rules remain in [AGENTS.md](../../AGENTS.md). LS owns the lesson
 index; this finding does not add another rule.
+
+## Notice it early
+
+Exercise a real sequential `extractfile()` member through the proposed text/CSV adapter before starting a large archive review. Include a quoted multiline field, and report a pre-read exception separately from an empty or failed experiment. The recorded Python 3.12 traceback identifies this interface mismatch.
+
+## Related lessons
+
+[Derived compression formats](derived-unit-compression-format.md), [bounded log extracts](bounded-log-previews.md), [archive relocation](archive-relocation.md), [guest output attribution](guest-output-attribution.md).

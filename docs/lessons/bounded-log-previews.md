@@ -1,0 +1,29 @@
+# Head and tail previews omitted the middle of diagnostic logs
+
+An evidence extract can omit a decisive failure while retaining the complete raw log. Searching only the beginning and end of a log is not a complete search of its diagnostics, and line numbers in that preview are not original source coordinates.
+
+## What happened
+
+On 2026-10-10 [cd117a69](https://github.com/eunomia-bpf/ebpfos/commit/cd117a69) changed the data extractor's log handling. Its prior implementation read selected text up to 2 MB, then reduced nonstructured text above 12,000 characters to the first and last 6,000 with an omission marker. The repair retains selected `.log`/`.txt` contents in full within that existing size bound and marks inspection version 2. New analyses identify source-line coordinates; older extracts explicitly retain preview coordinates. Evidence is the [exact script revision](https://github.com/eunomia-bpf/ebpfos/blob/cd117a69/scripts/results-records.py) and [retained data index](../history/data/INDEX.md).
+
+The omitted region follows directly from the recorded slicing code. Inference: any failure occurring only there could disappear from the key-data extract. This lesson does not claim a named run's verdict changed or that all old previews have been re-extracted; no archive control was rerun by this lane.
+
+## Root cause
+
+The same bounded preview served as both a readable inspection aid and the input for diagnostic extraction. The omission marker disclosed truncation but did not recover middle-of-log facts. A retained raw archive makes recovery possible, rather than making the extract complete.
+
+## Options and trade-offs
+
+Head/tail previews are cheap and useful for browsing but require explicit incomplete scope. Reading supported small logs in full increases temporary text memory modestly and preserves all their candidate diagnostic lines. Streaming a larger log with source-line counters can retain selected facts without installing it on disk, at greater parser effort; size-limited skipped members must stay explicit. Copying whole archives would spend shared disk and risk duplicating canonical inputs without solving extraction semantics. These reporting choices leave Linux code and stock acceptance unchanged and support [Design Measurement](../design.md); no product performance gain follows.
+
+## Decision and rule location
+
+[The extractor](../../scripts/results-records.py) owns supported member sizes and coordinate descriptions. [AGENTS.md Execution evidence](../../AGENTS.md#execution-evidence) owns committed analysis/extracts and raw retention. Complete logs within a bound are not a claim of complete archive coverage or a new execution result.
+
+## Notice it early
+
+Inspect whether the diagnostic parser consumes full members or a display preview. Keep the omission marker and coordinate kind with old extracts. Compare any suspected missing diagnostic against its retained original source line before attributing an empty report to experiment success.
+
+## Related lessons
+
+[Sequential archive adapters](streaming-tar-text-wrapper.md), [guest output attribution](guest-output-attribution.md), [partial verifier scopes](partial-stock-cohort-scope.md), [first emitted failure](first-emitted-failure-attribution.md).
