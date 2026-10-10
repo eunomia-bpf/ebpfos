@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-only
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 out=${1:?results directory required}
 image=${2:?kernel bzImage required}
 imports=${3:-$root/experiments/p-planner/import-btf-checks.tsv}
