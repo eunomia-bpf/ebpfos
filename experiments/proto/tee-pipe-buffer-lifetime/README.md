@@ -31,7 +31,7 @@ assumption.
 
 **Evidence.** [Analysis](analysis.md), [small key data](measurements.csv),
 [ownership lesson](../../../docs/lessons/px1-tee-pipe-buffer-lifetime.md) and
-[reference-count lesson](../../../docs/lessons/px1-page-reference-count-is-not-queue-owner-count.md).
+[reference-count lesson](../../../docs/lessons/pipe-page-reference-count-includes-non-pipe-holders.md).
 Raw: `results/px1-tee-pipe-buffer-lifetime-20261010a/` (seven compressed files,
 45,613 bytes, retained). The CSV has 104 records, 59,278 bytes. The first
 build/KVM run passed; the initial host extractor failed and was corrected.
