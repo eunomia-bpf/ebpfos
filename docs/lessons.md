@@ -735,6 +735,7 @@ The [syscall and owners review](history/2026-10-10-lessons-syscall-owners-follow
 - [An ext4 mount could still have memory-backed or shared-host storage](lessons/benchmark-storage-backing.md) — The visible filesystem type concealed the actual timed I/O substrate.
 - [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
 - [Emitting frequently called bodies did not make their JIT cost measurable](lessons/hot-functions-without-executable-closures.md) — Seven hot-function objects stopped at unresolved real callees before verification or timing.
+- [A workload trace omitted boot and uninstrumented kernel code](lessons/workload-trace-misses-kernel-closure.md) — Zero dropped events did not close code outside the trace window or instrumentation.
 - [Function-entry frequency did not identify time spent in the kernel](lessons/trace-frequency-versus-cpu-time.md) — A complete entry trace ranks calls for one workload, not their cycle cost.
 - [Trace markers worked while the instrumented site format section was absent](lessons/trace-printk-format-retention.md) — Marker presence does not prove source-site instrumentation is active.
 - [A regular-file mknod reached FUSE create rather than mknod](lessons/regular-file-create-callback.md) — The engagement check expected the userspace syscall name to identify the filesystem callback.

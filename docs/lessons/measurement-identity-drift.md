@@ -52,6 +52,8 @@ reach counts did not establish new call failures. The adjacent
 target/loss extracts cite both runs' saved compressed tables; no new KVM run or
 per-rule credit is claimed.
 
+On October 1 the 1,239-address BusyBox trace joined 1,077 names against an earlier whole-kernel LTO baseline: 145 emitted objects and thirty baseline admissions, with 162 unmatched names. The trace used kernel 72237ebe while the baseline used another revision/configuration. The same-day current-pass rerun used the saved baseline IR and guest image, emitted 111 objects and admitted 29; it combined a stricter operation table with newer F/P/U/arena passes. Its one lost admission was inc_rlimit_ucounts at unmapped_inline_asm. Those are baseline-pipeline observations projected onto trace names, not admissions on the traced image or an isolated rule delta. Raw: results/m2-busybox-set-20261001 and results/m2-busybox-current-20261001. [Whole original join](https://github.com/eunomia-bpf/ebpfos/blob/ae065ac953d241c20b1bc56b75305bef7cce2326/experiments/m2-busybox-set/joined.md), [whole rerun at 5ea936ef](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
@@ -63,6 +65,8 @@ The inventory and guest probe consumed different source-derived objects because 
 A generated ABI input was mutable shared output consumed by builds for different pins. The report directly identifies the later overwrite; no unseen bad object execution is asserted because the partial build was stopped. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
 
 The initial arms differed in two compiler changes, so the added objects could not identify the volatile-read effect. The clean comparison attributes the earlier two objects to the committed add rule; the later nineteen-versus-twenty discrepancy was a separate serial-record accounting failure, not an actual admission difference. Both causes are explicitly recorded, without inferring an unseen race or source semantic failure. [Whole volatile-read correction](https://github.com/eunomia-bpf/ebpfos/blob/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31/experiments/m2-busybox-set/percpu-volatile64-round.md), [04fe5fdc](https://github.com/eunomia-bpf/ebpfos/commit/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31).
+
+An exact symbol name supplied a comparison join without establishing identical source, configured layout or execution inputs. The rerun explicitly changed several passes, so inference of one rule's effect would exceed its control. [Original join](https://github.com/eunomia-bpf/ebpfos/blob/ae065ac953d241c20b1bc56b75305bef7cce2326/experiments/m2-busybox-set/joined.md), [rerun](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
 
 ## Options and trade-offs
 
@@ -80,6 +84,8 @@ A small private dictionary from the actual pin costs bounded generation/storage 
 
 Using a candidate with concurrent work saves preparation time but loses single-rule attribution. A committed common baseline with only the volatile allowance changed costs paired compilation/load effort and establishes the actual zero delta. Retaining the lower table count as a rejection would invent a stock failure; resolving this observed split from intact load/case records and identical objects avoids an unnecessary guest rerun, while ambiguous bytes would need one. Reverting an admission-neutral experimental rule limits extra compiler paths; it does not prove volatile Linux loads unnecessary or permit dropping their effects in today's C++ compiler. No runtime-performance measurement accompanies the correction. [Whole volatile-read correction](https://github.com/eunomia-bpf/ebpfos/blob/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31/experiments/m2-busybox-set/percpu-volatile64-round.md), [04fe5fdc](https://github.com/eunomia-bpf/ebpfos/commit/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31). [Design source fidelity and measurement](../design.md).
 
+Projecting saved verdicts by name gives quick compiler priorities with little guest effort. A matching-source rebuild/load costs substantially more and is needed for current-image admission; a paired common recipe isolates a rule at further effort. Honest projection labels preserve the old observations without assigning their verifier facts to different Linux layouts. Stock checks remain unchanged, and these counts supply no performance result under [Design Measurement](../design.md). [Then-current comparison limits](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
+
 ## Decision and rule location
 
 [Design Measurement](../design.md) requires a full rerun for canonical changes; [AGENTS.md](../../AGENTS.md) requires real compiler/verifier identities.
@@ -91,6 +97,8 @@ The historical report explicitly separates the earlier guest probe and later inv
 The final recipe used the frozen C++ producer and a private matching-BTF dictionary; the interrupted attempt remained excluded. [Design Compilation and Measurement](../design.md) owns the real configured ABI and comparison scope; [AGENTS.md](../../AGENTS.md) owns preservation of concurrent work and truthful outcomes. This is an orchestration fix, not a product identity gate. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
 
 The historical report replaced the false gain with the matched zero/zero result and removed the experimental rule. [Design Compilation and Measurement](../design.md) owns preservation of actual Linux effects and comparable whole-image outcomes; [AGENTS.md](../../AGENTS.md) owns honest failures and actual compiler/verifier identities. This observed attribution error is repaired, not an additional product gate or a completed volatile-effect closure. [Whole volatile-read correction](https://github.com/eunomia-bpf/ebpfos/blob/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31/experiments/m2-busybox-set/percpu-volatile64-round.md), [04fe5fdc](https://github.com/eunomia-bpf/ebpfos/commit/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31).
+
+The October 1 reports explicitly retained cross-image and combined-pipeline labels. [Design Compilation and Measurement](../design.md) owns the actual configured source and complete comparison scope; no additional product gate is needed. [Original reports](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
 
 ## Notice it early
 
@@ -105,6 +113,8 @@ Record which built objects supplied the import inventory and which supplied the 
 Check whether a generated ABI path is writable by another active pin before using it throughout a long build. Retain the observed overwrite and stop mixed builds; regenerate the small actual input and rebuild every dependent object needed by the comparison. [Whole scalar-write report](https://github.com/eunomia-bpf/ebpfos/blob/3206638d/experiments/u-imports/ARGUMENT-WRITES-6531.md), [3206638d](https://github.com/eunomia-bpf/ebpfos/commit/3206638d).
 
 Inspect the actual source snapshots of both arms before assigning gained objects to one changed rule. Reconcile apparent table losses with complete named load and case-return records before classifying admission movement. The October 3 control demonstrates both mistakes in one comparison. [Whole volatile-read correction](https://github.com/eunomia-bpf/ebpfos/blob/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31/experiments/m2-busybox-set/percpu-volatile64-round.md), [04fe5fdc](https://github.com/eunomia-bpf/ebpfos/commit/04fe5fdc72f8678f1d0fcaf63fd36e2ed3beaf31).
+
+Compare the traced image with the IR/load image before promoting an exact-name join to admission. List all changed passes before assigning a lost or gained root to one rule. [Recorded October 1 comparison](https://github.com/eunomia-bpf/ebpfos/blob/5ea936efb916ed8744e03387259719fa67cca811/experiments/m2-busybox-set/current.md).
 
 ## Related lessons
 
