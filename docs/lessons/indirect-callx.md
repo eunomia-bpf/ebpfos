@@ -20,6 +20,15 @@ Keeping callx is low effort but cannot be admitted on this stock target. A blank
 
 ## Notice it early
 
+The indexed-storage control in
+`results/sc-indexed-code-erasure-20261010.tar.gz` exposed a second way to lose
+callable storage: an unaligned code-address store marked its whole native
+object, but a variable record GEP subsequently reported `data=true` and
+`complete_domain=true`. The repaired source-effect analysis retains that mark
+through GEP/PHI/select/freeze origins; both results become false, while the
+native pointer identity and unmarked data spans remain unchanged. This is a
+compiler control, with no KVM execution or image-admission claim.
+
 Disassemble emitted calls and check `0x8d` before loading. Trace all stores and registrations, not just initializer addresses.
 
 ## Related lessons

@@ -89,6 +89,12 @@ program with its normal rules and budgets. The fixture covers 64-bit
 function-pointer storage; it does not establish arbitrary source/BPF layout
 compatibility or arbitrary kernel entry contexts.
 
+Whole-object code-transport marks remain on addresses derived through GEPs,
+PHIs, selects and freezes. A native record stride does not establish data-only
+storage when its source object carries an unmapped code address. Such writes
+retain an unresolved effect; neither a data span nor a complete callback-field
+domain is inferred from the derived pointer's native type.
+
 The typed field registry records prototype, target identities/code, source
 store writers, initializer objects, reader functions and dispatch code.
 These are publication dependencies:

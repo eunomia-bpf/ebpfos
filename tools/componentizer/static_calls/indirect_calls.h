@@ -712,6 +712,25 @@ struct IndirectAnalysis {
       return incoming->getFunction()==use->getFunction() && a.viewApplies(view,incoming);
     });
   }
+  bool mayHaveErasedStorageOrigin(Value *address) {
+    if(erasedCodeObjects.empty())return false;
+    SmallVector<Value *,16> pending{address};std::set<Value *> seen;
+    while(!pending.empty()) {
+      auto *value=pending.pop_back_val()->stripPointerCastsAndAliases();
+      if(!seen.insert(value).second)continue;
+      if(seen.size()>512 || erasedCodeObjects.count(value))return true;
+      if(auto *gep=dyn_cast<GEPOperator>(value))pending.push_back(gep->getPointerOperand());
+      else if(auto *phi=dyn_cast<PHINode>(value))
+        for(auto &input:phi->incoming_values())pending.push_back(input);
+      else if(auto *select=dyn_cast<SelectInst>(value)) {
+        pending.push_back(select->getTrueValue());pending.push_back(select->getFalseValue());
+      } else if(auto *freeze=dyn_cast<FreezeInst>(value))pending.push_back(freeze->getOperand(0));
+    }
+    // An indexed address is still derived from the same source storage.
+    // Its native pointee cannot erase a code-transport mark on that storage.
+    // This is an effect refusal, not a change to pointer/callee identity.
+    return false;
+  }
   bool acyclicSpanInputs(Value *base,std::set<Value *> &active,std::set<Value *> &done,unsigned depth=0) {
     base=base->stripPointerCastsAndAliases();
     if(!a.mergeValue(base) || done.count(base))return true;
@@ -768,7 +787,7 @@ struct IndirectAnalysis {
       if(!input->getType()->isPointerTy() || input->getType()->getPointerAddressSpace())return false;
       input=input->stripPointerCastsAndAliases();
       if(input->getType()->getPointerAddressSpace() || a.conflictingLocal(input) ||
-         erasedCodeObjects.count(input))return false;
+         mayHaveErasedStorageOrigin(input))return false;
       if(!seen.insert(input).second)continue;
       if(seen.size()>512)return false;
       if(auto *phi=dyn_cast<PHINode>(input)) {
@@ -853,7 +872,7 @@ struct IndirectAnalysis {
   }
   bool visitSpanDomains(Value *address,uint64_t bytes,int64_t displacement,Instruction *use,const SpanVisitor &visit) {
     if(!address->getType()->isPointerTy() || address->getType()->getPointerAddressSpace() ||
-       a.conflictingLocal(address))return false;
+       a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(a.mergeValue(base)) {
@@ -1147,7 +1166,7 @@ struct IndirectAnalysis {
     return result;
   }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
-    if(a.conflictingLocal(address))return false;
+    if(a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;

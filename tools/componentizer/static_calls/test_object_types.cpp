@@ -48,6 +48,63 @@ int main(int argc,char **argv) {
   mismatched->addIncoming(changing,entry);mismatched->addIncoming(changed,loop);
   auto *firstCallback=module->getFunction("target_add"),*secondCallback=module->getFunction("target_xor");
   if(!firstCallback || !secondCallback)return 2;
+  // A variable record stride must not hide whole-object code transport.
+  // The unaligned transport has no complete native field, so its source
+  // object is marked; all derived addresses must retain that refusal.
+  {
+    Module erasedModule("indexed_erased_storage",context);
+    erasedModule.setDataLayout(module->getDataLayout());erasedModule.setTargetTriple(module->getTargetTriple());
+    Analysis erasedSource(erasedModule,argv[2],false);
+    int word=btf__add_int(erasedSource.btf.data,"indexed_erasure_word",8,0);
+    int record=btf__add_struct(erasedSource.btf.data,"indexed_erasure_record",16);
+    if(word<0 || record<0 || btf__add_field(erasedSource.btf.data,"a",word,0,0)<0 ||
+       btf__add_field(erasedSource.btf.data,"b",word,64,0)<0)return 2;
+    uint32_t nativeSize=0;auto *native=btf__raw_data(erasedSource.btf.data,&nativeSize);
+    std::error_code error;auto path=std::string(argv[2])+".indexed-erasure.btf";
+    raw_fd_ostream nativeOutput(path,error);if(error || !native)return 2;
+    nativeOutput.write(static_cast<const char *>(native),nativeSize);nativeOutput.close();
+    erasedSource.sourceTypes=std::make_unique<ImageTypes>(path.c_str(),erasedModule.getDataLayout());
+    auto *physical=StructType::get(builder.getInt64Ty(),builder.getInt64Ty());
+    auto storage=[&](const char *name) {
+      auto *global=new GlobalVariable(erasedModule,physical,false,GlobalValue::InternalLinkage,
+        ConstantAggregateZero::get(physical),name);
+      erasedSource.sourceStorage[global]={unsigned(record),0};return global;
+    };
+    auto *marked=storage("erased_storage"),*clean=storage("data_storage");
+    auto *test=Function::Create(FunctionType::get(builder.getVoidTy(),
+      {builder.getInt64Ty(),builder.getInt1Ty()},false),GlobalValue::ExternalLinkage,"erasure_effects",erasedModule);
+    auto *target=Function::Create(FunctionType::get(builder.getVoidTy(),false),
+      GlobalValue::ExternalLinkage,"transported_code",erasedModule);
+    auto *start=BasicBlock::Create(context,"entry",test),*body=BasicBlock::Create(context,"loop",test);
+    auto *done=BasicBlock::Create(context,"exit",test);IRBuilder<> build(start);
+    auto *transport=build.CreateStore(build.CreatePtrToInt(target,build.getInt64Ty()),
+      build.CreateConstGEP1_64(build.getInt8Ty(),marked,1));transport->setAlignment(Align(1));
+    auto *choice=build.CreateSelect(test->getArg(1),marked,clean);
+    auto *frozenChoice=build.CreateFreeze(choice);build.CreateBr(body);build.SetInsertPoint(body);
+    auto *merged=build.CreatePHI(marked->getType(),2);
+    merged->addIncoming(marked,start);merged->addIncoming(clean,body);
+    build.CreateCondBr(test->getArg(1),body,done);build.SetInsertPoint(done);
+    auto indexed=[&](Value *seed) {
+      return build.CreateStructGEP(physical,build.CreateGEP(physical,seed,test->getArg(0)),1);
+    };
+    auto *direct=indexed(marked),*selected=indexed(choice),*frozenAddress=indexed(frozenChoice);
+    auto *phiAddress=indexed(merged),*ordinary=indexed(clean);
+    auto *write=build.CreateStore(build.getInt64(0),ordinary);build.CreateRetVoid();
+    IndirectAnalysis erasedEffects(erasedSource);
+    if(!erasedEffects.erasedCodeObjects.count(marked) ||
+       erasedEffects.erasedCodeObjects.count(clean))return 1;
+    for(auto *address:{direct,selected,frozenAddress,phiAddress}) {
+      std::set<IndirectAnalysis::Field> fields;json::Object row;
+      if(erasedSource.objectType(cast<GetElementPtrInst>(address)->getPointerOperand())!=unsigned(record) ||
+         erasedEffects.nonCodeSpan(address,8,0,write) ||
+         erasedEffects.writeSpanFields(address,8,0,write,fields) ||
+         erasedEffects.scopeUnknownWrite(address,8,write,row)) {
+        errs()<<"indexed address lost whole-object code transport\n";return 1;
+      }
+    }
+    if(!erasedEffects.nonCodeSpan(ordinary,8,0,write) || verifyModule(erasedModule,&errs()))return 1;
+    outs()<<"Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass\n";
+  }
   IRBuilder<> mergePhis(loop->getFirstNonPHI());
   auto *callbacks=mergePhis.CreatePHI(firstCallback->getType(),2);
   callbacks->addIncoming(firstCallback,entry);
