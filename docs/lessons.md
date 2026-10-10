@@ -223,6 +223,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [The cache-hit parser assumed a log form disabled by its run mode](lessons/cache-log-mode-dependent-success.md) — A valid cached compile can use a different success record when statistics are disabled.
 - [Different source directories changed the build oracle](lessons/differential-build-source-paths.md) — A byte comparison can fail because the two builds embed different source paths.
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
 - [Short native batches retained effects of prior target history](lessons/px2-native-call-history.md) — Fixed code and storage still had short-batch timing differences after other call targets.
@@ -301,6 +302,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Mounting a FUSE view could hide its own backing files](lessons/mount-hides-fuse-backing.md) — A userspace filesystem that opens backing paths through its own mountpoint can conceal the backing directory it needs.
 - [Available dependencies were incompatible with the historical workload](lessons/third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
 - [Two manifest entries tried to mount the same visible path](lessons/alias-manifest-duplicate-destinations.md) — A trace can contain multiple logical records for one namespace destination.
 - [Internal data-map lookup accepted the ELF section name](lessons/internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
