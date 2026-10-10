@@ -37,6 +37,22 @@ A later [validated packed-output restore control and CSV](../history/wk-runs/wk-
 
 ## Root cause
 
+The [newly ready source-group checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-ready-source-groups.md)
+also records actual code generation varying with the linked context: `put_dec`
+has 264 independent instruction bytes and 304 bytes inside `vmstat_show`.
+Five of thirteen inspected body occurrences differ; retained complete body
+bytes/hashes distinguish instruction changes from unchanged-sized data-address
+differences. This host observation has no compiler/KVM call or new verdict.
+The separate three-load stock control admits `bpf_image_ksym_init`, rejects
+`folio_copy`'s nullable access and leaves its real global `copy_page` unmeasured
+after a prototype stop. All four body occurrences in those measured objects
+match the independently compiled parent bytes. Raw:
+`results/wk-20261010T132432Z/early-ready-source-groups/`.
+Function names or independent-object hashes alone would not describe the actual
+loaded versions; the existing complete ELF/callee/prototype verdict key keeps
+these observations separate. This does not identify a compiler bug or establish
+equivalence between generated contexts. Design P9 remains the rule location.
+
 [Cached-log recompression](cached-log-recompression.md) separately records
 the archive-writing and queued-byte cost of materializing unchanged verdict
 logs, including the slower whole-input diagnostic reader and unchanged
