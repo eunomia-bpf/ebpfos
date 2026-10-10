@@ -1,0 +1,674 @@
+member,line_in_preview,record,key,value
+v-singleword-bounds-20261010/build-commands.json,0,json,.length,2
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].label,build-offsets
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv.length,18
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[0],clang++-18
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[1],-shared
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[2],-fPIC
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[3],-O2
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[4],tools/componentizer/idioms/constant_pointer_offsets.cpp
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[5],-I/usr/lib/llvm-18/include
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[6],-std=c++17
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[7],-fno-exceptions
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[8],-funwind-tables
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[9],-D_GNU_SOURCE
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[10],-D__STDC_CONSTANT_MACROS
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[11],-D__STDC_FORMAT_MACROS
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[12],-D__STDC_LIMIT_MACROS
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[13],-L/usr/lib/llvm-18/lib
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[14],-lLLVM-18
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[15],-std=c++17
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[16],-o
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].argv[17],/workspaces/repository/.build/v-singleword-bounds-20261010/offsets.so
+v-singleword-bounds-20261010/build-commands.json,0,json,[0].rc,0
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].label,build-driver
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv.length,16
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[0],clang++-18
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[1],-O2
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[2],tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[3],-I/usr/lib/llvm-18/include
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[4],-std=c++17
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[5],-fno-exceptions
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[6],-funwind-tables
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[7],-D_GNU_SOURCE
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[8],-D__STDC_CONSTANT_MACROS
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[9],-D__STDC_FORMAT_MACROS
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[10],-D__STDC_LIMIT_MACROS
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[11],-L/usr/lib/llvm-18/lib
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[12],-lLLVM-18
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[13],-std=c++17
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[14],-o
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].argv[15],/workspaces/repository/.build/v-singleword-bounds-20261010/driver
+v-singleword-bounds-20261010/build-commands.json,0,json,[1].rc,0
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv.length,16
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[0],clang++-18
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[1],-O2
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[2],tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[3],-I/usr/lib/llvm-18/include
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[4],-std=c++17
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[5],-fno-exceptions
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[6],-funwind-tables
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[7],-D_GNU_SOURCE
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[8],-D__STDC_CONSTANT_MACROS
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[9],-D__STDC_FORMAT_MACROS
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[10],-D__STDC_LIMIT_MACROS
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[11],-L/usr/lib/llvm-18/lib
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[12],-lLLVM-18
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[13],-std=c++17
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[14],-o
+v-singleword-bounds-20261010/build-driver-final.json,0,json,argv[15],/workspaces/repository/.build/v-singleword-bounds-20261010/driver
+v-singleword-bounds-20261010/build-driver-final.json,0,json,rc,0
+v-singleword-bounds-20261010/build-offsets.log,2,observation,text,tools/componentizer/idioms/fixed_global_array_indices.h:70:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-singleword-bounds-20261010/build-offsets.log,5,observation,text,tools/componentizer/idioms/fixed_global_array_indices.h:74:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-singleword-bounds-20261010/case-extract.json,0,json,pairs,4096
+v-singleword-bounds-20261010/case-extract.json,0,json,differences,0
+v-singleword-bounds-20261010/case-extract.json,0,json,independent_integer_formula_matches,4096
+v-singleword-bounds-20261010/case-extract.json,0,json,distinct_bits,64
+v-singleword-bounds-20261010/case-extract.json,0,json,distinct_words,64
+v-singleword-bounds-20261010/case-extract.json,0,json,results.0,3528
+v-singleword-bounds-20261010/case-extract.json,0,json,results.1,568
+v-singleword-bounds-20261010/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=19
+v-singleword-bounds-20261010/differential/bpf-kvm.log,13,field,btf,13
+v-singleword-bounds-20261010/differential/bpf-kvm.log,13,field,functions,2
+v-singleword-bounds-20261010/differential/bpf-kvm.log,13,field,globals,2
+v-singleword-bounds-20261010/differential/bpf-kvm.log,13,field,instructions,19
+v-singleword-bounds-20261010/differential/commands.json,0,json,.length,8
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].label,native-source
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv.length,10
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/driver
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[1],--native
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[2],--scalar-argument-mask=0=63
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[3],--scalar-global-word=tainted_mask=1
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[4],--input
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[5],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[6],--entry
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[7],test_taint
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[8],--out
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].argv[9],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/native.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[0].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv.length,9
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/driver
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[1],--scalar-argument-mask=0=63
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[2],--scalar-global-word=tainted_mask=1
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[3],--input
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/bpf-source.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[5],--entry
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[6],test_taint
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[7],--out
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].argv[8],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/bpf.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[1].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-singleword-bounds-20261010/subprograms.so
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/bpf.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/fixed.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[2].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].label,bpf-object
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv.length,7
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[0],llc-18
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/fixed.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[5],-o
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/program.o
+v-singleword-bounds-20261010/differential/commands.json,0,json,[3].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].label,native-runner
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv.length,8
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[0],clang-18
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[1],-O2
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[2],-static
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/native.bc
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[6],-o
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/native
+v-singleword-bounds-20261010/differential/commands.json,0,json,[4].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].label,bpf-runner
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv.length,14
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[4],-I
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[6],-I
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[9],-lelf
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[10],-lz
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[12],-o
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/bpf
+v-singleword-bounds-20261010/differential/commands.json,0,json,[5].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].label,native-kvm
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv.length,16
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[2],-cpu
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[3],host
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[4],-smp
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[5],4
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[6],-m
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[7],1024
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[8],-kernel
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[10],-initrd
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/native-initramfs.gz
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[12],-append
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[14],-nographic
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].label,bpf-kvm
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-singleword-bounds-20261010/differential/bpf-initramfs.gz
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].returncode,0
+v-singleword-bounds-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-singleword-bounds-20261010/differential/comparison.json,0,json,entry,test_taint
+v-singleword-bounds-20261010/differential/comparison.json,0,json,paired_cases,4096
+v-singleword-bounds-20261010/differential/comparison.json,0,json,differences,0
+v-singleword-bounds-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,scalar_argument_masks.length,1
+v-singleword-bounds-20261010/differential/comparison.json,0,json,scalar_argument_masks[0],0=63
+v-singleword-bounds-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-singleword-bounds-20261010/differential/comparison.json,0,json,observation_start,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,observation_selector,false
+v-singleword-bounds-20261010/differential/comparison.json,0,json,writer_view,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_746573745f7461696e74
+v-singleword-bounds-20261010/differential/comparison.json,0,json,distinct_results.length,2
+v-singleword-bounds-20261010/differential/comparison.json,0,json,distinct_results[0],0000000000000000
+v-singleword-bounds-20261010/differential/comparison.json,0,json,distinct_results[1],0000000000000001
+v-singleword-bounds-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-singleword-bounds-20261010/differential/comparison.json,0,json,first_argument_range[0],0
+v-singleword-bounds-20261010/differential/comparison.json,0,json,first_argument_range[1],63
+v-singleword-bounds-20261010/differential/comparison.json,0,json,vcpus,4
+v-singleword-bounds-20261010/differential/comparison.json,0,json,input_seed_stride,65537
+v-singleword-bounds-20261010/differential/comparison.json,0,json,scalar_global_words.length,1
+v-singleword-bounds-20261010/differential/comparison.json,0,json,scalar_global_words[0],tainted_mask=1
+v-singleword-bounds-20261010/differential/comparison.json,0,json,native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-singleword-bounds-20261010/differential/comparison.json,0,json,native_control_bitcode,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-singleword-bounds-20261010/differential/comparison.json,0,json,bpf_unit,/workspaces/repository/.build/v-singleword-bounds-20261010/after.bc.gz
+v-singleword-bounds-20261010/differential/comparison.json,0,json,bpf_control_bitcode,null
+v-singleword-bounds-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-singleword-bounds-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-singleword-bounds-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-singleword-bounds-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-singleword-bounds-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-singleword-bounds-20261010/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-singleword-bounds-20261010/differential/stock-verifier.log,90,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-singleword-bounds-20261010/host/driver/bad_global_word.log,1,observation,text,invalid scalar global word: diagnostic_word=5
+v-singleword-bounds-20261010/host/driver/bad_global_word.log,1,field,diagnostic_word,5
+v-singleword-bounds-20261010/host/driver/duplicate_argument.log,1,observation,text,invalid scalar argument mask: 0=7
+v-singleword-bounds-20261010/host/driver/duplicate_global.log,1,observation,text,invalid scalar global word: diagnostic_word=2
+v-singleword-bounds-20261010/host/driver/duplicate_global.log,1,field,diagnostic_word,2
+v-singleword-bounds-20261010/host/driver/pointer_argument.log,1,observation,text,invalid scalar argument mask: 0=15
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,host_diagnostic_pairs,1562
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,differences,0
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_result_kinds.length,3
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_result_kinds[0],pointer
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_result_kinds[1],floating
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_result_kinds[2],over_five_output_words
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,controls.length,5
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,controls[0],union_and_bitfield_payload_with_padding
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,controls[1],two_integer_words
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,controls[2],existing_sret_result
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,controls[3],existing_scalar_result
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,controls[4],masked_scalar_domain
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_mask_options.length,3
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_mask_options[0],unknown_argument
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_mask_options[1],duplicate_argument
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_mask_options[2],pointer_argument
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,scalar_global_pairs,512
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_global_options.length,3
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_global_options[0],unknown_global
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_global_options[1],bad_global_word
+v-singleword-bounds-20261010/host/driver/summary.json,0,json,rejected_global_options[2],duplicate_global
+v-singleword-bounds-20261010/host/driver/unknown_argument.log,1,observation,text,invalid scalar argument mask: 999=15
+v-singleword-bounds-20261010/host/driver/unknown_global.log,1,observation,text,invalid scalar global word: missing=1
+v-singleword-bounds-20261010/host/driver/unknown_global.log,1,field,missing,1
+v-singleword-bounds-20261010/host/driver-final/bad_global_word.log,1,observation,text,invalid scalar global word: diagnostic_word=5
+v-singleword-bounds-20261010/host/driver-final/bad_global_word.log,1,field,diagnostic_word,5
+v-singleword-bounds-20261010/host/driver-final/duplicate_argument.log,1,observation,text,invalid scalar argument mask: 0=7
+v-singleword-bounds-20261010/host/driver-final/duplicate_global.log,1,observation,text,invalid scalar global word: diagnostic_word=2
+v-singleword-bounds-20261010/host/driver-final/duplicate_global.log,1,field,diagnostic_word,2
+v-singleword-bounds-20261010/host/driver-final/pointer_argument.log,1,observation,text,invalid scalar argument mask: 0=15
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,host_diagnostic_pairs,1562
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,differences,0
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_result_kinds.length,3
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_result_kinds[0],pointer
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_result_kinds[1],floating
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_result_kinds[2],over_five_output_words
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,controls.length,5
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,controls[0],union_and_bitfield_payload_with_padding
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,controls[1],two_integer_words
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,controls[2],existing_sret_result
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,controls[3],existing_scalar_result
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,controls[4],masked_scalar_domain
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_mask_options.length,3
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_mask_options[0],unknown_argument
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_mask_options[1],duplicate_argument
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_mask_options[2],pointer_argument
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,scalar_global_pairs,512
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_global_options.length,3
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_global_options[0],unknown_global
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_global_options[1],bad_global_word
+v-singleword-bounds-20261010/host/driver-final/summary.json,0,json,rejected_global_options[2],duplicate_global
+v-singleword-bounds-20261010/host/driver-final/unknown_argument.log,1,observation,text,invalid scalar argument mask: 999=15
+v-singleword-bounds-20261010/host/driver-final/unknown_global.log,1,observation,text,invalid scalar global word: missing=1
+v-singleword-bounds-20261010/host/driver-final/unknown_global.log,1,field,missing,1
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,.length,5
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv.length,7
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[0],opt-18
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/offsets.so
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[3],-S
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[4],results/v-singleword-bounds-20261010/host/offsets-final/controls.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[5],-o
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].argv[6],results/v-singleword-bounds-20261010/host/offsets-final/lowered.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[0].rc,0
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv.length,7
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[0],opt-18
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/offsets.so
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[3],-S
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[4],results/v-singleword-bounds-20261010/host/offsets-final/lowered.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[5],-o
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].argv[6],results/v-singleword-bounds-20261010/host/offsets-final/repeated.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[1].rc,0
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv.length,7
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[0],opt-18
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/offsets.so
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[3],-S
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[4],results/v-singleword-bounds-20261010/host/offsets-final/native.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[5],-o
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].argv[6],results/v-singleword-bounds-20261010/host/offsets-final/native-after.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[2].rc,0
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv.length,7
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[0],clang-18
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[1],-shared
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[2],-fPIC
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[3],-O2
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[4],results/v-singleword-bounds-20261010/host/offsets-final/before.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[5],-o
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].argv[6],results/v-singleword-bounds-20261010/host/offsets-final/before.so
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[3].rc,0
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv.length,7
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[0],clang-18
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[1],-shared
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[2],-fPIC
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[3],-O2
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[4],results/v-singleword-bounds-20261010/host/offsets-final/after.ll
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[5],-o
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].argv[6],results/v-singleword-bounds-20261010/host/offsets-final/after.so
+v-singleword-bounds-20261010/host/offsets-final/commands.json,0,json,[4].rc,0
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,positive_functions,26
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,bounded_single_word_functions,3
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,bounded_geps,28
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,bounded_loop_counts,6
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,excluded_functions,39
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,idempotent,true
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,native_no_change,true
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,host_pairs,666
+v-singleword-bounds-20261010/host/offsets-final/summary.json,0,json,host_differences,0
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,.length,1
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv.length,7
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[0],opt-18
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/offsets.so
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[3],-S
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[4],results/v-singleword-bounds-20261010/host/offsets/controls.ll
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[5],-o
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].argv[6],results/v-singleword-bounds-20261010/host/offsets/lowered.ll
+v-singleword-bounds-20261010/host/offsets-first/commands.json,0,json,[0].rc,0
+v-singleword-bounds-20261010/member-audit.csv,0,json,rows,210
+v-singleword-bounds-20261010/member-audit.csv,0,json,columns.length,3
+v-singleword-bounds-20261010/member-audit.csv,0,json,columns[0],path
+v-singleword-bounds-20261010/member-audit.csv,0,json,columns[1],bytes
+v-singleword-bounds-20261010/member-audit.csv,0,json,columns[2],sha256
+v-singleword-bounds-20261010/member-audit.csv,0,json,malformed_rows,0
+v-singleword-bounds-20261010/member-audit.csv,0,json,header_recognized,true
+v-singleword-bounds-20261010/member-audit.csv,0,json,preface.length,0
+v-singleword-bounds-20261010/member-audit.csv,0,json,schema_known,true
+v-singleword-bounds-20261010/member-audit.csv,0,json,schema_source,named header
+v-singleword-bounds-20261010/member-audit.csv,0,json,outcomes.length,0
+v-singleword-bounds-20261010/member-audit.csv,0,json,numeric.bytes.count,210
+v-singleword-bounds-20261010/member-audit.csv,0,json,numeric.bytes.min,0.0
+v-singleword-bounds-20261010/member-audit.csv,0,json,numeric.bytes.max,3880232.0
+v-singleword-bounds-20261010/member-audit.csv,0,json,numeric.bytes.sum,15351518.0
+v-singleword-bounds-20261010/member-audit.csv,0,json,small_rows.length,210
+v-singleword-bounds-20261010/publication-context.json,0,json,head,f0e2b1967dddfe91fd6dec945915375fe76c52ba
+v-singleword-bounds-20261010/publication-context.json,0,json,wk_input,results/wk-20261010T162136Z
+v-singleword-bounds-20261010/publication-context.json,0,json,compiler_candidate_shipped,false
+v-singleword-bounds-20261010/publication-context.json,0,json,native_BT_index_domain_tested.length,2
+v-singleword-bounds-20261010/publication-context.json,0,json,native_BT_index_domain_tested[0],0
+v-singleword-bounds-20261010/publication-context.json,0,json,native_BT_index_domain_tested[1],63
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands.length,5
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].label,idioms
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv.length,8
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[0],opt-18
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[5],/workspaces/repository/.build/v-singleword-bounds-20261010/source/2793.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[6],-o
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].argv[7],/workspaces/repository/.build/v-singleword-bounds-20261010/idioms.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[0].rc,0
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].label,assembly
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv.length,7
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[0],opt-18
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/idioms.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[5],-o
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].argv[6],/workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[1].rc,0
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].label,optimize
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv.length,19
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[0],opt-18
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[8],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/offsets.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[16],/workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[17],-o
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].argv[18],/workspaces/repository/.build/v-singleword-bounds-20261010/optimize.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[2].rc,0
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].label,types
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv.length,11
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[0],opt-18
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/types.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[8],/workspaces/repository/.build/v-singleword-bounds-20261010/optimize.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[9],-o
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].argv[10],/workspaces/repository/.build/v-singleword-bounds-20261010/types.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[3].rc,0
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].label,assembly-requirements
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv.length,6
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv[0],opt-18
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv[2],"-passes=p-x86-require-lowered,verify"
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv[3],/workspaces/repository/.build/v-singleword-bounds-20261010/types.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv[4],-o
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].argv[5],/workspaces/repository/.build/v-singleword-bounds-20261010/assembly-requirements.bc
+v-singleword-bounds-20261010/scope-commands.json,0,json,commands[4].rc,0
+v-singleword-bounds-20261010/scope-commands.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-singleword-bounds-20261010/scope-commands.json,0,json,env.EBPFOS_STATIC_CALL_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-singleword-bounds-20261010/scope-commands.json,0,json,env.EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-singleword-bounds-20261010/scope-commands.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-singleword-bounds-20261010/scope-types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,call_parameters,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,container_relations,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,field_accesses,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,fixed_memory_equalities,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,forward_enums,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,global_storage_roots,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,import_prototypes,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,integer_pointer_values,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,koperation_pointer_results,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,loop_pointer_values,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,pointer_exchanges,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,pointer_values,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,prototypes,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,read_chain_loads,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,same_object_pointer_differences,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,unused_pointer_operands,0
+v-singleword-bounds-20261010/scope-types.log,2,json_log_field,user_address_copies,0
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv.length,7
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[0],opt-18
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/source/2793.bc
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[5],-o
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,argv[6],/workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,rc,0
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,env.EBPFOS_STATIC_CALL_BTF,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,env.EBPFOS_ASM_FILES_FEATURES,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-singleword-bounds-20261010/source-assembly-final.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv.length,7
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[0],opt-18
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/source/2793.bc
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[5],-o
+v-singleword-bounds-20261010/source-assembly.json,0,json,argv[6],/workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc
+v-singleword-bounds-20261010/source-assembly.json,0,json,rc,-6
+v-singleword-bounds-20261010/source-assembly.json,0,json,env.P_X86_PRECHECK,0
+v-singleword-bounds-20261010/source-assembly.log,1,observation,text,LLVM ERROR: EBPFOS_TYPE_BTF required for KOperation bindings
+v-singleword-bounds-20261010/source-assembly.log,4,observation,text,"0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so -passes=ebpfos-koperation-bindings,p-x86-lower,verify /workspaces/repository/.build/v-singleword-bounds-20261010/source/2793.bc -o /workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc"
+v-singleword-bounds-20261010/source-assembly.log,4,field,load-pass-plugin,/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-singleword-bounds-20261010/source-assembly.log,4,field,load-pass-plugin,/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-singleword-bounds-20261010/source-assembly.log,4,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-singleword-bounds-20261010/source-integrity.json,0,json,instructions_equal,true
+v-singleword-bounds-20261010/source-integrity.json,0,json,instruction_sha256,6b38e977c5ff069e0bfe8cc05b002f78bbadb3b33394e8c39805909c9d91b32b
+v-singleword-bounds-20261010/source-integrity.json,0,json,normalization,debug locations/intrinsics omitted; attribute group numbers expanded to actual definitions
+v-singleword-bounds-20261010/stock/2793-after.json,0,json,rc,0
+v-singleword-bounds-20261010/stock/2793-after.json,0,json,errno,22
+v-singleword-bounds-20261010/stock/2793-after.json,0,json,stage,load
+v-singleword-bounds-20261010/stock/2793-after.json,0,json,load_instructions,19
+v-singleword-bounds-20261010/stock/2793-after.json,0,json,global_functions,2
+v-singleword-bounds-20261010/stock/2793-before.json,0,json,rc,-13
+v-singleword-bounds-20261010/stock/2793-before.json,0,json,errno,13
+v-singleword-bounds-20261010/stock/2793-before.json,0,json,stage,load
+v-singleword-bounds-20261010/stock/2793-before.json,0,json,load_instructions,24
+v-singleword-bounds-20261010/stock/2793-before.json,0,json,global_functions,0
+v-singleword-bounds-20261010/stock/command.json,0,json,argv.length,18
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[0],qemu-system-x86_64
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[1],-enable-kvm
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[2],-cpu
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[3],host
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[4],-m
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[5],2048
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[6],-smp
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[7],4
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[8],-kernel
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[10],-initrd
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[11],/workspaces/repository/.build/v-singleword-bounds-20261010/relational-complete-stock-initramfs.gz
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[12],-append
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[14],-nographic
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[15],-no-reboot
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[16],-monitor
+v-singleword-bounds-20261010/stock/command.json,0,json,argv[17],none
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-after.json,0,json,rc,0
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-after.json,0,json,errno,22
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-after.json,0,json,stage,load
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-after.json,0,json,load_instructions,19
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-after.json,0,json,global_functions,2
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-before.json,0,json,rc,-13
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-before.json,0,json,errno,13
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-before.json,0,json,stage,load
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-before.json,0,json,load_instructions,24
+v-singleword-bounds-20261010/stock/guest-logs.tar.gz:./2793-before.json,0,json,global_functions,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,.length,8
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[0].argv.length,4
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[0].argv[0],llvm-dis-18
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[0].argv[1],/workspaces/repository/.build/v-singleword-bounds-20261010/before/source.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[0].argv[2],-o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[0].argv[3],/workspaces/repository/.build/v-singleword-bounds-20261010/before/source.ll
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[0].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv.length,9
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-singleword-bounds-20261010/driver
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[1],--input
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[2],/workspaces/repository/.build/v-singleword-bounds-20261010/before/source.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[3],--entry
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[4],test_taint
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[5],--scalar-argument-mask=0=63
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[6],--scalar-global-word=tainted_mask=1
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[7],--out
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].argv[8],/workspaces/repository/.build/v-singleword-bounds-20261010/before/driver.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[1].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv.length,6
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv[0],opt-18
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/subprograms.so
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv[2],"-passes=ebpfos-component-subprograms,verify"
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-singleword-bounds-20261010/before/driver.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv[4],-o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-singleword-bounds-20261010/before/program.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[2].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv.length,7
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[0],llc-18
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[1],-march=bpf
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[2],-mcpu=v3
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[3],-filetype=obj
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/before/program.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[5],-o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-singleword-bounds-20261010/before/program.o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[3].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[4].argv.length,4
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[4].argv[0],llvm-dis-18
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[4].argv[1],/workspaces/repository/.build/v-singleword-bounds-20261010/after/source.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[4].argv[2],-o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[4].argv[3],/workspaces/repository/.build/v-singleword-bounds-20261010/after/source.ll
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[4].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv.length,9
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[0],/workspaces/repository/.build/v-singleword-bounds-20261010/driver
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[1],--input
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[2],/workspaces/repository/.build/v-singleword-bounds-20261010/after/source.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[3],--entry
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[4],test_taint
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[5],--scalar-argument-mask=0=63
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[6],--scalar-global-word=tainted_mask=1
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[7],--out
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].argv[8],/workspaces/repository/.build/v-singleword-bounds-20261010/after/driver.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[5].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv.length,6
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv[0],opt-18
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-singleword-bounds-20261010/subprograms.so
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv[2],"-passes=ebpfos-component-subprograms,verify"
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv[3],/workspaces/repository/.build/v-singleword-bounds-20261010/after/driver.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv[4],-o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].argv[5],/workspaces/repository/.build/v-singleword-bounds-20261010/after/program.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[6].rc,0
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv.length,7
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[0],llc-18
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[1],-march=bpf
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[2],-mcpu=v3
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[3],-filetype=obj
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-singleword-bounds-20261010/after/program.bc
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[5],-o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-singleword-bounds-20261010/after/program.o
+v-singleword-bounds-20261010/stock-build-commands.json,0,json,[7].rc,0
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,regular_files,217
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,member_bytes,15381646
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..json,21
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..log,74
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..bc,32
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..o,3
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..ll,11
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..gz,3
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,1
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..console,5
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..c,3
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..so,38
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..csv,1
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..txt,2
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..h,1
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..py,5
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..libbpf,4
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..verifier,4
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,extensions..diff,1
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3
+v-singleword-bounds-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,38
