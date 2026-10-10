@@ -27,9 +27,14 @@ Z3 5.1.0 records 16 conditional unsatisfiable transition-preservation lemmas and
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 79 regular members; 49 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Inspection streamed 79 regular members; 49 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. The original large-JSON skips are resolved below. Other original text coordinates retain their original normalization. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Structured-member review
+
+[Structured key data](m2-switching-preservation-20261007.tar.gz.structured.csv) retains the saved `closures.json` and `milestone.json` fields after complete in-memory parses. Exact scalar fields and small lists retain JSON-pointer coordinates; larger dependency/name collections retain lengths and per-field aggregates. Row sums can overlap and are not distinct-function coverage. Full graph/witness lists are summarized.
+
+Saved barrier counts agree with the image denominator, qualified-name lists agree with their historical counts, and every candidate's complete-closure size is null. These are separate original snapshots, not new compilation, admission, execution or a new census. Existing key observations remain preserved.
 
 ## Retention
 
-Raw retained: 2 extraction limitations. m2-switching-preservation-20261007/closures.json: 69150397 m2-switching-preservation-20261007/milestone.json: 112552203 Full limitation fields are in the CSV.
-
+The large-JSON skips are resolved. Raw can be retired after this analysis and both linked CSVs are pushed. Historical paths identify the original run.

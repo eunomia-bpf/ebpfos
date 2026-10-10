@@ -17,6 +17,8 @@ On 2026-10-05 [kernel f69c1b897](https://github.com/eunomia-bpf/ebpfos-linux/com
 
 On 2026-10-10 the M2 removal/reorder index update waited on `.git/index.lock`, then its explicit-path commit found no remaining changes. Another lane had committed the shared index in [5025c31e2](https://github.com/eunomia-bpf/ebpfos/commit/5025c31e2). The selected entries, including their structured CSV links and retirement status, were present in both HEAD and `origin/main`; the records remain [removal](../history/data/m2-remove-migration-round-20261007.tar.gz.md) and [reorder](../history/data/m2-reorder-measurement-20261007.tar.gz.md). An empty commit attempt after a lock retry can mean the intended edits were already published by a concurrent commit. Inspect those exact entries before retrying edits or declaring the step blocked. No foreign work was reset or rewritten, and no new execution followed.
 
+On 2026-10-10 at 08:46 UTC, M2’s `git pull --ff-only` reported “fetch updated the current branch head” while WK published [12d94be1c](https://github.com/eunomia-bpf/ebpfos/commit/12d94be1c74ebc5a9b3a84d7367b9df8beac95e5). Its worktree fast-forward from `446432825` then aborted because edited WK report/lesson files and untracked early-gain records would be overwritten. Rechecking found HEAD and `origin/main` already equal to `12d94be1c`; a normal pull retry returned “Already up to date.” The conflicting paths were left untouched. An aborted shared pull need not leave HEAD at its original value or establish that the worktree is synchronized; inspect the refs and affected paths before retrying. Git’s suggested hard reset was not used.
+
 ## Root cause
 
 On 2026-10-10 [cc7bba40c](https://github.com/eunomia-bpf/ebpfos/commit/cc7bba40c)
