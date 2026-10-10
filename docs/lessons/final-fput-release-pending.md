@@ -1,0 +1,54 @@
+# Putting the final file pin did not finish its release method
+
+Dropping the last explicit file reference does not establish that all future
+teardown methods have run. Ordinary user-task `fput` can defer final release
+until return processing, even after an entered fault callback ends.
+[Measured pending release](../../experiments/proto/mapping-copy-third-fault/analysis.md).
+
+## What happened
+
+On 2026-10-10, [9d942b06](https://github.com/eunomia-bpf/ebpfos/commit/9d942b06df8a223461e0ae63165de6c8d7c44bed)
+recorded all 56 third-sleep snapshots with the original owner at zero VMAs,
+zero explicit pins and three completed fault callbacks, but its reader release
+still pending. The copy thread put its final pin before sleeping in a
+replacement fault. Original release ran 10.12–11.94 ms after the second
+callback endpoint, including the next deliberate wait, and before the ioctl
+returned. [Analysis and CSV](../../experiments/proto/mapping-copy-third-fault/analysis.md)
+cite compressed `results/px1-mapping-copy-third-fault-20261010a/`.
+
+## Root cause
+
+The [local fput implementation](../../kernel/fs/file_table.c) normally queues
+user-task final release as task work. This source explanation matches the
+snapshots; dispatch was not independently traced. Endpoint markers precede
+validation/fput/return and do not prove code quiescence. Native writer/module
+references kept inspection storage and code resident.
+
+## Options and trade-offs
+
+Counting only explicit pins is inexpensive but misses deferred release.
+Retaining code until the actual release and its effects settle needs effect
+bookkeeping and can delay retirement while preserving Linux teardown.
+Forcing synchronous release or treating a marker as a join changes the
+observed scheduling/lifetime contract. The compiled runtime must account for
+deferred methods under [design Components](../design.md); this native fixture
+demonstrates no component switch, stock admission or dispatch cost.
+
+## Decision and rule location
+
+[Design Components](../design.md) owns effect accounting and quiescence;
+[implementation.md](../implementation.md) tracks its compiled implementation.
+The pending owner snapshot is not a usable reference after final fput. This
+diagnostic adds no product pin or verifier rule.
+
+## Notice it early
+
+Track pin release, callback return and final-release completion independently.
+Inspect teardown-created effects before declaring an owner retired. Separate
+source explanations from observed task-work traces.
+
+## Related lessons
+
+[Third fault and mapping owner](px1-mapping-copy-third-fault.md),
+[work created by final release](px1-deferred-release-work.md),
+[callback identity](px1-work-callback-identity.md).
