@@ -6,6 +6,8 @@ Closure pilots, censuses, switching models and literature catalogs can each prod
 
 The 2026-10-07 [course correction, ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5), records 287 documentation commits out of 587 and closure-complete movement from 59 to 98 of 21,462. [Implementation Current phase](../implementation.md) preserves those figures. The starting lessons also attributes a later 2,492 closure-complete figure to that correction; that is an inherited comparison, not a same-recipe causal speedup. The [closure-measurement archive](../history/m2-closure-measurement-rounds.md) records models and pilots with zero complete subsystem/switching admissions. [Stopped lanes](../implementation.md) include related-work/catalog and former closure lanes.
 
+The problem was already visible at the end of 2026-10-06. [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21) replaced the native-route headline with **0/21,462 confirmed end-state closure admissions**, explicitly leaving the actual admission share unmeasured. Its matching image contained 20,965 IR bodies and 497 image functions without IR; a closed direct graph was still not compilation, linking or admission evidence. The [complete milestone report at b504d861](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/MILESTONE.md) ranked pipes by a **1,381-name known direct closure / 3,060-name static callback envelope**, but called the exact complete closure unresolved. Its 139 unavailable bodies and 423 functions with unresolved indirect calls remained obligations; `CONFIG_EVENTFD=n` made eventfd inapplicable, not a zero-sized winner. Historical name-projected loads could not be subtracted as completed current work. Raw: `results/m2-closure-census-20261006.tar.gz` and `results/m2-milestone-20261006.tar.gz`. These were read-only inventories, with no completed subsystem admission or KVM switching result. Inference: a candidate’s small known envelope can guide investigation without proving that it is the smallest complete subsystem or predicting an admission gain.
+
 ## Root cause
 
 Inference: completing small deliverables and cataloging difficulties became the working loop before a full-image failure table existed. Detailed related-work and design documents did not themselves remove compiler barriers.
@@ -20,7 +22,7 @@ Pilots are cheap for identifying semantics and obtaining a representative native
 
 ## Notice it early
 
-At review, ask whether the image table is running, which largest cluster changed, and whether closure-complete rose. Treat docs, censuses and host models as supporting work with their own limits.
+At review, ask whether the image table is running, which largest cluster changed, and whether closure-complete rose. Treat docs, censuses and host models as supporting work with their own limits. Check whether zero denotes observed failures or no completed evidence, and whether a purported complete subsystem includes unresolved calls, unavailable assembly bodies and construction/lifecycle paths; the October 6 records explicitly distinguish these cases.
 
 ## Related lessons
 
