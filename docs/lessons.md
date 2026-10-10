@@ -27,10 +27,12 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
 - [Clang 18 BPF v3 could not select acquire/release loads and stores](lessons/llvm18-acquire-release-selection.md) — Retained source ordering still failed backend selection; stronger locked scratch operations were only a diagnostic substitute.
 - [Making shared globals private let O2 erase their behavior](lessons/shared-state-extraction.md) — Extraction changed visibility before verification ever saw the source accesses.
+- [Extracting a caller left its source global as an extern](lessons/extracted-global-definition.md) — A retained declaration lacked the initializer and storage definition needed by the differential load.
 - [Linking entries collided on compiler-private storage names](lessons/compiler-private-storage-identity.md) — Private result maps needed distinct identity while shared source globals stayed shared.
 - [Exception-table types had different recovery semantics](lessons/exception-table-types.md) — User-copy, padded-word and MSR fixups could not share one generic recovery rule.
 - [LLVM MC silently ignored explicit .reloc](lessons/explicit-relocations.md) — Bare instruction encoding omitted source relocation meaning.
