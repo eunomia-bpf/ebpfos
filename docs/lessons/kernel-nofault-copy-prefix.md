@@ -52,4 +52,4 @@ Test requests that fault after one or more successful loads, with byte patterns 
 
 ## Related lessons
 
-[Failed copy destination](nofault-copy-error-destination.md), [fault status and stores](fault-status-store-effects.md), [store-event oracle](store-event-versus-final-value.md), [exception-table types](exception-table-types.md).
+[Failed copy destination](nofault-copy-error-destination.md), [store-prefix effects](nofault-store-prefix-effects.md), [fault status and stores](fault-status-store-effects.md), [store-event oracle](store-event-versus-final-value.md), [exception-table types](exception-table-types.md).

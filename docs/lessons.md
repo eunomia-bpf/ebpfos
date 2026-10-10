@@ -173,6 +173,9 @@ The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-
 
 ## Verification model
 
+- [A failed bulk store retains its completed writes](lessons/nofault-store-prefix-effects.md) — EFAULT left completed source writes intact while final snapshots established only the measured fixed-image effects.
+- [An admitted user-write helper could not perform a kernel store](lessons/user-write-helper-kernel-destination.md) — Task and interrupt calls refused kernel destinations despite helper program admission.
+
 - [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.
 - [A smaller grouped loop can require more stock verifier work](lessons/px2-loop-sixteen.md) — Sixteen-step grouping reversed the proof-work benefit for one static caller ordering.
 
