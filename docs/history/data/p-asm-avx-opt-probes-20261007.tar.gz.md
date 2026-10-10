@@ -9,7 +9,7 @@ Original experiment context: [constant-pointer-offsets.md](../../../docs/idioms/
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-Historical AVX optimization probes, not an image-wide run. Unrolled and first recovered BPF codegen attempts report stack-limit errors; later probe logs remain separately recorded. The key extract reached its cap, so raw is retained and no stock-admission success is inferred.
+Historical AVX probes retain stack-limit codegen errors and a native folded-pilot failure. A separate SSE log reports 1,024 paired cases, zero differences and canonical admission for private buffers; caller contexts are unmeasured. Late-log recovery also preserves two passing one-test host suites and the 10-iteration unrolling remark. This archive has no raw guest logs for that SSE summary; [its separate analysis](p-asm-blake-sse-folded-20261007.tar.gz.md) records the original control. The extract cap still limits other observations; no empty codegen log is treated as success.
 
 ## Observations
 
