@@ -380,6 +380,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A provider load mode rejected the calls its source required](lessons/provider-call-mode-contract.md) — A mode/image contract must permit the actual calls; a stock label alone does not identify it.
 - [The runtime BTF retained a function signature but lost its effect tags](lessons/effect-tags-lost-at-btf-emission.md) — Final signatures do not establish that source effect annotations survived emission.
 - [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
+- [Field-write authority was available only after verification](lessons/field-write-authority-after-verification.md) — A post-load descriptor and access callback without the loading program could not constrain that program’s writes.
 - [Offsets outside every matching object were counted as ownership evidence](lessons/out-of-object-offset-ownership.md) — Retain mismatched offsets as diagnostics; exact arithmetic does not establish an in-object source write.
 - [Compiler retention references were counted as runtime registration](lessons/compiler-retention-versus-runtime-registration.md) — llvm.used references retained definitions but supplied no runtime ops binding or object owner.
 - [Writer overlap overrode a conflicting typed registration target](lessons/writer-overlap-overrode-typed-target.md) — A callback/writer-overlap winner cannot contradict an observed typed object destination.
