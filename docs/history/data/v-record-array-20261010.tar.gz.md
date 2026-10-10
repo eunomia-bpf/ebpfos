@@ -2,6 +2,8 @@
 
 Recorded 2026-10-10 from `results/v-record-array-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
+This completed archive follows the earlier host-only preparation record. Scoped stock KVM loads repair the two canonical record-array readers mpc_ioapic_id and mpc_ioapic_addr, whose old objects reproduce negative-offset rejections. Their diagnostic entries were never executed. Separate native/eBPF KVM fixture pairs match the record fields/state through independently safe compiled exports. Host controls preserve excluded pointer/store/partial/dynamic cases, repeat behavior and unchanged native lowering. Earlier wrong prepared-function selections and a loaded fixture with zero BPF executions remain visible; only the corrected emitted-name run supplies the differential observations. Full WK attribution remains pending.
+
 The existing committed document records experiment context and inputs:
 
 From [experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md):
@@ -38,3 +40,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [v-record-array-20261010.tar.gz.001.csv](v-record-array-20261010.tar.gz.001.csv).
+
+Published [experiment analysis](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md) and [experiment CSV](../../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.csv) retain the measured scope and earlier failures.

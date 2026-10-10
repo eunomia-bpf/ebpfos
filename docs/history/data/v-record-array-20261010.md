@@ -23,3 +23,5 @@ Reader inspection version: 9.
 Table format revision: 2.
 
 CSV extracts: [v-record-array-20261010.001.csv](v-record-array-20261010.001.csv).
+
+The later [completed archive record](v-record-array-20261010.tar.gz.md) analyzes the subsequently published compiler/guest observations. This initial preparation snapshot supplies no such execution evidence.

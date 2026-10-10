@@ -1,0 +1,8 @@
+member,source_line,record,key,value
+px3-cmpxchg16b-alignment-faults-20261010-02/archive-recovery.json.gz,0,recovery,removed_notices,1
+px3-cmpxchg16b-alignment-faults-20261010-02/archive-recovery.json.gz,0,recovery,gzip_crc,passed
+px3-cmpxchg16b-alignment-faults-20261010-02/archive-recovery.json.gz,0,recovery,original_error,BadGzipFile:CRC check failed
+px3-cmpxchg16b-alignment-faults-20261010-02/guest-logs-recovered.tar.gz,0,review,full_gzip_checksum,passed
+px3-cmpxchg16b-alignment-faults-20261010-02/guest-logs-recovered.tar.gz,0,review,cpu_member_equal_original,true
+px3-cmpxchg16b-alignment-faults-20261010-02/guest-logs-recovered.tar.gz,0,review,structured_kernel_records_equal_original,true
+px3-cmpxchg16b-alignment-faults-20261010-02/guest-logs-recovered.tar.gz,0,review,complete_kernel_member_equal_original,false; trailing non-workload text differs
