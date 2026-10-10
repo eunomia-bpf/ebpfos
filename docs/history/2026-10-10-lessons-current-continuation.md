@@ -146,11 +146,13 @@ deleted. No generated index replaces the hand-maintained document.
 
 ## Checks and limits
 
-Check the 233 reviewed records for all required sections, dated evidence and
-index membership; check the live index for duplicate links and preserve its
-later entries. Check relative document links, anchors, cited parent commits
-and exact historical Git paths. Run `git diff --check` and stage only explicit
-documentation paths for each small commit; push each step on main.
+All 233 reviewed records passed the required-section, dated-evidence and
+index-membership checks. The live index passed duplicate-link checks and
+retains later entries. Relative document links, anchors, cited parent commits
+and exact historical Git paths passed. `git diff --check` passed; only explicit
+documentation paths were staged for each small commit, and each step was
+pushed on main. Compressed check output is retained at
+`results/lessons-current-review-20261010/checks.log.gz`.
 These are documentation checks, not execution or safety proofs. Later source
 work needs a subsequent review; its presence in the shared index is not a
 claim that it was reviewed within this frozen boundary.
