@@ -4,9 +4,17 @@ Last completed run: compiled **13893/20,965**; own-body admitted **2829/20,965**
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +0 (0 gained/0 lost); own-body admitted +20 (21 gained/1 lost); closure-complete +18 (18 gained/0 lost). No per-rule attribution.
 
-Active `wk-20261010T001808Z`: compilation audited **13851/20,965**, delta **-42 (17 gained/59 lost)** against the last completed run. 58 losses need typed CPU/context storage binding (P); one exceeds BPF stack (U). Eight previously admitted and five previously closure-complete functions now fail compilation. Stock admission and closure verdicts remain pending. [Compile delta and names](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz); [independent ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
+Active `wk-20261010T001808Z`: compilation audited **13851/20,965**, delta **-42 (17 gained/59 lost)** against the last completed run. 58 losses need typed CPU/context storage binding (P); one exceeds BPF stack (U). Eight previously admitted and five previously closure-complete functions now fail compilation. Stock admission and closure verdicts remain pending. [Full compiler cause rank](../../results/wk-20261010T001808Z/compiler-clusters.json.gz). [Compile delta and names](../../results/wk-20261010T001808Z/compiler-function-delta.json.gz); [independent ELF audit](../../results/wk-20261010T001808Z/compiled-object-audit.json.gz).
 
 Active source graph: **9,072 compiled functions reach an uncompiled callee**; 9,098 reach any missing/unavailable/indirect dependency (overlapping sets). Compilation-stage blocking rank: `sized_strscpy` 8,752 (P); `__ebpfos_bound_apic_call_read` 8,737 (unavailable, SC); `copy_from_kernel_nofault` 8,737 (P); `_prb_read_valid` 8,734 (P); `__mod_zone_page_state` 8,733 (P). This is a structural ranking, with admission/closure pending. [Full current rank and reachability checks](../../results/wk-20261010T001808Z/compilation-dependency-ranking.json.gz).
+
+| Current compile-only normalized cause | Functions | Owner |
+|---|---:|---|
+| inline assembly: typed CPU/context storage binding required | 3675 | P |
+| types: LLVM ERROR: unresolved indirect call target set before BPF code generation | 2168 | SC |
+| inline assembly: opcode=TRAP; instruction or operand lowering required | 223 | P |
+| inline assembly: Linux exception recovery (MOVSB, type 3) | 129 | P |
+| codegen: unimplemented opcode | 106 | U |
 
 Completed-run loss: `bpf_prog_ksym_find` is unmeasured: the driver reaches the stock 8,193-jump limit before its body (U); compiled body remains 15 instructions. No closure loss.
 
