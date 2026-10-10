@@ -1,6 +1,19 @@
 # An LLVM record spelling identified the wrong source field
 
+A compiler can preserve a kernel store's byte address while losing the source
+record that owns that field. Treating the remaining LLVM record name and
+equal layout as BTF field identity can therefore grant the wrong function's
+write authority. The actual hlist counterexample and the excluded candidate
+population are retained in the [producer analysis](../../experiments/proto/list-tree-writer-phases/analysis.md).
+
 ## What happened
+
+On 2026-10-10,
+[407b44cd](https://github.com/eunomia-bpf/ebpfos/commit/407b44cd525d5910a39fe844f5041a4da6fc2b1d)
+published the census, both native guests, original candidate counts and the
+source-field counterexample. The [attempt CSV](../../experiments/proto/list-tree-writer-phases/attempts.csv)
+keeps the two 36-case guests separate; their node-state checks do not validate
+the discarded field attribution.
 
 The [list/tree writer prototype](../../experiments/proto/list-tree-writer-phases/README.md)
 tried a diagnostic fallback from LLVM's GEP record name and byte layout to BTF.
@@ -29,6 +42,18 @@ from source/debug/value flow needs ambiguity handling and more analysis;
 scope names alone are not a general proof. Layout-only candidates can still
 guide investigation if kept separate from permissions and invariants.
 
+Retaining the 2,294 candidates for investigation preserves useful coverage
+without treating it as permission. Recovering source identity from actual
+arguments, globals and checked value flow costs compiler work and can leave
+more writes unresolved; guessing from the shape is cheaper but fails this
+observed Linux store. A blanket trusted-field fallback would bypass the
+approved verifier's exact function/field obligation. No runtime overhead or
+admission delta was measured by the census. Source-exact field authority fits
+[Design Verification](../design.md#verification); its published field facts
+exclude these candidates. These are inferred engineering trade-offs, rather
+than additional measured compiler alternatives.
+[Final coverage and exclusions](../../experiments/proto/list-tree-writer-phases/analysis.md).
+
 ## Decision and rule location
 
 The prototype retains 2,294 layout-only candidates separately and excludes
@@ -54,3 +79,5 @@ a GEP type name. The actual hlist store is a counterexample to that shortcut.
 [Nullable destinations](nullable-reload-is-not-a-valid-write-destination.md),
 [function/type authority](function-type-safety-units.md),
 [debug type comparison](cloned-debug-prototype-identity.md).
+
+[BTF member numbers and offsets](llvm-btf-member-index-mismatch.md).

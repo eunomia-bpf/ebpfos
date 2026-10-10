@@ -49,6 +49,19 @@ Keeping callx is low effort but cannot be admitted on this stock target. A blank
 
 Removing the unsupported opcode establishes an instruction-set repair; counting possible targets or loading an empty-slot entry would cheaply overstate closure and source execution. Preserving actual pointer values, updates and closed field-target bodies costs compiler analysis and potentially more verified code. That is today's [function-pointer compilation obligation](../design.md). The separate six-case fixture measures bounded compiled callbacks and a counted native call on its own image, with no dispatch-performance measurement or composed BusyBox execution; it cannot supply the source call removed from the admitted retry. [complete Step 16](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-16-dispatch-under-the-cut-with-a-frozen-integrated-loader), [recovered loader analysis](https://github.com/eunomia-bpf/ebpfos/blob/fe6cc1d5a9aa1dbb7bb0db82513355e269b6034f/docs/history/data/i-loader-20261004.tar.gz.md).
 
+For the 2026-10-10 private-helper recurrence, inlining the actual body retains
+Linux's source guards and effects without inventing a missing BTF prototype.
+It costs more compiler work and can increase code size before cleanup; leaving
+the helper separate preserves that boundary but leaves its unresolved call
+dependency. Removing a switch case is justified only by a complete finite
+source value flow, including cast expressions and successor PHIs. Guessing
+from observed inputs or treating poison/frozen/cyclic values as that closed
+flow could erase executable source behavior. Open inputs remain indirect.
+These are inferred alternatives; the host controls measure neither dispatch
+cost nor stock admission. This ordinary C++ optimization fits
+[Design Compilation and closed target sets](../design.md#architecture).
+[Source change and controls](https://github.com/eunomia-bpf/ebpfos/commit/7fee1ec14fa14c795713f9dde415aa5e6a3e330d).
+
 ## Decision and rule location
 
 [Design Calls through function pointers](../design.md) requires closed sets and verified BTF-compatible targets; the stock verifier is unchanged.
@@ -56,6 +69,14 @@ Removing the unsupported opcode establishes an instruction-set repair; counting 
 ## Notice it early
 
 Disassemble emitted calls and check `0x8d` before loading. Trace all stores and registrations, not just initializer addresses.
+
+After inlining, inspect the actual remaining indirect calls and their selector
+flow, then verify the changed CFG with shared successor PHIs. Check each
+protected caller's retained dependency rather than a module-wide inlining
+counter: the first new control used that counter for a local refusal and had
+to be corrected. Retain unknown inputs, poison, freeze and recursive PHIs as
+negative cases. The [private-helper report and CSV](../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
+preserve the failed control and successful host checks; KVM/WK remain pending.
 
 ## Related lessons
 
