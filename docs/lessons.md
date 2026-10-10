@@ -676,6 +676,7 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 ## Infrastructure
 
+- [Overlapping session snapshots were treated as divergent tasks](lessons/append-only-session-merge-collisions.md) — Count addition rejected identical or append-only versions of the same development history.
 - [An explicit compiler input was still treated as a build output](lessons/explicit-compiler-path-built-as-output.md) — An unconditional producer dependency rebuilt an overridden executable path.
 - [Guest launch prerequisites failed without a useful diagnostic](lessons/silent-guest-launch-preconditions.md) — Bare shell tests hid which preparation condition failed before QEMU.
 - [Replacing the import resolver broke the test framework's next patch](lessons/mock-import-resolver-self-interference.md) — A global resolver mock redirected fixture setup before the orchestration handoff test could run.
