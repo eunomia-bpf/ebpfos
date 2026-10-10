@@ -1,53 +1,38 @@
-# v-read-view-contracts-20261009.tar.gz
+# Carry returned read views through scalar-return callers: historical evidence
 
-Recorded 2026-10-10 from `results/v-read-view-contracts-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 8,757,248 bytes.
+Raw: `results/v-read-view-contracts-20261009.tar.gz`. Original key data: [v-read-view-contracts-20261009.tar.gz.001.csv](v-read-view-contracts-20261009.tar.gz.001.csv), [v-read-view-contracts-20261009.tar.gz.002.csv](v-read-view-contracts-20261009.tar.gz.002.csv), [v-read-view-contracts-20261009.tar.gz.003.csv](v-read-view-contracts-20261009.tar.gz.003.csv).
+[Source/schema extract](v-read-view-contracts-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Carry returned read views through scalar-return callers | Unmeasured for original Linux functions; saved WK attribution pending | Saved v_read_view_consumer: 4,096 paired native/eBPF KVM cases, zero differences across six words; eleven globals independently accepted, 201 processed instructions. Baseline rejects scalar access |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Scalar-view-caller raw: `results/v-read-view-contracts-20261009.tar.gz`
-> (whole-image compiler check, core comparisons, extraction/exclusion tests,
-> separate native/eBPF KVM boots, baseline rejection, compiler sources/binaries).
-> Compiler base `480d7d97` plus this rule; other stages frozen from WK `151459`.
-> Execution image #108; core admission and new-rule admission awaits WK.
+Compiler base `480d7d97` plus the returned-read-view caller rule; other stages frozen from WK `151459`. Saved profile changes describe function/argument interfaces, not admissions. Both repaired and baseline `kstrtoull`, `_kstrtoull`, `_parse_integer_fixup_radix` and `strstr` compile: no isolated compilation gain. Core execution and original-function admission remain unmeasured. Pointer and decoded integer call results retain read-only views; downstream reads are checked. Writes, escapes, atomics and unknown calls remain excluded. The archived comparison uses separate native/eBPF KVM guests with four vCPUs on execution image #108 (`7ed99443…`), distinct from canonical WK. Baseline rejects `R6 invalid mem access scalar`. The source/schema CSV preserves complete small summary/profile/core JSON, guest outcomes and previous technical observations; its independent saved-payload comparison agrees with the reported pair. Original compiler identities, commands and failed attempts remain in the linked key extracts. The [V history](../2026-10-10-v-verifier-rounds.md) retains the historical pending scope.
 
-Recorded command/input/tool observations:
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-- `v-read-view-contracts-20261009/tests-address/returned-described.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
-- `v-read-view-contracts-20261009/tests-address/returned-described.log`: !19 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `v-read-view-contracts-20261009/tests-address-revised/returned-caller-first-ir.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+## Table meaning
 
-Observed results (source statements, including failed attempts):
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
-- `v-read-view-contracts-20261009/baseline/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': BPF program load failed: -EACCES
-- `v-read-view-contracts-20261009/baseline/bpf-kvm.log`: libbpf: prog '__v_scalar_driver': failed to load: -EACCES
-- `v-read-view-contracts-20261009/baseline/bpf-argument-types.log`: {"call_parameters":1,"container_relations":0,"field_accesses":1,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":1,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-read-view-contracts-20261009.tar.gz:artifact-counts`: member_bytes=27396424
-- `v-read-view-contracts-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=21
-- `v-read-view-contracts-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=25
+## Retention
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 2,526 regular files and read 978 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- v-read-view-contracts-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- v-read-view-contracts-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-read-view-contracts-20261009.tar.gz.001.csv](v-read-view-contracts-20261009.tar.gz.001.csv), [v-read-view-contracts-20261009.tar.gz.002.csv](v-read-view-contracts-20261009.tar.gz.002.csv), [v-read-view-contracts-20261009.tar.gz.003.csv](v-read-view-contracts-20261009.tar.gz.003.csv).
+Both unnamed table-schema holds are resolved; the two explicit-header tables also retain source evidence. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
