@@ -1,0 +1,23 @@
+# Requesting four vCPUs did not configure Linux to discover them
+
+An emulator's requested CPU count and CONFIG_SMP do not establish that the guest discovers and brings those CPUs online. A minimal kernel still needs the firmware-discovery path used by that virtual machine before a run can substantiate multi-CPU behavior. [October 1 configuration correction](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
+
+## What happened
+
+On 2026-10-01 [1a959c1c](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d), titled Bring all BusyBox KVM vCPUs online with ACPI, added CONFIG_ACPI=y to the minimal BusyBox fragment. CONFIG_SMP=y and CONFIG_NR_CPUS=8 were already present. The added comment identifies QEMU's ACPI MADT as the secondary-CPU discovery source; the [whole retained launcher](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/scripts/run-busybox-kvm.sh) already requested `-smp 4`. [dfe1300b](https://github.com/eunomia-bpf/ebpfos/commit/dfe1300b) had recorded a native BusyBox baseline on the minimal configuration and a separate L1 link failure without CONFIG_NET. Neither the ACPI commit nor its launcher supplies a before/after online-CPU census. This review records the configuration repair; it does not invent a one-CPU observation, new KVM run or SMP execution result. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
+
+## Root cause
+
+The tiny configuration omitted the discovery option the repair names, although its launcher advertised four vCPUs and the kernel allowed eight. Inference from the configuration diff: requested topology and the guest's discovery/bring-up dependencies had been treated as the same prerequisite. This differs from [missing per-CPU allocator metadata](percpu-bootstrap-missing-secondary-cpu-state.md), which concerned initialized data for CPUs already modeled. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
+
+## Options and trade-offs
+
+Enabling the actual firmware-discovery path adds kernel code and build/compilation work while preserving the intended guest topology. Intentionally running one CPU can be a useful explicitly scoped diagnostic, but supplies no multi-CPU evidence. Treating `-smp 4` or CONFIG_NR_CPUS as an online-CPU observation saves setup work and overstates the experiment. Compiling the configured discovery and CPU bring-up source fits today's all-eBPF bootstrap and execution-context goals; retaining native bring-up after handoff is not the product architecture. The config repair changes no stock verifier rule and measured no performance gain. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
+
+## Decision and rule location
+
+The historical minimal fragment enabled ACPI. [Design Bootstrap, P7 and P8](../design.md) now owns complete compiled hardware discovery and context initialization; [AGENTS.md Execution evidence](../../AGENTS.md) requires actual guest observations for execution claims. The recorded configuration omission was repaired. Complete compiled multi-CPU bootstrap remains open; this source change alone is not its demonstration. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).
+
+## Notice it early
+
+Compare requested vCPUs with the guest's discovered and online CPU set before making a concurrency claim. Confirm workers actually run on the intended CPUs, and distinguish discovery, online state and per-CPU data initialization. A successful serial BusyBox command does not exercise all requested CPUs. [Whole corrected minimal configuration](https://github.com/eunomia-bpf/ebpfos/blob/1a959c1c10392892e87d7a395235889b4b8f4c9d/configs/busybox-minimal.config) and [the recorded change](https://github.com/eunomia-bpf/ebpfos/commit/1a959c1c10392892e87d7a395235889b4b8f4c9d).

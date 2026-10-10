@@ -155,6 +155,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
 - [ENUM64 encoding for map_extra failed before verifier admission](lessons/libbpf-enum64-map-definition.md) — Verify the consumer's actual map encoding before attributing a failure to stock instruction checks.
 - [A socket-filter feature probe failed on a networking-disabled guest](lessons/feature-probe-configuration-mismatch.md) — An available syscall probe exposed the real source rejection without an admission gain.
+- [Requesting four vCPUs did not configure Linux to discover them](lessons/requested-vcpus-versus-online-cpus.md) — The minimal guest requested four CPUs but needed ACPI discovery; launcher flags are not an online-CPU observation.
 - [A newer component flag invalidated every load on the older image](lessons/unsupported-component-load-flag.md) — Load modes must match the actual image and the stated experiment.
 - [Dead-code elimination deleted the program license](lessons/license-load-metadata.md) — Compiler-owned load metadata needed retention through unit merging and GlobalDCE.
 - [Kernel IR wrappers need matching LLVM module flags](lessons/px2-wrapper-module-flags.md) — The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
