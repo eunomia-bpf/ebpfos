@@ -221,6 +221,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Reusing an address let an old waker reach a new object's waiter](lessons/px1-futex-address-reuse.md).
 
+- [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md).
+
 ## Measurement
 
 - [Several compile jobs were one experiment, not several repetitions](lessons/compile-jobs-versus-experiment-repetitions.md) — A count of work items within one prepared run is not the number of times setup, activation or the whole workload was independently repeated.

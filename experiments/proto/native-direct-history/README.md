@@ -1,14 +1,12 @@
 # Direct inner calls after foreign native target history
 
-**Question:** Does the history/recovery difference remain when the measured loop uses a direct inner call?
+Stock Linux 7.1.8 #10 (`2d3e88d9f`), one-vCPU KVM, host CPU, 2 GiB, AMD EPYC 7R12; Clang/LLVM 18.1.3 static native executable. Measured fill/fold: sixteen eight-byte words, `sum = sum * 33 ^ word`; 64 foreign copies have identical 166-byte instructions, aligned loop heads/short branches. Shared aligned scratch at offset 1,024/page-aligned array.
 
-**Setup:** Stock canonical Linux 7.1.8 #10 (`2d3e88d9f`), one-vCPU KVM, host CPU, 2 GiB, AMD EPYC 7R12; Clang/LLVM 18.1.3 static native executable. One function fills/folds sixteen eight-byte words, `sum = sum * 33 ^ word`. Its 64 foreign copies have identical 166-byte instructions, aligned loop heads and short branches. All access the same aligned scratch at offset 1,024 within a page-aligned array.
+Two 107-byte assembly batches match except relative operands: direct measured call versus `history_call`/`jmp *%rdx`. Same RDX target/register preservation, 64-byte-aligned 28-byte loops; one outer indirect call/batch. Native code, no BPF/JIT text.
 
-Two 107-byte assembly batches match except relative address operands: one calls the measured function directly; the other calls `history_call`, whose native `jmp *%rdx` reaches it. Both load the target into RDX, preserve the same registers, and have 64-byte-aligned, 28-byte batch loops. Both have one outer function-pointer call per timed batch. Ordinary native code; no BPF JIT text.
+Warm 256 calls/selected mode; then 256 indirect self or cyclic 1/8/64 foreign calls. Recovery 0/1/2/16/256 untimed selected-mode calls; zero enters empty wrapper. Timed batch sixteen calls, input 255. 101 rounds rotate forty cases/alternate pairs; identical histories control. `lfence; rdtsc` / `rdtscp; lfence`, no intervening counter syscall. **TSC ticks, not CPU cycles**; outer call/setup/accumulation/store included. Pairs compare foreign/self within each mode, not modes against each other.
 
-Each sample warms 256 calls through its selected mode, then makes 256 calls through the shared indirect jump to self or cyclic sets of 1/8/64 foreign targets. Recovery is 0/1/2/16/256 calls through the selected mode, outside timing; zero enters the wrapper without a target call. The timed batch has sixteen calls, input 255. 101 rounds rotate forty cases and alternate self/foreign order; zero foreign targets compares identical histories. Brackets: `lfence; rdtsc` and `rdtscp; lfence`, no counter-read syscall after history. Elapsed **TSC ticks, not hardware CPU cycles**, including outer call, setup, accumulation and result store. Pairing is foreign versus self within each mode; modes are separate cases.
-
-**Result:** KVM matched 66,560 varied input/word/guard-byte checks and 8,080 history, recovery and timed sums each. Extra ticks for the whole sixteen-call batch: median (middle half of 101 pairs).
+**Result:** 66,560 input/word/guard checks and 8,080 each history/recovery/timed sums match. Extra ticks/entire sixteen-call batch; median (middle half):
 
 | Inner call | Recovery calls | Identical-history control | 1 foreign target | 8 foreign targets | 64 foreign targets |
 |---|---:|---:|---:|---:|---:|
@@ -19,14 +17,12 @@ Each sample warms 256 calls through its selected mode, then makes 256 calls thro
 | Indirect | 1 | 0 (-22 to 44) | 0 (0 to 22) | 0 (0 to 22) | 0 (0 to 22) |
 | Indirect | 2 | 0 (-22 to 0) | 0 (0 to 22) | 0 (0 to 22) | 0 (0 to 22) |
 
-At 16/256 recovery calls, all medians were zero and middle halves included zero. At two or more, all three consecutive trial-group medians were also zero. All elapsed samples were multiples of 22 ticks, with most absolute medians 814 or 836. Every direct paired middle half included zero; smaller effects remain unresolved. Indirect zero-recovery ranges for 1/64 targets were positive, with positive medians in each trial group.
+At 16/256 recovery, medians zero/middle halves include zero; at ≥2 all three trial-group medians zero. Samples multiples of 22, most absolute medians 814/836. All direct middle halves include zero; smaller effects unresolved. Indirect zero-recovery 1/64-target ranges and every trial-group median positive.
 
-**What it teaches:** The indirect short-batch effect survives removal of the timed C++ target-selection branch. Direct-path evidence is weaker at this granularity. The [earlier negative recovery differences](../native-history-recovery/README.md) did not recur even in indirect mode: batch instructions, addresses and execution window changed. Retain the full batch call structure. No isolated predictor/cache cause, individual jump price, universal recovery count or BPF admission/performance result. [Lesson](../../../docs/lessons/px2-direct-history-batch-context.md).
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Retain full batch call structure in timing comparisons | 0 | Native value/storage/timing checks above |
 
-**Raw:** [results/proto-native-direct-history-20261010/](../../../results/proto-native-direct-history-20261010/) (~1.7 MiB, compressed): frozen sources, builds, object/executable, full disassembly, read-only batch-byte comparison, addresses, KVM serial/identity, every sample and trial groups. Image read in place; no canonical copies, product changes or whole-image batch.
+**Open:** indirect effect survives removing timed C++ target-selection branch; direct evidence weaker. [Earlier negative recovery differences](../native-history-recovery/README.md) did not recur: batch instructions/addresses/window changed. No predictor/cache attribution, individual jump price, universal recovery count or BPF admission/performance. [Existing lesson](../../../docs/lessons/px2-direct-history-batch-context.md).
 
-```sh
-python3 experiments/proto/native-direct-history/run.py --out results/proto-native-direct-history-rerun
-```
-
-Next: can a caller's scalar bound reduce loop proof work at a BPF global call, or must it appear in the callee's instructions or contract?
+[Compressed raw](../../../results/proto-native-direct-history-20261010/) (~1.7 MiB): frozen sources/builds, object/executable/disassembly, batch-byte comparison, addresses, KVM serial/identity, all samples/groups. Image read in place; no canonical copies/product changes/full batch. [Full report/reproduction/next question](../../../docs/history/2026-10-10-proto-native-direct-history-rounds.md). [Preservation audit](../../../results/docs-cleanup-native-direct-history-20261010.tar.gz).

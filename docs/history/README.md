@@ -50,6 +50,7 @@ Prototype diagnostics follow the lane records.
 | Native call history | [Record](2026-10-10-proto-native-call-history-rounds.md) |
 | Native history recovery | [Record](2026-10-10-proto-native-history-recovery-rounds.md) |
 | Futex address reuse | [Record](2026-10-10-proto-futex-address-reuse-rounds.md) |
+| Native direct history prototype | [Record](2026-10-10-proto-native-direct-history-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
@@ -67,3 +68,5 @@ Follow-up: five additional planner trial directories (18 files) archived; V’s 
 5 existing prototype lessons restored to the grouped lesson index; source files unchanged. [Index preservation and link checks](../../results/docs-cleanup-lesson-index-20261010.tar.gz).
 
 [Index condensation audit](../../results/docs-cleanup-history-index-20261010.tar.gz).
+
+[Overflow lesson-index merge audit](../../results/docs-cleanup-overflow-lesson-index-20261010.tar.gz).
