@@ -1794,26 +1794,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-enclosing-writers-20261008.tar.gz | 9,617,408 | 2026-10-08 | V: v-enclosing-writers-20261008 | [analysis](v-enclosing-writers-20261008.tar.gz.md) | [CSV](v-enclosing-writers-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-extracted-writer-calls-20261008.tar.gz | 4,956,160 | 2026-10-08 | V: v-extracted-writer-calls-20261008 | [analysis](v-extracted-writer-calls-20261008.tar.gz.md) | [CSV](v-extracted-writer-calls-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-fixed-array-outputs-20261008.tar.gz | 499,712 | 2026-10-08 | V: v-fixed-array-outputs-20261008 | [analysis](v-fixed-array-outputs-20261008.tar.gz.md) | [CSV](v-fixed-array-outputs-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
-| v-fixed-memory-intrinsics-20261008.tar.gz | 811,008 | 2026-10-08 | V: v-fixed-memory-intrinsics-20261008 |  |  | retained archive |
-| v-forward-enums-20261008.tar.gz | 1,417,216 | 2026-10-08 | V: v-forward-enums-20261008 |  |  | retained archive |
-| v-forward-outputs-20261008.tar.gz | 765,952 | 2026-10-08 | V: v-forward-outputs-20261008 |  |  | retained archive |
-| v-forward-records-20261008.tar.gz | 655,360 | 2026-10-08 | V: v-forward-records-20261008 |  |  | retained archive |
-| v-fragment-abi-20261008.tar.gz | 8,003,584 | 2026-10-08 | V: v-fragment-abi-20261008 |  |  | retained archive |
-| v-global-read-roots-20261008.tar.gz | 233,472 | 2026-10-08 | V: v-global-read-roots-20261008 |  |  | retained archive |
-| v-guarded-contracts-20261008.tar.gz | 176,128 | 2026-10-08 | V: v-guarded-contracts-20261008 |  |  | retained archive |
-| v-lto-argument-types-20261008.tar.gz | 143,360 | 2026-10-08 | V: v-lto-argument-types-20261008 |  |  | retained archive |
-| v-mixed-record-reads-20261008.tar.gz | 25,833,472 | 2026-10-08 | V: v-mixed-record-reads-20261008 |  |  | retained archive |
-| v-native-varargs-20261008.tar.gz | 368,640 | 2026-10-08 | V: v-native-varargs-20261008 |  |  | retained archive |
-| v-numeric-fields-20261008.tar.gz | 413,696 | 2026-10-08 | V: v-numeric-fields-20261008 |  |  | retained archive |
-| v-packet-bools-20261008.tar.gz | 4,661,248 | 2026-10-08 | V: v-packet-bools-20261008 |  |  | retained archive |
-| v-pointer-representations-20261008.tar.gz | 5,308,416 | 2026-10-08 | V: v-pointer-representations-20261008 |  |  | retained archive |
-| v-read-address-tests-20261008.tar.gz | 1,085,440 | 2026-10-08 | V: v-read-address-tests-20261008 |  |  | retained archive |
-| v-read-addresses-20261008.tar.gz | 679,936 | 2026-10-08 | V: v-read-addresses-20261008 |  |  | retained archive |
-| v-read-effects-20261008.tar.gz | 393,216 | 2026-10-08 | V: v-read-effects-20261008 |  |  | retained archive |
-| v-read-root-types-20261008.tar.gz | 405,504 | 2026-10-08 | V: v-read-root-types-20261008 |  |  | retained archive |
-| v-readonly-chains-20261008.tar.gz | 442,368 | 2026-10-08 | V: v-readonly-chains-20261008 |  |  | retained archive |
-| v-readonly-memory-20261008.tar.gz | 286,720 | 2026-10-08 | V: v-readonly-memory-20261008 |  |  | retained archive |
-| v-readonly-record-20261008.tar.gz | 704,512 | 2026-10-08 | V: v-readonly-record-20261008 |  |  | retained archive |
+| v-fixed-memory-intrinsics-20261008.tar.gz | 811,008 | 2026-10-08 | V: v-fixed-memory-intrinsics-20261008 | [analysis](v-fixed-memory-intrinsics-20261008.tar.gz.md) | [CSV](v-fixed-memory-intrinsics-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-forward-enums-20261008.tar.gz | 1,417,216 | 2026-10-08 | V: v-forward-enums-20261008 | [analysis](v-forward-enums-20261008.tar.gz.md) | [CSV](v-forward-enums-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-forward-outputs-20261008.tar.gz | 765,952 | 2026-10-08 | V: v-forward-outputs-20261008 | [analysis](v-forward-outputs-20261008.tar.gz.md) | [CSV](v-forward-outputs-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-forward-records-20261008.tar.gz | 655,360 | 2026-10-08 | V: v-forward-records-20261008 | [analysis](v-forward-records-20261008.tar.gz.md) | [CSV](v-forward-records-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-fragment-abi-20261008.tar.gz | 8,003,584 | 2026-10-08 | V: v-fragment-abi-20261008 | [analysis](v-fragment-abi-20261008.tar.gz.md) | [CSV](v-fragment-abi-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-global-read-roots-20261008.tar.gz | 233,472 | 2026-10-08 | V: v-global-read-roots-20261008 | [analysis](v-global-read-roots-20261008.tar.gz.md) | [CSV](v-global-read-roots-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-guarded-contracts-20261008.tar.gz | 176,128 | 2026-10-08 | V: v-guarded-contracts-20261008 | [analysis](v-guarded-contracts-20261008.tar.gz.md) | [CSV](v-guarded-contracts-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-lto-argument-types-20261008.tar.gz | 143,360 | 2026-10-08 | V: v-lto-argument-types-20261008 | [analysis](v-lto-argument-types-20261008.tar.gz.md) | [CSV](v-lto-argument-types-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-mixed-record-reads-20261008.tar.gz | 25,833,472 | 2026-10-08 | V: v-mixed-record-reads-20261008 | [analysis](v-mixed-record-reads-20261008.tar.gz.md) | [CSV](v-mixed-record-reads-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-native-varargs-20261008.tar.gz | 368,640 | 2026-10-08 | V: v-native-varargs-20261008 | [analysis](v-native-varargs-20261008.tar.gz.md) | [CSV](v-native-varargs-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-numeric-fields-20261008.tar.gz | 413,696 | 2026-10-08 | V: v-numeric-fields-20261008 | [analysis](v-numeric-fields-20261008.tar.gz.md) | [CSV](v-numeric-fields-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-packet-bools-20261008.tar.gz | 4,661,248 | 2026-10-08 | V: v-packet-bools-20261008 | [analysis](v-packet-bools-20261008.tar.gz.md) | [CSV](v-packet-bools-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-pointer-representations-20261008.tar.gz | 5,308,416 | 2026-10-08 | V: v-pointer-representations-20261008 | [analysis](v-pointer-representations-20261008.tar.gz.md) | [CSV](v-pointer-representations-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-read-address-tests-20261008.tar.gz | 1,085,440 | 2026-10-08 | V: v-read-address-tests-20261008 | [analysis](v-read-address-tests-20261008.tar.gz.md) | [CSV](v-read-address-tests-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-read-addresses-20261008.tar.gz | 679,936 | 2026-10-08 | V: v-read-addresses-20261008 | [analysis](v-read-addresses-20261008.tar.gz.md) | [CSV](v-read-addresses-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-read-effects-20261008.tar.gz | 393,216 | 2026-10-08 | V: v-read-effects-20261008 | [analysis](v-read-effects-20261008.tar.gz.md) | [CSV](v-read-effects-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-read-root-types-20261008.tar.gz | 405,504 | 2026-10-08 | V: v-read-root-types-20261008 | [analysis](v-read-root-types-20261008.tar.gz.md) | [CSV](v-read-root-types-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-readonly-chains-20261008.tar.gz | 442,368 | 2026-10-08 | V: v-readonly-chains-20261008 | [analysis](v-readonly-chains-20261008.tar.gz.md) | [CSV](v-readonly-chains-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-readonly-memory-20261008.tar.gz | 286,720 | 2026-10-08 | V: v-readonly-memory-20261008 | [analysis](v-readonly-memory-20261008.tar.gz.md) | [CSV](v-readonly-memory-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-readonly-record-20261008.tar.gz | 704,512 | 2026-10-08 | V: v-readonly-record-20261008 | [analysis](v-readonly-record-20261008.tar.gz.md) | [CSV](v-readonly-record-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-readonly-views-20261008.tar.gz | 430,080 | 2026-10-08 | V: v-readonly-views-20261008 |  |  | retained archive |
 | v-register-addresses-20261008.tar.gz | 4,825,088 | 2026-10-08 | V: v-register-addresses-20261008 |  |  | retained archive |
 | v-scalar-atomics-20261008.tar.gz | 380,928 | 2026-10-08 | V: v-scalar-atomics-20261008 |  |  | retained archive |
