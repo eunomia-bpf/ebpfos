@@ -78,5 +78,6 @@ or retained preparation log cannot replace a candidate build or guest load.
 
 - [Unavailable callee effects](unavailable-callee-effects-keep-bindings-open.md).
 - [Fault status versus store effects](fault-status-store-effects.md).
+- [Immediate descriptor operands versus later CPU table reads](descriptor-operand-versus-later-cpu-reads.md).
 - [Safe MSR callback effects](safe-msr-callback-effects.md).
 - [Zero-gain probes](zero-gain-probes.md).

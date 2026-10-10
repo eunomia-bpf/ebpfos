@@ -6,21 +6,7 @@ An unknown assembly instruction must keep its unknown effects visible, but a dec
 
 On 2026-10-10 [2b4749bf](https://github.com/eunomia-bpf/ebpfos/commit/2b4749bf) classified twelve scalar `IN`/`OUT` forms in the C++ MC effect analysis. The [analysis](../../experiments/sc-static-calls/port-memory-effects.md) and [ten-row CSV](../../experiments/sc-static-calls/port-memory-effects-20261010.csv) record four changed summaries in `acpi_pm_read` and `acpi_pm_read_verified`; all ten inspected source calls remained unchanged. Six clock-path controls retained their effects, including four memory writers. Raw: `results/sc-port-memory-effects-20261010.tar.gz`. LLVM 18.1.3 host controls covered register changes, neighboring memory operations, string I/O exclusions and retained attributes. No new KVM run, own-body admission or full-image gain was measured; unresolved writers still kept these bindings open.
 
-The [CPU-read follow-up and CSV](../../experiments/sc-static-calls/cpu-read-effects.md)
-extend the same distinction to control-register reads and descriptor loads.
-MC `MOV64rc` reads CPU state; `LIDT64m`/`LGDT64m` read a 10-byte source
-descriptor. Treating their unmodeled CPU-state effects as possible source
-writes added two false writers in `setup_arch`. Paired LLVM 18.1.3 C++ queries
-retain 93 other assembly summaries and all 95 source calls. Sixteen added
-controls retain reversed-direction stores, neighboring writes and changed
-address registers. Raw: `results/sc-cpu-read-effects-20261010.tar.gz`
-(`flow-before.jsonl`, `flow-after.jsonl`, `checks.json`, MC/control logs).
-The descriptor load supplies no pointer or binding authority; source CPU
-operations still need faithful compilation. Its immediate 10-byte operand
-does not describe later CPU reads through the published table address;
-the final rule retains opaque reads, tested by the scoped comparison and
-MC controls. APIC/clock remain open; WK
-admission and KVM differential evidence are pending.
+The later CPU-read report has separate lessons for [architectural state versus source-storage writes](cpu-state-effects-versus-source-storage-writes.md) and [the immediate descriptor operand versus later CPU table reads](descriptor-operand-versus-later-cpu-reads.md). Each retains its own evidence, limits and trade-offs rather than extending this scalar-port trap.
 
 ## Root cause
 
@@ -40,4 +26,4 @@ Compare decoded effects with actual registers and addresses. Place a memory acce
 
 ## Related lessons
 
-[Assembly write census](assembly-write-destination-census.md), [instruction semantics](exact-text-assembly.md), [source write-site reporting](field-binding-write-site-publication.md).
+[Assembly write census](assembly-write-destination-census.md), [instruction semantics](exact-text-assembly.md), [source write-site reporting](field-binding-write-site-publication.md), [CPU state effects](cpu-state-effects-versus-source-storage-writes.md), [later descriptor-table reads](descriptor-operand-versus-later-cpu-reads.md).
