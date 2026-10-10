@@ -1,5 +1,15 @@
 # A guard narrowed a temporary while the loop retained a broad count
 
+A source guard can establish a small visit bound while generated code checks
+one temporary and loops on another value whose range the stock verifier still
+considers broad. A failed load then measures lost range correspondence rather
+than the intended count threshold.
+
+## What happened
+
+On 2026-10-10, [6b1baea1](https://github.com/eunomia-bpf/ebpfos/commit/6b1baea1)
+published the six KVM load verdicts, separate native checks and guard states.
+
 The [PX2 contiguous count-bound prototype](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md)
 asks whether adjacent source bounds 31 through 36 admit for a branching
 circular walk. Each C entry captures an unsigned count with `& 255`,
@@ -30,6 +40,8 @@ The unchanged budget is 1,000,000 processed instructions. Bound 31 has
 bounds 32–36 each have 32,348 total, 565 peak and maximum 56. These counters
 stop at the budget and do not describe completed verification cost. No
 variant admitted or executed as BPF; no public loaded/JIT sizes exist.
+
+## Root cause
 
 The saved bytecode and verifier states show why the source range does not
 become the loop range. It loads the raw field into `r7`, copies its low
@@ -74,3 +86,43 @@ preserves the actual guard, mask and loop state lines;
 [bound-bytes.csv](../../experiments/proto/bpf-loop-contiguous-count-bound/bound-bytes.csv)
 records the byte comparison. The separate post-run inspection script has
 its own matching raw snapshot and supplies no execution claim.
+
+## Options and trade-offs
+
+- Retain this compiler output. It preserves the checked native fixture outputs
+  at little implementation effort but all six closures reject under the stock
+  budget. The source guard alone cannot supply the missing emitted proof fact.
+- Preserve correspondence between the checked count and the actual loop
+  operand. This is a possible generic compiler direction, requiring width,
+  value-flow, ordering and full-closure tests. A narrow/wide control is proposed
+  in [the analysis](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md),
+  not an implemented repair or measured performance improvement.
+- Replace the guard with a smaller mask. The earlier fixture admitted mask 31,
+  but masking changes out-of-range behavior and valid work. It cannot be
+  substituted for Linux's guard without a source-equivalence argument.
+- Add arbitrary caps, runtime fallback or a larger verifier budget. These
+  avoid the required proof and conflict with [P3/P4](../design.md) and
+  [AGENTS.md](../../AGENTS.md). No such fix was used.
+
+## Decision and rule location
+
+The [prototype analysis](../../experiments/proto/bpf-loop-contiguous-count-bound/README.md)
+and its [guard-state CSV](../../experiments/proto/bpf-loop-contiguous-count-bound/guard-ranges.csv)
+own the observed loss of correspondence. [Design P3/P4/P6](../design.md) owns
+faithful compiler proof shapes with unchanged stock checking. No count threshold,
+product lowering, BPF execution, timing or WK gain follows from this run.
+
+## Notice it early
+
+Inspect the final guard register and loop register, including their widths and
+the mask's placement, before loading variants to infer a threshold. Distinguish
+abstract states beyond the source bound from actual executed visits. Compare
+the first backedge facts with the source contract and keep rejected counters
+budget-stopped.
+
+## Related lessons
+
+[Count-mask work budgets](px2-branch-walk-count-range-budget.md),
+[changing direction and proof work](px2-changing-direction-hits-verifier-budget.md),
+[loop scalar range](loop-scalar-range.md),
+[source-width index flow](truncated-index-check-copy.md).
