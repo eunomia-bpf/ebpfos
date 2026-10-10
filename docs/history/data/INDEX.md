@@ -1647,26 +1647,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-asm-cache-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-cache-all-20261008 | [analysis](p-asm-cache-all-20261008.tar.gz.md) | [CSV](p-asm-cache-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-call-abi-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-call-abi-all-20261008 | [analysis](p-asm-call-abi-all-20261008.tar.gz.md) | [CSV](p-asm-call-abi-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-call-abi-wk-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-asm-call-abi-wk-20261008 | [analysis](p-asm-call-abi-wk-20261008.tar.gz.md) | [CSV](p-asm-call-abi-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-asm-call-constraints-kvm-20261008.tar.gz | 167,936 | 2026-10-08 | P: p-asm-call-constraints-kvm-20261008 |  |  | retained archive |
-| p-asm-caller-admission-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-asm-caller-admission-20261008 |  |  | retained archive |
-| p-asm-caller-final-20261008.tar.gz | 77,824 | 2026-10-08 | P: p-asm-caller-final-20261008 |  |  | retained archive |
-| p-asm-caller-kvm-20261008.tar.gz | 4,096 | 2026-10-08 | P: p-asm-caller-kvm-20261008 |  |  | retained archive |
-| p-asm-calls-projection-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-calls-projection-20261008 |  |  | retained archive |
-| p-asm-calls-wk-final-20261008.tar.gz | 221,184 | 2026-10-08 | P: p-asm-calls-wk-final-20261008 |  |  | retained archive |
-| p-asm-carry-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-carry-all-20261008 |  |  | retained archive |
-| p-asm-carry-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-carry-wk-20261008 |  |  | retained archive |
-| p-asm-carry-wk-names-20261008.tar.gz | 20,480 | 2026-10-08 | P: p-asm-carry-wk-names-20261008 |  |  | retained archive |
-| p-asm-induction-admission-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-asm-induction-admission-20261008 |  |  | retained archive |
-| p-asm-induction-kvm-20261008.tar.gz | 1,458,176 | 2026-10-08 | P: p-asm-induction-kvm-20261008 |  |  | retained archive |
-| p-asm-induction-preparation-build-20261008.tar.gz | 12,288 | 2026-10-08 | P: p-asm-induction-preparation-build-20261008 |  |  | retained archive |
-| p-asm-induction-stale-tools-20261008.tar.gz | 28,672 | 2026-10-08 | P: p-asm-induction-stale-tools-20261008 |  |  | retained archive |
-| p-asm-lfence-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-lfence-all-20261008 |  |  | retained archive |
-| p-asm-memory-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-memory-all-20261008 |  |  | retained archive |
-| p-asm-memory-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-memory-wk-20261008 |  |  | retained archive |
-| p-asm-next-all-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-asm-next-all-20261008 |  |  | retained archive |
-| p-asm-queries-final-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-queries-final-20261008 |  |  | retained archive |
-| p-asm-queries-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-queries-wk-20261008 |  |  | retained archive |
-| p-asm-register-merges-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-register-merges-all-20261008 |  |  | retained archive |
+| p-asm-call-constraints-kvm-20261008.tar.gz | 167,936 | 2026-10-08 | P: p-asm-call-constraints-kvm-20261008 | [analysis](p-asm-call-constraints-kvm-20261008.tar.gz.md) | [CSV](p-asm-call-constraints-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-caller-admission-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-asm-caller-admission-20261008 | [analysis](p-asm-caller-admission-20261008.tar.gz.md) | [CSV](p-asm-caller-admission-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-caller-final-20261008.tar.gz | 77,824 | 2026-10-08 | P: p-asm-caller-final-20261008 | [analysis](p-asm-caller-final-20261008.tar.gz.md) | [CSV](p-asm-caller-final-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-caller-kvm-20261008.tar.gz | 4,096 | 2026-10-08 | P: p-asm-caller-kvm-20261008 | [analysis](p-asm-caller-kvm-20261008.tar.gz.md) | [CSV](p-asm-caller-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-calls-projection-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-calls-projection-20261008 | [analysis](p-asm-calls-projection-20261008.tar.gz.md) | [CSV](p-asm-calls-projection-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-calls-wk-final-20261008.tar.gz | 221,184 | 2026-10-08 | P: p-asm-calls-wk-final-20261008 | [analysis](p-asm-calls-wk-final-20261008.tar.gz.md) | [CSV](p-asm-calls-wk-final-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-carry-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-carry-all-20261008 | [analysis](p-asm-carry-all-20261008.tar.gz.md) | [CSV](p-asm-carry-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-carry-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-carry-wk-20261008 | [analysis](p-asm-carry-wk-20261008.tar.gz.md) | [CSV](p-asm-carry-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-carry-wk-names-20261008.tar.gz | 20,480 | 2026-10-08 | P: p-asm-carry-wk-names-20261008 | [analysis](p-asm-carry-wk-names-20261008.tar.gz.md) | [CSV](p-asm-carry-wk-names-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-induction-admission-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-asm-induction-admission-20261008 | [analysis](p-asm-induction-admission-20261008.tar.gz.md) | [CSV](p-asm-induction-admission-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-induction-kvm-20261008.tar.gz | 1,458,176 | 2026-10-08 | P: p-asm-induction-kvm-20261008 | [analysis](p-asm-induction-kvm-20261008.tar.gz.md) | [CSV](p-asm-induction-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-induction-preparation-build-20261008.tar.gz | 12,288 | 2026-10-08 | P: p-asm-induction-preparation-build-20261008 | [analysis](p-asm-induction-preparation-build-20261008.tar.gz.md) | [CSV](p-asm-induction-preparation-build-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-asm-induction-stale-tools-20261008.tar.gz | 28,672 | 2026-10-08 | P: p-asm-induction-stale-tools-20261008 | [analysis](p-asm-induction-stale-tools-20261008.tar.gz.md) | [CSV](p-asm-induction-stale-tools-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-lfence-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-lfence-all-20261008 | [analysis](p-asm-lfence-all-20261008.tar.gz.md) | [CSV](p-asm-lfence-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-memory-all-20261008 | [analysis](p-asm-memory-all-20261008.tar.gz.md) | [CSV](p-asm-memory-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-memory-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-memory-wk-20261008 | [analysis](p-asm-memory-wk-20261008.tar.gz.md) | [CSV](p-asm-memory-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-next-all-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-asm-next-all-20261008 | [analysis](p-asm-next-all-20261008.tar.gz.md) | [CSV](p-asm-next-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-queries-final-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-queries-final-20261008 | [analysis](p-asm-queries-final-20261008.tar.gz.md) | [CSV](p-asm-queries-final-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-queries-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-queries-wk-20261008 | [analysis](p-asm-queries-wk-20261008.tar.gz.md) | [CSV](p-asm-queries-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-register-merges-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-register-merges-all-20261008 | [analysis](p-asm-register-merges-all-20261008.tar.gz.md) | [CSV](p-asm-register-merges-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-register-merges-wk-20261008.tar.gz | 237,568 | 2026-10-08 | P: p-asm-register-merges-wk-20261008 |  |  | retained archive |
 | p-asm-stack-final-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-stack-final-20261008 |  |  | retained archive |
 | p-asm-stack-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-stack-wk-20261008 |  |  | retained archive |
