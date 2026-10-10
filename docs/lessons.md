@@ -216,6 +216,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Redundant stack saves emitted an invalid BPF register](lessons/fixed-frame-stacksave-r11.md) — Fixed entry frames retained stacksave/restore that selected R11 moves.
 - [Compiler helpers lacked callable ELF symbols](lessons/compiler-subprogram-symbols.md) — Late lowering needed private FUNC symbols and actual lowered-ABI BTF.
 - [Generated calls lacked emitted BTF declarations](lessons/generated-call-btf-declarations.md) — Correct LLVM names and types did not supply loader-visible external-call metadata.
+- [A generated entry section lacked a recognized program type](lessons/libbpf-program-section-recognition.md) — Libbpf refused the entry before stock verification; a supported diagnostic section admitted two unexecuted adapters.
 - [Sequential scalar call packets exhausted the BPF stack](lessons/scalar-argument-packet-lifetimes.md) — Missing call-scoped lifetimes retained 33 compiler-owned packets after exact-trip unrolling.
 - [Sequential ABI temporaries accumulated past the BPF stack limit](lessons/abi-temporary-call-lifetimes.md) — Compiler-owned argument and result slots needed exact nonescaping call lifetimes.
 - [More loop coverage exceeded the BPF stack limit](lessons/iterator-scope-stack-growth.md) — Disjoint source leaves could reuse iterator storage after balanced cleanup.
