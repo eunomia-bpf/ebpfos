@@ -1,0 +1,549 @@
+member,line_in_preview,record,key,value
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[747][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[747][4],R2 type=scalar expected=fp
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[748].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[748][0],unshare_files
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[748][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[748][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[748][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[748][4],calling kernel function unshare_fd is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[749].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[749][0],unshare_sighand
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[749][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[749][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[749][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[749][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[750].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[750][0],unwind_deferred_task_exit
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[750][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[750][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[750][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[750][4],R8 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[751].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[751][0],up_read
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[751][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[751][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[751][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[751][4],"15: (db) r1 = atomic64_fetch_add((u64 *)(r7 +0), r1)"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[752].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[752][0],up_write
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[752][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[752][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[752][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[752][4],15: (7b) *(u64 *)(r7 +8) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[753].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[753][0],update_curr
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[753][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[753][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[753][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[753][4],calling kernel function update_se is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[754].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[754][0],update_curr_dl_se
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[754][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[754][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[754][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[754][4],calling kernel function __do_trace_sched_dl_throttle_tp is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[755].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[755][0],update_deadline
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[755][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[755][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[755][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[755][4],36: (7b) *(u64 *)(r2 +40) = r3
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[756].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[756][0],update_dl_rq_load_avg
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[756][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[756][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[756][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[756][4],23: (7b) *(u64 *)(r7 +2752) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[757].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[757][0],update_group_capacity
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[757][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[757][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[757][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[757][4],35: (7b) *(u64 *)(r5 +32) = r0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[758].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[758][0],update_other_load_avgs
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[758][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[758][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[758][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[758][4],calling kernel function update_rt_rq_load_avg is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[759].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[759][0],update_process_times
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[759][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[759][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[759][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[759][4],calling kernel function account_process_tick is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[760].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[760][0],update_rq_clock
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[760][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[760][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[760][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[760][4],18: (63) *(u32 *)(r7 +2528) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[761].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[761][0],update_rt_rq_load_avg
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[761][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[761][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[761][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[761][4],23: (7b) *(u64 *)(r7 +2688) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[762].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[762][0],update_se
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[762][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[762][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[762][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[762][4],21: (7b) *(u64 *)(r2 +96) = r3
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[763].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[763][0],update_vsyscall
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[763][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[763][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[763][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[763][4],R2 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[764].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[764][0],update_wall_time
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[764][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[764][2],unsupported_call_abi
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[764][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[764][4],The function _printk with variable args is unsupported.
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[765].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[765][0],uprobe_clear_state
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[765][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[765][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[765][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[765][4],"40: (db) r0 = atomic64_cmpxchg((u64 *)(r1 +0), r0, r9)"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[766].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[766][0],uprobe_copy_process
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[766][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[766][2],unsupported_call_abi
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[766][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[766][4],The function _printk with variable args is unsupported.
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[767].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[767][0],uprobe_deny_signal
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[767][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[767][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[767][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[767][4],R6 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[768].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[768][0],uprobe_end_dup_mmap
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[768][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[768][2],native_readonly_access
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[768][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[768][4],"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[769].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[769][0],uprobe_free_utask
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[769][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[769][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[769][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[769][4],13: (7b) *(u64 *)(r1 +2000) = r2
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[770].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[770][0],uprobe_munmap
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[770][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[770][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[770][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[770][4],calling kernel function vma_has_uprobes is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[771].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[771][0],uprobe_start_dup_mmap
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[771][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[771][2],native_readonly_access
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[771][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[771][4],"R1 type=rdonly_untrusted_mem expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[772].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[772][0],user_disable_single_step
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[772][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[772][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[772][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[772][4],calling kernel function set_task_blockstep is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[773].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[773][0],user_path_at
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[773][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[773][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[773][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[773][4],calling kernel function do_getname is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[774].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[774][0],vdso_fault
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[774][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[774][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[774][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[774][4],42: (7b) *(u64 *)(r3 +80) = r2
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[775].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[775][0],vfree
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[775][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[775][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[775][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[775][4],arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[776].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[776][0],vfree_atomic
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[776][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[776][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[776][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[776][4],arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[777].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[777][0],vfs_create_mount
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[777][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[777][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[777][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[777][4],calling kernel function alloc_vfsmnt is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[778].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[778][0],vfs_fstatat
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[778][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[778][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[778][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[778][4],R2 type=scalar expected=fp
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[779].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[779][0],vfs_getattr_nosec
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[779][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[779][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[779][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[779][4],33: (73) *(u8 *)(r2 +0) = r8
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[780].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[780][0],vfs_parse_fs_param_source
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[780][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[780][2],unsupported_call_abi
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[780][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[780][4],The function logfc with variable args is unsupported.
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[781].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[781][0],vfs_parse_monolithic_sep
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[781][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[781][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[781][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[781][4],arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[782].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[782][0],vfs_read
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[782][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[782][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[782][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[782][4],calling kernel function rw_verify_area is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[783].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[783][0],vfs_statx
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[783][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[783][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[783][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[783][4],calling kernel function filename_lookup is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[784].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[784][0],vfs_statx_path
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[784][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[784][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[784][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[784][4],calling kernel function vfs_getattr_nosec is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[785].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[785][0],vfs_write
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[785][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[785][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[785][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[785][4],calling kernel function rw_verify_area is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[786].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[786][0],vm_area_alloc
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[786][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[786][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[786][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[786][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[787].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[787][0],vm_area_dup
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[787][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[787][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[787][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[787][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[788].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[788][0],vm_area_free
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[788][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[788][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[788][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[788][4],calling kernel function kref_put is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[789].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[789][0],vm_brk_flags
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[789][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[789][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[789][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[789][4],R1 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[790].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[790][0],vm_normal_page
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[790][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[790][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[790][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[790][4],"invalid kptr access, R1 type=scalar expected=ptr_page or untrusted_ptr_page"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[791].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[791][0],vm_stat_account
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[791][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[791][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[791][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[791][4],8: (7b) *(u64 *)(r1 +296) = r4
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[792].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[792][0],vm_unmapped_area
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[792][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[792][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[792][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[792][4],calling kernel function unmapped_area_topdown is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[793].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[793][0],vma_complete
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[793][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[793][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[793][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[793][4],calling kernel function vma_interval_tree_insert is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[794].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[794][0],vma_expand
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[794][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[794][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[794][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[794][4],calling kernel function __vma_start_write is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[795].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[795][0],vma_interval_tree_augment_rotate
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[795][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[795][2],typed_container_offset
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[795][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[795][4],access beyond struct rb_node at off 24 size 8
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[796].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[796][0],vma_interval_tree_insert
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[796][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[796][2],typed_container_offset
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[796][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[796][4],access beyond struct rb_node at off 24 size 8
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[797].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[797][0],vma_interval_tree_insert_after
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[797][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[797][2],typed_container_offset
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[797][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[797][4],access beyond struct rb_node at off 24 size 8
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[798].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[798][0],vma_interval_tree_remove
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[798][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[798][2],bounds_or_loop
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[798][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[798][4],infinite loop detected at insn 23
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[799].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[799][0],vma_link
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[799][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[799][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[799][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[799][4],calling kernel function mas_preallocate is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[800].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[800][0],vma_link_file
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[800][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[800][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[800][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[800][4],calling kernel function down_write is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[801].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[801][0],vma_merge_new_range
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[801][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[801][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[801][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[801][4],46: (63) *(u32 *)(r7 +112) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[802].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[802][0],vma_modify
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[802][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[802][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[802][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[802][4],62: (63) *(u32 *)(r9 +112) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[803].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[803][0],vma_modify_flags
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[803][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[803][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[803][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[803][4],calling kernel function vma_modify is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[804].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[804][0],vma_prepare
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[804][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[804][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[804][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[804][4],calling kernel function uprobe_munmap is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[805].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[805][0],vma_set_page_prot
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[805][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[805][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[805][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[805][4],calling kernel function vma_wants_writenotify is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[806].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[806][0],vma_shrink
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[806][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[806][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[806][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[806][4],40: (7b) *(u64 *)(r6 +8) = r3
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[807].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[807][0],vma_wants_writenotify
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[807][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[807][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[807][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[807][4],calling kernel function vma_fs_can_writeback is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[808].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[808][0],vms_complete_munmap_vmas
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[808][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[808][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[808][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[808][4],R4 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[809].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[809][0],vms_gather_munmap_vmas
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[809][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[809][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[809][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[809][4],calling kernel function __split_vma is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[810].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[810][0],vruntime_eligible
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[810][1],1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[810][2],
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[810][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[810][4],
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[811].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[811][0],wait_consider_task
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[811][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[811][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[811][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[811][4],74: (63) *(u32 *)(r7 +80) = r1
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[812].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[812][0],wait_for_space
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[812][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[812][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[812][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[812][4],R2 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[813].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[813][0],wake_up_new_task
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[813][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[813][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[813][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[813][4],calling kernel function _raw_spin_lock_irqsave is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[814].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[814][0],wakeup_preempt
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[814][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[814][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[814][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[814][4],calling kernel function wakeup_preempt_dl is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[815].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[815][0],wakeup_preempt_idle
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[815][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[815][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[815][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[815][4],calling kernel function __resched_curr is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[816].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[816][0],woken_wake_function
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[816][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[816][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[816][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[816][4],arg#3 reference type('UNKNOWN ') size cannot be determined: -22
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[817].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[817][0],worker_enter_idle
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[817][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[817][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[817][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[817][4],23: (63) *(u32 *)(r1 +128) = r2
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[818].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[818][0],workingset_activation
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[818][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[818][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[818][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[818][4],"18: (db) r0 = atomic64_fetch_add((u64 *)(r1 +0), r0)"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[819].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[819][0],would_dump
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[819][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[819][2],native_kfunc_permission
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[819][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[819][4],calling kernel function inode_permission is not allowed
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[820].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[820][0],wq_worker_running
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[820][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[820][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[820][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[820][4],R6 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[821].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[821][0],wq_worker_sleeping
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[821][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[821][2],scalar_dereference
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[821][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[821][4],R9 invalid mem access 'scalar'
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[822].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[822][0],xattr_resolve_name
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[822][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[822][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[822][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[822][4],"invalid kptr access, R0 type=scalar expected=ptr_xattr_handler or untrusted_ptr_xattr_handler"
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[823].length,5
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[823][0],zap_other_threads
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[823][1],0
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[823][2],other_verifier_or_interleaved
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[823][3],verifier
+p-loop-frontier-20261006/control/stock-loads.tsv,0,json,small_rows[823][4],18: (63) *(u32 *)(r1 +112) = r9
+p-loop-frontier-20261006/control/build.tsv,0,json,rows,1006
+p-loop-frontier-20261006/control/build.tsv,0,json,columns.length,6
+p-loop-frontier-20261006/control/build.tsv,0,json,columns[0],id
+p-loop-frontier-20261006/control/build.tsv,0,json,columns[1],function
+p-loop-frontier-20261006/control/build.tsv,0,json,columns[2],stage
+p-loop-frontier-20261006/control/build.tsv,0,json,columns[3],reason
+p-loop-frontier-20261006/control/build.tsv,0,json,columns[4],entry
+p-loop-frontier-20261006/control/build.tsv,0,json,columns[5],object
+p-loop-frontier-20261006/control/build.tsv,0,json,malformed_rows,0
+p-loop-frontier-20261006/control/build.tsv,0,json,header_recognized,true
+p-loop-frontier-20261006/control/build.tsv,0,json,schema_known,true
+p-loop-frontier-20261006/control/build.tsv,0,json,schema_source,named header
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.stage.built,824
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.stage.codegen,103
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.stage.entry,64
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.stage.extract,11
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.stage.lower,4
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.,824
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.native_argument_count,14
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.unavailable_native_import,11
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,28
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.native_parameter_type,4
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11181.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.native_btf_function_count_0,18
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.[other values],34
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/kallsyms.c:780:3: in function s_show void (ptr, ptr, ptr): 0x5a6f0d34f830: i64 = GlobalAddress<ptr @seq_printf> 0, kernel-src/kernel/kallsyms.c:780:3 too many arguments",1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.LLVM ERROR: publish_entry_nonstruct_pointer_result,26
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158891765,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150956560,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5116026,13
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/3564.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1747534,1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455",1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'movl %fs,${0:k}' at line 2148203989",1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151111724,3
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.native_return_type,2
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158972493,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5894141,1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x59b8c90282a0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3848177,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-current-round/unified/units/units/11189.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x647e444e5810: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.LLVM ERROR: Broken module found, compilation aborted!",1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3397269,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149593639,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158957665,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151041771,1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149122508,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149605593,1
+p-loop-frontier-20261006/control/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2387014,1
+p-loop-frontier-20261006/control/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation",1
+p-loop-frontier-20261006/control/build.tsv,0,json,outcomes.length,1006
+p-loop-frontier-20261006/control/build.tsv,0,json,small_rows.length,0
+p-loop-frontier-20261006/5031-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-loop-frontier-20261006/13352-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{rsp}' at line 2151111724
+p-loop-frontier-20261006/13352-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-loop-frontier-20261006/13352-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-current-round/unified/functions/13352/12.bc -o /workspaces/repository/.build/r-current-round/unified/objects/13352.o
+p-loop-frontier-20261006/13352-codegen.log,5,field,mtriple,bpf
+p-loop-frontier-20261006/13352-codegen.log,5,field,mcpu,v3
+p-loop-frontier-20261006/13352-codegen.log,5,field,filetype,obj
+p-loop-frontier-20261006/13352-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-current-round/unified/functions/13352/12.bc'.
+p-loop-frontier-20261006/13352-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@finish_dput'
+p-loop-frontier-20261006/13393-codegen.log,1,observation,text,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+p-loop-frontier-20261006/13393-codegen.log,6,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-loop-frontier-20261006/13128-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5116026
+p-loop-frontier-20261006/13128-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-loop-frontier-20261006/13128-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-current-round/unified/functions/13128/12.bc -o /workspaces/repository/.build/r-current-round/unified/objects/13128.o
+p-loop-frontier-20261006/13128-codegen.log,5,field,mtriple,bpf
+p-loop-frontier-20261006/13128-codegen.log,5,field,mcpu,v3
+p-loop-frontier-20261006/13128-codegen.log,5,field,filetype,obj
+p-loop-frontier-20261006/13128-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-current-round/unified/functions/13128/12.bc'.
+p-loop-frontier-20261006/13128-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@vfs_readlink'
+p-loop-frontier-20261006/5041-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-loop-frontier-20261006/5885-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-loop-frontier-20261006/10538-codegen.log,1,repeated_observation,occurrences,4
+p-loop-frontier-20261006/10538-codegen.log,1,repeated_observation,last_source_line,13
+p-loop-frontier-20261006/10538-codegen.log,1,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-loop-frontier-20261006/13332-codegen.log,1,observation,text,"error: invalid operand in inline asm: 'shrl $$12,${0:k}"
+p-loop-frontier-20261006/13332-codegen.log,6,observation,text,<inline asm>:1:2: error: invalid register/token name
+p-loop-frontier-20261006/13287-codegen.log,1,observation,text,error: couldn't allocate output register for constraint '{cx}' at line 5116026
+p-loop-frontier-20261006/13287-codegen.log,2,observation,text,LLVM ERROR: Named registers not implemented for this target
+p-loop-frontier-20261006/13287-codegen.log,5,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/r-current-round/unified/functions/13287/12.bc -o /workspaces/repository/.build/r-current-round/unified/objects/13287.o
+p-loop-frontier-20261006/13287-codegen.log,5,field,mtriple,bpf
+p-loop-frontier-20261006/13287-codegen.log,5,field,mcpu,v3
+p-loop-frontier-20261006/13287-codegen.log,5,field,filetype,obj
+p-loop-frontier-20261006/13287-codegen.log,6,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/r-current-round/unified/functions/13287/12.bc'.
+p-loop-frontier-20261006/13287-codegen.log,7,observation,text,2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@__x64_sys_fcntl'

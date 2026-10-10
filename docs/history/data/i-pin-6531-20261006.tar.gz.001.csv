@@ -1,0 +1,72 @@
+member,line_in_preview,record,key,value
+i-pin-6531-20261006/canonical.json,0,json,cohort,20261006-6531fb1b5
+i-pin-6531-20261006/canonical.json,0,json,functions,canonical-executed.tsv
+i-pin-6531-20261006/canonical.json,0,json,count,1006
+i-pin-6531-20261006/canonical.json,0,json,trace_events,106793
+i-pin-6531-20261006/canonical.json,0,json,trace,/workspaces/canonical/20261006-6531fb1b5/trace.txt
+i-pin-6531-20261006/canonical.json,0,json,kernel_gitlink,6531fb1b5a5d05af874986070e246a074121fd6d
+i-pin-6531-20261006/canonical.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+i-pin-6531-20261006/canonical.json,0,json,image,/workspaces/canonical/20261006-6531fb1b5/image.bzImage
+i-pin-6531-20261006/canonical.json,0,json,image_sha256,78022a1d0a3e053fdbf2e5e2dfcb3e77e7bba8416b62164cbdc75596077ccf89
+i-pin-6531-20261006/canonical.json,0,json,ir,/workspaces/canonical/20261006-6531fb1b5/linked-ir.bc
+i-pin-6531-20261006/canonical.json,0,json,ir_sha256,cb6c45d0711b56ac9a427f4dc13308ae63eebe7e5207aa81cfb6ba582440622f
+i-pin-6531-20261006/canonical.json,0,json,vmlinux,/workspaces/canonical/20261006-6531fb1b5/vmlinux
+i-pin-6531-20261006/canonical.json,0,json,vmlinux_sha256,d3ad623072a55476b770b3d736f90aee7cb5fef81c07b9d0e8a5b4dd25543710
+i-pin-6531-20261006/canonical.json,0,json,system_map,/workspaces/canonical/20261006-6531fb1b5/System.map
+i-pin-6531-20261006/canonical.json,0,json,system_map_sha256,aff9365da6f0eb4ebe62785e11078f0deccd06f83463fab64c29c7e7350cd81c
+i-pin-6531-20261006/canonical.json,0,json,linker_map,/workspaces/canonical/20261006-6531fb1b5/linker.map
+i-pin-6531-20261006/canonical.json,0,json,linker_map_sha256,42458e2beb2eafc63f5b212c1585e0fdb9747b8870330cc7bc61557a7f2b32a1
+i-pin-6531-20261006/canonical.json,0,json,btf,/workspaces/canonical/20261006-6531fb1b5/vmlinux.btf
+i-pin-6531-20261006/canonical.json,0,json,btf_sha256,7b750e07aae0ff3562a6120db78686119e64655bd4804a142320e00ad73f1ec3
+i-pin-6531-20261006/canonical.json,0,json,config,/workspaces/canonical/20261006-6531fb1b5/kernel.config
+i-pin-6531-20261006/canonical.json,0,json,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+i-pin-6531-20261006/canonical.json,0,json,feature_bits,/workspaces/canonical/20261006-6531fb1b5/feature-bits.tsv
+i-pin-6531-20261006/canonical.json,0,json,feature_bits_sha256,4be5447822f269329e2d77aa6d0793159aa5a4e37de85cb72503be721c60fc03
+i-pin-6531-20261006/canonical.json,0,json,native_addresses,/workspaces/canonical/20261006-6531fb1b5/native-symbols.tsv
+i-pin-6531-20261006/canonical.json,0,json,native_addresses_sha256,ec3f2e8e8294a7cc5ddf74ebc7b7a51adedb4e881f3436eb149fc4503355090b
+i-pin-6531-20261006/canonical.json,0,json,koperation_ids,/workspaces/canonical/20261006-6531fb1b5/koperation-ids.tsv
+i-pin-6531-20261006/canonical.json,0,json,koperation_ids_sha256,5d5639e38f7ac6b012042967541f19fe1e9cb8b45c07ed13dfabe5c4c450cc86
+i-pin-6531-20261006/canonical.json,0,json,libbpf_static,/workspaces/canonical/20261006-6531fb1b5/libbpf-current-cc0b.a
+i-pin-6531-20261006/canonical.json,0,json,libbpf_static_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+i-pin-6531-20261006/canonical.json,0,json,compiler_rule_table,/workspaces/canonical/20261006-6531fb1b5/p-source-table.tsv
+i-pin-6531-20261006/canonical.json,0,json,compiler_rule_table_sha256,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+i-pin-6531-20261006/canonical.json,0,json,libbpf_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+i-pin-6531-20261006/commands.txt,1,observation,text,"# Host metadata/address diagnostics only; no kernel build, BPF load or KVM run."
+i-pin-6531-20261006/commands.txt,2,observation,text,flock /workspaces/.agent-state/locks/kernel-build.lock .build/m2-unified-c850/compiler/native-identity /workspaces/canonical/20261006-6531fb1b5/vmlinux /workspaces/canonical/20261006-6531fb1b5/linked-ir.bc /workspaces/canonical/20261006-6531fb1b5/native-symbols.tsv results/i-pin-6531-20261006/native-identities.tsv >results/i-pin-6531-20261006/native-identities.stdout 2>results/i-pin-6531-20261006/native-identities.log
+i-pin-6531-20261006/commands.txt,3,observation,text,cc -O2 -Wall -D__EXPORTED_HEADERS__ -I kernel/include/uapi -I kernel/tools/lib .build/i-pin-check/btf-counts.c /workspaces/canonical/20261006-6531fb1b5/libbpf-current-cc0b.a -lelf -lz -lzstd -pthread -o .build/i-pin-check/btf-counts
+i-pin-6531-20261006/commands.txt,4,observation,text,.build/i-pin-check/btf-counts /workspaces/canonical/20261006-6531fb1b5/vmlinux >results/i-pin-6531-20261006/btf-counts.txt
+i-pin-6531-20261006/m2-status-snapshot.md,8,observation,text,"Completed baseline:768 compiled/22 admitted+bound/21 exercised;4,973 compiled calls/zero fallbacks,BusyBox stdout identical,divergence-1. Gap1 is uncalled tracefs_d_revalidate;call share unmeasured. New1,006-cohort composition is unmeasured."
+i-pin-6531-20261006/m2-status-snapshot.md,10,observation,text,"6531 re-pin,current unchanged768-object/source992 control:22 admitted/1 BTF-resolution/745 verifier-load;all768 cases complete,QEMU0,no console recovery. Missing fault0;only missing extern pcpu_block_refresh_hint. Permission241/container113/scalar67/terminal instruction111/old numeric BTF ID not FUNC35."
+i-pin-6531-20261006/m2-status-snapshot.md,15,observation,text,| codegen | 145 | invalid inline-asm register/token39; call arguments37; stack22 |
+i-pin-6531-20261006/m2-status-snapshot.md,18,observation,text,| lower | 3 | invalid no_cfi record3 |
+i-pin-6531-20261006/m2-status-snapshot.md,21,observation,text,| pending substitution | 22 | stock admitted;new composition unmeasured |
+i-pin-6531-20261006/m2-status-snapshot.md,23,observation,text,"Projection selects979/992,excludes13,missing27:758 emitted/22 admitted. This is a retained-object projection,not a matching-source rebuild. First failures and excluded/missing names are retained per root."
+i-pin-6531-20261006/m2-status-snapshot.md,37,observation,text,"Cohort publication now updates the STATUS input paragraph while preserving measured execution;57 reporting tests pass. [Handoff](REPIN.md) tells R/I/S/P/U/Q/V/LK the new path. Next:full current C++/1,006 build and unified BusyBox composition. [History](../../docs/history/m2-busybox-unified-rounds.md)."
+i-pin-6531-20261006/native-identities.tsv,0,json,rows,33376
+i-pin-6531-20261006/native-identities.tsv,0,json,columns.length,2
+i-pin-6531-20261006/native-identities.tsv,0,json,columns[0],symbol
+i-pin-6531-20261006/native-identities.tsv,0,json,columns[1],native_address_hex
+i-pin-6531-20261006/native-identities.tsv,0,json,malformed_rows,0
+i-pin-6531-20261006/native-identities.tsv,0,json,header_recognized,false
+i-pin-6531-20261006/native-identities.tsv,0,json,schema_known,true
+i-pin-6531-20261006/native-identities.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)
+i-pin-6531-20261006/native-identities.tsv,0,json,outcomes.length,0
+i-pin-6531-20261006/native-identities.tsv,0,json,small_rows.length,0
+i-pin-6531-20261006/sha256.json,0,json,btf-counts,943e97a84b2722f35179cfe06c388773bcce7785abc171a8821b5ba3c188d1ed
+i-pin-6531-20261006/sha256.json,0,json,btf-counts.c,ee1601263695e4c6349b7780aee66e50cdd6c16167a8bd6e49529745874d9da2
+i-pin-6531-20261006/sha256.json,0,json,btf-counts.txt,32f21243ee078477e840ff3b5487a797c8e33eee2aa03db77e7f6e52050e089f
+i-pin-6531-20261006/sha256.json,0,json,canonical.json,018d477c2214248ad427c8ec720789e536b1b4982b226aa8c433c51b15b72da5
+i-pin-6531-20261006/sha256.json,0,json,commands.txt,952d0bf8000fbff1420d8c2570a479178f5ce953d85f5a946327ab0ae89c7fca
+i-pin-6531-20261006/sha256.json,0,json,m2-status-snapshot.md,357d7ea5ce6101774b8c2a625ede3e65ca2439916c74c06eba8df8ea6527f6b7
+i-pin-6531-20261006/sha256.json,0,json,native-identities.log,36c297b98cc720ce223d50411ed797c26217d204bb1b61f66c293b0acd63ebba
+i-pin-6531-20261006/sha256.json,0,json,native-identities.stdout,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-pin-6531-20261006/sha256.json,0,json,native-identities.tsv,ad77f7d2a72e9a00a58364e1a287d8438738694f78d72a5623464d27dc4f3f10
+i-pin-6531-20261006/sha256.json,0,json,native-identity,dca137b166f82f157b36ca361da37e9be04257ea5adc91da93fcd0623bc9fe4a
+i-pin-6531-20261006/sha256.json,0,json,native-identity.cpp,17449fcbb2ee7ffd1f31aa01a7437109ace6091c16f6fb567fbc93c6ce0d1ff4
+i-pin-6531-20261006/sha256.json,0,json,tool-identity.json,1e5a77b134d83c8d8ce847e1c8f13c0041924686ec308ee5ba94eb9cc1d4148d
+i-pin-6531-20261006/tool-identity.json,0,json,parent_commit_at_capture,b13a69e1b0f1811e0c04be388d5a2dd72baf4b61
+i-pin-6531-20261006/tool-identity.json,0,json,native_identity_source_commit,edf8f3468ccccca80a53b0d211353d7ea7dbea74
+i-pin-6531-20261006/tool-identity.json,0,json,native_identity_exit,0
+i-pin-6531-20261006/tool-identity.json,0,json,btf_counter_exit,0
+i-pin-6531-20261006/tool-identity.json,0,json,kernel_gitlink,6531fb1b5a5d05af874986070e246a074121fd6d
+i-pin-6531-20261006/tool-identity.json,0,json,execution,false

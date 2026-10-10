@@ -1,0 +1,436 @@
+member,line_in_preview,record,key,value
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47802,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	is_bound_to_driver	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47803,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	is_memory	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47804,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	iter_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47805,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	iter_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47806,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kallsyms_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47807,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kbd_rate_helper	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47808,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kbd_update_leds_helper	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47809,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kd_sound_helper	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47810,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_dir_fop_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47811,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_fop_mmap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47812,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_fop_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47813,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_fop_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47814,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_fop_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47815,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_fop_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47816,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_iop_rmdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47817,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47818,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_set_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47819,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_sop_show_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47820,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_sop_show_path	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47821,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_statfs	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47822,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kernfs_test_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47823,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kfunc_desc_cmp_by_id_off	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47824,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kfunc_desc_cmp_by_imm_off	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47825,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kmem_cache_iter_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47826,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kmsg_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47827,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kmsg_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47828,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	kmsg_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47829,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	l_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47830,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ladder_enable_device	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47831,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	loadavg_proc_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47832,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	m_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47833,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	map_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47834,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	match_any	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47835,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mem_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47836,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mem_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47837,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	meminfo_proc_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47838,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	memory_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47839,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	misc_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47840,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	misc_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47841,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mntns_install	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47842,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mountinfo_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47843,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mounts_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47844,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mounts_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47845,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mounts_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47846,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	mountstats_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47847,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ncpus_cmp_func	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47848,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	no_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47849,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ns_cmp	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47850,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ns_cmp_owner	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47851,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ns_cmp_unified	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47852,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	nsfs_init_inode	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47853,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	nsfs_show_path	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47854,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	nullfs_fs_fill_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47855,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	offset_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47856,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	page_cache_pipe_buf_confirm	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47857,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pagemap_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47858,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pagemap_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47859,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pagetypeinfo_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47860,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	panic_print_get	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47861,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	panic_print_set	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47862,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_array_get	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47863,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_array_set	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47864,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_acpica_version	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47865,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_bool	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47866,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_byte	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47867,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_charp	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47868,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_debug_layer	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47869,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_debug_level	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47870,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_do_rcu_barrier	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47871,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_event_clearing	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47872,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_hexint	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47873,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_int	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47874,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_invbool	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47875,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_lid_init_state	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47876,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_long	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47877,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_short	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47878,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_string	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47879,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_trace_method_name	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47880,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_trace_state	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47881,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_uint	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47882,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_ullong	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47883,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_ulong	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47884,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_get_ushort	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47885,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_bint	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47886,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_bool	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47887,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_bool_enable_only	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47888,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_byte	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47889,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_charp	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47890,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_copystring	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47891,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_do_rcu_barrier	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47892,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_event_clearing	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47893,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_first_fqs_jiffies	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47894,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_hexint	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47895,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_int	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47896,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_invbool	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47897,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_lid_init_state	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47898,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_long	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47899,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_next_fqs_jiffies	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47900,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_short	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47901,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_trace_method_name	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47902,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_trace_state	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47903,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_uint	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47904,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_ullong	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47905,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_ulong	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47906,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	param_set_ushort	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47907,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	parse_csi2_resource	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47908,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	path_check_mount	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47909,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pcc_send_data	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47910,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	percpu_array_map_gen_lookup	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47911,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_mmap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47912,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_perm_irq_work_exit	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47913,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47914,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	perf_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47915,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	physflat_acpi_madt_oem_check	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47916,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pid_maps_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47917,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pid_smaps_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47918,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pid_table_root_permissions	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47919,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pidfd_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47920,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pidfs_file_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47921,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pidfs_init_inode	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47922,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pipe_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47923,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pipe_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47924,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	platform_match	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47925,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	platform_uevent	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47926,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnp_bus_match	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47927,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnp_uevent	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47928,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_allocated_resource	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47929,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_count_resources	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47930,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_option_resource	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47931,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pnpacpi_type_resources	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47932,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_match_device_by_name	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47933,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_match_device_fwnode	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47934,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_read_temp	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47935,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	power_supply_uevent	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47936,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47937,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_profile_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47938,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	probes_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47939,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_dma_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47940,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fd_iterate	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47941,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fdinfo_iterate	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47942,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_fill_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47943,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_map_files_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47944,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_map_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47945,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_ns_dir_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47946,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_parse_param	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47947,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47948,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_mmap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47949,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47950,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47951,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_reg_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47952,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_root_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47953,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_seq_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47954,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_seq_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47955,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_show_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47956,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_single_open	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47957,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_single_open.15657	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47958,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_single_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47959,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47960,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47961,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47962,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_task_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47963,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_tgid_base_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47964,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_tid_base_readdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47965,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	processor_get_cur_state	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47966,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	processor_get_max_state	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47967,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	profile_class_registered	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47968,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	profile_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47969,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	prog_array_map_poke_track	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47970,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	propagate_has_child_subreaper	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47971,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pseudo_fs_fill_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47972,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psmouse_connect	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47973,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psmouse_get_maxproto	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47974,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psmouse_set_maxproto	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47975,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	psy_for_each_psy_cb	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47976,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ptmx_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47977,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_install	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47978,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47979,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_resize	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47980,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pty_unix98_install	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47981,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	r_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47982,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ramfs_fill_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47983,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ramfs_parse_param	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47984,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ramfs_show_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47985,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	random_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47986,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	rbm_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47987,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	regset_fpregs_active	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47988,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	regset_xregset_fpregs_active	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47989,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ringbuf_map_mmap_kern	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47990,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ringbuf_map_mmap_user	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47991,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	s_show	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47992,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	s_show.7593	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47993,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	s_show.8200	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47994,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	saved_cmdlines_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47995,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	saved_tgids_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47996,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	sched_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47997,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	sched_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47998,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	select_collect	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,47999,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	select_collect2	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48000,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	select_collect_umount	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48001,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_fdinfo_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48002,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48003,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_release_private	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48004,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48005,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial8250_verify_port	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48006,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial_base_match	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48007,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial_match_port	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48008,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial_pnp_probe	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48009,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serio_bus_match	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48010,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serio_uevent	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48011,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	set_anon_super_fc	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48012,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	set_permissions	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48013,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	setup_slub_max_order	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48014,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	setup_slub_min_order	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48015,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_error_remove_folio	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48016,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_file_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48017,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_fill_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48018,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_match	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48019,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_parse_monolithic	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48020,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_parse_one	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48021,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_rmdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48022,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_show_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48023,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_statfs	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48024,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	shmem_unlink	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48025,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_console_dev	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48026,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_cpuinfo	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48027,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_interrupts	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48028,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_map	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48029,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_mountinfo	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48030,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_smap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48031,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_smaps_rollup	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48032,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_softirqs	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48033,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_stat	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48034,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_traces_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48035,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_tty_driver	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48036,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_vfsmnt	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48037,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	show_vfsstat	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48038,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	simple_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48039,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	simple_read_folio	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48040,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	simple_rmdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48041,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	simple_statfs	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48042,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	simple_unlink	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48043,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	simple_xattr_obj_cmpfn	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48044,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	single_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48045,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	smaps_rollup_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48046,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	smaps_rollup_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48047,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	software_node_graph_parse_endpoint	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48048,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	splice_file_range_actor	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48049,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	stacktrace_trigger_print	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48050,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	stat_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48051,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	stat_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48052,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	static_call_site_cmp	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48053,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	stop_on_next	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48054,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	subsystem_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48055,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	subsystem_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48056,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	super_s_dev_set	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48057,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	super_s_dev_test	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48058,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	sysfs_kf_bin_mmap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48059,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	sysfs_kf_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48060,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	system_pnp_probe	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48061,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	system_tr_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48062,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	t_show	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48063,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	t_show.7630	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48064,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	t_show.7891	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48065,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	t_show.8201	compiled_subprogram
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48066,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	t_show_filters	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48067,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	t_show_triggers	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48068,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	task_file_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48069,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	task_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48070,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	task_vma_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48071,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	test_keyed_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48072,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	test_single_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48073,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	thermal_get_temp	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48074,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	timer_list_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48075,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	timerslack_ns_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48076,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	timerslack_ns_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48077,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trace_format_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48078,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trace_pid_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48079,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trace_uprobe_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48080,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_fill_super	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48081,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_parse_param	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48082,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_show_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48083,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracefs_syscall_rmdir	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48084,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	traceoff_trigger_print	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48085,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	traceon_trigger_print	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48086,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffer_meta_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48087,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_flush	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48088,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_mmap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48089,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48090,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48091,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_buffers_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48092,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_clock_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48093,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_clock_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48094,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48095,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48096,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_err_log_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48097,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_free_buffer_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48098,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_last_boot_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48099,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_mark_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48100,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_mark_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48101,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48102,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_file_tr	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48103,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_generic	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48104,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_generic_tr	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48105,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48106,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_open_pipe	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48107,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_poll_pipe	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48108,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48109,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_file_tr	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48110,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_generic_tr	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48111,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_options	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48112,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_release_pipe	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48113,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_cmdlines_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48114,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_saved_tgids_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48115,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_seq_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48116,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_single_release_tr	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48117,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48118,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48119,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48120,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48121,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48122,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48123,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tramp_mremap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48124,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trigger_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48125,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_ldiscs_seq_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48126,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48127,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48128,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48129,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_icount	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48130,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_get_info_user	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48131,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_install	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48132,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48133,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_port_activate	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48134,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_proc_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48135,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uart_set_info_user	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48136,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	umount_check	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48137,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	univ8250_console_setup	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48138,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	uptime_proc_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48139,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_open	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48140,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_poll	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48141,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vcs_release	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48142,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vdso_mremap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48143,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	version_proc_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48144,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmalloc_info_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48145,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vmstat_show	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48146,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_console_setup	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48147,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	vt_resize	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48148,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_get	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48149,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	wq_affn_dfl_set	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48150,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	xol_mremap	native_import
+m2-unified-e8e-5d580-20261006/1364-6.log.gz,48151,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	zoneinfo_show	native_import
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.arguments.length,2
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.arguments[0],ptr
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.arguments[1],ptr
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.btf_func,57540
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.btf_proto,22732
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.result,void
+m2-unified-e8e-5d580-20261006/12405-entry.json,0,json,unlink_file_vma_batch_add.source_calling_convention,0
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.arguments.length,0
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.btf_func,53970
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.btf_proto,823
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.result,void
+m2-unified-e8e-5d580-20261006/1366-entry.json,0,json,switch_fpu_return.source_calling_convention,0
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.arguments.length,1
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.arguments[0],ptr
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.btf_func,51416
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.btf_proto,13804
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.result,void
+m2-unified-e8e-5d580-20261006/4499-entry.json,0,json,remove_entity_load_avg.source_calling_convention,8
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.argument_words,1
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.attach_btf_id,36043
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.entry,ebpfos_program
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.entry_mode,typed-export
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.expected_attach_type,24
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.program_type,26
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.role,36043
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.source,complete_walk
+m2-unified-e8e-5d580-20261006/13135-program-entry.json,0,json,complete_walk.typed_entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.arguments.length,3
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.arguments[0],ptr
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.arguments[1],ptr
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.arguments[2],i64
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.btf_func,57412
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.btf_proto,17240
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.result,i64
+m2-unified-e8e-5d580-20261006/18150-entry.json,0,json,uart_write.source_calling_convention,0
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.argument_words,2
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.attach_btf_id,37442
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.entry,ebpfos_program
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.entry_mode,typed-native-context
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.expected_attach_type,24
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.program_type,26
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.role,37442
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.source,dentry_needs_remove_privs
+m2-unified-e8e-5d580-20261006/13467-program-entry.json,0,json,dentry_needs_remove_privs.typed_entry,
+m2-unified-e8e-5d580-20261006/13449-codegen.log,1,observation,text,error: kernel-src/fs/inode.c:2392:9: in function ebpfos_program i32 (ptr): only small returns supported
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.arguments.length,1
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.arguments[0],ptr
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.btf_func,46332
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.btf_proto,20065
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.result,i32
+m2-unified-e8e-5d580-20261006/13664-entry.json,0,json,mnt_get_write_access.source_calling_convention,0
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.arguments.length,3
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.arguments[0],i64
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.arguments[1],i64
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.arguments[2],i1
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.btf_func,58334
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.btf_proto,22959
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.result,i32
+m2-unified-e8e-5d580-20261006/12106-entry.json,0,json,vm_brk_flags.source_calling_convention,0
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments.length,7
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[0],ptr
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[1],ptr
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[2],ptr
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[3],ptr
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[4],i64
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[5],i32
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.arguments[6],ptr
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.btf_func,38447
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.btf_proto,17928
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.entry,ebpfos_function_entry
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.entry_calling_convention,0
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.result,i64
+m2-unified-e8e-5d580-20261006/14166-entry.json,0,json,do_splice_direct_actor.source_calling_convention,8

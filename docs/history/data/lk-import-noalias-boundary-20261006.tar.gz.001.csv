@@ -1,0 +1,1515 @@
+member,line_in_preview,record,key,value
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,.length,2
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].variant,global
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].btf_linkages.first,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].btf_linkages.middle,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].btf_linkages.root,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].btf_linkages.imported,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].planned_programs,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].planned_global,4
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].planned_static,0
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].planned_source_copies,4
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].duplication,1.0
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[0].scope_pairs,0
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].variant,middle-static
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].btf_linkages.first,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].btf_linkages.middle,0
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].btf_linkages.root,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].btf_linkages.imported,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].planned_programs,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].planned_global,3
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].planned_static,1
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].planned_source_copies,4
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].duplication,1.0
+lk-import-noalias-boundary-20261006/actual-object-policies.json,0,json,[1].scope_pairs,0
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,rows,2
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows.length,2
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[0][1],picked
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[1][0],second
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[1][1],picked
+lk-import-noalias-boundary-20261006/caller-context/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.first.length,1
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.first[0].btf_id,7
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.picked.length,1
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.picked[0].btf_id,4
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.picked[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.picked[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.second.length,1
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.second[0].btf_id,9
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.second[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/global-btf.json,0,json,functions.second[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns.length,5
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns[0],function
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns[1],entry_programs
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns[2],entry_users
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns[3],policy
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,columns[4],reachability
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[0].length,5
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[0][1],1
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[0][2],first
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[0][3],global
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[0][4],direct
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[1].length,5
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[1][0],picked
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[1][1],2
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[1][2],"first,second"
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[1][3],global
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[1][4],direct
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[2].length,5
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[2][0],second
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[2][1],1
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[2][2],second
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[2][3],global
+lk-import-noalias-boundary-20261006/caller-context/global-layout.tsv,0,json,small_rows[2][4],direct
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows[1][0],second
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-boundary-20261006/caller-context/inventory.tsv,0,json,small_rows[2][0],picked
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.first.length,1
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.first[0].btf_id,7
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.picked.length,1
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.picked[0].btf_id,4
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.picked[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.picked[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]""]]"
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.second.length,1
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.second[0].btf_id,9
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.second[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/static-btf.json,0,json,functions.second[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,source_functions,3
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,entry_programs,2
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,planned_copies,4
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,duplication,1.3333333333333333
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,executable_sections_unchanged,true
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,source_cache_unchanged,true
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,global_policy.global_members,3
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,global_policy.static_members,0
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,static_policy.global_members,2
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,static_policy.static_members,1
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,programs_loaded,0
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,admitted_functions,0
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-boundary-20261006/caller-context/summary.json,0,json,composed_count,0
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,rows,2
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,small_rows.length,2
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,small_rows[0][0],first 5
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-boundary-20261006/caller-context/test-returns.tsv,0,json,small_rows[1][0],second 11
+lk-import-noalias-boundary-20261006/caller-context.log,1,observation,text,LK_CALLER_CONTEXT_HOST_PASS unchanged executable sections/BTF prototypes; entries protected; static policy requires stock reload
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings.length,2
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[0].exporter,z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[1].exporter,a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[1].importer,z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,bindings[1].symbol,root
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,components.length,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,dependency_order.length,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,dependency_order[0].components.length,2
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,dependency_order[0].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,dependency_order[0].components[1],z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,image_binding_check.accepted,2
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,image_binding_check.refused,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components.length,2
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-fr4n2cas/root-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-fr4n2cas/root-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-fr4n2cas/foo-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols[0],root
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_imports,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-fr4n2cas/foo-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-fr4n2cas/foo.o
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order.length,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].components.length,2
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].components[1],z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,true
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,native_candidates.length,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,refused_bindings.length,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,replacement_importers.a-caller.length,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,replacement_importers.a-caller[0],z-callee
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,scope,static diagnostic
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.ambiguous,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.cohort,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.per_function_admitted,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.per_function_compiled,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.selected_component_candidates,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.unassigned,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,summary.uniquely_assigned,0
+lk-import-noalias-boundary-20261006/collection/actual-cycle-plan.json,0,json,unassigned_members.length,0
+lk-import-noalias-boundary-20261006/collection/commands.log,1,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/collection/commands.log,1,repeated_observation,last_source_line,77
+lk-import-noalias-boundary-20261006/collection/commands.log,2,repeated_observation,occurrences,36
+lk-import-noalias-boundary-20261006/collection/commands.log,2,repeated_observation,last_source_line,92
+lk-import-noalias-boundary-20261006/collection/commands.log,3,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/collection/commands.log,3,repeated_observation,last_source_line,79
+lk-import-noalias-boundary-20261006/collection/commands.log,5,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/collection/commands.log,5,repeated_observation,last_source_line,81
+lk-import-noalias-boundary-20261006/collection/commands.log,8,repeated_observation,occurrences,4
+lk-import-noalias-boundary-20261006/collection/commands.log,8,repeated_observation,last_source_line,84
+lk-import-noalias-boundary-20261006/collection/commands.log,10,repeated_observation,occurrences,8
+lk-import-noalias-boundary-20261006/collection/commands.log,10,repeated_observation,last_source_line,91
+lk-import-noalias-boundary-20261006/collection/commands.log,12,repeated_observation,occurrences,17
+lk-import-noalias-boundary-20261006/collection/commands.log,12,repeated_observation,last_source_line,93
+lk-import-noalias-boundary-20261006/collection/commands.log,13,repeated_observation,occurrences,12
+lk-import-noalias-boundary-20261006/collection/commands.log,13,repeated_observation,last_source_line,89
+lk-import-noalias-boundary-20261006/collection/commands.log,53,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/collection/commands.log,53,repeated_observation,last_source_line,56
+lk-import-noalias-boundary-20261006/collection/commands.log,55,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/collection/commands.log,55,repeated_observation,last_source_line,58
+lk-import-noalias-boundary-20261006/collection/commands.log,1,observation,text,COMMAND clang -g -O1 -c /tmp/lk-collection-fr4n2cas/image.c -o /tmp/lk-collection-fr4n2cas/image.o
+lk-import-noalias-boundary-20261006/collection/commands.log,3,observation,text,COMMAND pahole -J /tmp/lk-collection-fr4n2cas/image.o
+lk-import-noalias-boundary-20261006/collection/commands.log,5,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /tmp/lk-collection-fr4n2cas/image.o --out /tmp/lk-collection-fr4n2cas/types.json
+lk-import-noalias-boundary-20261006/collection/commands.log,6,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 3
+lk-import-noalias-boundary-20261006/collection/commands.log,8,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-collection-fr4n2cas/foo.c -o /tmp/lk-collection-fr4n2cas/foo.o
+lk-import-noalias-boundary-20261006/collection/commands.log,10,observation,text,COMMAND clang -target bpf -g -O1 -c /tmp/lk-collection-fr4n2cas/root.c -o /tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/commands.log,12,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-collection-fr4n2cas/manifest.json --linked-components /tmp/lk-collection-fr4n2cas/components.tsv --image-btf /tmp/lk-collection-fr4n2cas/image.o --plan-out /tmp/lk-collection-fr4n2cas/plan.json
+lk-import-noalias-boundary-20261006/collection/commands.log,13,observation,text,"{""ambiguous"":0,""cohort"":0,""per_function_admitted"":0,""per_function_compiled"":0,""selected_component_candidates"":0,""unassigned"":0,""uniquely_assigned"":0}"
+lk-import-noalias-boundary-20261006/collection/commands.log,39,observation,text,actual linked import BTF function type mismatch: foo
+lk-import-noalias-boundary-20261006/collection/commands.log,47,observation,text,linked collection missing component dependency: a-caller -> z-callee
+lk-import-noalias-boundary-20261006/collection/commands.log,50,observation,text,unknown or duplicate linked component: a-caller
+lk-import-noalias-boundary-20261006/collection/commands.log,53,observation,text,actual linked import refused: foo: loading image BTF function type mismatch or unavailable
+lk-import-noalias-boundary-20261006/collection/commands.log,55,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-collection-fr4n2cas/manifest.json --component a-caller --linked-object /tmp/lk-collection-fr4n2cas/root.o --entry-pairs /tmp/lk-collection-fr4n2cas/root-pairs.tsv --image-btf /tmp/lk-collection-fr4n2cas/image.o --plan-out /tmp/lk-collection-fr4n2cas/plan.json
+lk-import-noalias-boundary-20261006/collection/commands.log,62,observation,text,linked export lacks global function BTF: missing
+lk-import-noalias-boundary-20261006/collection/commands.log,82,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 2
+lk-import-noalias-boundary-20261006/collection/commands.log,94,observation,text,actual linked import interface type version mismatch: foo
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components.length,2
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].member_functions.length,2
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].member_functions[0],root
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].member_functions[1],foo
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].exports[0].symbol,root
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].exports[0].btf[0].btf_id,4
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].imports[0].btf[0].btf_id,3
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].member_functions[0],foo
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].exports[0].btf[0].btf_id,3
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,bindings.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,bindings[0].exporter,z-callee
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,bindings[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,components.length,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order.length,2
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,image_binding_check.accepted,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,image_binding_check.refused,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-fr4n2cas/root-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.component_imports,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-fr4n2cas/root-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.dependency_order.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.dependency_order[0].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,native_candidates.length,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,refused_bindings.length,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,replacement_importers.a-caller.length,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,scope,static diagnostic
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.ambiguous,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.cohort,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.per_function_admitted,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.per_function_compiled,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.selected_component_candidates,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.unassigned,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,summary.uniquely_assigned,0
+lk-import-noalias-boundary-20261006/collection/local-member-plan.json,0,json,unassigned_members.length,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings.length,2
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[0].exporter,z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[1].exporter,a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[1].importer,z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,bindings[1].symbol,root
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,components.length,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,dependency_order.length,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,dependency_order[0].components.length,2
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,dependency_order[0].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,dependency_order[0].components[1],z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,dependency_order[0].stubs_first,true
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,image_binding_check.accepted,2
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,image_binding_check.refused,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components.length,2
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-fr4n2cas/root-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-fr4n2cas/root-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-fr4n2cas/foo-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-fr4n2cas/foo-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-fr4n2cas/foo.o
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order.length,2
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,native_candidates.length,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,refused_bindings.length,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,replacement_importers.a-caller.length,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,replacement_importers.a-caller[0],z-callee
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,scope,static diagnostic
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.ambiguous,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.cohort,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.per_function_admitted,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.per_function_compiled,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.selected_component_candidates,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.unassigned,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,summary.uniquely_assigned,0
+lk-import-noalias-boundary-20261006/collection/manifest-cycle-plan.json,0,json,unassigned_members.length,0
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components.length,2
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].member_functions.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].member_functions[0],root
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].exports[0].symbol,root
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,4
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,3
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].member_functions[0],foo
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,3
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,bindings.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,bindings[0].exporter,z-callee
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,bindings[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,components.length,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order.length,2
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,image_binding_check.accepted,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,image_binding_check.refused,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components.length,2
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-fr4n2cas/root-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-fr4n2cas/root-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-fr4n2cas/foo-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-fr4n2cas/foo-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-fr4n2cas/foo.o
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order.length,2
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,native_candidates.length,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,refused_bindings.length,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,replacement_importers.a-caller.length,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,replacement_importers.z-callee.length,1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,scope,static diagnostic
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.ambiguous,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.cohort,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.per_function_admitted,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.per_function_compiled,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.selected_component_candidates,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.unassigned,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,summary.uniquely_assigned,0
+lk-import-noalias-boundary-20261006/collection/plan.json,0,json,unassigned_members.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components.length,3
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].member_functions.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].member_functions[0],root
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].exports[0].symbol,root
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].exports[0].btf[0].btf_id,4
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports.length,2
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[0].btf[0].btf_id,3
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[1].symbol,unused
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[1].btf.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[1].btf[0].btf_id,5
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[1].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[0].imports[1].btf[0].prototype,wrong
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].member_functions[0],foo
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].exports[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].exports[0].btf[0].btf_id,3
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].id,unused-component
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].member_functions.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].member_functions[0],unused
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].exports.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].exports[0].symbol,unused
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].exports[0].btf[0].btf_id,5
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].exports[0].btf[0].prototype,wrong
+lk-import-noalias-boundary-20261006/collection/refused-subset-manifest.json,0,json,components[2].imports.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,bindings.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,bindings[0].exporter,z-callee
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,bindings[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,components.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order.length,3
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[2].components.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[2].components[0],unused-component
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,image_binding_check.accepted,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,image_binding_check.refused,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components.length,2
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-fr4n2cas/root-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-fr4n2cas/root-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-fr4n2cas/foo-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-fr4n2cas/foo-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-fr4n2cas/foo.o
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order.length,2
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,native_candidates.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,refused_bindings.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,refused_bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,refused_bindings[0].reason,loading image BTF function type mismatch or unavailable
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,refused_bindings[0].symbol,unused
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,replacement_importers.a-caller.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,replacement_importers.unused-component.length,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,scope,static diagnostic
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.ambiguous,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.cohort,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.per_function_admitted,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.per_function_compiled,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.selected_component_candidates,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.unassigned,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,summary.uniquely_assigned,0
+lk-import-noalias-boundary-20261006/collection/refused-subset-plan.json,0,json,unassigned_members.length,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings.length,2
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[0].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[0].exporter,z-callee
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[0].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[0].symbol,foo
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[1].btf_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[1].exporter,unused-component
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[1].importer,a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,bindings[1].symbol,unused
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,components.length,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order.length,3
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[0].components[0],unused-component
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[1].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[2].components.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[2].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,dependency_order[2].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,image_binding_check.accepted,2
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,image_binding_check.refused,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components.length,2
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].entry_pairs,/tmp/lk-collection-fr4n2cas/root-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component,a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component_import_symbols[0],foo
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.component_imports,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].id,a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].inventory,/tmp/lk-collection-fr4n2cas/root-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[0].object,/tmp/lk-collection-fr4n2cas/root.o
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].entry_pairs,/tmp/lk-collection-fr4n2cas/foo-pairs.tsv
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.component,z-callee
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.component_import_symbols.length,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.component_imports,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.exports,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.native_context_exports,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.pointer_context_exports,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].export_check.scope,"actual compiled exports and represented component imports, manifest and loading image; not verifier admission or execution"
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].id,z-callee
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].inventory,/tmp/lk-collection-fr4n2cas/foo-inventory.tsv
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.components[1].object,/tmp/lk-collection-fr4n2cas/foo.o
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order.length,2
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order[0].components.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order[0].components[0],z-callee
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order[0].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order[1].components.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order[1].components[0],a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.dependency_order[1].stubs_first,false
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.replacement,rebind exporter handle; importer programs remain loaded
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,linked_collection.scope,"checked object collection and dependency/SCC schedule; admission, stub binding, publication and execution remain unmeasured"
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,native_candidates.length,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,refused_bindings.length,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,replacement_importers.a-caller.length,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,replacement_importers.unused-component.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,replacement_importers.unused-component[0],a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,replacement_importers.z-callee.length,1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,replacement_importers.z-callee[0],a-caller
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,schema,ebpfos-component-link-plan-1
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,scope,static diagnostic
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.ambiguous,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.cohort,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.per_function_admitted,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.per_function_compiled,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.selected_component_candidates,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.unassigned,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,summary.uniquely_assigned,0
+lk-import-noalias-boundary-20261006/collection/subset-plan.json,0,json,unassigned_members.length,0
+lk-import-noalias-boundary-20261006/collection.log,1,observation,text,"LK_COLLECTION_HOST_PASS actual extern import BTF, absent refused imports and local members omitted, stale caller width/layout refused, represented-import dependency order, actual SCC stub-first schedule, missing dependency and contract refusals; no runtime binding/execution"
+lk-import-noalias-boundary-20261006/compiler-artifacts.json,0,json,.build/lk-component-linker/link,d0b62d637e0200d70a3d439f9e3c5230201575cd40949e84ddb4d90fd55e2bd5
+lk-import-noalias-boundary-20261006/compiler-artifacts.json,0,json,.build/lk-component-linker/link-before-noalias,97114bb7b44b99b0149fd9d3a51c68a50a1f92735b43857712952fc47506ffbd
+lk-import-noalias-boundary-20261006/compiler-artifacts.json,0,json,.build/lk-component-linker/subprograms.so,8e85c6940a798ad96799a465b067fcec4f7540b5e91fff75e5214ebd0f12545d
+lk-import-noalias-boundary-20261006/compiler-artifacts.json,0,json,.build/lk-component-linker/split,241e7f96e53cc1f9911730f938d018408d36360f57510c06658cbadd087bcdaf
+lk-import-noalias-boundary-20261006/compiler-artifacts.json,0,json,.build/m3-cpp-port/btf-versions,218c78726110840d665dc26295bb6522dbfcf695cfec0e0f28f267a9317e7384
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.first.length,1
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.middle[0].btf_id,6
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.root.length,1
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.first.length,1
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.first[0].btf_id,6
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.middle[0].btf_id,4
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.root.length,1
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/current-only/commands.log,2,repeated_observation,occurrences,27
+lk-import-noalias-boundary-20261006/current-only/commands.log,2,repeated_observation,last_source_line,99
+lk-import-noalias-boundary-20261006/current-only/commands.log,3,repeated_observation,occurrences,26
+lk-import-noalias-boundary-20261006/current-only/commands.log,3,repeated_observation,last_source_line,100
+lk-import-noalias-boundary-20261006/current-only/commands.log,14,repeated_observation,occurrences,3
+lk-import-noalias-boundary-20261006/current-only/commands.log,14,repeated_observation,last_source_line,87
+lk-import-noalias-boundary-20261006/current-only/commands.log,18,repeated_observation,occurrences,3
+lk-import-noalias-boundary-20261006/current-only/commands.log,18,repeated_observation,last_source_line,52
+lk-import-noalias-boundary-20261006/current-only/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/raw.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,3,observation,text,EXIT 0
+lk-import-noalias-boundary-20261006/current-only/commands.log,4,observation,text,"COMMAND opt -passes=function(mem2reg),verify /workspaces/repository/.build/lk-component-linker/noalias/raw.bc -o /workspaces/repository/.build/lk-component-linker/noalias/source.bc"
+lk-import-noalias-boundary-20261006/current-only/commands.log,4,field,passes,"function(mem2reg),verify"
+lk-import-noalias-boundary-20261006/current-only/commands.log,7,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-boundary-20261006/current-only/commands.log,10,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-boundary-20261006/current-only/commands.log,13,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/noalias/image.o --out /workspaces/repository/.build/lk-component-linker/noalias/types.json
+lk-import-noalias-boundary-20261006/current-only/commands.log,14,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 4
+lk-import-noalias-boundary-20261006/current-only/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-source-calls.tsv
+lk-import-noalias-boundary-20261006/current-only/commands.log,18,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-import-noalias-boundary-20261006/current-only/commands.log,18,field,instances,0
+lk-import-noalias-boundary-20261006/current-only/commands.log,18,field,analysis,explicit-kfunc-placement-only
+lk-import-noalias-boundary-20261006/current-only/commands.log,21,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc"
+lk-import-noalias-boundary-20261006/current-only/commands.log,21,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/current-only/commands.log,24,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-source.so
+lk-import-noalias-boundary-20261006/current-only/commands.log,27,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/split --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/cut --count 4 --cut-native-callees --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt
+lk-import-noalias-boundary-20261006/current-only/commands.log,28,observation,text,READY	0	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/0.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,29,observation,text,READY	1	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/1.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,30,observation,text,READY	2	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/2.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,31,observation,text,READY	3	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/3.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,32,observation,text,functions=4 requested=4
+lk-import-noalias-boundary-20261006/current-only/commands.log,32,field,functions,4
+lk-import-noalias-boundary-20261006/current-only/commands.log,32,field,requested,4
+lk-import-noalias-boundary-20261006/current-only/commands.log,33,observation,text,parse_seconds=7.931970e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,33,field,parse_seconds,7.931970e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,34,observation,text,unit 0 seconds=5.136110e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,34,field,seconds,5.136110e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,35,observation,text,inventory 0/4
+lk-import-noalias-boundary-20261006/current-only/commands.log,36,observation,text,unit 1 seconds=3.104570e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,36,field,seconds,3.104570e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,37,observation,text,unit 2 seconds=3.016360e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,37,field,seconds,3.016360e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,38,observation,text,unit 3 seconds=2.750960e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,38,field,seconds,2.750960e-04
+lk-import-noalias-boundary-20261006/current-only/commands.log,41,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/noalias/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt --out /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-cut-calls.tsv
+lk-import-noalias-boundary-20261006/current-only/commands.log,45,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc"
+lk-import-noalias-boundary-20261006/current-only/commands.log,45,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/current-only/commands.log,48,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut.so
+lk-import-noalias-boundary-20261006/current-only/commands.log,51,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/native.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/native-calls.tsv
+lk-import-noalias-boundary-20261006/current-only/commands.log,55,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/native.bc -o /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc"
+lk-import-noalias-boundary-20261006/current-only/commands.log,55,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/current-only/commands.log,58,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/native.c -o /workspaces/repository/.build/lk-component-linker/noalias/native-only.so
+lk-import-noalias-boundary-20261006/current-only/commands.log,61,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,64,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,67,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc"
+lk-import-noalias-boundary-20261006/current-only/commands.log,67,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-boundary-20261006/current-only/commands.log,67,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-boundary-20261006/current-only/commands.log,70,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-source.o
+lk-import-noalias-boundary-20261006/current-only/commands.log,70,field,mtriple,bpf
+lk-import-noalias-boundary-20261006/current-only/commands.log,70,field,mcpu,v3
+lk-import-noalias-boundary-20261006/current-only/commands.log,70,field,filetype,obj
+lk-import-noalias-boundary-20261006/current-only/commands.log,73,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-source.o --out /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-source-btf.json
+lk-import-noalias-boundary-20261006/current-only/commands.log,77,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,80,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc"
+lk-import-noalias-boundary-20261006/current-only/commands.log,80,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-boundary-20261006/current-only/commands.log,80,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-boundary-20261006/current-only/commands.log,83,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-cut.o
+lk-import-noalias-boundary-20261006/current-only/commands.log,83,field,mtriple,bpf
+lk-import-noalias-boundary-20261006/current-only/commands.log,83,field,mcpu,v3
+lk-import-noalias-boundary-20261006/current-only/commands.log,83,field,filetype,obj
+lk-import-noalias-boundary-20261006/current-only/commands.log,86,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-cut.o --out /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/after-cut-btf.json
+lk-import-noalias-boundary-20261006/current-only/commands.log,90,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/noalias/refused.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,91,observation,text,"caller-context retry requires a global member, not an entry or import: imported"
+lk-import-noalias-boundary-20261006/current-only/commands.log,93,observation,text,EXIT 1
+lk-import-noalias-boundary-20261006/current-only/commands.log,94,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry middle --out /workspaces/repository/.build/lk-component-linker/noalias/middle-static.bc
+lk-import-noalias-boundary-20261006/current-only/commands.log,95,observation,text,"{""admission"":""not_run"",""caller_context_retry"":""middle"",""policy"":""static"",""scope"":""one existing member's LLVM and BTF linkage; unchanged bodies and boundaries""}"
+lk-import-noalias-boundary-20261006/current-only/commands.log,98,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/middle-static.bc -o /workspaces/repository/results/lk-import-noalias-boundary-20261006/current-only/middle-static.o
+lk-import-noalias-boundary-20261006/current-only/commands.log,98,field,mtriple,bpf
+lk-import-noalias-boundary-20261006/current-only/commands.log,98,field,mcpu,v3
+lk-import-noalias-boundary-20261006/current-only/commands.log,98,field,filetype,obj
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,.length,3
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].variant,after-source
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values[0],-101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values[1],-1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values[2],0
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values[3],1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values[4],7
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].values[5],101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual[0],-90
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual[1],10
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual[2],11
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual[3],12
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual[4],18
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].actual[5],112
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].calls,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[0].host_only,true
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].variant,after-cut
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values[0],-101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values[1],-1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values[2],0
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values[3],1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values[4],7
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].values[5],101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual[0],-90
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual[1],10
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual[2],11
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual[3],12
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual[4],18
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].actual[5],112
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].calls,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[1].host_only,true
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].variant,native-only
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values[0],-101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values[1],-1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values[2],0
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values[3],1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values[4],7
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].values[5],101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual[0],-101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual[1],-1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual[2],0
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual[3],1
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual[4],7
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].actual[5],101
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].calls,6
+lk-import-noalias-boundary-20261006/current-only/host-differentials.json,0,json,[2].host_only,true
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,rows,4
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows.length,4
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[3].length,1
+lk-import-noalias-boundary-20261006/current-only/inventory.tsv,0,json,small_rows[3][0],imported
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components.length,2
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,14
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,11
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].id,callee
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].member_functions[0],imported
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].exports[0].symbol,imported
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,11
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/current-only/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,counts.kind.import_boundary,1
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/current-only/native-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,host_comparisons,18
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,source_and_caches_unchanged,true
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,btf_prototypes_unchanged,true
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,import_boundary_protected,true
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,programs_loaded,0
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,admitted_functions,0
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,composed_count,0
+lk-import-noalias-boundary-20261006/current-only/summary.json,0,json,execution,not_run
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,rows,1
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,small_rows.length,1
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-boundary-20261006/current-only/test-returns.tsv,0,json,small_rows[0][0],root 18
+lk-import-noalias-boundary-20261006/current-only.log,1,observation,text,LK_IMPORT_NOALIAS_HOST_PASS 18 native/cut replacement and native-only comparisons; BTF/cache unchanged; import boundary protected; KVM unmeasured
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.first.length,1
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.middle[0].btf_id,6
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.root.length,1
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.first.length,1
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.first[0].btf_id,6
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.middle[0].btf_id,4
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.root.length,1
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/host/after-source-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/host/after-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/host/before-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/commands.log,2,repeated_observation,occurrences,34
+lk-import-noalias-boundary-20261006/host/commands.log,2,repeated_observation,last_source_line,123
+lk-import-noalias-boundary-20261006/host/commands.log,3,repeated_observation,occurrences,33
+lk-import-noalias-boundary-20261006/host/commands.log,3,repeated_observation,last_source_line,124
+lk-import-noalias-boundary-20261006/host/commands.log,14,repeated_observation,occurrences,3
+lk-import-noalias-boundary-20261006/host/commands.log,14,repeated_observation,last_source_line,107
+lk-import-noalias-boundary-20261006/host/commands.log,18,repeated_observation,occurrences,5
+lk-import-noalias-boundary-20261006/host/commands.log,18,repeated_observation,last_source_line,72
+lk-import-noalias-boundary-20261006/host/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/raw.bc
+lk-import-noalias-boundary-20261006/host/commands.log,3,observation,text,EXIT 0
+lk-import-noalias-boundary-20261006/host/commands.log,4,observation,text,"COMMAND opt -passes=function(mem2reg),verify /workspaces/repository/.build/lk-component-linker/noalias/raw.bc -o /workspaces/repository/.build/lk-component-linker/noalias/source.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,4,field,passes,"function(mem2reg),verify"
+lk-import-noalias-boundary-20261006/host/commands.log,7,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-boundary-20261006/host/commands.log,10,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-boundary-20261006/host/commands.log,13,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/noalias/image.o --out /workspaces/repository/.build/lk-component-linker/noalias/types.json
+lk-import-noalias-boundary-20261006/host/commands.log,14,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 4
+lk-import-noalias-boundary-20261006/host/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before-noalias --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/before-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/before-source-calls.tsv
+lk-import-noalias-boundary-20261006/host/commands.log,18,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-import-noalias-boundary-20261006/host/commands.log,18,field,instances,0
+lk-import-noalias-boundary-20261006/host/commands.log,18,field,analysis,explicit-kfunc-placement-only
+lk-import-noalias-boundary-20261006/host/commands.log,21,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/before-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/before-source-optimized.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,21,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,24,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/before-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/before-source.so
+lk-import-noalias-boundary-20261006/host/commands.log,27,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-source-calls.tsv
+lk-import-noalias-boundary-20261006/host/commands.log,31,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,31,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,34,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-source.so
+lk-import-noalias-boundary-20261006/host/commands.log,37,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/split --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/cut --count 4 --cut-native-callees --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt
+lk-import-noalias-boundary-20261006/host/commands.log,38,observation,text,READY	0	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/0.bc
+lk-import-noalias-boundary-20261006/host/commands.log,39,observation,text,READY	1	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/1.bc
+lk-import-noalias-boundary-20261006/host/commands.log,40,observation,text,READY	2	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/2.bc
+lk-import-noalias-boundary-20261006/host/commands.log,41,observation,text,READY	3	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/3.bc
+lk-import-noalias-boundary-20261006/host/commands.log,42,observation,text,functions=4 requested=4
+lk-import-noalias-boundary-20261006/host/commands.log,42,field,functions,4
+lk-import-noalias-boundary-20261006/host/commands.log,42,field,requested,4
+lk-import-noalias-boundary-20261006/host/commands.log,43,observation,text,parse_seconds=8.183770e-04
+lk-import-noalias-boundary-20261006/host/commands.log,43,field,parse_seconds,8.183770e-04
+lk-import-noalias-boundary-20261006/host/commands.log,44,observation,text,unit 0 seconds=1.521542e-03
+lk-import-noalias-boundary-20261006/host/commands.log,44,field,seconds,1.521542e-03
+lk-import-noalias-boundary-20261006/host/commands.log,45,observation,text,inventory 0/4
+lk-import-noalias-boundary-20261006/host/commands.log,46,observation,text,unit 1 seconds=3.105170e-04
+lk-import-noalias-boundary-20261006/host/commands.log,46,field,seconds,3.105170e-04
+lk-import-noalias-boundary-20261006/host/commands.log,47,observation,text,unit 2 seconds=2.893170e-04
+lk-import-noalias-boundary-20261006/host/commands.log,47,field,seconds,2.893170e-04
+lk-import-noalias-boundary-20261006/host/commands.log,48,observation,text,unit 3 seconds=2.640460e-04
+lk-import-noalias-boundary-20261006/host/commands.log,48,field,seconds,2.640460e-04
+lk-import-noalias-boundary-20261006/host/commands.log,51,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before-noalias --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/noalias/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt --out /workspaces/repository/.build/lk-component-linker/noalias/before-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/before-cut-calls.tsv
+lk-import-noalias-boundary-20261006/host/commands.log,55,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/before-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/before-cut-optimized.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,55,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,58,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/before-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/before-cut.so
+lk-import-noalias-boundary-20261006/host/commands.log,61,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/noalias/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt --out /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-cut-calls.tsv
+lk-import-noalias-boundary-20261006/host/commands.log,65,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,65,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,68,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut.so
+lk-import-noalias-boundary-20261006/host/commands.log,71,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/native.bc --graph /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/native-calls.tsv
+lk-import-noalias-boundary-20261006/host/commands.log,75,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/native.bc -o /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,75,field,passes,"default<O2>,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,78,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/native.c -o /workspaces/repository/.build/lk-component-linker/noalias/native-only.so
+lk-import-noalias-boundary-20261006/host/commands.log,81,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc
+lk-import-noalias-boundary-20261006/host/commands.log,84,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc
+lk-import-noalias-boundary-20261006/host/commands.log,87,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,87,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-boundary-20261006/host/commands.log,87,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,90,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-source.o
+lk-import-noalias-boundary-20261006/host/commands.log,90,field,mtriple,bpf
+lk-import-noalias-boundary-20261006/host/commands.log,90,field,mcpu,v3
+lk-import-noalias-boundary-20261006/host/commands.log,90,field,filetype,obj
+lk-import-noalias-boundary-20261006/host/commands.log,93,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-source.o --out /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-source-btf.json
+lk-import-noalias-boundary-20261006/host/commands.log,97,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc
+lk-import-noalias-boundary-20261006/host/commands.log,100,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc"
+lk-import-noalias-boundary-20261006/host/commands.log,100,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-boundary-20261006/host/commands.log,100,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-boundary-20261006/host/commands.log,103,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-cut.o
+lk-import-noalias-boundary-20261006/host/commands.log,103,field,mtriple,bpf
+lk-import-noalias-boundary-20261006/host/commands.log,103,field,mcpu,v3
+lk-import-noalias-boundary-20261006/host/commands.log,103,field,filetype,obj
+lk-import-noalias-boundary-20261006/host/commands.log,106,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-cut.o --out /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/after-cut-btf.json
+lk-import-noalias-boundary-20261006/host/commands.log,110,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before-noalias --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/noalias/before-boundary-retry.bc
+lk-import-noalias-boundary-20261006/host/commands.log,111,observation,text,"{""admission"":""not_run"",""caller_context_retry"":""imported"",""policy"":""static"",""scope"":""one existing member's LLVM and BTF linkage; unchanged bodies and boundaries""}"
+lk-import-noalias-boundary-20261006/host/commands.log,114,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/noalias/refused.bc
+lk-import-noalias-boundary-20261006/host/commands.log,115,observation,text,"caller-context retry requires a global member, not an entry or import: imported"
+lk-import-noalias-boundary-20261006/host/commands.log,117,observation,text,EXIT 1
+lk-import-noalias-boundary-20261006/host/commands.log,118,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry middle --out /workspaces/repository/.build/lk-component-linker/noalias/middle-static.bc
+lk-import-noalias-boundary-20261006/host/commands.log,119,observation,text,"{""admission"":""not_run"",""caller_context_retry"":""middle"",""policy"":""static"",""scope"":""one existing member's LLVM and BTF linkage; unchanged bodies and boundaries""}"
+lk-import-noalias-boundary-20261006/host/commands.log,122,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/middle-static.bc -o /workspaces/repository/results/lk-import-noalias-boundary-20261006/host/middle-static.o
+lk-import-noalias-boundary-20261006/host/commands.log,122,field,mtriple,bpf
+lk-import-noalias-boundary-20261006/host/commands.log,122,field,mcpu,v3
+lk-import-noalias-boundary-20261006/host/commands.log,122,field,filetype,obj
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,.length,5
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].variant,before-source
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].values[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].actual[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].calls,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[0].host_only,true
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].variant,after-source
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].values[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].actual[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].calls,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[1].host_only,true
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].variant,before-cut
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].values[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].actual[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].calls,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[2].host_only,true
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].variant,after-cut
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].values[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].actual[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].calls,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[3].host_only,true
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].variant,native-only
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].values[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual[0],-101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual[1],-1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual[2],0
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual[3],1
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual[4],7
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].actual[5],101
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected.length,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected[0],-90
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected[1],10
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected[2],11
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected[3],12
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected[4],18
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].replacement_expected[5],112
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].calls,6
+lk-import-noalias-boundary-20261006/host/host-differentials.json,0,json,[4].host_only,true
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,rows,4
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows.length,4
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[3].length,1
+lk-import-noalias-boundary-20261006/host/inventory.tsv,0,json,small_rows[3][0],imported
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components.length,2
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,14
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,11
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].id,callee
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].member_functions[0],imported
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].exports[0].symbol,imported
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,11
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/host/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,rows,3
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,columns.length,3
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,schema_known,true
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,counts.kind.import_boundary,1
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-boundary-20261006/host/native-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,host_comparisons,30
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,source_and_caches_unchanged,true
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,btf_prototypes_unchanged,true
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,import_boundary_protected,true
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,programs_loaded,0
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,admitted_functions,0
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,composed_count,0
+lk-import-noalias-boundary-20261006/host/summary.json,0,json,execution,not_run
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,rows,1
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,small_rows.length,1
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-boundary-20261006/host/test-returns.tsv,0,json,small_rows[0][0],root 18
+lk-import-noalias-boundary-20261006/host.log,1,observation,text,LK_IMPORT_NOALIAS_HOST_PASS 30 native/cut replacement and native-only comparisons; BTF/cache unchanged; import boundary protected; KVM unmeasured
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,rows,4
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,columns.length,2
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,columns[0],column_1
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,columns[1],column_2
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,malformed_rows,0
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,header_recognized,false
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,schema_known,false
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,schema_source,unknown
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,outcomes.length,0
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows.length,4
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[0].length,2
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[0][0],imported
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[0][1],1000
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[1].length,2
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[1][1],2000
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[2].length,2
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[2][0],first
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[2][1],3000
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[3].length,2
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[3][0],root
+lk-import-noalias-boundary-20261006/inputs/addresses.tsv,0,json,small_rows[3][1],4000
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components.length,1
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,14
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,11
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/inputs/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-boundary-20261006/kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-import-noalias-boundary-20261006/kvm/console.log,201,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/kvm/console.log,201,repeated_observation,last_source_line,227
+lk-import-noalias-boundary-20261006/kvm/console.log,202,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/kvm/console.log,202,repeated_observation,last_source_line,228
+lk-import-noalias-boundary-20261006/kvm/console.log,220,repeated_observation,occurrences,2
+lk-import-noalias-boundary-20261006/kvm/console.log,220,repeated_observation,last_source_line,253
+lk-import-noalias-boundary-20261006/kvm/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Mon Oct  5 20:56:13 UTC 2026"
+lk-import-noalias-boundary-20261006/kvm/console.log,169,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-import-noalias-boundary-20261006/kvm/console.log,171,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-import-noalias-boundary-20261006/kvm/console.log,201,observation,text,libbpf: prog 'root': BPF program load failed: -EINVAL
+lk-import-noalias-boundary-20261006/kvm/console.log,202,observation,text,libbpf: prog 'root': failed to load: -EINVAL
+lk-import-noalias-boundary-20261006/kvm/console.log,203,observation,text,libbpf: failed to load object '/object-0.o'
+lk-import-noalias-boundary-20261006/kvm/console.log,218,observation,text,Caller passes invalid args into func#2 ('middle')
+lk-import-noalias-boundary-20261006/kvm/console.log,220,observation,text,stack depth 0+8+0+0
+lk-import-noalias-boundary-20261006/kvm/console.log,221,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,observation,text,LK_COMPONENT_RESULT object=/object-0.o rc=-22 object_programs=1 programs_loaded=0 admitted_functions=0 global=0 static=0 member_copies=0 verification_load_wall_ns=4738151 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,object,/object-0.o
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,rc,-22
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,object_programs,1
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,programs_loaded,0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,admitted_functions,0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,global,0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,static,0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,member_copies,0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,verification_load_wall_ns,4738151
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,per_call_cost,unmeasured
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,composed_count,0
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,execution,not_run
+lk-import-noalias-boundary-20261006/kvm/console.log,224,field,comparisons,0
+lk-import-noalias-boundary-20261006/kvm/console.log,229,observation,text,libbpf: failed to load object '/object-1.o'
+lk-import-noalias-boundary-20261006/kvm/console.log,251,observation,text,Caller passes invalid args into func#3 ('imported')
+lk-import-noalias-boundary-20261006/kvm/console.log,254,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,observation,text,LK_COMPONENT_RESULT object=/object-1.o rc=-22 object_programs=1 programs_loaded=0 admitted_functions=0 global=0 static=0 member_copies=0 verification_load_wall_ns=249035 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,object,/object-1.o
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,rc,-22
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,object_programs,1
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,programs_loaded,0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,admitted_functions,0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,global,0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,static,0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,member_copies,0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,verification_load_wall_ns,249035
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,per_call_cost,unmeasured
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,composed_count,0
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,execution,not_run
+lk-import-noalias-boundary-20261006/kvm/console.log,257,field,comparisons,0
+lk-import-noalias-boundary-20261006/kvm/guest-command.txt,1,observation,text,qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/canonical/20261005-9acfc86b3/image.bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+lk-import-noalias-boundary-20261006/kvm/guest-command.txt,1,field,console,ttyS0
+lk-import-noalias-boundary-20261006/kvm/guest-command.txt,1,field,panic,-1
+lk-import-noalias-boundary-20261006/kvm/guest-command.txt,1,field,kunit.enable,0'

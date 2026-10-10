@@ -1,0 +1,52 @@
+member,line_in_preview,record,key,value
+i-module-asm-validation-20261006/archive-manifest.json,0,json,compiler-version.txt,3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53
+i-module-asm-validation-20261006/archive-manifest.json,0,json,module_asm.c,e27b53611b3d17ccb48138eacbc9684e67b6e92b08578b615c690df6349c4570
+i-module-asm-validation-20261006/archive-manifest.json,0,json,host-test.log,0ff2419571d058aa212200972a17a6328a73fcc0fc4085e0807d83bf41671dcf
+i-module-asm-validation-20261006/archive-manifest.json,0,json,file-sha256.json,47564ce9bbf3a240cf93e6af5da7abccab3af4e3bb42b6ebd4fc13ce559be49a
+i-module-asm-validation-20261006/archive-manifest.json,0,json,module_asm.so,b37e172fc0c863b45ffbc239c928c71c3fe34577b2d29c659c10954da083a8c9
+i-module-asm-validation-20261006/archive-manifest.json,0,json,module_asm.cpp,e6c68b005d4b32d105c8e154253acdbaf5db5f3104685bd6d5809eec585908b3
+i-module-asm-validation-20261006/archive-manifest.json,0,json,test-module-asm.cpp,ae8cdb56f4a0a60014797929791620a597b0a8c6bc5f409a6cde7ae37ecb3ab5
+i-module-asm-validation-20261006/archive-manifest.json,0,json,object-disassembly.txt,bc9098e5a0faa97c21250ca4a0ef8fe2ece7dbddf148790d1b10c6c69690bc6b
+i-module-asm-validation-20261006/archive-manifest.json,0,json,test-module-asm.py,d7ed1b41d88f93b2ce14ae44a28105cb6aa1d521913276f4e56c9b7f583b8b06
+i-module-asm-validation-20261006/archive-manifest.json,0,json,return.o,02fae7d7fd69bb2a6b73ab00cf3ed2cd003015e02d4e1d74593e7f13cf3d28d9
+i-module-asm-validation-20261006/archive-manifest.json,0,json,test-module-asm-run.c,72245d7404e58f6866f98b3e28737dace8032f5da85a799981e1c9989e1f94dc
+i-module-asm-validation-20261006/archive-manifest.json,0,json,test-module-asm-kvm.sh,995e598f0abe66301913ca67e5451a1eed4f4a8973b282c4b39726068be0b345
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm/console.log,22700f6173f021eb8cb4785112fe6addc06c741d761efd2fc4cb1bc36c943fd2
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm/build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm/cpio.log,c67f601e1792af4bd99140fa2b462ea7a9b7019ab7277d986c71daa75e3a2688
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm/qemu-exit.txt,9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm/identities.sha256,045891d373beafc6de4bea748c4c79065992f0990ee029a049e38b5622e57527
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm-locked/console.log,809d6a1f91f823fb0c573bae2f22021400dc30790fbd1ab3815765ef2b286ecc
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm-locked/build.log,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm-locked/cpio.log,c67f601e1792af4bd99140fa2b462ea7a9b7019ab7277d986c71daa75e3a2688
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm-locked/qemu-exit.txt,9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa
+i-module-asm-validation-20261006/archive-manifest.json,0,json,kvm-locked/identities.sha256,045891d373beafc6de4bea748c4c79065992f0990ee029a049e38b5622e57527
+i-module-asm-validation-20261006/compiler-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+i-module-asm-validation-20261006/compiler-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+i-module-asm-validation-20261006/compiler-version.txt,3,observation,text,Thread model: posix
+i-module-asm-validation-20261006/compiler-version.txt,4,observation,text,InstalledDir: /usr/bin
+i-module-asm-validation-20261006/file-sha256.json,0,json,compiler-version.txt,3635b8631d4ebcd8ed7586f4e01e7a6b44407de9d38db6e01daca9c242ed7a53
+i-module-asm-validation-20261006/file-sha256.json,0,json,module_asm.c,e27b53611b3d17ccb48138eacbc9684e67b6e92b08578b615c690df6349c4570
+i-module-asm-validation-20261006/file-sha256.json,0,json,host-test.log,0ff2419571d058aa212200972a17a6328a73fcc0fc4085e0807d83bf41671dcf
+i-module-asm-validation-20261006/file-sha256.json,0,json,module_asm.so,b37e172fc0c863b45ffbc239c928c71c3fe34577b2d29c659c10954da083a8c9
+i-module-asm-validation-20261006/file-sha256.json,0,json,module_asm.cpp,e6c68b005d4b32d105c8e154253acdbaf5db5f3104685bd6d5809eec585908b3
+i-module-asm-validation-20261006/file-sha256.json,0,json,test-module-asm.cpp,ae8cdb56f4a0a60014797929791620a597b0a8c6bc5f409a6cde7ae37ecb3ab5
+i-module-asm-validation-20261006/file-sha256.json,0,json,object-disassembly.txt,bc9098e5a0faa97c21250ca4a0ef8fe2ece7dbddf148790d1b10c6c69690bc6b
+i-module-asm-validation-20261006/file-sha256.json,0,json,test-module-asm.py,d7ed1b41d88f93b2ce14ae44a28105cb6aa1d521913276f4e56c9b7f583b8b06
+i-module-asm-validation-20261006/file-sha256.json,0,json,return.o,02fae7d7fd69bb2a6b73ab00cf3ed2cd003015e02d4e1d74593e7f13cf3d28d9
+i-module-asm-validation-20261006/file-sha256.json,0,json,test-module-asm-run.c,72245d7404e58f6866f98b3e28737dace8032f5da85a799981e1c9989e1f94dc
+i-module-asm-validation-20261006/file-sha256.json,0,json,test-module-asm-kvm.sh,fb8f2980ed76fe9dd48164ba2915369bb235f775cc5c2eb5ca327aa8a7385697
+i-module-asm-validation-20261006/host-test.log,3,observation,text,2 return effects lifted; 16 unsupported/mutable cases retained
+i-module-asm-validation-20261006/host-test.log,6,observation,text,LLVM AST exclusions and native return execution passed (host diagnostic)
+i-module-asm-validation-20261006/kvm/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+i-module-asm-validation-20261006/kvm/console.log,108,observation,text,"[    0.031379] Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+i-module-asm-validation-20261006/kvm/console.log,356,observation,text,"[    1.374414] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+i-module-asm-validation-20261006/kvm/console.log,388,observation,text,"[    1.768790] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+i-module-asm-validation-20261006/kvm/console.log,390,observation,text,[    1.774124] busybox (81) used greatest stack depth: 13848 bytes left
+i-module-asm-validation-20261006/kvm/console.log,392,observation,text,[    1.779547] return-run (84) used greatest stack depth: 13144 bytes left
+i-module-asm-validation-20261006/kvm-locked/console.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026"
+i-module-asm-validation-20261006/kvm-locked/console.log,108,observation,text,"[    0.031283] Unknown kernel command line parameters ""nokaslr"", will be passed to user space."
+i-module-asm-validation-20261006/kvm-locked/console.log,356,observation,text,"[    1.288422] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+i-module-asm-validation-20261006/kvm-locked/console.log,389,observation,text,"[    1.681202] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+i-module-asm-validation-20261006/kvm-locked/console.log,391,observation,text,[    1.686851] busybox (82) used greatest stack depth: 13848 bytes left
+i-module-asm-validation-20261006/kvm-locked/console.log,393,observation,text,[    1.692403] return-run (85) used greatest stack depth: 13032 bytes left

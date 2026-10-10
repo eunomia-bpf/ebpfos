@@ -1,0 +1,1587 @@
+member,line_in_preview,record,key,value
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,counts.kind.import_boundary,1
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/returned/native-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/returned/manifest.json,0,json,components.length,2
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,9
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].id,callee
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].member_functions[0],imported
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].exports[0].symbol,imported
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,9
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-20261006/returned/commands.log,2,repeated_observation,occurrences,31
+lk-import-noalias-20261006/returned/commands.log,2,repeated_observation,last_source_line,78
+lk-import-noalias-20261006/returned/commands.log,12,repeated_observation,occurrences,3
+lk-import-noalias-20261006/returned/commands.log,12,repeated_observation,last_source_line,80
+lk-import-noalias-20261006/returned/commands.log,15,repeated_observation,occurrences,3
+lk-import-noalias-20261006/returned/commands.log,15,repeated_observation,last_source_line,42
+lk-import-noalias-20261006/returned/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /workspaces/repository/.build/lk-component-linker/returned/source.c -o /workspaces/repository/.build/lk-component-linker/returned/raw.bc
+lk-import-noalias-20261006/returned/commands.log,3,observation,text,"COMMAND opt -passes=function(mem2reg),cgscc(function-attrs),verify /workspaces/repository/.build/lk-component-linker/returned/raw.bc -o /workspaces/repository/.build/lk-component-linker/returned/source.bc"
+lk-import-noalias-20261006/returned/commands.log,3,field,passes,"function(mem2reg),cgscc(function-attrs),verify"
+lk-import-noalias-20261006/returned/commands.log,5,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/returned/replacement.c -o /workspaces/repository/.build/lk-component-linker/returned/replacement.bc
+lk-import-noalias-20261006/returned/commands.log,7,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/returned/source.c -o /workspaces/repository/results/lk-import-noalias-20261006/returned/image.o
+lk-import-noalias-20261006/returned/commands.log,9,observation,text,COMMAND pahole -J /workspaces/repository/results/lk-import-noalias-20261006/returned/image.o
+lk-import-noalias-20261006/returned/commands.log,11,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/returned/image.o --out /workspaces/repository/.build/lk-component-linker/returned/types.json
+lk-import-noalias-20261006/returned/commands.log,12,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 4
+lk-import-noalias-20261006/returned/commands.log,14,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/returned/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/returned/source.bc --out /workspaces/repository/.build/lk-component-linker/returned/after-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/returned/after-source-calls.tsv
+lk-import-noalias-20261006/returned/commands.log,15,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-import-noalias-20261006/returned/commands.log,15,field,instances,0
+lk-import-noalias-20261006/returned/commands.log,15,field,analysis,explicit-kfunc-placement-only
+lk-import-noalias-20261006/returned/commands.log,17,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/returned/after-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-source-optimized.bc"
+lk-import-noalias-20261006/returned/commands.log,17,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/returned/commands.log,19,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/returned/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/returned/replacement.c -o /workspaces/repository/.build/lk-component-linker/returned/after-source.so
+lk-import-noalias-20261006/returned/commands.log,21,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/split --input /workspaces/repository/.build/lk-component-linker/returned/source.bc --out /workspaces/repository/.build/lk-component-linker/returned/cut --count 4 --cut-native-callees --native-addresses /workspaces/repository/.build/lk-component-linker/returned/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/returned/native.txt
+lk-import-noalias-20261006/returned/commands.log,22,observation,text,READY	0	/workspaces/repository/.build/lk-component-linker/returned/cut/units/0.bc
+lk-import-noalias-20261006/returned/commands.log,23,observation,text,READY	1	/workspaces/repository/.build/lk-component-linker/returned/cut/units/1.bc
+lk-import-noalias-20261006/returned/commands.log,24,observation,text,READY	2	/workspaces/repository/.build/lk-component-linker/returned/cut/units/2.bc
+lk-import-noalias-20261006/returned/commands.log,25,observation,text,READY	3	/workspaces/repository/.build/lk-component-linker/returned/cut/units/3.bc
+lk-import-noalias-20261006/returned/commands.log,26,observation,text,functions=4 requested=4
+lk-import-noalias-20261006/returned/commands.log,26,field,functions,4
+lk-import-noalias-20261006/returned/commands.log,26,field,requested,4
+lk-import-noalias-20261006/returned/commands.log,27,observation,text,parse_seconds=9.278290e-04
+lk-import-noalias-20261006/returned/commands.log,27,field,parse_seconds,9.278290e-04
+lk-import-noalias-20261006/returned/commands.log,28,observation,text,unit 0 seconds=5.015210e-04
+lk-import-noalias-20261006/returned/commands.log,28,field,seconds,5.015210e-04
+lk-import-noalias-20261006/returned/commands.log,29,observation,text,inventory 0/4
+lk-import-noalias-20261006/returned/commands.log,30,observation,text,unit 1 seconds=3.366270e-04
+lk-import-noalias-20261006/returned/commands.log,30,field,seconds,3.366270e-04
+lk-import-noalias-20261006/returned/commands.log,31,observation,text,unit 2 seconds=2.937060e-04
+lk-import-noalias-20261006/returned/commands.log,31,field,seconds,2.937060e-04
+lk-import-noalias-20261006/returned/commands.log,32,observation,text,unit 3 seconds=2.773560e-04
+lk-import-noalias-20261006/returned/commands.log,32,field,seconds,2.773560e-04
+lk-import-noalias-20261006/returned/commands.log,34,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/returned/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/returned/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/returned/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/returned/native.txt --out /workspaces/repository/.build/lk-component-linker/returned/after-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/returned/after-cut-calls.tsv
+lk-import-noalias-20261006/returned/commands.log,37,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/returned/after-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-cut-optimized.bc"
+lk-import-noalias-20261006/returned/commands.log,37,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/returned/commands.log,39,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/returned/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/returned/replacement.c -o /workspaces/repository/.build/lk-component-linker/returned/after-cut.so
+lk-import-noalias-20261006/returned/commands.log,41,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/returned/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/returned/source.bc --out /workspaces/repository/.build/lk-component-linker/returned/native.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/returned/native-calls.tsv
+lk-import-noalias-20261006/returned/commands.log,44,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/returned/native.bc -o /workspaces/repository/.build/lk-component-linker/returned/native-host.bc"
+lk-import-noalias-20261006/returned/commands.log,44,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/returned/commands.log,46,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/returned/native-host.bc /workspaces/repository/.build/lk-component-linker/returned/identity.c -o /workspaces/repository/.build/lk-component-linker/returned/native.so
+lk-import-noalias-20261006/returned/commands.log,48,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/returned/source.bc -o /workspaces/repository/.build/lk-component-linker/returned/intrinsics.bc"
+lk-import-noalias-20261006/returned/commands.log,48,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/returned/commands.log,48,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/returned/commands.log,50,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/returned/intrinsics.bc -o /workspaces/repository/.build/lk-component-linker/returned/intrinsics.o
+lk-import-noalias-20261006/returned/commands.log,50,field,mtriple,bpf
+lk-import-noalias-20261006/returned/commands.log,50,field,mcpu,v3
+lk-import-noalias-20261006/returned/commands.log,50,field,filetype,obj
+lk-import-noalias-20261006/returned/commands.log,52,observation,text,"COMMAND opt -experimental-debuginfo-iterators -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/returned/source.bc -o /workspaces/repository/.build/lk-component-linker/returned/records.bc"
+lk-import-noalias-20261006/returned/commands.log,52,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/returned/commands.log,52,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/returned/commands.log,54,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/returned/records.bc -o /workspaces/repository/.build/lk-component-linker/returned/records.o
+lk-import-noalias-20261006/returned/commands.log,54,field,mtriple,bpf
+lk-import-noalias-20261006/returned/commands.log,54,field,mcpu,v3
+lk-import-noalias-20261006/returned/commands.log,54,field,filetype,obj
+lk-import-noalias-20261006/returned/commands.log,56,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/returned/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/returned/replacement.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-source-final.bc
+lk-import-noalias-20261006/returned/commands.log,58,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/returned/after-source-final.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-source-final.bc"
+lk-import-noalias-20261006/returned/commands.log,58,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/returned/commands.log,58,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/returned/commands.log,60,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/returned/after-source-final.bc -o /workspaces/repository/results/lk-import-noalias-20261006/returned/after-source.o
+lk-import-noalias-20261006/returned/commands.log,60,field,mtriple,bpf
+lk-import-noalias-20261006/returned/commands.log,60,field,mcpu,v3
+lk-import-noalias-20261006/returned/commands.log,60,field,filetype,obj
+lk-import-noalias-20261006/returned/commands.log,62,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/returned/after-source-final.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-source-repeated.bc"
+lk-import-noalias-20261006/returned/commands.log,62,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/returned/commands.log,62,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/returned/commands.log,64,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/returned/after-source-repeated.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-source-repeated.o
+lk-import-noalias-20261006/returned/commands.log,64,field,mtriple,bpf
+lk-import-noalias-20261006/returned/commands.log,64,field,mcpu,v3
+lk-import-noalias-20261006/returned/commands.log,64,field,filetype,obj
+lk-import-noalias-20261006/returned/commands.log,66,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/returned/after-source.o --out /workspaces/repository/results/lk-import-noalias-20261006/returned/after-source-btf.json
+lk-import-noalias-20261006/returned/commands.log,69,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/returned/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/returned/replacement.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-cut-final.bc
+lk-import-noalias-20261006/returned/commands.log,71,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/returned/after-cut-final.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-cut-final.bc"
+lk-import-noalias-20261006/returned/commands.log,71,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/returned/commands.log,71,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/returned/commands.log,73,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/returned/after-cut-final.bc -o /workspaces/repository/results/lk-import-noalias-20261006/returned/after-cut.o
+lk-import-noalias-20261006/returned/commands.log,73,field,mtriple,bpf
+lk-import-noalias-20261006/returned/commands.log,73,field,mcpu,v3
+lk-import-noalias-20261006/returned/commands.log,73,field,filetype,obj
+lk-import-noalias-20261006/returned/commands.log,75,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/returned/after-cut-final.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-cut-repeated.bc"
+lk-import-noalias-20261006/returned/commands.log,75,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/returned/commands.log,75,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/returned/commands.log,77,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/returned/after-cut-repeated.bc -o /workspaces/repository/.build/lk-component-linker/returned/after-cut-repeated.o
+lk-import-noalias-20261006/returned/commands.log,77,field,mtriple,bpf
+lk-import-noalias-20261006/returned/commands.log,77,field,mcpu,v3
+lk-import-noalias-20261006/returned/commands.log,77,field,filetype,obj
+lk-import-noalias-20261006/returned/commands.log,79,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/returned/after-cut.o --out /workspaces/repository/results/lk-import-noalias-20261006/returned/after-cut-btf.json
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.first[0].btf_id,5
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.imported[0].btf_id,11
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.middle[0].btf_id,3
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.root[0].btf_id,9
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/returned/after-source-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,.length,2
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].variant,after-source
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed.length,6
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed[0],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed[1],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed[2],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed[3],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed[4],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].observed[5],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].source_upgrade_expected,0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].provider_calls,6
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[0].host_only,true
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].variant,after-cut
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed.length,6
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed[0],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed[1],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed[2],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed[3],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed[4],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].observed[5],0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].source_upgrade_expected,0
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].provider_calls,6
+lk-import-noalias-20261006/returned/host-differentials.json,0,json,[1].host_only,true
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,rows,4
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows.length,4
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[3].length,1
+lk-import-noalias-20261006/returned/inventory.tsv,0,json,small_rows[3][0],imported
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/returned/after-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/returned/summary.json,0,json,before_wrong_result,null
+lk-import-noalias-20261006/returned/summary.json,0,json,after_expected_result,0
+lk-import-noalias-20261006/returned/summary.json,0,json,host_comparisons,18
+lk-import-noalias-20261006/returned/summary.json,0,json,source_and_caches_unchanged,true
+lk-import-noalias-20261006/returned/summary.json,0,json,debug_representation_objects_equal,true
+lk-import-noalias-20261006/returned/summary.json,0,json,repeated_finalizer_object_equal,true
+lk-import-noalias-20261006/returned/summary.json,0,json,emitted_btf_prototypes_unchanged,true
+lk-import-noalias-20261006/returned/summary.json,0,json,programs_loaded,0
+lk-import-noalias-20261006/returned/summary.json,0,json,admitted_functions,0
+lk-import-noalias-20261006/returned/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-20261006/returned/summary.json,0,json,composed_count,0
+lk-import-noalias-20261006/returned/summary.json,0,json,execution,not_run
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,rows,1
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,small_rows.length,1
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/returned/test-returns.tsv,0,json,small_rows[0][0],root 0
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.imported[0].btf_id,11
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.middle[0].btf_id,5
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.root[0].btf_id,9
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/returned/after-cut-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/returned/after-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/current-only.log,1,observation,text,LK_IMPORT_NOALIAS_HOST_PASS 18 native/cut replacement and native-only comparisons; BTF/cache unchanged; import boundary protected; KVM unmeasured
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,counts.kind.import_boundary,1
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/host/native-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/host/manifest.json,0,json,components.length,2
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,14
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].id,callee
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].member_functions[0],imported
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].exports[0].symbol,imported
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/host/before-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/host/commands.log,2,repeated_observation,occurrences,31
+lk-import-noalias-20261006/host/commands.log,2,repeated_observation,last_source_line,112
+lk-import-noalias-20261006/host/commands.log,3,repeated_observation,occurrences,30
+lk-import-noalias-20261006/host/commands.log,3,repeated_observation,last_source_line,109
+lk-import-noalias-20261006/host/commands.log,14,repeated_observation,occurrences,3
+lk-import-noalias-20261006/host/commands.log,14,repeated_observation,last_source_line,107
+lk-import-noalias-20261006/host/commands.log,18,repeated_observation,occurrences,5
+lk-import-noalias-20261006/host/commands.log,18,repeated_observation,last_source_line,72
+lk-import-noalias-20261006/host/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/raw.bc
+lk-import-noalias-20261006/host/commands.log,3,observation,text,EXIT 0
+lk-import-noalias-20261006/host/commands.log,4,observation,text,"COMMAND opt -passes=function(mem2reg),verify /workspaces/repository/.build/lk-component-linker/noalias/raw.bc -o /workspaces/repository/.build/lk-component-linker/noalias/source.bc"
+lk-import-noalias-20261006/host/commands.log,4,field,passes,"function(mem2reg),verify"
+lk-import-noalias-20261006/host/commands.log,7,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-20261006/host/commands.log,10,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-20261006/host/commands.log,13,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/noalias/image.o --out /workspaces/repository/.build/lk-component-linker/noalias/types.json
+lk-import-noalias-20261006/host/commands.log,14,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 4
+lk-import-noalias-20261006/host/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before-noalias --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/before-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/host/before-source-calls.tsv
+lk-import-noalias-20261006/host/commands.log,18,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-import-noalias-20261006/host/commands.log,18,field,instances,0
+lk-import-noalias-20261006/host/commands.log,18,field,analysis,explicit-kfunc-placement-only
+lk-import-noalias-20261006/host/commands.log,21,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/before-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/before-source-optimized.bc"
+lk-import-noalias-20261006/host/commands.log,21,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/host/commands.log,24,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/before-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/before-source.so
+lk-import-noalias-20261006/host/commands.log,27,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/host/after-source-calls.tsv
+lk-import-noalias-20261006/host/commands.log,31,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc"
+lk-import-noalias-20261006/host/commands.log,31,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/host/commands.log,34,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-source.so
+lk-import-noalias-20261006/host/commands.log,37,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/split --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/cut --count 4 --cut-native-callees --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt
+lk-import-noalias-20261006/host/commands.log,38,observation,text,READY	0	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/0.bc
+lk-import-noalias-20261006/host/commands.log,39,observation,text,READY	1	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/1.bc
+lk-import-noalias-20261006/host/commands.log,40,observation,text,READY	2	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/2.bc
+lk-import-noalias-20261006/host/commands.log,41,observation,text,READY	3	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/3.bc
+lk-import-noalias-20261006/host/commands.log,42,observation,text,functions=4 requested=4
+lk-import-noalias-20261006/host/commands.log,42,field,functions,4
+lk-import-noalias-20261006/host/commands.log,42,field,requested,4
+lk-import-noalias-20261006/host/commands.log,43,observation,text,parse_seconds=7.389650e-04
+lk-import-noalias-20261006/host/commands.log,43,field,parse_seconds,7.389650e-04
+lk-import-noalias-20261006/host/commands.log,44,observation,text,unit 0 seconds=4.627000e-04
+lk-import-noalias-20261006/host/commands.log,44,field,seconds,4.627000e-04
+lk-import-noalias-20261006/host/commands.log,45,observation,text,inventory 0/4
+lk-import-noalias-20261006/host/commands.log,46,observation,text,unit 1 seconds=2.870060e-04
+lk-import-noalias-20261006/host/commands.log,46,field,seconds,2.870060e-04
+lk-import-noalias-20261006/host/commands.log,47,observation,text,unit 2 seconds=2.753260e-04
+lk-import-noalias-20261006/host/commands.log,47,field,seconds,2.753260e-04
+lk-import-noalias-20261006/host/commands.log,48,observation,text,unit 3 seconds=2.454750e-04
+lk-import-noalias-20261006/host/commands.log,48,field,seconds,2.454750e-04
+lk-import-noalias-20261006/host/commands.log,51,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link-before-noalias --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/noalias/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt --out /workspaces/repository/.build/lk-component-linker/noalias/before-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/host/before-cut-calls.tsv
+lk-import-noalias-20261006/host/commands.log,55,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/before-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/before-cut-optimized.bc"
+lk-import-noalias-20261006/host/commands.log,55,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/host/commands.log,58,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/before-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/before-cut.so
+lk-import-noalias-20261006/host/commands.log,61,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/noalias/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt --out /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/host/after-cut-calls.tsv
+lk-import-noalias-20261006/host/commands.log,65,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc"
+lk-import-noalias-20261006/host/commands.log,65,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/host/commands.log,68,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut.so
+lk-import-noalias-20261006/host/commands.log,71,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/native.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/host/native-calls.tsv
+lk-import-noalias-20261006/host/commands.log,75,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/native.bc -o /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc"
+lk-import-noalias-20261006/host/commands.log,75,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/host/commands.log,78,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/native.c -o /workspaces/repository/.build/lk-component-linker/noalias/native-only.so
+lk-import-noalias-20261006/host/commands.log,81,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc
+lk-import-noalias-20261006/host/commands.log,84,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc
+lk-import-noalias-20261006/host/commands.log,87,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc"
+lk-import-noalias-20261006/host/commands.log,87,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/host/commands.log,87,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/host/commands.log,90,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/results/lk-import-noalias-20261006/host/after-source.o
+lk-import-noalias-20261006/host/commands.log,90,field,mtriple,bpf
+lk-import-noalias-20261006/host/commands.log,90,field,mcpu,v3
+lk-import-noalias-20261006/host/commands.log,90,field,filetype,obj
+lk-import-noalias-20261006/host/commands.log,93,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/host/after-source.o --out /workspaces/repository/results/lk-import-noalias-20261006/host/after-source-btf.json
+lk-import-noalias-20261006/host/commands.log,97,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc
+lk-import-noalias-20261006/host/commands.log,100,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc"
+lk-import-noalias-20261006/host/commands.log,100,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/host/commands.log,100,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/host/commands.log,103,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/results/lk-import-noalias-20261006/host/after-cut.o
+lk-import-noalias-20261006/host/commands.log,103,field,mtriple,bpf
+lk-import-noalias-20261006/host/commands.log,103,field,mcpu,v3
+lk-import-noalias-20261006/host/commands.log,103,field,filetype,obj
+lk-import-noalias-20261006/host/commands.log,106,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/host/after-cut.o --out /workspaces/repository/results/lk-import-noalias-20261006/host/after-cut-btf.json
+lk-import-noalias-20261006/host/commands.log,110,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/noalias/refused.bc
+lk-import-noalias-20261006/host/commands.log,111,observation,text,"caller-context retry requires a global member, not an entry or import: imported"
+lk-import-noalias-20261006/host/commands.log,113,observation,text,EXIT 1
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.first[0].btf_id,6
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.middle[0].btf_id,4
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/host/after-source-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/host/host-differentials.json,0,json,.length,5
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].variant,before-source
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].values[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].actual[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].replacement_expected[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].calls,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[0].host_only,true
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].variant,after-source
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].values[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].actual[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].replacement_expected[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].calls,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[1].host_only,true
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].variant,before-cut
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].values[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].actual[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].replacement_expected[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].calls,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[2].host_only,true
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].variant,after-cut
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].values[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].actual[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].replacement_expected[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].calls,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[3].host_only,true
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].variant,native-only
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].values[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual[0],-101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual[1],-1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual[2],0
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual[3],1
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual[4],7
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].actual[5],101
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected.length,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected[0],-90
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected[1],10
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected[2],11
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected[3],12
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected[4],18
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].replacement_expected[5],112
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].calls,6
+lk-import-noalias-20261006/host/host-differentials.json,0,json,[4].host_only,true
+lk-import-noalias-20261006/host/inventory.tsv,0,json,rows,4
+lk-import-noalias-20261006/host/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/host/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-20261006/host/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/host/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/host/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/host/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows.length,4
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[3].length,1
+lk-import-noalias-20261006/host/inventory.tsv,0,json,small_rows[3][0],imported
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/host/after-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/host/summary.json,0,json,host_comparisons,30
+lk-import-noalias-20261006/host/summary.json,0,json,source_and_caches_unchanged,true
+lk-import-noalias-20261006/host/summary.json,0,json,btf_prototypes_unchanged,true
+lk-import-noalias-20261006/host/summary.json,0,json,import_boundary_protected,true
+lk-import-noalias-20261006/host/summary.json,0,json,programs_loaded,0
+lk-import-noalias-20261006/host/summary.json,0,json,admitted_functions,0
+lk-import-noalias-20261006/host/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-20261006/host/summary.json,0,json,composed_count,0
+lk-import-noalias-20261006/host/summary.json,0,json,execution,not_run
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,rows,1
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,small_rows.length,1
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/host/test-returns.tsv,0,json,small_rows[0][0],root 18
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.middle[0].btf_id,6
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/host/after-cut-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/host/before-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/host/after-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/after-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/after-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/after-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/after-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/after-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/after-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/after-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/after-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/after-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/after-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/after-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/after-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/after-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/host.log,1,observation,text,LK_IMPORT_NOALIAS_HOST_PASS 30 native/cut replacement and native-only comparisons; BTF/cache unchanged; import boundary protected; KVM unmeasured
+lk-import-noalias-20261006/kvm/console.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Mon Oct  5 20:56:13 UTC 2026"
+lk-import-noalias-20261006/kvm/console.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+lk-import-noalias-20261006/kvm/console.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+lk-import-noalias-20261006/kvm/console.log,203,observation,text,libbpf: prog 'root': BPF program load failed: -EINVAL
+lk-import-noalias-20261006/kvm/console.log,204,observation,text,libbpf: prog 'root': failed to load: -EINVAL
+lk-import-noalias-20261006/kvm/console.log,205,observation,text,libbpf: failed to load object '/object-0.o'
+lk-import-noalias-20261006/kvm/console.log,220,observation,text,Caller passes invalid args into func#2 ('middle')
+lk-import-noalias-20261006/kvm/console.log,222,observation,text,stack depth 0+8+0+0
+lk-import-noalias-20261006/kvm/console.log,223,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-import-noalias-20261006/kvm/console.log,226,observation,text,LK_COMPONENT_RESULT object=/object-0.o rc=-22 object_programs=1 programs_loaded=0 admitted_functions=0 global=0 static=0 member_copies=0 verification_load_wall_ns=45663458 per_call_cost=unmeasured composed_count=0 execution=not_run comparisons=0
+lk-import-noalias-20261006/kvm/console.log,226,field,object,/object-0.o
+lk-import-noalias-20261006/kvm/console.log,226,field,rc,-22
+lk-import-noalias-20261006/kvm/console.log,226,field,object_programs,1
+lk-import-noalias-20261006/kvm/console.log,226,field,programs_loaded,0
+lk-import-noalias-20261006/kvm/console.log,226,field,admitted_functions,0
+lk-import-noalias-20261006/kvm/console.log,226,field,global,0
+lk-import-noalias-20261006/kvm/console.log,226,field,static,0
+lk-import-noalias-20261006/kvm/console.log,226,field,member_copies,0
+lk-import-noalias-20261006/kvm/console.log,226,field,verification_load_wall_ns,45663458
+lk-import-noalias-20261006/kvm/console.log,226,field,per_call_cost,unmeasured
+lk-import-noalias-20261006/kvm/console.log,226,field,composed_count,0
+lk-import-noalias-20261006/kvm/console.log,226,field,execution,not_run
+lk-import-noalias-20261006/kvm/console.log,226,field,comparisons,0
+lk-import-noalias-20261006/kvm/guest-command.txt,1,observation,text,qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/canonical/20261005-9acfc86b3/image.bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+lk-import-noalias-20261006/kvm/guest-command.txt,1,field,console,ttyS0
+lk-import-noalias-20261006/kvm/guest-command.txt,1,field,panic,-1
+lk-import-noalias-20261006/kvm/guest-command.txt,1,field,kunit.enable,0'
+lk-import-noalias-20261006/kvm/compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+lk-import-noalias-20261006/9acf-plans.json,0,json,.length,2
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].variant,before
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].sha256,6b9e045d769def199458d3b70d0027508dc87b3ff7837c04228dc3c2386f0737
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.ambiguous,241
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.cohort,981
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.per_function_admitted,0
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.per_function_compiled,0
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.selected_component_candidates,107
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.unassigned,417
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].summary.uniquely_assigned,323
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].image_binding_check.accepted,5221
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].image_binding_check.refused,0
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].bindings,5221
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].refused,5705
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].native,19189
+lk-import-noalias-20261006/9acf-plans.json,0,json,[0].cyclic_groups,13
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].variant,after
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].sha256,6b9e045d769def199458d3b70d0027508dc87b3ff7837c04228dc3c2386f0737
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.ambiguous,241
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.cohort,981
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.per_function_admitted,0
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.per_function_compiled,0
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.selected_component_candidates,107
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.unassigned,417
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].summary.uniquely_assigned,323
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].image_binding_check.accepted,5221
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].image_binding_check.refused,0
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].image_binding_check.scope,manifest contracts against supplied binary BTF; not loaded-program admission
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].bindings,5221
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].refused,5705
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].native,19189
+lk-import-noalias-20261006/9acf-plans.json,0,json,[1].cyclic_groups,13
+lk-import-noalias-20261006/nonnull.log,1,observation,text,LK_IMPORT_NONNULL_HOST_PASS replacement NULL checks preserved; calls retained; native/cut controls and BTF match; import boundary protected; stock KVM unmeasured; caches unchanged
+lk-import-noalias-20261006/initial.json,0,json,values.length,6
+lk-import-noalias-20261006/initial.json,0,json,values[0],-101
+lk-import-noalias-20261006/initial.json,0,json,values[1],-1
+lk-import-noalias-20261006/initial.json,0,json,values[2],0
+lk-import-noalias-20261006/initial.json,0,json,values[3],1
+lk-import-noalias-20261006/initial.json,0,json,values[4],7
+lk-import-noalias-20261006/initial.json,0,json,values[5],101
+lk-import-noalias-20261006/initial.json,0,json,actual.length,6
+lk-import-noalias-20261006/initial.json,0,json,actual[0],-101
+lk-import-noalias-20261006/initial.json,0,json,actual[1],-1
+lk-import-noalias-20261006/initial.json,0,json,actual[2],0
+lk-import-noalias-20261006/initial.json,0,json,actual[3],1
+lk-import-noalias-20261006/initial.json,0,json,actual[4],7
+lk-import-noalias-20261006/initial.json,0,json,actual[5],101
+lk-import-noalias-20261006/initial.json,0,json,expected.length,6
+lk-import-noalias-20261006/initial.json,0,json,expected[0],-90
+lk-import-noalias-20261006/initial.json,0,json,expected[1],10
+lk-import-noalias-20261006/initial.json,0,json,expected[2],11
+lk-import-noalias-20261006/initial.json,0,json,expected[3],12
+lk-import-noalias-20261006/initial.json,0,json,expected[4],18
+lk-import-noalias-20261006/initial.json,0,json,expected[5],112
+lk-import-noalias-20261006/initial.json,0,json,calls,6
+lk-import-noalias-20261006/returned.log,1,observation,text,LK_IMPORT_RETURNED_HOST_PASS 18 native/cut replacement and native-only comparisons
+lk-import-noalias-20261006/returned.log,2,observation,text,LK_IMPORT_RETURNED_HOST_PASS native/cut component replacement results corrected; provider calls retained; native-only result unchanged; caches unchanged; KVM unmeasured
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,counts.kind.import_boundary,1
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/current-only/native-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components.length,2
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,14
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].id,callee
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].member_functions[0],imported
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].exports[0].symbol,imported
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-20261006/current-only/commands.log,2,repeated_observation,occurrences,25
+lk-import-noalias-20261006/current-only/commands.log,2,repeated_observation,last_source_line,92
+lk-import-noalias-20261006/current-only/commands.log,3,repeated_observation,occurrences,24
+lk-import-noalias-20261006/current-only/commands.log,3,repeated_observation,last_source_line,89
+lk-import-noalias-20261006/current-only/commands.log,14,repeated_observation,occurrences,3
+lk-import-noalias-20261006/current-only/commands.log,14,repeated_observation,last_source_line,87
+lk-import-noalias-20261006/current-only/commands.log,18,repeated_observation,occurrences,3
+lk-import-noalias-20261006/current-only/commands.log,18,repeated_observation,last_source_line,52
+lk-import-noalias-20261006/current-only/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/raw.bc
+lk-import-noalias-20261006/current-only/commands.log,3,observation,text,EXIT 0
+lk-import-noalias-20261006/current-only/commands.log,4,observation,text,"COMMAND opt -passes=function(mem2reg),verify /workspaces/repository/.build/lk-component-linker/noalias/raw.bc -o /workspaces/repository/.build/lk-component-linker/noalias/source.bc"
+lk-import-noalias-20261006/current-only/commands.log,4,field,passes,"function(mem2reg),verify"
+lk-import-noalias-20261006/current-only/commands.log,7,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/noalias/source.c -o /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-20261006/current-only/commands.log,10,observation,text,COMMAND pahole -J /workspaces/repository/.build/lk-component-linker/noalias/image.o
+lk-import-noalias-20261006/current-only/commands.log,13,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/.build/lk-component-linker/noalias/image.o --out /workspaces/repository/.build/lk-component-linker/noalias/types.json
+lk-import-noalias-20261006/current-only/commands.log,14,observation,text,BTF_TYPES 0 BTF_FUNCTIONS 4
+lk-import-noalias-20261006/current-only/commands.log,17,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-source-calls.tsv
+lk-import-noalias-20261006/current-only/commands.log,18,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-import-noalias-20261006/current-only/commands.log,18,field,instances,0
+lk-import-noalias-20261006/current-only/commands.log,18,field,analysis,explicit-kfunc-placement-only
+lk-import-noalias-20261006/current-only/commands.log,21,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc"
+lk-import-noalias-20261006/current-only/commands.log,21,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/current-only/commands.log,24,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-source.so
+lk-import-noalias-20261006/current-only/commands.log,27,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/split --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/cut --count 4 --cut-native-callees --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt
+lk-import-noalias-20261006/current-only/commands.log,28,observation,text,READY	0	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/0.bc
+lk-import-noalias-20261006/current-only/commands.log,29,observation,text,READY	1	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/1.bc
+lk-import-noalias-20261006/current-only/commands.log,30,observation,text,READY	2	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/2.bc
+lk-import-noalias-20261006/current-only/commands.log,31,observation,text,READY	3	/workspaces/repository/.build/lk-component-linker/noalias/cut/units/3.bc
+lk-import-noalias-20261006/current-only/commands.log,32,observation,text,functions=4 requested=4
+lk-import-noalias-20261006/current-only/commands.log,32,field,functions,4
+lk-import-noalias-20261006/current-only/commands.log,32,field,requested,4
+lk-import-noalias-20261006/current-only/commands.log,33,observation,text,parse_seconds=7.141650e-04
+lk-import-noalias-20261006/current-only/commands.log,33,field,parse_seconds,7.141650e-04
+lk-import-noalias-20261006/current-only/commands.log,34,observation,text,unit 0 seconds=4.541790e-04
+lk-import-noalias-20261006/current-only/commands.log,34,field,seconds,4.541790e-04
+lk-import-noalias-20261006/current-only/commands.log,35,observation,text,inventory 0/4
+lk-import-noalias-20261006/current-only/commands.log,36,observation,text,unit 1 seconds=3.097070e-04
+lk-import-noalias-20261006/current-only/commands.log,36,field,seconds,3.097070e-04
+lk-import-noalias-20261006/current-only/commands.log,37,observation,text,unit 2 seconds=2.939760e-04
+lk-import-noalias-20261006/current-only/commands.log,37,field,seconds,2.939760e-04
+lk-import-noalias-20261006/current-only/commands.log,38,observation,text,unit 3 seconds=2.656150e-04
+lk-import-noalias-20261006/current-only/commands.log,38,field,seconds,2.656150e-04
+lk-import-noalias-20261006/current-only/commands.log,41,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/noalias/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/noalias/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/noalias/native-functions.txt --out /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-cut-calls.tsv
+lk-import-noalias-20261006/current-only/commands.log,45,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc"
+lk-import-noalias-20261006/current-only/commands.log,45,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/current-only/commands.log,48,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut.so
+lk-import-noalias-20261006/current-only/commands.log,51,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/noalias/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/noalias/source.bc --out /workspaces/repository/.build/lk-component-linker/noalias/native.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/current-only/native-calls.tsv
+lk-import-noalias-20261006/current-only/commands.log,55,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/noalias/native.bc -o /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc"
+lk-import-noalias-20261006/current-only/commands.log,55,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/current-only/commands.log,58,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/noalias/native-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/native.c -o /workspaces/repository/.build/lk-component-linker/noalias/native-only.so
+lk-import-noalias-20261006/current-only/commands.log,61,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/noalias/replacement.c -o /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc
+lk-import-noalias-20261006/current-only/commands.log,64,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc
+lk-import-noalias-20261006/current-only/commands.log,67,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc"
+lk-import-noalias-20261006/current-only/commands.log,67,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/current-only/commands.log,67,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/current-only/commands.log,70,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-source-final.bc -o /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-source.o
+lk-import-noalias-20261006/current-only/commands.log,70,field,mtriple,bpf
+lk-import-noalias-20261006/current-only/commands.log,70,field,mcpu,v3
+lk-import-noalias-20261006/current-only/commands.log,70,field,filetype,obj
+lk-import-noalias-20261006/current-only/commands.log,73,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-source.o --out /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-source-btf.json
+lk-import-noalias-20261006/current-only/commands.log,77,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/noalias/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/noalias/replacement.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc
+lk-import-noalias-20261006/current-only/commands.log,80,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc"
+lk-import-noalias-20261006/current-only/commands.log,80,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/current-only/commands.log,80,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/current-only/commands.log,83,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc -o /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-cut.o
+lk-import-noalias-20261006/current-only/commands.log,83,field,mtriple,bpf
+lk-import-noalias-20261006/current-only/commands.log,83,field,mcpu,v3
+lk-import-noalias-20261006/current-only/commands.log,83,field,filetype,obj
+lk-import-noalias-20261006/current-only/commands.log,86,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-cut.o --out /workspaces/repository/results/lk-import-noalias-20261006/current-only/after-cut-btf.json
+lk-import-noalias-20261006/current-only/commands.log,90,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/noalias/after-cut-final.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/noalias/refused.bc
+lk-import-noalias-20261006/current-only/commands.log,91,observation,text,"caller-context retry requires a global member, not an entry or import: imported"
+lk-import-noalias-20261006/current-only/commands.log,93,observation,text,EXIT 1
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.first[0].btf_id,6
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.middle[0].btf_id,4
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/current-only/after-source-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,.length,3
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].variant,after-source
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values[0],-101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values[1],-1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values[2],0
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values[3],1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values[4],7
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].values[5],101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual[0],-90
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual[1],10
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual[2],11
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual[3],12
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual[4],18
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].actual[5],112
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[0],-90
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[1],10
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[2],11
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[3],12
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[4],18
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].replacement_expected[5],112
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].calls,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[0].host_only,true
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].variant,after-cut
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values[0],-101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values[1],-1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values[2],0
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values[3],1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values[4],7
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].values[5],101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual[0],-90
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual[1],10
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual[2],11
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual[3],12
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual[4],18
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].actual[5],112
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[0],-90
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[1],10
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[2],11
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[3],12
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[4],18
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].replacement_expected[5],112
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].calls,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[1].host_only,true
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].variant,native-only
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values[0],-101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values[1],-1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values[2],0
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values[3],1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values[4],7
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].values[5],101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual[0],-101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual[1],-1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual[2],0
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual[3],1
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual[4],7
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].actual[5],101
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected.length,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[0],-90
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[1],10
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[2],11
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[3],12
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[4],18
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].replacement_expected[5],112
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].calls,6
+lk-import-noalias-20261006/current-only/host-differentials.json,0,json,[2].host_only,true
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,rows,4
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows.length,4
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[3].length,1
+lk-import-noalias-20261006/current-only/inventory.tsv,0,json,small_rows[3][0],imported
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/current-only/after-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/current-only/summary.json,0,json,host_comparisons,18
+lk-import-noalias-20261006/current-only/summary.json,0,json,source_and_caches_unchanged,true
+lk-import-noalias-20261006/current-only/summary.json,0,json,btf_prototypes_unchanged,true
+lk-import-noalias-20261006/current-only/summary.json,0,json,import_boundary_protected,true
+lk-import-noalias-20261006/current-only/summary.json,0,json,programs_loaded,0
+lk-import-noalias-20261006/current-only/summary.json,0,json,admitted_functions,0
+lk-import-noalias-20261006/current-only/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-20261006/current-only/summary.json,0,json,composed_count,0
+lk-import-noalias-20261006/current-only/summary.json,0,json,execution,not_run
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,rows,1
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,small_rows.length,1
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/current-only/test-returns.tsv,0,json,small_rows[0][0],root 18
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.imported[0].btf_id,12
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.middle[0].btf_id,6
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])"",[""ptr([\""INT\"",\""long\"",8,\""SIGNED\"",0,64])""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.root[0].btf_id,10
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/current-only/after-cut-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/current-only/after-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,counts.kind.import_boundary,1
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/nonnull/native-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components.length,2
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].id,caller
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].member_functions.length,3
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].member_functions[0],first
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].member_functions[1],middle
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].member_functions[2],root
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].exports.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].exports[0].symbol,first
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].exports[0].btf.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].exports[0].btf[0].btf_id,14
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].exports[0].btf[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].exports[0].btf[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports[0].symbol,imported
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports[0].btf.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports[0].btf[0].canonical_prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports[0].btf[0].prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[0].imports[0].btf[0].type_versions.object,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].id,callee
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].member_functions.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].member_functions[0],imported
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports[0].symbol,imported
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports[0].btf.length,1
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports[0].btf[0].btf_id,11
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports[0].btf[0].canonical_prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports[0].btf[0].prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].exports[0].btf[0].type_versions.object,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/manifest.json,0,json,components[1].imports.length,0
+lk-import-noalias-20261006/nonnull/commands.log,2,repeated_observation,occurrences,28
+lk-import-noalias-20261006/nonnull/commands.log,2,repeated_observation,last_source_line,75
+lk-import-noalias-20261006/nonnull/commands.log,10,repeated_observation,occurrences,3
+lk-import-noalias-20261006/nonnull/commands.log,10,repeated_observation,last_source_line,77
+lk-import-noalias-20261006/nonnull/commands.log,13,repeated_observation,occurrences,4
+lk-import-noalias-20261006/nonnull/commands.log,13,repeated_observation,last_source_line,51
+lk-import-noalias-20261006/nonnull/commands.log,1,observation,text,COMMAND clang -g -O0 -Xclang -disable-O0-optnone -emit-llvm -c /workspaces/repository/.build/lk-component-linker/nonnull/source.c -o /workspaces/repository/.build/lk-component-linker/nonnull/raw.bc
+lk-import-noalias-20261006/nonnull/commands.log,3,observation,text,"COMMAND opt -passes=function(mem2reg),cgscc(function-attrs),verify /workspaces/repository/.build/lk-component-linker/nonnull/raw.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/source.bc"
+lk-import-noalias-20261006/nonnull/commands.log,3,field,passes,"function(mem2reg),cgscc(function-attrs),verify"
+lk-import-noalias-20261006/nonnull/commands.log,5,observation,text,COMMAND clang -g -O1 -c /workspaces/repository/.build/lk-component-linker/nonnull/source.c -o /workspaces/repository/results/lk-import-noalias-20261006/nonnull/image.o
+lk-import-noalias-20261006/nonnull/commands.log,7,observation,text,COMMAND pahole -J /workspaces/repository/results/lk-import-noalias-20261006/nonnull/image.o
+lk-import-noalias-20261006/nonnull/commands.log,9,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/nonnull/image.o --out /workspaces/repository/.build/lk-component-linker/nonnull/types.json
+lk-import-noalias-20261006/nonnull/commands.log,10,observation,text,BTF_TYPES 1 BTF_FUNCTIONS 4
+lk-import-noalias-20261006/nonnull/commands.log,12,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/nonnull/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/nonnull/source.bc --out /workspaces/repository/.build/lk-component-linker/nonnull/after-source-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/nonnull/after-source-calls.tsv
+lk-import-noalias-20261006/nonnull/commands.log,13,observation,text,LK_SCOPE_JOINS instances=0 analysis=explicit-kfunc-placement-only
+lk-import-noalias-20261006/nonnull/commands.log,13,field,instances,0
+lk-import-noalias-20261006/nonnull/commands.log,13,field,analysis,explicit-kfunc-placement-only
+lk-import-noalias-20261006/nonnull/commands.log,15,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/nonnull/after-source-linked.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/after-source-optimized.bc"
+lk-import-noalias-20261006/nonnull/commands.log,15,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/nonnull/commands.log,17,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/nonnull/after-source-optimized.bc /workspaces/repository/.build/lk-component-linker/nonnull/replacement.c -o /workspaces/repository/.build/lk-component-linker/nonnull/after-source.so
+lk-import-noalias-20261006/nonnull/commands.log,19,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/split --input /workspaces/repository/.build/lk-component-linker/nonnull/source.bc --out /workspaces/repository/.build/lk-component-linker/nonnull/cut --count 4 --cut-native-callees --native-addresses /workspaces/repository/.build/lk-component-linker/nonnull/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/nonnull/native.txt
+lk-import-noalias-20261006/nonnull/commands.log,20,observation,text,READY	0	/workspaces/repository/.build/lk-component-linker/nonnull/cut/units/0.bc
+lk-import-noalias-20261006/nonnull/commands.log,21,observation,text,READY	1	/workspaces/repository/.build/lk-component-linker/nonnull/cut/units/1.bc
+lk-import-noalias-20261006/nonnull/commands.log,22,observation,text,READY	2	/workspaces/repository/.build/lk-component-linker/nonnull/cut/units/2.bc
+lk-import-noalias-20261006/nonnull/commands.log,23,observation,text,READY	3	/workspaces/repository/.build/lk-component-linker/nonnull/cut/units/3.bc
+lk-import-noalias-20261006/nonnull/commands.log,24,observation,text,functions=4 requested=4
+lk-import-noalias-20261006/nonnull/commands.log,24,field,functions,4
+lk-import-noalias-20261006/nonnull/commands.log,24,field,requested,4
+lk-import-noalias-20261006/nonnull/commands.log,25,observation,text,parse_seconds=7.908970e-04
+lk-import-noalias-20261006/nonnull/commands.log,25,field,parse_seconds,7.908970e-04
+lk-import-noalias-20261006/nonnull/commands.log,26,observation,text,unit 0 seconds=5.592720e-04
+lk-import-noalias-20261006/nonnull/commands.log,26,field,seconds,5.592720e-04
+lk-import-noalias-20261006/nonnull/commands.log,27,observation,text,inventory 0/4
+lk-import-noalias-20261006/nonnull/commands.log,28,observation,text,unit 1 seconds=3.407570e-04
+lk-import-noalias-20261006/nonnull/commands.log,28,field,seconds,3.407570e-04
+lk-import-noalias-20261006/nonnull/commands.log,29,observation,text,unit 2 seconds=2.509950e-04
+lk-import-noalias-20261006/nonnull/commands.log,29,field,seconds,2.509950e-04
+lk-import-noalias-20261006/nonnull/commands.log,30,observation,text,unit 3 seconds=2.742460e-04
+lk-import-noalias-20261006/nonnull/commands.log,30,field,seconds,2.742460e-04
+lk-import-noalias-20261006/nonnull/commands.log,32,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/nonnull/manifest.json --component caller --entry root --units /workspaces/repository/.build/lk-component-linker/nonnull/cut/functions.tsv --native-addresses /workspaces/repository/.build/lk-component-linker/nonnull/addresses.tsv --native-btf-functions /workspaces/repository/.build/lk-component-linker/nonnull/native.txt --out /workspaces/repository/.build/lk-component-linker/nonnull/after-cut-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/nonnull/after-cut-calls.tsv
+lk-import-noalias-20261006/nonnull/commands.log,35,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/nonnull/after-cut-linked.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/after-cut-optimized.bc"
+lk-import-noalias-20261006/nonnull/commands.log,35,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/nonnull/commands.log,37,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/nonnull/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/nonnull/replacement.c -o /workspaces/repository/.build/lk-component-linker/nonnull/after-cut.so
+lk-import-noalias-20261006/nonnull/commands.log,39,observation,text,"COMMAND opt -passes=attributor,verify /workspaces/repository/.build/lk-component-linker/nonnull/cut/units/0.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/leaf.bc"
+lk-import-noalias-20261006/nonnull/commands.log,39,field,passes,"attributor,verify"
+lk-import-noalias-20261006/nonnull/commands.log,41,observation,text,COMMAND llvm-link --override=/workspaces/repository/.build/lk-component-linker/nonnull/leaf.bc /workspaces/repository/.build/lk-component-linker/nonnull/source.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/strong-source.bc
+lk-import-noalias-20261006/nonnull/commands.log,41,field,override,/workspaces/repository/.build/lk-component-linker/nonnull/leaf.bc
+lk-import-noalias-20261006/nonnull/commands.log,43,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/nonnull/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/nonnull/strong-source.bc --out /workspaces/repository/.build/lk-component-linker/nonnull/after-strong-linked.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/nonnull/after-strong-calls.tsv
+lk-import-noalias-20261006/nonnull/commands.log,46,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/nonnull/after-strong-linked.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/after-strong-optimized.bc"
+lk-import-noalias-20261006/nonnull/commands.log,46,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/nonnull/commands.log,48,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/nonnull/after-strong-optimized.bc /workspaces/repository/.build/lk-component-linker/nonnull/replacement.c -o /workspaces/repository/.build/lk-component-linker/nonnull/after-strong.so
+lk-import-noalias-20261006/nonnull/commands.log,50,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --manifest /workspaces/repository/.build/lk-component-linker/nonnull/manifest.json --component caller --entry root --input /workspaces/repository/.build/lk-component-linker/nonnull/source.bc --out /workspaces/repository/.build/lk-component-linker/nonnull/native.bc --graph /workspaces/repository/results/lk-import-noalias-20261006/nonnull/native-calls.tsv
+lk-import-noalias-20261006/nonnull/commands.log,53,observation,text,"COMMAND opt -passes=default<O2>,verify /workspaces/repository/.build/lk-component-linker/nonnull/native.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/native-host.bc"
+lk-import-noalias-20261006/nonnull/commands.log,53,field,passes,"default<O2>,verify"
+lk-import-noalias-20261006/nonnull/commands.log,55,observation,text,COMMAND clang -shared -fPIC /workspaces/repository/.build/lk-component-linker/nonnull/native-host.bc /workspaces/repository/.build/lk-component-linker/nonnull/identity.c -o /workspaces/repository/.build/lk-component-linker/nonnull/native.so
+lk-import-noalias-20261006/nonnull/commands.log,57,observation,text,COMMAND clang -g -O1 -emit-llvm -c /workspaces/repository/.build/lk-component-linker/nonnull/replacement.c -o /workspaces/repository/.build/lk-component-linker/nonnull/replacement.bc
+lk-import-noalias-20261006/nonnull/commands.log,59,observation,text,COMMAND llvm-link /workspaces/repository/.build/lk-component-linker/nonnull/after-cut-optimized.bc /workspaces/repository/.build/lk-component-linker/nonnull/replacement.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/global.bc
+lk-import-noalias-20261006/nonnull/commands.log,61,observation,text,"COMMAND opt -load-pass-plugin=/workspaces/repository/.build/lk-component-linker/subprograms.so -passes=ebpfos-component-subprograms,verify /workspaces/repository/.build/lk-component-linker/nonnull/global.bc -o /workspaces/repository/.build/lk-component-linker/nonnull/global.bc"
+lk-import-noalias-20261006/nonnull/commands.log,61,field,load-pass-plugin,/workspaces/repository/.build/lk-component-linker/subprograms.so
+lk-import-noalias-20261006/nonnull/commands.log,61,field,passes,"ebpfos-component-subprograms,verify"
+lk-import-noalias-20261006/nonnull/commands.log,63,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/nonnull/global.bc -o /workspaces/repository/results/lk-import-noalias-20261006/nonnull/global.o
+lk-import-noalias-20261006/nonnull/commands.log,63,field,mtriple,bpf
+lk-import-noalias-20261006/nonnull/commands.log,63,field,mcpu,v3
+lk-import-noalias-20261006/nonnull/commands.log,63,field,filetype,obj
+lk-import-noalias-20261006/nonnull/commands.log,65,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/nonnull/global.bc --caller-context-retry middle --out /workspaces/repository/.build/lk-component-linker/nonnull/middle-static.bc
+lk-import-noalias-20261006/nonnull/commands.log,66,observation,text,"{""admission"":""not_run"",""caller_context_retry"":""middle"",""policy"":""static"",""scope"":""one existing member's LLVM and BTF linkage; unchanged bodies and boundaries""}"
+lk-import-noalias-20261006/nonnull/commands.log,68,observation,text,COMMAND /workspaces/repository/.build/lk-component-linker/link --input /workspaces/repository/.build/lk-component-linker/nonnull/middle-static.bc --caller-context-retry imported --out /workspaces/repository/.build/lk-component-linker/nonnull/refused.bc
+lk-import-noalias-20261006/nonnull/commands.log,69,observation,text,"caller-context retry requires a global member, not an entry or import: imported"
+lk-import-noalias-20261006/nonnull/commands.log,71,observation,text,COMMAND llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/nonnull/middle-static.bc -o /workspaces/repository/results/lk-import-noalias-20261006/nonnull/middle-static.o
+lk-import-noalias-20261006/nonnull/commands.log,71,field,mtriple,bpf
+lk-import-noalias-20261006/nonnull/commands.log,71,field,mcpu,v3
+lk-import-noalias-20261006/nonnull/commands.log,71,field,filetype,obj
+lk-import-noalias-20261006/nonnull/commands.log,73,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/nonnull/global.o --out /workspaces/repository/results/lk-import-noalias-20261006/nonnull/global-btf.json
+lk-import-noalias-20261006/nonnull/commands.log,76,observation,text,COMMAND /workspaces/repository/.build/m3-cpp-port/btf-versions --btf /workspaces/repository/results/lk-import-noalias-20261006/nonnull/middle-static.o --out /workspaces/repository/results/lk-import-noalias-20261006/nonnull/middle-static-btf.json
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,.length,3
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].variant,after-source
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[0],-101
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[1],-2
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[2],-1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[5],7
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[6],8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].values[7],101
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[0],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[1],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[2],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[5],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[6],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].observed[7],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[0],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[1],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[2],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[5],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[6],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].replacement_expected[7],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].provider_calls,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[0].host_only,true
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].variant,after-cut
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[0],-101
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[1],-2
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[2],-1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[5],7
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[6],8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].values[7],101
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[0],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[1],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[2],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[5],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[6],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].observed[7],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[0],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[1],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[2],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[5],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[6],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].replacement_expected[7],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].provider_calls,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[1].host_only,true
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].variant,after-strong
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[0],-101
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[1],-2
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[2],-1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[5],7
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[6],8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].values[7],101
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[0],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[1],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[2],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[5],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[6],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].observed[7],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected.length,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[0],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[1],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[2],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[3],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[4],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[5],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[6],0
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].replacement_expected[7],1
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].provider_calls,8
+lk-import-noalias-20261006/nonnull/host-differentials.json,0,json,[2].host_only,true
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[0][1],first
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[2][1],imported
+lk-import-noalias-20261006/nonnull/after-strong-calls.tsv,0,json,small_rows[2][2],component_entry_pending
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,rows,4
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,columns[0],function
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows.length,4
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[0][0],root
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[1].length,1
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[2].length,1
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[2][0],middle
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[3].length,1
+lk-import-noalias-20261006/nonnull/inventory.tsv,0,json,small_rows[3][0],imported
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/nonnull/after-source-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/nonnull/summary.json,0,json,host_comparisons,32
+lk-import-noalias-20261006/nonnull/summary.json,0,json,before_observed,null
+lk-import-noalias-20261006/nonnull/summary.json,0,json,replacement_result_preserved,true
+lk-import-noalias-20261006/nonnull/summary.json,0,json,source_and_caches_unchanged,true
+lk-import-noalias-20261006/nonnull/summary.json,0,json,emitted_btf_prototypes_unchanged,true
+lk-import-noalias-20261006/nonnull/summary.json,0,json,programs_loaded,0
+lk-import-noalias-20261006/nonnull/summary.json,0,json,admitted_functions,0
+lk-import-noalias-20261006/nonnull/summary.json,0,json,per_call_cost_ns,null
+lk-import-noalias-20261006/nonnull/summary.json,0,json,composed_count,0
+lk-import-noalias-20261006/nonnull/summary.json,0,json,execution,not_run
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.imported[0].btf_id,15
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.imported[0].type_versions.object,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.middle[0].btf_id,7
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.middle[0].type_versions.object,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.root[0].btf_id,11
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object.length,2
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].btf_id,6
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].canonical_field_types.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].canonical_field_types[0],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].fields.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].fields[0].length,4
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].fields[0][0],value
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].fields[0][1],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].fields[0][2],0
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].fields[0][3],0
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].size,8
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[0].version,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].btf_id,14
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].canonical_field_types.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].canonical_field_types[0],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].fields.length,1
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].fields[0].length,4
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].fields[0][0],value
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].fields[0][1],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].fields[0][2],0
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].fields[0][3],0
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].size,8
+lk-import-noalias-20261006/nonnull/middle-static-btf.json,0,json,type_versions.object[1].version,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,rows,1
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,columns.length,1
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,columns[0],column_1
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,header_recognized,false
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,schema_known,false
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,schema_source,unknown
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,small_rows.length,1
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,small_rows[0].length,1
+lk-import-noalias-20261006/nonnull/test-returns.tsv,0,json,small_rows[0][0],root 1
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[0][0],first
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[0][1],middle
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[0][2],compiled_direct
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[1][0],middle
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[1][1],imported
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[1][2],component_entry_pending
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/nonnull/after-cut-calls.tsv,0,json,small_rows[2][2],compiled_direct
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.first.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.first[0].btf_id,3
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.first[0].canonical_prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.first[0].prototype,"[""fn"",""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.imported.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.imported[0].btf_id,15
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.imported[0].canonical_prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.imported[0].prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.imported[0].type_versions.object,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.middle.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.middle[0].btf_id,7
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.middle[0].canonical_prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.middle[0].prototype,"[""fn"",""ptr(struct object)"",[""[\""INT\"",\""long\"",8,\""SIGNED\"",0,64]""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.middle[0].type_versions.object,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.root.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.root[0].btf_id,11
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.root[0].canonical_prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,functions.root[0].prototype,"[""fn"",""[\""INT\"",\""int\"",4,\""SIGNED\"",0,32]"",[""ptr(void)""]]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object.length,2
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].btf_id,6
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].canonical_field_types.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].canonical_field_types[0],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].fields.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].fields[0].length,4
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].fields[0][0],value
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].fields[0][1],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].fields[0][2],0
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].fields[0][3],0
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].size,8
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[0].version,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].btf_id,14
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].canonical_field_types.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].canonical_field_types[0],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].fields.length,1
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].fields[0].length,4
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].fields[0][0],value
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].fields[0][1],"[""INT"",""long"",8,""SIGNED"",0,64]"
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].fields[0][2],0
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].fields[0][3],0
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].size,8
+lk-import-noalias-20261006/nonnull/global-btf.json,0,json,type_versions.object[1].version,b7dfc5c699b5164652c1a2ed8bd3e3c6c625ecb6e99b247941a0aa361c89d520
+lk-import-noalias-20261006/plan-test.log,1,observation,text,"LK_CPP_PLAN_HOST_PASS typed bindings, refusals, SCC order, members, counted-native separation"
+lk-import-noalias-20261006/calls.tsv,0,json,rows,3
+lk-import-noalias-20261006/calls.tsv,0,json,columns.length,3
+lk-import-noalias-20261006/calls.tsv,0,json,columns[0],caller
+lk-import-noalias-20261006/calls.tsv,0,json,columns[1],callee
+lk-import-noalias-20261006/calls.tsv,0,json,columns[2],kind
+lk-import-noalias-20261006/calls.tsv,0,json,malformed_rows,0
+lk-import-noalias-20261006/calls.tsv,0,json,header_recognized,true
+lk-import-noalias-20261006/calls.tsv,0,json,schema_known,true
+lk-import-noalias-20261006/calls.tsv,0,json,schema_source,named header
+lk-import-noalias-20261006/calls.tsv,0,json,counts.kind.component_entry_pending,1
+lk-import-noalias-20261006/calls.tsv,0,json,counts.kind.compiled_direct,2
+lk-import-noalias-20261006/calls.tsv,0,json,outcomes.length,0
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows.length,3
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[0].length,3
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[0][0],middle
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[0][1],imported
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[0][2],component_entry_pending
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[1].length,3
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[1][0],first
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[1][1],middle
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[1][2],compiled_direct
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[2].length,3
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[2][0],root
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[2][1],first
+lk-import-noalias-20261006/calls.tsv,0,json,small_rows[2][2],compiled_direct
