@@ -52,3 +52,9 @@ The first run's failure was the separate
 [SMP callback context assumption](smp-callback-task-context.md), not a memory
 failure. [Design P4/P7/P8](../design.md) owns source effects, context and machine
 operations; [AGENTS.md](../../AGENTS.md) owns the bounded execution claims.
+
+Follow-up: the [immediate warm/change/access control](pte-fence-versus-tlb-invalidation.md)
+later exposed 2,047 stale native loads and 3,071 stale stores after a PTE write
+plus MFENCE, with every immediate-INVLPG case matching the new mapping. It
+does not retroactively identify why this earlier carrier showed zero stale
+accesses; warming, CPU-local changes and intervening work differ.
