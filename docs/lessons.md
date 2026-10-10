@@ -154,6 +154,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Root reads did not test ConfigMap’s permission behavior](lessons/configmap-consumer-credentials.md) — Mapped ownership and retained supplementary groups invalidated the initial permission oracle.
 - [A missing preload library did not identify the plugin doing translation](lessons/dmtcp-internal-plugin-activation.md) — DMTCP’s internal PathTranslator worked while an obsolete launcher option tried to preload absent code.
 - [An unused post-destroy lookup had disabled the baseline’s normal cache](lessons/sandboxfs-baseline-cache-ttl.md) — Immediate disappearance was outside the Bazel workload but forced sandboxfs metadata caching off.
+- [The FUSE baseline cached more than the focal policy objects](lessons/fuse-cache-scope-confound.md) — Alternating boots could not remove a systematic lower-filesystem and page-fault asymmetry.
+- [Recording teardown did not establish when it happened](lessons/continuation-teardown-event-order.md) — The descriptor-continuation oracle needed teardown between directory open and the first relative operation.
 
 
 ## Infrastructure
@@ -197,6 +199,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A clean Git status produced an empty report file](lessons/clean-status-empty-file.md) — The report required content where file existence was the valid condition.
 - [Parsing the guest Makefile eagerly queried source Git](lessons/eager-make-guest-identity.md) — A deferred variable avoided identity lookup until the value was actually needed.
 - [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
+- [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
 
 
 ## Process
