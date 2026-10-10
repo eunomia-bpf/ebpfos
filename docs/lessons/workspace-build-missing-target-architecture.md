@@ -1,0 +1,25 @@
+# The Workspace image assumed its builder supplied an architecture
+
+A development image's binary-selection argument must be available in the actual Workspace build. The September Dockerfile selected an architecture-specific executable from `TARGETARCH`, but declared that argument without a default. A builder that did not supply it would take the unsupported-architecture exit before the compiler environment was ready. This is a source-derived consequence of the [September 3 repair](https://github.com/eunomia-bpf/ebpfos/commit/9c3f5da346c831ed1426c1cd3123f8a72bdf1231), not a recovered build log.
+
+## What happened
+
+On 2026-09-03 [9c3f5da3](https://github.com/eunomia-bpf/ebpfos/commit/9c3f5da346c831ed1426c1cd3123f8a72bdf1231), titled `devcontainer:default-envbuilder-target-architecture`, changed only `ARG TARGETARCH` to `ARG TARGETARCH=amd64`. The [whole Dockerfile](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/Dockerfile) selects `agentsight-x86_64` for amd64 and `agentsight-aarch64` for arm64, checks the selected download against its corresponding digest, and exits with status 2 for any other value. The patch preserves those branches and checks; it supplies an x86 default rather than demonstrating architecture detection.
+
+The [whole Compose file](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/compose.yaml) names that Dockerfile without an explicit build-argument entry. The [whole devcontainer definition](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/devcontainer.json) names the Compose service and startup scripts. These files establish the repository's build dependency; they do not establish which arguments the external builder injected. The one-line repair retains no failing stderr, image-build result, results path or KVM run. The actual historical builder invocation and subsequent startup outcome remain **unreported**. [Complete repair](https://github.com/eunomia-bpf/ebpfos/commit/9c3f5da346c831ed1426c1cd3123f8a72bdf1231).
+
+## Root cause
+
+Inference: binary selection assumed an argument supplied outside the Dockerfile, while the checked-in Compose invocation supplied no explicit value. A download digest checks the selected bytes; it does not establish that the selected instruction set matches the machine executing them. The default repairs the absent-value case for the intended x86 Workspace, but this patch alone does not prove an omitted argument on an arm64 builder is safe. [Argument, case selection and download check](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/Dockerfile).
+
+## Options and trade-offs
+
+An amd64 default is a small repair for the x86 build and requires little maintenance; extending that assumption to other Workspace machines could select the wrong executable. Passing the actual target explicitly keeps the existing two-architecture selection at integration effort. Refusing an absent or unsupported target gives an early, honest preparation failure but leaves the Workspace unavailable until its build configuration is fixed. Removing the optional observer could reduce dependencies if startup no longer needs it; the [retained startup definition](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/devcontainer.json) is evidence to inspect before making that change. No build-time saving or runtime-performance comparison is recorded. These options concern compiler infrastructure, preserve Linux behavior and stock verifier semantics, and fit [today's C++ compilation path](../design.md#compilation).
+
+## Decision and rule location
+
+The historical repair chose the amd64 default while retaining explicit arm64 and unsupported-value branches. The fact lives in the [historical Dockerfile](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/Dockerfile); it is not a universal multiarchitecture rule. [AGENTS.md](../../AGENTS.md#precedence) owns external Workspace constraints and truthful delivery, and [the later Workspace deletion lesson](workspace-dev-image.md) records why startup bindings also matter during cleanup. The missing invocation/outcome remains historically **open**; this collection grants no compiler admission or execution credit.
+
+## Notice it early
+
+Inspect the build arguments received by the actual Workspace builder before diagnosing the download or kernel build. Proposed controls include an omitted argument, explicit amd64, explicit arm64 and an unsupported value; separately check the selected executable on the intended image architecture. Those controls were not executed in this audit. Keep image preparation and real KVM/compiler results separate, and preserve actual startup errors when available. [Historical selection and failure branch](https://github.com/eunomia-bpf/ebpfos/blob/9c3f5da346c831ed1426c1cd3123f8a72bdf1231/.devcontainer/Dockerfile), [execution evidence rule](../../AGENTS.md#execution-evidence).

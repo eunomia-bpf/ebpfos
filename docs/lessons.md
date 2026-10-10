@@ -888,6 +888,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [The Workspace image assumed its builder supplied an architecture](lessons/workspace-build-missing-target-architecture.md) — An amd64 default repaired absent-argument selection; the external builder invocation and startup outcome remain unreported.
 - [A clear-DF control triggered objtool's redundant-CLD diagnostic](lessons/objtool-redundant-cld-in-controls.md) — Separate assembly paths preserved both tested flag modes and cleared the build warning without changing the measured outcomes.
 - [BTF did not supply the kfunc’s executable address](lessons/btf-did-not-supply-kfunc-address-resolution.md) — The tiny diagnostic configuration needed the actual symbol resolver as well as BTF; no dedicated guest success was recorded.
 - [A filesystem path did not name the retained tar member](lessons/archive-member-root-versus-filesystem-path.md) — An extra results prefix failed archive validation while raw stayed intact until corrected member-relative lookup passed.
