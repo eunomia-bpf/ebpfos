@@ -6,6 +6,8 @@ Kernel exception metadata describes what a fault does to status, values and cont
 
 The starting lessons cites [7ebc90da](https://github.com/eunomia-bpf/ebpfos/commit/7ebc90da), [87fc5a70](https://github.com/eunomia-bpf/ebpfos/commit/87fc5a70) and [032cd541](https://github.com/eunomia-bpf/ebpfos/commit/032cd541): type 3 reports fault status, type 20 zero-pads a word load whose first word must be readable, and type 9 covers MSR access. The [P KOperation archive](../history/2026-10-10-p-planner-kop-opcodes-rounds.md) and [user-copy design](../idioms/user-copies.md) retain October instruction/section requirements.
 
+A configured alternative can leave an exception record at a NOP or internal direct branch. The record then supplies no fault edge: importing its fixup made dead code executable in the compiler CFG. Evidence: `results/p-inert-ex-20261010.tar.gz`, configured control-flow KVM comparisons and host controls. The real later faulting REP MOVSQ in `rep_movs_alternative` still needs its own descriptor; this repair alone adds no admission.
+
 ## Root cause
 
 Inference: common metadata syntax encouraged a common fixup interpretation, although the kernel headers assign distinct semantics.
@@ -24,4 +26,4 @@ Read the exact configured exception type and handler before lowering. Include bo
 
 ## Related lessons
 
-[fault semantics](fault-semantics.md), [nontext sections](nontext-sections.md), [explicit relocations](explicit-relocations.md).
+[linked MC branch PCs](linked-mc-pcs.md), [fault semantics](fault-semantics.md), [nontext sections](nontext-sections.md), [explicit relocations](explicit-relocations.md).

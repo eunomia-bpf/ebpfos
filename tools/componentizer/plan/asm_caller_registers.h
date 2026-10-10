@@ -117,7 +117,10 @@ class NativeCallerRegisters {
       if (start<symbol.address || start-symbol.address>=symbol.size) continue;
       uint64_t target=address(record.replacement);
       if (record.kind=="__ex_table" || record.kind=="__jump_table") {
-        if (!positions.count(start) || !positions.count(target)) return {};
+        if (!positions.count(start)) return {};
+        if (useConfigured && record.kind=="__ex_table" &&
+            nonfaultingExceptionSite(decoded[positions.at(start)],decoder)) continue;
+        if (!positions.count(target)) return {};
         (record.kind=="__ex_table"?exceptional:jumps)[start]=target;
       } else if (record.kind==".altinstructions") {
         if (!positions.count(start)) return {};
@@ -199,7 +202,12 @@ class NativeCallerRegisters {
           else if ((opcode=="MOV64ri" || opcode=="MOV64ri32") && inst.getNumOperands()==2 &&
               inst.getOperand(1).isImm() && uint64_t(inst.getOperand(1).getImm())<=UINT32_MAX) state|=bit(reg->index);
         };
-        if (desc.hasUnmodeledSideEffects() && !memoryString(opcode)) state=0;
+        // A resolved internal branch changes control flow, not GP register
+        // bits. MC marks some branches as having unmodeled effects; that
+        // flag must not erase facts carried by their actual CFG edges.
+        bool internalBranch=desc.isBranch() && !desc.isIndirectBranch() &&
+            item.target && positions.count(*item.target) && !inst.getFlags();
+        if (desc.hasUnmodeledSideEffects() && !memoryString(opcode) && !internalBranch) state=0;
         else {
           for (unsigned n=0;n<desc.getNumDefs() && n<inst.getNumOperands();++n)
             if (inst.getOperand(n).isReg()) define(inst.getOperand(n).getReg());

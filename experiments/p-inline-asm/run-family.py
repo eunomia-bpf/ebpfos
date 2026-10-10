@@ -155,20 +155,34 @@ try:
         catalog=dict(functions=[dict(function=name,size=1,
             source_candidates=[dict(object=str(build/'calls.o'),nonrelocated_bytes_match=True)])
             for name in names])
-        if args.family=='caller-registers':
-            # The native binary supplies the actual caller instruction stream.
-            # Feature 297 is absent in the configured canonical machine, so
-            # its original NOP bytes also are the native execution oracle.
+        if args.family in ('caller-registers','configured-cfg'):
+            # Retain the actual linked native instruction stream. The
+            # caller-register family uses original NOPs (feature 297 absent);
+            # the CFG family selects an equivalent JMP (feature 112 set).
             command('native',['clang-18','-O2','-g','-static','-fuse-ld=lld-18',
                 '-Wl,-Map='+str(build/'native.map'),'-DNATIVE_ORACLE',source,build/'calls.o','-o',build/'oracle'])
             native_built=True;caller_image=str(build/'oracle')
             catalog['linker_map']=str(build/'native.map')
+            if args.family=='configured-cfg':
+                # Exercise the unattributed-extent path with a linked ELF.
+                # Its selected replacement JMP crosses executable sections;
+                # an .o relocation must not stand in for that decoder test.
+                command('native-symbols',['llvm-nm-18','-S','--defined-only',build/'oracle'])
+                symbols={}
+                for line in (out/'native-symbols.log').read_text().splitlines():
+                    fields=line.split()
+                    if len(fields)==4 and fields[3] in names:
+                        symbols[fields[3]]=(fields[0],int(fields[1],16))
+                catalog['functions']=[dict(function=name,address=symbols[name][0],
+                    size=symbols[name][1],source_candidates=[]) for name in names]
             for original,retained in (('oracle','native.elf'),('native.map','native.map'),('calls.o','calls.o')):
                 shutil.copy2(build/original,out/retained)
-            (out/'retained-catalog.json').write_text(json.dumps(dict(
-                linker_map=str(out/'native.map'),functions=[dict(function=name,size=1,
+            retained=dict(catalog,linker_map=str(out/'native.map'))
+            if args.family=='caller-registers':
+                retained['functions']=[dict(function=name,size=1,
                     source_candidates=[dict(object=str(out/'calls.o'),nonrelocated_bytes_match=True)])
-                    for name in names])))
+                    for name in names]
+            (out/'retained-catalog.json').write_text(json.dumps(retained))
         (build/'catalog.json').write_text(json.dumps(catalog))
         file_bindings=['-load-pass-plugin='+str(args.kop_bindings_plugin.resolve())] if args.kop_bindings_plugin else []
         file_pass=('ebpfos-percpu-storage,' if args.family=='calls' else '')+'ebpfos-koperation-bindings,' if args.kop_bindings_plugin else ''

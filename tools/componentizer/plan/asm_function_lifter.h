@@ -27,6 +27,20 @@ struct FunctionInstruction {
   std::optional<SectionLocation> data;
 };
 
+// An alternative can put a NOP or an internal direct branch at an original
+// exception site. Neither instruction faults on a data access, so Linux never
+// consults that entry. In particular, do not make its otherwise dead fixup an
+// executable CFG edge. Calls, indirect/external transfers and all memory or
+// machine instructions retain their recovery requirements.
+inline bool nonfaultingExceptionSite(const FunctionInstruction &item,
+                                    const ObjectDecoder &decoder) {
+  StringRef opcode=decoder.opcodes->getName(item.inst.getOpcode());
+  if (item.inst.getFlags()) return false;
+  if (opcode=="NOOP" || opcode=="NOOPL") return true;
+  const auto &desc=decoder.opcodes->get(item.inst.getOpcode());
+  return desc.isBranch() && !desc.isIndirectBranch() && item.branch.has_value();
+}
+
 inline unsigned streamingStoreWidth(StringRef opcode) {
   return opcode=="MOVNTImr"?32:opcode=="MOVNTI_64mr"?64:0;
 }
@@ -70,17 +84,30 @@ inline Expected<std::vector<FunctionInstruction>> decodeFunctionRange(
     return {};
   };
   std::vector<FunctionInstruction> instructions;
+  bool linked=cast<object::ELFObjectFileBase>(&object)->getEType()!=ELF::ET_REL;
   for (uint64_t offset=0;offset<length;) {
     FunctionInstruction item;item.offset=logical+offset;
     if (!decoder.decode(bytes.drop_front(offset),physical.offset+offset,item.inst,item.size) || item.size>length-offset)
       return createStringError(inconvertibleErrorCode(),"decode failed at logical offset %llu",
                                (unsigned long long)item.offset);
     uint64_t destination;
-    if (decoder.analysis->evaluateBranch(item.inst,physical.offset+offset,item.size,destination)) {
-      item.controlTarget=SectionLocation{physical.section,destination};
-      item.branch=targetOffset(physical.section,destination);
+    uint64_t pc=physical.offset+offset+(linked?physical.section.getAddress():0);
+    if (decoder.analysis->evaluateBranch(item.inst,pc,item.size,destination)) {
+      auto targetSection=physical.section;
+      if (linked) {
+        bool found=false;
+        for (auto section:object.sections())
+          if ((object::ELFSectionRef(section).getFlags()&ELF::SHF_EXECINSTR) &&
+              destination>=section.getAddress() && destination-section.getAddress()<section.getSize()) {
+            targetSection=section;destination-=section.getAddress();found=true;break;
+          }
+        if (!found) return createStringError(inconvertibleErrorCode(),
+            "linked control transfer is outside executable sections");
+      }
+      item.controlTarget=SectionLocation{targetSection,destination};
+      item.branch=targetOffset(targetSection,destination);
       if (!item.branch) {
-        item.externalFunction=namedFunction(physical.section,destination);
+        item.externalFunction=namedFunction(targetSection,destination);
         item.externalFunctionDefined=!item.externalFunction.empty();
       }
     }
@@ -213,7 +240,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       // Include fault successors before validating their handler. Otherwise
       // a handler reachable only through a fault could be discarded as dead.
       for (const auto &record:*records) {
-        if (record.kind!="__ex_table") continue;
+        if (record.kind!="__ex_table" || nonfaultingExceptionSite(item,decoder)) continue;
         auto site=locate(record.original);
         if (site && *site==pc)
           if (auto target=locate(record.replacement)) work.push_back(*target);
@@ -271,6 +298,7 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       if (!reachable().count(offset)) continue;
       processed.insert(recordIndex);progress=true;
       auto instruction=llvm::find_if(instructions,[&](const auto &item) {return item.offset==offset;});
+      if (instruction!=instructions.end() && nonfaultingExceptionSite(*instruction,decoder)) continue;
       StringRef opcode=instruction==instructions.end()?StringRef():
           decoder.opcodes->getName(instruction->inst.getOpcode());
       bool repeatedMove=opcode=="MOVSB" && instruction->inst.getFlags()==decoder.repeatPrefix &&

@@ -36,6 +36,85 @@ class ConfiguredCFG(unittest.TestCase):
                             '-S', '-o', work/'output.ll'], check=True, capture_output=True, env=env)
             return json.loads((work/'report.json').read_text()), (work/'output.ll').read_text()
 
+    def test_nonfaulting_configured_exception_sites_have_no_recovery_edge(self):
+        source='''.text
+.globl leaf
+.type leaf,@function
+leaf:
+1: movq (%rdi),%rax
+.fill 2,1,0x90
+2: leaq 17(%rdi),%rax
+retq
+3: movl $0,%eax
+retq
+.size leaf,.-leaf
+.pushsection .altinstr_replacement,"ax"
+4: jmp 2b
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection
+.pushsection __ex_table,"a"
+.balign 4
+.long 1b-.,3b-.,3
+.popsection
+'''
+        report, ir=self.run_batch(source, 'declare i64 @leaf(ptr)\n', ['leaf'], 1)
+        self.assertEqual(report['lifted'], 1, report)
+        self.assertNotIn('asm ', ir)
+        # The original load still needs real fault semantics when selected.
+        report, _=self.run_batch(source, 'declare i64 @leaf(ptr)\n', ['leaf'], 0)
+        self.assertEqual(report['lifted'], 0, report)
+        self.assertIn('descriptor', report['functions'][0]['failure'])
+        # An active branch to the fixup must not be pruned merely because
+        # the branch itself cannot fault.
+        report, _=self.run_batch(source.replace('4: jmp 2b', '4: jmp 3b').replace('3: movl $0,%eax\nretq', '3: ud2'),
+                               'declare i64 @leaf(ptr)\n', ['leaf'], 1)
+        self.assertEqual(report['lifted'], 0, report)
+
+    def test_inert_exception_record_does_not_erase_native_register_facts(self):
+        source='''.text
+.globl leaf
+.type leaf,@function
+leaf: addq $17,%rax
+retq
+.size leaf,.-leaf
+.globl caller
+.type caller,@function
+caller:
+movl %edi,%eax
+1: .skip 10,0x90
+2: call leaf
+retq
+.size caller,.-caller
+.pushsection .altinstr_replacement,"ax"
+4: jmp 2b
+5:
+.popsection
+.pushsection .altinstructions,"a"
+.long 1b-.,4b-.,7
+.byte 2b-1b,5b-4b
+.popsection
+.pushsection __ex_table,"a"
+.balign 4
+.long 1b-.,2b-.,3
+.popsection
+'''
+        ir='''define i64 @caller(i32 %v) {
+%r=call i64 asm sideeffect "call leaf", "={ax},{ax}"(i32 %v)
+ret i64 %r
+}
+'''
+        for feature in (0,1):
+            report, _=self.run_batch(source, ir, ['leaf'], feature, native=True)
+            self.assertEqual(report['lifted'], 1, report)
+            self.assertEqual(report['functions'][0]['native_caller_zero_high_inputs'], [0])
+        report, _=self.run_batch(source.replace('4: jmp 2b',
+            '4: movabsq $0x100000000,%rax'), ir, ['leaf'], 1, native=True)
+        self.assertEqual(report['lifted'], 0, report)
+
     def test_only_unreachable_instructions_and_fault_records_are_removed(self):
         source='''.text
 .globl leaf
