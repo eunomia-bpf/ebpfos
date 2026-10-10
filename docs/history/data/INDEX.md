@@ -1974,7 +1974,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | sc-asm-call-effects-20261009-archive-audit.json | 4,096 | 2026-10-09 | SC: sc-asm-call-effects-20261009-archive-audit.json |  |  | retained file |
 | sc-asm-call-effects-20261009.tar.gz | 27,561,984 | 2026-10-09 | SC: sc-asm-call-effects-20261009 |  |  | retained archive |
 | sc-assembly-write-domains-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-assembly-write-domains-20261009 |  |  | retained file |
-| sc-assembly-write-domains-20261009.tar.gz | 22,044,672 | 2026-10-09 | SC: sc-assembly-write-domains-20261009 |  |  | retained archive |
+| sc-assembly-write-domains-20261009.tar.gz | 22,044,672 | 2026-10-09 | SC: sc-assembly-write-domains-20261009 | [analysis](sc-assembly-write-domains-20261009.tar.gz.md) | [CSV](sc-assembly-write-domains-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | sc-bit-string-effects-20261009.tar.audit.json | 4,096 | 2026-10-09 | SC: sc-bit-string-effects-20261009 | [sc-bit-string-effects-20261009.tar.audit.json.md](../../../docs/history/data/sc-bit-string-effects-20261009.tar.audit.json.md) | [sc-bit-string-effects-20261009.tar.audit.json.key.csv](../../../docs/history/data/sc-bit-string-effects-20261009.tar.audit.json.key.csv) | retained archive; M2 reviewed (further review retained) |
 | sc-bit-string-effects-20261009.tar.gz | 19,660,800 | 2026-10-09 | SC: sc-bit-string-effects-20261009 | [sc-bit-string-effects-20261009.tar.gz.md](../../../docs/history/data/sc-bit-string-effects-20261009.tar.gz.md) | [sc-bit-string-effects-20261009.tar.gz.key.csv](../../../docs/history/data/sc-bit-string-effects-20261009.tar.gz.key.csv) | retained archive; M2 reviewed (further review retained) |
 | sc-bitfield-code-transport-20261009-archive-audit.json | 4,096 | 2026-10-09 | SC: sc-bitfield-code-transport-20261009-archive-audit.json |  |  | retained file |
@@ -2114,7 +2114,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-writer-next9-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-next9-20261009 |  |  | retained archive |
 | u-writer-values-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-writer-values-20261009 |  |  | retained archive |
 | u-zero-stores-20261009.tar.gz | 4,096 | 2026-10-09 | U: u-zero-stores-20261009 |  |  | retained archive |
-| v-arg-read-graphs-20261009.tar.gz | 15,269,888 | 2026-10-09 | V: v-arg-read-graphs-20261009 |  |  | retained archive |
+| v-arg-read-graphs-20261009.tar.gz | 15,269,888 | 2026-10-09 | V: v-arg-read-graphs-20261009 | [analysis](v-arg-read-graphs-20261009.tar.gz.md) | [CSV](v-arg-read-graphs-20261009.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-bounded-writer-loops-20261009.tar.gz | 13,611,008 | 2026-10-09 | V: v-bounded-writer-loops-20261009 |  |  | retained archive |
 | v-byval-arguments-20261009.tar.gz | 11,198,464 | 2026-10-09 | V: v-byval-arguments-20261009 | [v-byval-arguments-20261009.tar.gz.md](../../../docs/history/data/v-byval-arguments-20261009.tar.gz.md) | [v-byval-arguments-20261009.tar.gz.key.csv](../../../docs/history/data/v-byval-arguments-20261009.tar.gz.key.csv) | retained archive; M2 reviewed (further review retained) |
 | v-callback-result-reads-20261009.tar.gz | 7,352,320 | 2026-10-09 | V: v-callback-result-reads-20261009 |  |  | retained archive |

@@ -1965,7 +1965,7 @@ sc-ambiguous-write-domains-20261009.tar.gz,38254011,38260736,2026-10-09,name,SC,
 sc-asm-call-effects-20261009-archive-audit.json,360,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T07:56:47.432791+00:00,0,
 sc-asm-call-effects-20261009.tar.gz,27555677,27561984,2026-10-09,name,SC,,,retained archive,,2026-10-09T07:56:17.196149+00:00,0,
 sc-assembly-write-domains-20261009.tar.audit.json,327,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T05:42:54.389531+00:00,0,
-sc-assembly-write-domains-20261009.tar.gz,22036739,22044672,2026-10-09,name,SC,,,retained archive,,2026-10-09T05:42:53.423509+00:00,0,
+sc-assembly-write-domains-20261009.tar.gz,22036739,22044672,2026-10-09,name,SC,docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md,docs/history/data/sc-assembly-write-domains-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:42:53.423509+00:00,0,2026-10-09T05:42:49+00:00
 sc-bit-string-effects-20261009.tar.audit.json,265,4096,2026-10-09,name,SC,docs/history/data/sc-bit-string-effects-20261009.tar.audit.json.md,docs/history/data/sc-bit-string-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T02:52:11.629274+00:00,0,2026-10-09T02:52:11+00:00
 sc-bit-string-effects-20261009.tar.gz,19655118,19660800,2026-10-09,name,SC,docs/history/data/sc-bit-string-effects-20261009.tar.gz.md,docs/history/data/sc-bit-string-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T02:52:10.668253+00:00,0,2026-10-09T02:52:06+00:00
 sc-bitfield-code-transport-20261009-archive-audit.json,1916,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T16:16:26.660431+00:00,0,
@@ -2105,7 +2105,7 @@ u-writer-next8-20261009.tar.gz,2046,4096,2026-10-09,name,U,,,retained archive,,2
 u-writer-next9-20261009.tar.gz,466,4096,2026-10-09,name,U,,,retained archive,,2026-10-09T13:26:07.539885+00:00,0,
 u-writer-values-20261009.tar.gz,2614,4096,2026-10-09,name,U,,,retained archive,,2026-10-09T13:25:45.189406+00:00,0,
 u-zero-stores-20261009.tar.gz,1204,4096,2026-10-09,name,U,,,retained archive,,2026-10-09T13:25:06.587579+00:00,0,
-v-arg-read-graphs-20261009.tar.gz,15265741,15269888,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T05:35:52.194176+00:00,0,
+v-arg-read-graphs-20261009.tar.gz,15265741,15269888,2026-10-09,name,V,docs/history/data/v-arg-read-graphs-20261009.tar.gz.md,docs/history/data/v-arg-read-graphs-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T05:35:52.194176+00:00,0,2026-10-09T05:35:49+00:00
 v-bounded-writer-loops-20261009.tar.gz,13607356,13611008,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T14:41:54.980320+00:00,0,
 v-byval-arguments-20261009.tar.gz,11193518,11198464,2026-10-09,name,V,docs/history/data/v-byval-arguments-20261009.tar.gz.md,docs/history/data/v-byval-arguments-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T02:54:03.226666+00:00,0,2026-10-09T02:54:01+00:00
 v-callback-result-reads-20261009.tar.gz,7348736,7352320,2026-10-09,name,V,,,retained archive,docs/history/2026-10-10-v-verifier-rounds.md,2026-10-09T21:52:38.160477+00:00,0,
