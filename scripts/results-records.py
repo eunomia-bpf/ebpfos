@@ -393,6 +393,7 @@ def key_log_line(member, line, base=None):
     is_input = bool(re.search(r"command|identity|version|kernel-head", base))
     is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
     return bool(is_input or is_summary or IMPORTANT.search(line) or
+                re.fullmatch(r"(?:Ran \d+ tests? in [\d.]+s|OK)", line) or
                 re.search(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line) or
                 re.search(r"!read_ok|\bexpected=|wasn't created|misaligned|prohibited|jump out of range|unknown (?:opcode|func)|stack of .*too deep", line) or
                 re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line) or
