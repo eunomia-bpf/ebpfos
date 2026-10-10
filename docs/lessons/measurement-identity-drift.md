@@ -22,14 +22,6 @@ Comparing newest totals is cheap but misleading. Frozen before/after input and o
 
 Check denominators, actual compiler/pass recipe, image/BTF and workload scope before subtracting counts. Label projections and combined changes.
 
-The SC indexed-erasure control initially froze C++ include dependencies but
-omitted the LLVM-IR fixtures read by the Python test runner. The suite stopped
-at missing `masked_store.ll`; this was an incomplete test snapshot, not a
-compiler rejection. The corrected snapshot includes those fixtures and the
-runner's other C++ controls. The first failure and completed replay are retained
-in `results/sc-indexed-code-erasure-20261010.tar.gz`
-(`indirect-controls-incomplete-inputs.log`, `indirect-controls.log`).
-
 ## Related lessons
 
-[changed vmlinux](changed-vmlinux.md), [descriptor id drift](descriptor-id-drift.md), [performance attribution](performance-attribution.md).
+[test snapshot runtime fixtures](test-snapshot-runtime-fixtures.md), [changed vmlinux](changed-vmlinux.md), [descriptor id drift](descriptor-id-drift.md), [performance attribution](performance-attribution.md).

@@ -145,3 +145,4 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Guest BTF discovery depended on mounting sysfs](lessons/px2-guest-btf-sysfs.md) — The image contained BTF, but the minimal guest did not expose its sysfs path.
 - [An incremental image retained an earlier test-context layout](lessons/px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
 - [A remembered MSR helper name did not match the configured header](lessons/msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
+- [Test snapshots omitted fixtures opened at runtime](lessons/test-snapshot-runtime-fixtures.md) — Freezing C++ include dependencies missed LLVM IR read by the test runner.
