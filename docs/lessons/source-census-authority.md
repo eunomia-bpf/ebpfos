@@ -10,16 +10,7 @@ The [2026-10-02 descriptor-binding controls](../history/toolchain-before-end-sta
 
 The [2026-07-28 source-accounting review](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-agent-workspace-rq3-oracle-accounting-repair.md) found deployed sources omitted and operation ownership inferred with an unrestricted regex. It read the actual module Makefile, configured FUSE source set and explicit registered VFS tables, separating six Wrapfs sources/34 slots from fifteen configured FUSE sources/83 slots. These were descriptive counts, not LOC, safety or performance scores. This earlier correction illustrates why an inventory must follow the actual configured declarations and consumers.
 
-On 2026-10-10 SC found two direct local stores in `__static_call_update`
-classified as global callback effects solely because their addresses entered
-PHIs with list addresses. The complete use chains only loaded those addresses.
-Following the local alternatives' fixed offsets permits their data exclusion;
-it supplies no storage fact for the foreign alternatives. Compiler controls
-refuse writes, capture, code views, overruns and changing offsets. Both stores
-change classification; 65 other hub rows and 804 core rows stay unchanged.
-The public APIC key's visible IR users still do not prove exclusive access.
-Raw: `results/sc-key-escape-20261010.tar.gz` (`key-delta.json`, `updater.ll`,
-`uses.json`, `test.log`, `summary.json`). No stock or KVM gain is claimed.
+The 2026-10-10 [read-only local-address merge](read-only-merge-local-effects.md) correction distinguishes excluding observed local data effects from proving exclusive access to the public APIC key. Its two corrected local stores grant no ownership fact for foreign addresses.
 
 ## Root cause
 

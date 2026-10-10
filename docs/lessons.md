@@ -6,6 +6,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
+- [A read-only address merge made local data look global](lessons/read-only-merge-local-effects.md) — Fixed-offset local observations could be excluded without assigning storage facts to foreign pointer alternatives.
 - [An implemented MC rule still lacked its image binding](lessons/mc-rule-without-image-binding.md) — Residual assembly needed an actual image descriptor or pointer contract rather than another opcode implementation.
 - [Mutable table reads needed real loads at constant addresses](lessons/mutable-table-loads-stay-live.md) — Finite branching exposed stock-verifiable source addresses while retaining shared mutable storage and updates.
 - [Separate function extractions duplicated shared source state](lessons/separate-extractions-duplicate-state.md) — Independently extracted per-CPU functions carried duplicate definitions before the host control could link.

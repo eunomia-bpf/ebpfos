@@ -1,0 +1,29 @@
+# A read-only address merge made local data look like a global callback effect
+
+An address merged with a foreign pointer does not necessarily escape as writable callback storage. Conservatively counting every merge as escape can obscure real local data writes; excluding it without checking every use can instead hide a real effect. The compiler needs a bounded use analysis that keeps local and foreign storage facts separate. [Implementation](../../tools/componentizer/static_calls/indirect_calls.h).
+
+## What happened
+
+On 2026-10-10 commit `ae8123cf412a250a43385a2c4a9c0a7efaaf4235` corrected two direct local stores in `__static_call_update` that were classified as global callback effects because their addresses entered PHIs with list addresses. The complete merged use chains only loaded those addresses. Following each local alternative at a fixed offset changed two of 67 hub/update rows; the other 65 and all 804 core writer/pointer rows stayed unchanged. `results/sc-key-escape-20261010.tar.gz` retains `key-delta.json`, `updater.ll`, `uses.json`, `test.log` and `summary.json`. [Compiler analysis](../../tools/componentizer/static_calls/indirect_calls.h).
+
+The public APIC key's visible IR users still did not prove exclusive access. Other binding and memory obligations prevented immediate closure gain; no stock admission or KVM gain was claimed in `ae8123cf`. These are source-effect classification results, not execution results. [Current obligations](../implementation.md), [inventory limits](source-census-authority.md).
+
+## Root cause
+
+The analysis treated a merged address as an escaping local object without distinguishing read-only observation of its local alternative. The correction carries a fixed local offset through approved uses while marking merged addresses as observers. It does not attach a local storage fact to any foreign alternative. This explains the recorded row delta; concluding exclusive object ownership from it would remain inference. [Analysis](../../tools/componentizer/static_calls/indirect_calls.h).
+
+## Options and trade-offs
+
+Rejecting every merge is cheap and conservative but retains false callback effects that can hide the actual binding frontier. Following fixed-offset read-only uses costs use-chain analysis and controls for writes, capture, code views, out-of-span access and inconsistent offsets. Treating all alternatives as private would simplify classification while losing source effects and violating design P2/P3/P5. The selected exclusion changes neither Linux accesses nor a verifier contract; no runtime performance improvement follows from a smaller inventory. [Design](../design.md#required-properties), [controls](../../tools/componentizer/static_calls/test_object_types.cpp).
+
+## Decision and rule location
+
+The local data-only classification in [indirect_calls.h](../../tools/componentizer/static_calls/indirect_calls.h) now permits those read-only merges and refuses unsafe uses; [compiler controls](../../tools/componentizer/static_calls/test_object_types.cpp) cover the boundary. `ae8123cf` records the implementation and delta. Source inventories still carry the separate ownership obligation in [the design](../design.md).
+
+## Notice it early
+
+For a local store counted as a global callback write, inspect the full address-use chain and every merged alternative. Keep a before/after row delta and negative controls for a store through the merge, capture, changing offsets and code views. Expect unrelated writer rows to remain unchanged, as in the archived SC control; do not convert a local exclusion into foreign write authority.
+
+## Related lessons
+
+[Source inventories and ownership](source-census-authority.md), [value flow versus control dependence](value-flow-versus-control-dependence.md), [typed memory model](typed-memory-model.md), [zero-gain probes](zero-gain-probes.md).
