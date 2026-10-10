@@ -4,7 +4,7 @@ Last completed run: compiled **13885/20,965**; own-body admitted **2856/20,965**
 
 Delta from previous full run on the same IR/BTF/guest image: compiled +10 (10 gained/0 lost); own-body admitted +16 (17 gained/1 lost); closure-complete +11 (12 gained/1 lost). No per-rule attribution.
 
-Active [compile-only checkpoint](../../docs/history/wk-runs/wk-20261010T110731Z-compiler-checkpoint.md): 13896 originals compiled, +11 (14 gained/3 lost); stock loads and closure pending. All original input hashes changed; identical printed `to_ratio` IR has different unused context metadata registrations. Compilation consumed 2319s; full latency pending.
+Active [compile-only checkpoint](../../docs/history/wk-runs/wk-20261010T110731Z-compiler-checkpoint.md): 13896 originals compiled, +11 (14 gained/3 lost); stock loads and closure pending. All original input hashes changed; identical printed `to_ratio` IR has different unused context metadata registrations. Compilation consumed 2319s; full latency pending. [Unit-context fix](../../docs/history/wk-runs/wk-20261010T110731Z-unit-context.md): 64 full-IR comparisons and nine host controls pass; normalized old/new `to_ratio` inputs reuse an identical full-pipeline object. Next snapshot adopts it; few-minute timing remains pending.
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 

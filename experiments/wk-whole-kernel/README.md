@@ -54,6 +54,15 @@ text IR remains supported. The [two-shard host comparison and CSV](../../docs/hi
 retain exact unit/manifest equality and extraction clocks. The active frozen
 batch is unchanged; whole-image latency after adoption remains unmeasured.
 
+Extracted units serialize in a fresh LLVM context populated from their complete
+assembly, preserving metadata and use-list order. This excludes unrelated
+metadata-kind registrations from the hashed compiler input; used contracts
+still change the unit. `--unit-context=false` retains the earlier comparison.
+The [actual-input control and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-unit-context.md)
+retain 64 complete-IR comparisons and a real `to_ratio` terminal-cache reuse.
+Old serialized inputs incur a one-time cache migration; no key is relabeled
+without changing the actual compiler input.
+
 Terminal per-function compilation records reuse the actual object, typed unit,
 instruction count and original stage logs without restoring each intermediate
 stage or repeating symbol inspection. Keys include the input IR and reached

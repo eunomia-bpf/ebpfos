@@ -24,6 +24,8 @@ The C++ lifter owns native-attribute cleanup before BPF codegen. [AGENTS.md](../
 
 Decode the backend instruction number with the actual LLVM version, inspect target attributes and reproduce emission on IR without inline assembly. Count object emission separately from stock load and execution.
 
+The October 10 [unit-context cache control and CSV](../history/wk-runs/wk-20261010T110731Z-unit-context.md) initially invoked bare `llc-18` on the real extracted `to_ratio` unit. It aborted with `MCInst 26` while the input still carried `fentry-call=true`; the compressed script, original invocation and failure are retained under `results/wk-20261010T110731Z/unit-context/`. The corrected diagnostic uses all six stages of the active frozen compiler, producing its byte-identical full-run object and then restoring that complete terminal result. This recurrence is a diagnostic-prefix error, not a new product instrumentation rule or verifier result.
+
 The reverse host-only retarget in the [integer-field ABI controls/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
 kept `target-cpu=v3` from BPF input and failed x86 code generation. Removing
 backend CPU/features/tuning attributes in that diagnostic allowed 480 paired

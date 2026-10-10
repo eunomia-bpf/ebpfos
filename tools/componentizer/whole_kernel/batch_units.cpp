@@ -15,6 +15,7 @@
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "../idioms/cursor_result_offsets.h"
+#include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -42,6 +43,34 @@ static cl::opt<bool> Inventory("inventory", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
     cl::desc("Read only selected extraction bodies; preparation stays eager"));
+static cl::opt<bool> UnitContext("unit-context", cl::init(true),
+    cl::desc("Serialize extracted units with only their own metadata kinds"));
+
+static bool writeUnit(Module &unit, raw_ostream &stream) {
+  if (!UnitContext) {
+    WriteBitcodeToFile(unit, stream);
+    return true;
+  }
+  // BitcodeWriter emits every metadata-kind name registered in LLVMContext,
+  // including names used only by other image bodies. Reparse the complete
+  // selected unit in a fresh context so those registrations cannot invalidate
+  // unchanged per-function inputs. Keep actual metadata and use-list order.
+  std::string assembly;
+  raw_string_ostream text(assembly);
+  unit.print(text, nullptr, /*ShouldPreserveUseListOrder=*/true);
+  text.flush();
+  LLVMContext context;
+  SMDiagnostic diagnostic;
+  auto isolated = parseAssemblyString(assembly, diagnostic, context);
+  if (!isolated) {
+    diagnostic.print("whole-kernel unit context", errs());
+    return false;
+  }
+  isolated->setModuleIdentifier(unit.getModuleIdentifier());
+  if (verifyModule(*isolated, &errs())) return false;
+  WriteBitcodeToFile(*isolated, stream, /*ShouldPreserveUseListOrder=*/true);
+  return true;
+}
 
 static void materializeBody(Function &function) {
   ExitOnError exit("cannot materialize function " + function.getName().str() + ": ");
@@ -274,7 +303,8 @@ int main(int argc, char **argv) {
     if (verifyModule(*unit, &errs())) return 1;
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
     if (ec) return 1;
-    WriteBitcodeToFile(*unit, stream); stream.close();
+    if (!writeUnit(*unit, stream)) return 1;
+    stream.close();
     outs() << index << '\n'; outs().flush();
   }
   rusage usage{};
