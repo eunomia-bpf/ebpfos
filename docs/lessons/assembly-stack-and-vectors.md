@@ -59,3 +59,5 @@ Measure actual emitted stack size after optimization, not source local size or a
 ## Related lessons
 
 [bpf call abi](bpf-call-abi.md), [loop scalar range](loop-scalar-range.md), [configured machine features](configured-machine-features.md).
+
+The [SHA helper-inlining snapshot](../history/data/p-sha-inline-20261010.md) compares outlined helpers with a host trial making local opcode helpers always-inline. Its [backend outcomes](../history/data/p-sha-inline-20261010.backend-outcomes.csv) retain stack-limit failure in both representations, while the original C caller still requires unsupported stack arguments. The [pre-frame objects](../history/data/p-sha-inline-20261010.pre-frame-objects.csv) distinguish native local allocations and compiler spill slots before prologue allocation; they do not supply a final emitted frame. A different call/IR shape alone is no stack repair or admission gain. This is a retained active diagnostic, with no guest execution or published general inlining rule.
