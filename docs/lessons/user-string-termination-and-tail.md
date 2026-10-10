@@ -7,7 +7,8 @@ buffers or use them as fixed-size map keys.
 
 ## What happened
 
-The [PX3 syscall string prototype](../../experiments/proto/syscall-user-strings/README.md)
+The [PX3 syscall string prototype](../../experiments/proto/syscall-user-strings/README.md),
+published in [7e279586](https://github.com/eunomia-bpf/ebpfos/commit/7e279586c84e9f78c5a31e56bf312e434e86d349),
 executed 153 actual `gettid` entries in separate four-vCPU native/BPF KVM
 guests on 2026-10-10. A native wrapper around exported `strncpy_from_user`
 reproduces the unexported nofault wrapper's suppression and count/NUL rules.
@@ -40,6 +41,12 @@ residency. Both components admit at 38 instructions / 194 JIT bytes, processing
 Clang 18.1.3 O2/BPF v3, QEMU 8.2.2 KVM. The README states the wrapper,
 context and output-guard observation limits.
 
+Only the native callback measures execution-context fields; the BPF CSV
+fields are empty placeholders. Its nineteen failures are nofault observations,
+not a claim that valid nonresident memory is inaccessible to Linux's faulting
+copy path. Logged bytes 16–31 are compiler-folded sentinels in the BPF arm,
+so they are not an independent overrun control. [Full observation scope](../../experiments/proto/syscall-user-strings/README.md).
+
 ## Root cause
 
 `mm/maccess.c` caps the count result and inserts a final NUL on truncation.
@@ -61,6 +68,17 @@ Replacing string copying with a fixed-length read also adds observed failures
 for valid boundary strings. Compiling Linux's actual copy/fault-recovery
 closure remains more work than selecting a similarly named stock helper.
 
+The existing string helper gives a compact stock-admissible control and
+preserves this oracle's successful requested bytes, but its fault result
+still loses Linux's copied prefix. A fixed reader has an equally accepted
+program and fails fifteen strings the string reader can finish before the
+boundary. Initializing every destination byte adds writes and runtime work;
+it is appropriate only when the caller's actual source requests that padding.
+Compiling the original Linux closure requires more compiler/fault-recovery
+work under unchanged stock contracts and fits [Design P2–P4](../design.md).
+No latency was measured, so equal 38-instruction sizes do not establish equal
+cost. [Case and admission evidence](../../experiments/proto/syscall-user-strings/README.md).
+
 ## Decision and rule location
 
 [Design P4](../design.md) owns preservation of source bytes and returns;
@@ -73,3 +91,10 @@ Compare complete initialized destinations, not only bytes through the first
 NUL. Test the last allowed source NUL, unterminated input and equal strings
 with different readable extents. Keep failed-prefix observations separate
 from successful-tail behavior and from source-length claims.
+
+## Related lessons
+
+[Failed user-copy prefixes](user-copy-partial-prefix.md),
+[user-memory residency and sleeping](user-memory-residency-and-sleeping.md),
+[fault semantics](fault-semantics.md),
+[store events versus final values](store-event-versus-final-value.md).

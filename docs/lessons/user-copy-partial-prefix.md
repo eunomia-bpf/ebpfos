@@ -25,3 +25,6 @@ Test every readable prefix length and capture destination bytes plus native unco
 ## Related lessons
 
 [fault semantics](fault-semantics.md), [exception table types](exception-table-types.md), [user memory residency and sleeping](user-memory-residency-and-sleeping.md).
+
+The separate [bounded string lesson](user-string-termination-and-tail.md)
+records [7e279586's October 10 entry control](https://github.com/eunomia-bpf/ebpfos/commit/7e279586c84e9f78c5a31e56bf312e434e86d349): failed string helpers repeat the lost-prefix issue, while successful tails and final-slot NUL ambiguity need their own byte/return contract. Whole-buffer equality on successful cases does not repair the failed-prefix mismatch. [153-case analysis and adjacent CSV](../../experiments/proto/syscall-user-strings/README.md).
