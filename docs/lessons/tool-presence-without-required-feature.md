@@ -20,6 +20,8 @@ A feature-specific preflight cheaply localizes missing infrastructure. Installin
 
 [AGENTS.md Execution evidence](../../AGENTS.md) and [design Measurement](../design.md) own actual operation scope. The original restore remained blocked at this report; its retired lane is not an open dependency of today’s compiler.
 
+During this collection’s 2026-10-10 documentation work, invoking `python` returned `/bin/bash: python: command not found`; `python3` ran the same orchestration script. This is a current workspace tool fact, not evidence about an era experiment. Use the available interpreter explicitly.
+
 ## Notice it early
 
 Try the actual required operation or inspect its explicit capability before a long run. Ensure failure artifacts cannot satisfy build freshness.
