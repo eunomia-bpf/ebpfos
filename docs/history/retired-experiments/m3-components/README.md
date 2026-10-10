@@ -2,7 +2,7 @@
 
 The current C++ ownership, discovery and BTF tools analyze the canonical
 linked IR and matching image selected by
-[`canonical.json`](../m2-busybox-set/canonical.json). Python `rerun.py`
+[`canonical.json`](../../../../experiments/m2-busybox-set/canonical.json). Python `rerun.py`
 orchestrates those tools and renders reports; it generates no product code.
 
 ```sh
@@ -19,7 +19,7 @@ compiler/verifier admissions.
 
 The C++ migration/version passes and their host tests remain. Native live
 object export, arena takeover and native publication workloads are removed.
-Their old [recipes and reports](../../docs/history/toolchain-before-end-state/retired-takeover/experiments/m3-components/)
+Their old [recipes and reports](../../toolchain-before-end-state/retired-takeover/experiments/m3-components)
 are history. Current effect and switching designs are in
-[`docs/idioms/`](../../docs/idioms/); progress is closure-complete under the
-[`implementation plan`](../../docs/implementation.md).
+[`docs/idioms/`](../../../idioms); progress is closure-complete under the
+[`implementation plan`](../../../implementation.md).
