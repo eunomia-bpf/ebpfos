@@ -4,9 +4,9 @@ LLVM can recognize an ordinary libc-named call during instruction selection,
 even when its target has a real definition in the linked module. A memory ABI
 rewrite must account for that later expansion.
 
-## Evidence and cause
+## What happened
 
-WK `wk-20261010T001808Z` rejected `regsafe`, `regs_exact` and
+On 2026-10-10 [3c3b569c](https://github.com/eunomia-bpf/ebpfos/commit/3c3b569c) repaired regressions from WK `wk-20261010T001808Z`, which rejected `regsafe`, `regs_exact` and
 `acpi_pnp_match` at scalar-address reads. Fixed-size `bcmp`/`memcmp` calls
 survived the compiler's read outlining because the fixed equality matcher
 accepted declarations only. LLVM 18 subsequently expanded those ordinary
@@ -22,7 +22,11 @@ Two Linux global bodies regain named independent admission. The ACPI body's
 later million-instruction rejection remains open. Raw:
 `results/v-wk-regressions-20261010.tar.gz`.
 
-## Repair and trade-off
+## Root cause
+
+The frontend call classification and LLVM's later builtin recognition disagreed. A real definition did not prevent selection from introducing new reads after the compiler had outlined the source reads and changed their argument representation. The isolated rejection and the corrective pass ordering support this cause; the verifier correctly refused the resulting scalar dereference.
+
+## Options and trade-offs
 
 `idioms/address_value_arguments.h` marks ordinary calls `nobuiltin` when
 their enclosing body's incoming read-address interface changes. This keeps
@@ -37,9 +41,16 @@ instructions. Retaining a call preserves its result contract but can expose
 unresolved callee or loop failures. Both require actual stock checks;
 neither justifies changing verifier limits.
 
-A host diagnostic that retargeted already lowered BPF IR to x86 failed on
-`llvm.bpf.passthrough` (`host/native-lowered-object.log` in the same archive).
-It supplies no execution evidence. The differential oracle instead uses
-the saved, unmodified C control bitcode on a separately booted Linux image.
+Keeping every call avoids this expansion but retains callee verification cost. Early fixed equality expansion costs caller code and must preserve the actual observed result: equality use is different from magnitude or ordering. A broad late byte-load replacement would have to recover lost source effects and is additional compiler effort. The selected C++ repairs preserve actual reads and real callee semantics under unchanged stock checks, fitting [Design P2–P4/P9](../design.md); cycles and whole-image gain remain unmeasured. The separate [host retargeting failure](bpf-specific-ir-native-retarget.md) supplies no execution evidence.
 
-The safety and execution rules remain in [AGENTS.md](../../AGENTS.md).
+## Decision and rule location
+
+The [address argument pass](../../tools/componentizer/idioms/address_value_arguments.h) owns late-builtin exclusion after address rewriting; [fixed equality lowering](../../tools/componentizer/idioms/fixed_memory_equality.h) exposes enabled defined/declared targets beforehand. The safety and execution rules remain in [AGENTS.md](../../AGENTS.md). No source effects or verifier limits were weakened.
+
+## Notice it early
+
+Include defined libc-named targets, declarations, disabled builtins and observed comparison magnitudes in the same compiler control. Inspect emitted reads after all backend selection, then check the named Linux bodies and their later callees separately. A host equality test alone cannot detect a scalar-pointer rejection introduced at code generation.
+
+## Related lessons
+
+[Physical void result](physical-void-result-btf.md), [native retargeting](bpf-specific-ir-native-retarget.md), [regressions before new rules](regressions-before-new-rules.md), [source read effects](nofault-reader-effect-order.md).

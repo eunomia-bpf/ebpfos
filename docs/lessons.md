@@ -14,6 +14,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Compilation and lifting
 
+- [BTF still required a result that the compiled function no longer returned](lessons/physical-void-result-btf.md) — Physical void-result metadata restored the actual callable ABI while retaining the logical source prototype.
+
 - [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Adding executable glue after the compiler’s source analysis means the admitted image contains code whose pointers and imports were not analyzed with the rest of the source.
 - [A late builtin introduced reads after the address ABI changed](lessons/late-builtin-address-reads.md) — LLVM expanded a retained defined comparison into direct reads after source reads had been outlined.
 - [A struct-only storage analysis missed pointer-array slots](lessons/nested-pointer-array-analysis-gap.md) — A storage analysis that descends only through structs cannot locate pointer slots inside arrays.
@@ -373,6 +375,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 
 ## Measurement
+
+- [BPF-lowered IR was not a native differential oracle](lessons/bpf-specific-ir-native-retarget.md) — A failed x86 retargeting attempt left the independent oracle to the original control bitcode in a separate native guest.
 
 - [An unavailable comparison was treated as an overhead result](lessons/missing-comparison-as-performance-evidence.md) — Failure to construct a feature-equivalent comparison leaves a measurement incomplete.
 - [Cached preparation omitted the source target-set reports](lessons/cached-source-binding-reports.md) — Caching the same preparation's reports and normalized settings restored current target attribution without new admission claims.

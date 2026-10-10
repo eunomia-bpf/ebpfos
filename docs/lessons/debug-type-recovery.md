@@ -20,16 +20,7 @@ The same [October 6 callable-linkage audit](https://github.com/eunomia-bpf/ebpfo
 
 ## Root cause
 
-The 2026-10-10 [type ABI regression repair](../../experiments/v-verifier/REGRESSIONS-20261010.md)
-found `map_lsapic_id` returning LLVM `void` after dead-result elimination
-while its source debug signature still returned `int`. Stock checked `R0`
-on the nullable argument-packet exit and rejected `R0 !read_ok`. Describing
-the actual void result, while retaining `ebpfos.source.value-abi`, changes
-no executable return or call. The Linux function independently admits and
-loads completely in 100 processed instructions. An isolated old-metadata
-KVM control rejects in 44; the final paired control matches 4,096 inputs.
-Binary BTF, idempotence and native-no-change checks accompany the report.
-Raw: `results/v-wk-regressions-20261010.tar.gz`.
+The distinct 2026-10-10 [physical void-result mismatch](physical-void-result-btf.md) has its own record: retained source return metadata did not describe the optimized function's actual return contract.
 
 The reports identify debug ownership and ABI-origin loss, distinct from runtime pointer provenance. Inference: a plausible source type name was treated as sufficient without checking emitted binary BTF.
 
