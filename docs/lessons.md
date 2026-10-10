@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md), [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) and [current continuation](history/2026-10-10-lessons-current-continuation.md) record prior scope and coverage. History ownership is [H1 through September](history/before-2026-10-problems.md), [H2 October 1–6](history/2026-10-01-to-06-problems.md), and [LS October 6–10](history/2026-10-06-to-now-problems.md), extended through `e9c50b04` by [the current-era follow-up](history/2026-10-10-lessons-current-era-followup.md) and through source `051ba581` by [the entry, proof and restart review](history/2026-10-10-lessons-entry-and-proof-followup.md). Current compiler/runtime findings were completed first; earlier unrelated workloads retain short individual records. Later lanes’ additions remain in this shared index. Edit single lines by hand; do not regenerate the index.
+Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md), [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) and [current continuation](history/2026-10-10-lessons-current-continuation.md) record prior scope and coverage. History ownership is [H1 through September](history/before-2026-10-problems.md), [H2 October 1–6](history/2026-10-01-to-06-problems.md), and [LS October 6–10](history/2026-10-06-to-now-problems.md), extended through `e9c50b04` by [the current-era follow-up](history/2026-10-10-lessons-current-era-followup.md), through `051ba581` by [the entry, proof and restart review](history/2026-10-10-lessons-entry-and-proof-followup.md), and through source `92a1b225` by [the registration/storage review](history/2026-10-10-lessons-registration-and-storage-followup.md). Current compiler/runtime findings were completed first; earlier unrelated workloads retain short individual records. Later lanes’ additions remain in this shared index. Edit single lines by hand; do not regenerate the index.
 
 ## Compilation and lifting
 
@@ -117,6 +117,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Moving a loop mask across the call did not remove caller-context work](lessons/px2-loop-mask-call-placement.md) — Equivalent arithmetic placement changed arguments and instruction widths while leaving the static proof-work gap.
 - [Hiding backing names in readdir did not deny direct access](lessons/directory-hiding-versus-access-control.md) — A directory listing can omit a file while direct lookup still opens it.
 - [The suffix rule redirected its own backing name](lessons/redirect-rule-also-selected-backing.md) — A broad pathname transformation can apply to its own target names.
 - [Parsed BTF does not make a kernel call available](lessons/bootstrap-btf-call-registration.md) — Resolved RCU call IDs still rejected before stock registration, which remained separate from scope ownership checks.
@@ -177,6 +178,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Moving a futex wait did not move its owner-death registration](lessons/px1-robust-futex-exit-registration.md) — Copied words and requeued waiters left the robust owner's exit cleanup tied to the original address.
+- [A pending robust operation was another root into old storage](lessons/px1-robust-futex-pending-state.md) — Linked-node rebinding left a separate pending-operation pointer naming old storage and cleanup state.
 - [Reversing a futex requeue count did not restore waiter identities](lessons/px1-futex-requeue-not-inverse.md) — A reverse queue operation could move an unrelated resident while restoring the original queue counts.
 - [A recursion guard protected storage by skipping nested work](lessons/recursion-guard-skipped-work.md) — Zero value errors coexisted with 2,159 skipped nested timer calls, leaving required OS work unestablished.
 - [Selected children worked while their directory root failed](lessons/selected-directory-final-operation-gap.md) — Implementing intermediate path selection leaves final-component operations as a separate VFS obligation.
