@@ -289,6 +289,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 - [An arena free call returned without freeing the intended page](lessons/arena-free-representation.md) — Address-space conversion changed the value consumed by the allocator.
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
+- [BTF-global linkage lost the scalar bound supplied by a caller](lessons/btf-global-caller-range-loss.md) — The unchanged two-member diagnostic admitted through synthetic entries but rejected independent global checking of an unconstrained CPU argument.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
 - [A successful nofault read still issued its fallback read](lessons/nofault-reader-effect-order.md) — Unconditional helper calls changed the tested read-effect sequence.
 - [A read-only cast could erase a source null check](lessons/readonly-cast-source-nullness.md) — A non-null verifier result must not replace the raw pointer’s other observations.
