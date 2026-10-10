@@ -1,0 +1,27 @@
+# A numeric counter or free call did not prove lifetime
+
+Reference-count arithmetic and allocator API signatures do not establish object ownership, lifetime or safe publication. The calling protocol is part of the proof.
+
+## What happened
+
+[Allocation](../idioms/allocation.md) records pipe buffer stale fields whose validity comes from callers and `fd_install` warning paths without publication. [Reference-count design](../idioms/reference-counts.md) distinguishes numeric counter pilots from linked ownership transfer. The 2026-10-07–09 [U archive](../history/2026-10-10-u-imports-rounds.md) reports private sequential reference updates while general locking/heap ownership remains open. The earlier [arena free probe](../history/toolchain-before-end-state/arena-compat-probes/arena-fault-semantics.md) shows a void free return alone was insufficient.
+
+## Root cause
+
+Inference: API pairing and counter equality were overbroad stand-ins for the state machine that governs all aliases and effects.
+
+## Options and trade-offs
+
+Numeric leaf tests are cheap and useful but do not cover double consume, stale aliases or failed publication. Clearing stale source fields can simplify proof while changing Linux behavior. Compiling producers, consumers and all cleanup paths preserves source protocol at greater closure effort. Static lifetime/refcount facts must be established in the actual context; P3/P4/P5 needs more than a stock-safe integer decrement. Performance must include real ownership operations.
+
+## Decision and rule location
+
+[Design Verification and Safety](../design.md) and the allocation/reference idioms own lifetime obligations; no native acquire/free service substitutes for compiled policy.
+
+## Notice it early
+
+Enumerate successful, failed and warning paths, alias holders and paired cleanup. Count lifetime proof separately from numeric counter execution.
+
+## Related lessons
+
+[arena free representation](arena-free-representation.md), [effect ledger retirement](effect-ledger-retirement.md), [typed memory model](typed-memory-model.md).
