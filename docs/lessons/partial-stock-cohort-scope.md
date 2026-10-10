@@ -102,6 +102,16 @@ terminal result: full object/typed-unit bytes and all six original logs match
 in a separate 0.002104-second saved-output readback. That confirms cache
 integration for this function, not the full image's eventual coverage or time.
 
+The subsequent [28-leaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-leaf-gains.md)
+admit every selected newly compiled original leaf, including the preceding
+two through exact verdict reuse. Selection excludes 415 other original leaves
+without a completed compiler row. Two cached records and 26 fresh stock loads
+give 28 selected complete closures in 23.358236 seconds, including selection
+and load preparation; the 0.240620-second independent audit is separate.
+These canonical-plugin preparations do not prewarm the queued changed-plugin
+comparison. Neither the selected positive result nor its smaller clock
+replaces whole-image coverage or the end-to-end incremental measurement.
+
 Waiting for every verdict gives the complete metric but delays useful blocker feedback. A scoped checkpoint provides earlier evidence and can reuse actual complete verdicts, at additional reporting and cache bookkeeping effort. Extrapolating its fraction or combining it with an old completed denominator is easy and unsupported. Retaining separate completed and active reports preserves [Design P9 and Measurement](../design.md), with unchanged Linux semantics and stock limits. Elapsed checkpoint time measures that recipe, not compiler-rule speed or runtime performance.
 
 ## Decision and rule location

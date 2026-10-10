@@ -1,0 +1,377 @@
+scope,metric,function,value,detail
+selected control,inventory,,21309,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,selected,,28,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,ready,,28,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,compiled,,28,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,admitted,,28,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,closure_complete,,28,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,own_body_rejected,,0,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,own_body_not_checked,,0,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,pending_original_leaves,,415,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,selection_seconds,,1.1820292230695486,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,preparation_seconds,,2.8143315808847547,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,stock_seconds,,19.355746512301266,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+selected control,control_seconds,,23.35823578480631,"newly compiled original closed source leaves with completed rows at selection; early stock feedback, not a full-image delta"
+actual operations,link/codegen_executed,,26,
+actual operations,link/driver_executed,,26,
+actual operations,preparation_result_executed,,26,
+actual operations,preparation_result_reused,,2,
+actual operations,stock_load_executed,,26,
+actual operations,stock_load_reused,,2,
+function verdict,id,ns_to_timespec64,6211,
+function verdict,instructions,ns_to_timespec64,22,
+function verdict,own_body_verdict,ns_to_timespec64,admitted,
+function verdict,closure_complete,ns_to_timespec64,True,
+function verdict,input_ir_hash,ns_to_timespec64,73a3df3fbdfbca09d786e4003554658dc71f7aaa2fcc15fecc7d2f00d05df777,
+function verdict,verdict_cache_key,ns_to_timespec64,13be27456293555d9c82b488a9e7f0c0390c3ed078f7e479c8922e01ccc21c38,
+function verdict,verdict_cached,ns_to_timespec64,True,
+named subprogram verdicts,global checks,ns_to_timespec64,admitted,"[{""function"": ""ns_to_timespec64"", ""raw_function"": ""__wk_btf_6e735f746f5f74696d65737065633634"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,ns_to_timespec64,codegen,"error: kernel-src/kernel/time/time.c:537:1: in function ns_to_timespec64 { i64, i64 } (i64): aggregate returns are not supported"
+function verdict,id,ns_to_kernel_old_timeval,6212,
+function verdict,instructions,ns_to_kernel_old_timeval,23,
+function verdict,own_body_verdict,ns_to_kernel_old_timeval,admitted,
+function verdict,closure_complete,ns_to_kernel_old_timeval,True,
+function verdict,input_ir_hash,ns_to_kernel_old_timeval,92e1e451b54301b850eee132921103b40bb36b565e5fc3b174b79024eb86ee3a,
+function verdict,verdict_cache_key,ns_to_kernel_old_timeval,3cacb1ea553a4fa460f027868fbed2a1db8b98902741b85fbc37f8bf577e904b,
+function verdict,verdict_cached,ns_to_kernel_old_timeval,False,
+named subprogram verdicts,global checks,ns_to_kernel_old_timeval,admitted,"[{""function"": ""ns_to_kernel_old_timeval"", ""raw_function"": ""__wk_btf_6e735f746f5f6b65726e656c5f6f6c645f74696d6576616c"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,ns_to_kernel_old_timeval,codegen,"error: kernel-src/kernel/time/time.c:474:1: in function ns_to_kernel_old_timeval { i64, i64 } (i64): aggregate returns are not supported"
+function verdict,id,tnum_const,9029,
+function verdict,instructions,tnum_const,4,
+function verdict,own_body_verdict,tnum_const,admitted,
+function verdict,closure_complete,tnum_const,True,
+function verdict,input_ir_hash,tnum_const,08092a7dc3052a9bd8c2482b49066830b98bfd7ca5d4595d400ee57274cd5b1c,
+function verdict,verdict_cache_key,tnum_const,91560df02060800048731f9858ead131a6843c6d62859726071ceec1a2381245,
+function verdict,verdict_cached,tnum_const,True,
+named subprogram verdicts,global checks,tnum_const,admitted,"[{""function"": ""tnum_const"", ""raw_function"": ""__wk_btf_746e756d5f636f6e7374"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_const,codegen,"error: kernel-src/kernel/bpf/tnum.c:19:2: in function tnum_const { i64, i64 } (i64): aggregate returns are not supported"
+function verdict,id,tnum_range,9030,
+function verdict,instructions,tnum_range,70,
+function verdict,own_body_verdict,tnum_range,admitted,
+function verdict,closure_complete,tnum_range,True,
+function verdict,input_ir_hash,tnum_range,cf18603de547d7221bb0affa90ec816a40efd9fb39b3ef1fa7dd8db9b0242409,
+function verdict,verdict_cache_key,tnum_range,7d6327cee6ad5b80a452cf69a56c4c7ea8be59193fa7f65c2c76f9f844458639,
+function verdict,verdict_cached,tnum_range,False,
+named subprogram verdicts,global checks,tnum_range,admitted,"[{""function"": ""tnum_range"", ""raw_function"": ""__wk_btf_746e756d5f72616e6765"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_range,codegen,"error: kernel-src/kernel/bpf/tnum.c:36:1: in function tnum_range { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_lshift,9031,
+function verdict,instructions,tnum_lshift,6,
+function verdict,own_body_verdict,tnum_lshift,admitted,
+function verdict,closure_complete,tnum_lshift,True,
+function verdict,input_ir_hash,tnum_lshift,9371bfab408ab5f6038a58453f23fe6b68cb22677233ec642c8790da43300321,
+function verdict,verdict_cache_key,tnum_lshift,c938856ea79905f9a3243c89d039d1ba51861935bc8bc7f0bfb119afb3d9c28e,
+function verdict,verdict_cached,tnum_lshift,False,
+named subprogram verdicts,global checks,tnum_lshift,admitted,"[{""function"": ""tnum_lshift"", ""raw_function"": ""__wk_btf_746e756d5f6c7368696674"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_lshift,codegen,"error: kernel-src/kernel/bpf/tnum.c:40:2: in function tnum_lshift { i64, i64 } (i64, i64, i8): aggregate returns are not supported"
+function verdict,id,tnum_rshift,9032,
+function verdict,instructions,tnum_rshift,6,
+function verdict,own_body_verdict,tnum_rshift,admitted,
+function verdict,closure_complete,tnum_rshift,True,
+function verdict,input_ir_hash,tnum_rshift,b5a5bc7ac8db164491473af0802d1898a71207d3a13ae64f11b0b10146666fde,
+function verdict,verdict_cache_key,tnum_rshift,a80247f10321f71846b4ae0cea1d66ce0445107412f73f239e78312bf6e29558,
+function verdict,verdict_cached,tnum_rshift,False,
+named subprogram verdicts,global checks,tnum_rshift,admitted,"[{""function"": ""tnum_rshift"", ""raw_function"": ""__wk_btf_746e756d5f727368696674"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_rshift,codegen,"error: kernel-src/kernel/bpf/tnum.c:45:2: in function tnum_rshift { i64, i64 } (i64, i64, i8): aggregate returns are not supported"
+function verdict,id,tnum_arshift,9033,
+function verdict,instructions,tnum_arshift,12,
+function verdict,own_body_verdict,tnum_arshift,admitted,
+function verdict,closure_complete,tnum_arshift,True,
+function verdict,input_ir_hash,tnum_arshift,19ff32a735a2f46101e81f2dd89eee2395e8897bf520550e60005b281f494a40,
+function verdict,verdict_cache_key,tnum_arshift,83facb4da55cd8ce6af8b8a49cd22d31deaf2838c64cb9b7b8d12fc36c55da50,
+function verdict,verdict_cached,tnum_arshift,False,
+named subprogram verdicts,global checks,tnum_arshift,admitted,"[{""function"": ""tnum_arshift"", ""raw_function"": ""__wk_btf_746e756d5f61727368696674"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_arshift,codegen,"error: kernel-src/kernel/bpf/tnum.c:61:1: in function tnum_arshift { i64, i64 } (i64, i64, i8, i8): aggregate returns are not supported"
+function verdict,id,tnum_add,9034,
+function verdict,instructions,tnum_add,12,
+function verdict,own_body_verdict,tnum_add,admitted,
+function verdict,closure_complete,tnum_add,True,
+function verdict,input_ir_hash,tnum_add,af42dd947bdb3a954ba7a3041ec493ace431e0259416e0542747149c34e7e6c0,
+function verdict,verdict_cache_key,tnum_add,b88fa50d34521ff895f11e5d9a4ba354128fb8bc137f760f58abd0c7bd8ea6e9,
+function verdict,verdict_cached,tnum_add,False,
+named subprogram verdicts,global checks,tnum_add,admitted,"[{""function"": ""tnum_add"", ""raw_function"": ""__wk_btf_746e756d5f616464"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_add,codegen,"error: kernel-src/kernel/bpf/tnum.c:73:1: in function tnum_add { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_sub,9035,
+function verdict,instructions,tnum_sub,13,
+function verdict,own_body_verdict,tnum_sub,admitted,
+function verdict,closure_complete,tnum_sub,True,
+function verdict,input_ir_hash,tnum_sub,961cd33035bf53a38d2e64c6f2be8066fdeb7333cc6349deae63a9a398f71c3b,
+function verdict,verdict_cache_key,tnum_sub,7417927e834b4a115d6aeb97bfbe9bf2958bd9e3ed42a4103e007e4106c21312,
+function verdict,verdict_cached,tnum_sub,False,
+named subprogram verdicts,global checks,tnum_sub,admitted,"[{""function"": ""tnum_sub"", ""raw_function"": ""__wk_btf_746e756d5f737562"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_sub,codegen,"error: kernel-src/kernel/bpf/tnum.c:85:1: in function tnum_sub { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_neg,9036,
+function verdict,instructions,tnum_neg,10,
+function verdict,own_body_verdict,tnum_neg,admitted,
+function verdict,closure_complete,tnum_neg,True,
+function verdict,input_ir_hash,tnum_neg,e569658698baa1f8111e425e0ae07c62cd2c927237478dfff1ac784c40e22cda,
+function verdict,verdict_cache_key,tnum_neg,cd6e945638703c37d5b0dd6d3a7906d132ab2e88e4d8ef402876051a988f6a5d,
+function verdict,verdict_cached,tnum_neg,False,
+named subprogram verdicts,global checks,tnum_neg,admitted,"[{""function"": ""tnum_neg"", ""raw_function"": ""__wk_btf_746e756d5f6e6567"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_neg,codegen,"error: kernel-src/kernel/bpf/tnum.c:89:2: in function tnum_neg { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_and,9037,
+function verdict,instructions,tnum_and,8,
+function verdict,own_body_verdict,tnum_and,admitted,
+function verdict,closure_complete,tnum_and,True,
+function verdict,input_ir_hash,tnum_and,1bc6190d0edfb7028c6fc664eb6fe89c578fd6e3f96baa0dc97a30340065b495,
+function verdict,verdict_cache_key,tnum_and,6d84bed5afa125883c6a116668a8bafe51bea2b681728581febf738b77b97cd5,
+function verdict,verdict_cached,tnum_and,False,
+named subprogram verdicts,global checks,tnum_and,admitted,"[{""function"": ""tnum_and"", ""raw_function"": ""__wk_btf_746e756d5f616e64"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_and,codegen,"error: kernel-src/kernel/bpf/tnum.c:100:1: in function tnum_and { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_or,9038,
+function verdict,instructions,tnum_or,7,
+function verdict,own_body_verdict,tnum_or,admitted,
+function verdict,closure_complete,tnum_or,True,
+function verdict,input_ir_hash,tnum_or,4273c5424cca4bf8d1acd0b25b513d8ddda605745e8a6540bf4536ba7f498624,
+function verdict,verdict_cache_key,tnum_or,16890b7218595d7b8627d3c4e713f2c706c82134e0940598919c4b211ca8e1f3,
+function verdict,verdict_cached,tnum_or,False,
+named subprogram verdicts,global checks,tnum_or,admitted,"[{""function"": ""tnum_or"", ""raw_function"": ""__wk_btf_746e756d5f6f72"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_or,codegen,"error: kernel-src/kernel/bpf/tnum.c:109:1: in function tnum_or { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_xor,9039,
+function verdict,instructions,tnum_xor,7,
+function verdict,own_body_verdict,tnum_xor,admitted,
+function verdict,closure_complete,tnum_xor,True,
+function verdict,input_ir_hash,tnum_xor,e7015563a147ebf2b48cc497f219d4d126cb1b990017c3cd6497b493f2aca14e,
+function verdict,verdict_cache_key,tnum_xor,8477014f2092e55e177d5eca9c92150e5ea5a04ec328678df97746b88f8c8c53,
+function verdict,verdict_cached,tnum_xor,False,
+named subprogram verdicts,global checks,tnum_xor,admitted,"[{""function"": ""tnum_xor"", ""raw_function"": ""__wk_btf_746e756d5f786f72"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_xor,codegen,"error: kernel-src/kernel/bpf/tnum.c:118:1: in function tnum_xor { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_mul,9040,
+function verdict,instructions,tnum_mul,55,
+function verdict,own_body_verdict,tnum_mul,admitted,
+function verdict,closure_complete,tnum_mul,True,
+function verdict,input_ir_hash,tnum_mul,ebf0d9fbd6920833f58d22f6fab356a6b148fed86e257f77dcc7f17ca548d52c,
+function verdict,verdict_cache_key,tnum_mul,017eb885adb2bf4ec3fd2b4a832207410ba3ad7cb1500fc103b15c64b98707c1,
+function verdict,verdict_cached,tnum_mul,False,
+named subprogram verdicts,global checks,tnum_mul,admitted,"[{""function"": ""tnum_mul"", ""raw_function"": ""__wk_btf_746e756d5f6d756c"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_mul,codegen,"error: kernel-src/kernel/bpf/tnum.c:160:2: in function tnum_mul { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_union,9041,
+function verdict,instructions,tnum_union,10,
+function verdict,own_body_verdict,tnum_union,admitted,
+function verdict,closure_complete,tnum_union,True,
+function verdict,input_ir_hash,tnum_union,02901010e3948c83bb6db0ac23fc3dbd7640e13acaf9d7a3efdbd9787ac59dcf,
+function verdict,verdict_cache_key,tnum_union,b2eb334a1c28227e001fce439a8732f304a77e30737cd40c7cfa83614894d466,
+function verdict,verdict_cached,tnum_union,False,
+named subprogram verdicts,global checks,tnum_union,admitted,"[{""function"": ""tnum_union"", ""raw_function"": ""__wk_btf_746e756d5f756e696f6e"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_union,codegen,"error: kernel-src/kernel/bpf/tnum.c:194:1: in function tnum_union { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_intersect,9043,
+function verdict,instructions,tnum_intersect,7,
+function verdict,own_body_verdict,tnum_intersect,admitted,
+function verdict,closure_complete,tnum_intersect,True,
+function verdict,input_ir_hash,tnum_intersect,614883980d854717bb0917e961a38fe5688cc6199c817c8da2241468fecc5245,
+function verdict,verdict_cache_key,tnum_intersect,eebc6e07cac39430053d3a045c1eb4ac2d1df2b62debf632157ce8981e93e459,
+function verdict,verdict_cached,tnum_intersect,False,
+named subprogram verdicts,global checks,tnum_intersect,admitted,"[{""function"": ""tnum_intersect"", ""raw_function"": ""__wk_btf_746e756d5f696e74657273656374"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_intersect,codegen,"error: kernel-src/kernel/bpf/tnum.c:181:1: in function tnum_intersect { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_cast,9044,
+function verdict,instructions,tnum_cast,11,
+function verdict,own_body_verdict,tnum_cast,admitted,
+function verdict,closure_complete,tnum_cast,True,
+function verdict,input_ir_hash,tnum_cast,e2a08991af56852528a7fd0e6e29f44699319fe5dbf5a14e3247a2377ad05d16,
+function verdict,verdict_cache_key,tnum_cast,26ee658ce075b4d1edf563a2836caaf8e07dd7993a57d38f6f2da73ebaf74a0e,
+function verdict,verdict_cached,tnum_cast,False,
+named subprogram verdicts,global checks,tnum_cast,admitted,"[{""function"": ""tnum_cast"", ""raw_function"": ""__wk_btf_746e756d5f63617374"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_cast,codegen,"error: kernel-src/kernel/bpf/tnum.c:200:2: in function tnum_cast { i64, i64 } (i64, i64, i8): aggregate returns are not supported"
+function verdict,id,tnum_subreg,9048,
+function verdict,instructions,tnum_subreg,7,
+function verdict,own_body_verdict,tnum_subreg,admitted,
+function verdict,closure_complete,tnum_subreg,True,
+function verdict,input_ir_hash,tnum_subreg,90f78d6bcba06f9e3c16b4ea805fb77188723bd626b31ee2cf4264d08d5dd49b,
+function verdict,verdict_cache_key,tnum_subreg,fc885902fa0318e7e3baec7f20cbaccfbf08b85662357ca8004ae1288b076afe,
+function verdict,verdict_cached,tnum_subreg,False,
+named subprogram verdicts,global checks,tnum_subreg,admitted,"[{""function"": ""tnum_subreg"", ""raw_function"": ""__wk_btf_746e756d5f737562726567"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_subreg,codegen,"error: kernel-src/kernel/bpf/tnum.c:240:2: in function tnum_subreg { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_clear_subreg,9049,
+function verdict,instructions,tnum_clear_subreg,7,
+function verdict,own_body_verdict,tnum_clear_subreg,admitted,
+function verdict,closure_complete,tnum_clear_subreg,True,
+function verdict,input_ir_hash,tnum_clear_subreg,e2aa993feb726dfb73d26b145e7db0fce7b484d7e7e4761b56ba2b49a2dffecd,
+function verdict,verdict_cache_key,tnum_clear_subreg,c6e80c94abab14ac685f5c10b725f3eda21a818ca10c9650d0c74acc668cf2cb,
+function verdict,verdict_cached,tnum_clear_subreg,False,
+named subprogram verdicts,global checks,tnum_clear_subreg,admitted,"[{""function"": ""tnum_clear_subreg"", ""raw_function"": ""__wk_btf_746e756d5f636c6561725f737562726567"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_clear_subreg,codegen,"error: kernel-src/kernel/bpf/tnum.c:245:2: in function tnum_clear_subreg { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_with_subreg,9050,
+function verdict,instructions,tnum_with_subreg,15,
+function verdict,own_body_verdict,tnum_with_subreg,admitted,
+function verdict,closure_complete,tnum_with_subreg,True,
+function verdict,input_ir_hash,tnum_with_subreg,20924513135964dde319341c3e8ea44d47aea0f38098536b9b485b2945cd9a82,
+function verdict,verdict_cache_key,tnum_with_subreg,9c0d285a8e5062d90aeaf9cb9e5ac247b69a202a4fa566b4f0d8a00f73d98be9,
+function verdict,verdict_cached,tnum_with_subreg,False,
+named subprogram verdicts,global checks,tnum_with_subreg,admitted,"[{""function"": ""tnum_with_subreg"", ""raw_function"": ""__wk_btf_746e756d5f776974685f737562726567"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_with_subreg,codegen,"error: kernel-src/kernel/bpf/tnum.c:250:2: in function tnum_with_subreg { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_const_subreg,9051,
+function verdict,instructions,tnum_const_subreg,12,
+function verdict,own_body_verdict,tnum_const_subreg,admitted,
+function verdict,closure_complete,tnum_const_subreg,True,
+function verdict,input_ir_hash,tnum_const_subreg,0f6628df16fdc62be83c6c08c535dfb9c2c689a66e6b97caac142fb29bdbc351,
+function verdict,verdict_cache_key,tnum_const_subreg,d2b309fe126577bee6afa507c06dc25eced75ac628d9d67ba7d14141957d4ed5,
+function verdict,verdict_cached,tnum_const_subreg,False,
+named subprogram verdicts,global checks,tnum_const_subreg,admitted,"[{""function"": ""tnum_const_subreg"", ""raw_function"": ""__wk_btf_746e756d5f636f6e73745f737562726567"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_const_subreg,codegen,"error: kernel-src/kernel/bpf/tnum.c:255:2: in function tnum_const_subreg { i64, i64 } (i64, i64, i32): aggregate returns are not supported"
+function verdict,id,tnum_bswap16,9052,
+function verdict,instructions,tnum_bswap16,5,
+function verdict,own_body_verdict,tnum_bswap16,admitted,
+function verdict,closure_complete,tnum_bswap16,True,
+function verdict,input_ir_hash,tnum_bswap16,f2d2bea617cef815a99fafdc71d53a78bd2de90a595aa785b29126513ded6ca0,
+function verdict,verdict_cache_key,tnum_bswap16,e5b30bbf8634d762345c179515b419d6b78f4b4cee39d730c3b908fbd2ca8ed1,
+function verdict,verdict_cached,tnum_bswap16,False,
+named subprogram verdicts,global checks,tnum_bswap16,admitted,"[{""function"": ""tnum_bswap16"", ""raw_function"": ""__wk_btf_746e756d5f62737761703136"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_bswap16,codegen,"error: kernel-src/kernel/bpf/tnum.c:260:2: in function tnum_bswap16 { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_bswap32,9053,
+function verdict,instructions,tnum_bswap32,5,
+function verdict,own_body_verdict,tnum_bswap32,admitted,
+function verdict,closure_complete,tnum_bswap32,True,
+function verdict,input_ir_hash,tnum_bswap32,f65022844ff9cfa0f4e32206496cdd1bb967ff32a092ded5f38d4f7de797d196,
+function verdict,verdict_cache_key,tnum_bswap32,cc507959be9c1353535559a87bcffdeff878de6d9356040c20f413ce307e942e,
+function verdict,verdict_cached,tnum_bswap32,False,
+named subprogram verdicts,global checks,tnum_bswap32,admitted,"[{""function"": ""tnum_bswap32"", ""raw_function"": ""__wk_btf_746e756d5f62737761703332"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_bswap32,codegen,"error: kernel-src/kernel/bpf/tnum.c:265:2: in function tnum_bswap32 { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,tnum_bswap64,9054,
+function verdict,instructions,tnum_bswap64,5,
+function verdict,own_body_verdict,tnum_bswap64,admitted,
+function verdict,closure_complete,tnum_bswap64,True,
+function verdict,input_ir_hash,tnum_bswap64,ea6fe1dd5d4c4c18d2f69bc32612215b8d201bbec78fa511f567d10c9e408aee,
+function verdict,verdict_cache_key,tnum_bswap64,49848b6e712ea9dfefa333b2c56af3063cd4f9dcae9fcf00ac57f480101f3caf,
+function verdict,verdict_cached,tnum_bswap64,False,
+named subprogram verdicts,global checks,tnum_bswap64,admitted,"[{""function"": ""tnum_bswap64"", ""raw_function"": ""__wk_btf_746e756d5f62737761703634"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,tnum_bswap64,codegen,"error: kernel-src/kernel/bpf/tnum.c:270:2: in function tnum_bswap64 { i64, i64 } (i64, i64): aggregate returns are not supported"
+function verdict,id,ebpfos_component_no_lease,10108,
+function verdict,instructions,ebpfos_component_no_lease,4,
+function verdict,own_body_verdict,ebpfos_component_no_lease,admitted,
+function verdict,closure_complete,ebpfos_component_no_lease,True,
+function verdict,input_ir_hash,ebpfos_component_no_lease,58b181bae38f4af4da906e66c516833548743f18d6c961376e81466cf6b3bc28,
+function verdict,verdict_cache_key,ebpfos_component_no_lease,a60a2e6ad1dc5c77e935cb772f11b0bde87e3fff70211ebbd49450e332e12874,
+function verdict,verdict_cached,ebpfos_component_no_lease,False,
+named subprogram verdicts,global checks,ebpfos_component_no_lease,admitted,"[{""function"": ""ebpfos_component_no_lease"", ""raw_function"": ""__wk_btf_656270666f735f636f6d706f6e656e745f6e6f5f6c65617365"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,ebpfos_component_no_lease,codegen,"error: kernel-src/kernel/ebpfos/typed_entry.c:41:2: in function ebpfos_component_no_lease { i64, i64 } (): aggregate returns are not supported"
+function verdict,id,bpf_ebpfos_x86_reload_cr3,10300,
+function verdict,instructions,bpf_ebpfos_x86_reload_cr3,4,
+function verdict,own_body_verdict,bpf_ebpfos_x86_reload_cr3,admitted,
+function verdict,closure_complete,bpf_ebpfos_x86_reload_cr3,True,
+function verdict,input_ir_hash,bpf_ebpfos_x86_reload_cr3,06bbf227422a86ca7975c560fdd16ff689323286ea0de856b7e97d38c520365a,
+function verdict,verdict_cache_key,bpf_ebpfos_x86_reload_cr3,f362d87c57a1267b4522cbcbe021e982ad3e1aa54d4e5a543721e4b2bc318113,
+function verdict,verdict_cached,bpf_ebpfos_x86_reload_cr3,False,
+named subprogram verdicts,global checks,bpf_ebpfos_x86_reload_cr3,admitted,"[{""function"": ""bpf_ebpfos_x86_reload_cr3"", ""raw_function"": ""__wk_btf_6270665f656270666f735f7838365f72656c6f61645f637233"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,bpf_ebpfos_x86_reload_cr3,assembly-requirements,error: unlowered x86 assembly: opcode=MOV64rc; effect instruction requires its lowering: MOV64rc in bpf_ebpfos_x86_reload_cr3 at line 3838
+function verdict,id,timestamp_truncate,13460,
+function verdict,instructions,timestamp_truncate,65,
+function verdict,own_body_verdict,timestamp_truncate,admitted,
+function verdict,closure_complete,timestamp_truncate,True,
+function verdict,input_ir_hash,timestamp_truncate,67793d05d8f5817e8255dcd5883965d9ccd8a4cd32d17222259880ae11de32d2,
+function verdict,verdict_cache_key,timestamp_truncate,7adeed821ffc9390edb5a105928bb34df93a1de179796dc3ef9d39a818c9bac3,
+function verdict,verdict_cached,timestamp_truncate,False,
+named subprogram verdicts,global checks,timestamp_truncate,admitted,"[{""function"": ""timestamp_truncate"", ""raw_function"": ""__wk_btf_74696d657374616d705f7472756e63617465"", ""subprogram"": 1, ""verdict"": ""admitted""}, {""function"": ""__ebpfos_read_64_a8"", ""raw_function"": ""__wk_btf_5f5f656270666f735f726561645f36345f6138"", ""subprogram"": 2, ""verdict"": ""admitted""}, {""function"": ""__ebpfos_read_32_a8"", ""raw_function"": ""__wk_btf_5f5f656270666f735f726561645f33325f6138"", ""subprogram"": 3, ""verdict"": ""admitted""}, {""function"": ""__ebpfos_read_64_a32"", ""raw_function"": ""__wk_btf_5f5f656270666f735f726561645f36345f613332"", ""subprogram"": 4, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,timestamp_truncate,codegen,"error: kernel-src/fs/inode.c:2811:1: in function timestamp_truncate { i64, i64 } (i64, i64, ptr): aggregate returns are not supported"
+function verdict,id,ZSTD_dParam_getBounds,15686,
+function verdict,instructions,ZSTD_dParam_getBounds,26,
+function verdict,own_body_verdict,ZSTD_dParam_getBounds,admitted,
+function verdict,closure_complete,ZSTD_dParam_getBounds,True,
+function verdict,input_ir_hash,ZSTD_dParam_getBounds,75a7a18e58cee9f86a1e99b6c9f0753a8c4d17c0f0d94d1c63482315d376222d,
+function verdict,verdict_cache_key,ZSTD_dParam_getBounds,17eb4a9b8fc7e25edb732eb5788b91ea583b2c8f9a387ed32ab6a75c0c0229df,
+function verdict,verdict_cached,ZSTD_dParam_getBounds,False,
+named subprogram verdicts,global checks,ZSTD_dParam_getBounds,admitted,"[{""function"": ""ZSTD_dParam_getBounds"", ""raw_function"": ""__wk_btf_5a5354445f64506172616d5f676574426f756e6473"", ""subprogram"": 1, ""verdict"": ""admitted""}]"
+baseline compiler,previous failure,ZSTD_dParam_getBounds,codegen,"error: kernel-src/lib/zstd/decompress/zstd_decompress.c:1782:1: in function ZSTD_dParam_getBounds { i64, i64 } (i32): aggregate returns are not supported"
+independent audit,full loaded ELF,ns_to_timespec64,f138c9f57250ec062a92e88a220d6c8410b1d33e80c69aefe424f3e7c3f8b013,"{""baseline_id"": 6209, ""baseline_message"": ""error: kernel-src/kernel/time/time.c:537:1: in function ns_to_timespec64 { i64, i64 } (i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""ns_to_timespec64"", ""id"": 6211, ""input_ir_hash"": ""73a3df3fbdfbca09d786e4003554658dc71f7aaa2fcc15fecc7d2f00d05df777"", ""object_bytes"": 7688, ""object_hash"": ""f138c9f57250ec062a92e88a220d6c8410b1d33e80c69aefe424f3e7c3f8b013"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""13be27456293555d9c82b488a9e7f0c0390c3ed078f7e479c8922e01ccc21c38"", ""verdict_cached"": true}"
+independent audit,full loaded ELF,ns_to_kernel_old_timeval,51d0fbda04db5de4410295c8928901663294cb19d30b104fea195fbed34bb8ea,"{""baseline_id"": 6210, ""baseline_message"": ""error: kernel-src/kernel/time/time.c:474:1: in function ns_to_kernel_old_timeval { i64, i64 } (i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""ns_to_kernel_old_timeval"", ""id"": 6212, ""input_ir_hash"": ""92e1e451b54301b850eee132921103b40bb36b565e5fc3b174b79024eb86ee3a"", ""object_bytes"": 8488, ""object_hash"": ""51d0fbda04db5de4410295c8928901663294cb19d30b104fea195fbed34bb8ea"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""3cacb1ea553a4fa460f027868fbed2a1db8b98902741b85fbc37f8bf577e904b"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_const,bbdb56e00bbf7a702b76689c3615409cd788c46e18661f3ee94619d18de26b41,"{""baseline_id"": 9025, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:19:2: in function tnum_const { i64, i64 } (i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_const"", ""id"": 9029, ""input_ir_hash"": ""08092a7dc3052a9bd8c2482b49066830b98bfd7ca5d4595d400ee57274cd5b1c"", ""object_bytes"": 5656, ""object_hash"": ""bbdb56e00bbf7a702b76689c3615409cd788c46e18661f3ee94619d18de26b41"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""91560df02060800048731f9858ead131a6843c6d62859726071ceec1a2381245"", ""verdict_cached"": true}"
+independent audit,full loaded ELF,tnum_range,f979a96481ea92fd47a77c8043348261eda1f131bfd8a4739c4f970af46412d4,"{""baseline_id"": 9026, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:36:1: in function tnum_range { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_range"", ""id"": 9030, ""input_ir_hash"": ""cf18603de547d7221bb0affa90ec816a40efd9fb39b3ef1fa7dd8db9b0242409"", ""object_bytes"": 7776, ""object_hash"": ""f979a96481ea92fd47a77c8043348261eda1f131bfd8a4739c4f970af46412d4"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""7d6327cee6ad5b80a452cf69a56c4c7ea8be59193fa7f65c2c76f9f844458639"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_lshift,6d2af1b553d19daa0c80236266b06ca792fb04c9fd71965ceab6201229cea1e7,"{""baseline_id"": 9027, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:40:2: in function tnum_lshift { i64, i64 } (i64, i64, i8): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_lshift"", ""id"": 9031, ""input_ir_hash"": ""9371bfab408ab5f6038a58453f23fe6b68cb22677233ec642c8790da43300321"", ""object_bytes"": 6600, ""object_hash"": ""6d2af1b553d19daa0c80236266b06ca792fb04c9fd71965ceab6201229cea1e7"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""c938856ea79905f9a3243c89d039d1ba51861935bc8bc7f0bfb119afb3d9c28e"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_rshift,e5357afefe0b961595bff4292887c6f1a1b3f2f665fd8dc4c07ac01ad1986350,"{""baseline_id"": 9028, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:45:2: in function tnum_rshift { i64, i64 } (i64, i64, i8): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_rshift"", ""id"": 9032, ""input_ir_hash"": ""b5a5bc7ac8db164491473af0802d1898a71207d3a13ae64f11b0b10146666fde"", ""object_bytes"": 6600, ""object_hash"": ""e5357afefe0b961595bff4292887c6f1a1b3f2f665fd8dc4c07ac01ad1986350"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""a80247f10321f71846b4ae0cea1d66ce0445107412f73f239e78312bf6e29558"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_arshift,cc21993baab9aa18c8bc1785f487e1b6995465b5549c5849dca17f43999a599e,"{""baseline_id"": 9029, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:61:1: in function tnum_arshift { i64, i64 } (i64, i64, i8, i8): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_arshift"", ""id"": 9033, ""input_ir_hash"": ""19ff32a735a2f46101e81f2dd89eee2395e8897bf520550e60005b281f494a40"", ""object_bytes"": 6984, ""object_hash"": ""cc21993baab9aa18c8bc1785f487e1b6995465b5549c5849dca17f43999a599e"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""83facb4da55cd8ce6af8b8a49cd22d31deaf2838c64cb9b7b8d12fc36c55da50"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_add,b150c86f1824e0f453d1cd17b16bf37b314beac7b0192040b1258bfce4f74ddc,"{""baseline_id"": 9030, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:73:1: in function tnum_add { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_add"", ""id"": 9034, ""input_ir_hash"": ""af42dd947bdb3a954ba7a3041ec493ace431e0259416e0542747149c34e7e6c0"", ""object_bytes"": 7088, ""object_hash"": ""b150c86f1824e0f453d1cd17b16bf37b314beac7b0192040b1258bfce4f74ddc"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""b88fa50d34521ff895f11e5d9a4ba354128fb8bc137f760f58abd0c7bd8ea6e9"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_sub,82bd51bf4ac9ddb2aacf00b152e5ccdbf4582822e040667f65ce0d9266e65571,"{""baseline_id"": 9031, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:85:1: in function tnum_sub { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_sub"", ""id"": 9035, ""input_ir_hash"": ""961cd33035bf53a38d2e64c6f2be8066fdeb7333cc6349deae63a9a398f71c3b"", ""object_bytes"": 7096, ""object_hash"": ""82bd51bf4ac9ddb2aacf00b152e5ccdbf4582822e040667f65ce0d9266e65571"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""7417927e834b4a115d6aeb97bfbe9bf2958bd9e3ed42a4103e007e4106c21312"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_neg,e9686ddca6eb6f626f3191e2e9cfd91ee4b4df18d78b382f6463cff056a29228,"{""baseline_id"": 9032, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:89:2: in function tnum_neg { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_neg"", ""id"": 9036, ""input_ir_hash"": ""e569658698baa1f8111e425e0ae07c62cd2c927237478dfff1ac784c40e22cda"", ""object_bytes"": 7088, ""object_hash"": ""e9686ddca6eb6f626f3191e2e9cfd91ee4b4df18d78b382f6463cff056a29228"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""cd6e945638703c37d5b0dd6d3a7906d132ab2e88e4d8ef402876051a988f6a5d"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_and,dc04f837d9ca48ae7b078cd69220c0bb255d69205bbc10c3544268a2ffe6bf1a,"{""baseline_id"": 9033, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:100:1: in function tnum_and { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_and"", ""id"": 9037, ""input_ir_hash"": ""1bc6190d0edfb7028c6fc664eb6fe89c578fd6e3f96baa0dc97a30340065b495"", ""object_bytes"": 6920, ""object_hash"": ""dc04f837d9ca48ae7b078cd69220c0bb255d69205bbc10c3544268a2ffe6bf1a"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""6d84bed5afa125883c6a116668a8bafe51bea2b681728581febf738b77b97cd5"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_or,2623846e55804df145e3021b6fa690b4a4487b69db85ede291fb78a6bd1c1537,"{""baseline_id"": 9034, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:109:1: in function tnum_or { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_or"", ""id"": 9038, ""input_ir_hash"": ""4273c5424cca4bf8d1acd0b25b513d8ddda605745e8a6540bf4536ba7f498624"", ""object_bytes"": 6776, ""object_hash"": ""2623846e55804df145e3021b6fa690b4a4487b69db85ede291fb78a6bd1c1537"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""16890b7218595d7b8627d3c4e713f2c706c82134e0940598919c4b211ca8e1f3"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_xor,99680d8fbfef235789c54399b74195303bb8f2cf6d36dac8ce74f627ceb37a2a,"{""baseline_id"": 9035, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:118:1: in function tnum_xor { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_xor"", ""id"": 9039, ""input_ir_hash"": ""e7015563a147ebf2b48cc497f219d4d126cb1b990017c3cd6497b493f2aca14e"", ""object_bytes"": 6784, ""object_hash"": ""99680d8fbfef235789c54399b74195303bb8f2cf6d36dac8ce74f627ceb37a2a"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""8477014f2092e55e177d5eca9c92150e5ea5a04ec328678df97746b88f8c8c53"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_mul,4560a7df9be5d7e359f89400101622654d22352d2f5fe1d807f00d4619674147,"{""baseline_id"": 9036, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:160:2: in function tnum_mul { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_mul"", ""id"": 9040, ""input_ir_hash"": ""ebf0d9fbd6920833f58d22f6fab356a6b148fed86e257f77dcc7f17ca548d52c"", ""object_bytes"": 9448, ""object_hash"": ""4560a7df9be5d7e359f89400101622654d22352d2f5fe1d807f00d4619674147"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""017eb885adb2bf4ec3fd2b4a832207410ba3ad7cb1500fc103b15c64b98707c1"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_union,49740f291ff988b678274438bc36c69b0b4dd483d7d17a5bfcd8edf18c015821,"{""baseline_id"": 9037, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:194:1: in function tnum_union { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_union"", ""id"": 9041, ""input_ir_hash"": ""02901010e3948c83bb6db0ac23fc3dbd7640e13acaf9d7a3efdbd9787ac59dcf"", ""object_bytes"": 6848, ""object_hash"": ""49740f291ff988b678274438bc36c69b0b4dd483d7d17a5bfcd8edf18c015821"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""b2eb334a1c28227e001fce439a8732f304a77e30737cd40c7cfa83614894d466"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_intersect,e8cb553c0b9f360b699a5ac72c4c979dc1bf754220cdd96cc4dce17bbbc3647b,"{""baseline_id"": 9039, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:181:1: in function tnum_intersect { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_intersect"", ""id"": 9043, ""input_ir_hash"": ""614883980d854717bb0917e961a38fe5688cc6199c817c8da2241468fecc5245"", ""object_bytes"": 6816, ""object_hash"": ""e8cb553c0b9f360b699a5ac72c4c979dc1bf754220cdd96cc4dce17bbbc3647b"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""eebc6e07cac39430053d3a045c1eb4ac2d1df2b62debf632157ce8981e93e459"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_cast,12a0615e4b9018fba8ec8bce20754766d985d92724489463799a42ca3e9d9795,"{""baseline_id"": 9040, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:200:2: in function tnum_cast { i64, i64 } (i64, i64, i8): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_cast"", ""id"": 9044, ""input_ir_hash"": ""e2a08991af56852528a7fd0e6e29f44699319fe5dbf5a14e3247a2377ad05d16"", ""object_bytes"": 6752, ""object_hash"": ""12a0615e4b9018fba8ec8bce20754766d985d92724489463799a42ca3e9d9795"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""26ee658ce075b4d1edf563a2836caaf8e07dd7993a57d38f6f2da73ebaf74a0e"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_subreg,a9a330fa88efe2341aaaec6de9ad94f1814f5813eea34a3eb6e97c05eeb8cfd2,"{""baseline_id"": 9044, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:240:2: in function tnum_subreg { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_subreg"", ""id"": 9048, ""input_ir_hash"": ""90f78d6bcba06f9e3c16b4ea805fb77188723bd626b31ee2cf4264d08d5dd49b"", ""object_bytes"": 6768, ""object_hash"": ""a9a330fa88efe2341aaaec6de9ad94f1814f5813eea34a3eb6e97c05eeb8cfd2"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""fc885902fa0318e7e3baec7f20cbaccfbf08b85662357ca8004ae1288b076afe"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_clear_subreg,b80f3f1ce3aa4bf02a76cc57c0595138696dbf05f66869192b908a20aa2cc0f2,"{""baseline_id"": 9045, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:245:2: in function tnum_clear_subreg { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_clear_subreg"", ""id"": 9049, ""input_ir_hash"": ""e2aa993feb726dfb73d26b145e7db0fce7b484d7e7e4761b56ba2b49a2dffecd"", ""object_bytes"": 6808, ""object_hash"": ""b80f3f1ce3aa4bf02a76cc57c0595138696dbf05f66869192b908a20aa2cc0f2"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""c6e80c94abab14ac685f5c10b725f3eda21a818ca10c9650d0c74acc668cf2cb"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_with_subreg,1a9e669a77af30b24f18abe06d0457f5b17e1db1de4476c2671343479fd18b9f,"{""baseline_id"": 9046, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:250:2: in function tnum_with_subreg { i64, i64 } (i64, i64, i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_with_subreg"", ""id"": 9050, ""input_ir_hash"": ""20924513135964dde319341c3e8ea44d47aea0f38098536b9b485b2945cd9a82"", ""object_bytes"": 8040, ""object_hash"": ""1a9e669a77af30b24f18abe06d0457f5b17e1db1de4476c2671343479fd18b9f"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""9c0d285a8e5062d90aeaf9cb9e5ac247b69a202a4fa566b4f0d8a00f73d98be9"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_const_subreg,78f58e19453fbd13f9fe5b42d53ce14eb0c5e47a0550aebd6aeef78cbf670726,"{""baseline_id"": 9047, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:255:2: in function tnum_const_subreg { i64, i64 } (i64, i64, i32): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_const_subreg"", ""id"": 9051, ""input_ir_hash"": ""0f6628df16fdc62be83c6c08c535dfb9c2c689a66e6b97caac142fb29bdbc351"", ""object_bytes"": 7856, ""object_hash"": ""78f58e19453fbd13f9fe5b42d53ce14eb0c5e47a0550aebd6aeef78cbf670726"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""d2b309fe126577bee6afa507c06dc25eced75ac628d9d67ba7d14141957d4ed5"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_bswap16,dcdad404f1786b3a58b96619f50e3b052f111e2bc4d96a22870557326f6eaed8,"{""baseline_id"": 9048, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:260:2: in function tnum_bswap16 { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_bswap16"", ""id"": 9052, ""input_ir_hash"": ""f2d2bea617cef815a99fafdc71d53a78bd2de90a595aa785b29126513ded6ca0"", ""object_bytes"": 6320, ""object_hash"": ""dcdad404f1786b3a58b96619f50e3b052f111e2bc4d96a22870557326f6eaed8"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""e5b30bbf8634d762345c179515b419d6b78f4b4cee39d730c3b908fbd2ca8ed1"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_bswap32,ea58479f04b700647171553ea67c5ea8b54a06f87180f9fe6708661b5abea64a,"{""baseline_id"": 9049, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:265:2: in function tnum_bswap32 { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_bswap32"", ""id"": 9053, ""input_ir_hash"": ""f65022844ff9cfa0f4e32206496cdd1bb967ff32a092ded5f38d4f7de797d196"", ""object_bytes"": 6320, ""object_hash"": ""ea58479f04b700647171553ea67c5ea8b54a06f87180f9fe6708661b5abea64a"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""cc507959be9c1353535559a87bcffdeff878de6d9356040c20f413ce307e942e"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,tnum_bswap64,a12d9a494fffaee91f53f5e131d8b7964c25a7102fe85f89e8aa8123357134fc,"{""baseline_id"": 9050, ""baseline_message"": ""error: kernel-src/kernel/bpf/tnum.c:270:2: in function tnum_bswap64 { i64, i64 } (i64, i64): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""tnum_bswap64"", ""id"": 9054, ""input_ir_hash"": ""ea6fe1dd5d4c4c18d2f69bc32612215b8d201bbec78fa511f567d10c9e408aee"", ""object_bytes"": 6320, ""object_hash"": ""a12d9a494fffaee91f53f5e131d8b7964c25a7102fe85f89e8aa8123357134fc"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""49848b6e712ea9dfefa333b2c56af3063cd4f9dcae9fcf00ac57f480101f3caf"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,ebpfos_component_no_lease,d1de92f62293f26b826389e30c42b8edfafa89c414a5c856261adb924f915f0b,"{""baseline_id"": 10104, ""baseline_message"": ""error: kernel-src/kernel/ebpfos/typed_entry.c:41:2: in function ebpfos_component_no_lease { i64, i64 } (): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""ebpfos_component_no_lease"", ""id"": 10108, ""input_ir_hash"": ""58b181bae38f4af4da906e66c516833548743f18d6c961376e81466cf6b3bc28"", ""object_bytes"": 5272, ""object_hash"": ""d1de92f62293f26b826389e30c42b8edfafa89c414a5c856261adb924f915f0b"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""a60a2e6ad1dc5c77e935cb772f11b0bde87e3fff70211ebbd49450e332e12874"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,bpf_ebpfos_x86_reload_cr3,de964a98acf723fc3c83f613d22cf375795268ead85cef253a3e445989907a20,"{""baseline_id"": 10296, ""baseline_message"": ""error: unlowered x86 assembly: opcode=MOV64rc; effect instruction requires its lowering: MOV64rc in bpf_ebpfos_x86_reload_cr3 at line 3838"", ""baseline_stage"": ""assembly-requirements"", ""function"": ""bpf_ebpfos_x86_reload_cr3"", ""id"": 10300, ""input_ir_hash"": ""06bbf227422a86ca7975c560fdd16ff689323286ea0de856b7e97d38c520365a"", ""object_bytes"": 5040, ""object_hash"": ""de964a98acf723fc3c83f613d22cf375795268ead85cef253a3e445989907a20"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""f362d87c57a1267b4522cbcbe021e982ad3e1aa54d4e5a543721e4b2bc318113"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,timestamp_truncate,04670bb0cc2d839da1ad893a77ae2d411f03a89cfd5f1bba34a50d9b7c2f78a1,"{""baseline_id"": 13455, ""baseline_message"": ""error: kernel-src/fs/inode.c:2811:1: in function timestamp_truncate { i64, i64 } (i64, i64, ptr): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""timestamp_truncate"", ""id"": 13460, ""input_ir_hash"": ""67793d05d8f5817e8255dcd5883965d9ccd8a4cd32d17222259880ae11de32d2"", ""object_bytes"": 221056, ""object_hash"": ""04670bb0cc2d839da1ad893a77ae2d411f03a89cfd5f1bba34a50d9b7c2f78a1"", ""own_body_verdict"": ""admitted"", ""subprograms"": 4, ""verdict_cache_key"": ""7adeed821ffc9390edb5a105928bb34df93a1de179796dc3ef9d39a818c9bac3"", ""verdict_cached"": false}"
+independent audit,full loaded ELF,ZSTD_dParam_getBounds,f86f17a15d40dc75862aaa074a9dde98c5863e0076052f6b14244767f3e03953,"{""baseline_id"": 15681, ""baseline_message"": ""error: kernel-src/lib/zstd/decompress/zstd_decompress.c:1782:1: in function ZSTD_dParam_getBounds { i64, i64 } (i32): aggregate returns are not supported"", ""baseline_stage"": ""codegen"", ""function"": ""ZSTD_dParam_getBounds"", ""id"": 15686, ""input_ir_hash"": ""75a7a18e58cee9f86a1e99b6c9f0753a8c4d17c0f0d94d1c63482315d376222d"", ""object_bytes"": 7616, ""object_hash"": ""f86f17a15d40dc75862aaa074a9dde98c5863e0076052f6b14244767f3e03953"", ""own_body_verdict"": ""admitted"", ""subprograms"": 1, ""verdict_cache_key"": ""17eb4a9b8fc7e25edb732eb5788b91ea583b2c8f9a387ed32ab6a75c0c0229df"", ""verdict_cached"": false}"
+source graph,closed leaf,ns_to_timespec64,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""ns_to_timespec64"", ""id"": ""6211"", ""indirect"": ""0""}"
+source graph,closed leaf,ns_to_kernel_old_timeval,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""ns_to_kernel_old_timeval"", ""id"": ""6212"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_const,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_const"", ""id"": ""9029"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_range,True,"{""assembly"": ""1"", ""callees"": """", ""function"": ""tnum_range"", ""id"": ""9030"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_lshift,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_lshift"", ""id"": ""9031"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_rshift,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_rshift"", ""id"": ""9032"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_arshift,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_arshift"", ""id"": ""9033"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_add,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_add"", ""id"": ""9034"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_sub,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_sub"", ""id"": ""9035"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_neg,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_neg"", ""id"": ""9036"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_and,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_and"", ""id"": ""9037"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_or,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_or"", ""id"": ""9038"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_xor,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_xor"", ""id"": ""9039"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_mul,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_mul"", ""id"": ""9040"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_union,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_union"", ""id"": ""9041"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_intersect,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_intersect"", ""id"": ""9043"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_cast,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_cast"", ""id"": ""9044"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_subreg,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_subreg"", ""id"": ""9048"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_clear_subreg,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_clear_subreg"", ""id"": ""9049"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_with_subreg,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_with_subreg"", ""id"": ""9050"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_const_subreg,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_const_subreg"", ""id"": ""9051"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_bswap16,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_bswap16"", ""id"": ""9052"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_bswap32,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_bswap32"", ""id"": ""9053"", ""indirect"": ""0""}"
+source graph,closed leaf,tnum_bswap64,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""tnum_bswap64"", ""id"": ""9054"", ""indirect"": ""0""}"
+source graph,closed leaf,ebpfos_component_no_lease,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""ebpfos_component_no_lease"", ""id"": ""10108"", ""indirect"": ""0""}"
+source graph,closed leaf,bpf_ebpfos_x86_reload_cr3,True,"{""assembly"": ""1"", ""callees"": """", ""function"": ""bpf_ebpfos_x86_reload_cr3"", ""id"": ""10300"", ""indirect"": ""0""}"
+source graph,closed leaf,timestamp_truncate,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""timestamp_truncate"", ""id"": ""13460"", ""indirect"": ""0""}"
+source graph,closed leaf,ZSTD_dParam_getBounds,True,"{""assembly"": ""0"", ""callees"": """", ""function"": ""ZSTD_dParam_getBounds"", ""id"": ""15686"", ""indirect"": ""0""}"
+independent audit,selected,,28,saved-output independent readback; zero compiler/KVM calls
+independent audit,triplets,,28,saved-output independent readback; zero compiler/KVM calls
+independent audit,members,,84,saved-output independent readback; zero compiler/KVM calls
+independent audit,named_admitted,,28,saved-output independent readback; zero compiler/KVM calls
+independent audit,closure_complete,,28,saved-output independent readback; zero compiler/KVM calls
+independent audit,reused,,2,saved-output independent readback; zero compiler/KVM calls
+independent audit,new,,26,saved-output independent readback; zero compiler/KVM calls
+independent audit,baseline_compilation_gains,,28,saved-output independent readback; zero compiler/KVM calls
+independent audit,elapsed_seconds,,0.24061959888786077,saved-output independent readback; zero compiler/KVM calls
+raw records,0.tar.gz,,78,original triplet members
+raw records,cached.tar.gz,,6,original triplet members
+load inputs,image,,"""b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3""",actual stock recipe
+load inputs,btf,,"""2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798""",actual stock recipe
+load inputs,loader,,"""228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805""",actual stock recipe
+load inputs,protocol,,"{""section_layout"": ""ordinary BPF sections"", ""verifier_log_level"": 2}",actual stock recipe
+frozen compiler,abi.so,,01a6bac09798b0fd421b88a6236617b04de9e577754c335e61615b33e6bb574f,same active parent artifact
+frozen compiler,arg-packets.so,,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43,same active parent artifact
+frozen compiler,asm-files.so,,55d0e4623301ff949009f7b39cc68142d47134925fa9809a60e6f4d2a8f9f645,same active parent artifact
+frozen compiler,assembly.so,,b7fd4d413c92dc5097f8af263b67c9e4333441737ee005f31a897b5aae5fb6c4,same active parent artifact
+frozen compiler,bindings.so,,9ec0654d72de627fd52ba8d420a107e34a45380c2ea9ebdcafac824d8112fcc0,same active parent artifact
+frozen compiler,bounds.so,,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6,same active parent artifact
+frozen compiler,clamp.so,,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49,same active parent artifact
+frozen compiler,cttz.so,,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650,same active parent artifact
+frozen compiler,driver,,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f,same active parent artifact
+frozen compiler,fences.so,,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23,same active parent artifact
+frozen compiler,identities.so,,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,same active parent artifact
+frozen compiler,induction.so,,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f,same active parent artifact
+frozen compiler,kop-bindings.so,,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c,same active parent artifact
+frozen compiler,linker,,ffabe1d2a17100565608a817710747afaa97bbef8ca5d234f367526cb0da8c86,same active parent artifact
+frozen compiler,loader,,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,same active parent artifact
+frozen compiler,loop-counts.so,,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,same active parent artifact
+frozen compiler,memory.so,,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93,same active parent artifact
+frozen compiler,offsets.so,,1f34318602601314cf2925d3e2a527ff9033feb6b19a8c468b5db94c4bdc66fa,same active parent artifact
+frozen compiler,result-codec,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,same active parent artifact
+frozen compiler,returns.so,,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c,same active parent artifact
+frozen compiler,rounded.so,,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47,same active parent artifact
+frozen compiler,roundtrips.so,,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c,same active parent artifact
+frozen compiler,scalar-switches.so,,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a,same active parent artifact
+frozen compiler,scaled.so,,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,same active parent artifact
+frozen compiler,sections.so,,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,same active parent artifact
+frozen compiler,subprograms.so,,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf,same active parent artifact
+frozen compiler,tables.so,,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525fc17,same active parent artifact
+frozen compiler,types.so,,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230,same active parent artifact
+frozen compiler,units,,8b68c54062ead58a3f57eac640eb8711bd82c16e7d55b918f89bf8a887daf8e6,same active parent artifact
+frozen compiler,wide-integers.so,,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784,same active parent artifact
+selected normalized causes,dependency not compiled,,0,no rejected or unmeasured selected body
+selected normalized causes,inline assembly,,0,no rejected or unmeasured selected body
+selected normalized causes,codegen: unimplemented opcode,,0,no rejected or unmeasured selected body
+selected blockers,uncompiled callees,,0,all selected actual source graphs are closed leaves
