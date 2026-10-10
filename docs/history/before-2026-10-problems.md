@@ -302,7 +302,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-20:** [Placed code and fault lookup records outlived their retirement check](../lessons/jit-placement-concurrent-lifetime.md) — Fixed in the recorded scope.
 - **09-20:** [Moving JIT bytes missed the tail-call dependencies](../lessons/jit-tailcall-dependency-closure.md) — Fixed in the recorded scope.
 - **09-20:** [The first map was not the arena map](../lessons/map-role-versus-position.md) — Fixed in the recorded scope.
-- **09-20:** [Verbose verifier logs can fail a valid timing load](../lessons/px2-verifier-log-capacity.md) — Fixed in the recorded scope.
+- **09-20:** [Verbose verifier logs can fail a valid timing load](../lessons/px2-verifier-log-capacity.md) — Diagnostic retry ENOSPC was separated from primary E2BIG and a retained jump-limit refusal; no full log or faithful closure execution was recovered.
 - **09-20:** [A read-only-after-init value still lacked a verifier range](../lessons/ro-after-init-use-contract.md) — Post-init immutability supplied neither a consumed range nor initialization proof; retired zero-offset projections changed the subject; faithful lowering remains open.
 - **09-20:** [Concurrent Git operations needed explicit-path commits and retries](../lessons/shared-checkout-commits.md) — Explicit-path commits/retries adopted; concurrent ownership remains an operational obligation.
 - **09-20:** [Synthetic probes were counted as source admission](../lessons/source-less-admissions.md) — Synthetic/empty-body credit and placement timing scope clarified; actual compiled bodies and full source execution remain **open**. September 25 generated-state KVM demonstration withdrawn without a retained run; its unused pipeline removed September 29.

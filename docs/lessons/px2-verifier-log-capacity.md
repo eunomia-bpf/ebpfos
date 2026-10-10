@@ -67,6 +67,10 @@ Raw: `results/u-subtraction-loops-20261010.tar.gz`, `execution-admission/`,
 `execution-admission-stats/` and `integrated-canonical/`; its CSV retains the
 failed and successful loads.
 
+The next retained [September 21 diagnostic run](https://github.com/eunomia-bpf/ebpfos/commit/4408fdf4bfd18f2c75cfa094abc7769adbcf209f) supplies the missing executed error pair for the preceding source repair. Its complete five-file patch includes the whole 323-line guest console, command, identities, diagnosis and empty stderr. A four-vCPU, 8192M KVM guest reports `silent_errno=7`, `diagnostic_errno=28`, `log_true_size=5402561` and `log_buffer_size=4194304`. The terminal compiler marker retains errno 7 and exit 1; the printed 8,113-byte tail ends with the 8,193-jump complexity refusal at 100,617 processed instructions, limit 1,000,000, total states 2,656 and peak states 1,989. Thus ENOSPC on the diagnostic retry did mask a different primary E2BIG load outcome; restoring the error did not admit the request. The retained diagnosis explicitly reports no admission, JIT, publication or BusyBox execution.
+
+The actual console identifies `Linux 7.1.8-g20f282c95f63-dirty`, GCC 13.3.0 and GNU ld 2.42; the request digest is `c09ba13664fa0126c6815887127af91d7279f6858ea16c13ae01f5eba2745683` and compiler digest `37121268a3fcfe24e7774f1ad850ea137f77dc31f9c5bd55d61214357cc37345`. The image/config digests match the preceding frozen-65ff runs, but the dirty banner is not an exact clean-kernel source identity or a claim of pristine stock verification. The [historical compiler source](https://github.com/eunomia-bpf/ebpfos/blob/cdd7581535213823761bf57713342c06424bc99e/cmd/ebpfos-upstream-jit-compiler.c) uses the then-private invariant flag. This is evidence about the actual diagnostic path and unchanged reported budgets, not a present product acceptance route. [Retained identity/console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt).
+
 ## Root cause
 
 The V [type ABI regression checks](../../experiments/v-verifier/REGRESSIONS-20261010.md)
@@ -80,6 +84,8 @@ million-instruction failure. Raw: `results/v-wk-regressions-20261010.tar.gz`.
 
 The output buffer filled during verbose verification, independently of the instruction/state budgets.
 
+Source inspection of [cdd75815](https://github.com/eunomia-bpf/ebpfos/commit/cdd7581535213823761bf57713342c06424bc99e) also shows that failure printing stops duplicating the entire retained buffer after already printing the bounded tail: the terminal marker now references the tail. That reduces serial-drain effort without changing the program or verifier work. A tail preserves the observed terminal refusal at lower output cost but cannot recover earlier named-function checks; true log size and the complete saved data remain separate. Two actual syscalls also mean two attempts, not one verdict with a harmless formatting step. These trade-offs affect diagnostic attribution, not Linux semantics or measured runtime performance. [Observed two outcomes](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/diagnosis.txt).
+
 ## Options and trade-offs
 
 Verbose logs preserve attribution but cost memory and can cause ENOSPC. A larger buffer or narrower log can suit a one-root performance control with setup effort; WK still requires all named global evidence. Do not raise verifier budgets or infer full load success from an earlier global success. Source semantics/performance measurements remain separate.
@@ -90,6 +96,8 @@ The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and p
 
 Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
 
+The September repair preserved the primary and retry errors and reduced redundant serial output; the subsequent real guest demonstrated that distinction. It left the underlying loop-complexity refusal intact and retained only a bounded tail of a saturated log. [AGENTS.md](../../AGENTS.md) and [Design Verification/Measurement](../design.md) own honest limits and unchanged admission semantics. Full faithful compiled closure remains **open**; recovering this terminal error establishes neither missing per-function verdicts nor stock-admitted execution. [Actual September result](https://github.com/eunomia-bpf/ebpfos/commit/4408fdf4bfd18f2c75cfa094abc7769adbcf209f).
+
 ## Notice it early
 
 Record load errno and log capacity; distinguish buffer exhaustion from verifier rejection.
@@ -99,3 +107,5 @@ Record load errno and log capacity; distinguish buffer exhaustion from verifier 
 The 2026-10-10 [guarded subtraction summary](guarded-subtraction-loops.md) keeps its independent body admission separate from the saturated execution-wrapper log. [Wrong saved-attempt selection](postprocessing-wrong-saved-attempt.md) owns the later host parser error; a saved-log selection fix changes no verifier outcome.
 
 [global verification attribution](global-verification-attribution.md), [guest output attribution](guest-output-attribution.md).
+
+Label each load attempt with its own errno, logging mode and true/captured size. Preserve the first syscall failure before reporting or retrying, and avoid printing the same saturated buffer twice over serial. An unchanged-million-instruction limit does not mean every complexity budget was reached: this retained request hit the jump-sequence limit at 100,617 processed instructions. These are diagnostic observations from the [retained console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt), not a new load.
