@@ -10,7 +10,10 @@ import concurrent.futures
 import datetime as dt
 import importlib.util
 import json
+import os
 from pathlib import Path
+import shutil
+import stat as file_modes
 import subprocess
 import tarfile
 import time
@@ -101,7 +104,7 @@ def recover_unpublished_records():
         publish(pending[start:start+100], "docs(data): publish record files retained across reader restart")
 
 
-def record(batch_size, jobs):
+def record(batch_size, jobs, cleanup_after_batch=False):
     recover_unpublished_records()
     pending = [row for row in records.read_inventory() if not row["analysis"]]
     for start in range(0, len(pending), batch_size):
@@ -114,6 +117,8 @@ def record(batch_size, jobs):
         for row in batch:
             preview_path(row["run"]).unlink(missing_ok=True)
         print("Recorded", start + len(batch), "/", len(pending), flush=True)
+        if cleanup_after_batch:
+            cleanup(streamed_only=True)
         if Path("/tmp/ebpfos-da-stop-after-batch").exists():
             print("Stopped after pushed batch for reader update", flush=True)
             return
@@ -159,12 +164,32 @@ def cleanup(streamed_only=False):
         if streamed_only and "Logs were streamed in full" not in (ROOT / row["analysis"]).read_text():
             continue
         raw = ROOT / "results" / name
-        if not name.endswith((".tar.gz", ".tar.xz")) or raw.is_symlink() or not raw.is_file():
+        if raw.is_symlink() or not raw.exists():
+            continue
+        directory = raw.is_dir()
+        if not directory and (not name.endswith((".tar.gz", ".tar.xz")) or not raw.is_file()):
             continue
         stat = raw.stat()
         age_date = row.get("newest_raw_utc") or row["mtime_utc"]
         age = time.time() - dt.datetime.fromisoformat(age_date).timestamp()
-        if age < 86400 or stat.st_size != int(row["bytes"]) or stat.st_nlink != 1:
+        if age < 86400:
+            continue
+        if directory:
+            allocated = stat.st_blocks * 512
+            newest = stat.st_mtime
+            shared_file = False
+            for folder, directories, files in os.walk(raw, followlinks=False):
+                for item in [*directories, *files]:
+                    item_path = Path(folder) / item
+                    item_stat = item_path.lstat()
+                    allocated += item_stat.st_blocks * 512
+                    newest = max(newest, item_stat.st_mtime)
+                    if not file_modes.S_ISDIR(item_stat.st_mode) and item_stat.st_nlink != 1:
+                        shared_file = True
+                directories[:] = [item for item in directories if not (Path(folder) / item).is_symlink()]
+            if time.time() - newest < 86400 or shared_file or allocated != int(row["allocated_bytes"]):
+                continue
+        elif stat.st_size != int(row["bytes"]) or stat.st_nlink != 1:
             continue
         observed_mtime = dt.datetime.fromisoformat(row["mtime_utc"]).timestamp()
         if abs(stat.st_mtime - observed_mtime) > 0.001:
@@ -187,17 +212,20 @@ def cleanup(streamed_only=False):
                 break
         if in_use:
             continue
-        raw.unlink()
+        if directory:
+            shutil.rmtree(raw)
+        else:
+            raw.unlink()
         row["freed_bytes"] = row["allocated_bytes"]
         row["raw_status"] = "deleted after analysis/extract push " + published[:8]
         removed[name] = row
         freed += int(row["allocated_bytes"])
         changes += 1
         if changes % 20 == 0:
-            save_removed("docs(data): record cleanup of 20 published raw archives")
+            save_removed("docs(data): record cleanup of 20 published raw entries")
     if changes % 20:
-        save_removed(f"docs(data): record cleanup of {changes % 20} published raw archives")
-    print("Freed", freed, "allocated bytes from", changes, "archives", flush=True)
+        save_removed(f"docs(data): record cleanup of {changes % 20} published raw entries")
+    print("Freed", freed, "allocated bytes from", changes, "raw entries", flush=True)
 
 
 if __name__ == "__main__":
@@ -206,9 +234,10 @@ if __name__ == "__main__":
     parser.add_argument("--batch-size", type=int, default=40)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--streamed-only", action="store_true")
+    parser.add_argument("--cleanup-after-batch", action="store_true")
     args = parser.parse_args()
     if args.command == "record":
-        record(args.batch_size, args.jobs)
+        record(args.batch_size, args.jobs, args.cleanup_after_batch)
     elif args.command == "refresh":
         refresh(args.batch_size, args.jobs)
     else:
