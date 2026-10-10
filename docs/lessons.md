@@ -51,6 +51,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Derived addresses lost the callable-storage effect](lessons/callable-storage-derived-pointers.md) — A variable record address was classified as data-only after its source object transported code.
 - [A missing producer write looked like a pointer-verifier failure](lessons/dropped-out-parameter-effects.md) — The caller read a zero-initialized field because the transformed callee never wrote it.
 - [Spills preserved a register class but lost its caller-frame identity](lessons/caller-frame-origin-through-spills.md) — An effect tracker stopped attributing the callee write after a frame pointer was spilled and reloaded.
+- [Widening an unsigned value lost the intended 32-bit sign](lessons/signed-width-after-widening.md) — The retired executor treated signed 32-bit shifts and comparisons as positive 64-bit values.
 
 ## Verification model
 
@@ -107,6 +108,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 - [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
+- [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolving text operands alone omitted the exception metadata required at the final address.
 
 ## Measurement
 
