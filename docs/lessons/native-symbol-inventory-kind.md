@@ -1,0 +1,23 @@
+# Absolute constants and duplicate aliases entered a runtime address table
+
+A raw symbol-name/address dump can include absolute assembly constants and ambiguous duplicate names. Feeding that dump into a source-function binding consumer does not establish a unique actual runtime symbol.
+
+## What happened
+
+The 2026-10-05 de109 canonical handoff retained the old native-addresses.tsv with duplicate _XFER values that stopped direct splitter consumers. R's C++ runtime/native_symbols.cpp from b4dfa949 emitted native-symbols.tsv excluding ambiguous targets and absolute assembly constants: 33,353 unique symbols, after which the splitter read all 20,943 IR definitions. No image/IR/cohort or admission changed. The matching build record was results/r-unified-de109-20261005/; the handoff retains both table meanings. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
+
+## Root cause
+
+The handoff identifies symbol-kind and ambiguity differences in the raw table. Inference: the dump format was treated as a source-call binding contract. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
+
+## Options and trade-offs
+
+Selecting actual symbol kinds and retaining ambiguous names as unresolved costs binary-table analysis. Choosing one duplicate silently can bind the wrong target; rejecting every name loses legitimate aliases. The native-address route is retired today, but compiled linking still must resolve the actual symbol, source definition and callable type. No native-table count supplies stock acceptance, source closure or a performance gain. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
+
+## Decision and rule location
+
+The historical consumers used the C++ filtered inventory and preserved the raw diagnostic table. [Design Loading and linking](../design.md) owns actual compiled symbols and types; [AGENTS.md](../../AGENTS.md) owns real identities and failures. Native-address import mechanisms remain retired. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).
+
+## Notice it early
+
+Inspect symbol kind and all definitions of a name before binding. Include an absolute assembly constant and a duplicated name in input controls, and distinguish symbols from LLVM function definitions. [Whole canonical symbol-table handoff](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/m2-busybox-set/REPIN.md), [C++ inventory producer](https://github.com/eunomia-bpf/ebpfos/commit/b4dfa949).

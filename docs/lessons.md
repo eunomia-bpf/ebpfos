@@ -8,6 +8,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 The [effects and observation review](history/2026-10-10-lessons-effects-and-observation-followup.md) extends the source review through `0da8e37c`: current array/record rules, random-instruction evidence, RCU entries, robust cleanup and completed whole-image losses, with a CSV beside its analysis.
 
+The [fault and control review](history/2026-10-10-lessons-fault-and-control-followup.md) extends the source review through `cd117a69`: immutable scalar fields, loop controls, native cleanup state and fault/reporting boundaries, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [An array element lost its enclosing callback object](lessons/array-container-origin.md) — Native element relationships recovered callback producers without granting flexible-tail capacity or allocation authority.
@@ -142,6 +144,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Verification model
 
+- [Narrowing a paired-loop counter saved six JIT bytes with unchanged proof work](lessons/px2-paired-counter-width.md) — A 32-bit internal counter reduced native code size while retaining the measured verifier work and scalar arguments.
 - [The negative load oracle expected the wrong verifier errno](lessons/negative-verifier-test-wrong-errno.md) — A rejected program does not necessarily return EPERM.
 - [SMAP can reject an access before exception-table lookup](lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
 - [A zero branch weight did not make the continuation unreachable](lessons/zero-weight-not-unreachable.md) — Valid countdown inputs traversed a continuation with zero predicted weight, so frequency metadata cannot remove source paths.
@@ -328,7 +331,6 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A futex registration carries its own wake mask](lessons/px1-futex-wake-bitset-state.md) — Recreating waits with a default mask changed selective wakes even while words and absolute deadlines were retained.
 
 
-- [Narrowing a paired-loop counter saved six JIT bytes with unchanged proof work](lessons/px2-paired-counter-width.md).
 
 ## Measurement
 
@@ -458,6 +460,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
 - [Repeated call sites were counted as one imported target](lessons/call-sites-versus-distinct-targets.md) — Import-set deduplication lost emitted site multiplicity.
+- [The closure count came from a pass that never split the function](lessons/splitter-closure-count-reporting.md) — A column must describe the actual selected stage that produced it.
 - [A coverage field rename silently removed valid results](lessons/report-schema-silent-skips.md) — Unsupported report schemas were mistaken for empty coverage.
 - [A partial run overwrote the complete result table](lessons/partial-run-overwrites-complete-report.md) — Historical pass tables concealed loss of the current report's later-stage outcomes.
 - [A link-stage label did not establish compiler emission](lessons/emission-versus-loader-stage-count.md) — Separate compiler output from preparation, relocation and stock-load outcomes.
@@ -466,6 +469,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A report comparison used the staging index as its baseline](lessons/git-diff-reference-plane.md) — Staging hid committed drift or produced a false mismatch.
 - [A source check required a generated library archive](lessons/source-check-build-artifacts.md) — A clean pre-build checkout exposed an archive mistaken for committed source.
 - [The wrong symbol table made source bodies collapse to fault returns](lessons/runtime-symbol-table-body-collapse.md) — Inflated admission totals were excluded after an unchanged control reproduced the collapse.
+- [Absolute constants and duplicate aliases entered a runtime address table](lessons/native-symbol-inventory-kind.md) — A raw name/address dump is not a unique source-symbol binding.
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Rebuilding mutable outputs overwrote their hardlinked snapshots](lessons/hardlinked-output-snapshots.md) — Shared inodes did not preserve independent control artifacts.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
@@ -648,6 +652,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Missing assertion command](lessons/missing-check-command.md) — A search execution error cannot stand for absence of a forbidden pattern.
 - [Unwired compiler differentials](lessons/unwired-regression-tests.md) — Aggregate success only covers tests actually built and invoked.
 - [TSV output corrupted original assembly fields](lessons/report-field-quoting.md) — Tabs, newlines and quotes needed byte-preserving quoting.
+- [BTF diagnostics entered the numeric operation-ID table](lessons/stderr-contaminated-data-table.md) — Keep raw diagnostics separate from machine-readable compiler input.
 - [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
 - [Reset info buffer lengths before requesting only JIT bytes](lessons/jit-info-buffer-query.md) — The first info query left a translated-length request active without a translated output buffer.
 - [Private ioctl numbers must not collide with VFS commands](lessons/prototype-module-toolchain.md) — The literal ioctl command collided with a common VFS ioctl handled before the private module.
