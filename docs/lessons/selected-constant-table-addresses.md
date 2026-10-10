@@ -18,7 +18,7 @@ Carry each source storage origin and modular offset through the selection, then 
 
 ## Decision and rule location
 
-Leave the selected-address failure open in the [type-rule report](../../experiments/v-verifier/WHOLE-IMAGE.md). The complete-address argument lives in [the constant-table idiom](../idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and label the repaired fixture's scope separately from this unresolved form.
+The original overflow-control failure remains retained. The 2026-10-10 rule below handles a single select whose two arms independently satisfy the existing immutable scalar-table matcher; general pointer merges remain outside it. The complete-address argument lives in [the constant-table idiom](../idioms/constant-tables.md); the product pass is [constant_table_loads.cpp](../../tools/componentizer/idioms/constant_table_loads.cpp). Apply the faithful static-lowering requirement in [Design Verification](../design.md#verification), and distinguish focused admission from WK's pending full-image measurement.
 
 ## Notice it early
 
@@ -27,3 +27,21 @@ Inspect optimized control IR before attributing a load failure to the intended o
 ## Related lessons
 
 [Backend overflow libcalls](backend-overflow-libcalls.md), [complete address chains](constant-storage-address-chains.md), [value flow versus control dependence](value-flow-versus-control-dependence.md), [target triple before a pass](target-triple-before-specific-pass.md).
+
+## Two frozen allocations, measured 2026-10-10
+
+WK `001808` records `amd_pmu_event_map` rejecting unbounded pointer arithmetic.
+Its source selects two complete ten-word immutable arrays before indexing;
+neither matcher saw a global at the selected base. Distributing the scalar
+lookup over both actual allocations removes that address operation without
+clamping the index. Both arms must match before any source instruction is
+replaced, and every temporary load is folded within the same pass.
+
+The [short report and CSV](../../experiments/v-verifier/SELECTED-TABLES-20261010.md)
+retain same-object baseline/final admission on canonical stock KVM: rejection
+after 14 processed instructions versus named independent success after 206.
+Separate native/eBPF KVM runs match 4,096 pairs across six output words and 80
+returns. Host controls include an index valid only in the selected longer
+array, modular wraparound, chained offsets, argument-producing effects and
+eight exclusions. Raw: `results/v-selected-address-20261010.tar.gz`.
+The expected WK gain is one function; its full-run delta remains pending.

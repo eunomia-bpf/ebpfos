@@ -235,6 +235,66 @@ std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
     }
   return result;
 }
+// A select between two frozen allocations is a value choice, not a new
+// allocation. Match both complete addresses before distributing the scalar
+// read. The temporary loads are folded by this pass before any optimization
+// can speculate an unselected dereference. Each arm uses its own allocation
+// extent and the original modular GEP arithmetic; neither index is clamped.
+unsigned distributeSelectedTables(Function &function, const DataLayout &layout) {
+  SmallVector<LoadInst *, 8> candidates;
+  for (Instruction &instruction : instructions(function))
+    if (auto *load = dyn_cast<LoadInst>(&instruction);
+        load && load->getType()->isIntegerTy() && !load->isVolatile() &&
+        !load->isAtomic() && !load->getPointerAddressSpace())
+      candidates.push_back(load);
+  unsigned changed = 0;
+  for (LoadInst *load : candidates) {
+    SmallVector<GEPOperator *, 8> chain;
+    Value *base = load->getPointerOperand();
+    while (auto *gep = dyn_cast<GEPOperator>(base)) {
+      if (chain.size() == 8 || gep->getPointerAddressSpace()) break;
+      chain.push_back(gep); base = gep->getPointerOperand();
+    }
+    auto *choice = dyn_cast<SelectInst>(base);
+    if (chain.empty() || !choice || !choice->getCondition()->getType()->isIntegerTy(1))
+      continue;
+    SmallVector<LoadInst *, 2> reads;
+    bool matched = true;
+    for (Value *arm : {choice->getTrueValue(), choice->getFalseValue()}) {
+      Value *address = arm;
+      for (GEPOperator *gep : reverse(chain)) {
+        SmallVector<Value *, 8> indices(gep->idx_begin(), gep->idx_end());
+        auto *copy = GetElementPtrInst::Create(gep->getSourceElementType(), address,
+            indices, "table.selected.address", load);
+        copy->setIsInBounds(gep->isInBounds());
+        if (auto *source = dyn_cast<Instruction>(gep)) copy->copyMetadata(*source);
+        address = copy;
+      }
+      auto *read = cast<LoadInst>(load->clone());
+      read->setOperand(0, address); read->insertBefore(load); reads.push_back(read);
+      auto source = table(*read, layout);
+      if (!source) source = storageTable(*read, layout);
+      if (!source) source = fieldTable(*read);
+      matched &= bool(source);
+    }
+    if (!matched) {
+      for (LoadInst *read : reads) {
+        auto *address = cast<Instruction>(read->getPointerOperand());
+        read->eraseFromParent(); RecursivelyDeleteTriviallyDeadInstructions(address);
+      }
+      continue;
+    }
+    IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());
+    Value *value = builder.CreateSelect(choice->getCondition(), reads[0], reads[1],
+        "table.selected.value");
+    auto *address = cast<Instruction>(load->getPointerOperand());
+    load->replaceAllUsesWith(value); load->eraseFromParent();
+    RecursivelyDeleteTriviallyDeadInstructions(address);
+    errs() << "constant_table_selected " << function.getName() << '\n';
+    ++changed;
+  }
+  return changed;
+}
 struct ConstantTables : PassInfoMixin<ConstantTables> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &analyses) {
     if (!Triple(module.getTargetTriple()).isBPF()) return PreservedAnalyses::all();
@@ -255,6 +315,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
       records+=ebpfos::lowerConstantRecordTables(function,functionAnalyses);
       if(records)functionAnalyses.invalidate(function,PreservedAnalyses::none());
       integers+=records;
+      unsigned choices=distributeSelectedTables(function,layout);
       SmallVector<std::pair<LoadInst *, Table>, 8> loads;
       for (Instruction &instruction : instructions(function))
         if (auto *load = dyn_cast<LoadInst>(&instruction))
@@ -266,7 +327,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           }
       unsigned finite = ebpfos::lowerFiniteGlobalLoads(function);
       finiteReads += finite;
-      bool changed = records!=0 || predicates!=0 || finite!=0;
+      bool changed = records!=0 || predicates!=0 || finite!=0 || choices!=0;
       for (auto &[load, sourceValue] : loads) {
         Table *source = &sourceValue;
         // Character classes and flag tables often observe only whether a

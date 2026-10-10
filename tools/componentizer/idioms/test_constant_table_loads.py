@@ -112,14 +112,17 @@ def main():
            '-passes=ebpfos-constant-table-loads,verify']
     first = json.loads(run('lower', [*opt, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
     second = json.loads(run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc']))
-    assert first == dict(pointer_table_loads=3, integer_table_loads=1, finite_global_reads=1, functions=5), first
+    assert first == dict(pointer_table_loads=3, integer_table_loads=2, finite_global_reads=1, functions=6), first
     assert second == dict(pointer_table_loads=0, integer_table_loads=0, finite_global_reads=0, functions=0), second
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     twice = run('twice-ir', ['llvm-dis-18', a.out / 'twice.bc', '-o', '-'])
     assert text.splitlines()[1:] == twice.splitlines()[1:]
-    for name in ('mutable', 'weak', 'late', 'large', 'poisoned', 'mismatched', 'volatile', 'atomic', 'function'):
+    for name in ('mutable', 'weak', 'late', 'large', 'poisoned', 'volatile', 'atomic', 'function'):
         body = text.split('@keep_' + name + '(', 1)[1].split('\n}', 1)[0]
         assert 'load ' in body, name
+    # A different GEP array view still addresses the actual three-cell
+    # allocation. The dense-storage rule preserves its complete byte offset.
+    assert 'load ' not in text.split('@keep_mismatched(', 1)[1].split('\n}', 1)[0]
     pointer_body = text.split('@table_ptr(', 1)[1].split('\n}', 1)[0]
     assert 'load ptr' not in pointer_body and 'phi ptr' in pointer_body
     guarded_body = text.split('@source_null_index(', 1)[1].split('\n}', 1)[0]
@@ -138,7 +141,7 @@ def main():
             '-o', a.out / (label + '.so')])
         libraries.append(ctypes.CDLL(str((a.out / (label + '.so')).resolve())))
     cases = [base + i for base in (0, 1 << 61, -(1 << 61)) for i in range(3)]
-    for name in ('table_int', 'table_ptr', 'source_null_wrap'):
+    for name in ('table_int', 'table_ptr', 'source_null_wrap', 'keep_mismatched'):
         functions = [getattr(lib, name) for lib in libraries]
         for function in functions:
             function.argtypes, function.restype = [ctypes.c_int64], ctypes.c_uint64
@@ -219,9 +222,10 @@ def main():
                 for function in functions: assert function(base + index) == expected, (bits, base, index)
                 packed_cases += 1
     summary = dict(pointer_origins_preserved=True, scalar_values_preserved=True,
-        modular_gep_indices_preserved=True, host_comparisons=3*len(cases)+3,
+        modular_gep_indices_preserved=True, host_comparisons=4*len(cases)+3,
         source_index_based_null_test_preserved=True,
-        mutable_weak_volatile_atomic_and_mismatched_objects_excluded=True,
+        mutable_weak_volatile_atomic_and_undefined_objects_excluded=True,
+        actual_allocation_preserved_through_array_views=True,
         function_tables_excluded=True, native_unchanged=True, idempotent=True,
         packed_integer_host_cases=packed_cases, packed_selection_limit=32,
         packed_capacity_partial_volatile_atomic_excluded=True, stock_admission_claim=False)

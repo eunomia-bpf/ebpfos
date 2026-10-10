@@ -16,6 +16,16 @@ trailing zero indices. No separate row/column clamp is imposed: defined LLVM
 addresses that cross a row or wrap back into the allocation retain their values.
 Planned indices follow LLVM value replacement when another table folds first.
 
+A scalar read through a pointer select between two immutable allocations can
+be distributed over the two complete GEP address chains (at most eight GEPs).
+Both arms must pass the existing array, dense-storage or scalar-field matcher;
+each retains its own allocation extent and 32-word budget. The pass folds both
+temporary reads before returning, then selects their scalar values with the
+original condition. It emits no speculative memory access to the unselected
+allocation. Different lengths and wrapped addresses preserve every defined
+source read. Mutable, unknown, interposable, volatile, atomic or undefined
+arms exclude the whole transformation. This adds no pointer contract.
+
 Integer loads may also use a chain of GEPs into a row or record. The compiler
 collects each GEP's byte offset at the index width, adds them modulo that width,
 and converts the complete aligned offset into a cell index. An unsized source

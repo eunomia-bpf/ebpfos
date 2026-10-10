@@ -4,6 +4,7 @@ Completed WK `001808`: **2,813 admitted/2,605 closed**; -16 admitted/+3 closed, 
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| [Selected immutable scalar tables](SELECTED-TABLES-20261010.md) | Focused `amd_pmu_event_map` independently admitted on canonical stock KVM; expected WK gain one; full-run delta pending | 4,096 separate native/eBPF KVM pairs, zero differences/six words; 80 returns; two named globals safe; 397 processed; 146 host pairs/eight exclusions |
 | [Unused pointer arguments at every arity](UNUSED-PROTOTYPES-20261010.md) | Two focused tracepoint stubs independently admitted; WK delta pending; logical type tags retained | 4,096 separate native/eBPF KVM pairs, zero differences/six words; both argument producers and consumer effects retained; three globals safe; 40 processed |
 | [Immutable sentinel and nested predicate regression repair](ACPI-REGRESSION-20261010.md) | Focused `acpi_pnp_match` independent body restored; WK delta pending; later `strlen` still rejects the complete load | 4,096 separate native/eBPF KVM pairs, zero differences/six words; seven independent globals safe; 60,242 processed; 969 record/effect and 1,802 storage host comparisons |
 | [Read-call and physical void-result ABI regression repairs](REGRESSIONS-20261010.md) | Focused independent bodies restored: `regsafe`, `regs_exact`, `map_lsapic_id`; WK delta pending. `acpi_pnp_match` is covered by the sentinel/predicate repair above | 4,096 native/eBPF KVM pairs, zero differences/six words; isolated old pointer and void-metadata failures retained |
@@ -22,7 +23,7 @@ Completed WK `001808`: **2,813 admitted/2,605 closed**; -16 admitted/+3 closed, 
 | Promoted pointers/private callers | `perf_event_groups_first` register/prototype retained | Existing 4,096 matches |
 | Dynamic scalar cells | `inactive_is_low`, two checked reads | Existing 4,096 matches |
 
-Stock limits unchanged. **Open:** WK gains/driver-regressions/typed-memory; selected-pointer bounds fail (control retained). [Overflow raw](../../results/v-overflow-results-20261010.tar.gz). Image-admission/boot unclaimed. Exclusions: writer/escape/atomic/unknown-call/annotation; inlining preserves effects.
+Stock limits unchanged. **Open:** WK gains/driver-regressions/typed-memory; general selected-pointer bounds (earlier control retained; two proved immutable scalar arms now lower). [Overflow raw](../../results/v-overflow-results-20261010.tar.gz). Image-admission/boot unclaimed. Exclusions: writer/escape/atomic/unknown-call/annotation; inlining preserves effects.
 
 Raw: [public](../../results/v-pure-results-20261010.tar.gz),
 [immutable fields](../../results/v-constant-fields-20261010.tar.gz),

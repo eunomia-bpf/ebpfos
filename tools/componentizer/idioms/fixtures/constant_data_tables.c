@@ -1,7 +1,30 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef CHAINED_SCALAR_TABLES
+#ifdef SELECTED_SCALAR_TABLES
+static const word selected_first[10] = {17, 31, 59, 101, 173, 257, 383, 509, 769, 1021};
+static const word selected_second[10] = {19, 37, 61, 103, 179, 263, 389, 521, 773, 1031};
+static volatile word selected_state;
+__attribute__((noinline)) word selected_configure(word seed) {
+  selected_state = seed;
+  return seed % 10;
+}
+__attribute__((noinline)) word selected_read(word index) {
+  const word *table = (selected_state & 1) ? selected_first : selected_second;
+  return table[index];
+}
+struct input { word argument[5]; word result; };
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *input) {
+  word index = selected_configure(input->argument[0]);
+  word a = selected_read(index);
+  index = selected_configure(input->argument[1]);
+  word b = selected_read(index);
+  input->argument[3] = a;
+  input->argument[4] = b;
+  input->result = a + 17*b + selected_state;
+  return 0;
+}
+#elif defined(CHAINED_SCALAR_TABLES)
 static const unsigned char byte_rows[3][65] = {
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_",

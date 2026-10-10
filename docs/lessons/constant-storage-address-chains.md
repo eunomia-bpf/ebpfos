@@ -33,3 +33,12 @@ Test row and cell addresses formed in separate instructions, negative/wrapped of
 Evidence owner: [3061e803](https://github.com/eunomia-bpf/ebpfos/commit/3061e803). The separate [immutable record predicate lesson](immutable-record-sentinel-predicates.md) owns the combined sentinel/outlining route; this section records actual-allocation recovery and predicate projection, without assigning them separate admission gains.
 
 The 2026-10-10 ACPI regression used `_ctype` through a `[0 x i8]` GEP even though the linked global supplied all 256 bytes. Requiring the GEP spelling to equal the allocation type missed those reads. Recovering its actual modular byte offset permits the existing dense-storage checks to apply. Projecting sole masked zero/nonzero uses packs exact Boolean values into four words; scalar word masks remove the repeated word-selection branches. A compact intermediate body still exceeded the stock 8,193-jump sequence limit, and mask selection alone then reached the instruction limit. Those are compiler/verifier observations, not admission gains. The final nested-predicate repair and 1,802 host comparisons are recorded in [the short report and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md), raw `results/v-acpi-regression-20261010.tar.gz`.
+
+The later selected-table check found a stale test excluding a `[4 x i64]`
+view of a real three-word allocation. Both the pre-change compiler and the
+new compiler already fold it by its actual byte offset; the new selection
+rule did not change that verdict. The corrected test compares all three
+defined cells and modular aliases against native IR and counts 39 ordinary
+host comparisons. [Evidence/CSV](../../experiments/v-verifier/SELECTED-TABLES-20261010.md)
+retain the old failed expectation and the prior-compiler control alongside
+the final passing suite; an invalid fourth source cell is never executed.
