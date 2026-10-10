@@ -26,6 +26,15 @@ The active whole-image compiler analysis later measured 23 original pointer-exch
 
 ## Root cause
 
+The immediate-port check on 2026-10-10 found a second missing-binding source:
+WK's frozen discovery plugin knew only 62 of the matching L1 image's 68
+descriptors. Restoring that binary did not restore the newer IN/OUT catalog.
+Both comparison arms then used current discovery against the same BTF; 27
+originals gained compilation and four gained named stock admission, with
+1,024 matching KVM family pairs. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cite `results/p-port-immediate-20261010.tar.gz`: `incomplete-bindings/`,
+`all-120.log` and final scoped logs. This is scoped evidence, not WK's delta.
+
 The old generic residual-assembly message did not distinguish missing
 lowering, absent KOperation binding and missing pointer authority. A rule
 implemented in the compiler does not put its descriptor in every image;

@@ -17,6 +17,14 @@ The earlier era also exposed runtime inputs hidden by disk cleanup. The October 
 
 ## Root cause
 
+The 2026-10-10 immediate-port replay also stopped before compilation when
+Python imported the build directory's LLVM plugin `types.so` instead of its
+standard-library `types` module (`PyInit_types` was absent). Running the
+orchestration with `python3 -P` removed that script-directory lookup; no
+product gate was added. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cite `results/p-port-immediate-20261010.tar.gz`, including
+`setup-retry/scoped-run-final.log` and final `scoped-commands.json`.
+
 On 2026-10-10 the P integer-definition differential stopped because its shared WK `035509` plugin path disappeared during the run. This was a missing tool, not a verifier rejection. Decompressing the retained WK compiler binaries into the lane's own build restored the recipe without copying canonical IR, BTF or images. The final corrected control matches 1,024 separately executed KVM pairs; no original-kernel admission gain is attributed. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md), raw `results/p-native32-20261010.tar.gz`: failed `differential-final/` and `differential-integer/` plugin logs, final `differential-isolated/` logs and `scoped-commands.json`.
 
 The snapshot followed selected source bodies or compile-time dependencies and missed module globals or runtime file reads performed by orchestration. [September fixture repair](https://github.com/eunomia-bpf/ebpfos/commit/b7330f9232711b6aed93a9dbec53a3244c2fd09e); [October snapshot repair](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4).

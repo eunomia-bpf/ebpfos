@@ -29,12 +29,36 @@ ret {{i64,i8,i8,i8}} %r
             self.assertIn('icmp ult i64',lifted)
             for control in (source.replace('i32 101','i32 0'),
                             source.replace('i16 %port','i8 %port'),
-                            source.replace('asm sideeffect','asm'),
-                            source.replace('out'+suffix+' %'+register+',%dx',
-                                           'out'+suffix+' %'+register+',$$128')):
+                            source.replace('asm sideeffect','asm')):
                 kept,_=self.lower(control)
                 self.assertIn(' asm ',kept)
                 self.assertNotIn('!ebpfos.koperation.func !',kept)
+
+    def test_immediate_port_io_does_not_read_or_change_dx(self):
+        for bits,suffix,register in ((8,'b','al'),(16,'w','ax'),(32,'l','eax')):
+            for port in (0,127,128,255,-1):
+                source=f'''define {{i64,i64,i8,i8,i8}} @ports(i64 %dx,i64 %initial,i64 %compare) {{
+%r=call {{i64,i64,i8,i8,i8}} asm sideeffect "cmpq $7,$0; out{suffix} %{register},$${port}; in{suffix} $${port},%{register}", "={{ax}},={{dx}},={{@ccc}},={{@ccz}},={{@ccs}},0,1,r,~{{memory}},~{{flags}}"(i64 %initial,i64 %dx,i64 %compare)
+ret {{i64,i64,i8,i8,i8}} %r
+}}
+!ebpfos.koperation.bindings=!{{!0,!1}}
+!0=!{{!"in{bits}",i32 101}}
+!1=!{{!"out{bits}",i32 102}}
+'''
+                lifted,_=self.lower(source)
+                self.assertNotIn(f'out{suffix} %{register}',lifted)
+                self.assertEqual(lifted.count('!ebpfos.koperation.func !'),2)
+                self.assertIn(f'i64 {port&255}',lifted)
+                self.assertIn('i64 %dx, 1',lifted)
+                # Output-only RDX is not an initialized source register;
+                # reading it after immediate IN must retain an open body.
+                for probe in (source.replace('i32 101','i32 0'),
+                              source.replace('asm sideeffect','asm'),
+                              source.replace(f'$${port}','$$256'),
+                              source.replace(',0,1,r,',',0,r,').replace('$7','$6').replace('i64 %initial,i64 %dx,i64 %compare)', 'i64 %initial,i64 %compare)')):
+                    kept,_=self.lower(probe)
+                    self.assertIn(' asm ',kept)
+                    self.assertNotIn('!ebpfos.koperation.func !',kept)
 
     def test_random64_binds_value_explicit_setcc_and_all_defined_flags(self):
         for opcode in ('rdseed','rdrand'):

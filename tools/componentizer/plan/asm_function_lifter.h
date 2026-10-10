@@ -17,7 +17,9 @@ namespace asm_lifter {
 inline unsigned registerPortWidth(StringRef opcode) {
   for (unsigned bits:{8U,16U,32U})
     if (opcode=="IN"+std::to_string(bits)+"rr" ||
-        opcode=="OUT"+std::to_string(bits)+"rr") return bits;
+        opcode=="OUT"+std::to_string(bits)+"rr" ||
+        opcode=="IN"+std::to_string(bits)+"ri" ||
+        opcode=="OUT"+std::to_string(bits)+"ir") return bits;
   return 0;
 }
 
@@ -1171,14 +1173,22 @@ public:
           continue;
         }
         if (unsigned bits=registerPortWidth(opcode)) {
-          if (inst.getNumOperands() || (inst.getFlags() &&
+          bool immediate=opcode.ends_with("ri") || opcode.ends_with("ir");
+          if (inst.getNumOperands()!=(immediate?1U:0U) ||
+              (immediate && (!inst.getOperand(0).isImm() ||
+                  inst.getOperand(0).getImm()<-128 || inst.getOperand(0).getImm()>255)) || (inst.getFlags() &&
               !(bits==16 && inst.getFlags()==decoder.operandSizePrefix)))
-            return fail("invalid register-port instruction operands");
+            return fail("invalid port instruction operands");
           bool input=opcode.starts_with("IN");
           std::string operation=(input?"in":"out")+std::to_string(bits);
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),operation);
           if (!descriptor) return fail(Twine("missing KOperation descriptor: ")+opcode);
-          Value *port=read(registerNumber("DX"));if (!port) return fail(error);
+          // The immediate encoding selects an unsigned byte port without
+          // reading DX. Both encodings have the same IN/OUT operation; the
+          // operation ABI transports the selected port independently of the
+          // source register state, including a live unchanged full RDX.
+          Value *port=immediate?builder.getInt16(uint8_t(inst.getOperand(0).getImm())):
+              read(registerNumber("DX"));if (!port) return fail(error);
           SmallVector<Value *> arguments{builder.CreateZExt(port,builder.getInt64Ty())};
           const char *accumulator=bits==8?"AL":bits==16?"AX":"EAX";
           if (!input) {

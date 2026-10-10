@@ -8,6 +8,15 @@ On 2026-10-03 [882fe22d](https://github.com/eunomia-bpf/ebpfos/commit/882fe22d) 
 
 ## Root cause
 
+On 2026-10-10 the port family exposed the complementary immediate forms:
+LLVM 18 MC gives `IN8ri`/`OUT8ir` one explicit byte immediate and implicit
+accumulator registers, with no DX read. MC assembly represents `$-1` as
+immediate -1 but encodes unsigned port 255; `$256` is invalid. All three
+widths now use their existing IN/OUT operation with that constant operand,
+preserving full source DX and flags. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md)
+cite `results/p-port-immediate-20261010.tar.gz`: port host controls and
+1,024 separately executed native/BPF KVM pairs, zero differences.
+
 The fixture's abstract operands, the binder's chosen registers and the MC instruction's real operand constraints were different descriptions. A mnemonic or constructed opcode name was insufficient evidence of a reachable lowering. The historical description that removal kept the omission from reading as a gap is not evidence that variable-count source instructions were supported.
 
 ## Options and trade-offs

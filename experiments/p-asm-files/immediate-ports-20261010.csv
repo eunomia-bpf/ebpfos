@@ -1,0 +1,70 @@
+kind,function,arm,count,compiled,instructions,own_body_verdict,diagnostic
+original,default_get_nmi_reason,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in default_get_nmi_reason at line 2153349772
+original,mask_8259A_irq,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in mask_8259A_irq
+original,unmask_8259A_irq,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in unmask_8259A_irq
+original,mask_8259A,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in mask_8259A
+original,unmask_8259A,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in unmask_8259A
+original,init_8259A,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in init_8259A
+original,probe_8259A,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in probe_8259A
+original,i8259A_irq_pending,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in i8259A_irq_pending
+original,mask_and_ack_8259A,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in mask_and_ack_8259A
+original,i8259A_shutdown,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in i8259A_shutdown
+original,sbf_read,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in sbf_read
+original,sbf_write,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in sbf_write
+original,native_calibrate_cpu_early,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in native_calibrate_cpu_early
+original,pit_hpet_ptimer_calibrate_cpu,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in pit_hpet_ptimer_calibrate_cpu
+original,native_io_delay,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in native_io_delay
+original,rtc_cmos_write,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in rtc_cmos_write
+original,rtc_cmos_read,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in rtc_cmos_read
+original,__initstub__kmod_i8237__162_80_i8237A_init_ops6,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in __initstub__kmod_i8237__162_80_i8237A_init_ops6 at line 2152481907
+original,i8237A_resume,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in i8237A_resume
+original,native_machine_emergency_restart,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in native_machine_emergency_restart
+original,arch_cpuhp_cleanup_kick_cpu,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in arch_cpuhp_cleanup_kick_cpu
+original,print_PIC,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=IN8ri; instruction or operand lowering required in print_PIC
+original,acpi_cmos_rtc_space_handler,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in acpi_cmos_rtc_space_handler
+original,mc146818_set_time,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in mc146818_set_time
+original,mc146818_get_time_callback,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in mc146818_get_time_callback
+original,clockevent_i8253_disable,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in clockevent_i8253_disable
+original,pit_set_oneshot,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in pit_set_oneshot at line 2152605505
+original,pit_next_event,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in pit_next_event
+original,pit_set_periodic,baseline,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in pit_set_periodic
+original,default_get_nmi_reason,candidate,,1,5,admitted,
+original,mask_8259A_irq,candidate,,1,29,not_checked,libbpf: failed to find BTF for extern 'i8259A_lock': -2
+original,unmask_8259A_irq,candidate,,1,30,not_checked,libbpf: failed to find BTF for extern 'i8259A_lock': -2
+original,mask_8259A,candidate,,1,17,not_checked,libbpf: failed to find BTF for extern 'i8259A_lock': -2
+original,unmask_8259A,candidate,,1,19,not_checked,libbpf: failed to find BTF for extern 'i8259A_lock': -2
+original,init_8259A,candidate,,1,90,not_checked,libbpf: failed to find BTF for extern 'i8259A_auto_eoi': -2
+original,probe_8259A,candidate,,1,50,not_checked,libbpf: failed to find BTF for extern 'pcat_compat': -2
+original,i8259A_irq_pending,candidate,,1,25,not_checked,libbpf: failed to find BTF for extern 'i8259A_lock': -2
+original,mask_and_ack_8259A,candidate,,1,130,not_checked,libbpf: failed to find BTF for extern 'i8259A_lock': -2
+original,i8259A_shutdown,candidate,,1,9,admitted,
+original,sbf_read,candidate,,1,25,not_checked,libbpf: failed to find BTF for extern 'sbf_port': -2
+original,sbf_write,candidate,,1,55,not_checked,libbpf: failed to find BTF for extern 'sbf_port': -2
+original,native_calibrate_cpu_early,candidate,,1,213,not_checked,libbpf: failed to find BTF for extern 'boot_cpu_data': -2
+original,pit_hpet_ptimer_calibrate_cpu,candidate,,1,406,not_checked,libbpf: failed to find BTF for extern 'hpet_address': -2
+original,native_io_delay,candidate,,0,,not_checked,error: unlowered x86 assembly: opcode=OUT8ir; instruction or operand lowering required in native_io_delay
+original,rtc_cmos_write,candidate,,1,11,admitted,
+original,rtc_cmos_read,candidate,,1,10,admitted,
+original,__initstub__kmod_i8237__162_80_i8237A_init_ops6,candidate,,1,12,not_checked,libbpf: failed to find BTF for extern 'i8237_syscore': -2
+original,i8237A_resume,candidate,,1,177,not_checked,libbpf: failed to find BTF for extern 'dma_spin_lock': -2
+original,native_machine_emergency_restart,candidate,,0,,not_checked,error: unlowered x86 assembly: opcode=LIDT64m; instruction or operand lowering required in native_machine_emergency_restart
+original,arch_cpuhp_cleanup_kick_cpu,candidate,,1,38,not_checked,libbpf: failed to find BTF for extern 'smp_ops': -2
+original,print_PIC,candidate,,1,54,not_checked,libbpf: failed to find BTF for extern 'legacy_pic': -2
+original,acpi_cmos_rtc_space_handler,candidate,,1,61,not_checked,libbpf: failed to find BTF for extern 'rtc_lock': -2
+original,mc146818_set_time,candidate,,1,308,not_checked,libbpf: failed to find BTF for extern 'acpi_gbl_FADT': -2
+original,mc146818_get_time_callback,candidate,,1,77,not_checked,libbpf: failed to find BTF for extern 'acpi_gbl_FADT': -2
+original,clockevent_i8253_disable,candidate,,1,29,not_checked,libbpf: failed to find BTF for extern 'i8253_lock': -2
+original,pit_set_oneshot,candidate,,1,13,not_checked,libbpf: failed to find BTF for extern 'i8253_lock': -2
+original,pit_next_event,candidate,,1,22,not_checked,libbpf: failed to find BTF for extern 'i8253_lock': -2
+original,pit_set_periodic,candidate,,1,23,not_checked,libbpf: failed to find BTF for extern 'i8253_lock': -2
+all-120-mc,selected,candidate,120,,,,
+all-120-mc,lifted,candidate,34,,,,
+all-120-mc,assembly_aliases,candidate,47,,,,
+all-120-mc,unavailable,candidate,39,,,,
+all-120-mc,caller_variants,candidate,1,,,,
+all-120-mc,native_inline_register_sites,candidate,79,,,,
+validation,paired_cases,candidate,1024,,,,
+validation,differences,candidate,0,,,,
+validation,host_methods,candidate,15,,,,
+validation,matched_descriptors,candidate,68,,,,
+unmeasured-helper,__ebpfos_callback_194,candidate,1,,,not_checked,Generated by WK preparation; absent in canonical IR. WK next full run.
