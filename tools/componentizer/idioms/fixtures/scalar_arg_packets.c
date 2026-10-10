@@ -32,6 +32,56 @@ int __v_scalar_driver(struct input *p) {
       ((u64)(unsigned short)value.precision << 16) | ((u64)value.base << 8) | value.flags;
   return 0;
 }
+#elif defined(MULTIPLY_OVERFLOW_CONTROL)
+__attribute__((noinline))
+u64 v_mul_low(u64 a, u64 b) { return a * b; }
+__attribute__((noinline))
+u64 v_mul_flags(u64 a, u64 b) {
+  long long s64;
+  u64 u64_result;
+  int s32;
+  unsigned u32;
+  short s16;
+  unsigned short u16;
+  signed char s8;
+  unsigned char u8;
+  return (u64)__builtin_mul_overflow((long long)a, (long long)b, &s64) |
+      ((u64)__builtin_mul_overflow(a, b, &u64_result) << 1) |
+      ((u64)__builtin_mul_overflow((int)a, (int)b, &s32) << 2) |
+      ((u64)__builtin_mul_overflow((unsigned)a, (unsigned)b, &u32) << 3) |
+      ((u64)__builtin_mul_overflow((short)a, (short)b, &s16) << 4) |
+      ((u64)__builtin_mul_overflow((unsigned short)a, (unsigned short)b, &u16) << 5) |
+      ((u64)__builtin_mul_overflow((signed char)a, (signed char)b, &s8) << 6) |
+      ((u64)__builtin_mul_overflow((unsigned char)a, (unsigned char)b, &u8) << 7);
+}
+__attribute__((noinline))
+u64 v_mul_narrow(u64 a, u64 b) {
+  int x;
+  short y;
+  signed char z;
+  __builtin_mul_overflow((int)a, (int)b, &x);
+  __builtin_mul_overflow((short)a, (short)b, &y);
+  __builtin_mul_overflow((signed char)a, (signed char)b, &z);
+  return (unsigned)x ^ ((u64)(unsigned short)y << 32) ^ ((u64)(unsigned char)z << 48);
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  u64 a = p->argument[1], b = p->argument[2];
+  u64 c = p->argument[3], d = p->argument[4];
+  // Include the signed-minimum corner alongside the common strided corpus.
+  // The oracle compiles this unchanged driver.
+  if (!(p->argument[0] & 63)) {
+    a = 1ULL << 63;
+    b = ~0ULL;
+  }
+  p->argument[1] = a;
+  p->argument[2] = b;
+  p->result = v_mul_low(a, b);
+  p->argument[0] = v_mul_narrow(a, b);
+  p->argument[3] = v_mul_flags(a, b);
+  p->argument[4] = v_mul_low(c, d) ^ (v_mul_flags(c, d) << 17) ^ v_mul_narrow(c, d);
+  return 0;
+}
 #elif defined(BOUND_REGISTER_RESULT_CONTROL)
 // Bound public aggregate helpers keep their exports. Their real direct calls
 // can use the original source body in the caller's frame on BPF.

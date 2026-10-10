@@ -2,6 +2,7 @@
 // Describe generated ABI parameters so LLVM emits valid defined-function BTF.
 #include "debug_linkage.h"
 #include "component_link/value_debug.h"
+#include "component_link/overflow_results.h"
 #include "idioms/byval_arguments.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallBitVector.h"
@@ -21,6 +22,7 @@ struct AbiDebug : PassInfoMixin<AbiDebug> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     DIBuilder debug(module, true);
     bool changed = false;
+    changed |= component_link::lowerMultiplyOverflow(module);
     changed |= ebpfos::explicitByvalArguments(module) != 0;
     // LLVM may leave an unused scalar formal as undef/poison after optimizing
     // a private callee. BPF calls must still supply a scalar register for its

@@ -39,6 +39,13 @@ its standalone aggregate export remains unsupported. The generic argument-ABI
 control and focused printk checks are reported in
 [the type-rule table](../../../experiments/v-verifier/WHOLE-IMAGE.md).
 
+The late `ebpfos-abi-debug` pass also lowers scalar signed/unsigned
+multiply-with-overflow intrinsics of widths 1–64 on BPF. It preserves the
+modular product and overflow flag using scalar arithmetic; larger products
+use 32-bit limbs for the high word. This avoids backend-generated wide
+libcalls after IR lowering. Native targets, vectors and wider intrinsics
+remain unchanged; no callable prototype or verifier limit changes.
+
 `--data-symbols SYMBOLS.tsv` optionally resolves linker-declared data aliases:
 one initialized IR definition must have the exact same nonzero linker address
 and LLVM storage type/address space as the required declaration. Ambiguous or
