@@ -178,7 +178,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-15:** [File-byte continuity did not establish complete file semantics](../lessons/file-byte-contract-metadata.md) — Narrow contract declared; complete compiled Linux file semantics remain **open**.
 - **08-15:** [A prefix of the final file could still be a stale read](../lessons/final-prefix-stale-read.md) — Oracle design corrected; no observed corrupted read was claimed.
 - **08-15:** [Redirecting methods did not transfer a live object](../lessons/live-object-ownership.md) — Manual takeover retired; compiled object ownership and retirement remain **open**.
-- **08-15:** [A file mapping did not freeze the ELF bytes being validated](../lessons/loader-input-snapshot.md) — Fixed in the recorded scope.
+- **08-15:** [A file mapping did not freeze the ELF bytes being validated](../lessons/loader-input-snapshot.md) — Owned-buffer stability repaired; concurrent acquisition coherence was not demonstrated, and is not claimed as a current measured failure.
 - **08-15:** [Existing component interfaces were mistaken for the research gap](../lessons/novelty-from-interface-or-execution-format.md) — Claim boundary corrected; surveys supplied no completed compiler/runtime result.
 - **08-15:** [Several writers shared one serialized open file description](../lessons/shared-ofd-false-concurrency.md) — Fixed in the recorded scope.
 - **08-15:** [Tracing and ops-table hooks were not a general replacement runtime](../lessons/substitution-hooks.md) — Native hook route retired; compiled replacement remains **open**.
