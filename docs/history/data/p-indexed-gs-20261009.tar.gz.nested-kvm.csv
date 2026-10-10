@@ -1,0 +1,129 @@
+member,line_in_preview,record,key,value
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,1,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,2,saved_nested_text,text,"        movq r2, %gs:(r4 + 16)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,3,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,4,saved_nested_text,text,note: !srcloc = 2147499281
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,5,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,6,saved_nested_text,text,"        movq r2, %gs:(r4 + 24)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,7,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,8,saved_nested_text,text,note: !srcloc = 2147499391
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,9,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,10,saved_nested_text,text,"        movq r2, %gs:(r4 + 32)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,11,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,12,saved_nested_text,text,note: !srcloc = 2147499501
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,13,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,14,saved_nested_text,text,"        movq r2, %gs:(r4 + 40)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,15,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,16,saved_nested_text,text,note: !srcloc = 2147499611
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,17,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,18,saved_nested_text,text,"        movq r9, %gs:(r5 + 0)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,19,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,20,saved_nested_text,text,note: !srcloc = 2147499721
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,21,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,22,saved_nested_text,text,"        movq %gs:(r5 + 0), r5"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,23,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,24,saved_nested_text,text,note: !srcloc = 2147499830
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,25,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,26,saved_nested_text,text,"        movq %gs:(r4 + 16), r0"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,27,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,28,saved_nested_text,text,note: !srcloc = 2147499925
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,29,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,30,saved_nested_text,text,"        movq %gs:(r4 + 24), r8"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,31,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,32,saved_nested_text,text,note: !srcloc = 2147500017
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,33,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,34,saved_nested_text,text,"        movq %gs:(r4 + 32), r6"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,35,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,36,saved_nested_text,text,note: !srcloc = 2147500109
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,37,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,38,saved_nested_text,text,"        movq %gs:(r4 + 40), r7"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,39,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,40,saved_nested_text,text,note: !srcloc = 2147500201
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,41,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,42,saved_nested_text,text,"        movl r2, %gs:(r4 + 0)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,43,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,44,saved_nested_text,text,note: !srcloc = 2147500293
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,45,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,46,saved_nested_text,text,"        movl r2, %gs:(r4 + 4)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,47,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,48,saved_nested_text,text,note: !srcloc = 2147500398
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,49,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,50,saved_nested_text,text,"        movl r2, %gs:(r4 + 8)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,51,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,52,saved_nested_text,text,note: !srcloc = 2147500503
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,53,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,54,saved_nested_text,text,"        movl r2, %gs:(r4 + 12)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,55,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,56,saved_nested_text,text,note: !srcloc = 2147500608
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,57,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,58,saved_nested_text,text,"        movl r2, %gs:(r5 + 0)"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,59,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,60,saved_nested_text,text,note: !srcloc = 2147500713
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,61,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,62,saved_nested_text,text,"        movl %gs:(r5 + 0), r5"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,63,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,64,saved_nested_text,text,note: !srcloc = 2147500817
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,65,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,66,saved_nested_text,text,"        movl %gs:(r4 + 0), r0"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,67,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,68,saved_nested_text,text,note: !srcloc = 2147500912
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,69,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,70,saved_nested_text,text,"        movl %gs:(r4 + 4), r8"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,71,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,72,saved_nested_text,text,note: !srcloc = 2147501003
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,73,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,74,saved_nested_text,text,"        movl %gs:(r4 + 8), r6"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,75,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,76,saved_nested_text,text,note: !srcloc = 2147501094
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,77,saved_nested_text,text,<inline asm>:1:2: error: invalid register/token name
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,78,saved_nested_text,text,"        movl %gs:(r4 + 12), r7"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,79,saved_nested_text,text,        ^
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/codegen.log,80,saved_nested_text,text,note: !srcloc = 2147501185
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,1,saved_nested_text,text,[
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,2,saved_nested_text,text,  {
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,3,saved_nested_text,text,"    ""label"": ""driver"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,4,saved_nested_text,text,"    ""argv"": ["
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,5,saved_nested_text,text,"      ""clang-18"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,6,saved_nested_text,text,"      ""-target"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,7,saved_nested_text,text,"      ""x86_64-linux-gnu"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,8,saved_nested_text,text,"      ""-O2"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,9,saved_nested_text,text,"      ""-g"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,10,saved_nested_text,text,"      ""-emit-llvm"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,11,saved_nested_text,text,"      ""-c"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,12,saved_nested_text,text,"      ""/workspaces/repository/experiments/p-inline-asm/indexed_gs_driver.c"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,13,saved_nested_text,text,"      ""-o"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,14,saved_nested_text,text,"      ""/workspaces/repository/.build/p-indexed-gs-kvm/driver.bc"""
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,15,saved_nested_text,text,    ]
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,16,saved_nested_text,text,"  },"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,17,saved_nested_text,text,  {
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,18,saved_nested_text,text,"    ""label"": ""lift"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,19,saved_nested_text,text,"    ""argv"": ["
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,20,saved_nested_text,text,"      ""opt-18"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,21,saved_nested_text,text,"      ""-load-pass-plugin=/workspaces/repository/.build/p-indexed-gs/kop-bindings.so"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,22,saved_nested_text,text,"      ""-load-pass-plugin=/workspaces/repository/.build/p-indexed-gs/assembly.so"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,23,saved_nested_text,text,"      ""-passes=ebpfos-percpu-storage,ebpfos-koperation-bindings,p-x86-lower,default<O2>,verify"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,24,saved_nested_text,text,"      ""/workspaces/repository/.build/p-indexed-gs-kvm/driver.bc"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,25,saved_nested_text,text,"      ""-o"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,26,saved_nested_text,text,"      ""/workspaces/repository/.build/p-indexed-gs-kvm/lifted.bc"""
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,27,saved_nested_text,text,    ]
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,28,saved_nested_text,text,"  },"
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,29,saved_nested_text,text,  {
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,30,saved_nested_text,text,"    ""label"": ""codegen"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,31,saved_nested_text,text,"    ""argv"": ["
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,32,saved_nested_text,text,"      ""llc-18"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,33,saved_nested_text,text,"      ""-mtriple=bpf"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,34,saved_nested_text,text,"      ""-mcpu=v3"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,35,saved_nested_text,text,"      ""-filetype=obj"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,36,saved_nested_text,text,"      ""/workspaces/repository/.build/p-indexed-gs-kvm/lifted.bc"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,37,saved_nested_text,text,"      ""-o"","
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,38,saved_nested_text,text,"      ""/workspaces/repository/.build/p-indexed-gs-kvm/closure.o"""
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,39,saved_nested_text,text,    ]
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,40,saved_nested_text,text,  }
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/commands.json,41,saved_nested_text,text,]
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,1,saved_nested_text,text,U_PERCPU_ARGUMENTS changed=0
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,2,saved_nested_text,text,U_PERCPU_STORAGE gs_only=0 unresolved=1 explicit=0 current_offsets=0
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,3,saved_nested_text,text,KOperation bindings: 24 matching image descriptors
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,4,saved_nested_text,text,U_GS_LOCAL_ARITHMETIC sites=0
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,5,saved_nested_text,text,U_LOCAL_BITS sites=0
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,6,saved_nested_text,text,U_FRAME_ADDRESSES sites=0
+p-indexed-gs-20261009/fixture-range-rejected.tar.gz!p-indexed-gs-kvm-20261009/lift.log,7,saved_nested_text,text,P_X86_LOWER changed=0 unmapped=20

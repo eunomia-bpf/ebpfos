@@ -1,34 +1,38 @@
-# p-module-source-20261009.tar.gz
+# Assembly bodies from LLVM module source: historical evidence
 
-Reviewed 2026-10-10 from `results/p-module-source-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+Raw: `results/p-module-source-20261009.tar.gz`. Original key data: [p-module-source-20261009.tar.gz.key.csv](p-module-source-20261009.tar.gz.key.csv).
+[Source/schema extract](p-module-source-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Assembly bodies from LLVM module source | Unmeasured; no Linux-function/WK credit | Saved host batch controls; no KVM execution recorded here. |
 
-Retained p module source 20261009 experiment output.
+## Current result and open problems
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+Saved whole-file diagnostics against source 2597a6e6 lift int3_selftest_callee and nop_func from LLVM module assembly. int3_selftest_asm remains unavailable at INT3. The earlier batch-control failure and later verified/final controls remain distinct. Unavailable bodies, exception semantics and full WK admission remain open; a host lift is not a Linux-body admission. Canonical input paths stay unchanged, with no canonical data copied.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-## Observations
+## Table meaning
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-module-source-20261009/delta.json` | `changes\[0].abi_failure` |  |
-| `p-module-source-20261009/delta.json` | `changes\[0].decode_failure` |  |
-| `p-module-source-20261009/delta.json` | `changes\[0].failure` | unsupported opcode (semantics or KOperation required): INT3 |
-| `p-module-source-20261009/delta.json` | `changes\[1].abi_failure` |  |
-| `p-module-source-20261009/delta.json` | `changes\[1].decode_failure` |  |
-| `p-module-source-20261009/delta.json` | `changes\[1].failure` |  |
-
-
-[Key extract](p-module-source-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 783 regular members; 45 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
 ## Retention
 
-Raw retained: 4 extraction limitations. p-module-source-20261009/compiler-source/tools/componentizer/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. p-module-source-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. p-module-source-20261009/compiler-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All four table-schema holds are resolved. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
