@@ -200,6 +200,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Clang split the checked array index before the memory access](lessons/checked-sum-address-reassociation.md) — A check of a sum must still describe the value used to form the memory address.
 - [A valid FIFO occupancy check did not establish the copy index bound](lessons/kfifo-variable-copy-bounds.md) — Specialized local copies passed while persistent variable-length copies still rejected.
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
+- [Rebuilding PHIs invalidated the compiler’s saved use list](lessons/llvm-rewrite-erased-saved-users.md) — Destructive PHI repair needed to follow live-user replacement; copied instruction pointers did not survive erasure.
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — August reference-release caps and later I/O caps bounded compiler work while skipping source completion; faithful continuation remains required.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
