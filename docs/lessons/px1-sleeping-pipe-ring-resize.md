@@ -37,3 +37,33 @@ pins no pages and compares saved addresses only while their owners remain
 live. This is one writer with resident native code, not parent-type BTF
 migration, wait restart reconstruction, competing-writer arbitration, RCU
 quiescence, eBPF switching or code retirement.
+
+## Several sleeping writers consume separate added slots
+
+The [24-case writer-chain follow-up](../../experiments/proto/pipe-growth-writer-chain/analysis.md)
+extends this wake/recheck fact to two and three already entered native calls.
+Growth from two full slots to four completed two writers without a read in
+every case. A third writer retained its original exclusive entry/function,
+interruptible and off CPU, through a 3/20 ms hold, until one original page
+was read. All 60 calls returned once and all 278,688 bytes matched through
+24 EOFs. Raw: `results/px1-pipe-growth-writer-chain-20261010a/`; the adjacent
+29-record CSV retains every source observation and two exact serial messages.
+
+Even 1/7-byte entered writes used separate new buffers, filling four slots
+with only 8,194/8,206 bytes. Native `anon_pipe_write` attempts a small merge
+before its wait loop. After waking, these calls resume that loop and allocate
+buffers; they do not retry the earlier merge against the new last page.
+The resumed writer's exit permits another writer wake while a slot remains,
+and suppresses it once full. This source explanation fits the observations;
+the fixture does not count wake callback invocations. Queue order was observed
+under controlled starts, with no general fairness claim.
+
+Zero committed bytes before a wait do not by themselves make entry replay
+equivalent: a replay could take that earlier merge path against changed
+state. Such a replay is not executed here. Preserving the source continuation
+retains its program position as well as its data and progress. Growth-to-A/B
+return samples span 43,770–275,160 / 71,650–722,860 ns; read-to-C spans
+34,640–120,210 ns, with the watchdog notice retained and no latency bound.
+Code remains native and resident; these results supply no compiled switch,
+BTF migration or retirement proof. A fresh arriving writer while the third
+is still waiting is the next concrete test of the earlier merge path.
