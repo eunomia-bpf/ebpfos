@@ -1,0 +1,4 @@
+source,source_line,global,btf_var_lookup_result,writer
+v-cut-typed-20261004/pinned221/check_globals.tsv,1,file_systems,-2,v-cut-typed-20261004/pinned221/check_globals.c
+v-cut-typed-20261004/pinned221/check_globals.tsv,2,emptied_ns,-2,v-cut-typed-20261004/pinned221/check_globals.c
+v-cut-typed-20261004/pinned221/check_globals.tsv,3,vsyscall_gtod_data,-2,v-cut-typed-20261004/pinned221/check_globals.c
