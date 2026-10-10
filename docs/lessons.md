@@ -838,6 +838,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Readable host BTF was preferred over the target kernel's types](lessons/host-btf-versus-target-kernel-types.md) — Target-first extraction repaired the selection rule; the retained CI patches supply no failing type diagnostic or completed run.
 - [Host BPF setup failed before verifier admission](lessons/host-bpf-capabilities-versus-guest-verdict.md) — Host arena-map EPERM occurred before any program verdict on the intended guest.
 - [Workload fixture IDs split or shared a result directory](lessons/workload-fixture-id-result-collision.md) — Whitespace tokenization and duplicate path names changed invocation grouping before any guest verdict.
 - [A prepared retry reused an obsolete native oracle](lessons/prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.
