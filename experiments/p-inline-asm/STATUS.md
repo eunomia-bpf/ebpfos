@@ -14,6 +14,6 @@ This is a retained report snapshot. Current whole-image admission is tracked by 
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/p-inline-batch-20261008.tar.gz`, `results/p-inline-family-final-20261008.tar.gz`, `results/p-inline-metadata-20261008.tar.gz`, `results/p-inline-atomic-kvm-20261008.tar.gz`.
+Recorded raw evidence: [results/p-inline-batch-20261008.tar.gz](../../results/p-inline-batch-20261008.tar.gz), [results/p-inline-family-final-20261008.tar.gz](../../results/p-inline-family-final-20261008.tar.gz), [results/p-inline-metadata-20261008.tar.gz](../../results/p-inline-metadata-20261008.tar.gz), [results/p-inline-atomic-kvm-20261008.tar.gz](../../results/p-inline-atomic-kvm-20261008.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-p-inline-asm-rounds.md#status).
