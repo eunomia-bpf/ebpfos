@@ -1,0 +1,72 @@
+member,line_in_preview,record,key,value
+p-import-callable-20261002/qemu-exit-code.txt,1,observation,text,1
+p-import-callable-20261002/guest.log,399,repeated_observation,occurrences,8
+p-import-callable-20261002/guest.log,399,repeated_observation,last_source_line,462
+p-import-callable-20261002/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+p-import-callable-20261002/guest.log,354,observation,text,"[    1.452722] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-import-callable-20261002/guest.log,388,observation,text,"[    1.857943] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-import-callable-20261002/guest.log,390,observation,text,[    1.863633] busybox (82) used greatest stack depth: 13496 bytes left
+p-import-callable-20261002/guest.log,398,observation,text,calling kernel function __trace_set_current_state is not allowed
+p-import-callable-20261002/guest.log,399,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-20261002/guest.log,407,observation,text,calling kernel function capable is not allowed
+p-import-callable-20261002/guest.log,416,observation,text,calling kernel function kfree is not allowed
+p-import-callable-20261002/guest.log,425,observation,text,calling kernel function alloc_pages_noprof is not allowed
+p-import-callable-20261002/guest.log,434,observation,text,calling kernel function bio_endio is not allowed
+p-import-callable-20261002/guest.log,443,observation,text,calling kernel function dev_lstats_read is not allowed
+p-import-callable-20261002/guest.log,452,observation,text,calling kernel function ether_setup is not allowed
+p-import-callable-20261002/guest.log,465,observation,text,CALLABLE_SUMMARY attempted=7 missing=0 admitted=0 not_allowed=7 control_reached_args=1
+p-import-callable-20261002/guest.log,465,field,attempted,7
+p-import-callable-20261002/guest.log,465,field,missing,0
+p-import-callable-20261002/guest.log,465,field,admitted,0
+p-import-callable-20261002/guest.log,465,field,not_allowed,7
+p-import-callable-20261002/guest.log,465,field,control_reached_args,1
+p-import-callable-20261002/image-id-comparison.tsv,0,json,rows,7
+p-import-callable-20261002/image-id-comparison.tsv,0,json,columns.length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,columns[0],callee
+p-import-callable-20261002/image-id-comparison.tsv,0,json,columns[1],planner_image_id
+p-import-callable-20261002/image-id-comparison.tsv,0,json,columns[2],guest_image_id
+p-import-callable-20261002/image-id-comparison.tsv,0,json,malformed_rows,0
+p-import-callable-20261002/image-id-comparison.tsv,0,json,header_recognized,true
+p-import-callable-20261002/image-id-comparison.tsv,0,json,schema_known,true
+p-import-callable-20261002/image-id-comparison.tsv,0,json,schema_source,named header
+p-import-callable-20261002/image-id-comparison.tsv,0,json,outcomes.length,0
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows.length,7
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[0].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[0][0],__trace_set_current_state
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[0][1],59170
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[0][2],53551
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[1].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[1][0],alloc_pages_noprof
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[1][1],63802
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[1][2],58181
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[2].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[2][0],bio_endio
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[2][1],65853
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[2][2],60221
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[3].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[3][0],capable
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[3][1],70550
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[3][2],64879
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[4].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[4][0],dev_lstats_read
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[4][1],74073
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[4][2],68367
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[5].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[5][0],ether_setup
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[5][1],77275
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[5][2],71538
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[6].length,3
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[6][0],kfree
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[6][1],86645
+p-import-callable-20261002/image-id-comparison.tsv,0,json,small_rows[6][2],80823
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,regular_files,16
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,member_bytes,10133597
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..log,2
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..sha256,1
+p-import-callable-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1

@@ -1,0 +1,35 @@
+member,line_in_preview,record,key,value
+p-entry-root-local-20261002/qemu-exit-code.txt,1,observation,text,1
+p-entry-root-local-20261002/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026"
+p-entry-root-local-20261002/guest.log,355,observation,text,"[    1.618847] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-entry-root-local-20261002/guest.log,387,observation,text,[    2.006882] kwatchdog (83) used greatest stack depth: 15584 bytes left
+p-entry-root-local-20261002/guest.log,388,observation,text,"[    2.012445] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-entry-root-local-20261002/guest.log,390,observation,text,[    2.022421] busybox (84) used greatest stack depth: 13496 bytes left
+p-entry-root-local-20261002/guest.log,438,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: Invalid argument
+p-entry-root-local-20261002/guest.log,439,observation,text,libbpf: prog 'f_probe_entry': failed to load: -22
+p-entry-root-local-20261002/guest.log,440,observation,text,libbpf: failed to load object '/objects/p_root.o'
+p-entry-root-local-20261002/guest.log,1010,observation,text,93: [    2.774455] f-load (90) used greatest stack depth: 12800 bytes left
+p-entry-root-local-20261002/guest.log,1031,observation,text,infinite loop detected at insn 95
+p-entry-root-local-20261002/guest.log,1034,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-entry-root-local-20261002/guest.log,1037,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-entry-root-local-20261002/guest.log,1037,field,fd,-2
+p-entry-root-local-20261002/guest.log,1038,observation,text,LOAD_RESULT -22
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,regular_files,33
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,member_bytes,19529000
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..txt,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..so,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..o,3
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..ll,2
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..bin,2
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..log,2
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..bc,4
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..disasm,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..c,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..sha256,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+p-entry-root-local-20261002.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,3

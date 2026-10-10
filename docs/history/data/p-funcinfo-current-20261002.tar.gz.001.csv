@@ -1,0 +1,92 @@
+member,line_in_preview,record,key,value
+p-funcinfo-current-20261002/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026"
+p-funcinfo-current-20261002/guest.log,355,observation,text,"[    1.482574] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-funcinfo-current-20261002/guest.log,387,observation,text,"[    1.875225] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-funcinfo-current-20261002/guest.log,389,observation,text,[    1.881097] busybox (81) used greatest stack depth: 13496 bytes left
+p-funcinfo-current-20261002/guest.log,391,observation,text,Linux (none) 7.1.8 #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026 x86_64 GN[    1.887182] busybox (84) used greatest stack depth: 13440 bytes left
+p-funcinfo-current-20261002/guest.log,406,observation,text,"libbpf: elf: section(7) .maps, size 24, li[    1.931707] f-load (87) used greatest stack depth: 12984 bytes left"
+p-funcinfo-current-20261002/guest.log,430,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: No such file or directory
+p-funcinfo-current-20261002/guest.log,431,observation,text,libbpf: prog 'f_probe_entry': failed to load: -2
+p-funcinfo-current-20261002/guest.log,432,observation,text,libbpf: failed to load object '/objects/p_align18__xfrm_policy_lookup_inexact_addr__closure.o'
+p-funcinfo-current-20261002/guest.log,435,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-funcinfo-current-20261002/guest.log,438,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-funcinfo-current-20261002/guest.log,438,field,fd,-2
+p-funcinfo-current-20261002/guest.log,439,observation,text,LOAD_RESULT -2
+p-funcinfo-current-20261002/inputs.txt,2,observation,text,compiler=Ubuntu clang version 18.1.3 (1ubuntu1)
+p-funcinfo-current-20261002/inputs.txt,2,field,compiler,Ubuntu
+p-funcinfo-current-20261002/build.log,957,observation,text,CC      block/blk-timeout.o
+p-funcinfo-current-20261002/build.log,1207,observation,text,CC      kernel/panic.o
+p-funcinfo-current-20261002/build.log,1241,observation,text,CC      io_uring/timeout.o
+p-funcinfo-current-20261002/build.log,2486,observation,text,CC      net/9p/error.o
+p-funcinfo-current-20261002/build.log,2718,observation,text,CC      drivers/net/net_failover.o
+p-funcinfo-current-20261002/build.log,3216,observation,text,CC      arch/x86/boot/compressed/error.o
+p-funcinfo-current-20261002/build.log,3242,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,rows,9
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,columns.length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,columns[0],column_1
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,columns[1],column_2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,malformed_rows,0
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,header_recognized,false
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,schema_known,false
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,schema_source,unknown
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,outcomes.length,0
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows.length,9
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[0].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[0][0],xadd64
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[0][1],67341
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[1].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[1][0],atomic64
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[1][1],67334
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[2].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[2][0],atomic32
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[2][1],67333
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[3].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[3][0],bit64
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[3][1],67335
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[4].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[4][0],compiler_barrier
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[4][1],67337
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[5].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[5][0],tzcnt64
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[5][1],67340
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[6].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[6][0],load32
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[6][1],67339
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[7].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[7][0],current_task
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[7][1],67338
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[8].length,2
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[8][0],cmp_mask
+p-funcinfo-current-20261002/kop-ids.tsv,0,json,small_rows[8][1],67336
+p-funcinfo-current-20261002/guest-rebound.log,9,observation,text,"[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026"
+p-funcinfo-current-20261002/guest-rebound.log,356,observation,text,"[    1.274892] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-funcinfo-current-20261002/guest-rebound.log,387,observation,text,"[    1.671359] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-funcinfo-current-20261002/guest-rebound.log,389,observation,text,[    1.676895] busybox (82) used greatest stack depth: 13496 bytes left
+p-funcinfo-current-20261002/guest-rebound.log,391,observation,text,Linux (none) 7.1.8 #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UT[    1.682455] busybox (85) used greatest stack depth: 13408 bytes left
+p-funcinfo-current-20261002/guest-rebound.log,429,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: Permission denied
+p-funcinfo-current-20261002/guest-rebound.log,430,observation,text,libbpf: prog 'f_probe_entry': failed to load: -13
+p-funcinfo-current-20261002/guest-rebound.log,431,observation,text,libbpf: failed to load object '/objects/p_align18__xfrm_policy_lookup_inexact_addr__closure.o'
+p-funcinfo-current-20261002/guest-rebound.log,902,observation,text,3 129: 01234567.. (4f) r5 |= r[    2.226830] f-load (88) used greatest stack depth: 12816 bytes left
+p-funcinfo-current-20261002/guest-rebound.log,958,observation,text,R1 invalid mem access 'scalar'
+p-funcinfo-current-20261002/guest-rebound.log,959,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-funcinfo-current-20261002/guest-rebound.log,962,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+p-funcinfo-current-20261002/guest-rebound.log,962,field,fd,-2
+p-funcinfo-current-20261002/guest-rebound.log,963,observation,text,LOAD_RESULT -13
+p-funcinfo-current-20261002/outcome.txt,1,observation,text,"old object on new image: KOperation ID 61322 unregistered, processed 0 insns; no admission."
+p-funcinfo-current-20261002/outcome.txt,2,observation,text,rebound object on new image: func_info accepted; R1 invalid mem access scalar at instruction 80; processed 12 insns; no admission or execution.
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,regular_files,44
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,member_bytes,38915467
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],9
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..o,2
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..bc,6
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..log,10
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..sh,1
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..txt,3
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..ll,4
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..disasm,1
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..tsv,1
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1
+p-funcinfo-current-20261002.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,2

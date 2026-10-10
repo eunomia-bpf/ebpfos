@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+p-local-btf-20261002/negative.log,2,observation,text,local_btf_linkage.py: error: expected exactly one internal definition
+p-local-btf-20261002.tar.gz:artifact-counts,0,json,regular_files,5
+p-local-btf-20261002.tar.gz:artifact-counts,0,json,member_bytes,2987648
+p-local-btf-20261002.tar.gz:artifact-counts,0,json,extensions..ll,3
+p-local-btf-20261002.tar.gz:artifact-counts,0,json,extensions..log,1
+p-local-btf-20261002.tar.gz:artifact-counts,0,json,extensions..txt,1

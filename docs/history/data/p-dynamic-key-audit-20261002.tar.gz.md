@@ -1,9 +1,5 @@
 # p-dynamic-key-audit-20261002.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
-Header audit, 2026-10-10: 4 table(s) have a data record where the original reader assumed a header. Their counts in the primary CSV are corrected to include that record; `first_data_record` preserves its cells. `later_rows_with_inferred_keys` retains the earlier positional interpretation and must not be read as named source columns. Duplicate inferred keys can have lost later cells; this is an extraction limit, not a source verdict. The raw archive is retained for a complete reread. See [p-dynamic-key-audit-20261002.tar.gz.header-audit.csv](p-dynamic-key-audit-20261002.tar.gz.header-audit.csv) and [the lesson](../../lessons/headerless-result-tables.md).
-
 Recorded 2026-10-10 from `results/p-dynamic-key-audit-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 925,696 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -22,23 +18,38 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
+- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: rows=23084
 - `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.ops_table=8180
 - `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.callback_unresolved=3693
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.callback=266
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.syscall_table=369
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.exported_symbol=10278
-- `p-dynamic-key-audit-20261002/raw/discovery.tsv`: counts.kind.module_import=298
-- `p-dynamic-key-audit-20261002/generated/discovery-summary.tsv`: counts.kind.exported_symbol=1
-- `p-dynamic-key-audit-20261002/generated/discovery-summary.tsv`: counts.kind.ops_table=1
-- `p-dynamic-key-audit-20261002/generated/discovery-summary.tsv`: counts.kind.callback_unresolved=1
-- `p-dynamic-key-audit-20261002/generated/discovery-summary.tsv`: counts.kind.syscall_table=1
-- `p-dynamic-key-audit-20261002/generated/discovery-summary.tsv`: counts.kind.module_import=1
-- `p-dynamic-key-audit-20261002/generated/discovery-summary.tsv`: counts.kind.callback=1
+- `p-dynamic-key-audit-20261002/generated/boundary-summary.tsv`: rows=4
+- `p-dynamic-key-audit-20261002.tar.gz:artifact-counts`: regular_files=934
+- `p-dynamic-key-audit-20261002.tar.gz:artifact-counts`: member_bytes=8809697
 
-The extract contains 15,363 observation/field/table rows from 28 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 19,089 observation/field/table rows from 29 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 934 regular files and read 933 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 934 regular files and read 934 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-CSV extracts: [p-dynamic-key-audit-20261002.tar.gz.key-001.csv](p-dynamic-key-audit-20261002.tar.gz.key-001.csv), [p-dynamic-key-audit-20261002.tar.gz.key-002.csv](p-dynamic-key-audit-20261002.tar.gz.key-002.csv).
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+Extraction limitations; raw is retained for further review:
+
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/nested-layout-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/nested-access-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/import-layout-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/callback-target-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/nested-image-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/second-hop/missing-access-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/second-hop/second-hop-checks.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- p-dynamic-key-audit-20261002/raw/import-types/layouts/second-hop/counts.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+18 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [p-dynamic-key-audit-20261002.tar.gz.001.csv](p-dynamic-key-audit-20261002.tar.gz.001.csv), [p-dynamic-key-audit-20261002.tar.gz.002.csv](p-dynamic-key-audit-20261002.tar.gz.002.csv), [p-dynamic-key-audit-20261002.tar.gz.003.csv](p-dynamic-key-audit-20261002.tar.gz.003.csv), [p-dynamic-key-audit-20261002.tar.gz.header-audit.csv](p-dynamic-key-audit-20261002.tar.gz.header-audit.csv).

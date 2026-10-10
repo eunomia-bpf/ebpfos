@@ -1,0 +1,33 @@
+member,line_in_preview,record,key,value
+p-import-callable-generic-20261002/qemu-exit-code.txt,1,observation,text,1
+p-import-callable-generic-20261002/guest.log,401,repeated_observation,occurrences,8
+p-import-callable-generic-20261002/guest.log,401,repeated_observation,last_source_line,464
+p-import-callable-generic-20261002/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+p-import-callable-generic-20261002/guest.log,355,observation,text,"[    2.539202] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-import-callable-generic-20261002/guest.log,371,observation,text,[    2.677223] kwatchdog (81) used greatest stack depth: 15584 bytes left
+p-import-callable-generic-20261002/guest.log,390,observation,text,"[    3.088273] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-import-callable-generic-20261002/guest.log,392,observation,text,[    3.105648] busybox (84) used greatest stack depth: 13496 bytes left
+p-import-callable-generic-20261002/guest.log,400,observation,text,calling kernel function __trace_set_current_state is not allowed
+p-import-callable-generic-20261002/guest.log,401,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-import-callable-generic-20261002/guest.log,409,observation,text,calling kernel function alloc_pages_noprof is not allowed
+p-import-callable-generic-20261002/guest.log,418,observation,text,calling kernel function bio_endio is not allowed
+p-import-callable-generic-20261002/guest.log,427,observation,text,calling kernel function capable is not allowed
+p-import-callable-generic-20261002/guest.log,436,observation,text,calling kernel function dev_lstats_read is not allowed
+p-import-callable-generic-20261002/guest.log,445,observation,text,calling kernel function ether_setup is not allowed
+p-import-callable-generic-20261002/guest.log,454,observation,text,calling kernel function kfree is not allowed
+p-import-callable-generic-20261002/guest.log,467,observation,text,CALLABLE_SUMMARY attempted=7 missing=0 admitted=0 not_allowed=7 control_reached_args=1
+p-import-callable-generic-20261002/guest.log,467,field,attempted,7
+p-import-callable-generic-20261002/guest.log,467,field,missing,0
+p-import-callable-generic-20261002/guest.log,467,field,admitted,0
+p-import-callable-generic-20261002/guest.log,467,field,not_allowed,7
+p-import-callable-generic-20261002/guest.log,467,field,control_reached_args,1
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,regular_files,16
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,member_bytes,10134099
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..txt,2
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..sha256,1
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],4
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..log,2
+p-import-callable-generic-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1
