@@ -4,7 +4,9 @@ The runtime address of a saved register frame and the verifier's pointer type
 are distinct facts. A raw syscall tracepoint argument can contain the correct
 address while remaining a scalar; a C cast does not grant memory access.
 
-On 2026-10-10 the [PX3 task-register prototype](../../experiments/proto/syscall-task-registers/README.md)
+## What happened
+
+On 2026-10-10 [1da808fc](https://github.com/eunomia-bpf/ebpfos/commit/1da808fc)'s [PX3 task-register prototype](../../experiments/proto/syscall-task-registers/README.md)
 executed 192 real `gettid` syscall entries in separate native/BPF KVM guests:
 64 native, 64 raw entries using the typed current-task/register helpers and
 64 typed BTF entries. All thirteen sampled fields matched the controlled
@@ -35,13 +37,56 @@ contains the repeated load verdicts and bytecode/JIT inspection, with zero
 entry cases. Their combined [CSV](../../experiments/proto/syscall-task-registers/measurements.csv)
 keeps every frame, expected values, errors, sizes and code-inspection counts.
 
+The four-vCPU guest is Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
+GCC 13.3.0/GNU ld 2.42, with Clang 18.1.3 O2/BPF v3 and QEMU 8.2.2 KVM.
+The controller pins itself to CPU 0. Both typed paths read resident frames;
+the load-only inspection supplies no further entry samples.
+[Complete identities and two-run scope](../../experiments/proto/syscall-task-registers/README.md).
+
+## Root cause
+
+Inference: equating the correct frame address with a trusted pointer type
+would discard the entry/helper contract the stock verifier actually checks.
+Source casts preserve bits but do not supply authority or trust. Independent
+native/helper frame comparisons and the BTF reader's self-comparison are
+different observations; the latter cannot independently establish current-task
+frame identity. [Actual verifier types and observation paths](../../experiments/proto/syscall-task-registers/README.md).
+
+## Options and trade-offs
+
 Using an actual typed entry avoids these observed protected-load sequences;
 using existing typed helpers is another readable route. Inventing trust from
 raw address equality would bypass the required verifier contract. Neither
 route grants register-write authority, makes register values into kernel
 pointers, or proves hardware entry before the native kernel built the frame.
-Compiling the real entry closure remains open. [Design P3/P4/P7/P8](../design.md)
-owns faithful typed entry and machine handoff; this prototype adds no product
-policy or lowering. Related: [context ABI](syscall-prototype-context.md),
+Both readable paths preserve the measured Linux fields and entry result,
+with different emitted text/helper work and no isolated latency comparison.
+Carrying the actual typed entry costs context/compiler integration; acquiring
+it through existing helpers adds calls and the observed range checks.
+Checking address equality at runtime cannot establish missing static authority.
+Compiling the real entry and caller closure takes more work and remains open.
+[Design P3/P4/P7/P8](../design.md) requires faithful typed context and hardware
+handoff; stock field-read admission supplies no permission to mutate registers.
+
+## Decision and rule location
+
+Keep pointer bits, readable type, trust and field-write authority separate
+under [design Verification and execution contexts](../design.md). The two
+prototype interfaces are observations of the stock contract, not a chosen
+product entry policy or new native bridge. [AGENTS.md](../../AGENTS.md) keeps
+stock checks unchanged and requires actual execution for execution claims.
+
+## Notice it early
+
+Inspect the actual entry/helper return types and negative loads before
+attaching a reader. Compare saved original syscall number, entry AX and final
+result separately; do not label a self-comparison independent identity
+evidence. Preserve raw load failures, public bytecode and actual JIT text,
+and keep a load-only inspection separate from executed samples.
+[192 fields/verdict observations and inspection rows](../../experiments/proto/syscall-task-registers/measurements.csv).
+
+## Related lessons
+
+[Context ABI](syscall-prototype-context.md),
 [exported load normalization](translated-bytecode-load-modes.md), and
 [syscall user stores](syscall-user-store-failure-effects.md).

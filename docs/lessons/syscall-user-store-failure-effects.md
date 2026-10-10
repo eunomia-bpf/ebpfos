@@ -5,7 +5,9 @@ still being an unsuitable replacement for a faulting Linux user copy. The
 entry type permits a helper call; its error code does not describe completed
 memory writes or grant direct BPF store authority.
 
-On 2026-10-10 the [PX3 syscall-store prototype](../../experiments/proto/syscall-user-stores/README.md)
+## What happened
+
+On 2026-10-10 [eecc3cbd](https://github.com/eunomia-bpf/ebpfos/commit/eecc3cbd)'s [PX3 syscall-store prototype](../../experiments/proto/syscall-user-stores/README.md)
 ran separate native and BPF KVM guests, with actual `gettid` syscall entries.
 `results/px3-syscall-user-stores-20261010-01/` retains 63 completed cases:
 21 native `copy_to_user_nofault` entry calls, 21 compiled
@@ -31,6 +33,24 @@ masks, statuses, admission verdicts and residency observations. Only the native
 entry callback sampled IRQ/preemption/RCU/page-fault state; BPF console zeros
 for those fields were unset placeholders and are empty in the extract.
 
+The four-vCPU guest is existing Linux `7.1.8-00269-gb809cfaaf37b-dirty`
+#63, GCC 13.3.0/GNU ld 2.42, with Clang 18.1.3 O2/BPF v3 and QEMU 8.2.2
+KVM. Native/BPF entry observations use actual syscalls; the faulting-copy
+comparison uses the native task ioctl instead. These contexts cannot be
+silently treated as one interchangeable copy API. [Complete analysis and
+identities](../../experiments/proto/syscall-user-stores/README.md).
+
+## Root cause
+
+An EFAULT status summarizes failure without specifying completed bytes.
+Inference: treating it as rollback loses the observed writable prefix;
+treating helper admission as full user-copy equivalence loses valid-page
+faulting/residency behavior and the source's uncopied-byte return contract.
+The actual helper call also accepts scalar destination bits without granting
+direct store authority to those bits. [Byte masks, statuses and residency](../../experiments/proto/syscall-user-stores/measurements.csv).
+
+## Options and trade-offs
+
 Using the compact helper is faithful only where its nofault effects and
 return contract match the source operation. Treating EFAULT as rollback would
 change these observed writes; replacing a faulting copy changes valid-page
@@ -38,9 +58,33 @@ behavior and loses byte counts. Compiling the actual Linux copy and exception
 continuation needs more compiler/entry work and remains open. No performance
 or general failure atomicity result follows from these snapshots.
 
+Preserving the source's partial writes and return convention requires
+tracking status and completed bytes separately. Compiling the faulting path
+and exception continuation costs more entry/compiler work but preserves
+Linux's valid nonresident-page behavior. A runtime guess from EFAULT cannot
+recover the byte count; adding a direct scalar store would fail unchanged
+stock checking. The small helper's 30 instructions/160 JIT bytes do not price
+the faithful alternative, whose performance was not measured.
+[Design P3/P4/P7](../design.md), [user-copy contract](../idioms/user-copies.md).
+
+## Decision and rule location
+
 [Design P3/P4/P7](../design.md) and [user-copy idiom](../idioms/user-copies.md)
 own authority, faithful effects and context. This is a prototype observation,
-not a product helper substitution or new verifier policy. Related:
+not a product helper substitution or new verifier policy. [AGENTS.md](../../AGENTS.md)
+requires unchanged stock admission and faithful source behavior; the full
+compiled copy/entry closure remains open.
+
+## Notice it early
+
+Compare every destination byte before/after failed copies, including each
+cross-page prefix, no-progress addresses and valid nonresident memory.
+Record the native uncopied count before errno normalization. Separate
+context fields actually sampled from unset placeholders, and preserve
+direct-store rejection beside helper success. [Observed case matrix](../../experiments/proto/syscall-user-stores/measurements.csv).
+
+## Related lessons
+
 [completed bulk writes](nofault-store-prefix-effects.md),
 [user read prefix erasure](user-copy-partial-prefix.md),
 [residency and sleeping](user-memory-residency-and-sleeping.md), and
