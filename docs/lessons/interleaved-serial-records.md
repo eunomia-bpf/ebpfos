@@ -12,6 +12,8 @@ On 2026-10-10 [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce) 
 
 [48b5b01e](https://github.com/eunomia-bpf/ebpfos/commit/48b5b01e) recorded four exact printk notices splitting three records in the later unmapped-waiter run. Reconstruction again affects only the parsing view, including recording removed shutdown messages; every case and outlier stays accounted for. Raw: `results/px1-futex-unmapped-waiter-20261010a/console.log.gz`, `analysis.json`; [retained report](../history/2026-10-10-proto-futex-unmapped-waiter-rounds.md). Neither correction is an additional experiment or an admission result.
 
+On October 4, U's `guest-8` candidate log records the same console interference inside one failed case return. The [exact fragments](../history/data/u-register-feedback-20261004.tar.gz.serial-fragments.csv) retain `F_CASE_RC 14216__unit` at line 728, the insertion `clocksource: Watchdog remote CPU 2 read timed out`, and `__closure 1` at line 729. Removing only that observed insertion in a parsing view reconstructs `F_CASE_RC 14216__unit__closure 1`; no missing return value is supplied. The [physical load-return extract](../history/data/u-register-feedback-20261004.tar.gz.load-outcomes.csv) therefore has 891 control and 890 intact candidate records, while the [eighteen guest batches](../history/data/u-register-feedback-20261004.tar.gz.guest-batches.csv) retain 891 completed cases per arm with QEMU exit zero. The repaired case is a failure, so neither arm gains an admission. Raw: `results/u-register-feedback-20261004/candidate891/guest-8/guest.log`; [recovered analysis](../history/data/u-register-feedback-20261004.tar.gz.md). The clock warning remains raw evidence; this is a reporting repair, not a clock or compiler repair.
+
 ## Root cause
 
 The shared serial stream interleaved kernel messages with controller output. A line boundary in that stream did not reliably delimit the controller's own records. This is distinct from a malformed controller value or an incomplete guest case.
@@ -29,6 +31,8 @@ Validating symbol/address syntax is cheap but cannot notice filtered-out names. 
 ## Decision and rule location
 
 [AGENTS.md Execution evidence](../../AGENTS.md) owns raw KVM output and honest limits. The prototype analyses retain the unchanged compressed consoles, exact notice lists and complete-case checks. The historical September token-interference repair used console suppression; its original raw stream and general atomic-record guarantee remain unestablished in the cited record. This lesson adds no broad log-suppression or admission rule.
+
+For this U record the reconstruction is **fixed in the recovered parsing view**, while the original physical rows remain separate. The existing raw-preservation and honest-count rule in [AGENTS.md](../../AGENTS.md) applies; no broad filtering rule or compiler/kernel change follows. [Exact recovery scope](../history/data/u-register-feedback-20261004.tar.gz.serial-fragments.csv).
 
 ## Notice it early
 
