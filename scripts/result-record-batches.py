@@ -124,7 +124,7 @@ def record(batch_size, jobs, cleanup_after_batch=False):
             return
 
 
-def refresh(batch_size, jobs):
+def refresh(batch_size, jobs, cleanup_after_batch=False):
     pending = [row for row in records.read_inventory()
                if row["analysis"]
                and row["lane"] != "WK" and not row["run"].startswith(".wk")
@@ -143,6 +143,8 @@ def refresh(batch_size, jobs):
         for row in batch:
             preview_path(row["run"]).unlink(missing_ok=True)
         print("Refreshed", start + len(batch), "/", len(pending), flush=True)
+        if cleanup_after_batch:
+            cleanup(streamed_only=True)
 
 
 def cleanup(streamed_only=False):
@@ -240,6 +242,6 @@ if __name__ == "__main__":
     if args.command == "record":
         record(args.batch_size, args.jobs, args.cleanup_after_batch)
     elif args.command == "refresh":
-        refresh(args.batch_size, args.jobs)
+        refresh(args.batch_size, args.jobs, args.cleanup_after_batch)
     else:
         cleanup(streamed_only=args.streamed_only)

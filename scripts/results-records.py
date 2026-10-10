@@ -115,7 +115,10 @@ def inventory():
         if path.name in previous:
             for key in ("analysis", "extract", "freed_bytes", "newest_raw_utc"):
                 row[key] = previous[path.name].get(key, "")
-            if row["analysis"] and "further review" in previous[path.name]["raw_status"]:
+            prior_status = previous[path.name]["raw_status"]
+            if row["analysis"] and prior_status.startswith(status):
+                row["raw_status"] = prior_status
+            elif row["analysis"] and "further review" in prior_status:
                 row["raw_status"] += " (further review retained)"
         previous[path.name] = row
     write(previous.values())
