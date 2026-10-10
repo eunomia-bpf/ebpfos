@@ -1,0 +1,111 @@
+kind,subject,value,unit,evidence
+scope,base,5130ffb45510a3beaf1c2a2108cb90192a710625,commit,docs/history/2026-10-10-lessons-extraction-and-state-followup.md
+scope,source cutoff,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd,commit,fixed source; later work excluded
+scope,history_files,14378,count,git source membership or complete readings as distinguished in analysis
+scope,history_markdown,3668,count,git source membership or complete readings as distinguished in analysis
+scope,idiom_files,32,count,git source membership or complete readings as distinguished in analysis
+scope,parent_commits,8369,count,git source membership or complete readings as distinguished in analysis
+scope,design_revisions,46,count,git source membership or complete readings as distinguished in analysis
+scope,source_commit_bodies,182,count,git source membership or complete readings as distinguished in analysis
+scope,changed_paths,716,count,git source membership or complete readings as distinguished in analysis
+scope,full_data_analyses,55,count,git source membership or complete readings as distinguished in analysis
+scope,primary complete documents,40,documents,32 experiment Markdown documents; 7 WK history reports; memory-model idiom
+scope,status complete documents,3,documents,SC/U/WK STATUS.md at fixed source
+scope,new lesson files,0,files,existing traps updated or consolidated
+publication,verified step,58f8d3f8a63c5f8484e204ce93840923907caa58,commit,docs: extend existing physical storage and local-effect lessons
+publication,verified step,e56eec92f9fca8285704fa3ae9ac6639f081acb0,commit,docs: distinguish completed image results from diagnostic admissions
+publication,verified step,3838565edd47d7309431db7330fe16520c6870a1,commit,docs: merge repeated verifier register-layout build traps
+publication,verified step,d3c254802335874c24c2ba8b9d2b547d46b7f190,commit,docs: complete entered-write and capacity-restoration lessons
+publication,verified step,4b0ef4b941c23752ba9665a8f4ca3eb14efcadef,commit,docs: complete XRSTOR header and mapping trade-offs
+publication,verified step,e4e3c26ee2e5d85a59132bbad74eeb4cddb6a5c8,commit,docs: complete saved-state fault and zero-mask lessons
+merge,docs/lessons/pinned-verifier-register-offset-api.md,docs/lessons/verifier-register-layout-is-version-specific.md,destination,3838565edd47d7309431db7330fe16520c6870a1
+merge,complete donor body,347,words,docs/lessons/pinned-verifier-register-offset-api.md
+merge,retained original survivor,108,words,docs/lessons/verifier-register-layout-is-version-specific.md
+bookkeeping,intended own commit,e56eec92f9fca8285704fa3ae9ac6639f081acb0,commit,actual git commit output; three explicit lesson files
+bookkeeping,post-helper HEAD,4c9ce0b131f48457b0f632312fefcf295ab09926,commit,direct child of intended commit; corrected before report publication
+edit,docs/lessons/linker-address-versus-storage.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/native-sret-is-still-an-aggregate-result.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/partial-stock-cohort-scope.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/px1-pipe-growth-restore.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/px1-sleeping-pipe-ring-resize.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/px1-sleeping-pipe-views.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/px2-global-record-pointer-caller-exhausts-work.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/read-only-merge-local-effects.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/typed-memory-model.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/typed-store-read-facts.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/verifier-register-layout-is-version-specific.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/xrstor-absent-state-does-not-shorten-mapped-footprint.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/xrstor-fault-address-is-not-first-unmapped-byte.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md,existing lesson,scope,new sections or recurrence; source text retained
+edit,docs/lessons/xsave-zero-mask-still-needs-header-memory.md,existing lesson,scope,new sections or recurrence; source text retained
+observation,WK162136 compiled,13964,original functions,docs/history/wk-runs/wk-20261010T162136Z.md
+observation,WK162136 own-body admitted,2910,original functions,docs/history/wk-runs/wk-20261010T162136Z.md
+observation,WK162136 closure-complete,2699,original functions,docs/history/wk-runs/wk-20261010T162136Z.md
+observation,WK original denominator,20965,original functions,docs/history/wk-runs/wk-20261010T162136Z.md
+observation,WK net compiled gain,32,functions,same source report; multiple artifacts changed
+observation,WK net admission gain,6,functions,same source report; no per-rule credit
+observation,WK net closure gain,3,functions,same source report; no per-rule credit
+observation,WK162136 pre-report clock,6571.791795208119,seconds,excludes report/audit/publication
+observation,WK132432 one-plugin clock,1520.383,seconds,docs/history/wk-runs/wk-20261010T132432Z.md; different run
+observation,RTC hidden result storage before,1,bytes,docs/history/wk-runs/wk-20261010T162136Z-driver-sret-storage.md
+observation,RTC hidden result storage after,36,bytes,"same report; entry repair, not source ABI change"
+observation,RTC unchanged Linux text,1096,bytes,"same report; stock load, no execution"
+observation,private source-store cohort,604,stores,experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md
+observation,private writer recovered,324,stores,experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md
+observation,indexed private recovered,204,stores,same cohort; no admission
+observation,private residual unresolved,72,stores,experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md
+observation,live-result caller admission,0,functions,experiments/v-verifier/LIVE-RESULT-CALLERS-20261010.md
+observation,strict destination admitted,12,verdicts,experiments/u-imports/typed-store-nullable-destination-20261010.md at e2039bcf8
+observation,strict destination rejected,36,verdicts,same source report; two prerequisites unmeasured
+observation,strict checked insertion pairs,64,pairs,same source report; separate native/BPF KVM
+observation,strict two-level read pairs,64,pairs,same source report; separate comparison
+observation,own compiler/verifier/guest runs,0,runs,documentation review only
+observation,own results directories,0,directories,none created
+observation,own raw deletion,0,artifacts,none deleted
+catalog,publication snapshot,4de200e65c278df7a44d251f67bf795d62555456,commit,fixed membership separate from source review
+catalog,Must read entries,28,entries,docs/lessons.md#must-read
+catalog,unique catalog targets,1279,lessons,Markdown only; four CSV companions excluded
+catalog,missing catalog targets,0,paths,fixed publication membership
+check,touched lesson local links,298,links,paths and anchors; before shared-checkout recurrence
+edit,docs/lessons/shared-checkout-commits.md,existing lesson,scope,recurrence; no new file
+edit,docs/lessons/repeated-diagnostic-extract-growth.md,existing lesson,scope,recurrence; no new file
+publication,verified step,ff7fbdc0636e3bad752da266fad7872072bace7a,commit,retain the repeated-field extract-size recurrence
+reading,experiments/m2-busybox-set/CORE.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/m2-busybox-set/STATUS.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/p-asm-files/BATCH.md,chronological delta,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/bpf-private-continuation-group-order/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/bpf-private-continuation-heavy-warmup/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/bpf-private-continuation-interleaved-groups/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/bpf-private-continuation-work-count/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/pipe-growth-restore/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/pipe-growth-restore/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/pipe-ring-shrink-rejection/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/pipe-ring-shrink-rejection/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/posix-timer-pending/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/posix-timer-running-callback/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/sleeping-pipe-ring-resize/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/sleeping-pipe-ring-resize/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-compacted-header/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-compacted-header/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-fault-address/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-fault-address/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-header-selection/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-header-selection/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-selected-footprint/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xrstor-selected-footprint/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xsave-fault-memory/README.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/proto/xsave-fault-memory/analysis.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/sc-static-calls/STATUS.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/u-imports/STATUS.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/u-imports/typed-store-nullable-destination-20261010.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/v-verifier/LINKER-DATA-ALIASES-20261010.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/v-verifier/LIVE-RESULT-CALLERS-20261010.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+reading,experiments/wk-whole-kernel/STATUS.md,complete document,scope,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd
+observation,warmup first aggregate export,1001995,bytes,experiments/proto/bpf-private-continuation-heavy-warmup/README.md
+observation,warmup repaired aggregate export,990514,bytes,28 CSVs; every sample/control retained
+check,first required-section check,missing Related lessons in existing linker record,failure,detected before publication; added related links
+check,source nonheading lines preserved,17,lessons,retargeted one moved local link; complete donor also retained
+check,six required sections,17,lessons,one main section of each kind
+check,local paths and anchors,349,links,before four added linker related links; no missing target or anchor

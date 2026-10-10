@@ -51,3 +51,7 @@ in the driver before BPF execution; the corrected input is the real compiled
 unit. Sixteen WK rows have the alias-related first diagnostic, but the next
 containing full-run admission count is pending. Raw:
 `results/v-linker-data-aliases-20261010.tar.gz`.
+
+## Related lessons
+
+[Loaded addresses and pointer authority](loaded-pointer-is-scalar.md), [constant storage address chains](constant-storage-address-chains.md), [per-function units](per-function-compilation.md), [compiler snapshot dependencies](frozen-compiler-header-layout.md).
