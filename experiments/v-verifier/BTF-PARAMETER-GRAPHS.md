@@ -39,6 +39,6 @@ imports no replacement graph and changes no checker, kernel code or limits.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/m2-unified-typed-load-20261005/`, `results/v-btf-parameter-20261005.tar.xz`.
+Recorded raw evidence: `results/m2-unified-typed-load-20261005/`, [results/v-btf-parameter-20261005.tar.xz](../../results/v-btf-parameter-20261005.tar.xz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#btf-parameter-graphs).

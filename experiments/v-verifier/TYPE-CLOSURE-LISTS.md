@@ -39,6 +39,6 @@ These changes apply to both arms; no source branch or operation is deleted.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-type-closures-repeat`, `results/v-type-closures-2d3e88d-20261006.tar.gz`, `results/v-container-closure-2d3e88d-20261006.tar.gz`.
+Recorded raw evidence: `results/v-type-closures-repeat`, [results/v-type-closures-2d3e88d-20261006.tar.gz](../../results/v-type-closures-2d3e88d-20261006.tar.gz), [results/v-container-closure-2d3e88d-20261006.tar.gz](../../results/v-container-closure-2d3e88d-20261006.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-lists).

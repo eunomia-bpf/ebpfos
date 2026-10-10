@@ -27,6 +27,6 @@ this step. Existing C++/LLVM lowering supplies the first proven subset.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-type-idiom-pilots-2d3e88d-20261006.tar.gz`, `results/v-aborted-union-scalar-design-switch-20261006.tar.gz`.
+Recorded raw evidence: [results/v-type-idiom-pilots-2d3e88d-20261006.tar.gz](../../results/v-type-idiom-pilots-2d3e88d-20261006.tar.gz), [results/v-aborted-union-scalar-design-switch-20261006.tar.gz](../../results/v-aborted-union-scalar-design-switch-20261006.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-idiom-pilots).

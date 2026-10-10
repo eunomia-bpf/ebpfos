@@ -36,6 +36,6 @@ reports and tests; no removed generator was restored or invoked.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: `results/v-btf-d93-context-20261005.tar.xz`, `results/v-btf-parameter-20261005.tar.xz`, `results/v-btf-context-20261005.tar.xz`.
+Recorded raw evidence: [results/v-btf-d93-context-20261005.tar.xz](../../results/v-btf-d93-context-20261005.tar.xz), [results/v-btf-parameter-20261005.tar.xz](../../results/v-btf-parameter-20261005.tar.xz), [results/v-btf-context-20261005.tar.xz](../../results/v-btf-context-20261005.tar.xz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#btf-d93-context).

@@ -12,6 +12,6 @@ WK `212020`: 2,829 own-body admissions (+20; 21 gained, one lost), without per-r
 
 Open: image-wide gains for queued rules, V driver regressions, and U's typed-memory-model result. Focused checks do not establish whole-image admission or boot. Writers, escapes, atomics, unknown calls and unsupported/annotated inputs retain their exclusions.
 
-Raw: `results/v-register-results-20261010.tar.gz` (compiler snapshots, focused inputs/diagnostics, control bitcode, both KVM serial logs and stock verifier output; includes the initial wrong-name diagnostic), `results/v-packed-read-checkpoint-20261010.tar.gz`, `results/v-frozen-pointer-reads-20261010.tar.gz`. Every rule, previous differential result, regression, restriction and evidence path remains in the full table in history.
+Raw: [results/v-register-results-20261010.tar.gz](../../results/v-register-results-20261010.tar.gz) (compiler snapshots, focused inputs/diagnostics, control bitcode, both KVM serial logs and stock verifier output; includes the initial wrong-name diagnostic), [results/v-packed-read-checkpoint-20261010.tar.gz](../../results/v-packed-read-checkpoint-20261010.tar.gz), [results/v-frozen-pointer-reads-20261010.tar.gz](../../results/v-frozen-pointer-reads-20261010.tar.gz). Every rule, previous differential result, regression, restriction and evidence path remains in the full table in history.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#whole-image).
