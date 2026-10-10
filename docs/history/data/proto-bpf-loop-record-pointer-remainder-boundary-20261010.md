@@ -1,34 +1,13 @@
-# proto-bpf-loop-record-pointer-remainder-boundary-20261010
+# Record-pointer caller across remainder bounds
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-record-pointer-remainder-boundary-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-record-pointer-remainder-boundary-20261010/`. Clang/LLVM 18.1.3 targets BPF v3 for the same four-visit, remainder-last dispatcher fixture as the [smaller-bound record](proto-bpf-loop-record-pointer-smaller-bounds-20261010.md). The KVM guest is canonical Linux 7.1.8 #10, built October 6; verifier rules, JIT and budgets stay unchanged. `o` denotes scalar-index dispatch and `n` stock nonnull record-pointer dispatch.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop record pointer remainder boundary 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [admission extract](proto-bpf-loop-record-pointer-remainder-boundary-20261010.admission.csv) shows both interfaces admitting at bounds 33, 34 and 35. Processed work and state statistics remain unchanged within each interface across these remainder bounds; the pointer interface requires more completed work than the scalar interface, as retained in the [differences](proto-bpf-loop-record-pointer-remainder-boundary-20261010.proof-delta.csv). Combined with the separately measured 32 admission and 36 pointer rejection, this locates a measured transition at the additional full group, without proving monotonic behavior at other configurations.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [execution extract](proto-bpf-loop-record-pointer-remainder-boundary-20261010.execution.csv) retains admitted BPF/native checks against a separate recurrence oracle over counts, command patterns and hot distributions. Final observables and unchanged inputs agree; there is no timing experiment. Original extracts in the [index](INDEX.md) preserve generated-code, BTF and source diagnostics.
 
-Observed results (source statements, including failed attempts):
+Current assessment: bounded fixture evidence that adding these remainder visits does not increase recorded verifier work. It does not isolate why the work is unchanged, establish intermediate-effect/concurrency equivalence, select an automatic Linux transformation or supply WK gain. The [owner report](../../../experiments/proto/bpf-loop-record-pointer-remainder-boundary/README.md) and [lesson](../../lessons/px2-record-pointer-remainders-keep-verifier-work.md) keep those limits explicit.
 
-- `proto-bpf-loop-record-pointer-remainder-boundary-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-record-pointer-remainder-boundary-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-record-pointer-remainder-boundary-20261010/parameters.json.gz`: count_widths[2]=64
-- `proto-bpf-loop-record-pointer-remainder-boundary-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-loop-record-pointer-remainder-boundary-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-loop-record-pointer-remainder-boundary-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=24.0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 253 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-record-pointer-remainder-boundary-20261010.001.csv](proto-bpf-loop-record-pointer-remainder-boundary-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
