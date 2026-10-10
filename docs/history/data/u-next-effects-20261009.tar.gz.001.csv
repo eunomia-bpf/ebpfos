@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+u-next-effects-20261009/summary.json,0,json,scope,Upstream return-contract source audit and four selected WK writer type-pass diagnostics; no new rule or program load
+u-next-effects-20261009/summary.json,0,json,return_contract_source,kernel/kernel/bpf/verifier.c
+u-next-effects-20261009/summary.json,0,json,return_contract_source_sha256,ff017bf0fbdb735cbfd8ee422a883545c98992d7b24bf95d21374f24ee3bafee
+u-next-effects-20261009/summary.json,0,json,kernel_source_commit,fa4111f7e3e96f3cdccd8ddb3ad2ccadb7106695
+u-next-effects-20261009/summary.json,0,json,previous_canonical_kvm_control,results/u-percpu-base-20261009/summary.json
+u-next-effects-20261009/summary.json,0,json,newly_admitted,0
+u-next-effects-20261009/summary.json,0,json,new_kvm_run,false
+u-next-effects-20261009/summary.json,0,json,differential,not run: typed-base producer prerequisite remains open
+u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.init_rt_rq,0
+u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.prb_init,0
+u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.__collect_linked_regs,0
+u-next-effects-20261009/summary.json,0,json,selected_type_pass_checks.bpf_iter_num_next,0
+u-next-effects-20261009/summary.json,0,json,compiler_plugin_sha256,09a1647b4bd3b24d276c21effc5b2955516cd1d8bb763a687a3a8a72c1fb758e

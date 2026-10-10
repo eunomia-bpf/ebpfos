@@ -1,0 +1,40 @@
+member,line_in_preview,record,key,value
+u-store-targeted-20261009/summary.json,0,json,rule,Existing exact scalar atomic write contracts; no new compiler rule
+u-store-targeted-20261009/summary.json,0,json,source_run,wk-20261009T181325Z
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.measurement,targeted stock loads of WK181325 frozen objects; no new compiler rule
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.own_body_admitted,3
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.complete_loads,3
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions.length,3
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[0].id,7053
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[0].function,ring_buffer_record_enable
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[0].rc,0
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[0].own_body_verdict,admitted
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[0].complete_load,true
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[0].failure,
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[1].id,7055
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[1].function,ring_buffer_record_disable
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[1].rc,0
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[1].own_body_verdict,admitted
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[1].complete_load,true
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[1].failure,
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[2].id,15354
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[2].function,refcount_dec_if_one
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[2].rc,0
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[2].own_body_verdict,admitted
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[2].complete_load,true
+u-store-targeted-20261009/summary.json,0,json,targeted_stock.functions[2].failure,
+u-store-targeted-20261009/summary.json,0,json,differential.function,refcount_dec_if_one
+u-store-targeted-20261009/summary.json,0,json,differential.paired_cases,4096
+u-store-targeted-20261009/summary.json,0,json,differential.differences,0
+u-store-targeted-20261009/summary.json,0,json,differential.counter_decrements,63
+u-store-targeted-20261009/summary.json,0,json,differential.input_counts.length,2
+u-store-targeted-20261009/summary.json,0,json,differential.input_counts[0],0
+u-store-targeted-20261009/summary.json,0,json,differential.input_counts[1],64
+u-store-targeted-20261009/summary.json,0,json,differential.vcpus,4
+u-store-targeted-20261009/summary.json,0,json,differential.native_body_diff_rc,0
+u-store-targeted-20261009/summary.json,0,json,differential.image_sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-store-targeted-20261009/summary.json,0,json,full_wk_gain,pending; WK alone runs the full image
+u-store-targeted-20261009/summary.json,0,json,limits,sequential numeric counter state; no reference ownership transfer or concurrency claim
+u-store-targeted-20261009/summary.json,0,json,trace_writer,"trace_seq_putc follows its stored buffer pointer; requires pointee authority, not merely a scalar write extent"
+u-store-targeted-20261009/summary.json,0,json,initial_failures,missing libbpf include path; native asm requires the existing writer-view option; retained raw

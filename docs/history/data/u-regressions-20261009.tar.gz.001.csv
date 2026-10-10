@@ -1,0 +1,221 @@
+member,line_in_preview,record,key,value
+u-regressions-20261009/archive.json,0,json,archive,results/u-regressions-20261009.tar.gz
+u-regressions-20261009/archive.json,0,json,bytes,3787042
+u-regressions-20261009/archive.json,0,json,sha256,559d74873ecc7057f031499f290a8c86eaa74cb15d284af3dee114e4e5e89a08
+u-regressions-20261009/archive.json,0,json,members,311
+u-regressions-20261009/summary.json,0,json,rule,Run finite-effect cleanup only after an actual upstream unroll; preserve unrelated late count-zero scans
+u-regressions-20261009/summary.json,0,json,measurement,paired regression diagnostics; full WK delta pending
+u-regressions-20261009/summary.json,0,json,bodies.before,0
+u-regressions-20261009/summary.json,0,json,bodies.after,14
+u-regressions-20261009/summary.json,0,json,bodies.loop_restorations,12
+u-regressions-20261009/summary.json,0,json,bodies.store_restorations,2
+u-regressions-20261009/summary.json,0,json,bodies.complete_load_objects_after,13
+u-regressions-20261009/summary.json,0,json,store_rule,Already committed V repair a03e02b1; no new store lowering in U change
+u-regressions-20261009/summary.json,0,json,callee_barrier.root,get_total_entries
+u-regressions-20261009/summary.json,0,json,callee_barrier.root_admitted,true
+u-regressions-20261009/summary.json,0,json,callee_barrier.remaining_failure,callee offset bounds
+u-regressions-20261009/summary.json,0,json,functions.length,14
+u-regressions-20261009/summary.json,0,json,functions[0].index,1
+u-regressions-20261009/summary.json,0,json,functions[0].name,init_cea_offsets
+u-regressions-20261009/summary.json,0,json,functions[0].variant,after
+u-regressions-20261009/summary.json,0,json,functions[0].source_id,2537
+u-regressions-20261009/summary.json,0,json,functions[0].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[0].rc,0
+u-regressions-20261009/summary.json,0,json,functions[0].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[0].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[0].message[1],90
+u-regressions-20261009/summary.json,0,json,functions[0].stage,load
+u-regressions-20261009/summary.json,0,json,functions[1].index,3
+u-regressions-20261009/summary.json,0,json,functions[1].name,nr_processes
+u-regressions-20261009/summary.json,0,json,functions[1].variant,after
+u-regressions-20261009/summary.json,0,json,functions[1].source_id,2721
+u-regressions-20261009/summary.json,0,json,functions[1].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[1].rc,0
+u-regressions-20261009/summary.json,0,json,functions[1].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[1].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[1].message[1],13
+u-regressions-20261009/summary.json,0,json,functions[1].stage,load
+u-regressions-20261009/summary.json,0,json,functions[2].index,5
+u-regressions-20261009/summary.json,0,json,functions[2].name,percpu_is_read_locked
+u-regressions-20261009/summary.json,0,json,functions[2].variant,after
+u-regressions-20261009/summary.json,0,json,functions[2].source_id,5017
+u-regressions-20261009/summary.json,0,json,functions[2].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[2].rc,0
+u-regressions-20261009/summary.json,0,json,functions[2].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[2].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[2].message[1],130
+u-regressions-20261009/summary.json,0,json,functions[2].stage,load
+u-regressions-20261009/summary.json,0,json,functions[3].index,7
+u-regressions-20261009/summary.json,0,json,functions[3].name,srcu_readers_active
+u-regressions-20261009/summary.json,0,json,functions[3].variant,after
+u-regressions-20261009/summary.json,0,json,functions[3].source_id,5782
+u-regressions-20261009/summary.json,0,json,functions[3].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[3].rc,0
+u-regressions-20261009/summary.json,0,json,functions[3].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[3].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[3].message[1],137
+u-regressions-20261009/summary.json,0,json,functions[3].stage,load
+u-regressions-20261009/summary.json,0,json,functions[4].index,9
+u-regressions-20261009/summary.json,0,json,functions[4].name,ring_buffer_overruns
+u-regressions-20261009/summary.json,0,json,functions[4].variant,after
+u-regressions-20261009/summary.json,0,json,functions[4].source_id,7067
+u-regressions-20261009/summary.json,0,json,functions[4].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[4].rc,0
+u-regressions-20261009/summary.json,0,json,functions[4].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[4].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[4].message[1],118
+u-regressions-20261009/summary.json,0,json,functions[4].stage,load
+u-regressions-20261009/summary.json,0,json,functions[5].index,11
+u-regressions-20261009/summary.json,0,json,functions[5].name,ring_buffer_entries
+u-regressions-20261009/summary.json,0,json,functions[5].variant,after
+u-regressions-20261009/summary.json,0,json,functions[5].source_id,7087
+u-regressions-20261009/summary.json,0,json,functions[5].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[5].rc,0
+u-regressions-20261009/summary.json,0,json,functions[5].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[5].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[5].message[1],131
+u-regressions-20261009/summary.json,0,json,functions[5].stage,load
+u-regressions-20261009/summary.json,0,json,functions[6].index,13
+u-regressions-20261009/summary.json,0,json,functions[6].name,get_total_entries
+u-regressions-20261009/summary.json,0,json,functions[6].variant,after
+u-regressions-20261009/summary.json,0,json,functions[6].source_id,7295
+u-regressions-20261009/summary.json,0,json,functions[6].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[6].rc,-22
+u-regressions-20261009/summary.json,0,json,functions[6].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[6].message[0],math between map_value pointer and register with unbounded min value is not allowed
+u-regressions-20261009/summary.json,0,json,functions[6].message[1],179
+u-regressions-20261009/summary.json,0,json,functions[6].stage,load
+u-regressions-20261009/summary.json,0,json,functions[7].index,15
+u-regressions-20261009/summary.json,0,json,functions[7].name,event_file_get
+u-regressions-20261009/summary.json,0,json,functions[7].variant,after
+u-regressions-20261009/summary.json,0,json,functions[7].source_id,7709
+u-regressions-20261009/summary.json,0,json,functions[7].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[7].rc,0
+u-regressions-20261009/summary.json,0,json,functions[7].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[7].message[0],no terminating verifier diagnostic (last instruction: memory store)
+u-regressions-20261009/summary.json,0,json,functions[7].message[1],18
+u-regressions-20261009/summary.json,0,json,functions[7].stage,load
+u-regressions-20261009/summary.json,0,json,functions[8].index,17
+u-regressions-20261009/summary.json,0,json,functions[8].name,bpf_prog_get_stats
+u-regressions-20261009/summary.json,0,json,functions[8].variant,after
+u-regressions-20261009/summary.json,0,json,functions[8].source_id,8493
+u-regressions-20261009/summary.json,0,json,functions[8].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[8].rc,0
+u-regressions-20261009/summary.json,0,json,functions[8].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[8].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[8].message[1],144
+u-regressions-20261009/summary.json,0,json,functions[8].stage,load
+u-regressions-20261009/summary.json,0,json,functions[9].index,19
+u-regressions-20261009/summary.json,0,json,functions[9].name,bpf_map_sum_elem_count
+u-regressions-20261009/summary.json,0,json,functions[9].variant,after
+u-regressions-20261009/summary.json,0,json,functions[9].source_id,9131
+u-regressions-20261009/summary.json,0,json,functions[9].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[9].rc,0
+u-regressions-20261009/summary.json,0,json,functions[9].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[9].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[9].message[1],119
+u-regressions-20261009/summary.json,0,json,functions[9].stage,load
+u-regressions-20261009/summary.json,0,json,functions[10].index,21
+u-regressions-20261009/summary.json,0,json,functions[10].name,btf_get
+u-regressions-20261009/summary.json,0,json,functions[10].variant,after
+u-regressions-20261009/summary.json,0,json,functions[10].source_id,9595
+u-regressions-20261009/summary.json,0,json,functions[10].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[10].rc,0
+u-regressions-20261009/summary.json,0,json,functions[10].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[10].message[0],no terminating verifier diagnostic (last instruction: memory store)
+u-regressions-20261009/summary.json,0,json,functions[10].message[1],18
+u-regressions-20261009/summary.json,0,json,functions[10].stage,load
+u-regressions-20261009/summary.json,0,json,functions[11].index,23
+u-regressions-20261009/summary.json,0,json,functions[11].name,zone_reclaimable_pages
+u-regressions-20261009/summary.json,0,json,functions[11].variant,after
+u-regressions-20261009/summary.json,0,json,functions[11].source_id,11338
+u-regressions-20261009/summary.json,0,json,functions[11].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[11].rc,0
+u-regressions-20261009/summary.json,0,json,functions[11].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[11].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[11].message[1],240
+u-regressions-20261009/summary.json,0,json,functions[11].stage,load
+u-regressions-20261009/summary.json,0,json,functions[12].index,25
+u-regressions-20261009/summary.json,0,json,functions[12].name,mnt_get_count
+u-regressions-20261009/summary.json,0,json,functions[12].variant,after
+u-regressions-20261009/summary.json,0,json,functions[12].source_id,13651
+u-regressions-20261009/summary.json,0,json,functions[12].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[12].rc,0
+u-regressions-20261009/summary.json,0,json,functions[12].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[12].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[12].message[1],118
+u-regressions-20261009/summary.json,0,json,functions[12].stage,load
+u-regressions-20261009/summary.json,0,json,functions[13].index,27
+u-regressions-20261009/summary.json,0,json,functions[13].name,mnt_get_writers
+u-regressions-20261009/summary.json,0,json,functions[13].variant,after
+u-regressions-20261009/summary.json,0,json,functions[13].source_id,13654
+u-regressions-20261009/summary.json,0,json,functions[13].admitted,true
+u-regressions-20261009/summary.json,0,json,functions[13].rc,0
+u-regressions-20261009/summary.json,0,json,functions[13].message.length,2
+u-regressions-20261009/summary.json,0,json,functions[13].message[0],no terminating verifier diagnostic (last instruction: instruction)
+u-regressions-20261009/summary.json,0,json,functions[13].message[1],119
+u-regressions-20261009/summary.json,0,json,functions[13].stage,load
+u-regressions-20261009/summary.json,0,json,differential.records.native.command.length,16
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[0],qemu-system-x86_64
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[1],-enable-kvm
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[2],-cpu
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[3],host
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[4],-smp
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[5],4
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[6],-m
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[7],2048
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[8],-kernel
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[9],/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[10],-initrd
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[11],/workspaces/repository/.build/u-regressions-20261009/guest-native/initrd.gz
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[12],-append
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[14],-nographic
+u-regressions-20261009/summary.json,0,json,differential.records.native.command[15],-no-reboot
+u-regressions-20261009/summary.json,0,json,differential.records.native.rc,0
+u-regressions-20261009/summary.json,0,json,differential.records.native.cpus,4
+u-regressions-20261009/summary.json,0,json,differential.records.native.kernel,Linux (none) 7.1.8+ #22 SMP PREEMPT Fri Oct  9 15:48:54 UTC 2026 x86_64 GNU/Linux
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command.length,16
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[0],qemu-system-x86_64
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[1],-enable-kvm
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[2],-cpu
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[3],host
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[4],-smp
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[5],4
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[6],-m
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[7],2048
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[8],-kernel
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[9],/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[10],-initrd
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[11],/workspaces/repository/.build/u-regressions-20261009/guest-bpf/initrd.gz
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[12],-append
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[14],-nographic
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.command[15],-no-reboot
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.rc,0
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.cpus,4
+u-regressions-20261009/summary.json,0,json,differential.records.bpf.kernel,Linux (none) 7.1.8+ #22 SMP PREEMPT Fri Oct  9 15:48:54 UTC 2026 x86_64 GNU/Linux
+u-regressions-20261009/summary.json,0,json,differential.pairs,4096
+u-regressions-20261009/summary.json,0,json,differential.native_cases,4096
+u-regressions-20261009/summary.json,0,json,differential.bpf_cases,4096
+u-regressions-20261009/summary.json,0,json,differential.differing_pairs,0
+u-regressions-20261009/summary.json,0,json,differential.native_body_llvm_diff,native-body-diff.log
+u-regressions-20261009/summary.json,0,json,differential.image_sha256,0146fe98459ebac2b6b31dde681135dbf21b4279bef13304aa99a541b6468d4a
+u-regressions-20261009/summary.json,0,json,canonical_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-regressions-20261009/summary.json,0,json,canonical_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-regressions-20261009/summary.json,0,json,compiler,LLVM 18.1.3
+u-regressions-20261009/summary.json,0,json,baseline,WK121314 reported rejection; WK151459 frozen compilation stages paired with conditional finite-effect cleanup
+u-regressions-20261009/summary.json,0,json,host_controls,host-controls.log
+u-regressions-20261009/summary.json,0,json,native_body_diff,native-body-diff.log
+u-regressions-20261009/summary.json,0,json,canonical_loads,kvm/100.tar.gz
+u-regressions-20261009/summary.json,0,json,raw_loads,loads.json
+u-regressions-20261009/summary.json,0,json,representative_files.bpf-driver.bc.bytes,7728
+u-regressions-20261009/summary.json,0,json,representative_files.bpf-driver.bc.sha256,3ad6bbc82231ad9879528f43dc80cae61944bdad1e6d7d2b6711b1e2b5f4ae9b
+u-regressions-20261009/summary.json,0,json,representative_files.program.o.bytes,8904
+u-regressions-20261009/summary.json,0,json,representative_files.program.o.sha256,8b64f55f2bdb72c222ac0af57e28e70753d919df07cda21bada519730b49550f
+u-regressions-20261009/summary.json,0,json,representative_files.execution.bc.bytes,7844
+u-regressions-20261009/summary.json,0,json,representative_files.execution.bc.sha256,ea5fa3491847a5b24f7de3174dad523e2780c5f7647b84122ed65bc45175a57d
+u-regressions-20261009/summary.json,0,json,representative_files.native-driver.bc.bytes,7456
+u-regressions-20261009/summary.json,0,json,representative_files.native-driver.bc.sha256,0a844bcf639f2ab185aa4cacbfc60e32a0dbefd891c9e993c27b6933400ed23a
+u-regressions-20261009/summary.json,0,json,representative_files.original.bc.bytes,6648
+u-regressions-20261009/summary.json,0,json,representative_files.original.bc.sha256,cbd4840f937be6e74a90acfce7ce6a844b8343407c2f24031b27582779e2c1e6

@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+u-writer-next9-20261009/archive.json,0,json,path,results/u-writer-next9-20261009.tar.gz
+u-writer-next9-20261009/archive.json,0,json,bytes,89322025
+u-writer-next9-20261009/archive.json,0,json,sha256,62ed179a042e34f75a14eedba9e616e9277b27c7e866934daf933d9c1cd32de9
+u-writer-next9-20261009/summary.json,0,json,before.compiled,152
+u-writer-next9-20261009/summary.json,0,json,before.admitted,15
+u-writer-next9-20261009/summary.json,0,json,after.compiled,152
+u-writer-next9-20261009/summary.json,0,json,after.admitted,15
+u-writer-next9-20261009/summary.json,0,json,complete_load_records,304
+u-writer-next9-20261009/summary.json,0,json,gained.length,0
+u-writer-next9-20261009/summary.json,0,json,lost.length,0
+u-writer-next9-20261009/summary.json,0,json,rule,bounded writer returning its incoming address
+u-writer-next9-20261009/summary.json,0,json,decision,reverted: zero admission gain
+u-writer-next9-20261009/summary.json,0,json,full_wk_delta_pending,true

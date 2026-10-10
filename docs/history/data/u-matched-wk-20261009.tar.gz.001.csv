@@ -1,0 +1,6 @@
+member,line_in_preview,record,key,value
+u-matched-wk-20261009/cancellation.json,0,json,status,cancelled at coordinator request; WK is sole full run
+u-matched-wk-20261009/cancellation.json,0,json,run,results/wk-20261009T200059Z
+u-matched-wk-20261009/cancellation.json,0,json,last_progress,compiled attempts 19800/21321; emitted 13730
+u-matched-wk-20261009/cancellation.json,0,json,admission_verdicts,0
+u-matched-wk-20261009/cancellation.json,0,json,percpu_extensions,paused pending operator decision

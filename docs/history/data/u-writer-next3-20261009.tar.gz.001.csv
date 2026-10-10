@@ -1,0 +1,151 @@
+member,line_in_preview,record,key,value
+u-writer-next3-20261009/archive.json,0,json,archive,results/u-writer-next3-20261009.tar.gz
+u-writer-next3-20261009/archive.json,0,json,sha256,91b1b956484d3f61d18a8c9f8e6a36b787467330cc30ab215e8e96189f73b610
+u-writer-next3-20261009/archive.json,0,json,archive_bytes,154177276
+u-writer-next3-20261009/archive.json,0,json,raw_files,10061
+u-writer-next3-20261009/archive.json,0,json,raw_bytes,281275925
+u-writer-next3-20261009/archive.json,0,json,canonical_ir_btf_images_copied,false
+u-writer-next3-20261009/summary.json,0,json,rule,full unowned pointer XCHG uses integer XCHG and closed address-word packets
+u-writer-next3-20261009/summary.json,0,json,cohort,168 memory-store failures from wk-20261009T035116Z
+u-writer-next3-20261009/summary.json,0,json,paired.compiled.length,2
+u-writer-next3-20261009/summary.json,0,json,paired.compiled[0],165
+u-writer-next3-20261009/summary.json,0,json,paired.compiled[1],165
+u-writer-next3-20261009/summary.json,0,json,paired.admitted.length,2
+u-writer-next3-20261009/summary.json,0,json,paired.admitted[0],20
+u-writer-next3-20261009/summary.json,0,json,paired.admitted[1],21
+u-writer-next3-20261009/summary.json,0,json,paired.gained.length,1
+u-writer-next3-20261009/summary.json,0,json,paired.gained[0],rt_mutex_init_proxy_locked
+u-writer-next3-20261009/summary.json,0,json,paired.lost.length,0
+u-writer-next3-20261009/summary.json,0,json,paired.complete_stock_load_records,330
+u-writer-next3-20261009/summary.json,0,json,differential.entry,rt_mutex_init_proxy_locked
+u-writer-next3-20261009/summary.json,0,json,differential.paired_cases,4096
+u-writer-next3-20261009/summary.json,0,json,differential.differences,0
+u-writer-next3-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-writer-next3-20261009/summary.json,0,json,differential.observation_start,null
+u-writer-next3-20261009/summary.json,0,json,differential.observation_selector,true
+u-writer-next3-20261009/summary.json,0,json,differential.writer_view,.build/u-writer-next3-20261009/rt-view.bc
+u-writer-next3-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-writer-next3-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_72745f6d757465785f696e69745f70726f78795f6c6f636b6564
+u-writer-next3-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-writer-next3-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-writer-next3-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-writer-next3-20261009/summary.json,0,json,differential.first_argument_range[0],1
+u-writer-next3-20261009/summary.json,0,json,differential.first_argument_range[1],64
+u-writer-next3-20261009/summary.json,0,json,differential.vcpus,4
+u-writer-next3-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-next3-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-writer-next3-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/.build/u-writer-next3-20261009/rt-unit.bc.gz
+u-writer-next3-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-writer-next3-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next3-20261009/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next3-20261009/summary.json,0,json,differential.native_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next3-20261009/summary.json,0,json,differential.native_image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next3-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-writer-next3-20261009/summary.json,0,json,differential.plugin_sha256,8c9baca304aac84a24cd2f434e36e755dbf03053c1b17d57fc5fe532e3b1fe42
+u-writer-next3-20261009/summary.json,0,json,coverage.paired_cases,4096
+u-writer-next3-20261009/summary.json,0,json,coverage.null_results,1984
+u-writer-next3-20261009/summary.json,0,json,coverage.object_results,2112
+u-writer-next3-20261009/summary.json,0,json,coverage.unexpected_domains,0
+u-writer-next3-20261009/summary.json,0,json,coverage.tag_bit_results.0000000000000000,4096
+u-writer-next3-20261009/summary.json,0,json,coverage.original_views,4
+u-writer-next3-20261009/summary.json,0,json,coverage.observations,5
+u-writer-next3-20261009/summary.json,0,json,coverage.tagged_branch_claim,false
+u-writer-next3-20261009/summary.json,0,json,stock_object.execution_object_sha256,448fb15edcaa43b4b14ab24377852be4f4cec18488e1aaddd917687f2ddfe1b4
+u-writer-next3-20261009/summary.json,0,json,stock_object.execution_object_identical,true
+u-writer-next3-20261009/summary.json,0,json,stock_object.canonical_stock_admitted,true
+u-writer-next3-20261009/summary.json,0,json,stock_object.short_bytes,31
+u-writer-next3-20261009/summary.json,0,json,stock_object.required_bytes,32
+u-writer-next3-20261009/summary.json,0,json,stock_object.short_admitted,false
+u-writer-next3-20261009/summary.json,0,json,stock_object.vcpus,4
+u-writer-next3-20261009/summary.json,0,json,host_exchange.lowered,5
+u-writer-next3-20261009/summary.json,0,json,host_exchange.excluded,9
+u-writer-next3-20261009/summary.json,0,json,host_exchange.ordering_and_volatile_retained,true
+u-writer-next3-20261009/summary.json,0,json,host_exchange.idempotent,true
+u-writer-next3-20261009/summary.json,0,json,host_exchange.logical_source_abi_retained,true
+u-writer-next3-20261009/summary.json,0,json,host_exchange.stock_admission_claim,false
+u-writer-next3-20261009/summary.json,0,json,host_exchange.kvm_execution_claim,false
+u-writer-next3-20261009/summary.json,0,json,host_storage.output_contracts,8
+u-writer-next3-20261009/summary.json,0,json,host_storage.excluded_output_views,23
+u-writer-next3-20261009/summary.json,0,json,host_storage.excluded_atomic_copies,2
+u-writer-next3-20261009/summary.json,0,json,host_storage.volatile_operations_retained,true
+u-writer-next3-20261009/summary.json,0,json,host_storage.idempotent,true
+u-writer-next3-20261009/summary.json,0,json,host_storage.llvm_nonnull_added,false
+u-writer-next3-20261009/summary.json,0,json,host_storage.stock_admission_claim,false
+u-writer-next3-20261009/summary.json,0,json,host_storage.kvm_execution_claim,false
+u-writer-next3-20261009/summary.json,0,json,host_packets.mixed_width_tail,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.nullable_packet_guard,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.late_pointers_retained_in_registers,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.idempotent,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.unsupported_shapes_unchanged,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.native_unchanged,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.declaration_debug_scope,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.typed_linker_refuses_tail_width_and_extension_mismatches,true
+u-writer-next3-20261009/summary.json,0,json,host_packets.stock_admission_claim,false
+u-writer-next3-20261009/summary.json,0,json,final_source.cases,168
+u-writer-next3-20261009/summary.json,0,json,final_source.identical,168
+u-writer-next3-20261009/summary.json,0,json,final_source.same_failures,0
+u-writer-next3-20261009/summary.json,0,json,final_source.differences.length,0
+u-writer-next3-20261009/summary.json,0,json,final_source.plugin_sha256.types-final.so,737f471f6f7b33d97617f3521c1d60f2e118e6d95fcbded8554fa3bf196ebdec
+u-writer-next3-20261009/summary.json,0,json,final_source.plugin_sha256.arg-packets-final.so,39522c30cfba94399a5dd73767d9244ffe7a80562d71d10174c971c5c4bbff08
+u-writer-next3-20261009/summary.json,0,json,final_execution.llvm_difference,0
+u-writer-next3-20261009/summary.json,0,json,final_execution.bitcode_identical,true
+u-writer-next3-20261009/summary.json,0,json,final_execution.object_identical,true
+u-writer-next3-20261009/summary.json,0,json,final_execution.object_sha256,448fb15edcaa43b4b14ab24377852be4f4cec18488e1aaddd917687f2ddfe1b4
+u-writer-next3-20261009/summary.json,0,json,whole_image_acceptance,pending next full WK run
+u-writer-next3-20261009/summary.json,0,json,latest_completed_wk.compiled,13423
+u-writer-next3-20261009/summary.json,0,json,latest_completed_wk.admitted,2576
+u-writer-next3-20261009/summary.json,0,json,latest_completed_wk.closure_complete,2392
+u-writer-next3-20261009/summary.json,0,json,latest_completed_wk.functions,20965
+u-writer-next3-20261009/summary.json,0,json,native_body_llvm_diff,0
+u-writer-next3-20261009/summary.json,0,json,tagged_owner_branch_tested,false
+u-writer-next3-20261009/summary.json,0,json,concurrent_locking_claim,false

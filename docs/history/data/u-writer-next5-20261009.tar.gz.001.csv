@@ -1,0 +1,53 @@
+member,line_in_preview,record,key,value
+u-writer-next5-20261009/archive.json,0,json,path,results/u-writer-next5-20261009.tar.gz
+u-writer-next5-20261009/archive.json,0,json,bytes,94668903
+u-writer-next5-20261009/archive.json,0,json,sha256,6f236e080919a467f82de1ec1bc468c2937a6152455aae151dfe5ace0849cbb2
+u-writer-next5-20261009/archive.json,0,json,files,4444
+u-writer-next5-20261009/archive.json,0,json,raw_bytes,186806448
+u-writer-next5-20261009/archive.json,0,json,excluded,"canonical IR/BTF/images, initramfs/rootfs, redundant native extraction and diagnostic IR text"
+u-writer-next5-20261009/summary.json,0,json,rule,Closed incoming read-address copies in writable record contracts
+u-writer-next5-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-writer-next5-20261009/summary.json,0,json,baseline_source,e6b3449f
+u-writer-next5-20261009/summary.json,0,json,cohort_source,wk-20261009T061904Z
+u-writer-next5-20261009/summary.json,0,json,cohort_available,155
+u-writer-next5-20261009/summary.json,0,json,cohort_total,157
+u-writer-next5-20261009/summary.json,0,json,unavailable.length,2
+u-writer-next5-20261009/summary.json,0,json,unavailable[0],bpf_live_stack_query_init
+u-writer-next5-20261009/summary.json,0,json,unavailable[1],states_equal
+u-writer-next5-20261009/summary.json,0,json,compiled_before,152
+u-writer-next5-20261009/summary.json,0,json,compiled_after,152
+u-writer-next5-20261009/summary.json,0,json,admitted_before,10
+u-writer-next5-20261009/summary.json,0,json,admitted_after,12
+u-writer-next5-20261009/summary.json,0,json,gained.length,2
+u-writer-next5-20261009/summary.json,0,json,gained[0],btf_field_iter_init
+u-writer-next5-20261009/summary.json,0,json,gained[1],acpi_tb_init_table_descriptor
+u-writer-next5-20261009/summary.json,0,json,lost.length,0
+u-writer-next5-20261009/summary.json,0,json,complete_load_records,304
+u-writer-next5-20261009/summary.json,0,json,differential.entry,btf_field_iter_init
+u-writer-next5-20261009/summary.json,0,json,differential.cases,4096
+u-writer-next5-20261009/summary.json,0,json,differential.differences,0
+u-writer-next5-20261009/summary.json,0,json,differential.observed_views,16
+u-writer-next5-20261009/summary.json,0,json,differential.windows,4
+u-writer-next5-20261009/summary.json,0,json,differential.return_counts.00000000ffffffea,3968
+u-writer-next5-20261009/summary.json,0,json,differential.return_counts.0000000000000000,128
+u-writer-next5-20261009/summary.json,0,json,differential.native_llvm_difference,0
+u-writer-next5-20261009/summary.json,0,json,differential.saved_addresses,private object identity; no absolute cross-guest address comparison
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.execution_object_sha256,406e5d8692446737262340a8f07b564751f189df5206c60c952afe191462a63d
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.execution_object_identical,true
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.canonical_stock_admitted,true
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.short_bytes,47
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.required_bytes,48
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.short_admitted,false
+u-writer-next5-20261009/summary.json,0,json,differential.stock_object.vcpus,4
+u-writer-next5-20261009/summary.json,0,json,host.closed_copies,3
+u-writer-next5-20261009/summary.json,0,json,host.excluded,12
+u-writer-next5-20261009/summary.json,0,json,host.stock_admission_claim,false
+u-writer-next5-20261009/summary.json,0,json,host.kvm_execution_claim,false
+u-writer-next5-20261009/summary.json,0,json,final_source.cases,155
+u-writer-next5-20261009/summary.json,0,json,final_source.identical,155
+u-writer-next5-20261009/summary.json,0,json,final_source.same_failures,0
+u-writer-next5-20261009/summary.json,0,json,final_source.differences.length,0
+u-writer-next5-20261009/summary.json,0,json,final_source.plugin_sha256.types-after.so,c86777215b085c874539c1a1055a86f1dfd867d089d5a1f9df7ea0bcfd9fb02c
+u-writer-next5-20261009/summary.json,0,json,final_source.plugin_sha256.arg-packets-final.so,cae5ff0551cc22b603ae520272240f58442d3953389fbcd2c276407306527bc7
+u-writer-next5-20261009/summary.json,0,json,full_wk_acceptance,pending next compiler snapshot; wk-20261009T091650Z predates this rule
+u-writer-next5-20261009/summary.json,0,json,limits,"no loaded-pointer writes, ownership transfer or concurrent behavior established"

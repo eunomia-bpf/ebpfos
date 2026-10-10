@@ -1,0 +1,374 @@
+member,line_in_preview,record,key,value
+u-pointer-choice-20261009/summary.json,0,json,rule,Fixed zero spans cover complete unowned pointer/union subobjects plus mutable numeric bytes and padding
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained.length,5
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[0].length,3
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[0][0],__mark_reg_unknown
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[0][1],1
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[0][2],112
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[1].length,3
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[1][0],bpf_mark_reg_not_init
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[1][1],1
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[1][2],112
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[2].length,3
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[2][0],bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[2][1],0
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[2][2],112
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[3].length,3
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[3][0],mark_reg_invalid
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[3][1],1
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[3][2],112
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[4].length,3
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[4][0],maybe_fork_scalars
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[4][1],2
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.writer_interfaces_gained[4][2],112
+u-pointer-choice-20261009/summary.json,0,json,whole_original_profile.interfaces_lost.length,0
+u-pointer-choice-20261009/summary.json,0,json,representative.function,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,representative.compiled_before,1
+u-pointer-choice-20261009/summary.json,0,json,representative.compiled_after,1
+u-pointer-choice-20261009/summary.json,0,json,representative.canonical_stock_admitted_before,0
+u-pointer-choice-20261009/summary.json,0,json,representative.canonical_stock_admitted_after,1
+u-pointer-choice-20261009/summary.json,0,json,representative.root_instructions,28
+u-pointer-choice-20261009/summary.json,0,json,representative.object_instructions,421
+u-pointer-choice-20261009/summary.json,0,json,representative.processed_instructions,415
+u-pointer-choice-20261009/summary.json,0,json,representative.stock_instruction_limit,1000000
+u-pointer-choice-20261009/summary.json,0,json,representative.object_sha256,527e85a3277db6443fbcc041a86ccb9346197e8c6b83040cd6e9df542b826e8d
+u-pointer-choice-20261009/summary.json,0,json,representative.current_plugin_rebuild_object_identical,true
+u-pointer-choice-20261009/summary.json,0,json,representative.executable_comparison.unchanged,true
+u-pointer-choice-20261009/summary.json,0,json,representative.executable_comparison.sections..text,224
+u-pointer-choice-20261009/summary.json,0,json,representative.executable_comparison.sections.syscall,3144
+u-pointer-choice-20261009/summary.json,0,json,representative.canonical_kernel,2d3e88d9f
+u-pointer-choice-20261009/summary.json,0,json,representative.canonical_test_run_rc,-524
+u-pointer-choice-20261009/summary.json,0,json,representative.fixed_source_constant.tnum_unknown.length,2
+u-pointer-choice-20261009/summary.json,0,json,representative.fixed_source_constant.tnum_unknown[0],0
+u-pointer-choice-20261009/summary.json,0,json,representative.fixed_source_constant.tnum_unknown[1],0xffffffffffffffff
+u-pointer-choice-20261009/summary.json,0,json,differential.pairs,4096
+u-pointer-choice-20261009/summary.json,0,json,differential.mismatches,0
+u-pointer-choice-20261009/summary.json,0,json,differential.observation_windows.length,4
+u-pointer-choice-20261009/summary.json,0,json,differential.observation_windows[0],0
+u-pointer-choice-20261009/summary.json,0,json,differential.observation_windows[1],5
+u-pointer-choice-20261009/summary.json,0,json,differential.observation_windows[2],10
+u-pointer-choice-20261009/summary.json,0,json,differential.observation_windows[3],15
+u-pointer-choice-20261009/summary.json,0,json,differential.original_output_views_covered,18
+u-pointer-choice-20261009/summary.json,0,json,differential.source_sized_object_bytes,112
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons.length,4
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].paired_cases,1024
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].differences,0
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].scalar_input_limit,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].observation_start,0
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].pinned_guest_cpu,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].verifier_entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].distinct_results.length,1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].distinct_results[0],0000000000000000
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].first_argument_range.length,2
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].first_argument_range[0],1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].first_argument_range[1],64
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].vcpus,4
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].bpf_unit,/workspaces/repository/results/u-pointer-choice-20261009/bpf_mark_reg_unknown_imprecise.bc.gz
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].bpf_control_bitcode,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[0].plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].paired_cases,1024
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].differences,0
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].scalar_input_limit,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].observation_start,5
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].pinned_guest_cpu,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].verifier_entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].distinct_results.length,1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].distinct_results[0],0000000000000000
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].first_argument_range.length,2
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].first_argument_range[0],1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].first_argument_range[1],64
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].vcpus,4
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].bpf_unit,/workspaces/repository/results/u-pointer-choice-20261009/bpf_mark_reg_unknown_imprecise.bc.gz
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].bpf_control_bitcode,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[1].plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].paired_cases,1024
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].differences,0
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].scalar_input_limit,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].observation_start,10
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].pinned_guest_cpu,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].verifier_entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].distinct_results.length,1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].distinct_results[0],0000000000000000
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].first_argument_range.length,2
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].first_argument_range[0],1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].first_argument_range[1],64
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].vcpus,4
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].bpf_unit,/workspaces/repository/results/u-pointer-choice-20261009/bpf_mark_reg_unknown_imprecise.bc.gz
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].bpf_control_bitcode,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[2].plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].paired_cases,1024
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].differences,0
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].scalar_input_limit,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].observation_start,15
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].pinned_guest_cpu,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].verifier_entry,bpf_mark_reg_unknown_imprecise
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].distinct_results.length,1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].distinct_results[0],0000000000000000
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].first_argument_range.length,2
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].first_argument_range[0],1
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].first_argument_range[1],64
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].vcpus,4
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].bpf_unit,/workspaces/repository/results/u-pointer-choice-20261009/bpf_mark_reg_unknown_imprecise.bc.gz
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].bpf_control_bitcode,null
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-pointer-choice-20261009/summary.json,0,json,differential.comparisons[3].plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-pointer-choice-20261009/summary.json,0,json,host_controls.clears.contracts,12
+u-pointer-choice-20261009/summary.json,0,json,host_controls.clears.exclusions,18
+u-pointer-choice-20261009/summary.json,0,json,host_controls.clears.instructions_and_executable_bytes_unchanged,true
+u-pointer-choice-20261009/summary.json,0,json,host_controls.clears.idempotent,true
+u-pointer-choice-20261009/summary.json,0,json,host_controls.clears.stock_admission_claim,false
+u-pointer-choice-20261009/summary.json,0,json,host_controls.clears.kvm_execution_claim,false
+u-pointer-choice-20261009/summary.json,0,json,host_controls.transfers.contracts,11
+u-pointer-choice-20261009/summary.json,0,json,host_controls.transfers.exclusions,12
+u-pointer-choice-20261009/summary.json,0,json,host_controls.transfers.instructions_and_executable_bytes_unchanged,true
+u-pointer-choice-20261009/summary.json,0,json,host_controls.transfers.idempotent,true
+u-pointer-choice-20261009/summary.json,0,json,host_controls.transfers.stock_admission_claim,false
+u-pointer-choice-20261009/summary.json,0,json,host_controls.transfers.kvm_execution_claim,false
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.last_completed_run,wk-20261008T191144Z
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.compiled,13758
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.own_body_admitted,2347
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.closure_complete,2194
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.active_run,wk-20261008T215402Z
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.active_stage,stock KVM verification running
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.rule_admission_delta,null
+u-pointer-choice-20261009/summary.json,0,json,whole_wk.accepted_by_full_run,false
+u-pointer-choice-20261009/summary.json,0,json,diagnostics_retained.length,3
+u-pointer-choice-20261009/summary.json,0,json,diagnostics_retained[0],Loaded representation PHI/select experiment gained no whole-image writer interfaces and was reverted
+u-pointer-choice-20261009/summary.json,0,json,diagnostics_retained[1],First zero-span version lost two whole-record bitfield writers; retained complete-unowned rule restores both in final profile
+u-pointer-choice-20261009/summary.json,0,json,diagnostics_retained[2],"An initial union_part host expectation failed: clang emits a scalar store rather than memset, so this untouched case stays excluded"
+u-pointer-choice-20261009/summary.json,0,json,limits.length,4
+u-pointer-choice-20261009/summary.json,0,json,limits[0],"Partial pointer/union representations, touched ownership/type tags, const storage, dynamic and nonzero fills remain excluded"
+u-pointer-choice-20261009/summary.json,0,json,limits[1],Untouched ownership-tagged fields grant no writes; complete original source layout and operations retained
+u-pointer-choice-20261009/summary.json,0,json,limits[2],Clearing representation bits discharges no caller reference obligation
+u-pointer-choice-20261009/summary.json,0,json,limits[3],"Private initialization only; no reference transfer, concurrency, boot or full-closure claim"
+u-pointer-choice-20261009/summary.json,0,json,archive.path,results/u-pointer-choice-20261009.tar.gz
+u-pointer-choice-20261009/summary.json,0,json,archive.sha256,dbfed05dec3b966fb19c77137d925d20460c8c3568704f9c7aea535ef14a26b4
+u-pointer-choice-20261009/summary.json,0,json,archive.bytes,92177798
+u-pointer-choice-20261009/summary.json,0,json,archive.files_verified,488

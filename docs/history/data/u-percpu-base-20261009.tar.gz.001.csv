@@ -1,0 +1,39 @@
+member,line_in_preview,record,key,value
+u-percpu-base-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-percpu-base-20261009/summary.json,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-base-20261009/summary.json,0,json,source_sha256,f869a3fe5321b3e32ad7e1d289ceb64fc044f7967e458d1dd6203c0de2666592
+u-percpu-base-20261009/summary.json,0,json,vcpus,4
+u-percpu-base-20261009/summary.json,0,json,limits_changed,false
+u-percpu-base-20261009/summary.json,0,json,control.section,1
+u-percpu-base-20261009/summary.json,0,json,control.typed_base,0
+u-percpu-base-20261009/summary.json,0,json,control.slot_read,1
+u-percpu-base-20261009/summary.json,0,json,control.slot_write,0
+u-percpu-base-20261009/summary.json,0,json,control.scalar_base_read_write,0
+u-percpu-base-20261009/summary.json,0,json,control.executed,0
+u-percpu-base-20261009/summary.json,0,json,typed_base_read_write_admitted,false
+u-percpu-base-20261009/summary.json,0,json,scope,"BTF DATASEC pointer producer type; existing this_cpu_off slot read, write and delta arithmetic; load only"
+u-percpu-base-20261009/summary.json,0,json,typed_base_program_attempted,false
+u-percpu-base-20261009/summary.json,0,json,open_problem,"Original DATASEC loads, PTR to it is rejected before the producer type or read/write program can be loaded."
+u-percpu-base-20261009/summary.json,0,json,initial_attempts.length,2
+u-percpu-base-20261009/summary.json,0,json,initial_attempts[0],extern function linkage in user BTF and non-sleepable syscall context corrected
+u-percpu-base-20261009/summary.json,0,json,initial_attempts[1],SCHED_CLS is not enabled on canonical pin; diagnostic uses its supported sleepable syscall hook
+u-percpu-base-20261009/summary.json,0,json,host_checks.effects,88
+u-percpu-base-20261009/summary.json,0,json,host_checks.current_offset,80
+u-percpu-base-20261009/summary.json,0,json,host_checks.selection,77
+u-percpu-base-20261009/summary.json,0,json,host_checks.callviews,60
+u-percpu-base-20261009/summary.json,0,json,host_checks.local_bits,536
+u-percpu-base-20261009/summary.json,0,json,host_checks.local_effects,558
+u-percpu-base-20261009/summary.json,0,json,host_checks.original_scheduler_arguments_and_body_identity,49
+u-percpu-base-20261009/summary.json,0,json,assembly_pass_build.passed,true
+u-percpu-base-20261009/summary.json,0,json,assembly_pass_build.sha256,674268bba14c213f68b46c58bc58232b62cfd485748a305f2d5002f9b22a8576
+u-percpu-base-20261009/summary.json,0,json,retired.length,4
+u-percpu-base-20261009/summary.json,0,json,retired[0],per-variable instance-array generation
+u-percpu-base-20261009/summary.json,0,json,retired[1],explicit/current CPU selection rewriting
+u-percpu-base-20261009/summary.json,0,json,retired[2],CPU-index to instance-pointer ABI replacement
+u-percpu-base-20261009/summary.json,0,json,retired[3],deletion of original source templates
+u-percpu-base-20261009/summary.json,0,json,newly_admitted_functions,0
+u-percpu-base-20261009/summary.json,0,json,whole_wk_delta,pending; retirement of the invalid representation may remove its prior admissions
+u-percpu-base-20261009/summary.json,0,json,differential,not run: typed-base prerequisite rejected
+u-percpu-base-20261009/summary.json,0,json,type_failure,[6361] PTR (anon) type_id=4367 Invalid type_id
+u-percpu-base-20261009/summary.json,0,json,write_failure,R6 cannot write into rdonly_mem
+u-percpu-base-20261009/summary.json,0,json,scalar_base_failure,R1 invalid mem access 'scalar'

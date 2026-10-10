@@ -1,0 +1,179 @@
+member,line_in_preview,record,key,value
+u-write-spans-20261009/summary.json,0,json,rule,Same-layout PHI/select writer arguments retain every original object and close every use graph
+u-write-spans-20261009/summary.json,0,json,entry,regs_refine_cond_op
+u-write-spans-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-write-spans-20261009/summary.json,0,json,compiler,LLVM 18.1.3
+u-write-spans-20261009/summary.json,0,json,stock_kernel,2d3e88d9f
+u-write-spans-20261009/summary.json,0,json,verifier_limits_unchanged,true
+u-write-spans-20261009/summary.json,0,json,whole_image_interfaces_before,605
+u-write-spans-20261009/summary.json,0,json,whole_image_interfaces_after,607
+u-write-spans-20261009/summary.json,0,json,whole_image_interfaces_gained.length,2
+u-write-spans-20261009/summary.json,0,json,whole_image_interfaces_gained[0],regs_refine_cond_op	0	112	nonnull
+u-write-spans-20261009/summary.json,0,json,whole_image_interfaces_gained[1],regs_refine_cond_op	1	112	nonnull
+u-write-spans-20261009/summary.json,0,json,whole_image_interfaces_lost.length,0
+u-write-spans-20261009/summary.json,0,json,wk_store_cluster_functions,187
+u-write-spans-20261009/summary.json,0,json,post_lifter_interfaces_before,31
+u-write-spans-20261009/summary.json,0,json,post_lifter_interfaces_after,33
+u-write-spans-20261009/summary.json,0,json,post_lifter_interfaces_gained.length,2
+u-write-spans-20261009/summary.json,0,json,post_lifter_interfaces_gained[0],regs_refine_cond_op	0	112	nonnull
+u-write-spans-20261009/summary.json,0,json,post_lifter_interfaces_gained[1],regs_refine_cond_op	1	112	nonnull
+u-write-spans-20261009/summary.json,0,json,paired_compiled_before,1
+u-write-spans-20261009/summary.json,0,json,paired_compiled_after,1
+u-write-spans-20261009/summary.json,0,json,paired_admitted_before,0
+u-write-spans-20261009/summary.json,0,json,paired_admitted_after,1
+u-write-spans-20261009/summary.json,0,json,paired_load.0.rc,-13
+u-write-spans-20261009/summary.json,0,json,paired_load.0.errno,13
+u-write-spans-20261009/summary.json,0,json,paired_load.0.stage,load
+u-write-spans-20261009/summary.json,0,json,paired_load.0.load_instructions,482
+u-write-spans-20261009/summary.json,0,json,paired_load.0.global_functions,0
+u-write-spans-20261009/summary.json,0,json,paired_load.1.rc,0
+u-write-spans-20261009/summary.json,0,json,paired_load.1.errno,22
+u-write-spans-20261009/summary.json,0,json,paired_load.1.stage,load
+u-write-spans-20261009/summary.json,0,json,paired_load.1.load_instructions,482
+u-write-spans-20261009/summary.json,0,json,paired_load.1.global_functions,2
+u-write-spans-20261009/summary.json,0,json,paired_processed_instructions,892
+u-write-spans-20261009/summary.json,0,json,stock_instruction_limit,1000000
+u-write-spans-20261009/summary.json,0,json,representative_object.final_object_identical,true
+u-write-spans-20261009/summary.json,0,json,representative_object.sha256,5c64497a8b0a4d888d331b36523bbbc4395531a6fd90f91612fcc7283f037346
+u-write-spans-20261009/summary.json,0,json,representative_object.bytes,338752
+u-write-spans-20261009/summary.json,0,json,execution_object.final_object_identical,true
+u-write-spans-20261009/summary.json,0,json,execution_object.sha256,668555e0caad8dcf8a66c88f5daf83d60390211395b891f9e94c603a635f0ffc
+u-write-spans-20261009/summary.json,0,json,execution_object.bytes,345216
+u-write-spans-20261009/summary.json,0,json,execution_object_canonical_load.rc,0
+u-write-spans-20261009/summary.json,0,json,execution_object_canonical_load.errno,22
+u-write-spans-20261009/summary.json,0,json,execution_object_canonical_load.stage,load
+u-write-spans-20261009/summary.json,0,json,execution_object_canonical_load.load_instructions,1264
+u-write-spans-20261009/summary.json,0,json,execution_object_canonical_load.global_functions,2
+u-write-spans-20261009/summary.json,0,json,execution_processed_instructions,2126
+u-write-spans-20261009/summary.json,0,json,native_body_unchanged,true
+u-write-spans-20261009/summary.json,0,json,observed_fields,22
+u-write-spans-20261009/summary.json,0,json,observation_windows,5
+u-write-spans-20261009/summary.json,0,json,paired_cases,4096
+u-write-spans-20261009/summary.json,0,json,differences,0
+u-write-spans-20261009/summary.json,0,json,vcpus,4
+u-write-spans-20261009/summary.json,0,json,differential.entry,regs_refine_cond_op
+u-write-spans-20261009/summary.json,0,json,differential.paired_cases,4096
+u-write-spans-20261009/summary.json,0,json,differential.differences,0
+u-write-spans-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-write-spans-20261009/summary.json,0,json,differential.observation_start,null
+u-write-spans-20261009/summary.json,0,json,differential.observation_selector,true
+u-write-spans-20261009/summary.json,0,json,differential.writer_view,.build/u-write-spans/root-optimize.bc
+u-write-spans-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-write-spans-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_726567735f726566696e655f636f6e645f6f70
+u-write-spans-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-write-spans-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-write-spans-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-write-spans-20261009/summary.json,0,json,differential.first_argument_range[0],0
+u-write-spans-20261009/summary.json,0,json,differential.first_argument_range[1],4
+u-write-spans-20261009/summary.json,0,json,differential.vcpus,4
+u-write-spans-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-write-spans-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/results/u-write-spans-20261009/lifted.bc.gz
+u-write-spans-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-write-spans-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-write-spans-20261009/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-write-spans-20261009/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-write-spans-20261009/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-write-spans-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-write-spans-20261009/summary.json,0,json,differential.plugin_sha256,d0ef017ac49362b42304486e586587632fc1b65072bed1dc4f33d2cb6b8f498a
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.contracts,14
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exclusions,15
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.select_write,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.select_read_write,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.nested_write,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.volatile_write,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.pointer_slots,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.mixed_objects,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.narrow_choices,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.exact_observations.nullable_root,2
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.instructions_and_executable_bytes_unchanged,true
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.idempotent,true
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.stock_admission_claim,false
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-joins.kvm_execution_claim,false
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.accepted,4
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.excluded,5
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.original_bodies_unchanged,true
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.null_input_domain_host_checks,4
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.boolean_input_domain_host_checks,6
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.selected_windows,3
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.selected_fields,11
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.view_extent_rejections,1
+u-write-spans-20261009/summary.json,0,json,host_controls.host-final-observations.kvm_execution_claim,false
+u-write-spans-20261009/summary.json,0,json,host_controls.host-strided.contracts,12
+u-write-spans-20261009/summary.json,0,json,host_controls.host-strided.exclusions,16
+u-write-spans-20261009/summary.json,0,json,host_controls.host-strided.original_ir_and_executable_bytes_unchanged,true
+u-write-spans-20261009/summary.json,0,json,host_controls.host-strided.atomic_ordering_and_volatile_operations_retained,true
+u-write-spans-20261009/summary.json,0,json,host_controls.host-strided.idempotent,true
+u-write-spans-20261009/summary.json,0,json,host_controls.host-strided.kvm_execution_claim,false
+u-write-spans-20261009/summary.json,0,json,latest_completed_wk,wk-20261008T215402Z
+u-write-spans-20261009/summary.json,0,json,latest_completed_compiled,13761
+u-write-spans-20261009/summary.json,0,json,latest_completed_admitted,2382
+u-write-spans-20261009/summary.json,0,json,latest_completed_closure_complete,2228
+u-write-spans-20261009/summary.json,0,json,whole_image_admission_delta,null
+u-write-spans-20261009/summary.json,0,json,acceptance,candidate; next full WK run pending
+u-write-spans-20261009/summary.json,0,json,reverted_probes.length,2
+u-write-spans-20261009/summary.json,0,json,reverted_probes[0],Numeric pointer representations through PHI/select: 31->31 post-lifter interfaces; no retained product change
+u-write-spans-20261009/summary.json,0,json,reverted_probes[1],Strided pointer-slot destinations: 31->31 post-lifter interfaces; no retained product change
+u-write-spans-20261009/summary.json,0,json,diagnostic_repairs.length,3
+u-write-spans-20261009/summary.json,0,json,diagnostic_repairs[0],Permit original narrow integer arguments without changing the source signature
+u-write-spans-20261009/summary.json,0,json,diagnostic_repairs[1],Observe each joined private object separately
+u-write-spans-20261009/summary.json,0,json,diagnostic_repairs[2],Refresh older crossed-pointer and nullable diagnostic controls to match already-landed rules
+u-write-spans-20261009/summary.json,0,json,diagnostic_failures_retained.length,3
+u-write-spans-20261009/summary.json,0,json,diagnostic_failures_retained[0],Original join test expected crossed-pointer rejection despite the preceding strided rule
+u-write-spans-20261009/summary.json,0,json,diagnostic_failures_retained[1],Diagnostic initially refused the original i8/i1 arguments
+u-write-spans-20261009/summary.json,0,json,diagnostic_failures_retained[2],Original test expected nullable diagnostic rejection despite its private non-null domain
+u-write-spans-20261009/summary.json,0,json,limits,"One original scalar core body on independently owned test records. No whole-kernel, boot, reference transfer or all-input proof claim."
+u-write-spans-20261009/summary.json,0,json,archive,results/u-write-spans-20261009.tar.gz
+u-write-spans-20261009/summary.json,0,json,archive_sha256,991e62d9b8ae2fc9d79183164a7f44038ffcd52cf7ec45acc1f48ea83767af24
+u-write-spans-20261009/summary.json,0,json,archive_bytes,41800990
+u-write-spans-20261009/summary.json,0,json,archived_files,544
+u-write-spans-20261009/summary.json,0,json,archive_verified_against_every_file,true

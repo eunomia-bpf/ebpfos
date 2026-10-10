@@ -1,0 +1,20 @@
+member,line_in_preview,record,key,value
+u-percpu-ranges-20261009/archive.json,0,json,archive,results/u-percpu-ranges-20261009.tar.gz
+u-percpu-ranges-20261009/archive.json,0,json,sha256,f9655751bf1c739acb8c81c6a456cdd7281b7f51790eec0a6360103f07ac718d
+u-percpu-ranges-20261009/archive.json,0,json,members,29
+u-percpu-ranges-20261009/summary.json,0,json,baseline_commit,9f3f8ed2
+u-percpu-ranges-20261009/summary.json,0,json,source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-percpu-ranges-20261009/summary.json,0,json,prepared_ir,.build/wk-whole-kernel/20261009T121314Z/prepared/linked.bc
+u-percpu-ranges-20261009/summary.json,0,json,before.lowered,18775
+u-percpu-ranges-20261009/summary.json,0,json,before.unmapped,14904
+u-percpu-ranges-20261009/summary.json,0,json,after.lowered,18775
+u-percpu-ranges-20261009/summary.json,0,json,after.unmapped,14904
+u-percpu-ranges-20261009/summary.json,0,json,new_gs_operand_bindings,0
+u-percpu-ranges-20261009/summary.json,0,json,host_controls,28
+u-percpu-ranges-20261009/summary.json,0,json,stock_admission,not measured; no newly bound GS operand
+u-percpu-ranges-20261009/summary.json,0,json,execution,not run; candidate discarded
+u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.current_task_bound_gs_calls,2532
+u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.cpu_number_bound_gs_calls,828
+u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.preempt_count_bound_gs_calls,3686
+u-percpu-ranges-20261009/summary.json,0,json,diagnostic_counts.this_cpu_off_bound_gs_calls,1097
+u-percpu-ranges-20261009/summary.json,0,json,constraint,"Per-variable arrays do not preserve the common GS offset used by JIT-serialized template addresses. Pointer-valued current_task also needs pointee ownership and lifetime, beyond slot selection."

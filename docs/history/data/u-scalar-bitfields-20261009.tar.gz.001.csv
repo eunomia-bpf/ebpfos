@@ -1,0 +1,82 @@
+member,line_in_preview,record,key,value
+u-scalar-bitfields-20261009/summary.json,0,json,rule,Scalar union write spans intersect actual alternative extents; shorter alternatives contribute padding
+u-scalar-bitfields-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-scalar-bitfields-20261009/summary.json,0,json,llvm,18.1.3
+u-scalar-bitfields-20261009/summary.json,0,json,stock_verifier,Linux 2d3e88d9f; unchanged rules and limits
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_interfaces_before,616
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_interfaces_after,623
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces.length,7
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[0],__setup_pebs_counter_group	1	1304	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[1],amd_pmu_lbr_hw_config	0	1304	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[2],fpstate_init_user	0	4160	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[3],intel_pmu_setup_lbr_filter	0	1304	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[4],msr_event_add	0	1304	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[5],msr_event_start	0	1304	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_gained_interfaces[6],start_thread	0	168	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_lost_interfaces.length,0
+u-scalar-bitfields-20261009/summary.json,0,json,store_cluster_functions,187
+u-scalar-bitfields-20261009/summary.json,0,json,store_cluster_interfaces_before,34
+u-scalar-bitfields-20261009/summary.json,0,json,store_cluster_interfaces_after,36
+u-scalar-bitfields-20261009/summary.json,0,json,store_cluster_gains.length,2
+u-scalar-bitfields-20261009/summary.json,0,json,store_cluster_gains[0],amd_pmu_lbr_hw_config	0	1304	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,store_cluster_gains[1],fpstate_init_user	0	4160	nonnull
+u-scalar-bitfields-20261009/summary.json,0,json,representative,fpstate_init_user
+u-scalar-bitfields-20261009/summary.json,0,json,paired_compiled_before,1
+u-scalar-bitfields-20261009/summary.json,0,json,paired_compiled_after,1
+u-scalar-bitfields-20261009/summary.json,0,json,paired_admitted_before,0
+u-scalar-bitfields-20261009/summary.json,0,json,paired_admitted_after,1
+u-scalar-bitfields-20261009/summary.json,0,json,source_body_instructions,10
+u-scalar-bitfields-20261009/summary.json,0,json,paired_load_instructions,15
+u-scalar-bitfields-20261009/summary.json,0,json,canonical_paired_processed_instructions,13
+u-scalar-bitfields-20261009/summary.json,0,json,paired_executable_bytes_identical,true
+u-scalar-bitfields-20261009/summary.json,0,json,final_object_identical,true
+u-scalar-bitfields-20261009/summary.json,0,json,final_native_body_unchanged,true
+u-scalar-bitfields-20261009/summary.json,0,json,final_native_text_and_data_identical,true
+u-scalar-bitfields-20261009/summary.json,0,json,differential_paired_cases,4096
+u-scalar-bitfields-20261009/summary.json,0,json,differential_differences,0
+u-scalar-bitfields-20261009/summary.json,0,json,observed_source_fields,4
+u-scalar-bitfields-20261009/summary.json,0,json,distinct_full_observations,64
+u-scalar-bitfields-20261009/summary.json,0,json,vcpus,4
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.global_name,boot_cpu_data
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.private_input_bytes,336
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.feature_offset,48
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.feature_extent,96
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.set_feature_bits,146
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.input_sha256,35d6ba5b68136759d4c2d032ee97eeb75133b514b9d8891c103996bbe4248056
+u-scalar-bitfields-20261009/summary.json,0,json,native_configuration.source_feature_table,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+u-scalar-bitfields-20261009/summary.json,0,json,canonical_execution_object_admitted,true
+u-scalar-bitfields-20261009/summary.json,0,json,execution_object_sha256,8a66d762dc2bc735f207cc042ab3586a6f19136591e8663a6c0a3695f9d49299
+u-scalar-bitfields-20261009/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-scalar-bitfields-20261009/summary.json,0,json,execution_image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.common_union_writers,10
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.excluded_views,12
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.identical_executable_bytes,true
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.atomic_and_volatile_preserved,true
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.idempotent,true
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.llvm_nonnull_added,false
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.stock_admission_claim,false
+u-scalar-bitfields-20261009/summary.json,0,json,union_host_controls.kvm_execution_claim,false
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.accepted,4
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.excluded,5
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.original_bodies_unchanged,true
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.null_input_domain_host_checks,4
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.boolean_input_domain_host_checks,6
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.selected_windows,3
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.selected_fields,11
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.view_extent_rejections,1
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.private_scalar_configuration_checks,1
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.private_configuration_exclusions,3
+u-scalar-bitfields-20261009/summary.json,0,json,diagnostic_host_controls.kvm_execution_claim,false
+u-scalar-bitfields-20261009/summary.json,0,json,next_full_WK_admission_delta,null
+u-scalar-bitfields-20261009/summary.json,0,json,next_full_WK_closure_delta,null
+u-scalar-bitfields-20261009/summary.json,0,json,whole_image_acceptance_pending,true
+u-scalar-bitfields-20261009/summary.json,0,json,latest_complete_WK.run,wk-20261008T215402Z
+u-scalar-bitfields-20261009/summary.json,0,json,latest_complete_WK.compiled,13761
+u-scalar-bitfields-20261009/summary.json,0,json,latest_complete_WK.admitted,2382
+u-scalar-bitfields-20261009/summary.json,0,json,latest_complete_WK.closure_complete,2228
+u-scalar-bitfields-20261009/summary.json,0,json,limits,"Private source-sized objects and pinned CPU-feature input; bounded corpus, not an all-input proof. No kernel boot or native/eBPF coexistence."
+u-scalar-bitfields-20261009/summary.json,0,json,zero_integer_store_and_bitfield_probe_interfaces_gained,0
+u-scalar-bitfields-20261009/summary.json,0,json,zero_gain_product_probes_reverted,true
+u-scalar-bitfields-20261009/summary.json,0,json,raw_archive,results/u-union-padding-20261009.tar.gz
+u-scalar-bitfields-20261009/summary.json,0,json,raw_archive_sha256,3cf3843a716c43a2aca37ae67134ff4c134083391dedf490fc0ca8165262bbac
+u-scalar-bitfields-20261009/summary.json,0,json,raw_archive_verified_files,447

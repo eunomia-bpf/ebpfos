@@ -1,0 +1,165 @@
+member,line_in_preview,record,key,value
+u-writer-next6-20261009/archive.json,0,json,archive,results/u-writer-next6-20261009.tar.gz
+u-writer-next6-20261009/archive.json,0,json,bytes,101010056
+u-writer-next6-20261009/archive.json,0,json,sha256,b7b3c6a1529eb125f9eac9f85e8d1ae9d59a8b566692b6c5d4401ae19801e721
+u-writer-next6-20261009/archive.json,0,json,files,6149
+u-writer-next6-20261009/archive.json,0,json,raw_bytes,196180034
+u-writer-next6-20261009/summary.json,0,json,before.compiled,152
+u-writer-next6-20261009/summary.json,0,json,before.admitted,12
+u-writer-next6-20261009/summary.json,0,json,after.compiled,152
+u-writer-next6-20261009/summary.json,0,json,after.admitted,13
+u-writer-next6-20261009/summary.json,0,json,complete_load_records,304
+u-writer-next6-20261009/summary.json,0,json,gained.length,1
+u-writer-next6-20261009/summary.json,0,json,gained[0],lruvec_init
+u-writer-next6-20261009/summary.json,0,json,lost.length,0
+u-writer-next6-20261009/summary.json,0,json,rule,Exact small effect-loop unrolling plus complete empty-member zero-fill layout
+u-writer-next6-20261009/summary.json,0,json,cohort,155 retained of 157 WK memory-store failures
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.before.compiled,152
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.before.admitted,12
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.after.compiled,152
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.after.admitted,12
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.complete_load_records,304
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.gained.length,0
+u-writer-next6-20261009/summary.json,0,json,unroll_alone.lost.length,0
+u-writer-next6-20261009/summary.json,0,json,representative,lruvec_init
+u-writer-next6-20261009/summary.json,0,json,differential.entry,lruvec_init
+u-writer-next6-20261009/summary.json,0,json,differential.paired_cases,4096
+u-writer-next6-20261009/summary.json,0,json,differential.differences,0
+u-writer-next6-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-writer-next6-20261009/summary.json,0,json,differential.observation_start,null
+u-writer-next6-20261009/summary.json,0,json,differential.observation_selector,true
+u-writer-next6-20261009/summary.json,0,json,differential.writer_view,.build/u-writer-next6-20261009/cases/11525/after-optimize.bc
+u-writer-next6-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-writer-next6-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_6c72757665635f696e6974
+u-writer-next6-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-writer-next6-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-writer-next6-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-writer-next6-20261009/summary.json,0,json,differential.first_argument_range[0],1
+u-writer-next6-20261009/summary.json,0,json,differential.first_argument_range[1],64
+u-writer-next6-20261009/summary.json,0,json,differential.vcpus,4
+u-writer-next6-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-next6-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-writer-next6-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/.build/u-writer-next6-20261009/cases/11525/after-optimize.bc.gz
+u-writer-next6-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-writer-next6-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next6-20261009/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next6-20261009/summary.json,0,json,differential.native_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next6-20261009/summary.json,0,json,differential.native_image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next6-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-writer-next6-20261009/summary.json,0,json,differential.plugin_sha256,8c9baca304aac84a24cd2f434e36e755dbf03053c1b17d57fc5fe532e3b1fe42
+u-writer-next6-20261009/summary.json,0,json,stock.length,2
+u-writer-next6-20261009/summary.json,0,json,stock[0].id,60001
+u-writer-next6-20261009/summary.json,0,json,stock[0].function,lruvec_init
+u-writer-next6-20261009/summary.json,0,json,stock[0].compiled,true
+u-writer-next6-20261009/summary.json,0,json,stock[0].rc,0
+u-writer-next6-20261009/summary.json,0,json,stock[0].errno,22
+u-writer-next6-20261009/summary.json,0,json,stock[0].stage,load
+u-writer-next6-20261009/summary.json,0,json,stock[0].load_instructions,847
+u-writer-next6-20261009/summary.json,0,json,stock[0].global_functions,2
+u-writer-next6-20261009/summary.json,0,json,stock[0].global_root_verified,true
+u-writer-next6-20261009/summary.json,0,json,stock[0].admitted,true
+u-writer-next6-20261009/summary.json,0,json,stock[0].stock_verifier_attempted,true
+u-writer-next6-20261009/summary.json,0,json,stock[0].verification,admitted
+u-writer-next6-20261009/summary.json,0,json,stock[0].verifier_class,null
+u-writer-next6-20261009/summary.json,0,json,stock[0].verifier_message,
+u-writer-next6-20261009/summary.json,0,json,stock[0].verifier_instruction,null
+u-writer-next6-20261009/summary.json,0,json,stock[0].load_verification,admitted
+u-writer-next6-20261009/summary.json,0,json,stock[0].load_verifier_message,
+u-writer-next6-20261009/summary.json,0,json,stock[0].load_verifier_instruction,null
+u-writer-next6-20261009/summary.json,0,json,stock[0].load_verifier_class,null
+u-writer-next6-20261009/summary.json,0,json,stock[0].subprogram_verdicts.length,1
+u-writer-next6-20261009/summary.json,0,json,stock[0].subprogram_verdicts[0].function,lruvec_init
+u-writer-next6-20261009/summary.json,0,json,stock[0].subprogram_verdicts[0].raw_function,__wk_btf_6c72757665635f696e6974
+u-writer-next6-20261009/summary.json,0,json,stock[0].subprogram_verdicts[0].subprogram,1
+u-writer-next6-20261009/summary.json,0,json,stock[0].subprogram_verdicts[0].verdict,admitted
+u-writer-next6-20261009/summary.json,0,json,stock[0].failed_subprogram,null
+u-writer-next6-20261009/summary.json,0,json,stock[0].own_body_verdict,admitted
+u-writer-next6-20261009/summary.json,0,json,stock[1].id,60002
+u-writer-next6-20261009/summary.json,0,json,stock[1].function,lruvec_init
+u-writer-next6-20261009/summary.json,0,json,stock[1].compiled,true
+u-writer-next6-20261009/summary.json,0,json,stock[1].rc,-22
+u-writer-next6-20261009/summary.json,0,json,stock[1].errno,22
+u-writer-next6-20261009/summary.json,0,json,stock[1].stage,load
+u-writer-next6-20261009/summary.json,0,json,stock[1].load_instructions,171
+u-writer-next6-20261009/summary.json,0,json,stock[1].global_functions,0
+u-writer-next6-20261009/summary.json,0,json,stock[1].global_root_verified,false
+u-writer-next6-20261009/summary.json,0,json,stock[1].admitted,false
+u-writer-next6-20261009/summary.json,0,json,stock[1].stock_verifier_attempted,true
+u-writer-next6-20261009/summary.json,0,json,stock[1].verification,not_checked
+u-writer-next6-20261009/summary.json,0,json,stock[1].verifier_message,"invalid access to map value, value_size=135 off=0 size=136"
+u-writer-next6-20261009/summary.json,0,json,stock[1].verifier_instruction,null
+u-writer-next6-20261009/summary.json,0,json,stock[1].verifier_class,load_entry
+u-writer-next6-20261009/summary.json,0,json,stock[1].load_verification,verifier_failure
+u-writer-next6-20261009/summary.json,0,json,stock[1].load_verifier_message,"invalid access to map value, value_size=135 off=0 size=136"
+u-writer-next6-20261009/summary.json,0,json,stock[1].load_verifier_instruction,3
+u-writer-next6-20261009/summary.json,0,json,stock[1].load_verifier_class,memory_bounds
+u-writer-next6-20261009/summary.json,0,json,stock[1].subprogram_verdicts.length,0
+u-writer-next6-20261009/summary.json,0,json,stock[1].failed_subprogram,null
+u-writer-next6-20261009/summary.json,0,json,stock[1].own_body_verdict,not_checked
+u-writer-next6-20261009/summary.json,0,json,observations,19
+u-writer-next6-20261009/summary.json,0,json,windows,4
+u-writer-next6-20261009/summary.json,0,json,native_body_diff,llvm-diff returned zero with empty output
+u-writer-next6-20261009/summary.json,0,json,compiler,LLVM 18.1.3
+u-writer-next6-20261009/summary.json,0,json,before_source_commit,4c4d4012
+u-writer-next6-20261009/summary.json,0,json,final_source_commit,489bb35e
+u-writer-next6-20261009/summary.json,0,json,full_WK,pending next compiler snapshot; active wk-20261009T091650Z predates this rule
+u-writer-next6-20261009/summary.json,0,json,excluded_unavailable.length,2
+u-writer-next6-20261009/summary.json,0,json,excluded_unavailable[0],bpf_live_stack_query_init
+u-writer-next6-20261009/summary.json,0,json,excluded_unavailable[1],states_equal
+u-writer-next6-20261009/summary.json,0,json,sha256.types-plugin.so,42f5492f3ca24e32d2b83fa50035e8f5c4019057bc71eec23f36a5921c3028f7
+u-writer-next6-20261009/summary.json,0,json,sha256.types-after.so,a1cdad0263a96e6c66f04f3046981dc17e61b4b240317e9079e879f2ef6105da
+u-writer-next6-20261009/summary.json,0,json,sha256.types-final.so,0c63ec8870b49e4232d49e3723b94e9954618d17eb5016db97846d0feef76773
+u-writer-next6-20261009/summary.json,0,json,sha256.loop-counts-after.so,ed8f60fd8ccf7e30630e29d641596d61d13c6f13ebc8c0b265ca97acc499ea1e
+u-writer-next6-20261009/summary.json,0,json,sha256.arg-packets.so,cae5ff0551cc22b603ae520272240f58442d3953389fbcd2c276407306527bc7
+u-writer-next6-20261009/summary.json,0,json,sha256.differential/program.o,897b9e3e11f2fe26f24934e8432a25ab84f6cfc7c04ec6aec825474d8183310c
+u-writer-next6-20261009/summary.json,0,json,sha256.writer-driver,140a8eef893a75e710bb133af6f20cd6a262d63facdfd7de39610c755a4ba194

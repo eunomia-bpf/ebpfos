@@ -1,0 +1,228 @@
+member,line_in_preview,record,key,value
+u-writer-next10-20261009/archive.json,0,json,path,results/u-writer-next10-20261009.tar.gz
+u-writer-next10-20261009/archive.json,0,json,bytes,96850590
+u-writer-next10-20261009/archive.json,0,json,sha256,2359ffb75cc5f0ec8623cb3fed3740e0122ef6e114973bb5c11fe883cab81711
+u-writer-next10-20261009/archive.json,0,json,files,5099
+u-writer-next10-20261009/archive.json,0,json,raw_bytes,192824637
+u-writer-next10-20261009/summary.json,0,json,before.compiled,152
+u-writer-next10-20261009/summary.json,0,json,before.admitted,15
+u-writer-next10-20261009/summary.json,0,json,after.compiled,152
+u-writer-next10-20261009/summary.json,0,json,after.admitted,16
+u-writer-next10-20261009/summary.json,0,json,complete_load_records,304
+u-writer-next10-20261009/summary.json,0,json,gained.length,1
+u-writer-next10-20261009/summary.json,0,json,gained[0],gov_attr_set_init
+u-writer-next10-20261009/summary.json,0,json,lost.length,0
+u-writer-next10-20261009/summary.json,0,json,rule,closed cross-record constructor address graphs
+u-writer-next10-20261009/summary.json,0,json,full_wk_delta_pending,true
+u-writer-next10-20261009/summary.json,0,json,latest_full_wk.admitted,2600
+u-writer-next10-20261009/summary.json,0,json,latest_full_wk.closure_complete,2415
+u-writer-next10-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-writer-next10-20261009/summary.json,0,json,differential.entry,gov_attr_set_init
+u-writer-next10-20261009/summary.json,0,json,differential.paired_cases,4096
+u-writer-next10-20261009/summary.json,0,json,differential.differences,0
+u-writer-next10-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-writer-next10-20261009/summary.json,0,json,differential.observation_start,null
+u-writer-next10-20261009/summary.json,0,json,differential.observation_selector,true
+u-writer-next10-20261009/summary.json,0,json,differential.writer_view,.build/u-writer-next9-20261009/cases/20004/finite-optimize.bc
+u-writer-next10-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-writer-next10-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_676f765f617474725f7365745f696e6974
+u-writer-next10-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-writer-next10-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-writer-next10-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-writer-next10-20261009/summary.json,0,json,differential.first_argument_range[0],1
+u-writer-next10-20261009/summary.json,0,json,differential.first_argument_range[1],64
+u-writer-next10-20261009/summary.json,0,json,differential.vcpus,4
+u-writer-next10-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-next10-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-writer-next10-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/.build/u-writer-next9-20261009/cases/20004/finite-optimize.bc.gz
+u-writer-next10-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-writer-next10-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next10-20261009/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next10-20261009/summary.json,0,json,differential.native_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next10-20261009/summary.json,0,json,differential.native_image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next10-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-writer-next10-20261009/summary.json,0,json,differential.plugin_sha256,8c9baca304aac84a24cd2f434e36e755dbf03053c1b17d57fc5fe532e3b1fe42
+u-writer-next10-20261009/summary.json,0,json,output_boundary.exact_object_sha256,ab97bd41361861d4581e6655757f647dc08b5d220d7b7699f1484068aee55400
+u-writer-next10-20261009/summary.json,0,json,output_boundary.output_bytes,112
+u-writer-next10-20261009/summary.json,0,json,output_boundary.rejected_output_bytes,111
+u-writer-next10-20261009/summary.json,0,json,output_boundary.native_body_diff,0
+u-writer-next10-20261009/summary.json,0,json,link_boundary.exact_object_sha256,ab97bd41361861d4581e6655757f647dc08b5d220d7b7699f1484068aee55400
+u-writer-next10-20261009/summary.json,0,json,link_boundary.output_bytes,16
+u-writer-next10-20261009/summary.json,0,json,link_boundary.rejected_output_bytes,15
+u-writer-next10-20261009/summary.json,0,json,link_boundary.native_body_diff,0
+u-writer-next10-20261009/summary.json,0,json,host.contracts,3
+u-writer-next10-20261009/summary.json,0,json,host.excluded,16
+u-writer-next10-20261009/summary.json,0,json,host.stock_admission_claim,false
+u-writer-next10-20261009/summary.json,0,json,host.kvm_execution_claim,false
+u-writer-next10-20261009/summary.json,0,json,host_driver.accepted,9
+u-writer-next10-20261009/summary.json,0,json,host_driver.excluded,7
+u-writer-next10-20261009/summary.json,0,json,host_driver.original_bodies_unchanged,true
+u-writer-next10-20261009/summary.json,0,json,host_driver.null_input_domain_host_checks,4
+u-writer-next10-20261009/summary.json,0,json,host_driver.boolean_input_domain_host_checks,6
+u-writer-next10-20261009/summary.json,0,json,host_driver.rotated_memory_input_checks,12
+u-writer-next10-20261009/summary.json,0,json,host_driver.selected_windows,3
+u-writer-next10-20261009/summary.json,0,json,host_driver.selected_fields,11
+u-writer-next10-20261009/summary.json,0,json,host_driver.view_extent_rejections,1
+u-writer-next10-20261009/summary.json,0,json,host_driver.private_scalar_configuration_checks,1
+u-writer-next10-20261009/summary.json,0,json,host_driver.private_configuration_exclusions,3
+u-writer-next10-20261009/summary.json,0,json,host_driver.atomic_slot_host_checks,128
+u-writer-next10-20261009/summary.json,0,json,host_driver.kvm_execution_claim,false
+u-writer-next10-20261009/summary.json,0,json,host_driver.fixed_address_identity_host_checks,3
+u-writer-next10-20261009/summary.json,0,json,executable_diff.executable_units_identical,152
+u-writer-next10-20261009/summary.json,0,json,executable_diff.executable_units_changed.length,0
+u-writer-next10-20261009/summary.json,0,json,plugins.types-before.so,cfb991bb2d1b16b9a2ac83ad68fb9496e559d903f6843819d5144ffe3fbe3e52
+u-writer-next10-20261009/summary.json,0,json,plugins.types-after.so,9763543cb0c0dd3243d36ddc4bbf0192ce9e3b62d56ca41b43f2856a7eeafe10
+u-writer-next10-20261009/summary.json,0,json,plugins.arg-packets-before.so,78a5cb116f7826ca8051fd33aff0036bf41e6c7c78e0c7be1fe8c25b98ac1c14
+u-writer-next10-20261009/summary.json,0,json,plugins.arg-packets-after.so,78a5cb116f7826ca8051fd33aff0036bf41e6c7c78e0c7be1fe8c25b98ac1c14
+u-writer-next10-20261009/summary.json,0,json,source_snapshots,archived buildfiles/snapshot-before and snapshot-after; U-only product delta
+u-writer-next10-20261009/summary.json,0,json,canonical_record.cohort,20261006-2d3e88d9f
+u-writer-next10-20261009/summary.json,0,json,canonical_record.functions,canonical-executed.tsv
+u-writer-next10-20261009/summary.json,0,json,canonical_record.count,1012
+u-writer-next10-20261009/summary.json,0,json,canonical_record.trace_events,107384
+u-writer-next10-20261009/summary.json,0,json,canonical_record.trace,/workspaces/canonical/20261006-2d3e88d9f/trace.txt
+u-writer-next10-20261009/summary.json,0,json,canonical_record.kernel_gitlink,2d3e88d9fb7725029ffa85e56a6374b204d77a57
+u-writer-next10-20261009/summary.json,0,json,canonical_record.clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+u-writer-next10-20261009/summary.json,0,json,canonical_record.image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-writer-next10-20261009/summary.json,0,json,canonical_record.image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-writer-next10-20261009/summary.json,0,json,canonical_record.ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-next10-20261009/summary.json,0,json,canonical_record.ir_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-writer-next10-20261009/summary.json,0,json,canonical_record.vmlinux,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+u-writer-next10-20261009/summary.json,0,json,canonical_record.vmlinux_sha256,c422a0f6e274487378442e809df3cb4e5798f1f3aa2ceddaa4edd4840e9b6b9b
+u-writer-next10-20261009/summary.json,0,json,canonical_record.system_map,/workspaces/canonical/20261006-2d3e88d9f/System.map
+u-writer-next10-20261009/summary.json,0,json,canonical_record.system_map_sha256,72c22af30a79bde3fdbe5adcba2e140ce53da1773ca22e341faeba104db98670
+u-writer-next10-20261009/summary.json,0,json,canonical_record.linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+u-writer-next10-20261009/summary.json,0,json,canonical_record.linker_map_sha256,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+u-writer-next10-20261009/summary.json,0,json,canonical_record.btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+u-writer-next10-20261009/summary.json,0,json,canonical_record.btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-writer-next10-20261009/summary.json,0,json,canonical_record.config,/workspaces/canonical/20261006-2d3e88d9f/kernel.config
+u-writer-next10-20261009/summary.json,0,json,canonical_record.config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+u-writer-next10-20261009/summary.json,0,json,canonical_record.feature_bits,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+u-writer-next10-20261009/summary.json,0,json,canonical_record.feature_bits_sha256,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+u-writer-next10-20261009/summary.json,0,json,canonical_record.native_addresses,/workspaces/canonical/20261006-2d3e88d9f/native-symbols.tsv
+u-writer-next10-20261009/summary.json,0,json,canonical_record.native_addresses_sha256,eca3fccc9e8a6a8235cc174da7bcd363f6511cd1d067aa139390f30872c78d9c
+u-writer-next10-20261009/summary.json,0,json,canonical_record.koperation_ids,/workspaces/canonical/20261006-2d3e88d9f/koperation-ids.tsv
+u-writer-next10-20261009/summary.json,0,json,canonical_record.koperation_ids_sha256,8a6b7e33c71a6e873b32205fcb750ba97d868000a84f0a74d4f053892aa1422f
+u-writer-next10-20261009/summary.json,0,json,canonical_record.libbpf_static,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+u-writer-next10-20261009/summary.json,0,json,canonical_record.libbpf_static_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+u-writer-next10-20261009/summary.json,0,json,canonical_record.compiler_rule_table,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+u-writer-next10-20261009/summary.json,0,json,canonical_record.compiler_rule_table_sha256,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+u-writer-next10-20261009/summary.json,0,json,canonical_record.libbpf_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.driver_sha256,58d6eb8a5da071d3a8895aee213335f61486e8c282d15e9fb2d9001ef78fa673
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.original_diagnostic_ir_sha256,29c52bf8d7adb182e18c85b59b5cfe4172a0b215fd6b987e2071ebdd333e748d
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.final_diagnostic_ir_sha256,c38e4fe338da94079702eb63d4711703fb0e026bc0b3a43d51ba9c5cbec6271e
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.llvm_diff_returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.executed_object_sha256,ab97bd41361861d4581e6655757f647dc08b5d220d7b7699f1484068aee55400
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands.length,7
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv.length,11
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[0],.build/u-writer-next9-20261009/writer-driver
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[1],--memory-input
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[2],--observation-selector
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[3],--view-input
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[4],.build/u-writer-next9-20261009/cases/20004/finite-optimize.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[5],--input
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[6],.build/u-writer-next9-20261009/differential/bpf-source.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[7],--entry
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[8],gov_attr_set_init
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[9],--out
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].argv[10],.build/u-writer-next9-20261009/differential/final-driver.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[0].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[1].argv.length,3
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[1].argv[0],llvm-diff-18
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[1].argv[1],.build/u-writer-next9-20261009/differential/bpf.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[1].argv[2],.build/u-writer-next9-20261009/differential/final-driver.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[1].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv.length,6
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv[0],opt-18
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-writer-next9-20261009/types-after.so
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv[2],"-passes=ebpfos-btf-types,verify"
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv[3],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-driver.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv[4],-o
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].argv[5],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-types.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[2].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv.length,7
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[0],opt-18
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[1],-mtriple=bpf
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/u-writer-next9-20261009/frozen/abi.so
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[3],"-passes=ebpfos-abi-debug,verify"
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[4],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-types.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[5],-o
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].argv[6],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-abi.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[3].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv.length,6
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv[0],opt-18
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/u-writer-next9-20261009/arg-packets-after.so
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv[2],"-passes=ebpfos-scalar-arg-packets,verify"
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv[3],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-abi.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv[4],-o
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].argv[5],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-packets.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[4].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv.length,7
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[0],opt-18
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[1],-mtriple=bpf
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[2],-load-pass-plugin=/workspaces/repository/.build/u-writer-next9-20261009/frozen/subprograms.so
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[3],"-passes=ebpfos-component-subprograms,verify"
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[4],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-packets.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[5],-o
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].argv[6],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-fixed.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[5].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv.length,7
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[0],llc-18
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[1],-mtriple=bpf
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[2],-mcpu=v3
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[3],-filetype=obj
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[4],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-fixed.bc
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[5],-o
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].argv[6],/workspaces/repository/.build/u-writer-next9-20261009/differential/final-program.o
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.commands[6].returncode,0
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.final_object_sha256,ab97bd41361861d4581e6655757f647dc08b5d220d7b7699f1484068aee55400
+u-writer-next10-20261009/summary.json,0,json,final_driver_reproduction.objects_identical,true

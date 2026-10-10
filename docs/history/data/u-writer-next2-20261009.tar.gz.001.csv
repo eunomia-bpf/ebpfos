@@ -1,0 +1,156 @@
+member,line_in_preview,record,key,value
+u-writer-next2-20261009/archive.json,0,json,archive,results/u-writer-next2-20261009.tar.gz
+u-writer-next2-20261009/archive.json,0,json,sha256,c50292d4de4c3c9cf22b202ef1e32abfeed8e2536318bb128a6b1c8ff2967517
+u-writer-next2-20261009/archive.json,0,json,files,5444
+u-writer-next2-20261009/archive.json,0,json,raw_bytes,241631588
+u-writer-next2-20261009/archive.json,0,json,archive_bytes,122522892
+u-writer-next2-20261009/archive.json,0,json,canonical_files_copied,false
+u-writer-next2-20261009/summary.json,0,json,rule,Bounded sequences of complete unowned pointer-representation slots
+u-writer-next2-20261009/summary.json,0,json,cluster_functions,168
+u-writer-next2-20261009/summary.json,0,json,compiled.length,2
+u-writer-next2-20261009/summary.json,0,json,compiled[0],165
+u-writer-next2-20261009/summary.json,0,json,compiled[1],165
+u-writer-next2-20261009/summary.json,0,json,admitted.length,2
+u-writer-next2-20261009/summary.json,0,json,admitted[0],18
+u-writer-next2-20261009/summary.json,0,json,admitted[1],20
+u-writer-next2-20261009/summary.json,0,json,gained.length,2
+u-writer-next2-20261009/summary.json,0,json,gained[0],rcu_segcblist_advance
+u-writer-next2-20261009/summary.json,0,json,gained[1],rcu_segcblist_accelerate
+u-writer-next2-20261009/summary.json,0,json,lost.length,0
+u-writer-next2-20261009/summary.json,0,json,complete_stock_load_records,330
+u-writer-next2-20261009/summary.json,0,json,host_controls.output_contracts,8
+u-writer-next2-20261009/summary.json,0,json,host_controls.excluded_output_views,23
+u-writer-next2-20261009/summary.json,0,json,host_controls.excluded_atomic_copies,2
+u-writer-next2-20261009/summary.json,0,json,host_controls.volatile_operations_retained,true
+u-writer-next2-20261009/summary.json,0,json,host_controls.idempotent,true
+u-writer-next2-20261009/summary.json,0,json,host_controls.llvm_nonnull_added,false
+u-writer-next2-20261009/summary.json,0,json,host_controls.stock_admission_claim,false
+u-writer-next2-20261009/summary.json,0,json,host_controls.kvm_execution_claim,false
+u-writer-next2-20261009/summary.json,0,json,final_plugin.units,168
+u-writer-next2-20261009/summary.json,0,json,final_plugin.identical,true
+u-writer-next2-20261009/summary.json,0,json,final_plugin.only_two_product_headers_changed,true
+u-writer-next2-20261009/summary.json,0,json,differential.entry,rcu_segcblist_accelerate
+u-writer-next2-20261009/summary.json,0,json,differential.paired_cases,4096
+u-writer-next2-20261009/summary.json,0,json,differential.differences,0
+u-writer-next2-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-writer-next2-20261009/summary.json,0,json,differential.observation_start,null
+u-writer-next2-20261009/summary.json,0,json,differential.observation_selector,true
+u-writer-next2-20261009/summary.json,0,json,differential.writer_view,.build/u-writer-next2-20261009/cases/5950/optimize.bc
+u-writer-next2-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-writer-next2-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_7263755f73656763626c6973745f616363656c6572617465
+u-writer-next2-20261009/summary.json,0,json,differential.distinct_results.length,2
+u-writer-next2-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-writer-next2-20261009/summary.json,0,json,differential.distinct_results[1],0000000000000001
+u-writer-next2-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-writer-next2-20261009/summary.json,0,json,differential.first_argument_range[0],1
+u-writer-next2-20261009/summary.json,0,json,differential.first_argument_range[1],64
+u-writer-next2-20261009/summary.json,0,json,differential.vcpus,4
+u-writer-next2-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-next2-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-writer-next2-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/.build/u-writer-next2-20261009/cases/5950/optimize.bc.gz
+u-writer-next2-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-writer-next2-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-next2-20261009/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-next2-20261009/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-writer-next2-20261009/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-writer-next2-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-writer-next2-20261009/summary.json,0,json,differential.plugin_sha256,8c9baca304aac84a24cd2f434e36e755dbf03053c1b17d57fc5fe532e3b1fe42
+u-writer-next2-20261009/summary.json,0,json,coverage.paired_cases,4096
+u-writer-next2-20261009/summary.json,0,json,coverage.differences,0
+u-writer-next2-20261009/summary.json,0,json,coverage.original_views,10
+u-writer-next2-20261009/summary.json,0,json,coverage.observation_values,14
+u-writer-next2-20261009/summary.json,0,json,coverage.windows,3
+u-writer-next2-20261009/summary.json,0,json,coverage.write_cases,4010
+u-writer-next2-20261009/summary.json,0,json,coverage.write_cases_by_window.1,1386
+u-writer-next2-20261009/summary.json,0,json,coverage.write_cases_by_window.2,1311
+u-writer-next2-20261009/summary.json,0,json,coverage.write_cases_by_window.0,1313
+u-writer-next2-20261009/summary.json,0,json,coverage.early_exit_cases_by_window.1,22
+u-writer-next2-20261009/summary.json,0,json,coverage.early_exit_cases_by_window.2,33
+u-writer-next2-20261009/summary.json,0,json,coverage.early_exit_cases_by_window.0,31
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.6,1354
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.8,1386
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.9,1386
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.10,1311
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.13,1311
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.0,893
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.1,1313
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.2,1109
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.4,1313
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.11,523
+u-writer-next2-20261009/summary.json,0,json,coverage.nonzero_output_values_in_write_cases.3,512
+u-writer-next2-20261009/summary.json,0,json,coverage.original_native_body_llvm_diff,0
+u-writer-next2-20261009/summary.json,0,json,stock_object.execution_object_sha256,fa276acbe745e8af02993a9d863d12021b3cb6e8be0c3df3963175e9cb18bb64
+u-writer-next2-20261009/summary.json,0,json,stock_object.execution_object_identical,true
+u-writer-next2-20261009/summary.json,0,json,stock_object.canonical_stock_admitted,true
+u-writer-next2-20261009/summary.json,0,json,stock_object.short_argument,0
+u-writer-next2-20261009/summary.json,0,json,stock_object.short_bytes,119
+u-writer-next2-20261009/summary.json,0,json,stock_object.required_bytes,120
+u-writer-next2-20261009/summary.json,0,json,stock_object.short_admitted,false
+u-writer-next2-20261009/summary.json,0,json,stock_object.vcpus,4
+u-writer-next2-20261009/summary.json,0,json,full_wk_acceptance,pending next full WK run
+u-writer-next2-20261009/summary.json,0,json,latest_completed_wk.run,wk-20261009T035116Z
+u-writer-next2-20261009/summary.json,0,json,latest_completed_wk.compiled,13423
+u-writer-next2-20261009/summary.json,0,json,latest_completed_wk.admitted,2576
+u-writer-next2-20261009/summary.json,0,json,latest_completed_wk.closure_complete,2392
+u-writer-next2-20261009/summary.json,0,json,latest_completed_wk.total,20965
+u-writer-next2-20261009/summary.json,0,json,kernel_gitlink,b2d4ace48f2330cd551d4a8b68bbeb1b8bcb9f7d
+u-writer-next2-20261009/summary.json,0,json,earlier_diagnostic_failures.length,2
+u-writer-next2-20261009/summary.json,0,json,earlier_diagnostic_failures[0],unaligned private leaf initializer: stock rejection
+u-writer-next2-20261009/summary.json,0,json,earlier_diagnostic_failures[1],aligned object admitted; diagnostic expected source name instead of encoded BTF name
+u-writer-next2-20261009/summary.json,0,json,product_and_test_source_sha256.tools/componentizer/idioms/pointer_representation_stores.h,e9e36e07590bb7112454baa5d98719afdb493e7a60d908ab277a6b8dda878f64
+u-writer-next2-20261009/summary.json,0,json,product_and_test_source_sha256.tools/componentizer/idioms/writable_record_arguments.h,31a4be6ef672500a100461559786ddd9b62c6042949f3f50fd8a06a6a63d1ea3
+u-writer-next2-20261009/summary.json,0,json,product_and_test_source_sha256.tools/componentizer/idioms/test_pointer_representation_stores.py,b433700f82c8bbeed41fe34949c9e41e68b45d35a8aba246595018cbe9f8280c
+u-writer-next2-20261009/summary.json,0,json,product_and_test_source_sha256.tools/componentizer/whole_kernel/scalar_writer_test_driver.cpp,db948ab7e08b63dd7aa68d47f476673330e0cb557ec514510e258929043e5f1f
+u-writer-next2-20261009/summary.json,0,json,plugins_sha256.types-before.so,0866d3dc1385bf26112845c80ba1f5a079638c3652f69798a6cd9a8c087731f4
+u-writer-next2-20261009/summary.json,0,json,plugins_sha256.types-after.so,5a129659c7f7980bd3f1fe492593fe3f6132cacd484bf977ae85165ec7fc7e3d
+u-writer-next2-20261009/summary.json,0,json,plugins_sha256.types-final.so,0f9eb78acb8361d05ea19b439b1917606915b0a9dc3305ead251f16f5a5b4f6f

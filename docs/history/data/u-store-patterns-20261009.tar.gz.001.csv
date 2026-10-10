@@ -1,0 +1,114 @@
+member,line_in_preview,record,key,value
+u-store-patterns-20261009/summary.json,0,json,rule,closed mixed saved-address choices; retain optional siblings
+u-store-patterns-20261009/summary.json,0,json,function,rcu_cblist_flush_enqueue
+u-store-patterns-20261009/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-store-patterns-20261009/summary.json,0,json,before_admitted,false
+u-store-patterns-20261009/summary.json,0,json,after_admitted,true
+u-store-patterns-20261009/summary.json,0,json,complete_load,true
+u-store-patterns-20261009/summary.json,0,json,vcpus,4
+u-store-patterns-20261009/summary.json,0,json,instruction_slots,21
+u-store-patterns-20261009/summary.json,0,json,body_identity.sections..text.instruction_slots,21
+u-store-patterns-20261009/summary.json,0,json,body_identity.sections..text.unchanged_before_after,true
+u-store-patterns-20261009/summary.json,0,json,body_identity.sections..text.unchanged_after_final,true
+u-store-patterns-20261009/summary.json,0,json,body_identity.final_btf_identical,true
+u-store-patterns-20261009/summary.json,0,json,host.contracts,7
+u-store-patterns-20261009/summary.json,0,json,host.nullable_graphs,2
+u-store-patterns-20261009/summary.json,0,json,host.exclusions,24
+u-store-patterns-20261009/summary.json,0,json,host.writer_regressions.length,3
+u-store-patterns-20261009/summary.json,0,json,host.writer_regressions[0],26
+u-store-patterns-20261009/summary.json,0,json,host.writer_regressions[1],27
+u-store-patterns-20261009/summary.json,0,json,host.writer_regressions[2],21
+u-store-patterns-20261009/summary.json,0,json,differential.entry,rcu_cblist_flush_enqueue
+u-store-patterns-20261009/summary.json,0,json,differential.paired_cases,4096
+u-store-patterns-20261009/summary.json,0,json,differential.differences,0
+u-store-patterns-20261009/summary.json,0,json,differential.writer_address_input_mask,3
+u-store-patterns-20261009/summary.json,0,json,differential.scalar_input_limit,null
+u-store-patterns-20261009/summary.json,0,json,differential.percpu_scalar_storage,false
+u-store-patterns-20261009/summary.json,0,json,differential.observation_start,null
+u-store-patterns-20261009/summary.json,0,json,differential.observation_selector,true
+u-store-patterns-20261009/summary.json,0,json,differential.writer_view,.build/u-store-patterns-20261009/source/5930.bc
+u-store-patterns-20261009/summary.json,0,json,differential.pinned_guest_cpu,null
+u-store-patterns-20261009/summary.json,0,json,differential.verifier_entry,__wk_btf_7263755f63626c6973745f666c7573685f656e7175657565
+u-store-patterns-20261009/summary.json,0,json,differential.distinct_results.length,1
+u-store-patterns-20261009/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-store-patterns-20261009/summary.json,0,json,differential.first_argument_range.length,2
+u-store-patterns-20261009/summary.json,0,json,differential.first_argument_range[0],0
+u-store-patterns-20261009/summary.json,0,json,differential.first_argument_range[1],63
+u-store-patterns-20261009/summary.json,0,json,differential.vcpus,4
+u-store-patterns-20261009/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-store-patterns-20261009/summary.json,0,json,differential.native_control_bitcode,null
+u-store-patterns-20261009/summary.json,0,json,differential.native_scalar_global_inputs.length,0
+u-store-patterns-20261009/summary.json,0,json,differential.bpf_unit,/workspaces/repository/results/u-store-patterns-20261009/bpf-unit.bc.gz
+u-store-patterns-20261009/summary.json,0,json,differential.bpf_control_bitcode,null
+u-store-patterns-20261009/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-store-patterns-20261009/summary.json,0,json,differential.image_sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-store-patterns-20261009/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-store-patterns-20261009/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-store-patterns-20261009/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-store-patterns-20261009/summary.json,0,json,differential.plugin_sha256,26b16d6604faa71eb83a02bc739c7c1f0d4a415882993de70f8b4009906eef7c
+u-store-patterns-20261009/summary.json,0,json,coverage.paired_cases,4096
+u-store-patterns-20261009/summary.json,0,json,coverage.destination_window.empty_source,1024
+u-store-patterns-20261009/summary.json,0,json,coverage.destination_window.nonempty_source,1024
+u-store-patterns-20261009/summary.json,0,json,coverage.destination_window.tail_domains.0000000000000001,1024
+u-store-patterns-20261009/summary.json,0,json,coverage.destination_window.tail_domains.0000000000000000,1024
+u-store-patterns-20261009/summary.json,0,json,coverage.source_window.tail_domains.0000000000000003,1440
+u-store-patterns-20261009/summary.json,0,json,coverage.source_window.tail_domains.0000000000000002,608
+u-store-patterns-20261009/summary.json,0,json,whole_wk_gain,pending
+u-store-patterns-20261009/summary.json,0,json,earlier_differential,zero differences but source empty-list only; superseded by differential-branches
+u-store-patterns-20261009/coverage.json,0,json,paired_cases,4096
+u-store-patterns-20261009/coverage.json,0,json,destination_window.empty_source,1024
+u-store-patterns-20261009/coverage.json,0,json,destination_window.nonempty_source,1024
+u-store-patterns-20261009/coverage.json,0,json,destination_window.tail_domains.0000000000000001,1024
+u-store-patterns-20261009/coverage.json,0,json,destination_window.tail_domains.0000000000000000,1024
+u-store-patterns-20261009/coverage.json,0,json,source_window.tail_domains.0000000000000003,1440
+u-store-patterns-20261009/coverage.json,0,json,source_window.tail_domains.0000000000000002,608

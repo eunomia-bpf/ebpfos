@@ -1,0 +1,251 @@
+member,line_in_preview,record,key,value
+u-writer-values-20261009/summary.json,0,json,rule,Union alternatives intersect numeric fields and bitfield storage units for closed writer contracts
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained.length,13
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[0].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[0][0],__irq_msi_compose_msg
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[0][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[0][2],12
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[1].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[1][0],amd_fill_cpuid4_info
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[1][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[1][2],24
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[2].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[2][0],arch_perf_update_userpage
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[2][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[2][2],1088
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[3].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[3][0],branch_emulate_op
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[3][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[3][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[4].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[4][0],branch_post_xol_op
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[4][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[4][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[5].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[5][0],default_post_xol_op
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[5][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[5][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[6].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[6][0],emulate_push_stack
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[6][1],0
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[6][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[7].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[7][0],ioapic_set_alloc_attr
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[7][1],0
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[7][2],72
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[8].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[8][0],is_errata93
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[8][1],0
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[8][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[9].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[9][0],nbcon_context_try_acquire_requested
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[9][1],1
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[9][2],4
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[10].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[10][0],perf_aux_output_flag
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[10][1],0
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[10][2],56
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[11].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[11][0],setup_pebs_fixed_sample_data
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[11][1],4
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[11][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[12].length,3
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[12][0],smp_text_poke_int3_handler
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[12][1],0
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_gained[12][2],168
+u-writer-values-20261009/summary.json,0,json,whole_original_profile.interfaces_lost.length,0
+u-writer-values-20261009/summary.json,0,json,representative.function,ioapic_set_alloc_attr
+u-writer-values-20261009/summary.json,0,json,representative.compiled_before,1
+u-writer-values-20261009/summary.json,0,json,representative.compiled_after,1
+u-writer-values-20261009/summary.json,0,json,representative.canonical_stock_admitted_before,0
+u-writer-values-20261009/summary.json,0,json,representative.canonical_stock_admitted_after,1
+u-writer-values-20261009/summary.json,0,json,representative.processed_instructions,333
+u-writer-values-20261009/summary.json,0,json,representative.stock_instruction_limit,1000000
+u-writer-values-20261009/summary.json,0,json,representative.object_sha256,5eb9a38fc18f870a5313417759ff2e3aafee0eb0201381eb867d2d8c200c30e4
+u-writer-values-20261009/summary.json,0,json,representative.executable_comparison.unchanged,true
+u-writer-values-20261009/summary.json,0,json,representative.executable_comparison.sections..text,160
+u-writer-values-20261009/summary.json,0,json,representative.executable_comparison.sections.syscall,2520
+u-writer-values-20261009/summary.json,0,json,representative.canonical_kernel,2d3e88d9f
+u-writer-values-20261009/summary.json,0,json,representative.canonical_test_run_rc,-524
+u-writer-values-20261009/summary.json,0,json,differential.pairs,2048
+u-writer-values-20261009/summary.json,0,json,differential.mismatches,0
+u-writer-values-20261009/summary.json,0,json,differential.destination_bytes_covered,72
+u-writer-values-20261009/summary.json,0,json,differential.observation_windows.length,2
+u-writer-values-20261009/summary.json,0,json,differential.observation_windows[0],0
+u-writer-values-20261009/summary.json,0,json,differential.observation_windows[1],5
+u-writer-values-20261009/summary.json,0,json,differential.bitfield_output_values.length,4
+u-writer-values-20261009/summary.json,0,json,differential.bitfield_output_values[0],4
+u-writer-values-20261009/summary.json,0,json,differential.bitfield_output_values[1],5
+u-writer-values-20261009/summary.json,0,json,differential.bitfield_output_values[2],6
+u-writer-values-20261009/summary.json,0,json,differential.bitfield_output_values[3],7
+u-writer-values-20261009/summary.json,0,json,differential.comparisons.length,2
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].entry,ioapic_set_alloc_attr
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].paired_cases,1024
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].differences,0
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].scalar_input_limit,null
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].observation_start,0
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].pinned_guest_cpu,null
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].verifier_entry,ioapic_set_alloc_attr
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].distinct_results.length,1
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].distinct_results[0],0000000000000000
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].first_argument_range.length,2
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].first_argument_range[0],1
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].first_argument_range[1],64
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].vcpus,4
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].bpf_unit,/workspaces/repository/results/u-writer-values-20261009/ioapic_set_alloc_attr.bc.gz
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].bpf_control_bitcode,null
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[0].plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].entry,ioapic_set_alloc_attr
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].paired_cases,1024
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].differences,0
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].scalar_input_limit,null
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].observation_start,5
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].pinned_guest_cpu,null
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].verifier_entry,ioapic_set_alloc_attr
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].distinct_results.length,1
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].distinct_results[0],0000000000000000
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].first_argument_range.length,2
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].first_argument_range[0],1
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].first_argument_range[1],64
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].vcpus,4
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].bpf_unit,/workspaces/repository/results/u-writer-values-20261009/ioapic_set_alloc_attr.bc.gz
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].bpf_control_bitcode,null
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-writer-values-20261009/summary.json,0,json,differential.comparisons[1].plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-writer-values-20261009/summary.json,0,json,host_controls.writer_contracts,20
+u-writer-values-20261009/summary.json,0,json,host_controls.source_layout_contracts,21
+u-writer-values-20261009/summary.json,0,json,host_controls.exclusions,26
+u-writer-values-20261009/summary.json,0,json,host_controls.source_instructions_and_executable_bytes_unchanged,true
+u-writer-values-20261009/summary.json,0,json,host_controls.source_null_pointer_semantics_unchanged,true
+u-writer-values-20261009/summary.json,0,json,host_controls.idempotent,true
+u-writer-values-20261009/summary.json,0,json,host_controls.definition_order_independent,true
+u-writer-values-20261009/summary.json,0,json,host_controls.one_body_extraction_tested,false
+u-writer-values-20261009/summary.json,0,json,host_controls.stock_admission_claim,false
+u-writer-values-20261009/summary.json,0,json,whole_wk.last_completed_run,wk-20261008T191144Z
+u-writer-values-20261009/summary.json,0,json,whole_wk.compiled,13758
+u-writer-values-20261009/summary.json,0,json,whole_wk.own_body_admitted,2347
+u-writer-values-20261009/summary.json,0,json,whole_wk.closure_complete,2194
+u-writer-values-20261009/summary.json,0,json,whole_wk.active_run,wk-20261008T215402Z
+u-writer-values-20261009/summary.json,0,json,whole_wk.rule_admission_delta,null
+u-writer-values-20261009/summary.json,0,json,whole_wk.accepted_by_full_run,false
+u-writer-values-20261009/summary.json,0,json,limitations.length,3
+u-writer-values-20261009/summary.json,0,json,limitations[0],Every alternative must cover the exact byte interval with mutable scalar storage or a scalar bitfield storage unit
+u-writer-values-20261009/summary.json,0,json,limitations[1],"Pointer, const, owned, opaque and undersized alternatives remain excluded"
+u-writer-values-20261009/summary.json,0,json,limitations[2],"No active-member, ownership, publication, concurrency or boot claim"
+u-writer-values-20261009/summary.json,0,json,diagnostics.length,1
+u-writer-values-20261009/summary.json,0,json,diagnostics[0],An unneeded diagnostic memory plugin build named nonexistent memory_intrinsics_pass.cpp; no such plugin was used
+u-writer-values-20261009/summary.json,0,json,archive.path,results/u-writer-values-20261009.tar.gz
+u-writer-values-20261009/summary.json,0,json,archive.sha256,d48ff2ca653c08ac6d109ac116a223eecdeef3be2b5a7d00f5ed722c36ca29b0
+u-writer-values-20261009/summary.json,0,json,archive.bytes,55201095
+u-writer-values-20261009/summary.json,0,json,archive.files_verified,354

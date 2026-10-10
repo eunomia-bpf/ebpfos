@@ -1,0 +1,25 @@
+member,line_in_preview,record,key,value
+u-opcode-targeted-20261009/summary.json,0,json,measurement,"three affected WK source bodies only; existing frame rule, no per-CPU extension or new compiler rule"
+u-opcode-targeted-20261009/summary.json,0,json,source_run,wk-20261009T181325Z
+u-opcode-targeted-20261009/summary.json,0,json,image_btf,/workspaces/repository/.build/u-endstate-kernel/vmlinux
+u-opcode-targeted-20261009/summary.json,0,json,image_sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-opcode-targeted-20261009/summary.json,0,json,functions.length,3
+u-opcode-targeted-20261009/summary.json,0,json,functions[0].source_id,12674
+u-opcode-targeted-20261009/summary.json,0,json,functions[0].stage,compiled
+u-opcode-targeted-20261009/summary.json,0,json,functions[0].compiled,true
+u-opcode-targeted-20261009/summary.json,0,json,functions[0].message,
+u-opcode-targeted-20261009/summary.json,0,json,functions[0].function,__kmalloc_cache_noprof
+u-opcode-targeted-20261009/summary.json,0,json,functions[1].source_id,12675
+u-opcode-targeted-20261009/summary.json,0,json,functions[1].stage,compiled
+u-opcode-targeted-20261009/summary.json,0,json,functions[1].compiled,true
+u-opcode-targeted-20261009/summary.json,0,json,functions[1].message,
+u-opcode-targeted-20261009/summary.json,0,json,functions[1].function,__kmalloc_cache_node_noprof
+u-opcode-targeted-20261009/summary.json,0,json,functions[2].source_id,6799
+u-opcode-targeted-20261009/summary.json,0,json,functions[2].stage,compiled
+u-opcode-targeted-20261009/summary.json,0,json,functions[2].compiled,true
+u-opcode-targeted-20261009/summary.json,0,json,functions[2].message,
+u-opcode-targeted-20261009/summary.json,0,json,functions[2].function,stop_one_cpu
+u-opcode-targeted-20261009/summary.json,0,json,own_body_admissions,unmeasured; no full run or KVM execution performed
+u-opcode-targeted-20261009/summary.json,0,json,canonical_opcode22_count,104
+u-opcode-targeted-20261009/summary.json,0,json,other_two_cluster_members.execmem_alloc,unsupported call argument ABI
+u-opcode-targeted-20261009/summary.json,0,json,other_two_cluster_members.acpi_run_osc,unsupported call argument ABI

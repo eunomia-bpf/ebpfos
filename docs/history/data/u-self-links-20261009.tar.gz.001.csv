@@ -1,0 +1,41 @@
+member,line_in_preview,record,key,value
+u-self-links-20261009/summary.json,0,json,entry,init_rt_rq
+u-self-links-20261009/summary.json,0,json,wk_id,4576
+u-self-links-20261009/summary.json,0,json,recorded_baseline.run,wk-20261009T181325Z
+u-self-links-20261009/summary.json,0,json,recorded_baseline.archive,results/wk-20261009T181325Z/kvm/22.tar.gz
+u-self-links-20261009/summary.json,0,json,recorded_baseline.member,./4576.verifier
+u-self-links-20261009/summary.json,0,json,recorded_baseline.admitted,false
+u-self-links-20261009/summary.json,0,json,recorded_baseline.first_rejected_store_pc,10
+u-self-links-20261009/summary.json,0,json,current_targeted_stock_load.rc,0
+u-self-links-20261009/summary.json,0,json,current_targeted_stock_load.stage,load
+u-self-links-20261009/summary.json,0,json,current_targeted_stock_load.load_instructions,42
+u-self-links-20261009/summary.json,0,json,current_targeted_stock_load.global_functions,2
+u-self-links-20261009/summary.json,0,json,named_body_admitted,true
+u-self-links-20261009/summary.json,0,json,writable_argument_bytes,1664
+u-self-links-20261009/summary.json,0,json,processed_instructions,3036
+u-self-links-20261009/summary.json,0,json,source_instructions_unchanged_by_type_pass,true
+u-self-links-20261009/summary.json,0,json,native_body_unchanged,true
+u-self-links-20261009/summary.json,0,json,new_compiler_rule,false
+u-self-links-20261009/summary.json,0,json,exclusive_whole_image_gain,null
+u-self-links-20261009/summary.json,0,json,canonical_stock_vcpus,4
+u-self-links-20261009/summary.json,0,json,cpu_base_prerequisite,open; no replacement representation
+u-self-links-20261009/summary.json,0,json,attempts_preserved.length,5
+u-self-links-20261009/summary.json,0,json,attempts_preserved[0],gzip input format rejected before compilation
+u-self-links-20261009/summary.json,0,json,attempts_preserved[1],scalar driver writer options rejected before source preparation
+u-self-links-20261009/summary.json,0,json,attempts_preserved[2],missing binding image BTF rejected before KVM
+u-self-links-20261009/summary.json,0,json,attempts_preserved[3],native 4096 cases completed; BPF rejected stale canonical KOperation id 33060 on execution image
+u-self-links-20261009/summary.json,0,json,attempts_preserved[4],type recovery before loop normalization did not establish writer contract; diagnostic input view rejected
+u-self-links-20261009/summary.json,0,json,canonical_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-self-links-20261009/summary.json,0,json,canonical_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-self-links-20261009/summary.json,0,json,execution_image.path,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-self-links-20261009/summary.json,0,json,execution_image.sha256,07ec62c0109aea7a24606d726de070883b6720525298fb7c62655de8440d748f
+u-self-links-20261009/summary.json,0,json,type_plugin.path,/workspaces/repository/.build/u-self-links-20261009/btf-types.so
+u-self-links-20261009/summary.json,0,json,type_plugin.sha256,e39287529ab909e4efe46e8c7c5eeafd854ba2b483e907caf6f9445d70a0417e
+u-self-links-20261009/summary.json,0,json,differential.native_completed_cases,4096
+u-self-links-20261009/summary.json,0,json,differential.bpf_named_body_admitted_on_L1,true
+u-self-links-20261009/summary.json,0,json,differential.bpf_executed_cases,0
+u-self-links-20261009/summary.json,0,json,differential.comparison_completed,false
+u-self-links-20261009/summary.json,0,json,differential.last_stop,"MISSING_GLOBAL_ROOT init_rt_rq: runner requested the source name, but BTF emitted __wk_btf_696e69745f72745f7271"
+u-self-links-20261009/summary.json,0,json,differential.observation_fields,208
+u-self-links-20261009/summary.json,0,json,differential.observation_windows,42
+u-self-links-20261009/summary.json,0,json,new_narrow_contracts,frozen by operator instruction 2026-10-10
