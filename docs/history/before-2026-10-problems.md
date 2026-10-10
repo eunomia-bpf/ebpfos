@@ -113,6 +113,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-10:** [Run workflow displaced the implementation description](../lessons/implementation-description-replaced-by-run-workflow.md) — Historical descriptions repaired; compiled implementation completeness remains open.
 - **07-10:** [Bibliography metadata disagreed with the primary sources](../lessons/bibliography-metadata-versus-primary-source.md) — Historical active citations corrected; no new external verification claimed.
 - **07-11:** [Estimated capacity was presented as a system limit](../lessons/capacity-extrapolation-versus-observed-limit.md) — Estimated limits withdrawn as evidence; actual historical capacity/scaling conclusions remain **open**.
+- **07-11:** [A complexity concern became an untested verifier impossibility claim](../lessons/unexecuted-verifier-impossibility-claim.md) — Blanket historical verifier judgment remains **open** and unverified; no new restriction adopted.
 - **07-12:** [The described action set exceeded the implemented ABI](../lessons/design-action-set-outran-implemented-abi.md) — Historical claims corrected; hook retired. Full source behavior remains open.
 - **07-12:** [A generic safety comparison lacked a stated property](../lessons/safety-label-without-property-scope.md) — Historical wording narrowed; complete compiled-kernel safety and behavior remain open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
@@ -123,6 +124,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-14:** [An unavailable comparison was treated as an overhead result](../lessons/missing-comparison-as-performance-evidence.md) — Historical interpretation corrected; matched end-state performance remains open.
 - **07-16:** [The pathname worker was mistaken for the submitting task](../lessons/async-worker-versus-submitting-task.md) — Retired proposal; general external async/request binding remains **open**.
 - **07-16:** [Global hook enablement affected cgroups without a policy](../lessons/global-hook-enable-versus-cgroup-scope.md) — Retired hook; historical bystander-cost magnitude remains **open**.
+- **07-18:** [A failed review generator was treated as a weak design direction](../lessons/generation-failure-versus-research-evidence.md) — Weak-direction attribution withdrawn; exact historical generator failure remains **open**.
+- **07-18:** [A review judged an extension interface as a different research goal](../lessons/review-criteria-versus-declared-goal.md) — Assessment criteria corrected; execution debts retained and later architecture superseded.
 - **07-21:** [The completion check required an event the runner never emitted](../lessons/completion-event-name-drift.md) — Producer and completion names aligned; three scoped KVM runs completed.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-26:** [Each experiment copied its privileged lifecycle](../lessons/copied-privileged-experiment-lifecycle.md) — Shared lifecycle repaired in the historical experiments; no unsafe detach established.

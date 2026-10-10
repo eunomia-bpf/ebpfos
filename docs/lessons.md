@@ -182,6 +182,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Verification model
 
+- [A complexity concern became an untested verifier impossibility claim](lessons/unexecuted-verifier-impossibility-claim.md) — Knowing that the stock BPF verifier has limits does not establish that a whole class of OS operations is impossible.
 - [A shared-kernel pathname view was considered a tenant boundary](lessons/shared-kernel-view-versus-tenant-isolation.md) — Giving a task a different pathname view does not isolate its kernel or mediate every way it can obtain an existing object.
 - [Shared thread defaults were mistaken for an impossible mount view](lessons/thread-mount-view-impossibility.md) — A default shared mount namespace does not establish that two threads can never obtain different mount views.
 - [A failed bulk store retains its completed writes](lessons/nofault-store-prefix-effects.md) — EFAULT left completed source writes intact while final snapshots established only the measured fixed-image effects.
@@ -835,6 +836,8 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Process
 
+- [A review judged an extension interface as a different research goal](lessons/review-criteria-versus-declared-goal.md) — A review can reject an OS extension interface for failing to be a unique application or an end-to-end acceleration, even though those are different proposed goals.
+- [A failed review generator was treated as a weak design direction](lessons/generation-failure-versus-research-evidence.md) — Failure to obtain a generated design review is missing evidence about that direction, rather than evidence that the direction is weak.
 - [Bibliography metadata disagreed with the primary sources](lessons/bibliography-metadata-versus-primary-source.md) — A reachable URL or a compiling citation does not establish correct authors, publication identity or support for the cited claim.
 - [Run workflow displaced the implementation description](lessons/implementation-description-replaced-by-run-workflow.md) — A description of builds, checks and result storage can occupy the space where a reader needs to understand the actual compiler or kernel mechanism.
 - [Undefined design shorthand obscured the actual behavior](lessons/undefined-design-shorthand-obscured-behavior.md) — Internal workload labels and compressed design terms can conceal which operation, object or correctness condition a statement means.
