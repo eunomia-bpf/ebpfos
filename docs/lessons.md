@@ -731,6 +731,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 - [Host headers hid the selected kernel API](lessons/host-uapi-header-selection.md) — Select the input kernel’s UAPI headers rather than silently mixing host and libbpf revisions.
 - [Internal data-map lookup accepted the ELF section name](lessons/internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
 - [An interrupted incremental build left unusable kernel products](lessons/interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
+- [A compiler retry succeeded without explaining the parser crash](lessons/compiler-retry-without-crash-diagnosis.md) — A serial object-build retry recovered the target while the original Clang parser failure remained undiagnosed.
 - [The guest PATH selected a wrapper instead of the tested executable](lessons/runtime-path-resolved-wrapper.md) — A command name can resolve to a different implementation inside the guest.
 - [Pretty-printed JSON objects violated the line-record format](lessons/pretty-json-in-jsonl.md) — A parser that accepts a stream of JSON values can hide a writer’s violation of a one-object-per-line contract.
 - [A faster workload overwhelmed its complete-history capture](lessons/unbounded-evidence-capture.md) — A fixed-duration workload with per-operation logging generates evidence at machine speed.
