@@ -1,0 +1,1509 @@
+scope,metric,function,value,unit,raw_source
+ten compiled gains,selected,,10,functions,early-compile-gains/result.json.gz
+ten compiled gains,prepared,,10,functions,early-compile-gains/result.json.gz
+ten compiled gains,own_body_admitted,,0,functions,early-compile-gains/result.json.gz
+ten compiled gains,own_body_rejected,,1,functions,early-compile-gains/result.json.gz
+ten compiled gains,own_body_not_checked,,9,functions,early-compile-gains/result.json.gz
+ten compiled gains,dependency_not_compiled,,8,functions,early-compile-gains/result.json.gz
+selected phase timing,prepare_seconds,,2.621897113509476,seconds,early-compile-gains/result.json.gz
+selected phase timing,verify_seconds,,37.691151327453554,seconds,early-compile-gains/result.json.gz
+saved KVM/object audit,dependency_not_compiled,,8,observations,early-compile-gains/audit.json.gz
+saved KVM/object audit,object_key_matches,,10,observations,early-compile-gains/audit.json.gz
+saved KVM/object audit,own_body_admitted,,0,observations,early-compile-gains/audit.json.gz
+saved KVM/object audit,own_body_not_checked,,9,observations,early-compile-gains/audit.json.gz
+saved KVM/object audit,own_body_rejected,,1,observations,early-compile-gains/audit.json.gz
+saved KVM/object audit,raw_triplets,,10,observations,early-compile-gains/audit.json.gz
+offline cache operation,link/codegen_executed,,8,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,link/codegen_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,link/driver_executed,,8,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,link/driver_reused,,2,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,link/source_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,lower/assembly-requirements_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,lower/assembly_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,lower/codegen_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,lower/idioms_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,lower/optimize_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,lower/types_reused,,1,operations,early-compile-gains/cache-metrics.json.gz
+offline cache operation,stock_load_executed,,10,operations,early-compile-gains/cache-metrics.json.gz
+per-function own body,not_checked,clear_page,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,clear_page,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,call_usermodehelper_setup,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,call_usermodehelper_setup,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,bpf_task_work_schedule_resume,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,bpf_task_work_schedule_resume,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,bpf_task_work_schedule_signal,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,bpf_task_work_schedule_signal,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,rejected,kernel_init_pages,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",kernel_init_pages,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,sha256_blocks_generic,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,verifier_limit: BPF program is too large. Processed # insn,sha256_blocks_generic,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,serial_base_ctrl_add,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,serial_base_ctrl_add,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,serial_base_port_add,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,serial_base_port_add,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,__component_match_add,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,__component_match_add,1,function,early-compile-gains/per-function.jsonl.gz
+per-function own body,not_checked,component_match_add_release,0,boolean,early-compile-gains/per-function.jsonl.gz
+per-function normalized cause,dependency not compiled,component_match_add_release,1,function,early-compile-gains/per-function.jsonl.gz
+normalized cause first,dependency not compiled,,8,functions,early-compile-gains/per-function.jsonl.gz
+normalized cause first,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",,1,functions,early-compile-gains/per-function.jsonl.gz
+normalized cause first,verifier_limit: BPF program is too large. Processed # insn,,1,functions,early-compile-gains/per-function.jsonl.gz
+blocking callee (overlapping sets),not compiled,___d_drop,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,___migrate_enable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,___perf_sw_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,___ratelimit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,___slab_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,___task_rq_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__alloc_frozen_pages_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__alloc_pages_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__bpf_trace_sys_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__bpf_trace_sys_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__change_page_attr_set_clr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__console_rewind_all,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__console_unlock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__const_udelay,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__dentry_kill,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_fault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_balance_dirty_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_bdi_dirty_ratelimit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_cap_capable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_console,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_begin.5427,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_begin.5440,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_begin.5500,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_begin.5522,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_end.5428,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_end.5441,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_end.5501,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_contention_end.5523,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_csd_function_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_csd_function_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_csd_queue_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_ctime_ns_xchg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_ctime_xchg_skip,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_folio_wait_writeback,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_free_vmap_area_noflush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_global_dirty_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_hrtimer_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_hrtimer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_inode_set_ctime_to_ts,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_ipi_send_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_ipi_send_cpu.7212,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_ipi_send_cpumask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_kfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_kmalloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_kmem_cache_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_kmem_cache_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_ma_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mark_victim,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_filemap_add_to_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_filemap_delete_from_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_lru_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_lru_insertion,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_page_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_page_alloc_extfrag,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_page_alloc_zone_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_page_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_page_free_batched,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_shrink_slab_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_shrink_slab_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_direct_reclaim_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_direct_reclaim_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_kswapd_clear_hopeless,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_lru_isolate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_throttled,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_wakeup_kswapd,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mm_vmscan_write_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mmap_lock_acquire_returned,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mmap_lock_released,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_mmap_lock_start_locking,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_notifier_run,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_pelt_cfs_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_pelt_cfs_tp.4967,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_pelt_dl_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_pelt_rt_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_pelt_se_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_percpu_free_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_purge_vmap_area_lazy,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_rcu_stall_warning,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_rcu_utilization,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_read_msr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_reclaim_retry_zone,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_rss_stat,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_cpu_capacity_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_dl_replenish_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_dl_throttle_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_dl_update_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_entry_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_exit_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_kthread_work_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_migrate_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_set_need_resched_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_set_state_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_stat_runtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_update_nr_running_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_util_est_se_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_wake_idle_without_ipi,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_wakeup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_sched_waking,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_signal_generate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_softirq_raise,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_timer_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_timer_init,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_timer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_tlb_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_workqueue_activate_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_workqueue_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_write_msr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_dirty_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_dirty_inode_enqueue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_dirty_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_lazytime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_mark_inode_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_single_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_single_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_wake_background,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_write_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_writeback_write_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__down_common,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__down_trylock_console_sem,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__drain_all_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_apic_call_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_apic_call_send_IPI_mask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_apic_call_send_IPI_self,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_apic_call_wait_icr_idle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_balance_dirty_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_bdi_dirty_ratelimit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_cap_capable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_console,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_contention_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_contention_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_csd_function_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_csd_function_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_csd_queue_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_ctime_ns_xchg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_ctime_xchg_skip,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_folio_wait_writeback,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_free_vmap_area_noflush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_global_dirty_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_hrtimer_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_hrtimer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_inode_set_ctime_to_ts,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_ipi_send_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_ipi_send_cpumask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_kfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_kmalloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_kmem_cache_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_kmem_cache_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_ma_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mark_victim,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_filemap_add_to_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_filemap_delete_from_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_lru_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_lru_insertion,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_page_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_page_alloc_extfrag,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_page_alloc_zone_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_page_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_page_free_batched,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_page_pcpu_drain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_shrink_slab_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_shrink_slab_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_direct_reclaim_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_direct_reclaim_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_kswapd_clear_hopeless,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_lru_isolate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_lru_shrink_active,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_lru_shrink_inactive,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_throttled,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_wakeup_kswapd,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mm_vmscan_write_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mmap_lock_acquire_returned,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mmap_lock_released,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_mmap_lock_start_locking,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_notifier_run,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_pelt_cfs_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_pelt_dl_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_pelt_rt_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_pelt_se_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_percpu_free_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_purge_vmap_area_lazy,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_rcu_stall_warning,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_rcu_utilization,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_read_msr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_reclaim_retry_zone,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_rss_stat,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_cpu_capacity_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_dl_replenish_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_dl_throttle_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_dl_update_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_entry_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_exit_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_kthread_work_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_migrate_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_set_need_resched_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_set_state_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_stat_runtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_update_nr_running_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_util_est_se_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_wake_idle_without_ipi,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_wakeup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_sched_waking,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_signal_generate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_softirq_raise,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_timer_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_timer_init,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_timer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_tlb_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_workqueue_activate_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_workqueue_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_write_msr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_dirty_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_dirty_inode_enqueue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_dirty_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_lazytime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_mark_inode_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_single_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_single_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_wake_background,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_write_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_writeback_write_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_19,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_210,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_211,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_212,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_213,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_22,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_23,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_24,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_25,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_48,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_49,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_null_args_perf_trace_run_bpf_submit_7,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__filemap_get_folio_mpol,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__filemap_remove_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__finish_swait,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__flush_tlb_all,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__flush_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__folio_batch_add_and_move,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__folio_cancel_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__folio_put,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__fput_deferred,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__free_frozen_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__free_slab,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ftrace_trace_stack,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__get_user_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__gup_longterm_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__inode_lru_list_add,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__irq_work_queue_local,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kmalloc_large_node_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kmalloc_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mark_inode_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mmdrop,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mod_node_page_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mod_timer,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mod_zone_page_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mutex_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__mutex_unlock_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__nbcon_atomic_flush_pending,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__nbcon_atomic_flush_pending_con,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__note_gp_changes,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__page_cache_release,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__perf_event_account_interrupt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__perf_event_header__init_id,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__perf_event_overflow,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__perf_event_task_sched_in,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__perf_event_task_sched_out,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__perf_sw_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__pmd_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__pmu_ctx_sched_in,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__pmu_ctx_sched_out,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__pr_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__pte_offset_map,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__pud_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__put_cred,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__queue_delayed_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__rb_reserve_next,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__remove_mapping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__resched_curr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__rmap_walk_file,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__rmqueue_pcplist,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__sched_balance_update_blocked_averages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__schedule,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__schedule_bug,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__send_signal_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__set_cpus_allowed_ptr_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__show_mem,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__show_regs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__show_trace_log_lvl,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__smp_call_single_queue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__sprint_symbol,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__switch_to_asm,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__task_pid_nr_ns,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__tlb_gather_mmu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__trace_event_discard_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__trace_trigger_soft_disabled,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_balance_dirty_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_bdi_dirty_ratelimit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_cap_capable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_console,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_contention_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_contention_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_csd_function_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_csd_function_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_csd_queue_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_ctime_ns_xchg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_ctime_xchg_skip,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_folio_wait_writeback,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_free_vmap_area_noflush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_global_dirty_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_hrtimer_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_hrtimer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_inode_set_ctime_to_ts,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_ipi_send_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_ipi_send_cpumask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_kfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_kmalloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_kmem_cache_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_kmem_cache_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_ma_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mark_victim,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_filemap_add_to_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_filemap_delete_from_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_lru_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_lru_insertion,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_page_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_page_alloc_extfrag,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_page_alloc_zone_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_page_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_page_free_batched,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_page_pcpu_drain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_shrink_slab_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_shrink_slab_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_direct_reclaim_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_direct_reclaim_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_kswapd_clear_hopeless,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_lru_isolate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_lru_shrink_active,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_lru_shrink_inactive,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_throttled,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_wakeup_kswapd,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mm_vmscan_write_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mmap_lock_acquire_returned,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mmap_lock_released,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_mmap_lock_start_locking,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_notifier_run,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_pelt_cfs_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_pelt_dl_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_pelt_rt_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_pelt_se_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_percpu_free_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_purge_vmap_area_lazy,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_rcu_stall_warning,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_rcu_utilization,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_read_msr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_reclaim_retry_zone,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_rss_stat,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_cpu_capacity_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_dl_replenish_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_dl_throttle_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_dl_update_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_entry_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_exit_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_kthread_work_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_migrate_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_set_need_resched_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_set_state_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_stat_runtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_update_nr_running_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_util_est_se_tp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_wake_idle_without_ipi,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_wakeup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_sched_waking,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_signal_generate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_softirq_raise,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_timer_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_timer_init,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_timer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_tlb_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_workqueue_activate_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_workqueue_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_write_msr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_dirty_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_dirty_inode_enqueue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_dirty_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_lazytime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_mark_inode_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_single_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_single_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_wake_background,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_write_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_writeback_write_inode_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__virt_addr_valid,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__vunmap_range_noflush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__wait_rcu_gp,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__wake_up_common,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__wake_up_klogd,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__writeback_single_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__zap_vma_range,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_prb_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_prb_read_valid,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_read_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_read_unlock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_lock_irq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_lock_irqsave,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_trylock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_unlock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_unlock_irq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_unlock_irqrestore,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_task_rq_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_vm_unmap_aliases,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,activate_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,alloc_from_pcs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,alloc_frozen_pages_nolock_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,apic_mem_wait_icr_idle_timeout,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,arch_perf_update_userpage,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,arch_tlbbatch_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,atomic_notifier_call_chain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,attach_entity_load_avg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bad_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,balance_dirty_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,balance_dirty_pages_ratelimited_flags,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_address_lookup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run1,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run10,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run2,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run3,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run4,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run5,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run6,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run7,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run8,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_trace_run9,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,call_rcu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,check_flush_dependency,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,check_vma_flags,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,clear_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,console_flush_all,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,console_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,console_lock_spinning_disable_and_check,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,console_lock_spinning_enable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,console_trylock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,console_unblank,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,copy_from_kernel_nofault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,copy_from_user_nmi,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,copy_mc_enhanced_fast_string,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,cpu_stop_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,cpu_util,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,cpumask_any_and_distribute,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,crash_smp_send_stop,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ct_kernel_enter_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ct_kernel_exit_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ct_nmi_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ct_nmi_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ctx_sched_in,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ctx_sched_out,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,current_time,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,d_lru_add,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,d_lru_del,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,deactivate_locked_super,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,delay_halt_mwaitx,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,delay_halt_tpause,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,delay_tsc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dentry_name,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dentry_unlink_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dequeue_dl_entity,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dequeue_entities,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,destroy_inode,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,detach_entity_load_avg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,detach_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,do_page_mkwrite,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,do_set_cpus_allowed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,do_swap_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,do_writepages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,domain_dirty_limits,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,down_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,down_read_killable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,down_read_trylock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,down_write,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dput,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dput_to_list,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dump_cpu_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dump_header,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dump_stack_lvl,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,dump_stack_print_info,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,enqueue_dl_entity,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_filter_pid_sched_switch_probe_post,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_filter_pid_sched_switch_probe_pre,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_filter_pid_sched_wakeup_probe_post,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_filter_pid_sched_wakeup_probe_pre,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_sched_in,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_sched_out,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_triggers_call,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,event_triggers_post_call,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,evict,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fast_dput,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fault_dirty_shared_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,file_update_time_flags,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filemap_free_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filemap_get_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filemap_get_folios_tag,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filemap_release_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filemap_remove_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filemap_unaccount_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,filter_match_preds,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,find_get_entries,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,find_lock_entries,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,find_lock_task_mm,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_dput,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_fault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_mkwrite_fault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_swait,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_task_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_wait,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,flush_tlb_func,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,flush_tlb_kernel_range,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,flush_tlb_mm_range,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_add_new_anon_rmap,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_batch_move_lru,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_mark_accessed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_mark_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_mkclean,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_wait_bit_common,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folio_wake_bit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,folios_put_refs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fput,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_frozen_page_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_one_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_pcppages_bulk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_to_partial_list,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_to_pcs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_unref_folios,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_vmap_block,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ftrace_dump_one,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ftrace_exports,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ftrace_filter_pid_sched_switch_probe,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ftrace_ops_trampoline,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ftrace_pid_follow_sched_process_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ftrace_pid_follow_sched_process_fork,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_count_parents,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_full_name_string,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_get_next_parent,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_get_nth_parent,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_string,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,generic_exec_single,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_callchain_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_page_from_freelist,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_perf_callchain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_stack_info,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_stack_info_noinstr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_task_cred,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,gfp_pfmemalloc_allowed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,group_sched_out,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,gup_fast_fallback,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,gup_fast_pud_leaf,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,gup_signal_pending,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,gup_vma_lookup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,handle_mm_fault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,handle_pte_marker,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,has_ns_capability_noaudit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,housekeeping_any_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,hrtimer_reprogram,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,hrtimer_start_range_ns,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,hrtimer_try_to_cancel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,in_entry_stack,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_cgwb_move_to_attached,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_io_list_move_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_set_ctime_current,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_set_ctime_to_ts,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_sync_complete,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_update_time,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,inode_wait_for_writeback,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,invoke_rcu_core,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,iput,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,irq_work_queue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,irq_work_queue_on,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,is_bpf_text_address,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,is_uprobe_at_func_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kallsyms_lookup_buildid,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kick_pool,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kick_process,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kmem_cache_alloc_lru_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kmem_cache_alloc_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kmem_cache_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kmsg_dump_desc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,krealloc_node_align_noprof,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kswapd_try_clear_hopeless,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ktime_get,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ktime_get_real_ts64,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ktime_get_real_ts64_mg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ktime_get_with_offset,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,l1d_flush_evaluate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,local_clock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,local_clock_noinstr,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lock_task_sighand,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lru_add,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lru_add_drain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lru_add_drain_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lru_note_cost_refault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lru_note_cost_unlock_irq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,lruvec_unlock_irq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mark_oom_victim,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mlock_drain_local,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mlock_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mlock_folio_batch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mlock_new_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mnt_get_write_access,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mnt_pin_kill,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mnt_put_write_access,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mntput_no_expire,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mntput_no_expire_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mod_delayed_work_on,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mod_node_page_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mod_zone_page_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,move_folios_to_lru,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,move_queued_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mt_find,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mtree_load,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,munlock_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mutex_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mutex_spin_on_owner,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mutex_trylock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,native_sched_clock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,native_write_cr4,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_context_can_proceed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_context_release,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_context_try_acquire,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_context_try_acquire_requested,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_cpu_emergency_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_emit_next_record,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_emit_one,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_get_cpu_emergency_nesting,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_kthreads_wake,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nbcon_legacy_emit_next_record,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,new_slab,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,nmi_cpu_backtrace,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,node_dirty_ok,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,note_gp_changes,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,notifier_call_chain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,oom_badness,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,oom_kill_process,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,osq_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,osq_unlock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,out_of_memory,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,percpu_counter_add_batch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_adjust_period,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_arch_instruction_pointer,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_callchain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_callchain_kernel,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_callchain_user,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_clear_dirty_counters,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_ctx_disable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_ctx_enable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_ctx_sched_task_cb,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_aux_pause,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_mmap_output,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_sync_stat,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_task_output,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_throttle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_update_userpage,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_get_page_size,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_get_regs_user,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_iterate_sb,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_log_throttle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_output_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_output_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_output_put_handle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_pmu_sched_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_prepare_sample,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_swevent_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_swevent_get_recursion_context,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_swevent_set_period,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_tp_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_alarm_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_alloc_vmap_area,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_amd_pstate_cppc_req2,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_amd_pstate_epp_perf,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_amd_pstate_perf,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_balance_dirty_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_bdi_dirty_ratelimit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_bpf_trace_printk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_bpf_xdp_link_attach_failed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_buf_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cap_capable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cdev_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_console,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_contention_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_contention_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpu_frequency_limits,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpu_idle_miss,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpu_latency_qos_request,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpuhp_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpuhp_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_cpuhp_multi_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_csd_function,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_csd_queue_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ctime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ctime_ns_xchg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dev_pm_qos_request,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_devres,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_alloc_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_alloc_sgt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_free_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_free_sgt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_map,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_map_sg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_map_sg_err,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_sync_sg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_sync_single,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_unmap,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_dma_unmap_sg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_emulate_vsyscall,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_error_report_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_exceptions,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_exit_mmap,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_file_check_and_advance_wb_err,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_filemap_set_wb_err,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_fill_mg_cmtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_finish_task_reaping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_free_vmap_area_noflush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_global_dirty_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_guest_halt_poll_ns,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_hrtimer_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_hrtimer_expire_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_hrtimer_rearm,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_hrtimer_setup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_hrtimer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_initcall_finish,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_initcall_level,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_initcall_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ipi_send_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ipi_send_cpumask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_irq_handler_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_irq_handler_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_irq_matrix_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_irq_matrix_global,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_irq_matrix_global_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_itimer_expire,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_itimer_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_kfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_kmalloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_kmem_cache_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_kmem_cache_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ma_op,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ma_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_ma_write,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mark_victim,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mem_connect,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mem_disconnect,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_migration_pte,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_calculate_totalreserve_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_filemap_fault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_filemap_op_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_filemap_op_page_cache_range,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_lru_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_lru_insertion,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_migrate_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_migrate_pages_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_page_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_page_alloc_extfrag,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_page_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_page_free_batched,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_page_pcpu_drain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_setup_per_zone_lowmem_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_setup_per_zone_wmarks,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_shrink_slab_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_shrink_slab_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_direct_reclaim_begin_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_direct_reclaim_end_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_kswapd_clear_hopeless,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_kswapd_reclaim_fail,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_kswapd_sleep,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_kswapd_wake,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_lru_isolate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_lru_shrink_active,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_lru_shrink_inactive,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_node_reclaim_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_reclaim_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_throttled,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_wakeup_kswapd,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mm_vmscan_write_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mmap_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_mmap_lock_acquire_returned,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_msr_trace_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_nmi_handler,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_notifier_info,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_oom_score_adj_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_page_cache_ra_op,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_page_cache_ra_order,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_page_cache_ra_unbounded,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_pci_hp_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_pcie_link_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_pcie_ltssm_state_transition,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_percpu_alloc_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_percpu_alloc_percpu_fail,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_percpu_create_chunk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_percpu_destroy_chunk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_percpu_free_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_pm_qos_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_pstate_sample,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_purge_vmap_area_lazy,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_rcu_stall_warning,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_rcu_utilization,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_reclaim_retry_zone,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_rss_stat,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_run_bpf_submit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_kthread_stop,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_kthread_stop_ret,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_kthread_work_execute_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_kthread_work_execute_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_kthread_work_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_migrate_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_pi_setprio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_prepare_exec,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_process_exec,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_process_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_process_fork,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_process_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_process_wait,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_stat_runtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_wake_idle_without_ipi,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sched_wakeup_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_signal_deliver,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_signal_generate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_skip_task_reaping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_softirq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_start_task_reaping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_suspend_resume,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_swiotlb_bounced,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sys_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_sys_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_task_newtask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_task_prctl_unknown,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_task_rename,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_tasklet,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_thermal_temperature,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_thermal_zone_trip,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_timer_base_idle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_timer_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_timer_expire_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_timer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_tlb_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_alloc_managed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_config,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_free_moved,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_mod,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_setup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vector_teardown,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_vm_unmapped_area,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_wake_reaper,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_wakeup_source,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_wbc_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_workqueue_activate_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_workqueue_execute_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_workqueue_execute_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_workqueue_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_bdi_register,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_dirty_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_folio_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_pages_written,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_queue_io,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_sb_inodes_requeue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_single_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_work_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_writeback_write_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_x86_fpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_x86_irq_vector,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_xdp_bulk_tx,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_xdp_cpumap_enqueue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_xdp_cpumap_kthread,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_xdp_devmap_xmit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_xdp_exception,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_trace_xdp_redirect_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pgd_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pick_next_task_fair,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pin_kill,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,prb_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,prb_reserve_in_last,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,preempt_schedule,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,preempt_schedule_common,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,preempt_schedule_notrace,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,prep_new_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,prepare_to_swait_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,prepare_to_wait,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,prepare_to_wait_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_bad_page_map,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_cfs_rq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_cfs_stats,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_dropped_signal,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_event_fields,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_hex_fmt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_raw_fmt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_rt_stats,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_trace_fmt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,print_trace_line,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,printk_get_console_flush_type,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,printk_get_console_flush_type.5635,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,probe_sched_wakeup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pte_offset_map_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,put_prev_set_next_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,put_ucounts,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,queue_oom_reaper,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,queued_read_lock_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,queued_spin_lock_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,raise_softirq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rb_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rb_get_reader_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rb_irq_work_queue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rb_move_tail,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_exp_sel_wait_wake,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_force_quiescent_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_gp_kthread_wake,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_is_watching,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_momentary_eqs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_note_context_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_preempt_deferred_qs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcu_qs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rcuwait_wake_up,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,reclaim_throttle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,redirty_tail_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,remove_hrtimer,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,restricted_pointer,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_consume,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_discard_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_empty_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_get,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_lock_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_peek,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_unlock_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ring_buffer_write,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rmap_walk_anon,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rwsem_down_read_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rwsem_down_write_slowpath,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rwsem_spin_on_owner,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sched_balance_rq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sched_change_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sched_change_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sched_clock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sched_clock_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sched_show_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,schedule,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,schedule_timeout,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,schedule_timeout_idle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,schedule_timeout_uninterruptible,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,select_fallback_rq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,select_task_rq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,send_signal_locked,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,set_cpus_allowed_force,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,set_task_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,show_opcodes,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,show_regs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,show_stack,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,show_state_filter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,show_trace_log_lvl,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,shrink_dentry_list,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,shrink_folio_list,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,shrink_node,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,shrink_slab,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,shrinker_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,signal_wake_up_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sized_strscpy,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,slab_alloc_node,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,smp_call_function_single,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,smp_call_function_single_async,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,stack_trace_save_user,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,start_poll_synchronize_rcu_common,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,strncpy_from_kernel_nofault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,strncpy_from_user,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,strncpy_from_user_nofault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,switch_hrtimer_base,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,switch_mm_irqs_off,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,symbol_string,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sync_global_pgds,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sync_lazytime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sync_rcu_exp_select_node_cpus,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,synchronize_rcu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,synchronize_rcu_expedited,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sysrq_sched_debug_show,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,task_clear_jobctl_pending,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,task_contending,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,task_non_contending,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,task_will_free_mem,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,task_work_add,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,timestamp_truncate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,tlb_flush_mmu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,tlb_remove_table,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,tlb_table_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,to_shrink_list,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_adjust_address,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_buffer_unlock_commit_regs,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_call_bpf,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_clock_local,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_buffer_commit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_buffer_lock_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_buffer_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_alarm_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_alloc_vmap_area,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_amd_pstate_cppc_req2,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_amd_pstate_epp_perf,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_amd_pstate_perf,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_balance_dirty_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_bdi_dirty_ratelimit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_bpf_trace_printk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_bpf_xdp_link_attach_failed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cap_capable,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cdev_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_console,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_contention_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_contention_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpu_frequency_limits,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpu_idle_miss,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpu_latency_qos_request,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpuhp_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpuhp_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_cpuhp_multi_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_csd_function,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_csd_queue_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ctime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ctime_ns_xchg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dev_pm_qos_request,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_devres,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_alloc_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_alloc_sgt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_free_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_free_sgt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_map,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_map_sg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_map_sg_err,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_sync_sg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_sync_single,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_unmap,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_dma_unmap_sg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_emulate_vsyscall,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_error_report_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_exceptions,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_exit_mmap,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_file_check_and_advance_wb_err,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_filemap_set_wb_err,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_fill_mg_cmtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_finish_task_reaping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_free_vmap_area_noflush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_global_dirty_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_guest_halt_poll_ns,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_hrtimer_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_hrtimer_expire_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_hrtimer_rearm,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_hrtimer_setup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_hrtimer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_initcall_finish,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_initcall_level,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_initcall_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ipi_send_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ipi_send_cpumask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_irq_handler_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_irq_handler_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_irq_matrix_cpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_irq_matrix_global,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_irq_matrix_global_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_itimer_expire,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_itimer_state,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_kfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_kmalloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_kmem_cache_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_kmem_cache_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ma_op,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ma_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_ma_write,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mark_victim,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mem_connect,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mem_disconnect,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_migration_pte,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_calculate_totalreserve_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_filemap_fault,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_filemap_op_page_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_filemap_op_page_cache_range,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_lru_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_lru_insertion,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_migrate_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_migrate_pages_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_page_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_page_alloc_extfrag,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_page_free,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_page_free_batched,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_page_pcpu_drain,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_setup_per_zone_wmarks,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_shrink_slab_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_shrink_slab_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_direct_reclaim_end_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_kswapd_sleep,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_kswapd_wake,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_lru_isolate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_lru_shrink_active,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_node_reclaim_begin,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_reclaim_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_throttled,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_wakeup_kswapd,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mm_vmscan_write_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mmap_lock,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_mmap_lock_acquire_returned,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_msr_trace_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_nmi_handler,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_notifier_info,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_oom_score_adj_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_page_cache_ra_op,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_page_cache_ra_order,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_page_cache_ra_unbounded,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_pci_hp_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_pcie_link_event,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_pcie_ltssm_state_transition,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_percpu_alloc_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_percpu_alloc_percpu_fail,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_percpu_create_chunk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_percpu_destroy_chunk,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_percpu_free_percpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_pm_qos_update,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_pstate_sample,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_purge_vmap_area_lazy,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_rcu_stall_warning,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_rcu_utilization,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_reclaim_retry_zone,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_rss_stat,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_kthread_stop,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_kthread_stop_ret,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_kthread_work_execute_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_kthread_work_execute_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_kthread_work_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_migrate_task,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_pi_setprio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_prepare_exec,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_process_exec,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_process_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_process_fork,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_process_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_process_wait,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_stat_runtime,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_wake_idle_without_ipi,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sched_wakeup_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_signal_deliver,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_signal_generate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_skip_task_reaping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_softirq,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_start_task_reaping,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_suspend_resume,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_swiotlb_bounced,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sys_enter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_sys_exit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_task_newtask,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_task_prctl_unknown,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_task_rename,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_tasklet,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_thermal_temperature,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_thermal_zone_trip,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_timer_base_idle,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_timer_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_timer_expire_entry,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_timer_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_tlb_flush,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_alloc_managed,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_config,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_free_moved,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_mod,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_reserve,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_setup,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vector_teardown,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_vm_unmapped_area,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_wake_reaper,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_wakeup_source,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_wbc_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_workqueue_activate_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_workqueue_execute_end,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_workqueue_execute_start,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_workqueue_queue_work,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_bdi_register,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_dirty_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_folio_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_pages_written,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_queue_io,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_sb_inodes_requeue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_single_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_work_class,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_writeback_write_inode_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_x86_fpu,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_x86_irq_vector,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_xdp_bulk_tx,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_xdp_cpumap_enqueue,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_xdp_cpumap_kthread,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_xdp_devmap_xmit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_xdp_exception,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_event_raw_event_xdp_redirect_template,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_find_cmdline,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_init_iter,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,trace_initcall_start_cb,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,tracing_gen_ctx_irq_test,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,tracing_record_taskinfo_sched_switch,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,truncate_cleanup_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,truncate_inode_pages_final,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,truncate_inode_pages_range,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,truncate_inode_partial_folio,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,try_release_thread_stack_to_cache,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,try_to_claim_block,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,try_to_free_pages,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,try_to_free_pmd_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,try_to_unmap_flush_dirty,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,try_to_wake_up,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ttwu_do_activate,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ttwu_queue_wakelist,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,unlock_page,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,unwind_deferred_request,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,up_read,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,up_write,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,update_load_avg,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,uprobe_munmap,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,vfree,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,vfree_atomic,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,visit_groups_merge,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,vpanic,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,vprintk_emit,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,vprintk_store,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wait_for_common,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wake_q_add,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wake_q_add_safe,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wakeup_flusher_threads,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wakeup_preempt,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,warn_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,work_grab_pending,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,workingset_activation,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,workingset_test_recent,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wq_worker_running,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xa_find,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xa_find_after,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xas_alloc,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xas_clear_mark,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xas_create,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xas_free_nodes,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xas_set_mark,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,xas_store,7,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kmalloc_cache_noprof,5,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_alloc_vmap_area,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_devres_log,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_alloc_vmap_area,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_devres_log,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__get_vm_area_node,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kmalloc_cache_node_noprof,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_alloc_vmap_area,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_devres_log,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,alloc_vmap_area,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kmem_cache_alloc_node_noprof,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pfn_valid,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,preload_this_cpu_lock,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pud_free_pmd_page,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,reclaim_and_purge_vmap_areas,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,va_alloc,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,vmap_range_noflush,4,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__cancel_work,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__cancel_work_sync,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__cpa_flush_all,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__device_attach,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__device_attach_async_helper,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__device_attach_driver,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__device_driver_lock,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__device_driver_unlock,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__devres_alloc_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_percpu_alloc_percpu,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_percpu_alloc_percpu_fail,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__do_trace_percpu_create_chunk,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_percpu_alloc_percpu,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_percpu_alloc_percpu_fail,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,__ebpfos_bound_tp_func_percpu_create_chunk,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_185,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_214,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_215,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_26,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__ebpfos_callback_27,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__fw_devlink_pickup_dangling_consumers,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kernfs_create_file,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kernfs_new_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kernfs_remove,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__kmalloc_node_noprof,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__local_bh_enable_ip,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__radix_tree_preload,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_percpu_alloc_percpu,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_percpu_alloc_percpu_fail,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__traceiter_percpu_create_chunk,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__vmalloc_node_noprof,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__vmalloc_node_range_noprof,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__vmap_pages_range_noflush,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,__wait_on_freeing_inode,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_read_lock_irqsave,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_read_unlock_irqrestore,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,_raw_spin_lock_bh,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_bind_one,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_debug_print,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_device_notify,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_device_notify_remove,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ds_begin_method_execution,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ds_call_control_method,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ds_init_aml_walk,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ds_method_error,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ev_address_space_dispatch,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ex_acquire_global_lock,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_hw_gpe_write,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_hw_read_port,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_hw_write_port,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ns_complex_repairs,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ns_delete_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ns_simple_repair,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_os_delete_semaphore,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_os_read_memory,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_os_read_port,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_os_write_memory,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ps_build_named_op,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ps_complete_final_op,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ps_complete_op,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ps_create_op,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ps_execute_method,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ps_parse_loop,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_unbind_one,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ut_acquire_mutex,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ut_create_thread_state,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ut_release_mutex,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,acpi_ut_update_ref_count,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,add_dr,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,alloc_pages_bulk_noprof,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,async_synchronize_cookie_domain,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_prog_put,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_task_work_cancel_and_free,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bpf_task_work_schedule,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bus_probe_device,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,bus_remove_device,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,change_page_attr_set_clr,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,cleanup_glue_dir,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,cpa_flush_all,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,defer_free,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_add,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_del,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_get_devnode,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_link_add,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_busy,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_check_suppliers,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_driver_bound,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_driver_cleanup,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_flush_sync_list,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_force_bind,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_no_driver,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_links_unbind_consumers,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_release_driver_internal,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_remove,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_set_deferred_probe_reason,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,device_unbind_cleanup,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,do_softirq,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,driver_deferred_probe_add,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,driver_deferred_probe_del,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,driver_deferred_probe_trigger,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,enable_work,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,find_inode_fast,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,finish_rcuwait,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,first_valid_pfn,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,free_vm_area,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fw_devlink_create_devlink,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fw_devlink_link_device,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fw_devlink_parse_fwtree,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fw_devlink_pickup_dangling_consumers,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fw_devlink_unblock_consumers,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_get_next_available_child_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_get_next_child_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_get_next_parent_dev,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_is_ancestor_of,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,fwnode_links_purge_suppliers,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,get_device_parent,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,init_srcu_struct_fields,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,internal_create_group,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,iounmap,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,irq_work_sync,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kasprintf,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_activate,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_activate_one,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_active,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_add_one,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_drain,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_drain_open_files,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_find_and_get_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_find_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_link_sibling,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_new_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_next_descendant_post,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_path_from_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_path_from_node_locked,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_put,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_remove,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_remove_by_name_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_should_drain_open_files,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kernfs_unlink_sibling,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,klist_add_tail,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,klist_next,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,klist_put,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,klist_remove,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kobject_add_internal,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kobject_namespace,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kobject_put,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kobject_uevent_env,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kstrdup,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,ktime_get_mono_fast_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,kvasprintf,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,memalloc_apply_gfp_scope,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,memtype_kernel_map_sync,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,mutex_unlock,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pcpu_alloc_noprof,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pcpu_get_vm_areas,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,pcpu_mem_zalloc,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,perf_event_ksymbol,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,queue_work_node,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,radix_tree_extend,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,radix_tree_node_alloc,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,raw_spin_lock_irqsave_sdp_contention,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,raw_spin_lock_irqsave_ssp_contention,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,really_probe,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,release_nodes,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,remove_nodes,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,rhashtable_free_and_destroy,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,serial_base_device_init,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,simple_xattrs_free,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,srcu_gp_start_if_needed,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sysfs_add_bin_file_mode_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sysfs_add_file_mode_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sysfs_create_dir_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sysfs_create_file_ns,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,sysfs_warn_dup,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wait_for_device_probe,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,wait_on_new_inode,2,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),not compiled,devm_component_match_release,1,functions,early-compile-gains/result.json.gz
+blocking callee (overlapping sets),unavailable body or binding,init_top_pgt,1,functions,early-compile-gains/result.json.gz

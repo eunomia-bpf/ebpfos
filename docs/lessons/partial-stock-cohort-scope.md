@@ -24,6 +24,16 @@ The final new-compilation gain, `show_stat`, became prepared and was measured at
 
 ## Root cause
 
+The later `073245Z` compilation checkpoint restores ten original bodies with
+zero compilation losses, but its [ten-gain stock cohort/CSV](../history/wk-runs/wk-20261010T073245Z-early-compile-gains.md)
+admits none: eight dependency-not-compiled stops, `kernel_init_pages` rejected
+for nullable-pointer arithmetic, and SHA's entry instruction-budget stop
+before its body is checked. Preparation/stock phases take 2.622/37.691 seconds;
+ten actual KVM triplets and loaded-object keys are audited. Regaining SHA's
+backend compilation does not establish its body admission. The complete
+batch continues independently; these selected verdicts supply earlier
+feedback, not a whole-image or isolated-rule delta.
+
 The complete 2026-10-10 [b505452c](https://github.com/eunomia-bpf/ebpfos/commit/b505452c)
 run and [9cb9fd7d](https://github.com/eunomia-bpf/ebpfos/commit/9cb9fd7d)
 [named delta](../history/wk-runs/wk-20261010T035509Z-delta.md) now replace the
