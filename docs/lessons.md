@@ -439,6 +439,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Components and switching
 
+- [Checking a call table once depended on unchanged bindings](lessons/cached-call-target-checks-versus-immutable-bindings.md) — Reverted private-executor cache tested renewed admission, while unchanged-epoch binding lifetime and the withdrawal diagnostic were unestablished.
 - [Losing the last external descriptor need not schedule cycle collection](lessons/px1-scm-rights-cycle-collection.md) — Unreachable socket cycles retained queued readers until collection was requested and actual file releases completed.
 - [A queued socket can retain files inside its own receive queue](lessons/px1-scm-rights-nested-receiver.md) — Queued socket ownership retained an inner queue and its original files after every direct descriptor closed.
 - [A retained non-socket file does not root its owning socket cycle](lessons/px1-scm-rights-cycle-retained-reader.md) — Collection removed queued owners while a separate reader reference preserved its original methods until final close.
