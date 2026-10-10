@@ -1,6 +1,6 @@
 # u-imports-final-20261001.tar.gz
 
-Recorded 2026-10-10 from `results/u-imports-final-20261001.tar.gz`. Run date 2026-10-01 (name); lane U; stored allocation 1,794,048 bytes.
+Recorded 2026-10-10 from `results/u-imports-final-20261001.tar.gz`. Run date 2026-10-01 (name); lane U. Storage and raw availability are recorded in the [inventory](INDEX.md).
 
 The existing committed analysis describes the experiment and its inputs:
 
@@ -21,7 +21,6 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `u-imports-final-20261001/lock-pairs.tsv`: rows=5
 - `u-imports-final-20261001/sleep.tsv`: rows=123
 - `u-imports-final-20261001/semantics/090.log`: /workspaces/repository/kernel/arch/x86/include/asm/processor.h:541:17: warning: taking address of packed member 'sp0' of class or structure 'x86_hw_tss' may result in an unaligned pointer value [-Waddress-of-packed-member]
 - `u-imports-final-20261001.tar.gz:artifact-counts`: member_bytes=19656626
@@ -44,18 +43,11 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
+Source-probe recovery: the [supplemental CSV](u-imports-final-20261001.tar.gz.diagnostics.csv) preserves declaration names and types, parameter fields, direct attribute kinds and node-kind counts from the previously rejected AST streams. Each nonempty stream was decoded through its final value; separate pretty-printed objects retain separate declaration ordinals and original starting lines. Node-kind counts describe the AST tree and exclude `referencedDecl` summaries. Empty files remain explicit no-output observations, without inferred successful probes. The historical `discover.py` requests filtered Clang AST JSON, and `semantics.cpp::documents` already accepts consecutive objects; the later reporting reader incorrectly expected one complete JSON value per file.
 
-- u-imports-final-20261001/lock-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-imports-final-20261001/semantics/032.json: JSON parsing failed; preserved diagnostic lines only
-- u-imports-final-20261001/semantics/075.json: JSON parsing failed; preserved diagnostic lines only
-- u-imports-final-20261001/semantics/112.json: JSON parsing failed; preserved diagnostic lines only
-- u-imports-final-20261001/semantics/086.json: JSON parsing failed; preserved diagnostic lines only
-- u-imports-final-20261001/semantics/040.json: JSON parsing failed; preserved diagnostic lines only
-- u-imports-final-20261001/semantics/002.json: JSON parsing failed; preserved diagnostic lines only
-- u-imports-final-20261001/semantics/029.json: JSON parsing failed; preserved diagnostic lines only
+The same supplement gives the lock table its writer-defined `acquire`, `release` and `status` fields. `bind.c` leaves unmatched acquisition and pending pointer/IRQ guard contracts explicit. These are proposed native-import contracts, not live reference authority or successful lock admission. The original extract remains intact; its earlier parse/header classifications are historical reader observations. These recoveries resolve the remaining extraction hold.
 
-57 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+This run compiled the eventfd, pipe, block-device and dummy translation units and inventoried their undefined symbols against the native image, then inspected source annotations, proposed wrappers and possible sleeping-call reachability. Its adjacent extracts retain those diagnostics and source-probe outcomes. The separately cited admission attempt stops before verifier admission. The native-import architecture is retired; these source declarations do not support current compiler admission or eBPF execution. No compiler, guest or semantics consumer was rerun for this recovery.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
