@@ -1,0 +1,252 @@
+member,line_in_preview,record,key,value
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,.length,13
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0].length,9
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][0],clang-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][1],-target
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][2],bpf
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][3],-mcpu=v3
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][4],-O2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][5],-c
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][6],/workspaces/repository/experiments/proto/bootstrap-before-scheduler/component.c
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][7],-o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[0][8],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/good.o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[1].length,4
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[1][0],llvm-objcopy-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[1][1],--dump-section
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[1][2],socket=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/good.bin
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[1][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/good.o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2].length,10
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][0],clang-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][1],-target
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][2],bpf
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][3],-mcpu=v3
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][4],-O2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][5],-DBAD_POINTER
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][6],-c
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][7],/workspaces/repository/experiments/proto/bootstrap-before-scheduler/component.c
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][8],-o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[2][9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/bad.o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[3].length,4
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[3][0],llvm-objcopy-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[3][1],--dump-section
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[3][2],socket=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/bad.bin
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[3][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/bad.o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4].length,22
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][0],/workspaces/repository/kernel/scripts/config
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][1],--file
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][2],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/.config
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][3],-d
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][4],EBPFOS
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][5],-d
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][6],EBPFOS_KOPERATION
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][7],-d
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][8],LTO_CLANG_FULL
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][9],-d
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][10],LTO_CLANG_THIN
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][11],-e
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][12],LTO_NONE
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][13],-d
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][14],DEBUG_INFO_BTF
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][15],-d
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][16],DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][17],-e
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][18],DEBUG_INFO_NONE
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][19],--set-str
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][20],LOCALVERSION
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[4][21],-px3-boot-early
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5].length,8
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][0],make
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][1],-s
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][2],-C
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][4],O=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][5],LLVM=-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][6],-j2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[5][7],olddefconfig
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[6].length,2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[6][0],clang-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[6][1],--version
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[7].length,2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[7][0],ld.lld-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[7][1],--version
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[8].length,2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[8][0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[8][1],--version
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[9].length,5
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[9][0],git
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[9][1],-C
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[9][2],/workspaces/repository/kernel
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[9][3],rev-parse
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[9][4],HEAD
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[10].length,4
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[10][0],git
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[10][1],-C
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[10][2],/workspaces/repository/kernel
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[10][3],diff
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11].length,9
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][0],make
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][1],-s
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][2],-C
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][4],O=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][5],LLVM=-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][6],-j2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][7],init/main.o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[11][8],kernel/px3_early_boot_probe.o
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12].length,8
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][0],make
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][1],-s
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][2],-C
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][4],O=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][5],LLVM=-18
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][6],-j2
+px3-bootstrap-before-scheduler-20261010-04/commands.json,0,json,[12][7],bzImage
+px3-bootstrap-before-scheduler-20261010-04/outcomes.json,0,json,after_rcu,guest failed; see linux-console.log.gz
+px3-bootstrap-before-scheduler-20261010-04/outcomes.json,0,json,after_sched,guest failed; see linux-console.log.gz
+px3-bootstrap-before-scheduler-20261010-04/outcomes.json,0,json,after_poking,guest failed; see linux-console.log.gz
+px3-bootstrap-before-scheduler-20261010-04/outcomes.json,0,json,after_mm,guest failed; see linux-console.log.gz
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,1041661,repeated_observation,occurrences,42
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,1041661,repeated_observation,last_source_line,1043117
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,129798,observation,text,500 | sta  t301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _clcatsxs__l#o#c_kn(a_m_eV#A#__AcRonGstSru_ct_or)(
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,253480,observation,text,"stati   14c |  # _de_failnwe a_ys__citnx_libnte fc_laacsqsu_i#r#e_sn(a.me.#.#)_ t_ _caltatsrsi_b#u#t_ena_m_e(##(_btcfo_ndesctlr_utctaorg((_""tycpone t*le)x t\_"
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,375782,observation,text,"500 | st   a26t | i#c d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s"
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,622057,observation,text,500 | st  at301i | c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ ##        __n_aamceq#u#i_rte sc_lcatsxs__l#o#c_kn(a_m_eV#A#__AcRoGnSs_t_)r
+px3-bootstrap-before-scheduler-20261010-04/build.log.gz,1041661,observation,text,In file included from /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/arch/x86/boot/compressed/error.c:7:
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 10 07:47:14 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-console.log.gz,135,observation,text,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=after_rcu pid=0 online=1 irq_disabled=1 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,stage,after_rcu
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,irq_disabled,1
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-04/after_rcu/px3-6cajr86l/initrd.gz
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=after_rcu earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-04/after_rcu/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 10 07:47:14 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-console.log.gz,123,observation,text,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=after_poking pid=0 online=1 irq_disabled=1 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,stage,after_poking
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,irq_disabled,1
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-04/after_poking/px3-jlbs7vp5/initrd.gz
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=after_poking earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-04/after_poking/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 10 07:47:14 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-console.log.gz,124,observation,text,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=after_mm pid=0 online=1 irq_disabled=1 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,stage,after_mm
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,irq_disabled,1
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-04/after_mm/px3-xaxb5nab/initrd.gz
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=after_mm earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-04/after_mm/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct 10 07:47:14 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-console.log.gz,126,observation,text,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=after_sched pid=0 online=1 irq_disabled=1 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,stage,after_sched
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,irq_disabled,1
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-04/after_sched/px3-z2mm53d7/initrd.gz
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=after_sched earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-04/after_sched/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-04:artifact-counts,0,json,regular_files,25
+px3-bootstrap-before-scheduler-20261010-04:artifact-counts,0,json,member_bytes,2661369
+px3-bootstrap-before-scheduler-20261010-04:artifact-counts,0,json,extensions..gz,19
+px3-bootstrap-before-scheduler-20261010-04:artifact-counts,0,json,extensions..json,6

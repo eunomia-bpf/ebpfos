@@ -1,0 +1,388 @@
+member,line_in_preview,record,key,value
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,.length,13
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0].length,9
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][0],clang-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][1],-target
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][2],bpf
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][3],-mcpu=v3
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][4],-O2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][5],-c
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][6],/workspaces/repository/experiments/proto/bootstrap-before-scheduler/component.c
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][7],-o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[0][8],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/good.o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[1].length,4
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[1][0],llvm-objcopy-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[1][1],--dump-section
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[1][2],socket=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/good.bin
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[1][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/good.o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2].length,10
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][0],clang-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][1],-target
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][2],bpf
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][3],-mcpu=v3
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][4],-O2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][5],-DBAD_POINTER
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][6],-c
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][7],/workspaces/repository/experiments/proto/bootstrap-before-scheduler/component.c
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][8],-o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[2][9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/bad.o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[3].length,4
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[3][0],llvm-objcopy-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[3][1],--dump-section
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[3][2],socket=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/bad.bin
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[3][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/bad.o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4].length,22
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][0],/workspaces/repository/kernel/scripts/config
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][1],--file
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][2],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/.config
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][3],-d
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][4],EBPFOS
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][5],-d
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][6],EBPFOS_KOPERATION
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][7],-d
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][8],LTO_CLANG_FULL
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][9],-d
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][10],LTO_CLANG_THIN
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][11],-e
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][12],LTO_NONE
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][13],-d
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][14],DEBUG_INFO_BTF
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][15],-d
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][16],DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][17],-e
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][18],DEBUG_INFO_NONE
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][19],--set-str
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][20],LOCALVERSION
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[4][21],-px3-boot-early
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5].length,8
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][0],make
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][1],-s
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][2],-C
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][4],O=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][5],LLVM=-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][6],-j2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[5][7],olddefconfig
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[6].length,2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[6][0],clang-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[6][1],--version
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[7].length,2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[7][0],ld.lld-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[7][1],--version
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[8].length,2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[8][0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[8][1],--version
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[9].length,5
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[9][0],git
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[9][1],-C
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[9][2],/workspaces/repository/kernel
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[9][3],rev-parse
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[9][4],HEAD
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[10].length,4
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[10][0],git
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[10][1],-C
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[10][2],/workspaces/repository/kernel
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[10][3],diff
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11].length,9
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][0],make
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][1],-s
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][2],-C
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][4],O=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][5],LLVM=-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][6],-j2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][7],init/main.o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[11][8],kernel/px3_early_boot_probe.o
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12].length,8
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][0],make
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][1],-s
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][2],-C
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][3],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][4],O=/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][5],LLVM=-18
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][6],-j2
+px3-bootstrap-before-scheduler-20261010-06/commands.json,0,json,[12][7],bzImage
+px3-bootstrap-before-scheduler-20261010-06/outcomes.json,0,json,after_irqs,booted
+px3-bootstrap-before-scheduler-20261010-06/outcomes.json,0,json,after_timekeeping,booted
+px3-bootstrap-before-scheduler-20261010-06/outcomes.json,0,json,before_timekeeping,guest failed; see linux-console.log.gz
+px3-bootstrap-before-scheduler-20261010-06/build.log.gz,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+px3-bootstrap-before-scheduler-20261010-06/build.log.gz,79,observation,text,"@@ -7115,7 +7116,7 @@ enum bpf_struct_walk_result {"
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sat Oct 10 08:07:36 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-console.log.gz,136,observation,text,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=before_timekeeping pid=0 online=1 irq_disabled=1 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,stage,before_timekeeping
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,irq_disabled,1
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/px3-2haoprgp/initrd.gz
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=before_timekeeping earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-06/before_timekeeping/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,113,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,113,repeated_observation,last_source_line,137
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,186,repeated_observation,occurrences,3
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,186,repeated_observation,last_source_line,190
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sat Oct 10 08:07:36 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,113,observation,text,PX3_EARLY_VERIFIER: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,136,observation,text,PX3_EARLY_VERIFIER: R1 invalid mem access 'scalar'
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,observation,text,PX3_EARLY_RESULT stage=after_timekeeping error=0 value=74565 jited=1 jit_bytes=27 verified=2 bad_error=-13 preempt_delta=0 irq_changed=0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,stage,after_timekeeping
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,error,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,value,74565
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,jited,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,jit_bytes,27
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,verified,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,bad_error,-13
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,preempt_delta,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,138,field,irq_changed,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,186,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,204,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-console.log.gz,206,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,4,repeated_observation,occurrences,4
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,4,repeated_observation,last_source_line,38
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,5,repeated_observation,occurrences,3
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,5,repeated_observation,last_source_line,41
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,6,repeated_observation,occurrences,6
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,6,repeated_observation,last_source_line,42
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,7,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,7,repeated_observation,last_source_line,30
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,8,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,8,repeated_observation,last_source_line,31
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,9,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,9,repeated_observation,last_source_line,32
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,10,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,10,repeated_observation,last_source_line,33
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,12,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,12,repeated_observation,last_source_line,35
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,13,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,13,repeated_observation,last_source_line,36
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,14,repeated_observation,occurrences,4
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,14,repeated_observation,last_source_line,44
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,22,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,22,repeated_observation,last_source_line,45
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,24,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,24,repeated_observation,last_source_line,48
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=after_timekeeping pid=0 online=1 irq_disabled=1 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,stage,after_timekeeping
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,irq_disabled,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,4,observation,text,PX3_EARLY_VERIFIER: 0:
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,5,observation,text,PX3_EARLY_VERIFIER:  R1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,6,observation,text,PX3_EARLY_VERIFIER: =
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,7,observation,text,PX3_EARLY_VERIFIER: ctx
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,8,observation,text,PX3_EARLY_VERIFIER: (
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,9,observation,text,PX3_EARLY_VERIFIER: )
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,10,observation,text,PX3_EARLY_VERIFIER:  R10
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,12,observation,text,PX3_EARLY_VERIFIER: fp
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,13,observation,text,PX3_EARLY_VERIFIER: 0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,14,observation,text,PX3_EARLY_VERIFIER:
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,16,observation,text,PX3_EARLY_VERIFIER: (b4) w0 = 74565
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,17,observation,text,PX3_EARLY_VERIFIER:                     ;
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,18,observation,text,PX3_EARLY_VERIFIER:  R0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,20,observation,text,PX3_EARLY_VERIFIER: 0x12345
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,22,observation,text,PX3_EARLY_VERIFIER: 1:
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,23,observation,text,PX3_EARLY_VERIFIER: (95) exit
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,24,observation,text,PX3_EARLY_VERIFIER: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,25,observation,text,PX3_EARLY_STEP component=bad_pointer phase=allocate
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,25,field,component,bad_pointer
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,25,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,26,observation,text,PX3_EARLY_STEP component=bad_pointer phase=check
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,26,field,component,bad_pointer
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,26,field,phase,check
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,39,observation,text,PX3_EARLY_VERIFIER: (b7) r1 = 4096
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,40,observation,text,PX3_EARLY_VERIFIER:                      ;
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,43,observation,text,PX3_EARLY_VERIFIER: 4096
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,46,observation,text,PX3_EARLY_VERIFIER: (61) r0 = *(u32 *)(r1 +0)
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,47,observation,text,PX3_EARLY_VERIFIER: R1 invalid mem access 'scalar'
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,observation,text,PX3_EARLY_RESULT stage=after_timekeeping error=0 value=74565 jited=1 jit_bytes=27 verified=2 bad_error=-13 preempt_delta=0 irq_changed=0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,stage,after_timekeeping
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,error,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,value,74565
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,jited,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,jit_bytes,27
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,verified,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,bad_error,-13
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,preempt_delta,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,49,field,irq_changed,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,50,observation,text,PX3_EARLY_RELEASE stage=after_timekeeping put=2 pid=1 online=4 irq_disabled=0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,50,field,stage,after_timekeeping
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,50,field,put,2
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,50,field,pid,1
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,50,field,online,4
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,50,field,irq_disabled,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,51,observation,text,PX3_EXIT=0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-summary.txt.gz,51,field,PX3_EXIT,0
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/px3-nz4m06of/initrd.gz
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=after_timekeeping earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-06/after_timekeeping/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,113,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,113,repeated_observation,last_source_line,137
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,186,repeated_observation,occurrences,3
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,186,repeated_observation,last_source_line,190
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,9,observation,text,"Linux version 7.1.8-px3-boot-early (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Sat Oct 10 08:07:36 UTC 2026"
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,113,observation,text,PX3_EARLY_VERIFIER: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,136,observation,text,PX3_EARLY_VERIFIER: R1 invalid mem access 'scalar'
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,observation,text,PX3_EARLY_RESULT stage=after_irqs error=0 value=74565 jited=1 jit_bytes=27 verified=2 bad_error=-13 preempt_delta=0 irq_changed=0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,stage,after_irqs
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,error,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,value,74565
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,jited,1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,jit_bytes,27
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,verified,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,bad_error,-13
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,preempt_delta,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,138,field,irq_changed,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,186,observation,text,calibrate_delay_direct() failed to get a good estimate for loops_per_jiffy.
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,204,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-console.log.gz,206,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,4,repeated_observation,occurrences,4
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,4,repeated_observation,last_source_line,38
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,5,repeated_observation,occurrences,3
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,5,repeated_observation,last_source_line,41
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,6,repeated_observation,occurrences,6
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,6,repeated_observation,last_source_line,42
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,7,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,7,repeated_observation,last_source_line,30
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,8,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,8,repeated_observation,last_source_line,31
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,9,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,9,repeated_observation,last_source_line,32
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,10,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,10,repeated_observation,last_source_line,33
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,12,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,12,repeated_observation,last_source_line,35
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,13,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,13,repeated_observation,last_source_line,36
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,14,repeated_observation,occurrences,4
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,14,repeated_observation,last_source_line,44
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,22,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,22,repeated_observation,last_source_line,45
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,24,repeated_observation,occurrences,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,24,repeated_observation,last_source_line,48
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,observation,text,PX3_EARLY_BEGIN stage=after_irqs pid=0 online=1 irq_disabled=0 slab=1 preempt=1 gfp=33551167
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,stage,after_irqs
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,pid,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,online,1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,irq_disabled,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,slab,1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,preempt,1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,1,field,gfp,33551167
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,2,observation,text,PX3_EARLY_STEP component=constant phase=allocate
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,2,field,component,constant
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,2,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,3,observation,text,PX3_EARLY_STEP component=constant phase=check
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,3,field,component,constant
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,3,field,phase,check
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,4,observation,text,PX3_EARLY_VERIFIER: 0:
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,5,observation,text,PX3_EARLY_VERIFIER:  R1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,6,observation,text,PX3_EARLY_VERIFIER: =
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,7,observation,text,PX3_EARLY_VERIFIER: ctx
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,8,observation,text,PX3_EARLY_VERIFIER: (
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,9,observation,text,PX3_EARLY_VERIFIER: )
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,10,observation,text,PX3_EARLY_VERIFIER:  R10
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,12,observation,text,PX3_EARLY_VERIFIER: fp
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,13,observation,text,PX3_EARLY_VERIFIER: 0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,14,observation,text,PX3_EARLY_VERIFIER:
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,16,observation,text,PX3_EARLY_VERIFIER: (b4) w0 = 74565
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,17,observation,text,PX3_EARLY_VERIFIER:                     ;
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,18,observation,text,PX3_EARLY_VERIFIER:  R0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,20,observation,text,PX3_EARLY_VERIFIER: 0x12345
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,22,observation,text,PX3_EARLY_VERIFIER: 1:
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,23,observation,text,PX3_EARLY_VERIFIER: (95) exit
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,24,observation,text,PX3_EARLY_VERIFIER: processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,25,observation,text,PX3_EARLY_STEP component=bad_pointer phase=allocate
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,25,field,component,bad_pointer
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,25,field,phase,allocate
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,26,observation,text,PX3_EARLY_STEP component=bad_pointer phase=check
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,26,field,component,bad_pointer
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,26,field,phase,check
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,39,observation,text,PX3_EARLY_VERIFIER: (b7) r1 = 4096
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,40,observation,text,PX3_EARLY_VERIFIER:                      ;
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,43,observation,text,PX3_EARLY_VERIFIER: 4096
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,46,observation,text,PX3_EARLY_VERIFIER: (61) r0 = *(u32 *)(r1 +0)
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,47,observation,text,PX3_EARLY_VERIFIER: R1 invalid mem access 'scalar'
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,observation,text,PX3_EARLY_RESULT stage=after_irqs error=0 value=74565 jited=1 jit_bytes=27 verified=2 bad_error=-13 preempt_delta=0 irq_changed=0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,stage,after_irqs
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,error,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,value,74565
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,jited,1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,jit_bytes,27
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,verified,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,bad_error,-13
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,preempt_delta,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,49,field,irq_changed,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,50,observation,text,PX3_EARLY_RELEASE stage=after_irqs put=2 pid=1 online=4 irq_disabled=0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,50,field,stage,after_irqs
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,50,field,put,2
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,50,field,pid,1
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,50,field,online,4
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,50,field,irq_disabled,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,51,observation,text,PX3_EXIT=0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-summary.txt.gz,51,field,PX3_EXIT,0
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,.length,16
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[0],qemu-system-x86_64
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[1],-enable-kvm
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[2],-cpu
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[3],host
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[4],-smp
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[5],4
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[6],-m
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[7],512
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[8],-kernel
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[9],/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/build/arch/x86/boot/bzImage
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[10],-initrd
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[11],/workspaces/repository/results/px3-bootstrap-before-scheduler-20261010-06/after_irqs/px3-sp6fg7mp/initrd.gz
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[12],-append
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[13],"console=ttyS0 loglevel=6 panic=-1 kunit.enable=0 init=/init px3_stage=after_irqs earlycon=uart8250,io,0x3f8,115200 loglevel=7 panic=1"
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[14],-nographic
+px3-bootstrap-before-scheduler-20261010-06/after_irqs/linux-command.json,0,json,[15],-no-reboot
+px3-bootstrap-before-scheduler-20261010-06:artifact-counts,0,json,regular_files,25
+px3-bootstrap-before-scheduler-20261010-06:artifact-counts,0,json,member_bytes,1894050
+px3-bootstrap-before-scheduler-20261010-06:artifact-counts,0,json,extensions..gz,20
+px3-bootstrap-before-scheduler-20261010-06:artifact-counts,0,json,extensions..json,5
