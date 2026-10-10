@@ -1,0 +1,2 @@
+kvm_runs,load_attempts,stock_admissions,copies,native_final_checks,bpf_final_checks,count_min,count_max,timed_batches,guest
+1,40,40,8,8192,8192,0,255,3968,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
