@@ -1,6 +1,6 @@
 # p-following-paths-20261009.tar.gz
 
-Recorded 2026-10-10 from `results/p-following-paths-20261009.tar.gz`. Run date 2026-10-09 (name); lane P; stored allocation 2,613,248 bytes.
+Recorded 2026-10-10 from `results/p-following-paths-20261009.tar.gz`. Run date 2026-10-09 (name); lane P.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p following paths 20261009. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -13,9 +13,8 @@ Observed results (source statements, including failed attempts):
 - `p-following-paths-20261009/baseline-mc.json`: failure_forms[0].constraints=={ax},={cx},={si},{di},0,1,2,~{memory},~{dirflag},~{fpsr},~{flags}
 - `p-following-paths-20261009/controls.log`: FAILED (failures=1)
 - `p-following-paths-20261009.tar.gz:artifact-counts`: regular_files=23
-- `p-following-paths-20261009.tar.gz:artifact-counts`: member_bytes=4013342
 
-The extract contains 25,412 observation/field/table rows from 9 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
@@ -29,4 +28,4 @@ Reader inspection version: 9.
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [p-following-paths-20261009.tar.gz.001.csv](p-following-paths-20261009.tar.gz.001.csv), [p-following-paths-20261009.tar.gz.002.csv](p-following-paths-20261009.tar.gz.002.csv), [p-following-paths-20261009.tar.gz.003.csv](p-following-paths-20261009.tar.gz.003.csv).
+CSV extracts: [Adjacent extract pages listed in the data index](INDEX.md). Each source-page link remains in that run's indexed entry.
