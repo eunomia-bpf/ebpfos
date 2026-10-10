@@ -10,6 +10,8 @@ The starting lessons cites [7ebc90da](https://github.com/eunomia-bpf/ebpfos/comm
 
 Inference: common metadata syntax encouraged a common fixup interpretation, although the kernel headers assign distinct semantics.
 
+The 2026-10-10 scoped `sized_strscpy` check separates descriptor availability from recovery implementation. Canonical BTF binds 25 descriptors and lacks `fault_mov64`; the existing L1 `fa4111f7e` binds 59, supplies it, and the same extracted body compiles. Stock KVM on that matching L1 then rejects the named body at instruction 21: `R2 pointer arithmetic on mem_or_null prohibited, null-check it first`. The remaining failure is pointer typing, not a missing MOV rule. Evidence: `results/p-regression-routing-20261010.tar.gz` (`summary.json`, `matching-l1.json`, `sized-verdict.json`, raw KVM records). This is a load-only result, with zero new admissions; the alternate image is not the canonical WK headline.
+
 ## Options and trade-offs
 
 A generic zero-on-fault rule is cheap and may be verifier-friendly, but loses source errors or readability preconditions. Keeping raw assembly preserves source intent but blocks BPF codegen. Interpreting the kernel’s actual section conventions costs compiler effort and permits precise instruction lowerings or KOperations. It fits P1/P4; fault tests must compare partial outputs and recovery status, and performance is still measured per family.

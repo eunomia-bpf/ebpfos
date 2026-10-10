@@ -373,7 +373,8 @@ processed 12 insns (limit 1000000)
             self.assertEqual(owner(normalized,[]),'P')
         text='error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in caller'
         normalized,_=compiler_cause(row,text)
-        self.assertEqual(owner(normalized,[]),'P')
+        self.assertEqual(owner(normalized,[]),'U')
+        self.assertEqual(owner('blocked_subprogram: '+normalized,[]),'U')
         combined=text+'\nunlowered x86 assembly: exception opcode=MOV64rm type=3 data=3 in caller'
         normalized,_=compiler_cause(row,combined)
         self.assertEqual(normalized,'assembly: Linux exception recovery (MOV64rm, type 3)')

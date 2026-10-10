@@ -10,6 +10,10 @@ The 2026-10-09 [U archive](../history/2026-10-10-u-imports-rounds.md) and [per-C
 
 Inference: allocating convenient bounded instances answered the verifier’s local bounds question while changing the source storage model. CPU selection, template origin and dynamic allocation were separate obligations.
 
+The 2026-10-10 WK compilation audit exposes the cost of retiring that representation: 58 GS-related compilation losses, eight previously admitted and five previously closure-complete bodies. A scoped replay on those eight bodies recreates `__ebpfos_percpu_*` arrays with the old preparation and emits BPF; current preparation retains GS and fails compilation. The old arrays were not executed in this check. Replaying preparation on a selected unit also changes global eligibility, so it is a diagnostic rather than a reconstruction of the earlier whole-image run. Evidence: `results/p-regression-routing-20261010.tar.gz` (`summary.json`, `comparison.json`, source units and assembly IR).
+
+The MC diagnostic identified the segmented opcode correctly, but WK assigned the missing typed-storage contract to P merely because it was reported as assembly. [WK routing](../../experiments/wk-whole-kernel/report.py) now assigns that contract to U, its owner in the implementation plan. This repairs ownership reporting; it restores no admission and does not justify reinstating the arrays.
+
 ## Options and trade-offs
 
 Per-variable arrays offer straightforward extents and low prototype effort, but lose Linux address arithmetic and need copies/migration with runtime cost. Keeping original areas and a typed section-base producer preserves semantic fidelity and avoids relocation overhead; obtaining a sound stock capability is harder and remains open. Design P4/P6 requires the latter, without verifier changes.
