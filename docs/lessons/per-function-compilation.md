@@ -10,13 +10,19 @@ The distinct October 10 [scoped-selection mistake](scoped-unit-selection.md) sta
 
 On 2026-10-06, [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21) quantified the shared dependency problem: `_raw_spin_unlock` was reached by 695 historically rejected traced callers but had only 129 direct rejected callers; `_find_next_bit` was reached by 621 with only seven direct rejected callers and had no recorded helper admission. These ranks measured possible design reach, with zero confirmed callers unblocked. A caller still needed its own body, every other dependency, closed callbacks and component admission. Large root tables retained missing bodies and cyclic/dependent residuals rather than presenting a leaf fix as a complete kernel. Evidence: [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md), [ea693a21](https://github.com/eunomia-bpf/ebpfos/commit/ea693a21); raw `results/m2-closure-census-20261006.tar.gz`. This was read-only analysis with no new compilation or KVM run.
 
+The October 1 [whole F report at 7e13a4cc](https://github.com/eunomia-bpf/ebpfos/blob/7e13a4cc/experiments/f-per-function/README.md) already compared 64 materialized functions in closure and single-function modes. Each mode admitted four, rejected five at verification and stopped 55 before verification. Twenty-seven closure objects were larger (maximum 1,621 instructions versus maximum 433 in single-function mode), but none of those 27 reached the verifier. The report explicitly withheld closure size as a causal explanation. Its synthetic zero-argument roots loaded without attaching or executing the Linux bodies. [e7401d87's whole follow-up](https://github.com/eunomia-bpf/ebpfos/blob/e7401d87/experiments/f-per-function/README.md) records both modes at four accepted, seven verifier rejections and 53 open failures after barrier imports were resolved. Raw: `results/f-l1-scoped-20261001/`, `results/f-l1-barrier-full-20261001/`. The later per-function design choice does not retroactively turn this earlier negative comparison into an admission gain.
+
 ## Root cause
 
 Inference: duplicated closure extraction coupled local failure diagnosis to shared dependencies and inflated work. Replacing callees with native services exposed bodies but did not close the product graph.
 
+The [early paired report](https://github.com/eunomia-bpf/ebpfos/blob/7e13a4cc/experiments/f-per-function/README.md) identifies unresolved imports as the main pre-verifier stops. Inference: an earlier pipeline failure censored the objects needed to test the proposed size explanation. Comparing emitted lengths without reached verifier outcomes could assign a cause the experiment never exercised.
+
 ## Options and trade-offs
 
 Whole-closure compilation naturally includes real callees and enables inlining, but repeats shared work and masks local gradients. Per-function units support caching and generic cluster repair, at the cost of prototype/linking work and explicit closure accounting. BTF globals can verify independently; static helpers still depend on caller context. Grouping and later inlining preserve hot-call performance without asserting that every standalone admission is complete.
+
+Synthetic single-function entries cheaply separate compilation/linking barriers but give argument facts unlike real callers and cannot show complete source behavior. Paired real closures with resolved dependencies cost more compilation and load work but are needed to measure the verifier effect of factoring. Keeping first failure stages and declining a size claim preserves the useful negative result. The [early report](https://github.com/eunomia-bpf/ebpfos/blob/7e13a4cc/experiments/f-per-function/README.md) measured neither execution performance nor a verifier budget/closure-size benefit; today's per-function compilation still requires real callees and the complete component graph under [Design Compilation and Measurement](../design.md).
 
 ## Decision and rule location
 
@@ -25,6 +31,8 @@ Whole-closure compilation naturally includes real callees and enables inlining, 
 ## Notice it early
 
 Separate own-body stops from callee-only stops. Verify that every load contains actual callees and that closure-complete follows all edges. Report direct callers, transitive callers and confirmed admission gains separately; overlapping dependency reach cannot be summed into a predicted gain. [the full October 6 census](https://github.com/eunomia-bpf/ebpfos/blob/b504d861/experiments/m2-busybox-set/IDIOMS.md).
+
+For a proposed verifier cause, check that the affected objects actually reached verification on both sides. Preserve the per-object first stop alongside lengths, synthetic argument choices and load outcomes; equal totals alone do not isolate a mechanism. [Whole F comparison](https://github.com/eunomia-bpf/ebpfos/blob/7e13a4cc/experiments/f-per-function/README.md).
 
 ## Related lessons
 
