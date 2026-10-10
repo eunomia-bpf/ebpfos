@@ -1,0 +1,23 @@
+# Host headers hid the selected kernel API
+
+A host tool can compile against a recent libbpf header while accidentally taking an older system Linux UAPI header. Its build failure then says nothing about the selected guest kernel or the compiler’s emitted programs.
+
+## What happened
+
+On October 5 the registration generator stopped building after libbpf added `struct bpf_ebpfos_field_access`: its `<linux/bpf.h>` came from the older host installation. Putting the pinned kernel’s tool UAPI headers first repaired the generator. Against the f696333e3 input it reported 1,363 native candidates, 18 selected and 45 capacity-deferred; none of 165 first native-permission failures was eligible or merely capacity-deferred. Raw: `results/u-audit-20261005/`. The repair changed zero compiled, admitted or composed counts. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+
+## Root cause
+
+Header search order combined two incompatible API revisions. This was a host build failure, not a stock-verifier rejection or evidence that field permissions were sufficient. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+
+## Options and trade-offs
+
+Using host defaults reduces setup effort but loses the actual API identity. Selecting the input kernel’s tool UAPI headers repairs the observed mismatch with little orchestration work. Changing the kernel interface to match the host is larger work and changes the experiment. Rebuilding unchanged guest objects supplies no benefit. No Linux semantics, stock-verifier acceptance or runtime performance changed; native registration itself is retired in today’s design. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+
+## Decision and rule location
+
+The historical build script selected pinned tool UAPI headers. [AGENTS.md](../../AGENTS.md) owns honest tool identities; [design compilation](../design.md) requires actual compiled closure, rather than native permission expansion. The build defect is fixed in its historical scope. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+
+## Notice it early
+
+For an unknown API struct, inspect the compiler’s include search and resolved header before diagnosing the kernel. Keep the build error and identify the headers actually used. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).

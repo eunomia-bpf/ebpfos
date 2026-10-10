@@ -502,6 +502,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
+- [An unchanged pass still changed the compilation input](lessons/noop-bitcode-roundtrip.md) — Preserve the original bitcode input when a pass makes no change, and isolate serialization effects.
 - [Repeated call sites were counted as one imported target](lessons/call-sites-versus-distinct-targets.md) — Import-set deduplication lost emitted site multiplicity.
 - [The closure count came from a pass that never split the function](lessons/splitter-closure-count-reporting.md) — A column must describe the actual selected stage that produced it.
 - [A coverage field rename silently removed valid results](lessons/report-schema-silent-skips.md) — Unsupported report schemas were mistaken for empty coverage.
@@ -665,6 +666,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [A long retained mount path overflowed an old filesystem buffer](lessons/fixed-mount-path-buffer.md) — An artifact directory can be a valid Linux path while exceeding a third-party program’s fixed internal buffer.
 - [Mounting a FUSE view could hide its own backing files](lessons/mount-hides-fuse-backing.md) — A userspace filesystem that opens backing paths through its own mountpoint can conceal the backing directory it needs.
 - [Available dependencies were incompatible with the historical workload](lessons/third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
+- [Host headers hid the selected kernel API](lessons/host-uapi-header-selection.md) — Select the input kernel’s UAPI headers rather than silently mixing host and libbpf revisions.
 - [Two manifest entries tried to mount the same visible path](lessons/alias-manifest-duplicate-destinations.md) — A trace can contain multiple logical records for one namespace destination.
 - [Internal data-map lookup accepted the ELF section name](lessons/internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
 - [An interrupted incremental build left unusable kernel products](lessons/interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
@@ -771,6 +773,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 - [Competing whole-image batches caused memory pressure](lessons/duplicate-image-batches.md) — Independent full runs duplicated parsing and guests on the shared host.
 - [Testing rules with no expected admission gain](lessons/zero-gain-probes.md) — A plausible idiom fix could not move functions with other unresolved barriers.
 - [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
+- [A successful retry inherited the failed base verdict](lessons/retry-selection-coverage-consistency.md) — Select and describe the actual admitted retry, including when the original root failed compilation.
 - [Removing an architecture required removing its consumers](lessons/transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
 - [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Signed admission and identity machinery repeated a retired gating pattern.
 - [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.

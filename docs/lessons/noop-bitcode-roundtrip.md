@@ -1,0 +1,23 @@
+# An unchanged pass still changed the compilation input
+
+Running a pass that makes no semantic change can still rewrite bitcode filenames or metadata when its output is serialized and relinked. A compiler driver must not attribute resulting code-generation or admission differences to the pass’s source transformation.
+
+## What happened
+
+On October 3 M2 compared caller context plus O2 with normal context-output linking (250 compiled/88 admitted) against linking the original input when the context pass reported no change (252/89), on the same 993 roots and matching image. `___task_rq_lock` and `uprobe_munmap` newly emitted but stopped at external BTF; `name_to_int` newly admitted. All three had empty context logs. The record identifies original module filename and metadata preservation; it does not establish a separate function-order cause. Raw: `results/m2-context-final-20261003/full/` and `results/m2-context-link-20261003/full/`, with all guest batches completed. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
+
+## Root cause
+
+The driver substituted a reserialized module even on the no-change path. The observed dependence is documented; which individual metadata difference caused each result is not proved. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
+
+## Options and trade-offs
+
+Always using pass output is simple but obscures no-op input changes. Reusing the original input when unchanged preserves the baseline at little driver cost. Canonicalizing all metadata would require evidence that source/debug identity remains correct. Rerunning exact paired loads costs more than a host check but was needed for the reported admission delta. No source semantics or verifier budget was changed, and workload performance/composition was not measured. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
+
+## Decision and rule location
+
+The historical driver retained original `u.bc` on a no-change context pass. [Design compilation and measurement](../design.md) and [AGENTS.md](../../AGENTS.md) require faithful transformation and honest attribution. This input-preservation defect is fixed in the recorded recipe; full admission remains open. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
+
+## Notice it early
+
+Compare no-op pass logs, serialized inputs and final objects before crediting a semantic rule. Separate the O2 change from caller-context and no-op-link changes in paired experiments. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
