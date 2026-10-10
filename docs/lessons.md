@@ -677,6 +677,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Native JIT bytes depended on their final addresses](lessons/jit-image-bytes-depend-on-final-address.md) — Final-address displacements explain cross-boot native hashes; no failed equality gate is invented; complete compiled loading remains open.
 - [Advancing command pointers saved text and verification work but kept spills](lessons/px2-paired-command-pointer-keeps-spills.md) — Explicit progress reduced processed work and BPF text while frames, spills and larger native text remained.
 - [An unmasked wide ordinal became an advancing pointer with a different bias](lessons/px2-unmasked-ordinal-becomes-biased-pointer.md) — Indexed source became biased pointer progress with distinct initialization, text and stock-verifier work.
 - [Narrowing an unmasked ordinal retained command-address construction](lessons/px2-narrow-unmasked-ordinal-keeps-address-construction.md) — Narrow scalar progress increased BPF text and processed work while reducing native text and state counts.
