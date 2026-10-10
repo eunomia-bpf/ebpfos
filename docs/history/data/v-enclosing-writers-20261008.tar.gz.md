@@ -1,37 +1,40 @@
-# v-enclosing-writers-20261008.tar.gz
+# Enclosing records and common-union writer views: historical evidence
 
-Reviewed 2026-10-10 from `results/v-enclosing-writers-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Raw: `results/v-enclosing-writers-20261008.tar.gz`. Original key data: [v-enclosing-writers-20261008.tar.gz.key.csv](v-enclosing-writers-20261008.tar.gz.key.csv).
+[Source/schema extract](v-enclosing-writers-20261008.tar.gz.schema.csv) preserves both snapshots' four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Enclosing records and common-union writer views | Unmeasured; no Linux-function/WK credit | Saved KVM `v_enclosing_record_update`: 4096 paired cases, zero differences; first arguments 32768–32771. |
 
-Retained v enclosing writers 20261008 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+## Current result and open problems
 
-Recorded invocation/tool observation (`v-enclosing-writers-20261008/host-complete/source-tail_write-entry.log`):
+Separate enclosing, mixed, record and union cohorts retain writer/excluded views, scalar executable bytes, volatile/atomic effects, idempotence and unchanged LLVM nonnull facts. The final verified cohort checks stock test-entry extents; record cohorts still mark one-body extraction untested. Host cohorts explicitly decline stock admission and KVM claims; the saved guest comparison is a separate representative root, with its absent BPF bitcode path retained as unknown. Linux source-export/CORE execution and rule-attributed WK gains remain unmeasured.
 
-!2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+Saved guest comparisons use LLVM 18.1.3 and historical image SHA-256
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`;
+plugin and source identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-Host contract controls explicitly decline stock admission claims. The CSV keeps each named control cohort, included/excluded shapes and byte/instruction-preservation observations separate. These checks do not establish KVM execution or admission of the source exports.
+## Table meaning
 
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `v-enclosing-writers-20261008/wk-current-core-row.json` | `admitted` | False |
-| `v-enclosing-writers-20261008/wk-current-core-row.json` | `compiled` | True |
-| `v-enclosing-writers-20261008/wk-previous-core-row.json` | `admitted` | False |
-| `v-enclosing-writers-20261008/wk-previous-core-row.json` | `compiled` | True |
-| `v-enclosing-writers-20261008/differential/comparison.json` | `differences` | 0 |
-| `v-enclosing-writers-20261008/core-after.log` | `diagnostic` | {"call_parameters":2,"container_relations":0,"field_accesses":2,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_ |
-
-
-[Key extract](v-enclosing-writers-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 1,748 regular members; 211 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
 ## Retention
 
-Raw retained: 8 extraction limitations. v-enclosing-writers-20261008/compiler/after/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. v-enclosing-writers-20261008/compiler/after/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. v-enclosing-writers-20261008/compiler/after/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All eight table-schema holds are resolved. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
