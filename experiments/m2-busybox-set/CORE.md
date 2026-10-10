@@ -22,6 +22,8 @@ The lock, schedule, printing and allocation families share a 1,193-function depe
 
 The new preparation graph removes five preemption scheduling/thunk names from this core set; [changed functions CSV](STATUS-110731-changes.csv) preserves their names. These graph changes do not establish source removal, a per-rule gain or BusyBox call frequency.
 
+Active `132432` [ready-object feedback/CSV](../../docs/history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) covers a selected cohort. Its full-image graph/admission join remains pending; the core measurements below retain completed `110731`.
+
 Core own-body admission remains 72; closure-complete remains 58, over this graph's 1,923 image members. [STATUS](STATUS.md) joins named stock outcomes.
 
 [Core CSV](CORE-110731.csv) preserves membership, reach and obstruction fields; [counts CSV](STATUS-110731-counts.csv) includes graph measurements. [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T110731Z.md) records the source batch. [Previous core](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-110731-join) preserves the prior graph.

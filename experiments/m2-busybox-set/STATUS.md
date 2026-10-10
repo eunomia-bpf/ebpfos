@@ -21,6 +21,8 @@ closure-complete 2,662/21,462 (12.40%),
 including auxiliaries. 20,968 image names measured; other bodies
 remain unmeasured. The changed persistent ELF is not recounted.
 
+Active `132432` [ready-object checkpoint/CSV](../../docs/history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md): 9,757 selected originals, 2,337 admitted / 2,203 closed; +34 admissions / +33 closures, zero selected losses. The 11,208 other originals are outside this comparison. Full-image admission/closure remains pending; earlier overlapping checkpoints are not additional gains. Entries were loaded, never executed.
+
 ## Main failure stages
 
 | Failure stage | Functions | Leading classes |
