@@ -64,6 +64,19 @@ repair in this case.
 
 ## Related lessons
 
+The [pipe-splice prototype](../../experiments/proto/splice-operations-transfer/README.md)
+also hit this warning in its native C++ client on 2026-10-10. Its first build
+put two independent conditionals on one line:
+`if (transfer!=0) bind(0); if (method==1) bind(1);`.
+G++ 13.3 reported one `-Werror=misleading-indentation` error at line 49 and
+returned 1 before any KVM execution. Separating the second conditional onto
+its own line preserved both actions and kept the warning policy unchanged.
+The [analysis and adjacent CSV](../../experiments/proto/splice-operations-transfer/analysis.md)
+cover `results/px1-splice-operations-transfer-20261010a/`, including compressed
+failed source/build log, separately from the 72 passing guest cases in run b.
+The same layout diagnostic applies outside Kbuild; neither occurrence is a
+runtime or verifier failure.
+
 [Double-shift defined counts](double-shift-width-and-defined-count.md) records
 the successful native experiment;
 [analysis failure versus a collected run](analysis-failure-versus-collected-run.md)
