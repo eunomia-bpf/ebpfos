@@ -2,7 +2,42 @@
 // Argument-ABI control: mixed scalar widths, with every tail value observable.
 typedef unsigned long long u64;
 struct input { u64 argument[5], result; };
-#ifdef UNUSED_POINTER_CONTROL
+#ifdef CODE_POINTER_CONTROL
+typedef u64 word;
+typedef void (*code_pointer)(void);
+#ifdef CODE_POINTER_WORD_CONTROL
+typedef word code_argument;
+#define CODE_ARGUMENT(value) (value)
+#else
+typedef code_pointer code_argument;
+#define CODE_ARGUMENT(value) ((code_pointer)(value))
+#endif
+static code_pointer code_saved;
+static word code_accumulator;
+__attribute__((noinline)) word code_produce(word seed) {
+  return (seed & 15) ? (seed | 1) : 0;
+}
+__attribute__((noinline)) void code_store(code_argument value, word salt) {
+  code_pointer pointer = (code_pointer)value;
+  code_pointer previous = code_saved;
+  code_saved = pointer;
+  code_accumulator = (code_accumulator ^ salt) + (previous == pointer ? 7 : 13);
+}
+__attribute__((noinline)) word code_observe(word salt) {
+  return (word)code_saved ^ code_accumulator ^ salt;
+}
+__attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+  code_accumulator = p->argument[2];
+  word a = code_produce(p->argument[0]);
+  code_store(CODE_ARGUMENT(a), p->argument[1]);
+  word b = code_produce(p->argument[1]);
+  code_store(CODE_ARGUMENT(b), p->argument[0]);
+  p->argument[3] = code_observe(0);
+  p->argument[4] = code_observe(p->argument[2]);
+  p->result = code_accumulator;
+  return 0;
+}
+#elif defined(UNUSED_POINTER_CONTROL)
 static volatile u64 unused_effect;
 __attribute__((noinline))
 u64 v_unused_produce(u64 seed) {

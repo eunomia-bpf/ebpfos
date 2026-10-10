@@ -8,6 +8,14 @@ The 2026-10-05 a7184ead native-import record corrected an earlier pointer-tag fi
 
 ## Root cause
 
+The 2026-10-10 callback-ABI host control repeated this trap: three attempted
+function-pointer attribute placements emitted no `code_kind` type annotation
+with Clang 18.1.3. They therefore do not count as tagged exclusion coverage.
+The final compiler test supplies an explicit LLVM type annotation and confirms
+refusal; it does not establish front-end tag recovery. Failed sources,
+assertions and the corrected check remain in
+`results/v-code-prototype-20261010.tar.gz`; [analysis/CSV](../../experiments/v-verifier/CODE-PROTOTYPES-20261010.md).
+
 The report identifies incorrect attribute placement and a missing assertion that the native fixture contained the intended tag. Inference: source spelling was accepted as evidence of emitted type metadata. [Whole native-import recovery record](https://github.com/eunomia-bpf/ebpfos/blob/a7184ead/experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/a7184ead).
 
 ## Options and trade-offs

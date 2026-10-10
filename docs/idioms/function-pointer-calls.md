@@ -61,6 +61,22 @@ argument and forwarding parameter, so a field writer reached through a
 private callback constructor stores the identity of the original function.
 Defined return effects are discovered but not yet encoded.
 
+An argument used only to store a function value or test its equality needs
+its code representation, not a readable memory object. Its physical BPF ABI
+may therefore carry the original 64-bit representation in a caller-owned
+scalar slot, retaining the logical function-pointer prototype for linking
+and target analysis. This transport does not assign new function identities
+or close a target set; any earlier closed-channel encoding remains unchanged.
+Every source store, equality and operand-producing effect stays in place.
+No data-pointer argument, address observation, indirect invocation, pointer
+arithmetic, atomic store or unknown forwarding is covered by this rule.
+Observed annotations and special ABI promises remain excluded. Available
+bodies must be rechecked after extraction, including prepared declarations
+whose real definitions later acquire an unsupported use. Destination write
+authority and every eventual invocation still require their existing proofs.
+The source width, integral address space and closed value-use graph establish
+bit-for-bit transport; no function prototype is treated as a sized data type.
+
 For supported field copies, the compiler encodes the whole dependency group
 or refuses it. Each copied load then carries the identity of its original
 function, and the destination stores that same identity at the original

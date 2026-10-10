@@ -1,0 +1,46 @@
+kind,function_or_control,before,after,paired_cases,differences,detail
+WK screening,set_emergency_nmi_handler,not_checked,pending,,,id=982; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,tasklet_setup,not_checked,pending,,,id=2989; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,tasklet_init,not_checked,pending,,,id=2991; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,open_softirq,not_checked,pending,,,id=3016; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,dl_server_init,not_checked,pending,,,id=4701; arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,cpufreq_add_update_util_hook,not_checked,pending,,,id=4820; arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22; per-CPU owned by U; no scoped check
+WK screening,ring_buffer_set_clock,not_checked,pending,,,id=7127; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,dynevent_cmd_init,not_checked,pending,,,id=8165; arg#4 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,bpf_mem_alloc_set_dtor,not_checked,pending,,,id=9822; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,setup_sysctl_set,not_checked,pending,,,id=14764; arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,acpi_os_set_prepare_sleep,not_checked,pending,,,id=15986; arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,serial8250_set_isa_configurator,not_checked,pending,,,id=18290; arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,devres_node_init,not_checked,pending,,,id=18929; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,ps2_init,not_checked,pending,,,id=19275; arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,acpi_pmtmr_register_suspend_resume_callback,not_checked,pending,,,id=20281; arg#0 reference type('FUNC_PROTO ') size cannot be determined: -22
+WK screening,klist_init,not_checked,pending,,,id=20528; arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+canonical stock KVM,dl_server_init-baseline,,rejected,,,rc=-22; processed=4; FUNC_PROTO size
+canonical stock KVM,dl_server_init-fixed,,own admitted,,,rc=0; processed=15; independent named root safe
+canonical stock KVM,tasklet_setup-baseline,,rejected,,,rc=-22; processed=3; FUNC_PROTO size
+canonical stock KVM,tasklet_setup-fixed,,own admitted,,,rc=0; processed=21; independent named root safe
+canonical stock KVM,open_softirq-baseline,,rejected,,,rc=-22; processed=4; FUNC_PROTO size
+canonical stock KVM,open_softirq-fixed,,rejected,,,rc=-22; processed=17; unbounded map-value index
+KVM differential,pointer-control,,pass,4096,0,six output words; distinct returns=2355; three named globals safe; processed 59 insns
+KVM differential,pointer-control-final,,pass,4096,0,six output words; distinct returns=2355; three named globals safe; processed 59 insns
+pre-rule KVM control,word-control-final,,admitted; not executed,0,,three named globals safe; processed 58; canonical syscall test_run -524; separate native completed 4096; no paired BPF execution
+host diagnostic,host-code-final-passed,,pass,,,"{""changed_body_rechecked"":true,""excluded"":7,""extracted_declaration_consistent"":true,""idempotent"":true,""lowered"":3,""native_unchanged"":true,""producer_effect_retained"":true,""stale_data_pointer_descriptor_excluded"":true}"
+host diagnostic,host-unused-final,,pass,,,"{""changed_body_rechecked"":true,""excluded"":7,""extracted_declaration_consistent"":true,""idempotent"":true,""lowered"":6,""native_unchanged"":true,""unknown_annotations_excluded"":true}"
+host diagnostic,host-numeric-final,,pass,,,"{""definitions_rechecked"":true,""excluded_profiles"":[""read"",""write"",""rebuild"",""escape"",""store"",""owned""],""extracted_declaration_abi_retained"":true,""instructions_preserved"":true,""no_read_authority_added"":true,""numeric_profiles"":[""hash"",""member"",""equal""],""stock_admission_claim"":false}"
+retained failed development diagnostic,host-code-complete-run.log,,failed,,,AssertionError: declare !dbg !26 !ebpfos.source.value-abi !34 dso_local void @save(ptr nocapture readonly) local_unnamed_addr #3
+retained failed development diagnostic,host-code-final-run.log,,failed,,,AssertionError: define dso_local void @tagged(ptr nocapture readonly %scalar_tail) local_unnamed_addr #10 !dbg !155 !ebpfos.source.value-abi !108 {
+retained failed development diagnostic,host-code-final-verified-run.log,,failed,,,"subprocess.CalledProcessError: Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/v-code-prototype-20261010/code-arg-packets.so', '-passes=ebpfos-scalar-arg-packets,verify', 'results/v-code-prototype-20261010/host-code-final-verified/stale.ll', '-o', 'results/v-code-prototype-20261010/host-code-final-verified/stale.bc']' returned non-zero exit status 1."
+retained failed development diagnostic,host-code-passed-run.log,,failed,,,"subprocess.CalledProcessError: Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/v-code-prototype-20261010/code-arg-packets.so', '-passes=ebpfos-scalar-arg-packets,verify', 'results/v-code-prototype-20261010/host-code-passed/stale.ll', '-o', 'results/v-code-prototype-20261010/host-code-passed/stale.bc']' returned non-zero exit status 1."
+retained failed development diagnostic,host-code-pointer-tag-run.log,,failed,,,AssertionError: define dso_local void @tagged(ptr nocapture readonly %scalar_tail) local_unnamed_addr #10 !dbg !155 !ebpfos.source.value-abi !160 {
+retained failed development diagnostic,host-code-run.log,,failed,,,AssertionError: define dso_local void @tagged(ptr nocapture readonly %scalar_tail) local_unnamed_addr #10 !dbg !155 !ebpfos.source.value-abi !160 {
+retained failed development diagnostic,host-code-verified-run.log,,failed,,,"subprocess.CalledProcessError: Command '['opt-18', '-load-pass-plugin=/workspaces/repository/.build/v-code-prototype-20261010/code-arg-packets.so', '-passes=ebpfos-scalar-arg-packets,verify', 'results/v-code-prototype-20261010/host-code-verified/stale.ll', '-o', 'results/v-code-prototype-20261010/host-code-verified/stale.bc']' returned non-zero exit status 1."
+host diagnostic,scoped-compile.log,,failed before compilation,,,types.so shadowed standard-library types; Python -P completed scoped compilation; objects unchanged after final descriptor repair
+identity,eBPF differential image,,,,,.build/kernel-x86_64/arch/x86/boot/bzImage; sha256=7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+identity,canonical admission/native image,,,,,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage; sha256=b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+compiler identity,abi.so,,,,,sha256=a494981fb7d1a029f14a74c11b87b187c0ee371e7dc99257d74c51eab60c79d8
+compiler identity,arg-packets.so,,,,,sha256=32997c4034af669f58b3a1d91c038ea116353e43160770cec3b0169448b38a69
+compiler identity,assembly.so,,,,,sha256=7595a496407e39a6fd13edc45994f714bfd33acad14f9531ebbc7e43fd12ea01
+compiler identity,code-arg-packets.so,,,,,sha256=726184fa2ddeea4e591e53322a17f8fc0ff093498c44c5552a31d4e57e5ffc41
+compiler identity,subprograms.so,,,,,sha256=5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+compiler identity,types.so,,,,,sha256=b25ce349c602e146789b981fed872f8e89ad4a8fc25b72b5580dede85dd771bd
+retained failed development diagnostic,word-control/native-source.log,,failed before KVM,,,initial source typedef/redefinition error; corrected word control admitted but did not execute on canonical
