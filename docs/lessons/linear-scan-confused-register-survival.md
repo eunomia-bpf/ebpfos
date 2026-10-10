@@ -1,0 +1,27 @@
+# A linear instruction scan confused register survival with code order
+
+The old pointer-use analysis looked for register writes between a producer and consumer in bytecode order. A write on an unrelated branch could reject a valid value relation, while loops and instruction boundaries needed actual control-flow reasoning. Source value flow depends on paths that reach the use, not on all instructions printed between two addresses. [September 1 repair](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3).
+
+## What happened
+
+On 2026-09-01 [33415aa7](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3) replaced a straight scan in `register_survives_in_body` with a CFG traversal carrying a clobbered bit. The old loop examined every instruction index between the selected definition and use and rejected any modeled write to the register. The new search checks instruction starts, skips the second half of a two-slot immediate and follows actual branches/exits. It requires a reachable consumer and refuses if a reaching path carries a clobber; a call's argument/result-register clobbers and the modeled atomic writes also matter. Its `definition_at_first` option resets the bit on revisiting the producing instruction. That means a fresh definition at the same site, not proof that successive memory reads return identical bits. [Whole patch](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3).
+
+The committed fixture loads R6, branches over an R6 overwrite followed by an exit, then uses R6 on the other branch. The old linear rule sees the unrelated overwrite; the new search reports survival. Changing that exit to a jump reaching the use makes survival false. Changing it to a backedge through the producing load stays false by default but passes with definition refresh enabled. An unreachable consumer remains false, and reversed query extents refuse. The pointer-load candidate consumer requires both dominance and survival and enables refresh for the selected load. These are inspected host assertions with no dedicated raw guest witness, execution comparison or measured admission gain in this commit. [Patch and complete added fixture](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3).
+
+The [then-current design](https://github.com/eunomia-bpf/ebpfos/blob/33415aa7d45dc9f064b2dc30644081e9959244f3/docs/design.md) still described native migration adapters; this repair belongs to its retired Python request packer. It is evidence of an analysis defect and scoped host repair, not permission to restore pointer projections or bytecode rewriting under today's [compilation design](../design.md).
+
+## Root cause
+
+Textual order was used as a substitute for path reachability and value definition. Dominance alone did not answer whether intervening execution overwrote the register. This is distinct from the [move transfer bug](overwritten-register-kept-pointer-alias.md), which retained an alias after an actual overwrite, and the [unique-predecessor search](unique-predecessor-walk-missed-dominating-facts.md), which failed to discover dominating source alignment. [Actual old/new survival rules](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3).
+
+## Options and trade-offs
+
+The linear rule is inexpensive and conservative for the retained disjoint-clobber example, but can leave valid pointer flow unsupported because of block layout. Ignoring writes would accept invalid relations. CFG traversal distinguishes reaching clobbers and fresh definitions at added host-analysis cost, while its modeled instruction effects still limit what it establishes. A current C++ LLVM pass can follow SSA definitions, dominance and complete memory/call effects before register allocation rather than reconstruct them to substitute bytecode. That costs compiler effort, preserves Linux value flow and leaves stock pointer and lifetime obligations unchanged. The patch measures no execution speed or whole-kernel coverage gain; analysis success alone supplies neither stock admission nor semantic equivalence. [Repair and consumers](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3), [design P2–P4/P6](../design.md).
+
+## Decision and rule location
+
+The historical packer used CFG-based survival together with dominance. Its implementation is retired. [Design Compilation and Verification](../design.md) owns genuine source value flow and unchanged stock admission; [AGENTS.md](../../AGENTS.md) excludes structure-hiding bytecode repairs. The recorded linear-search defect was repaired in its scope, while faithful full-closure pointer/effect compilation remains **open**. [Source outcome](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3), [provenance obligation](loaded-pointer-is-scalar.md).
+
+## Notice it early
+
+Pair a disjoint exiting clobber with a clobber that reaches the same use. Include unreachable uses, a loop revisiting the definition, call-clobbered registers and two-slot instruction boundaries. Inspect which actual definition supplies the use; refreshing a producing load does not prove equal values across time. These controls are motivated by the retained fixture, not new execution results. [September fixture](https://github.com/eunomia-bpf/ebpfos/commit/33415aa7d45dc9f064b2dc30644081e9959244f3).
