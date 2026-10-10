@@ -1,15 +1,11 @@
 # One robust-list offset across two layouts
 
-**Question:** can one owner's robust list contain locks with two different
-link-to-futex offsets, and clean up both by changing `futex_offset`?
-
 **Setup:** native C++17 in four-vCPU KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0, QEMU 8.2.2.
 Two explicit C++ layouts put the held word 8 or 16 bytes after the list link;
 each also has a mapped, aligned unrelated field at the other offset.
-A child owns two locks in one registered robust list and blocks in a pipe
-read. `get_robust_list` and proc confirm registration and actual owner sleep.
-The parent changes the head offset while the owner is blocked. Pending is null;
+Child owns two locks in one robust list, blocks in pipe read; get_robust_list/proc confirm registration/sleep.
+Parent changes head offset while owner blocked; pending null;
 both nodes and every field remain mapped. No mutex implementation is copied.
 
 One parent waiter per held word sleeps on its shared key using
@@ -34,7 +30,7 @@ locks. `H` is the original owner TID plus `FUTEX_WAITERS`; `D` is
 Ordinary unrelated fields contain `0x3fffffff`, which does not match the
 owner. Each mixed case left one waiter asleep across a deliberate 5 ms
 observation. A manual wake then drained it without changing its held word.
-These wakes are diagnostic cleanup, not recovery. Raw wait returns were zero;
+Diagnostic wakes are not recovery; raw wait returns zero;
 mutex acquisition and `EOWNERDEAD` recovery are outside the experiment.
 
 The offset store plus two clock calls took 0.170–0.780 us, median 0.205 us;
@@ -45,10 +41,7 @@ took 0.039–5.145 ms after the timestamp immediately before owner exit, median
 retained. Boot reported TSC skew and selected `kvm-clock`; these are measurements,
 not latency bounds.
 
-**What it teaches:** a list-wide offset cannot describe mixed link-to-word
-positions. Updating it can strand one lock, or alter an unrelated field that
-happens to contain the dying owner ID. Per-object layout information alone
-does not change this registration ABI.
+**Open:** list-wide offset cannot describe mixed layouts; changing it strands one lock or changes an unrelated owner-ID field. Per-object layout information does not change registration ABI. Inaccessible-node cleanup remains untested.
 [Lesson](../../../docs/lessons/px1-robust-futex-mixed-offsets.md).
 
 **Limits:** constructed native robust ABI states, not valid mixed-layout
@@ -56,14 +49,6 @@ pthread mutexes or a Linux defect. No eBPF admission, BTF migration, concurrent
 owner mutation, PI locking, code replacement or storage reclamation.
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../results/px1-robust-futex-mixed-layouts-20261010a/).
-All 30 records parsed without repair. Results untracked; existing kernel image
-read in place, temporary executable/initramfs removed. No whole-image batch.
+30 records parsed without repair; existing image read in place; executable/initramfs removed; no whole-image batch.
 
-```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-mixed-layouts \
-  --out results/px1-robust-futex-mixed-layouts-REPEAT
-```
-
-**Next question:** does an inaccessible first robust node prevent owner-death
-cleanup for later locks whose nodes and words are still accessible?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md). [Audit](../../../results/docs-cleanup-robust-futex-mixed-layouts-20261010.tar.gz).
