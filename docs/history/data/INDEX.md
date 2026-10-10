@@ -1747,15 +1747,15 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-memory-prototypes-kvm-20261008.tar.gz | 3,219,456 | 2026-10-08 | P: p-memory-prototypes-kvm-20261008 | [analysis](p-memory-prototypes-kvm-20261008.tar.gz.md) | [CSV](p-memory-prototypes-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-memory-prototypes-wk-20261008.tar.gz | 684,032 | 2026-10-08 | P: p-memory-prototypes-wk-20261008 | [analysis](p-memory-prototypes-wk-20261008.tar.gz.md) | [CSV](p-memory-prototypes-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-memory-prototypes-wk-baseline-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-memory-prototypes-wk-baseline-20261008 | [analysis](p-memory-prototypes-wk-baseline-20261008.tar.gz.md) | [CSV](p-memory-prototypes-wk-baseline-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-memory-prototypes-work-20261008.tar.gz | 258,048 | 2026-10-08 | P: p-memory-prototypes-work-20261008 |  |  | retained archive |
-| p-proof-df-20261008.tar.gz | 4,882,432 | 2026-10-08 | P: p-proof-df-20261008 |  |  | retained archive |
-| p-proof-df-final-kvm-20261008.tar.gz | 217,088 | 2026-10-08 | P: p-proof-df-final-kvm-20261008 |  |  | retained archive |
-| p-proof-df-kvm-20261008.tar.gz | 212,992 | 2026-10-08 | P: p-proof-df-kvm-20261008 |  |  | retained archive |
-| p-sha-alias-kvm-20261008.tar.gz | 200,704 | 2026-10-08 | P: p-sha-alias-kvm-20261008 |  |  | retained archive |
-| p-shuffle-final-kvm-20261008.tar.gz | 1,527,808 | 2026-10-08 | P: p-shuffle-final-kvm-20261008 |  |  | retained archive |
-| p-tail-calls-kvm-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-tail-calls-kvm-20261008 |  |  | retained archive |
-| p-tail-mc-20261008.tar.gz | 901,120 | 2026-10-08 | P: p-tail-mc-20261008 |  |  | retained archive |
-| p-tail-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-tail-wk-20261008 |  |  | retained archive |
+| p-memory-prototypes-work-20261008.tar.gz | 258,048 | 2026-10-08 | P: p-memory-prototypes-work-20261008 | [analysis](p-memory-prototypes-work-20261008.tar.gz.md) | [CSV](p-memory-prototypes-work-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-proof-df-20261008.tar.gz | 4,882,432 | 2026-10-08 | P: p-proof-df-20261008 | [analysis](p-proof-df-20261008.tar.gz.md) | [CSV](p-proof-df-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-proof-df-final-kvm-20261008.tar.gz | 217,088 | 2026-10-08 | P: p-proof-df-final-kvm-20261008 | [analysis](p-proof-df-final-kvm-20261008.tar.gz.md) | [CSV](p-proof-df-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-proof-df-kvm-20261008.tar.gz | 212,992 | 2026-10-08 | P: p-proof-df-kvm-20261008 | [analysis](p-proof-df-kvm-20261008.tar.gz.md) | [CSV](p-proof-df-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-sha-alias-kvm-20261008.tar.gz | 200,704 | 2026-10-08 | P: p-sha-alias-kvm-20261008 | [analysis](p-sha-alias-kvm-20261008.tar.gz.md) | [CSV](p-sha-alias-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-shuffle-final-kvm-20261008.tar.gz | 1,527,808 | 2026-10-08 | P: p-shuffle-final-kvm-20261008 | [analysis](p-shuffle-final-kvm-20261008.tar.gz.md) | [CSV](p-shuffle-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-tail-calls-kvm-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-tail-calls-kvm-20261008 | [analysis](p-tail-calls-kvm-20261008.tar.gz.md) | [CSV](p-tail-calls-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-tail-mc-20261008.tar.gz | 901,120 | 2026-10-08 | P: p-tail-mc-20261008 | [analysis](p-tail-mc-20261008.tar.gz.md) | [CSV](p-tail-mc-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-tail-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-tail-wk-20261008 | [analysis](p-tail-wk-20261008.tar.gz.md) | [CSV](p-tail-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-address-writers-20261008.tar.gz | 4,096 | 2026-10-08 | U: u-address-writers-20261008 |  |  | retained archive |
 | u-coalesced-contracts-20261008.tar.gz | 4,096 | 2026-10-08 | U: u-coalesced-contracts-20261008 |  |  | retained archive |
 | u-coalesced-writes-20261008.tar.gz | 4,096 | 2026-10-08 | U: u-coalesced-writes-20261008 |  |  | retained archive |
@@ -1783,17 +1783,17 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-writer-footprints-20261008.tar.gz | 4,096 | 2026-10-08 | U: u-writer-footprints-20261008 |  |  | retained archive |
 | u-writer-guards-20261008.tar.gz | 4,096 | 2026-10-08 | U: u-writer-guards-20261008 |  |  | retained archive |
 | u-writer-joins-20261008.tar.gz | 4,096 | 2026-10-08 | U: u-writer-joins-20261008 |  |  | retained archive |
-| v-abi-isolation-20261008.tar.gz | 262,144 | 2026-10-08 | V: v-abi-isolation-20261008 |  |  | retained archive |
-| v-address-equality-20261008.tar.gz | 319,488 | 2026-10-08 | V: v-address-equality-20261008 |  |  | retained archive |
-| v-bounded-writer-indices-20261008.tar.gz | 5,107,712 | 2026-10-08 | V: v-bounded-writer-indices-20261008 |  |  | retained archive |
-| v-callsite-contracts-20261008.tar.gz | 610,304 | 2026-10-08 | V: v-callsite-contracts-20261008 |  |  | retained archive |
-| v-common-union-20261008.tar.gz | 24,883,200 | 2026-10-08 | V: v-common-union-20261008 |  |  | retained archive |
-| v-conditional-outputs-20261008.tar.gz | 282,624 | 2026-10-08 | V: v-conditional-outputs-20261008 |  |  | retained archive |
-| v-constant-table-loads-20261008.tar.gz | 688,128 | 2026-10-08 | V: v-constant-table-loads-20261008 |  |  | retained archive |
-| v-debug-name-contracts-20261008.tar.gz | 126,976 | 2026-10-08 | V: v-debug-name-contracts-20261008 |  |  | retained archive |
-| v-enclosing-writers-20261008.tar.gz | 9,617,408 | 2026-10-08 | V: v-enclosing-writers-20261008 |  |  | retained archive |
-| v-extracted-writer-calls-20261008.tar.gz | 4,956,160 | 2026-10-08 | V: v-extracted-writer-calls-20261008 |  |  | retained archive |
-| v-fixed-array-outputs-20261008.tar.gz | 499,712 | 2026-10-08 | V: v-fixed-array-outputs-20261008 |  |  | retained archive |
+| v-abi-isolation-20261008.tar.gz | 262,144 | 2026-10-08 | V: v-abi-isolation-20261008 | [analysis](v-abi-isolation-20261008.tar.gz.md) | [CSV](v-abi-isolation-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-address-equality-20261008.tar.gz | 319,488 | 2026-10-08 | V: v-address-equality-20261008 | [analysis](v-address-equality-20261008.tar.gz.md) | [CSV](v-address-equality-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-bounded-writer-indices-20261008.tar.gz | 5,107,712 | 2026-10-08 | V: v-bounded-writer-indices-20261008 | [analysis](v-bounded-writer-indices-20261008.tar.gz.md) | [CSV](v-bounded-writer-indices-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-callsite-contracts-20261008.tar.gz | 610,304 | 2026-10-08 | V: v-callsite-contracts-20261008 | [analysis](v-callsite-contracts-20261008.tar.gz.md) | [CSV](v-callsite-contracts-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-common-union-20261008.tar.gz | 24,883,200 | 2026-10-08 | V: v-common-union-20261008 | [analysis](v-common-union-20261008.tar.gz.md) | [CSV](v-common-union-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-conditional-outputs-20261008.tar.gz | 282,624 | 2026-10-08 | V: v-conditional-outputs-20261008 | [analysis](v-conditional-outputs-20261008.tar.gz.md) | [CSV](v-conditional-outputs-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-constant-table-loads-20261008.tar.gz | 688,128 | 2026-10-08 | V: v-constant-table-loads-20261008 | [analysis](v-constant-table-loads-20261008.tar.gz.md) | [CSV](v-constant-table-loads-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-debug-name-contracts-20261008.tar.gz | 126,976 | 2026-10-08 | V: v-debug-name-contracts-20261008 | [analysis](v-debug-name-contracts-20261008.tar.gz.md) | [CSV](v-debug-name-contracts-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-enclosing-writers-20261008.tar.gz | 9,617,408 | 2026-10-08 | V: v-enclosing-writers-20261008 | [analysis](v-enclosing-writers-20261008.tar.gz.md) | [CSV](v-enclosing-writers-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| v-extracted-writer-calls-20261008.tar.gz | 4,956,160 | 2026-10-08 | V: v-extracted-writer-calls-20261008 | [analysis](v-extracted-writer-calls-20261008.tar.gz.md) | [CSV](v-extracted-writer-calls-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-fixed-array-outputs-20261008.tar.gz | 499,712 | 2026-10-08 | V: v-fixed-array-outputs-20261008 | [analysis](v-fixed-array-outputs-20261008.tar.gz.md) | [CSV](v-fixed-array-outputs-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
 | v-fixed-memory-intrinsics-20261008.tar.gz | 811,008 | 2026-10-08 | V: v-fixed-memory-intrinsics-20261008 |  |  | retained archive |
 | v-forward-enums-20261008.tar.gz | 1,417,216 | 2026-10-08 | V: v-forward-enums-20261008 |  |  | retained archive |
 | v-forward-outputs-20261008.tar.gz | 765,952 | 2026-10-08 | V: v-forward-outputs-20261008 |  |  | retained archive |
