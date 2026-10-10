@@ -443,7 +443,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Historical workload reproduction and oracle limits](lessons/historical-workload-oracles.md) — External workload setup, adapters, subsets and expected-state observations summarized with their original evidence.
 - [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting problems summarized without reviving their evaluation harnesses.
 - [Global hook enablement affected cgroups without a policy](lessons/global-hook-enable-versus-cgroup-scope.md) — A globally enabled pathname hook can impose work on tasks with no effective policy when it changes lookup mode before checking the task’s cgroup.
-- [Estimated capacity was presented as a system limit](lessons/capacity-extrapolation-versus-observed-limit.md) — Multiplying a measured per-object cost by a chosen memory budget does not establish the point where a concurrent system becomes unusable.
 - [A flush Boolean did not say whether the work completed](lessons/flush-return-versus-work-completion.md) — A source-based oracle correction separated the API's waited flag from actual joined completion.
 
 - [A call-binding report counted unknown writes but omitted their source sites](lessons/field-binding-write-site-publication.md) — Publishing existing store rows and unknown reasons made unresolved binding counts attributable without changing target decisions.
@@ -457,7 +456,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [The mechanism defined its own successful workload class](lessons/mechanism-defined-success-domain.md) — A design cannot demonstrate useful coverage by defining eligible workloads as exactly those its mechanism can express.
 - [BPF-lowered IR was not a native differential oracle](lessons/bpf-specific-ir-native-retarget.md) — A failed x86 retargeting attempt left the independent oracle to the original control bitcode in a separate native guest.
 
-- [An unavailable comparison was treated as an overhead result](lessons/missing-comparison-as-performance-evidence.md) — Failure to construct a feature-equivalent comparison leaves a measurement incomplete.
 - [Cached preparation omitted the source target-set reports](lessons/cached-source-binding-reports.md) — Caching the same preparation's reports and normalized settings restored current target attribution without new admission claims.
 - [Raw compilation rows stopped reporting after the guest loads finished](lessons/report-enrichment-after-load.md) — Missing candidate annotations broke host publication, which was recovered from saved stock records without rerunning KVM.
 - [A focused copy fixture bypassed the full pass’s earlier lowering](lessons/fixture-bypassed-production-pass-order.md) — A test of one production helper does not cover the complete compiler pass when an earlier transformation consumes the same source operation first.
@@ -495,7 +493,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [One read did not establish complete payload contents](lessons/single-read-versus-complete-payload.md) — A successful read may return only part of a regular or FUSE file.
 - [Independent hardware-random calls need relationship checks](lessons/random-instruction-differential.md) — Separate native and compiled random words cannot serve as equal replay inputs, so the control checks defined flags and value relationships.
 - [A passing random sample never exercised failure](lessons/random-failure-unobserved.md) — Zero observed failures leave the carry-clear return branch untested despite passing conditional assertions.
-- [The benchmark label did not identify the actual operation](lessons/benchmark-label-versus-source-operation.md) — A paper description or workload name can differ from the pinned benchmark’s source operation.
 - [The FUSE baseline imposed an extra write-denial policy](lessons/baseline-added-write-denial.md) — A read-only test command does not make read-only and writable views feature-equivalent.
 - [Repeated Bazel samples could reuse a cached action](lessons/cached-build-versus-repeated-action-execution.md) — A repeated build command need not execute its action again.
 - [Read probes changed access time in a preservation oracle](lessons/read-access-time-versus-object-preservation.md) — Requiring every timestamp to remain unchanged after reading files or enumerating directories can mistake normal Linux access-time updates for mutation by the mechanism under test.
@@ -512,8 +509,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [Most lookup cost remained before the BPF decision](lessons/negative-dispatch-cost-before-bpf.md) — Reducing program invocations does not remove the dispatch work done to decide whether a program should run.
 - [Disabled hook state still enlarged ordinary lookup code](lessons/inactive-hook-inlined-stack-footprint.md) — A false static-key branch does not by itself remove the compiler’s surrounding stack allocation and control flow.
 - [Per-component BPF counters changed the measured policy](lessons/bpf-measurement-counters-perturbed-policy.md) — Adding map lookups and atomic counters to prove policy engagement can materially change the fast path being measured.
-- [Lookup-rule counts omitted the directory-view writes](lessons/lookup-rule-count-omitted-readdir-writes.md) — Counting only one part of a policy’s required state can make a rule-shape change appear to reduce update cost.
-- [Twenty samples made nearest-rank p99 the maximum](lessons/sparse-tail-percentile-is-maximum.md) — A high percentile from a small sample can simply select the largest observation.
 - [An unattached row did not establish a never-attached control](lessons/unattached-row-versus-never-attached-control.md) — A baseline row with no program currently attached does not prove that the surrounding process or system never activated the hook.
 - [A PASS policy measured the complete hook path](lessons/pass-policy-versus-static-branch-cost.md) — A policy returning PASS still pays every operation required to reach and invoke it.
 - [A later assembly failure displaced the first reported blocker](lessons/first-emitted-failure-attribution.md) — Category-first parsing relabelled 349 functions and sent 238 to a different owner without rerunning compilation.
@@ -686,7 +681,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [The FUSE directory callback ignored continuation offsets](lessons/fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
 - [A successful action wrote markers the exact oracle rejected](lessons/marker-newline-versus-exact-oracle.md) — An extra newline in a synchronization marker can make a successful application fail an exact string oracle.
 - [Guest Git rejection silently left kernel metadata empty](lessons/guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.
-- [Old workload numbers named different current cases](lessons/reused-workload-numbering.md) — Reusing a short workload ID for a different operating-system workflow makes plans and result interpretation ambiguous.
 - [Each experiment copied its privileged lifecycle](lessons/copied-privileged-experiment-lifecycle.md) — Suite-local cgroup, attachment, child and cleanup code can diverge as new workloads are added.
 - [A process matcher selected its own shell command](lessons/process-command-text-self-match.md) — Literal search strings in the invoking shell matched its own argument text.
 - [A debug fragment covered the entire variable and invalidated the fixture](lessons/debug-fragment-whole-variable.md) — LLVM rejected the metadata control before it could test whether a valid partial source description was usable.
