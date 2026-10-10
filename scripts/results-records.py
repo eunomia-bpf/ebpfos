@@ -196,6 +196,13 @@ def inspect(names):
             def read_member(member_name, size, source):
                 members.append((member_name, size))
                 base = Path(member_name).name.lower()
+                if base.startswith("guest-logs") and base.endswith((".tar.gz", ".tar.xz")):
+                    with source() as raw_stream, tarfile.open(fileobj=raw_stream, mode="r|*") as guest_logs:
+                        for guest_member in guest_logs:
+                            if guest_member.isfile():
+                                read_member(member_name + ":" + guest_member.name,
+                                            guest_member.size, lambda: guest_logs.extractfile(guest_member))
+                    return
                 if base.endswith((".o", ".elf", ".so")):
                     with source() as stream:
                         header = stream.read(20)
@@ -461,6 +468,7 @@ def key_log_line(member, line, base=None):
     is_input = bool(re.search(r"command|identity|version|kernel-head", base))
     is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
     return bool(is_input or is_summary or IMPORTANT.search(line) or
+                re.search(r"\bPX[0-9]+_[A-Z_]*(?:DEVICE|CASE|ROW|RESULT)\b", line) or
                 re.fullmatch(r"(?:Ran \d+ tests? in [\d.]+s|OK)", line) or
                 re.search(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line) or
                 re.search(r"!read_ok|\bexpected=|wasn't created|misaligned|prohibited|jump out of range|unknown (?:opcode|func)|stack of .*too deep", line) or

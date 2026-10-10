@@ -1,0 +1,9 @@
+# Guest outcomes inside nested archives
+
+The [in-flight DMA reprogramming record](../history/data/px3-device-inflight-reprogram-20261010-01.md) stored its device observations, case outcomes and timings in `results/px3-device-inflight-reprogram-20261010-01/guest-logs-recovered.tar.gz`, inside a raw run directory. The first result reader selected the outer console exit and recovery metadata but skipped that archive. Its extract therefore lacked the workload observations despite having no extraction warning.
+
+On 2026-10-10 the reporting reader was corrected to stream regular members of `guest-logs*.tar.gz` / `.tar.xz` through the existing text reader. It preserves archive/member coordinates and recognizes the observed prototype device and case markers. The corrected adjacent CSV retains the DMA modes, destinations, completion outcomes and timing fields. Validation compared the extracted device, case and result lines against a separate streamed reading of `kernel.log`. No archive member was installed on disk and no guest was rerun. Compiler inputs and images remain excluded from copying.
+
+The original transport error is separate: a shutdown notice interrupted the base64 archive in the serial console. The run retains the original console, decoder error and recovery metadata; the recovered gzip payload passed its checksum check. The [serial-record lesson](interleaved-serial-records.md) describes the same observed trap and the limits of repairing only an exact known insertion. A repaired transport and a zero exit do not replace the workload observations.
+
+When reviewing a directory, list its nested guest-log archive before deciding that the console is the complete evidence. Keep the original transport failure alongside the recovered outcomes. [Execution evidence](../../AGENTS.md) owns publication and raw retirement; this lesson adds no admission rule.
