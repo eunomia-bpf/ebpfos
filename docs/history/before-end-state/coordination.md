@@ -39,3 +39,12 @@ results in `implementation.md` (the coordinator keeps it current).
 6. Record accepted results (one line, commit id) in `implementation.md` and
    abandoned paths in `history/2026-10-01-abandoned-paths.md`; commit and push.
 7. Keep each run short; lanes run detached and outlive the coordinator.
+
+## Disk budget
+
+`/workspaces` is one 125G volume shared by every lane. On 2026-10-02 it filled
+to 100% and every assistant run exited at start (`No space left on device`). Keep
+it under 80%: reuse one kernel build directory per variant, delete build
+output of stopped lanes, keep large images and IR out of `results/` unless a
+commit cites them, and compress finished lanes' result directories in place
+(`dir.tar.gz`). The coordinator checks `df -h /workspaces` at every review.

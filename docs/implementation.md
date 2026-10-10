@@ -44,6 +44,12 @@ now on:
 5. **Detour check at every review**: is WK running and did the admitted
    count rise; is each lane fixing its largest cluster with a generic rule;
    is the core first; was scope added.
+6. **Lane rules** (the reasons are in [`lessons.md`](lessons.md)): WK is the
+   only full run, and a quick check covers only the functions a rule touches;
+   compute a rule's expected gain from WK's rows before trying it; fix your
+   regressions before adding rules; one owner per idiom, design and code; a
+   design-level question gets a half-page end-state rule and one stock KVM
+   control before code.
 
 Reports are short: a table of rule, functions newly admitted, differential
 test. Disk is shared (125 GB): never copy the canonical IR/BTF/images; keep
@@ -54,11 +60,11 @@ raw outputs compressed.
 | Lane | Model | Work | Oracle |
 |---|---|---|---|
 | WK | assistant (assistant model) | Whole-image batch: compile and verify every IR function on its own, cluster failures, derive closure-complete | `experiments/wk-whole-kernel/STATUS.md` (one page) and compressed per-function table |
-| U | assistant (assistant model) | Effect idioms as compiler rules (field and global writes, locking, allocation and ownership, reference counts, per-CPU, unknown loop bounds), largest WK cluster first, core first | Admitted-count increase in the next full run; one differential test per rule |
+| U | assistant (assistant model) | Effect idioms as compiler rules (field and global writes, locking, allocation and ownership, reference counts, unknown loop bounds), largest WK cluster first, core first; owner of per-CPU (design and code) and of the memory-model control (BTF-typed pointers, typed pointer-chain reads, field write authority checked by L1) | Admitted-count increase in the next full run; one differential test per rule |
 | V | assistant (assistant model) | Type idioms as compiler rules (lists and container-of, RCU, user-memory transfers, tagged pointers, unions/bitfields, offset bounds, barriers), largest WK cluster first, core first | Same |
 | P | assistant (assistant model) | Assembly-file functions through the LLVM MC lifter, core and most-reached first | Same; one differential test per instruction family |
 | SC | assistant (assistant model) | Static calls and indirect calls: close target sets so closures stop reaching unavailable bodies and unresolved calls | Barrier table and closure-complete from the next full run |
-| M2 | assistant (assistant model) | Freeze switching into an obligation list; core common closure (`CORE.md`); one-page STATUS joined with WK | `CORE.md`, `docs/idioms/component-switching.md` obligation list |
+| M2 | assistant (assistant model) | Switching frozen as an obligation list; core common closure (`CORE.md`); documentation cleanup: one-page STATUS pages, round narratives and superseded experiments moved to `docs/history/` | `CORE.md`; every STATUS page one page; links and tools still working |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |

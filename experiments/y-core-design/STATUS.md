@@ -1,6 +1,6 @@
 # Lane Y status (2026-10-01)
 
-- Design study: `docs/core-design.md`, pinned kernel gitlink `2400d1dfff70`.
+- Design study: `docs/history/before-end-state/core-design.md`, pinned kernel gitlink `2400d1dfff70`.
 - Works: source-referenced compilation/linking account, five core-subsystem
   mappings, bootstrap order, and ranked deciding experiments.
 - Raw evidence: no new execution; linked KVM records in P, F, G, U and M3

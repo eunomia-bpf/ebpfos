@@ -15,7 +15,9 @@ Keep rules few and non-contradictory. Before adding one, delete or merge an
 existing rule covering the same ground; each rule lives in exactly one place,
 and skills/prompts reference this file instead of restating it. Raw user
 quotes go in `docs/user-instruction.md`; the current TODO is
-`docs/implementation.md`; history goes in `docs/history/`.
+`docs/implementation.md`; history goes in `docs/history/`. Traps and
+toolchain facts learned the hard way go in `docs/lessons.md`: read it before
+starting, and add an entry in the same commit when you hit a new one.
 
 ## Git workflow and roles
 
