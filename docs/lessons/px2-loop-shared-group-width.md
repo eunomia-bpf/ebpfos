@@ -1,8 +1,10 @@
 # Smaller shared loop groups saved text without a consistent BPF timing gain
 
+Reducing a shared loop body's width changes both helper text and each caller's inline remainder. A smaller admitted closure can require more calls and still have no consistent BPF timing advantage; source call counts alone do not select a faithful, fast compiler placement.
+
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/loop-shared-group-width/README.md),
+The 2026-10-10 [7c73e44e](https://github.com/eunomia-bpf/ebpfos/commit/7c73e44e) [prototype and analysis](../../experiments/proto/loop-shared-group-width/README.md),
 [summary](../../experiments/proto/loop-shared-group-width/results.csv),
 [paired differences](../../experiments/proto/loop-shared-group-width/paired.csv),
 [all samples](../../experiments/proto/loop-shared-group-width/samples.csv),
@@ -38,7 +40,7 @@ where sixteen-step skips its helper. Source accounting is not dynamic call
 measurement. Both zero-count BPF variants skip every helper but still
 differ by −4.287 paired cycles/input; counts alone cannot attribute timing.
 
-## Cause and limits
+## Root cause
 
 An eight-step group removes eight static updates from both the helper and
 the maximum inline remainder. Actual JIT retains seven/eight static field
@@ -60,7 +62,7 @@ perf scaling. No timed variant reported negative adjusted values or
 multiplexing. Hardware cycles and TSC ticks remain separate; guest
 clocksource was unobserved.
 
-## Options and rule location
+## Options and trade-offs
 
 Compiler placement must count both the shared body and each caller's tails.
 Smaller groups can save text but add loop calls, and more callers can change
@@ -68,9 +70,19 @@ the balance again. Inline code avoids those calls while repeating bodies.
 Measured distributions and both target compilers are needed before choosing
 width; a source-call formula is insufficient. This is a compiler-placement
 question under [Design P2–P4/P6](../design.md), with no product policy chosen.
+
+Eight-step sharing combines a smaller body and smaller maximum inline tail, but doubles group-call opportunities and expands the loop from at most seven to fifteen iterations. Sixteen-step sharing has fewer calls at higher text cost; complete inlining avoids helper calls with repeated source updates. All retain the tested volatile-store source order, while aggregate output matching does not prove every dynamic event or fault. Compiler placement analysis takes more effort than choosing the smallest measured body; its cost must include caller tails, actual generated branches/frames and target-specific timing. The stock budget is unchanged and all three toy entries admit, so the 18-instruction proof-work difference between shared widths is not a Linux/WK gain. The [primary analysis](../../experiments/proto/loop-shared-group-width/README.md) leaves universal width and whole-kernel performance undecided.
+
+## Decision and rule location
+
+The [prototype and extracts](../../experiments/proto/loop-shared-group-width/README.md) own the bounded placement comparison. [Design Compilation and Performance](../design.md) own faithful automatic lowering and measured native comparisons.
 [AGENTS.md](../../AGENTS.md) owns unchanged stock admission and real evidence.
 No whole-kernel speed or WK gain follows. Aggregate checks do not prove every
 input, dynamic store event, fault or concurrent observation.
+
+## Notice it early
+
+Count helper and remainder text together, inspect actual static stores and machine frames, and compare paired distributions for zero, small, group-only and mixed counts. Zero counts skip both helpers yet retain a measured timing difference: do not attribute every cycle to source call frequency. Report native and BPF targets separately, preserving all outliers and unknown scheduling/frequency effects. The [paired/sample CSVs](../../experiments/proto/loop-shared-group-width/README.md) retain the inconclusive mixed BPF range and native cost; no filtered median or unobserved clocksource fills those gaps.
 
 ## Related lessons
 

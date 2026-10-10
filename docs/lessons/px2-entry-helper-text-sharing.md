@@ -6,7 +6,7 @@ while callers within one loaded program used one copy.
 
 ## What happened
 
-The 2026-10-10 [prototype and analysis](../../experiments/proto/entry-helper-text-sharing/README.md),
+The 2026-10-10 [8d096c0b](https://github.com/eunomia-bpf/ebpfos/commit/8d096c0b) [prototype and analysis](../../experiments/proto/entry-helper-text-sharing/README.md),
 [program results](../../experiments/proto/entry-helper-text-sharing/results.csv),
 [totals](../../experiments/proto/entry-helper-text-sharing/totals.csv),
 [72 checks](../../experiments/proto/entry-helper-text-sharing/checks.csv),
@@ -47,7 +47,7 @@ and peak 232. Each separate entry processes 8,558 with 315 states and peak
 that work solely to helper duplication. All emitted BPF stack sizes are
 zero; machine frames and volatile stores remain.
 
-## Root cause and trade-offs
+## Root cause
 
 In this stock path, a loaded program contains its reachable BPF subprogram
 closure and receives its own JIT functions. libbpf reuse in one ELF object
@@ -55,12 +55,16 @@ does not make those functions one executable instance across programs.
 The simultaneous distinct addresses and identical bytes directly establish
 the measured duplication without copying, relocating or rewriting JIT code.
 
+## Options and trade-offs
+
 Grouping callers within one program amortizes helper text but changes entry
 shape and verification work. Separate entry programs duplicate common
 reachable text here. Count actual loaded closures before estimating component
 memory; data sharing and source-level body reuse are separate facts.
 The experiment supplies no cross-program binding implementation, private
 code cache, kernel change or universal memory formula.
+
+Within-program grouping preserves one reachable helper copy here, at the cost of a larger combined entry and different verification work. Splitting entries preserves separate stock budgets while duplicating helper text in this path. The filtered test changes the sequence of intermediate stores; aggregate equality does not authorize that split as a Linux transformation. Cross-component linking must satisfy [Design P4–P6/P9](../design.md) under stock checks, rather than infer shared executable storage from a common BTF name. Establishing such linking is separate implementation effort; this experiment times no speed or loading improvement. Counts are actual JIT function bytes, not padding, allocation or total kernel memory.
 
 ## Decision and rule location
 
@@ -75,6 +79,8 @@ store order, faults or concurrent observers.
 Keep programs alive together, read actual function addresses/lengths, compare
 helper bytes directly, and report per-entry text with all reachable callees.
 Do not infer executable sharing from one ELF symbol or a shared map.
+
+Separate successful return codes from stale saved errno: the [load report](../../experiments/proto/entry-helper-text-sharing/README.md) records `rc=0` with saved errno 22, which is not rejection. Sum processed work across eight loads only as work, never as one stock budget or concurrent state allocation. Keep input/final-value checks separate from source store order and intermediate observers. Zero ELF BPF stack sizes do not eliminate the observed machine frames.
 
 ## Related lessons
 
