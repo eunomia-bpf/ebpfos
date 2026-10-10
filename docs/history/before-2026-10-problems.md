@@ -276,6 +276,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [The generic BPF target could not emit atomic fetched results](../lessons/atomic-return-required-bpf-isa-target.md) — BPF v3 emitted and executed the bounded source atomic fixture; whole workload remained incomplete.
 - **09-08:** [Weak alignment split a full-width per-CPU read](../lessons/source-load-width-and-alignment.md) — Known-alignment emission improved; no SMP or throughput equivalence claimed.
 - **09-08:** [Stale BTF IDs could bind the wrong KOperation](../lessons/descriptor-id-drift.md) — Fixed in the recorded scope.
+- **09-08:** [The frozen allocator initialized only CPU zero](../lessons/percpu-bootstrap-missing-secondary-cpu-state.md) — Four-CPU frozen state repaired; compiled allocator execution remains open.
+- **09-08:** [A focused copy fixture bypassed the full pass’s earlier lowering](../lessons/fixture-bypassed-production-pass-order.md) — Production stack-copy route repaired; exact unchanged operation reused earlier bounded KVM evidence.
+- **09-08:** [Atomic flags and old values needed the source result layout](../lessons/atomic-result-aggregate-layout.md) — Supported source result layouts repaired before the recorded atomic execution.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-16:** [A sentinel-loop countdown overwrote the lookup result](../lessons/sentinel-loop-result-clobber.md) — Fixed in the recorded scope.

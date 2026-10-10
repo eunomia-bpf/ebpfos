@@ -12,6 +12,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Compilation and lifting
 
+- [Atomic flags and old values needed the source result layout](lessons/atomic-result-aggregate-layout.md) — An atomic lowering must preserve the actual aggregate carrying its flags and old value, including packed or nonstandard alignment.
+- [The frozen allocator initialized only CPU zero](lessons/percpu-bootstrap-missing-secondary-cpu-state.md) — Valid CPU-zero metadata does not establish that a per-CPU source operation can run on the other CPUs.
 - [The generic BPF target could not emit atomic fetched results](lessons/atomic-return-required-bpf-isa-target.md) — Source atomics that return the old value require an instruction form the selected target can emit.
 - [Two LLVM versions encoded the indirect-call operand differently](lessons/callx-operand-version-encoding.md) — A consumer that decodes BPF indirect calls must read the emitted operand form for the actual backend.
 - [A newer LLVM reader rejected legacy textual constant expressions](lessons/llvm-text-ir-version-upgrade.md) — Separating the Linux frontend from the BPF backend also separates their IR dialects.
@@ -359,6 +361,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Measurement
 
+- [A focused copy fixture bypassed the full pass’s earlier lowering](lessons/fixture-bypassed-production-pass-order.md) — A test of one production helper does not cover the complete compiler pass when an earlier transformation consumes the same source operation first.
 - [Equal final memory values hid a missing source store](lessons/store-event-versus-final-value.md) — A valid equal-value input exposed 128 omitted volatile stores that final-word comparison alone would miss.
 - [RCU entry was mistaken for an entirely RCU-mode open](lessons/rcu-entry-versus-completed-pathwalk.md) — A path operation can enter from RCU-walk, legitimize its borrowed path in place and finish without a full restart.
 - [The resource comparison charged observation work to only one client](lessons/resource-window-included-observer-work.md) — A resource delta includes everything performed between its snapshots.
