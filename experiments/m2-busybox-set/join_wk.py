@@ -231,7 +231,7 @@ closure-complete {result['closure_complete']:,}/{n:,} ({100*result['closure_comp
 over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
 {state_limitation}
 
-| Metric | Last completed batch (`212020`) |
+| Metric | Last completed batch (`{run.name}`) |
 | --- | ---: |
 | Original IR functions measured / compiled | {result['measured']:,} / {result['compiled']:,} |
 | {metric_label} / closure-complete | {result['admitted']} / {result['closure_complete']} |

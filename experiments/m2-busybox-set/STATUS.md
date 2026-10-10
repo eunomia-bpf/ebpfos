@@ -5,7 +5,7 @@ closure-complete 2,602/20,965 (12.41%)
 over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested.
 
 
-| Metric | Last completed batch (`212020`) |
+| Metric | Last completed batch (`wk-20261009T212020Z`) |
 | --- | ---: |
 | Original IR functions measured / compiled | 20,965 / 13,893 |
 | Own-body admitted / closure-complete | 2829 / 2602 |

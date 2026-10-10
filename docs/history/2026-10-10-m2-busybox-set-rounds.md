@@ -11012,3 +11012,5 @@ Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261009T2
 are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
 [current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+
+[Completed-batch label preservation and saved-renderer checks](../../results/docs-cleanup-m2-completed-labels-20261010.tar.gz). The report renderer derives the completed batch label from its input path.
