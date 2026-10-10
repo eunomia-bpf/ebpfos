@@ -11,8 +11,6 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `px3-device-bar-decoding-dma-20261010-01/probe-disassembly.log.gz`: bff: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-device-bar-decoding-dma-20261010-01/build.log.gz`: bff: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `px3-device-bar-decoding-dma-20261010-01/linux-console.log.gz`: insmod: can't insert '/probe.ko': Invalid argument
 - `px3-device-bar-decoding-dma-20261010-01/linux-summary.txt.gz`: PX3_EXIT=1
 - `px3-device-bar-decoding-dma-20261010-01/guest-logs.tar.gz:kernel.log`: [   10.325318] PX3_DMABAR_RESULT trials=48 words=3072 joins=96 failures=32 config_errors=0 slow_waits=0 error=0
@@ -20,6 +18,8 @@ Observed results (source statements, including failed attempts):
 - `px3-device-bar-decoding-dma-20261010-01/guest-logs.tar.gz:kernel.log`: [   20.101862] busybox (76) used greatest stack depth: 13216 bytes left
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+The native EDU PCI control clears CPU register decoding while keeping bus mastering enabled and the CPU mapping allocated. The [CSV](px3-device-bar-decoding-dma-20261010-01.001.csv) preserves both failed module initializations, device readbacks, destination snapshots and diagnostics. The initial fixture expected disabled register reads to return all ones; the recorded reads return zero, and the assertions fail even though destination writes complete. The guest exits unsuccessfully. The later [corrected control](px3-device-bar-decoding-dma-20261010-02.md) does not erase these failures. This device-specific result is not an eBPF or buffer-reclamation result.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 

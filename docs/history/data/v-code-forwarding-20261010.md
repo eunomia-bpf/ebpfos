@@ -22,6 +22,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+This snapshot contains code-pointer forwarding preparation, host fixture comparisons and selected Linux compilation scopes. The [CSV](v-code-forwarding-20261010.001.csv) and following page preserve host comparison fields and scope diagnostics. The generic host comparison reports matching cases; the Linux baseline diagnostics include unsupported stack arguments. Saved compiler-source documentation is input context, not evidence that its described workloads ran here. The unresolved copied-table formats remain explicit extraction limits below, so the raw is retained. No whole-kernel admission or guest execution gain follows from this snapshot.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 828 regular files and read 111 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

@@ -19,6 +19,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The native guest control compares a fully removed user mapping with a mapping whose original prefix survives while a gated fault interrupts copying. The [CSV](px1-mapping-copy-surviving-prefix-20261010a.001.csv) and following pages retain per-case prefix and residual-copy observations, mapping callbacks, reader pins and final resource release. The saved client reports passing cases and the module reports balanced release. This remains bounded native evidence about user-copy and mapping lifetimes; it supplies no compiled eBPF execution or proof for arbitrary concurrent mappings.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

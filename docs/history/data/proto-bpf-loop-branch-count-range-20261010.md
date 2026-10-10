@@ -18,6 +18,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+This KVM fixture compares branch-based circular traversals with visit masks from `m7` through `m255`, forward/backward/alternating/random walks and hot-input distributions. The [CSV](proto-bpf-loop-branch-count-range-20261010.001.csv) preserves the parameters, admission verdicts, native/BPF comparisons and verifier statistics. The smaller `m7`, `m15` and `m31` forms are admitted; the larger forms hit the processed-instruction limit. Their equal recorded entry size does not imply equal verifier cost. This remains an untimed fixture result, with no Linux-function or whole-kernel admission gain.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 157 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
