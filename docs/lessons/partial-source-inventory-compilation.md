@@ -1,0 +1,29 @@
+# An incomplete source inventory looked like a compiler cohort
+
+A list of selected Linux functions is not a complete compilation input when their extracted source units are absent. Mixing such preparation failures with a later complete compiler comparison changes the denominator and obscures the actual code-generation barriers. [October 5 recovery](../history/data/i-route-compiler-20261005.tar.gz.md).
+
+## What happened
+
+On **2026-10-05**, I's native-entry port retained two initial attempts under `results/i-route-compiler-20261005/{empty-input-table-attempt,codegen}/`. The first has all 1,031 rows failing extraction with `source unit missing from C++ cut`; the second has 816 extraction, 112 link, eight entry and 95 codegen failures. These are earlier partial-inventory attempts, explicitly excluded from the matched full-cohort measurement by [the complete Step 21 record](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-21--typed-dispatch-fault-boundary-2026-10-05). [All empty-input rows](../history/data/i-route-compiler-20261005.tar.gz.empty-input-attempt.csv), [initial codegen rows](../history/data/i-route-compiler-20261005.tar.gz.initial-codegen.csv).
+
+The completed comparison instead uses R's 1,031 completed frozen source units. Typed fault propagation removes 524 first link failures but leaves one emitted object, 42 entry failures, two lowering failures and 986 codegen failures. Preserving native-facing entries through private ABI packing moves the two lowering failures to codegen, still leaving one emitted object and 42 entry failures. The unchanged sole emitted function is `ktime_get_coarse_real_ts64_mg`. Both guest admission and composed execution remain unmeasured because no typed-entry guest runner is configured. [Complete Steps 21–22](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-21--typed-dispatch-fault-boundary-2026-10-05), [typed-fault outcomes](../history/data/i-route-compiler-20261005.tar.gz.typed-fault-outcomes.csv), [entry-preserved outcomes](../history/data/i-route-compiler-20261005.tar.gz.entry-preserved-outcomes.csv), [scope](../history/data/i-route-compiler-20261005.tar.gz.measured-scope.csv).
+
+The retained `candidates.json` is separately empty and not parseable JSON; usable candidate-site diagnostics are in `candidates.log`. Its filename does not establish a completed candidate inventory. That output-format limitation does not explain the missing source units, and this review does not infer that the two have one cause. [Missing-output extract](../history/data/i-route-compiler-20261005.tar.gz.missing-output.csv), [recovery analysis](../history/data/i-route-compiler-20261005.tar.gz.md), [table-format lesson](headerless-result-tables.md).
+
+## Root cause
+
+The report identifies incomplete initial source inventories. The retained extraction rows establish absence of usable selected units, not an unsupported Linux body or stock-verifier fact. **Inference:** preparation had not supplied the intended complete cut before cohort compilation. The record does not identify the exact writer or concurrency event that produced those initial inputs; no such diagnosis is claimed. [Producer Step 21](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-21--typed-dispatch-fault-boundary-2026-10-05), [failed extraction rows](../history/data/i-route-compiler-20261005.tar.gz.empty-input-attempt.csv).
+
+## Options and trade-offs
+
+Compiling an intentionally smaller cut costs less time and storage but needs its actual source scope reported; it cannot stand for the full configured Linux closure. Treating every unavailable unit as a compiler rejection is cheap and misattributes preparation to the backend. Supplying the complete retained source cut adds preparation and compilation effort, preserves the selected Linux input and exposes actual later ABI, assembly and stack barriers. It need not copy canonical IR, BTF or images. These alternatives are inferred from the two attempts and subsequent complete comparison, not additional measured runs. [Recovery scope](../history/data/i-route-compiler-20261005.tar.gz.md), [AGENTS.md Execution evidence](../../AGENTS.md).
+
+Keeping the original failures next to the completed comparison explains the repaired denominator without repeating an uninformative guest run. Host emission alone provides no stock admission or runtime performance result. Fixing the source inventory changes neither verifier budgets nor pointer permissions, and cannot replace actual compiled callee/data closure under [Design Compilation and Verification](../design.md). The native-entry/coexistence consumer was retired; these source and measurement obligations remain.
+
+## Decision and rule location
+
+The producer excluded both preparation attempts from its full paired measurement and compiled all selected R units before reporting compiler movement. That setup defect is closed for the recorded comparison; complete admission and execution remain open. [Producer Steps 21–22](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-21--typed-dispatch-fault-boundary-2026-10-05), [Design Measurement](../design.md), [AGENTS.md Execution evidence](../../AGENTS.md). This lesson adds no product check, provenance list or execution claim.
+
+## Notice it early
+
+Compare the selected function list with actual available source units before interpreting stage totals. Keep preparation/extraction failures separate from LLVM lowering, BPF codegen, stock loading and invocation; inspect empty named outputs through their actual writers instead of guessing from an extension. These review steps follow from the retained attempts, not newly executed controls. [Extraction evidence](../history/data/i-route-compiler-20261005.tar.gz.empty-input-attempt.csv), [missing output](../history/data/i-route-compiler-20261005.tar.gz.missing-output.csv).
