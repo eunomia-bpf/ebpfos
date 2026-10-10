@@ -39,6 +39,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [A Make recipe lost status in the next shell](../lessons/make-recipe-shell-status-lifetime.md) — Historical Make status transfer repaired.
 - **06-15:** [Sample count was treated as a computed confidence interval](../lessons/sample-count-without-confidence-interval.md) — Historical evidence fields repaired; performance uncertainty remains experiment-specific.
 - **06-15:** [The guest overlay could not serve as an OverlayFS upper](../lessons/overlayfs-upper-on-guest-overlay.md) — Historical smoke substrate repaired; source-matched storage timing remains separate.
+- **06-15:** [A PASS policy measured the complete hook path](../lessons/pass-policy-versus-static-branch-cost.md) — Historical attribution corrected; current full-path cost remains to be measured.
+- **06-15:** [An unattached row did not establish a never-attached control](../lessons/unattached-row-versus-never-attached-control.md) — Historical control scope repaired; broader guest-history effects remain experiment-specific.
+- **06-15:** [Host benchmark overrides were not forwarded to guest Make](../lessons/host-knobs-not-forwarded-to-guest.md) — Historical guest parameter forwarding repaired.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.

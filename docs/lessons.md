@@ -265,6 +265,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [An unattached row did not establish a never-attached control](lessons/unattached-row-versus-never-attached-control.md) — A baseline row with no program currently attached does not prove that the surrounding process or system never activated the hook.
+- [A PASS policy measured the complete hook path](lessons/pass-policy-versus-static-branch-cost.md) — A policy returning PASS still pays every operation required to reach and invoke it.
 - [Sample count was treated as a computed confidence interval](lessons/sample-count-without-confidence-interval.md) — Having several samples does not mean a confidence interval has been calculated.
 - [A later assembly failure displaced the first reported blocker](lessons/first-emitted-failure-attribution.md) — Category-first parsing relabelled 349 functions and sent 238 to a different owner without rerunning compilation.
 - [Opening an alias did not test its updated contents](lessons/opening-file-without-update-content-oracle.md) — A pathname can remain accessible while resolving to stale data.
@@ -384,6 +386,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Host benchmark overrides were not forwarded to guest Make](lessons/host-knobs-not-forwarded-to-guest.md) — An orchestration variable set on the host does not automatically configure a new Make invocation inside a VM.
 - [The guest overlay could not serve as an OverlayFS upper](lessons/overlayfs-upper-on-guest-overlay.md) — A writable guest path is not necessarily a supported upper filesystem for another OverlayFS mount.
 - [A Make recipe lost status in the next shell](lessons/make-recipe-shell-status-lifetime.md) — Variables assigned in one Make recipe shell do not survive into a later recipe line’s shell.
 - [The FUSE control needed a feature absent from the guest kernel](lessons/guest-module-with-skip-modules.md) — A host filesystem control can work while the guest lacks its kernel implementation.
