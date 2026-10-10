@@ -117,6 +117,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A work enqueue result did not account for source requests](lessons/px1-work-enqueue-not-request.md) — False scheduling returns covered both pending and disabled work while distinct requests still needed retention.
 - [Equal BTF layouts did not establish a native call convention](lessons/btf-layout-versus-call-alignment.md) — Over-alignment changed register, hidden-return and stack placement without changing printed BTF layout.
 - [Retained requests were stranded by a stale reopening check](lessons/px1-work-reopen-empty-check.md) — Preserving a request FIFO did not resume work whose scheduling decision used an obsolete empty check.
+- [Re-adding a wake entry did not wake its already sleeping task](lessons/px1-wait-rebind-wakeup-gap.md) — A readiness condition survived replacement while its absent notification entry lost the wakeup.
 
 
 ## Measurement
@@ -172,6 +173,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A store-only BPF probe still needed a defined return register](lessons/probe-defined-return-register.md) — An unwritten R0 rejected the second arena probe after the first defect was fixed.
 - [Compiler progress reached a missing state-map setup](lessons/loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
 - [Clang and llc used different stack-metadata option spellings](lessons/stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
+- [Callback-field initialization did not initialize wait-entry links](lessons/px1-wait-entry-initialization.md) — The prototype’s wait helper left NULL list links that later detachment dereferenced.
 
 
 ## Process
