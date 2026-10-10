@@ -41,6 +41,31 @@ struct Table {
   bool nested = false;
   uint64_t offset = 0;
 };
+// Project one exact scalar field, rather than flattening the other fields or
+// padding of a record. The shared matcher preserves defined modular addresses.
+std::optional<Table> fieldTable(LoadInst &load) {
+  auto read = ebpfos::finiteGlobalRead(load);
+  if (!read || !read->global->isConstant()) return std::nullopt;
+  Table result{nullptr, isPowerOf2_64(read->stride) ? read->stride : 1,
+      {}, {}, {}, false};
+  result.terms.emplace_back(read->index, 1);
+  for (unsigned i = 0; i < read->array->getNumElements(); ++i) {
+    Constant *value = read->global->getInitializer()->getAggregateElement(i);
+    for (Constant *member : read->members) {
+      const APInt &index = cast<ConstantInt>(member)->getValue();
+      if (index.getActiveBits() > 32) return std::nullopt;
+      value = value ? value->getAggregateElement(unsigned(index.getZExtValue())) : nullptr;
+    }
+    // LLVM may omit trailing zero indices for a load of the first field.
+    for (unsigned depth = 0; value && depth < 16 && value->getType() != load.getType(); ++depth)
+      value = value->getAggregateElement(0u);
+    if (!value || value->getType() != load.getType() || !isa<ConstantInt>(value))
+      return std::nullopt;
+    result.values.push_back(value);
+    result.reachable.push_back(true);
+  }
+  return result;
+}
 // A row or record address can be formed separately from the final cell
 // address. Recover the complete byte offset, rather than interpreting the
 // last GEP's spelling as a new allocation. Only dense homogeneous integer
@@ -228,6 +253,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           {
             auto source = table(*load, layout);
             if (!source) source = storageTable(*load, layout);
+            if (!source) source = fieldTable(*load);
             if (source) loads.emplace_back(load, *source);
           }
       unsigned finite = ebpfos::lowerFiniteGlobalLoads(function);

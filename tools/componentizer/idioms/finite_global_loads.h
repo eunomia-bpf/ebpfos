@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include <optional>
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
@@ -11,80 +12,93 @@
 #include "llvm/Transforms/Utils/Local.h"
 
 namespace ebpfos {
+// A fixed scalar field of the actual array allocation, with a row address
+// whose modular arithmetic cannot reach a different field.
+struct FiniteGlobalRead {
+  llvm::LoadInst *load;
+  llvm::GlobalVariable *global;
+  llvm::ArrayType *array;
+  llvm::WeakTrackingVH index;
+  uint64_t stride;
+  llvm::SmallVector<llvm::Constant *, 4> members;
+};
+inline std::optional<FiniteGlobalRead> finiteGlobalRead(llvm::LoadInst &read) {
+  using namespace llvm;
+  auto *load = &read;
+  const auto &layout = load->getModule()->getDataLayout();
+  if (load->isVolatile() || load->isAtomic() ||
+      load->getPointerAddressSpace() || !load->getType()->isIntegerTy()) return std::nullopt;
+  unsigned bits = load->getType()->getIntegerBitWidth();
+  if (bits < 8 || bits > 64 || !isPowerOf2_32(bits)) return std::nullopt;
+  auto *address = dyn_cast<GEPOperator>(load->getPointerOperand());
+  if (!address || address->getNumIndices() < 2) return std::nullopt;
+  auto *global = dyn_cast<GlobalVariable>(address->getPointerOperand());
+  auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
+  auto *first = dyn_cast<ConstantInt>(address->getOperand(1));
+  Value *index = address->getOperand(2);
+  Type *cell = address->getResultElementType();
+  // An opaque pointer to a row can read its first scalar field without
+  // spelling the trailing zero indices. Require that exact field type.
+  for (unsigned depth = 0; depth < 16 && cell != load->getType(); ++depth) {
+    if (auto *nested = dyn_cast<ArrayType>(cell)) {
+      if (!nested->getNumElements()) break;
+      cell = nested->getElementType();
+    } else if (auto *record = dyn_cast<StructType>(cell)) {
+      if (record->isOpaque() || !record->getNumElements()) break;
+      cell = record->getElementType(0);
+    } else break;
+  }
+  if (!array || cell != load->getType() ||
+      address->getSourceElementType() != array || !first || !first->isZero() || !global->hasDefinitiveInitializer() ||
+      global->isThreadLocal() || global->getAddressSpace() ||
+      !array->getNumElements() || array->getNumElements() > 32 ||
+      isa<Constant>(index) || !index->getType()->isIntegerTy() ||
+      index->getType()->getIntegerBitWidth() > 64) return std::nullopt;
+  auto width = layout.getTypeAllocSize(load->getType());
+  auto stride = layout.getTypeAllocSize(array->getElementType());
+  if (width.isScalable() || width.getFixedValue() != bits / 8 ||
+      stride.isScalable() || !stride.getFixedValue()) return std::nullopt;
+  SmallVector<Constant *, 4> members;
+  bool fixedMembers = true;
+  for (unsigned i = 3; i < address->getNumOperands(); ++i) {
+    auto *member = dyn_cast<ConstantInt>(address->getOperand(i));
+    if (!member) { fixedMembers = false; break; }
+    members.push_back(member);
+  }
+  if (!fixedMembers) return std::nullopt;
+  MapVector<Value *, APInt> terms;
+  APInt offset(64, 0);
+  if (!address->collectOffset(layout, 64, terms, offset) || terms.size() != 1 ||
+      terms.begin()->first != index || terms.begin()->second != stride.getFixedValue() ||
+      offset.getZExtValue() > stride.getFixedValue() ||
+      width.getFixedValue() > stride.getFixedValue() - offset.getZExtValue()) return std::nullopt;
+  auto known = computeKnownBits(index, layout, 0, nullptr, load);
+  // A non-power-of-two record stride can wrap onto another field. Only
+  // select rows when the complete unsigned byte offset cannot wrap.
+  if (!isPowerOf2_64(stride.getFixedValue())) {
+    APInt maximum = known.getMaxValue().zextOrTrunc(128);
+    if (!known.isNonNegative() ||
+        (maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() > 64)
+      return std::nullopt;
+  }
+  return FiniteGlobalRead{load, global, array, index, stride.getFixedValue(), members};
+}
 // Keep mutable array reads as real loads, with constant source addresses in
-// separate blocks. This changes neither shared storage nor its writers and
-// introduces no pointer contract. Only complete cells of the actual global
-// allocation participate; casts, partial reads and pointer cells stay intact.
+// separate blocks. Shared storage, writers and load metadata stay intact.
 inline unsigned lowerFiniteGlobalLoads(llvm::Function &function) {
   using namespace llvm;
   const auto &layout = function.getParent()->getDataLayout();
-  struct Plan { LoadInst *load; GlobalVariable *global; ArrayType *array;
-                WeakTrackingVH index; uint64_t stride;
-                SmallVector<Constant *, 4> members; };
-  SmallVector<Plan, 8> plans;
+  SmallVector<FiniteGlobalRead, 8> plans;
   for (Instruction &instruction : instructions(function)) {
     auto *load = dyn_cast<LoadInst>(&instruction);
-    if (!load || load->isVolatile() || load->isAtomic() ||
-        load->getPointerAddressSpace() || !load->getType()->isIntegerTy()) continue;
-    unsigned bits = load->getType()->getIntegerBitWidth();
-    if (bits < 8 || bits > 64 || !isPowerOf2_32(bits)) continue;
-    auto *address = dyn_cast<GEPOperator>(load->getPointerOperand());
-    if (!address || address->getNumIndices() < 2) continue;
-    auto *global = dyn_cast<GlobalVariable>(address->getPointerOperand());
-    auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
-    auto *first = dyn_cast<ConstantInt>(address->getOperand(1));
-    Value *index = address->getOperand(2);
-    Type *cell = address->getResultElementType();
-    // An opaque pointer to a row can read its first scalar field without
-    // spelling the trailing zero indices. Require that exact field type.
-    for (unsigned depth = 0; depth < 16 && cell != load->getType(); ++depth) {
-      if (auto *nested = dyn_cast<ArrayType>(cell)) {
-        if (!nested->getNumElements()) break;
-        cell = nested->getElementType();
-      } else if (auto *record = dyn_cast<StructType>(cell)) {
-        if (record->isOpaque() || !record->getNumElements()) break;
-        cell = record->getElementType(0);
-      } else break;
-    }
-    if (!array || cell != load->getType() ||
-        address->getSourceElementType() != array || !first || !first->isZero() ||
-        global->isConstant() || !global->hasDefinitiveInitializer() ||
-        global->isThreadLocal() || global->getAddressSpace() ||
-        !array->getNumElements() || array->getNumElements() > 32 ||
-        isa<Constant>(index) || !index->getType()->isIntegerTy() ||
-        index->getType()->getIntegerBitWidth() > 64) continue;
-    auto width = layout.getTypeAllocSize(load->getType());
-    auto stride = layout.getTypeAllocSize(array->getElementType());
-    if (width.isScalable() || width.getFixedValue() != bits / 8 ||
-        stride.isScalable() || !stride.getFixedValue()) continue;
-    SmallVector<Constant *, 4> members;
-    bool fixedMembers = true;
-    for (unsigned i = 3; i < address->getNumOperands(); ++i) {
-      auto *member = dyn_cast<ConstantInt>(address->getOperand(i));
-      if (!member) { fixedMembers = false; break; }
-      members.push_back(member);
-    }
-    if (!fixedMembers) continue;
-    MapVector<Value *, APInt> terms;
-    APInt offset(64, 0);
-    if (!address->collectOffset(layout, 64, terms, offset) || terms.size() != 1 ||
-        terms.begin()->first != index || terms.begin()->second != stride.getFixedValue() ||
-        offset.getZExtValue() > stride.getFixedValue() ||
-        width.getFixedValue() > stride.getFixedValue() - offset.getZExtValue()) continue;
-    auto known = computeKnownBits(index, layout, 0, nullptr, load);
+    auto plan = load ? finiteGlobalRead(*load) : std::nullopt;
+    if (!plan || plan->global->isConstant()) continue;
+    auto known = computeKnownBits(plan->index, layout, 0, nullptr, load);
     if (known.isNonNegative() &&
-        known.getMaxValue().zextOrTrunc(64).ult(array->getNumElements())) continue;
-    // A non-power-of-two record stride can wrap onto another field. Only
-    // select rows when the complete unsigned byte offset cannot wrap.
-    if (!isPowerOf2_64(stride.getFixedValue())) {
-      APInt maximum = known.getMaxValue().zextOrTrunc(128);
-      if (!known.isNonNegative() ||
-          (maximum * stride.getFixedValue() + offset.zext(128)).getActiveBits() > 64)
-        continue;
-    }
-    plans.push_back({load, global, array, index, stride.getFixedValue(), members});
+        known.getMaxValue().zextOrTrunc(64).ult(plan->array->getNumElements())) continue;
+    plans.push_back(*plan);
   }
-  for (const Plan &plan : plans) {
+  for (const FiniteGlobalRead &plan : plans) {
     auto *load = plan.load;
     IRBuilder<> builder(load);
     builder.SetCurrentDebugLocation(load->getDebugLoc());

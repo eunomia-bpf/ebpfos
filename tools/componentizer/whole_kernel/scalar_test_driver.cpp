@@ -234,6 +234,9 @@ int main(int argc, char **argv) {
   // This reusable scalar test does not supply a stand-in for another body.
   // Non-leaves need their actual compiled component, not a test replacement.
   for (Instruction &i : instructions(original)) if (auto *call = dyn_cast<CallBase>(&i)) {
+    // Native source instructions stay in the separate oracle. The BPF input
+    // must already contain their compiler lowering before this leaf check.
+    if (Native && call->isInlineAsm()) continue;
     auto *f = call->getCalledFunction();
     if (!f || !f->isIntrinsic()) { errs() << "scalar test requires a complete leaf body\n"; return 2; }
   }

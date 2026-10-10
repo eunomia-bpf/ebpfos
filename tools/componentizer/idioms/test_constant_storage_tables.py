@@ -93,11 +93,13 @@ define i32 @keep_unaligned_constant(i64 %i) {
     run('assemble', ['llvm-as-18', a.out / 'source.ll', '-o', a.out / 'source.bc'])
     lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-constant-table-loads,verify']
     counts = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert counts == dict(pointer_table_loads=0, integer_table_loads=6, finite_global_reads=0, functions=6), counts
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=9, finite_global_reads=0, functions=9), counts
     after = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
     for name in ['chain', 'narrow', 'negative', 'previous', 'record', 'field']:
         assert 'load ' not in after.split('@' + name + '(', 1)[1].split('\n}', 1)[0], name
-    for name in exclusions:
+    for name in ['padded', 'mixed', 'capacity']:
+        assert 'load ' not in after.split('@keep_' + name + '_read(', 1)[1].split('\n}', 1)[0], name
+    for name in ['partial', 'volatile', 'atomic']:
         assert 'load ' in after.split('@keep_' + name + '_read(', 1)[1].split('\n}', 1)[0], name
     assert 'load ' in after.split('@keep_unaligned(', 1)[1].split('\n}', 1)[0]
     assert 'load ' in after.split('@keep_unaligned_constant(', 1)[1].split('\n}', 1)[0]
@@ -135,7 +137,7 @@ define i32 @keep_unaligned_constant(i64 %i) {
     run('native', ['opt-18', '-mtriple=x86_64-pc-linux-gnu', a.out / 'source.bc', '-o', a.out / 'native.bc'])
     run('native-after', [*lower, a.out / 'native.bc', '-o', a.out / 'native-after.bc'])
     assert (a.out / 'native.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
-    summary = dict(host_pairs=cases, folded_loads=6, exclusions=8, modular_addresses=True,
+    summary = dict(host_pairs=cases, folded_loads=counts['integer_table_loads'], exclusions=5, modular_addresses=True,
                    scalar_limit_words=32, native_unchanged=True, idempotent=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

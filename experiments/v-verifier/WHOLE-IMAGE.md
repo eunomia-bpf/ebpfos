@@ -5,6 +5,7 @@ WK gains pending; pairs: separate native/BPF KVM.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Exact immutable scalar fields in mixed/padded records; shared row-offset proof | Pending WK: one offset failure (`intel_pt_validate_hw_cap`); three reads folded, focused global admits (46→153 slots in the diagnostic pipeline) | Varied capability words: 4,096 matching KVM pairs/all 18 descriptors/both returns; global independently verified, 2,348 processed. Original: 4,096 matches, zero-initialized words only; baseline rejects unbounded offset. Host: 61 pairs/five exclusions; six existing table tests pass |
 | Mutable record fields/constant source addresses; non-power-of-two strides: no-wrap bounds |  two offset failures (`ktime_get_ntp_seconds`, `ntp_tick_length`), 7→4 slots each; focused NTP independent admission | Updates: 4,096 pairs match/six words; two exports independently verified, 266 processed. Original NTP: 4,096 matching pairs/zero-initialized field only; baseline rejects unbounded offset. Host: 5,200 pairs/100 updates; wrapped 24-byte stride counterexample retained |
 | Finite mutable-array constant-address reads; retain storage/updates | three offset failures (`cachemode2protval`, Intel/Zhaoxin event maps); original cache-mode global admits, 9→46 slots | Cache mode: 4,096 pairs/eight valid inputs, match/six words; 50 processed. Baseline rejects unbounded offset. Host: 352 mutable-update/wrapped-address pairs; eleven exclusions |
 | Checked products: modular/high-word multiplication/overflow flags | `adjust_scalar_min_max_vals` lowers ten intrinsics; 1,701 slots; baseline: four failed `__multi3` calls | 4,096 matches/six words; 64 signed-minimum × −1 cases; three globals admitted, 452 processed; 214,380 host pairs/exhaustive byte inputs |
@@ -22,6 +23,7 @@ WK gains pending; pairs: separate native/BPF KVM.
 Stock limits unchanged. **Open:** WK gains/driver regressions/typed-memory; selected-pointer tables lose bounds (failed control retained). [Overflow raw](../../results/v-overflow-results-20261010.tar.gz). Image-admission/boot unclaimed. Exclusions: writer/escape/atomic/unknown-call/annotation; inlining preserves effects.
 
 Raw: [public](../../results/v-pure-results-20261010.tar.gz),
+[immutable fields](../../results/v-constant-fields-20261010.tar.gz) (`summary.json`, `wk-affected.json`, `differential-{baseline,original,control}/`, `host/`, `regression-*/`, `native-before.log`),
 [record fields](../../results/v-core-offsets-20261010.tar.gz),
 [mutable reads](../../results/v-finite-loads-20261010.tar.gz),
 [byte export](../../results/v-selected-tables-20261010.tar.gz) (baseline admitted; dense-view withheld/1,112 host-only pairs),

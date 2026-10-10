@@ -31,6 +31,24 @@ The [scalar differential driver](../../tools/componentizer/whole_kernel/scalar_t
 
 Compare the requested function's actual signature with harness eligibility and conversion code before interpreting an exit. Test the whole byte domain and retain the pre-guest failure alongside the accepted original function's named verifier log.
 
+## Native inline instructions, 2026-10-10
+
+The old scalar driver also exited with status 2 for the original
+`intel_pt_validate_hw_cap`: its non-intrinsic-call filter rejected the source's
+inline `tzcnt`. The native arm now accepts source inline instructions; the BPF input must
+already contain the ordinary compiler lowering. Residual BPF assembly and
+unavailable callees remain rejected. This extends diagnostic coverage without
+changing a compiler memory or call contract.
+
+Evidence: [raw](../../results/v-constant-fields-20261010.tar.gz),
+`native-before-command.json`, `native-before.log`, `source-lifted-with-btf.log`,
+and `differential-original/commands.json`. The original function independently
+admits and matches 4,096 separate native/BPF KVM pairs with zero-initialized
+capability words. Ordinary native optimization reduces that zero-data oracle
+to a constant return (`artifacts-original/native-source-disassembly.txt`);
+this run does not exercise native `tzcnt`. A separate varied-input control
+tests immutable-field folding and both result values.
+
 ## Related lessons
 
 [Scalar entry extension](scalar-entry-extension.md), [current baseline before a candidate](current-baseline-before-candidate.md), [required test input](test-runner-required-input.md), [source caller observations](source-caller-observations.md).

@@ -82,6 +82,32 @@ int __v_scalar_driver(struct input *p) {
   p->argument[4] = v_mul_low(c, d) ^ (v_mul_flags(c, d) << 17) ^ v_mul_narrow(c, d);
   return 0;
 }
+#elif defined(CONSTANT_FIELD_READ_CONTROL)
+struct v_cap_descriptor { const char *name; unsigned leaf; unsigned char reg; unsigned mask; };
+#define CAP(i) { "cap", (i) / 9, (i) % 3, 1U << (((i) * 7) % 32) }
+static const struct v_cap_descriptor v_cap_descriptors[] = {
+  CAP(0), CAP(1), CAP(2), CAP(3), CAP(4), CAP(5), CAP(6), CAP(7), CAP(8),
+  CAP(9), CAP(10), CAP(11), CAP(12), CAP(13), CAP(14), CAP(15), CAP(16), CAP(17)
+};
+#undef CAP
+unsigned v_cap_words[8];
+__attribute__((noinline))
+u64 v_constant_field_read(unsigned index) {
+  const struct v_cap_descriptor *d = &v_cap_descriptors[index];
+  return (v_cap_words[d->leaf * 4 + d->reg] & d->mask) >> __builtin_ctz(d->mask);
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+#define WORD(i) v_cap_words[i] = p->argument[1 + ((i) % 4)] ^ ((i) * 1009U)
+  WORD(0); WORD(1); WORD(2); WORD(3); WORD(4); WORD(5); WORD(6); WORD(7);
+#undef WORD
+  unsigned index = p->argument[0] % 18;
+  p->result = v_constant_field_read(index);
+  p->argument[1] = v_constant_field_read((index + 7) % 18);
+  p->argument[2] = v_constant_field_read((index + 13) % 18);
+  p->argument[3] = v_cap_words[index % 8];
+  return 0;
+}
 #elif defined(FINITE_RECORD_READ_CONTROL)
 // Keep visible shared storage: each case changes fields before reading them.
 struct v_padded_record { unsigned char a; unsigned short b; unsigned c; u64 d; };

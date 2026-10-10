@@ -23,8 +23,16 @@ describe the actual global's LLVM type. Arrays and records can be flattened
 only when every leaf has the exact loaded integer type, every field begins
 at the next cell and the allocation has no intervening or trailing padding.
 All constant and variable byte offsets must be multiples of the cell stride.
-The same 32-word selection budget applies. Mixed records, partial scalar loads,
-misaligned offsets and address graphs other than these GEP chains remain loads.
+The same 32-word selection budget applies. This flattening excludes mixed
+records, partial scalar loads and misaligned offsets.
+
+A separate projection selects a complete integer field of an immutable array
+with at most 32 rows. Other fields may have different types or padding; each
+selected initializer must be a defined integer of the exact loaded type.
+Constant member indices must name real aggregate elements. The address matcher
+and row-stride proof are shared with the mutable-field rule below. This exposes
+the field's actual values to scalar bounds analysis without interpreting other
+fields or supplying pointer authority. Pointer fields remain outside this rule.
 
 Each valid source element returns its exact integer value. GEP index arithmetic
 is normalized modulo the pointer/index width, including wrapped valid addresses.
