@@ -25,5 +25,4 @@ Inspection streamed 3 regular members; 1 selected text observations. Images, IR/
 
 ## Retention
 
-Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
-
+Raw removed after analysis and CSV were pushed (commit `78b69b72`); 10,117,120 allocated bytes freed. The historical raw path above identifies the original run; the committed key extract remains available.
