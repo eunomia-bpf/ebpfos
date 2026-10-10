@@ -360,6 +360,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The booted image lacked tools needed by the guest build](lessons/guest-image-without-build-tools.md) — A guest image that boots and accepts commands can still lack the compiler, build tool or matching headers required by an upstream workload.
+- [Tests inside a container required another container service](lessons/nested-test-service-dependencies.md) — A containerized test suite can depend on the ability to start further service containers.
+- [Mounted test inputs were unreadable by the container user](lessons/mounted-fixture-credentials.md) — A file readable by its host creator may be unreadable inside a container running as another user.
 - [Two-rank workloads timed out even at minimal scale](lessons/distributed-workload-progress-not-established.md) — A single-process generator pass does not establish distributed workload progress.
 - [TableFS still crashed after its build and mount repairs](lessons/tablefs-metadata-runtime-crash.md) — Successful compilation and a mounted hello-file check did not establish the old filesystem’s metadata workload correctness.
 - [The benchmark required a privileged global cache drop](lessons/benchmark-global-cache-drop.md) — A benchmark can block before measurement because it writes the kernel’s global cache-drop control.

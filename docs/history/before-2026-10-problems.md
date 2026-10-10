@@ -57,12 +57,15 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [The upstream reference solution failed its own workload tests](../lessons/reference-solution-versus-tested-outcome.md) — Reference password-recovery task remains unresolved historically.
 - **07-01:** [Reported task accuracy omitted an unfinished attempt](../lessons/requested-versus-reported-task-denominator.md) — Missing task summaries retained as incomplete attempts.
 - **07-01:** [TableFS still crashed after its build and mount repairs](../lessons/tablefs-metadata-runtime-crash.md) — Six original runtime groups still crashed; exact defect remains open historically.
+- **07-01:** [Mounted test inputs were unreadable by the container user](../lessons/mounted-fixture-credentials.md) — Declared fixture access repaired; original and adapted outcomes remain separate.
+- **07-01:** [The booted image lacked tools needed by the guest build](../lessons/guest-image-without-build-tools.md) — Guest build dependencies installed; later compat mounted tests passed.
 - **07-02:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
 - **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
 - **07-02:** [A source wildcard compiled generated module files](../lessons/generated-module-source-wildcard.md) — Generated-input pollution repaired; an upstream source-list fix is unestablished.
 - **07-02:** [Several documents appeared to own the current claims](../lessons/competing-current-claim-documents.md) — Historical routing consolidated; current rule ownership lives in AGENTS.md.
 - **07-02:** [The evaluator passed a subset while the full test command failed](../lessons/expected-test-subset-versus-whole-run.md) — Subset successes retain full-command failures; clean rows were preferred.
 - **07-02:** [A benchmark oracle contained an unnamed test placeholder](../lessons/placeholder-test-name-oracle.md) — Unnamed expected marker and actual Maven failure remain unresolved historically.
+- **07-02:** [Tests inside a container required another container service](../lessons/nested-test-service-dependencies.md) — Docker-socket test dependency remains unclosed in the historical row.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-13:** [A passing matrix could omit planned cases](../lessons/passing-matrix-with-missing-cases.md) — Observed semantic omissions repaired; full source-oracle scope remained separate.
