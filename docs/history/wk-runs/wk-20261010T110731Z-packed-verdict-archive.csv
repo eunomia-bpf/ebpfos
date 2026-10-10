@@ -288,3 +288,14 @@ integration,integration_raw_members,,39,ordinary cache-replay path; no KVM calls
 integration,integration_reused,,13,ordinary cache-replay path; no KVM calls
 integration,integration_seconds,,0.0929805776104331,ordinary cache-replay path; no KVM calls
 integration,scope,,host readback and ordinary cache-replay integration of saved stock verdicts; no new admissions or entry execution,ordinary cache-replay path; no KVM calls
+cleanup,publication_commit,,dcdd2ad3d,after analysis/extract publication
+cleanup,origin_main_at_cleanup,,c6b066e8b9fcd4139dc4345466b3cbd57b8695a4,after analysis/extract publication
+cleanup,duplicate_archives_removed,,4,after analysis/extract publication
+cleanup,duplicate_archive_bytes_removed,,24747296,after analysis/extract publication
+cleanup,borrowed_load_object_links_removed,,13,after analysis/extract publication
+cleanup,private_build_files_removed,,3,after analysis/extract publication
+cleanup,private_build_bytes_removed,,3911542,after analysis/extract publication
+cleanup,duplicate_private_manifests_removed,,6,after analysis/extract publication
+cleanup,canonical_payload_removed_bytes,,0,after analysis/extract publication
+cleanup,representative_archives_retained,,"['0-old.tar.gz', '1-packed.tar.gz']",after analysis/extract publication
+cleanup,integration_archive_retained,,True,after analysis/extract publication
