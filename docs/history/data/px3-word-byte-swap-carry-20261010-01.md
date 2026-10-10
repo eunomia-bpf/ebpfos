@@ -1,39 +1,15 @@
-# px3-word-byte-swap-carry-20261010-01
+# Word-byte swapping changes a live carry consumer
 
-Recorded 2026-10-10 from `results/px3-word-byte-swap-carry-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-word-byte-swap-carry-20261010-01/`. A native module built with GCC 13.3.0 runs in four-vCPU KVM, QEMU 8.2.2, on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63, GNU ld 2.42. The guest reports AMD EPYC 7R12 and MOVBE support. Preemption-disabled tasks and pinned hard timers run on CPU 1; worker joins precede page release. No LLVM lowering, BPF compilation, verifier or JIT is exercised.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 word byte swap carry 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+The [native records](px3-word-byte-swap-carry-20261010-01.native-records.csv) preserve operand/control keys, complete values, before/after flags and context, actual fault observations, timing and terminal verdicts. The [independent audit](px3-word-byte-swap-carry-20261010-01.audit.csv) records semantic checks and timing distributions. Designed unsafe-control differences are expected observations; passing their checks does not make that expansion equivalent.
 
-Recorded command/input/tool observations:
+Native 16-bit MOVBE is compared with MOV plus eight-bit word rotate and MOV plus AL/AH exchange. Every fault continuation skips conversion. Operands end at a mapped page boundary, start on its unmapped guard or cross into it; PTE checks and a kernel fault tracepoint establish those paths. Complete register values agree, including preserved upper bits and failed destinations. A following ADC observes live CF: mapped rotate changes the carry and its consumer for discriminating inputs, while native and exchange preserve them. Count-eight rotate OF is undefined; observed OF differences are recorded without an invented expected value.
 
-- `px3-word-byte-swap-carry-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: equal swapped words do not establish equal live-flag consumers. AL/AH exchange works within this measured legacy-register shape, with no arbitrary register-allocation or memory-atomicity claim. All fault paths skip conversion; other CPUs and compiled replacements remain unmeasured. The retained boot watchdog notice and timing outliers are no instruction-cycle or replacement-overhead measurement.
 
-Observed results (source statements, including failed attempts):
+The [producer report](../../../experiments/proto/word-byte-swap-carry/README.md) and [lesson](../../lessons/word-byte-swap-rotate-changes-carry.md) analyze the measured compiler obligation. Elapsed samples include dispatch, flag capture, fault bookkeeping and recovery; they supply no native/BPF overhead or WK gain.
 
-- `px3-word-byte-swap-carry-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-word-byte-swap-carry-20261010-01/probe-disassembly.log.gz`: 2de: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `px3-word-byte-swap-carry-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-word-byte-swap-carry-20261010-01/audit-summary.json.gz`: totals.cases=288
-- `px3-word-byte-swap-carry-20261010-01/audit-summary.json.gz`: totals.interrupts=144
-- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    4.664582] PX3_WORDSWAP_TAIL context=1 width=2 source_slot=2 pattern=7 flag_slot=1 kind=2 value_errors=0 flag_errors=0 fault_errors=0 consumer_errors=0 expected_carry=1 elapsed_ns=930 wait_ns=531590 context_errors=0 timeout=0
-- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    4.664585] PX3_WORDSWAP_RESULT cases=288 interrupts=144 faults=192 successes=96 carry_differences=16 failures=0
-- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    4.716556] busybox (74) used greatest stack depth: 13800 bytes left
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-word-byte-swap-carry-20261010-01.001.csv](px3-word-byte-swap-carry-20261010-01.001.csv), [px3-word-byte-swap-carry-20261010-01.002.csv](px3-word-byte-swap-carry-20261010-01.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
