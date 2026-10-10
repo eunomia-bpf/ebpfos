@@ -1,37 +1,23 @@
-# p-inline-lfence-20261008.tar.gz
+# LFENCE: frozen compiler comparison and host preparation
 
-Reviewed 2026-10-10 from `results/p-inline-lfence-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Raw: `results/p-inline-lfence-20261008.tar.gz`. [Original observations](p-inline-lfence-20261008.tar.gz.key.csv); [Recovery 1](p-inline-lfence-20261008.tar.gz.recovery.001.csv), [Recovery 2](p-inline-lfence-20261008.tar.gz.recovery.002.csv), [Recovery 3](p-inline-lfence-20261008.tar.gz.recovery.003.csv), [Recovery 4](p-inline-lfence-20261008.tar.gz.recovery.004.csv), [Recovery 5](p-inline-lfence-20261008.tar.gz.recovery.005.csv), [Recovery 6](p-inline-lfence-20261008.tar.gz.recovery.006.csv), [Recovery 7](p-inline-lfence-20261008.tar.gz.recovery.007.csv), [Recovery 8](p-inline-lfence-20261008.tar.gz.recovery.008.csv), [Recovery 9](p-inline-lfence-20261008.tar.gz.recovery.009.csv) retain source-defined tables, saved commands/JSON, host logs, build diagnostics, and the prior analysis.
 
-## Scope
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Frozen-source LFENCE binding | None established; every changed owner still has native assembly | This archive is a host comparison. [Separate KVM control](p-inline-lfence-frozen-kvm-20261008.tar.gz.md) records native/BPF pairs and stock control loads |
 
-Retained p inline lfence 20261008 experiment output.
-Original experiment context: [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md).
+## Current result and open problems
 
-Recorded invocation/tool observation (`p-inline-lfence-20261008/compiler-version.txt`):
+The matched `whole-summary.json` records fewer native assembly sites in `__x64_sys_waitid`, `check_zeroed_user`, `copy_compat_iovec_from_user`, `copy_iovec_from_user`, `csum_and_copy_from_user`, `csum_and_copy_to_user`, `fault_in_readable`, `fault_in_writeable`, and `x64_setup_rt_frame`. No owner becomes assembly-free. This comparison does not establish a compiled Linux closure or stock admission. The earlier `unmatched-source-whole-summary.json` changes additional owners across unequal source states; those changes cannot be credited to LFENCE.
 
-Ubuntu clang version 18.1.3 (1ubuntu1)
+Saved `whole-commands.json` identifies the actual opt-18 pipeline, baseline/candidate plugins, canonical IR reference and separate `.build/p-lfence-kernel/vmlinux` BTF. `baseline-overlay.json` redirects two frozen baseline headers. LLVM reports 18.1.3. The [historical lane analysis](../2026-10-10-p-inline-asm-rounds.md) identifies the L1 kernel and separates family execution from this compiler comparison; the canonical image lacked its LFENCE descriptor. The separately archived paired control does not prove timing serialization or current Linux admission.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+Host preparation first failed on missing `bpf/btf.h`, then a non-PIC libbpf relocation. A generator containing `main` was supplied as a pass plugin: opt rejected its missing plugin entry point, including in the nested failed family attempt. Frozen and verified host-control logs pass; the separately saved final/live controls fail the configured timestamp-alternative assertion. Keep their source/plugin cohorts distinct. The streamed kernel build records warnings and build stages, with no intact `error:` or make `Error` line; heavily interleaved diagnostic context is not a reliable ordered transcript.
 
-## Observations
+Recovery preserves complete small root text and JSON, including owner maps and actual commands; larger JSON is split by key, without dropping array entries. Build warnings/stages retain exact unique lines, occurrence counts and first/last physical coordinates, rather than repeated/interleaved source context. Prior selected build context remains in the original CSV. Nested archive paths use `::`. Schema tables match historical `e3a8a9736`/`1f8543dc9`; root opcode rows retain the actual catalog's named columns and saved writer/consumer. Fixture IDs and proof labels establish no current-image identity or new proof.
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | sta   t26i \| c# d_e_failnwea yCsO_NiCnAlTiEnNeA TcEl(aas,s _b#)# __n_aCmOeN#C#A_Tt( ac,l abs)s |
-| `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | _release  s561( \| *_(_lDoEcFaIlN_Et_rUyNlLoOcCkK__tG U*A*R)D_(T_)n)a |
-| `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | 500 \| sta  t301i \| c# d_e_failnwea y_s__aicnqluiinree sc(l.a.s.s)_ #        #___naacmqeu#i#r_ets _ccltaxs_sl_o#c#k_(n_a_mVeA#_#A_RcGoSn_s_t)r |
-| `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | 500 \| st  a168t \| i#c  d_e_failnwea y_s__aicnqluiinree sc_lcatsxs__l#o#c_kn(a.m.e.#)# __t_ cctlxa_sbst_f#_#a_cnqaumier#e#s_(c_o_nVsAt_rAuRcGtSo_r_()_ |
-| `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | ta   t25i \| c# d_e_failnwea y_s__CiOnNlCiAnTe( ac,l abs)s _a# ##_#n abm |
-| `p-inline-lfence-20261008/kernel-build.log` | `diagnostic` | In file included from /workspaces/repository/kernel/include/linux/sched.h  CC      kernel/panic.o |
-
-
-[Key extract](p-inline-lfence-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 803 regular members; 70 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+This maintenance ran no compiler, verifier, guest, image round or fixture and copied no canonical IR/BTF/image. All-eBPF boot and BusyBox remain untested here.
 
 ## Retention
 
-Raw retained: 6 extraction limitations. Key extract exceeded 900,000 bytes; raw retained. p-inline-lfence-20261008/compiler-source/componentizer/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. p-inline-lfence-20261008/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+The old extract truncation and table-schema holds are resolved. No current executable consumer was found. Raw remains until analysis and every linked CSV are pushed/indexed; retirement checks actual age and open readers.
