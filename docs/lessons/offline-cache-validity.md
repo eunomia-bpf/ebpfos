@@ -71,6 +71,19 @@ The 2026-10-10 [6e34a786](https://github.com/eunomia-bpf/ebpfos/commit/6e34a786)
 
 ## Notice it early
 
+The October 10 [running-batch preparation import](../history/wk-runs/wk-20261010T073245Z-terminal-preparation-import.md)
+captures a cache-migration boundary: a watcher already inside load preparation
+does not adopt a newly added terminal-result layer until its next reload.
+Before its eventual payload retirement, 8,404 completed frozen preparations
+(7,717 direct units and 687 image links) are imported under their actual old
+binary/input keys in 33.376996s. An independent 16.066750s readback matches
+all objects and 20,930 original successful stage logs. Raw scripts and tables
+are under `results/wk-20261010T073245Z/terminal-preparation-import/`, with a
+483,505-byte CSV beside the analysis. No object is assigned a newer compiler's
+key, no worker or full-run row is changed, and no compiler/KVM call runs.
+This saves only the completed snapshot; it supplies neither whole-image
+coverage nor a post-fix changed-rule rerun time or new admission.
+
 The October 10 [terminal preparation comparison](../history/wk-runs/wk-20261010T073245Z-terminal-preparation.md)
 removes intermediate bitcode restoration after a complete load object is
 already cached. For the same 384 unchanged objects (128 image links, 128
