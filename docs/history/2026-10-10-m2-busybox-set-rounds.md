@@ -12160,3 +12160,28 @@ unheld raw remains at check. Next prepared cutoffs: fault-init 17:06:21,
 numeric-call 17:14:16 and core 17:24:33 UTC. CORE/STATUS retain canonical
 `132432` and separate completed prior-plugin comparison `155611`; current-source
 WK `162136` remains active and its checkpoint is not a completed admission join.
+
+## SC inspection recovered and fault-init retirement reconciled — 2026-10-10 17:16 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Keep incomplete inspector output separate from completed host comparisons | 0 credited | [SC analysis and inspection CSV](data/sc-core-write-provenance-20261009.tar.gz.md): empty final JSON, valid partial JSONL, timeout and local-inspector attempts preserved; stock WK admission/native-BPF execution pending |
+| Keep archive integrity separate from compiler and execution outcomes | 0 | [SC archive audit/key CSV](data/sc-core-write-provenance-20261009.tar.audit.json.md): saved member/CRC/comparison checks, no rerun |
+| Reconcile shared retirement after prior publication | 0; data maintenance | [Fault-init analysis/key CSV](data/p-fault-init-20261009.tar.gz.md): DA retired raw after push `9fcdf0bc`; matching analysis/CSV pushed in `b5104f18b`, no duplicate deletion claimed |
+
+SC analysis/inspection and two existing lesson recurrences were pushed in
+`a8700d028`; DA's shared INDEX/inventory commit `052a80ba7` includes the
+supplemental link. The audit analysis/key CSV was pushed in `69afc0220`; the separate publication record/key CSV in `1e6ea5a0c`.
+The empty-output lesson keeps the timeout incomplete. The CSV-field repair
+splits complete JSON arrays by original index and reconstructs every value;
+the standard parser reads all companions. No compiler, verifier or guest was
+launched. Canonical IR/BTF/images were not copied.
+
+CORE/STATUS retain canonical WK `132432` and separate completed prior-plugin
+comparison `155611`. Current-source WK `162136` has no completed admission join.
+DA retired numeric-call raw at its actual cutoff after every companion was
+pushed (`73cfba23`); the matching analysis/key CSV was reconciled in
+`86b37456f`, with no duplicate deletion claimed. Prepared cutoffs: core
+17:24:33, SC write archive/audit/publication 17:30:08/17:30:10/17:33:05,
+numeric-inputs 17:41:57 UTC. Documented extraction and tool
+consumer holds remain; active WK inputs are retained.
