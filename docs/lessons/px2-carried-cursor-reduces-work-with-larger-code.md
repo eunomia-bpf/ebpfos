@@ -4,6 +4,10 @@ Passing progress directly across private calls can reduce stock verifier work
 without reducing code size or changing admission. State counts and processed
 instructions need not move together.
 
+## What happened
+
+On 2026-10-10 [370e2e1b0](https://github.com/eunomia-bpf/ebpfos/commit/370e2e1b0)
+published the paired controls and their complete stock/native evidence.
 The [carried-cursor prototype](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md)
 pairs private steps at sizes 1/4/16/40. Both callers pass captured end, initialize
 a 24-byte continuation and compare unsigned cursor returns against end. The
@@ -38,12 +42,49 @@ Rejected BPF forms never execute; no timing was collected. The report and
 13 adjacent CSVs cite compressed raw under
 `results/proto-bpf-private-continuation-carried-cursor-20261010/`.
 
+## Root cause
+
+The physical scalar argument and register/value flow change along with the
+private load. Observed state and work counters disagree in direction;
+inference: they summarize different parts of contextual exploration, not
+one isolated load's cost. The logs do not identify a pruning mechanism.
+[Paired code and counters](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md).
+
+## Options and trade-offs
+
+These alternatives are inferred. Reloading cursor keeps a smaller BPF
+interface and code but costs more measured checking work in the admitted
+forms. Carrying it retains those admissions and lowers work, at the expense
+of larger code and another scalar argument. Carrying index as well requires
+its own measurement: the [packed control](px2-packed-progress-loses-small-step-admission.md)
+loses the smaller admissions. There is no monotonic benefit from removing
+private reads. Capturing a source value is justified only when it preserves
+Linux's observable accesses; final snapshots do not show that for arbitrary
+volatile Linux storage. More fixture/proof work is needed before a generic
+lowering, consistent with [Design P2/P3/P4 and Execution](../design.md).
+
+No timing was collected, so none of these choices has a demonstrated runtime
+advantage. Stock call/loop limits remain unchanged; a private static call
+supplies no independent verification budget or public pointer authority.
+[Measured scope](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md).
+
+## Decision and rule location
+
+The [prototype](../../experiments/proto/bpf-private-continuation-carried-cursor/README.md)
+retains both interfaces, verdicts, code and final comparisons. No product
+rule is selected. The design owns faithful bounded-step effects and stock
+admission; forty-visit checking and a Linux lowering remain open.
+
+## Notice it early
+
 Measure actual progress transport and emitted code rather than expecting
 fewer private reads to imply fewer instructions or an admission gain. These
 synthetic final snapshots do not justify removing a Linux volatile read or
 establish read/write history, faults, concurrency, lock/IRQ/RCU continuation
 safety, independent pointer authority, a compiler rule or WK gain.
 [Design Execution and Verification](../design.md) retain those obligations.
+
+## Related lessons
 
 Related: [scalar end](px2-scalar-end-restores-private-sixteen-visit-admission.md),
 [cursor returns](px2-returned-cursor-shrinks-code-but-loses-sixteen-visit-admission.md).

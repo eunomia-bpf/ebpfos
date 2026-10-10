@@ -76,4 +76,4 @@ hide the missing metadata. [Control evidence](../../experiments/sc-static-calls/
 
 [Read-only metadata lookup](binding-lookup-interned-metadata-kind.md),
 [component call contracts](component-call-contract-loss.md),
-[static-call trampolines](static-call-trampolines.md).
+[static-call bindings](static-call-bindings.md).

@@ -4,6 +4,10 @@ Removing another private continuation read by carrying index with cursor can
 make verification much more expensive. A compact native interface does not
 establish a cheap BPF verification interface.
 
+## What happened
+
+On 2026-10-10 [1a99dc772](https://github.com/eunomia-bpf/ebpfos/commit/1a99dc772)
+published the paired control, code comparison and complete load results.
 The [packed-progress prototype](../../experiments/proto/bpf-private-continuation-packed-progress/README.md)
 pairs cursor-only and packed returns at step sizes 1/4/16/40. Both callers pass
 captured end and previous cursor and keep a 24-byte private continuation.
@@ -38,6 +42,41 @@ forms also match 12,288 BPF comparisons. Packed BPF forms never execute;
 no packed JIT size or timing is measured. The report and 14 adjacent CSVs cite
 compressed raw at `results/proto-bpf-private-continuation-packed-progress-20261010/`.
 
+## Root cause
+
+Observed: adding index transport changes the scalar arguments, return width
+and caller/callee value flow together. Inference: this changes contextual
+exploration, but the retained counters and selected paths do not identify a
+pruning mechanism. Exact values on those paths cannot establish all explored
+states remain cheap. [Counter and path evidence](../../experiments/proto/bpf-private-continuation-packed-progress/README.md).
+
+## Options and trade-offs
+
+These design alternatives are inferred. Cursor-only transport retains the
+three measured smaller admissions but still reloads private index. Packing
+both values removes another read and reduces native code, yet grows BPF
+code and loses all measured smaller admissions. Separate scalar transport
+or a smaller packed return could change exploration again, but needs its
+own controls; it has no result in this fixed run. No option authorizes
+deleting Linux volatile reads based on final state alone. A bounded runtime
+step must preserve effects and resume state while meeting the unchanged
+stock budget, as required by [Design Execution and Verification](../design.md).
+
+Increasing the budget or hiding call/loop structure would violate
+[AGENTS.md Safety](../../AGENTS.md). Measuring admitted whole forms costs
+compiler and KVM effort but is required before selecting a product lowering;
+smaller native code supplies no BPF speed or admission estimate here.
+
+## Decision and rule location
+
+Keep this as a rejected fixture representation, recorded in the
+[prototype](../../experiments/proto/bpf-private-continuation-packed-progress/README.md),
+not a compiler rule. The failed BPF forms never run. Source-effect preservation,
+termination and stock checking remain design obligations; no public pointer
+contract, new budget or WK gain follows.
+
+## Notice it early
+
 Measure the entire progress representation and its emitted caller/callee code.
 Less native code, fewer private reads and exact values on selected verifier
 paths can coexist with lost admission. This synthetic final-state comparison
@@ -45,6 +84,8 @@ does not justify removing a Linux volatile read or establish read/write history,
 faults, concurrency, lock/IRQ/RCU continuation safety, independent pointer
 authority, a compiler rule or WK gain. [Design Execution and Verification](../design.md)
 retain those obligations.
+
+## Related lessons
 
 Related: [carried cursor](px2-carried-cursor-reduces-work-with-larger-code.md),
 [scalar end](px2-scalar-end-restores-private-sixteen-visit-admission.md).
