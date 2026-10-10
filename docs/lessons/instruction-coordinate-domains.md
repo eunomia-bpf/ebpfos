@@ -1,0 +1,23 @@
+# Instruction numbers belonged to different transformed artifacts
+
+A verifier log index, packed instruction number and LLVM ordinal need not identify the same instruction. Joining them without naming their artifact can misdiagnose a loop or bind metadata to the wrong operation.
+
+## What happened
+
+On 2026-09-19 [commit 07f42fef](https://github.com/eunomia-bpf/ebpfos/commit/07f42fef) corrected the memset boundary from log 133043 to packed 133047 and identified the actual 32-byte body. [commit efa15cbb](https://github.com/eunomia-bpf/ebpfos/commit/efa15cbb) found original LLVM call ordinals 3/4 at emitted positions 11/18. Existing consumers used original ordinals as join keys, so wholesale renumbering would have broken real joins; the fix named the ordinal’s module and supplied transformed guard/call coordinates. Its 92 emitted guard coordinates rederived without mismatches. These were attribution checks on retained artifacts, not new application execution.
+
+## Root cause
+
+Insertion and rewriting changed coordinate systems, while the metadata omitted which module the index described. A proposed defensive calculation was separately withdrawn as an unobserved bug in efa15cbb.
+
+## Options and trade-offs
+
+Renumbering every record simplifies appearance but breaks original-identity joins. Keeping both source identity and emitted position costs metadata effort and catches this observed binding defect. Compiler-owned mappings preserve actual Linux operations and stock verifier subject; no extra kernel identity gate or performance claim is needed.
+
+## Decision and rule location
+
+[AGENTS.md honest identities/check hygiene](../../AGENTS.md) and [design Compilation/Measurement](../design.md) own emitted source attribution. The historical coordinate defect was repaired.
+
+## Notice it early
+
+Rederive each reported position from the finished artifact and name the index axis. Trace call targets after every insertion rather than applying an unexplained constant shift.

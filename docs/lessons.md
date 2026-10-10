@@ -178,6 +178,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Instruction numbers belonged to different transformed artifacts](lessons/instruction-coordinate-domains.md) — A verifier log index, packed instruction number and LLVM ordinal need not identify the same instruction.
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
 - [Publication success was reported as workload success](lessons/publication-workload-oracle.md) — A root publication, a running virtual machine or a repository test pass does not establish that the requested application executed.
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
@@ -224,6 +225,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Generated dependency files retained the old workspace path](lessons/dependency-files-old-workspace.md) — A relocatable source checkout can reuse nonrelocatable generated dependency files.
+- [An earlier root build left generated files unwritable](lessons/generated-build-file-ownership.md) — Reusing generated products across users can stop an otherwise valid experiment before compilation or guest execution.
 - [New test definitions appeared after the test runner started](lessons/tests-after-runner-entry.md) — A source file can contain the intended tests while its normal execution never collects them.
 - [Host builds concealed unavailable freestanding library calls](lessons/freestanding-link-dependencies.md) — A loader compiled against host libc can pass while the actual static boot-stage link fails.
 - [A libbpf C initializer failed the strict C++ build](lessons/libbpf-options-cxx-initialization.md) — Partial options initialization stopped the host harness before KVM, while explicit zero initialization preserved the API defaults.
