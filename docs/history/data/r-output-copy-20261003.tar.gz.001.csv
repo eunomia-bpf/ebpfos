@@ -1,0 +1,66 @@
+member,line_in_preview,record,key,value
+r-output-copy-20261003/eleven/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sat Oct  3 20:43:11 UTC 2026"
+r-output-copy-20261003/eleven/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-output-copy-20261003/eleven/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-output-copy-20261003/eleven/console.log,406,observation,text,libbpf: BTF loading error: -22
+r-output-copy-20261003/eleven/console.log,444,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-output-copy-20261003/eleven/console.log,444,field,type_id,0
+r-output-copy-20261003/eleven/console.log,444,field,linkage,1
+r-output-copy-20261003/eleven/console.log,450,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-output-copy-20261003/eleven/console.log,482,observation,text,libbpf: BTF loading error: -22
+r-output-copy-20261003/eleven/console.log,520,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-output-copy-20261003/eleven/console.log,520,field,type_id,0
+r-output-copy-20261003/eleven/console.log,520,field,linkage,1
+r-output-copy-20261003/eleven/console.log,526,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-output-copy-20261003/eleven/console.log,578,observation,text,libbpf: BTF loading error: -22
+r-output-copy-20261003/eleven/console.log,662,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-output-copy-20261003/eleven/console.log,662,field,type_id,0
+r-output-copy-20261003/eleven/console.log,662,field,linkage,1
+r-output-copy-20261003/eleven/console.log,668,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-output-copy-20261003/eleven/console.log,680,observation,text,libbpf: BTF loading error: -22
+r-output-copy-20261003/eleven/console.log,718,observation,text,[8] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-output-copy-20261003/eleven/console.log,718,field,type_id,0
+r-output-copy-20261003/eleven/console.log,718,field,linkage,1
+r-output-copy-20261003/eleven/console.log,724,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-output-copy-20261003/eleven/console.log,770,observation,text,COMPOSED_RESULT selected=11 substituted=11 exercised=10 compiled_calls=279 trace_calls=44024 native_trace_calls=39403 share=0.006337 first_divergence=-1
+r-output-copy-20261003/eleven/console.log,770,field,selected,11
+r-output-copy-20261003/eleven/console.log,770,field,substituted,11
+r-output-copy-20261003/eleven/console.log,770,field,exercised,10
+r-output-copy-20261003/eleven/console.log,770,field,compiled_calls,279
+r-output-copy-20261003/eleven/console.log,770,field,trace_calls,44024
+r-output-copy-20261003/eleven/console.log,770,field,native_trace_calls,39403
+r-output-copy-20261003/eleven/console.log,770,field,share,0.006337
+r-output-copy-20261003/eleven/console.log,770,field,first_divergence,-1
+r-output-copy-20261003/eleven/guest-result.txt,1,observation,text,done_second=10
+r-output-copy-20261003/eleven/guest-result.txt,1,field,done_second,10
+r-output-copy-20261003/bounded-reuse/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sat Oct  3 20:43:11 UTC 2026"
+r-output-copy-20261003/bounded-reuse/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-output-copy-20261003/bounded-reuse/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-output-copy-20261003/bounded-reuse/console.log,388,observation,text,libbpf: BTF loading error: -22
+r-output-copy-20261003/bounded-reuse/console.log,472,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-output-copy-20261003/bounded-reuse/console.log,472,field,type_id,0
+r-output-copy-20261003/bounded-reuse/console.log,472,field,linkage,1
+r-output-copy-20261003/bounded-reuse/console.log,478,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-output-copy-20261003/bounded-reuse/console.log,510,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=1 compiled_calls=6 trace_calls=40496 native_trace_calls=38591 share=0.000148 first_divergence=-1
+r-output-copy-20261003/bounded-reuse/console.log,510,field,selected,1
+r-output-copy-20261003/bounded-reuse/console.log,510,field,substituted,1
+r-output-copy-20261003/bounded-reuse/console.log,510,field,exercised,1
+r-output-copy-20261003/bounded-reuse/console.log,510,field,compiled_calls,6
+r-output-copy-20261003/bounded-reuse/console.log,510,field,trace_calls,40496
+r-output-copy-20261003/bounded-reuse/console.log,510,field,native_trace_calls,38591
+r-output-copy-20261003/bounded-reuse/console.log,510,field,share,0.000148
+r-output-copy-20261003/bounded-reuse/console.log,510,field,first_divergence,-1
+r-output-copy-20261003/bounded-reuse/guest-result.txt,1,observation,text,done_second=5
+r-output-copy-20261003/bounded-reuse/guest-result.txt,1,field,done_second,5
+r-output-copy-20261003/one/console.log.gz,0,limitation,unread_bytes,decompressed text exceeds 2000000 bytes
+r-output-copy-20261003/bounded/console.log.gz,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sat Oct  3 20:43:11 UTC 2026"
+r-output-copy-20261003/bounded/console.log.gz,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-output-copy-20261003/bounded/console.log.gz,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-output-copy-20261003/bounded/console.log.gz,383,observation,text,libbpf: BTF loading error: -22
+r-output-copy-20261003/bounded/console.log.gz,467,observation,text,[27] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-output-copy-20261003/bounded/console.log.gz,467,field,type_id,0
+r-output-copy-20261003/bounded/console.log.gz,467,field,linkage,1
+r-output-copy-20261003/bounded/console.log.gz,473,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-output-copy-20261003/bounded/console.log.gz,503,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: No space left on device
+r-output-copy-20261003/bounded/console.log.gz,505,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -28
+r-output-copy-20261003/bounded/console.log.gz,507,observation,text,libbpf: failed to load object '/opt/set_normalized_timespec64.o'

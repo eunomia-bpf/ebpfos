@@ -1,0 +1,125 @@
+member,line_in_preview,record,key,value
+r-percpu-write8-20261003/candidate/guests/0/qemu-exit-code.txt,1,observation,text,0
+r-percpu-write8-20261003/candidate/guests/0/guest.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sat Oct  3 09:31:17 UTC 2026"
+r-percpu-write8-20261003/candidate/guests/0/guest.log,336,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-percpu-write8-20261003/candidate/guests/0/guest.log,340,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-percpu-write8-20261003/candidate/guests/0/guest.log,464,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_activate': -2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,466,observation,text,OPEN_FAIL -2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,468,observation,text,LOAD_RESULT 1
+r-percpu-write8-20261003/candidate/guests/0/guest.log,546,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_insertion': -2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,548,observation,text,OPEN_FAIL -2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,550,observation,text,LOAD_RESULT 1
+r-percpu-write8-20261003/candidate/guests/0/guest.log,638,observation,text,"libbpf: object '11363__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+r-percpu-write8-20261003/candidate/guests/0/guest.log,640,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+r-percpu-write8-20261003/candidate/guests/0/guest.log,642,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+r-percpu-write8-20261003/candidate/guests/0/guest.log,654,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+r-percpu-write8-20261003/candidate/guests/0/guest.log,656,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+r-percpu-write8-20261003/candidate/guests/0/guest.log,658,observation,text,libbpf: failed to load object '/objects/11363__unit__closure.o'
+r-percpu-write8-20261003/candidate/guests/0/guest.log,1098,observation,text,processed 17 insns (limit 1input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,1106,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,1106,field,fd,-2
+r-percpu-write8-20261003/candidate/guests/0/guest.log,1108,observation,text,LOAD_RESULT -13
+r-percpu-write8-20261003/candidate/guests/0/guest.log,1130,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+r-percpu-write8-20261003/candidate/guests/0/guest.log,1130,field,exitcode,0x00000100
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,.length,3
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[0].unit,11016
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[0].function,unit
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[0].mode,closure
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[0].object,/workspaces/repository/.build/r-percpu-write8/staged/objects/11016.o
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[1].unit,11019
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[1].function,unit
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[1].mode,closure
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[1].object,/workspaces/repository/.build/r-percpu-write8/staged/objects/11019.o
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[2].unit,11363
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[2].function,unit
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[2].mode,closure
+r-percpu-write8-20261003/candidate/guests/0/cases.json,0,json,[2].object,/workspaces/repository/.build/r-percpu-write8/staged/objects/11363.o
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,rows,3
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns.length,16
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[0],link_unit
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[1],id
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[2],function
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[3],source
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[4],internal_calls
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[5],internal_callees
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[6],donor_calls
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[7],indirect_calls
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[8],asm_sites
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[9],closure_defs
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[10],bpf_codegen
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[11],guest_load
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[12],verified
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[13],first_failure
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[14],koperation_classes
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,columns[15],evidence
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,malformed_rows,0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,header_recognized,true
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,schema_known,true
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,schema_source,named header
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,counts.first_failure.unresolved_external_btf,2
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,counts.first_failure.verifier_pointer_type,1
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,outcomes.length,0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.count,3
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.min,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.max,5.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.internal_calls.sum,8.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.donor_calls.count,3
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.donor_calls.min,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.donor_calls.max,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.donor_calls.sum,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.indirect_calls.count,3
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.indirect_calls.min,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.indirect_calls.max,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,numeric.indirect_calls.sum,0.0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows.length,3
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0].length,16
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][0],vmlinux
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][1],11016
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][2],lru_activate
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][3],kernel-src/mm/swap.c
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][4],5
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][5],"11021,11358,11363"
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][6],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][7],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][8],1
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][9],14
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][10],pass
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][11],fail
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][12],fail
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][13],unresolved_external_btf
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][14],
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[0][15],/workspaces/repository/.build/r-percpu-write8/staged/work/11016;/workspaces/repository/.build/r-percpu-write8/staged/guests/0/guest.log
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1].length,16
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][0],vmlinux
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][1],11019
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][2],lru_add
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][3],kernel-src/mm/swap.c
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][4],3
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][5],"11020,11358,11363"
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][6],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][7],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][8],8
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][9],15
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][10],pass
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][11],fail
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][12],fail
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][13],unresolved_external_btf
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][14],
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[1][15],/workspaces/repository/.build/r-percpu-write8/staged/work/11019;/workspaces/repository/.build/r-percpu-write8/staged/guests/0/guest.log
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2].length,16
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][0],vmlinux
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][1],11363
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][2],__mod_zone_page_state
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][3],kernel-src/mm/vmstat.c
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][4],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][5],
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][6],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][7],0
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][8],5
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][9],2
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][10],pass
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][11],fail
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][12],fail
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][13],verifier_pointer_type
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][14],
+r-percpu-write8-20261003/candidate/coverage.tsv,0,json,small_rows[2][15],/workspaces/repository/.build/r-percpu-write8/staged/work/11363;/workspaces/repository/.build/r-percpu-write8/staged/guests/0/guest.log

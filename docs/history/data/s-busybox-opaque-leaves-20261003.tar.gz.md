@@ -1,0 +1,50 @@
+# s-busybox-opaque-leaves-20261003.tar.gz
+
+Recorded 2026-10-10 from `results/s-busybox-opaque-leaves-20261003.tar.gz`. Run date 2026-10-03 (name); lane S; stored allocation 172,482,560 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md):
+
+> Raw results: `results/s-busybox-opaque-leaves-20261003/`, including paired
+> coverage, `paired-counts.json`, `newly-admitted.tsv`, six guest logs and
+> load archives. Every full guest records 100, 100 or 21 completed cases,
+> `F_GUEST_END`, four CPUs, QEMU exit 0 and the matching image hash. The
+> focused pair was **11/8 → 11/9**.
+
+Recorded command/input/tool observations:
+
+- `s-busybox-opaque-leaves-20261003/control-shared/work/12983/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12983/callbacks.bc -o /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/objects/12983.o
+- `s-busybox-opaque-leaves-20261003/control-shared/work/12217/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12217/abi.bc -o /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/objects/12217.o
+- `s-busybox-opaque-leaves-20261003/control-shared/work/12741/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12741/abi.bc -o /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/objects/12741.o
+
+Observed results (source statements, including failed attempts):
+
+- `s-busybox-opaque-leaves-20261003/newly-admitted.tsv`: counts.control_failure.verifier_pointer_type=1
+- `s-busybox-opaque-leaves-20261003/control-shared/work/12983/codegen-mc.log`: /workspaces/repository/results/s-busybox-opaque-leaves-20261003/control-shared/work/12983/codegen.s:428:2: error: invalid register/token name
+- `s-busybox-opaque-leaves-20261003/newly-admitted.tsv`: counts.candidate_result.pass=1
+- `s-busybox-opaque-leaves-20261003/control-shared/guests/0/qemu-exit-code.txt`: 0
+- `s-busybox-opaque-leaves-20261003/counts.log`: "libbpf_open_failed": 1,
+- `s-busybox-opaque-leaves-20261003/counts.log`: "admitted": 74,
+- `s-busybox-opaque-leaves-20261003/counts.log`: "pass": 74,
+
+The extract contains 42,284 observation/field/table rows from 115 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 9,021 regular files and read 8,490 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+
+Extraction limitations; raw is retained for further review:
+
+- s-busybox-opaque-leaves-20261003/koperation-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- s-busybox-opaque-leaves-20261003/control-shared/guests/0/guest.log: 3905912 bytes of text not read
+- s-busybox-opaque-leaves-20261003/control-shared/guests/1/guest.log: 4174611 bytes of text not read
+- s-busybox-opaque-leaves-20261003/control-shared/guests/2/guest.log: 2754587 bytes of text not read
+- s-busybox-opaque-leaves-20261003/control-shared/work/11949/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- s-busybox-opaque-leaves-20261003/control-shared/work/4763/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- s-busybox-opaque-leaves-20261003/control-shared/work/14917/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+- s-busybox-opaque-leaves-20261003/control-shared/work/5477/forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+21 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
+
+CSV extracts: [s-busybox-opaque-leaves-20261003.tar.gz.001.csv](s-busybox-opaque-leaves-20261003.tar.gz.001.csv), [s-busybox-opaque-leaves-20261003.tar.gz.002.csv](s-busybox-opaque-leaves-20261003.tar.gz.002.csv), [s-busybox-opaque-leaves-20261003.tar.gz.003.csv](s-busybox-opaque-leaves-20261003.tar.gz.003.csv), [s-busybox-opaque-leaves-20261003.tar.gz.004.csv](s-busybox-opaque-leaves-20261003.tar.gz.004.csv), [s-busybox-opaque-leaves-20261003.tar.gz.005.csv](s-busybox-opaque-leaves-20261003.tar.gz.005.csv).

@@ -1,0 +1,62 @@
+member,line_in_preview,record,key,value
+r-null-rw-20261003/guarded/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-null-rw-20261003/guarded/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-null-rw-20261003/guarded/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-null-rw-20261003/guarded/console.log,410,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=1 compiled_calls=30 trace_calls=39273 native_trace_calls=39095 share=0.000764 first_divergence=-1
+r-null-rw-20261003/guarded/console.log,410,field,selected,1
+r-null-rw-20261003/guarded/console.log,410,field,substituted,1
+r-null-rw-20261003/guarded/console.log,410,field,exercised,1
+r-null-rw-20261003/guarded/console.log,410,field,compiled_calls,30
+r-null-rw-20261003/guarded/console.log,410,field,trace_calls,39273
+r-null-rw-20261003/guarded/console.log,410,field,native_trace_calls,39095
+r-null-rw-20261003/guarded/console.log,410,field,share,0.000764
+r-null-rw-20261003/guarded/console.log,410,field,first_divergence,-1
+r-null-rw-20261003/guarded/guest-result.txt,1,observation,text,done_second=3
+r-null-rw-20261003/guarded/guest-result.txt,1,field,done_second,3
+r-null-rw-20261003/nullable/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-null-rw-20261003/nullable/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-null-rw-20261003/nullable/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-null-rw-20261003/nullable/console.log,416,observation,text,COMPOSED_RESULT selected=1 substituted=1 exercised=1 compiled_calls=37 trace_calls=39989 native_trace_calls=40018 share=0.000925 first_divergence=-1
+r-null-rw-20261003/nullable/console.log,416,field,selected,1
+r-null-rw-20261003/nullable/console.log,416,field,substituted,1
+r-null-rw-20261003/nullable/console.log,416,field,exercised,1
+r-null-rw-20261003/nullable/console.log,416,field,compiled_calls,37
+r-null-rw-20261003/nullable/console.log,416,field,trace_calls,39989
+r-null-rw-20261003/nullable/console.log,416,field,native_trace_calls,40018
+r-null-rw-20261003/nullable/console.log,416,field,share,0.000925
+r-null-rw-20261003/nullable/console.log,416,field,first_divergence,-1
+r-null-rw-20261003/nullable/guest-result.txt,1,observation,text,done_second=9
+r-null-rw-20261003/nullable/guest-result.txt,1,field,done_second,9
+r-null-rw-20261003/ten-strict/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-null-rw-20261003/ten-strict/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-null-rw-20261003/ten-strict/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-null-rw-20261003/ten-strict/console.log,422,observation,text,libbpf: BTF loading error: -22
+r-null-rw-20261003/ten-strict/console.log,572,observation,text,[24] VAR dummy_ksym type_id=0 linkage=1 Invalid type_id
+r-null-rw-20261003/ten-strict/console.log,572,field,type_id,0
+r-null-rw-20261003/ten-strict/console.log,572,field,linkage,1
+r-null-rw-20261003/ten-strict/console.log,578,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+r-null-rw-20261003/ten-strict/console.log,702,observation,text,COMPOSED_RESULT selected=10 substituted=10 exercised=9 compiled_calls=642 trace_calls=43405 native_trace_calls=40392 share=0.014791 first_divergence=-1
+r-null-rw-20261003/ten-strict/console.log,702,field,selected,10
+r-null-rw-20261003/ten-strict/console.log,702,field,substituted,10
+r-null-rw-20261003/ten-strict/console.log,702,field,exercised,9
+r-null-rw-20261003/ten-strict/console.log,702,field,compiled_calls,642
+r-null-rw-20261003/ten-strict/console.log,702,field,trace_calls,43405
+r-null-rw-20261003/ten-strict/console.log,702,field,native_trace_calls,40392
+r-null-rw-20261003/ten-strict/console.log,702,field,share,0.014791
+r-null-rw-20261003/ten-strict/console.log,702,field,first_divergence,-1
+r-null-rw-20261003/ten-strict/guest-result.txt,1,observation,text,done_second=12
+r-null-rw-20261003/ten-strict/guest-result.txt,1,field,done_second,12
+r-null-rw-20261003/six/console.log,14,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026"
+r-null-rw-20261003/six/console.log,316,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+r-null-rw-20261003/six/console.log,320,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+r-null-rw-20261003/six/console.log,476,observation,text,COMPOSED_RESULT selected=6 substituted=6 exercised=6 compiled_calls=206 trace_calls=41349 native_trace_calls=39603 share=0.004982 first_divergence=-1
+r-null-rw-20261003/six/console.log,476,field,selected,6
+r-null-rw-20261003/six/console.log,476,field,substituted,6
+r-null-rw-20261003/six/console.log,476,field,exercised,6
+r-null-rw-20261003/six/console.log,476,field,compiled_calls,206
+r-null-rw-20261003/six/console.log,476,field,trace_calls,41349
+r-null-rw-20261003/six/console.log,476,field,native_trace_calls,39603
+r-null-rw-20261003/six/console.log,476,field,share,0.004982
+r-null-rw-20261003/six/console.log,476,field,first_divergence,-1
+r-null-rw-20261003/six/guest-result.txt,1,observation,text,done_second=10
+r-null-rw-20261003/six/guest-result.txt,1,field,done_second,10
