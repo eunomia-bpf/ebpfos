@@ -1,0 +1,25 @@
+source,scope,diagnostic
+lk-cpp-unit-types-20261005/actual-final/fields-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-types-20261005/actual-final/packed-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-types-20261005/actual-final/size-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-types-20261005/after/fields-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-types-20261005/import-abi/extension-return-refused.log,"intended host refusal, not stock rejection","component cut import ABI mismatch: foo
+"
+lk-cpp-unit-types-20261005/import-abi/storage-alignment-refused.log,"intended host refusal, not stock rejection","component cut import ABI mismatch: foo
+"
+lk-cpp-unit-types-20261005/import-abi/storage-named-refused.log,"intended host refusal, not stock rejection","component import call ABI mismatch: foo
+"
+lk-cpp-unit-types-20261005/import-abi/extension-named-refused.log,"intended host refusal, not stock rejection","component import call ABI mismatch: foo
+"
+lk-cpp-unit-types-20261005/import-abi/extension-argument-refused.log,"intended host refusal, not stock rejection","component cut import ABI mismatch: foo
+"
+lk-cpp-unit-types-20261005/after-final/fields-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-types-20261005/after-final/packed-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"
+lk-cpp-unit-types-20261005/after-final/size-refusal.log,"intended host refusal, not stock rejection","component unit ABI mismatch: shared
+"

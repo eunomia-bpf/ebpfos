@@ -23,3 +23,5 @@ The linker used structural checks and ordinary LLVM remapping rather than textua
 ## Notice it early
 
 Parse equivalent Clang units separately and compare their emitted ABI and constants after remapping. Include genuinely changed padding, field widths, GEP indices and writable storage, checking that the negative fixture actually changes the intended property.
+
+The [named type-unit analysis](../history/data/lk-cpp-unit-types-20261005.tar.gz.md) and [refusal extract](../history/data/lk-cpp-unit-types-20261005.tar.gz.intended-refusals.csv) now retain the original ABI mismatch separately from corrected field/packing/size controls and import extension/alignment checks. The actual Clang fixture uses a padded `long, char, long` aggregate for the packing negative, rather than the original three-long shape that packing left unchanged. A negative must change the ABI under test before a refused comparison can demonstrate that check. These are historical host results, not fresh stock loads or kernel execution.
