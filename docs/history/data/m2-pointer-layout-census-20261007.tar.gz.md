@@ -9,7 +9,7 @@ Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/hi
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-Retained historical pointer/layout analysis, not a new census or an admission result. Its unnamed edge columns remain unresolved and are counted by position; no runtime pointer authority or switching proof follows.
+Retained historical pointer/layout analysis, not a new census or an admission result. Its saved edge columns describe caller, callee and observed trace-call count; no runtime pointer authority or switching proof follows.
 
 ## Observations
 
@@ -23,7 +23,10 @@ Historical summary counts are recorded statements, not current WK admission. Sou
 
 Inspection streamed 26 regular members; 21 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
 
+## Table review
+
+[Saved edges](m2-pointer-layout-census-20261007.tar.gz.edges.csv) retains the original headerless caller/callee/trace-call table, including its first data record. The archived `partition-check.py` parses each trace line into callee and caller, increments `found[caller, callee]`, then writes those names and the count in that order. The key extract records the schema source and aggregates. These are observations from the historical trace, not current call rates, stock admission or a new census.
+
 ## Retention
 
-Raw retained: 1 extraction limitations. m2-pointer-layout-census-20261007/edges.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+The schema limitation is resolved. Raw can be retired after this updated analysis, key extract and saved-edge CSV are pushed.
