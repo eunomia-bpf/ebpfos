@@ -52,8 +52,39 @@ retq
                 self.assertEqual(Path(candidate['object']).read_bytes(),(work/'input1.o').read_bytes())
             out=work/'linked/catalog.json'
             subprocess.run(['python3',HERE/'prepare-batch.py','--archive',work/'census.tar.gz','--member','census.json',
-                '--native-linker-map',work/'linker.map','--source-object-archive',work/'absent.tar.gz','--out',out],check=True,capture_output=True)
+                '--native-linker-map',work/'linker.map','--source-object-archive',work/'absent.tar.gz',
+                '--linked-only','--out',out],check=True,capture_output=True)
             self.assertEqual(json.loads(out.read_text())['functions'],census['functions'])
+
+    def test_missing_source_archive_cannot_silently_drop_object_context(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            out=work/'catalog.json'
+            out.write_text('previous catalog\n')
+            run=subprocess.run(['python3',HERE/'prepare-batch.py',
+                '--source-object-archive',work/'absent.tar.gz','--out',out],capture_output=True,text=True)
+            self.assertEqual(run.returncode,2,run.stderr)
+            self.assertIn('required source-object archive is missing',run.stderr)
+            self.assertEqual(out.read_text(),'previous catalog\n')
+
+    def test_archive_without_objects_is_not_a_linked_only_batch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            with tarfile.open(work/'census.tar.gz','w:gz') as archive:
+                raw=b'{"functions":[]}'
+                member=tarfile.TarInfo('census.json');member.size=len(raw)
+                archive.addfile(member,io.BytesIO(raw))
+            with tarfile.open(work/'empty.tar.gz','w:gz'):
+                pass
+            out=work/'catalog.json'
+            out.write_text('previous catalog\n')
+            run=subprocess.run(['python3',HERE/'prepare-batch.py',
+                '--archive',work/'census.tar.gz','--member','census.json',
+                '--source-object-archive',work/'empty.tar.gz','--out',out],
+                capture_output=True,text=True)
+            self.assertEqual(run.returncode,2,run.stderr)
+            self.assertIn('contains no source-objects/*.o',run.stderr)
+            self.assertEqual(out.read_text(),'previous catalog\n')
 
 
 if __name__=='__main__':unittest.main()

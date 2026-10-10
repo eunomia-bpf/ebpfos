@@ -24,6 +24,9 @@ parser.add_argument('--linked-only', action='store_true', help='skip automatic s
 args = parser.parse_args()
 if bool(args.object_build) != bool(args.rebind_tool):
     parser.error('--object-build and --rebind-tool are used together')
+if not args.object_build and not args.linked_only and not args.source_object_archive.is_file():
+    parser.error(f'required source-object archive is missing: {args.source_object_archive}; '
+                 'use --linked-only only for a linked-image diagnostic')
 with tarfile.open(args.archive) as archive:
     census = json.load(archive.extractfile(args.member))
 # Drop the repeated ancestor lists and census-only observations. Selection,
@@ -32,10 +35,7 @@ fields = ('function', 'size', 'address', 'closures_blocked', 'source_candidates'
           'ir_alias_source', 'module_asm_alias_target')
 rows = [{key: row[key] for key in fields if key in row} for row in census['functions']]
 args.out.parent.mkdir(parents=True, exist_ok=True)
-args.out.write_text(json.dumps({'source_archive': str(args.archive),
-                               'source_member': args.member, 'linker_map': str(args.native_linker_map),
-                               'functions': rows}, indent=2) + '\n')
-if not args.object_build and not args.linked_only and args.source_object_archive.exists():
+if not args.object_build and not args.linked_only:
     args.object_build=args.out.parent/'assembly-source-objects'
     prefix=args.source_object_archive.name.removesuffix('.tar.gz')+'/source-objects/'
     restored=0
@@ -46,6 +46,8 @@ if not args.object_build and not args.linked_only and args.source_object_archive
             if relative.is_absolute() or '..' in relative.parts:raise ValueError('source object outside output directory')
             target=args.object_build/relative;target.parent.mkdir(parents=True,exist_ok=True)
             target.write_bytes(archive.extractfile(member).read());restored+=1
+    if not restored:
+        parser.error(f'source-object archive contains no source-objects/*.o: {args.source_object_archive}')
     args.rebind_tool=args.out.parent/'assembly-input-tools/rebind-objects'
     args.rebind_tool.parent.mkdir(parents=True,exist_ok=True)
     flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','all','--system-libs'],text=True))
@@ -53,6 +55,9 @@ if not args.object_build and not args.linked_only and args.source_object_archive
     print('restore source objects:',args.source_object_archive,'objects='+str(restored),flush=True)
     print(shlex.join(command),flush=True)
     subprocess.run(command,check=True)
+args.out.write_text(json.dumps({'source_archive': str(args.archive),
+                               'source_member': args.member, 'linker_map': str(args.native_linker_map),
+                               'functions': rows}, indent=2) + '\n')
 if args.object_build:
     rebound=args.out.with_suffix('.rebound.json')
     with tarfile.open(args.image_archive) as archive:

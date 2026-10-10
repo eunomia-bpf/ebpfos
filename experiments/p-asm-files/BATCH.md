@@ -7,6 +7,7 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Require assembled-source input for normal preparation; linked-only recovery is explicit | **0 new admissions.** Prevents the observed loss of ten definitions: all-120 restored input retains 29 definitions/47 aliases/44 unavailable and 66 source matches | Three host controls pass; normal old/new catalogs identical. Existing restored-object family: 1,024 native/BPF KVM matches; no new execution |
 | Completed WK named checks of MC file bodies | **19/19 lifted bodies compiled; 8 admitted, five more than WK `110731`:** `__fentry__`, `__sw_hweight32/64`, `ftrace_stub`, `ftrace_stub_graph`. Eleven bodies are unmeasured at prototypes/imports | Existing representative tests retained below; no new execution or per-rule attribution |
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
@@ -18,12 +19,24 @@ and compares named verdicts with `results/wk-20261010T110731Z/`.
 These assembly admissions are auxiliary globals, outside the 20,965 original
 IR-body denominator; the whole-image delta is not attributed to this lane.
 Canonical stock KVM/LLVM 18.1.3, unchanged limits; no original body executed.
-Active `results/wk-20261010T152947Z/assembly-report.json.gz` has picked up
-restored source objects: **29 definitions/47 aliases/44 unavailable**; its
-compiler/admission results remain pending. No lane-local batch was run.
+The later `results/wk-20261010T152947Z/assembly-report.json.gz` picked up
+restored source objects: **29 definitions/47 aliases/44 unavailable**.
+WK stopped that replay before KVM because its generated input changed;
+[repair and evidence](../../docs/history/wk-runs/wk-20261010T152947Z-prepared-input-repair.md).
+Those partial results establish no full-run gain.
 The retained SHA RORX MIR has a **536-byte native allocation before spills**,
 plus three 32-byte shuffle arrays. Further spill-only trials cannot repair
 that representation; SHA-NI's separate frame-range proof remains open.
+
+[Required-object CSV](required-objects-20261010.csv) cites
+[`results/p-required-objects-20261010.tar.gz`](../../results/p-required-objects-20261010.tar.gz)
+(expanded run `results/p-required-objects-20261010/`). LLVM 18.1.3,
+retained MC compiler snapshot, canonical IR/BTF/features read in place.
+The old missing-archive behavior reproduces the explicit linked-only catalog
+and its 19 definitions; normal preparation restores 29 objects and ten more
+definitions, with none lost. Missing/empty archives now fail before replacing
+the catalog. Both MC overlays pass LLVM verification; no backend batch,
+stock load, KVM execution or new instruction rule. WK alone measures admission.
 
 [Shuffle-pressure CSV](shuffle-pressure-20261010.csv) cites
 [`results/p-shuffle-pressure-20261010.tar.gz`](../../results/p-shuffle-pressure-20261010.tar.gz)
