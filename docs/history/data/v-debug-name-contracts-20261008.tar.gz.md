@@ -1,0 +1,37 @@
+# v-debug-name-contracts-20261008.tar.gz
+
+Reviewed 2026-10-10 from `results/v-debug-name-contracts-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+
+## Scope
+
+Retained v debug name contracts 20261008 experiment output.
+Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+
+Recorded invocation/tool observation (`v-call-parameters-20261008/printk-codegen.log`):
+
+0.	Program arguments: llc-18 -mtriple=bpf -mcpu=v3 -filetype=obj .build/v-call-parameters-20261008/printk-typed.bc -o .build/v-call-parameters-20261008/printk-typed.o
+
+Host contract controls explicitly decline stock admission claims. The CSV keeps each named control cohort, included/excluded shapes and byte/instruction-preservation observations separate. These checks do not establish KVM execution or admission of the source exports.
+
+## Observations
+
+| Raw member | Recorded field | Value |
+|---|---|---|
+| `v-call-parameters-20261008/host/summary.json` | `cases\[0].case` | plain |
+| `v-call-parameters-20261008/host/summary.json` | `cases\[0].call_parameters` | 1 |
+| `v-call-parameters-20261008/host/summary.json` | `cases\[0].prototypes_recovered` | 0 |
+| `v-call-parameters-20261008/host/summary.json` | `cases\[1].case` | renamed |
+| `v-call-parameters-20261008/host/summary.json` | `cases\[1].call_parameters` | 1 |
+| `v-call-parameters-20261008/host/summary.json` | `cases\[1].prototypes_recovered` | 0 |
+
+
+[Key extract](v-debug-name-contracts-20261008.tar.gz.key.csv): 904 rows, 95,643 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+
+Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
+
+Inspection streamed 114 regular members; 71 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Retention
+
+Analysis and CSV must be pushed before raw removal. The index records whether the raw remains retained or was removed after publication.
+
