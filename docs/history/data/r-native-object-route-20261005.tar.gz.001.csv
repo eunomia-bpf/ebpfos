@@ -2083,3 +2083,11 @@ r-native-object-route-20261005/matching-addresses.tsv,0,json,schema_known,false
 r-native-object-route-20261005/matching-addresses.tsv,0,json,schema_source,unknown
 r-native-object-route-20261005/matching-addresses.tsv,0,json,outcomes.length,0
 r-native-object-route-20261005/matching-addresses.tsv,0,json,small_rows.length,0
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,regular_files,32
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,member_bytes,8171613
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,extensions..log,11
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,4
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,extensions..json,1
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,9
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,extensions..txt,5
+r-native-object-route-20261005.tar.gz:artifact-counts,0,json,extensions..c,2

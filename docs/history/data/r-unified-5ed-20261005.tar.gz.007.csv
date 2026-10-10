@@ -1,4 +1,23 @@
 member,line_in_preview,record,key,value
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][3],libbpf_load
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][4],libbpf: extern (var ksym) 'init_user_ns': not found in kernel BTF
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106].length,5
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][0],alloc_inode
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][1],0
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][2],libbpf_load_or_diagnostic
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][3],libbpf_load
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][4],libbpf: extern (var ksym) 'inode_cachep': not found in kernel BTF
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107].length,5
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][0],alloc_new_pud
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][1],0
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][2],libbpf_load_or_diagnostic
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][3],libbpf_load
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][4],libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108].length,5
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][0],alloc_pid
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][1],0
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][2],libbpf_load_or_diagnostic
+r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][3],libbpf_load
 r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][4],libbpf: extern (var ksym) 'pidmap_lock': not found in kernel BTF
 r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[109].length,5
 r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[109][0],alloc_pipe_info
@@ -10208,16 +10227,3 @@ r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215].length,5
 r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][0],chacha_permute
 r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][1],load
 r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][2],other_verifier_or_interleaved
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][3],335: (63) *(u32 *)(r1 +48) = r6
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][4],1
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216].length,5
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][0],change_protection
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][1],resolve
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][2],missing_extern_variable_btf
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][3],libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][4],1
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217].length,5
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][0],check_brk_limits
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][1],codegen
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][2],"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x614754d27a40: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"
-r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][3],"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x614754d27a40: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"

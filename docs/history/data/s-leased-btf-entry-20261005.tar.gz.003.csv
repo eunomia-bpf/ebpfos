@@ -9911,3 +9911,11 @@ s-leased-btf-entry-20261005/run-c/console.log,3009,field,epoch,24
 s-leased-btf-entry-20261005/run-c/console.log,3009,field,active,0
 s-leased-btf-entry-20261005/run-c/console.log,3009,field,replay,0
 s-leased-btf-entry-20261005/run-c/console.log,3010,observation,text,S_SLOT_PASS
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,regular_files,49
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,member_bytes,649656
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,5
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,extensions..patch,1
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,extensions..log,8
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,extensions..json,4
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,extensions..txt,30
+s-leased-btf-entry-20261005.tar.gz:artifact-counts,0,json,extensions..config,1

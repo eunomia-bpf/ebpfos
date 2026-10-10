@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+r-unified-6dff-20261005/4491-5.log.gz,2200,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	trace_uprobe_show	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2201,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracefs_fill_super	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2202,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracefs_parse_param	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2203,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracefs_show_options	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2204,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracefs_syscall_rmdir	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2205,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	traceoff_trigger_print	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2206,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	traceon_trigger_print	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2207,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_buffer_meta_open	native_import
+r-unified-6dff-20261005/4491-5.log.gz,2208,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_buffers_flush	native_import
 r-unified-6dff-20261005/4491-5.log.gz,2209,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_buffers_mmap	native_import
 r-unified-6dff-20261005/4491-5.log.gz,2210,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_buffers_open	native_import
 r-unified-6dff-20261005/4491-5.log.gz,2211,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_buffers_poll	native_import
@@ -8585,22 +8594,3 @@ r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[361][2],typed_containe
 r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[361][3],verifier
 r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[361][4],R2 is ptr_rb_node invalid negative access: off=-16
 r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[362].length,5
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[362][0],internal_add_timer
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[362][1],0
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[362][2],native_kfunc_permission
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[362][3],verifier
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[362][4],calling kernel function calc_wheel_index is not allowed
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[363].length,5
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[363][0],io_serial_in
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[363][1],1
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[363][2],
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[363][3],verifier
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[363][4],
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[364].length,5
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[364][0],io_serial_out
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[364][1],1
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[364][2],
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[364][3],verifier
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[364][4],
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[365].length,5
-r-unified-6dff-20261005/stock-loads.tsv,0,json,small_rows[365][0],iput

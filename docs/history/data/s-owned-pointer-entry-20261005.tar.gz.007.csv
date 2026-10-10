@@ -1302,3 +1302,14 @@ s-owned-pointer-entry-20261005/run-c/image-build.log,56,observation,text,Kernel:
 s-owned-pointer-entry-20261005/run-c/owned-return.disassembly.txt,17,observation,text,0000000000000048:  R_BPF_64_64	ebpfos_result
 s-owned-pointer-entry-20261005/run-c/owned-return.disassembly.txt,38,observation,text,00000000000000d0:  R_BPF_64_64	ebpfos_result
 s-owned-pointer-entry-20261005/run-c/owned-return.disassembly.txt,41,observation,text,00000000000000e8:  R_BPF_64_32	bpf_ebpfos_component_pointer_result
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,regular_files,213
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,member_bytes,1762261
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..json,16
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..txt,144
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..log,24
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..config,4
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,14
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..c,7
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..sh,1
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..h,2
+s-owned-pointer-entry-20261005.tar.gz:artifact-counts,0,json,extensions..patch,1

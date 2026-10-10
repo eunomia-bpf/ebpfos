@@ -6413,6 +6413,8 @@ r-unified-5ed-20261005/4392-entry.json,0,json,sched_fork.entry,ebpfos_function_e
 r-unified-5ed-20261005/4392-entry.json,0,json,sched_fork.entry_calling_convention,0
 r-unified-5ed-20261005/4392-entry.json,0,json,sched_fork.result,i32
 r-unified-5ed-20261005/4392-entry.json,0,json,sched_fork.source_calling_convention,0
+r-unified-5ed-20261005/report-tests.log,3,observation,text,Ran 46 tests in 0.036s
+r-unified-5ed-20261005/report-tests.log,5,observation,text,OK
 r-unified-5ed-20261005/11387-codegen.log,1,observation,text,"error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x58e1223b81d0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments"
 r-unified-5ed-20261005/5920-program-entry.json,0,json,rcu_core_si.argument_words,0
 r-unified-5ed-20261005/5920-program-entry.json,0,json,rcu_core_si.attach_btf_id,43142
@@ -10687,5 +10689,3 @@ r-unified-5ed-20261005/11386-program-entry.json,0,json,shmem_file_open.expected_
 r-unified-5ed-20261005/11386-program-entry.json,0,json,shmem_file_open.program_type,26
 r-unified-5ed-20261005/11386-program-entry.json,0,json,shmem_file_open.role,44758
 r-unified-5ed-20261005/11386-program-entry.json,0,json,shmem_file_open.source,shmem_file_open
-r-unified-5ed-20261005/11386-program-entry.json,0,json,shmem_file_open.typed_entry,ebpfos_function_entry
-r-unified-5ed-20261005/3954-entry.json,0,json,notifier_call_chain.arguments.length,5

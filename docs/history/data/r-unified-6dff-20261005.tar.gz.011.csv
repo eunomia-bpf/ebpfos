@@ -1,4 +1,13 @@
 member,line_in_preview,record,key,value
+r-unified-6dff-20261005/1363-5.log.gz,1788,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	con_install	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1789,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	con_open	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1790,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	container_device_attach	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1791,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpcompare	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1792,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_latency_qos_open	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1793,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_latency_qos_release	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1794,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_subsys_match	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1795,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_uevent	native_import
+r-unified-6dff-20261005/1363-5.log.gz,1796,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpufreq_add_dev	native_import
 r-unified-6dff-20261005/1363-5.log.gz,1797,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpuinfo_open	native_import
 r-unified-6dff-20261005/1363-5.log.gz,1798,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	dcache_dir_close	native_import
 r-unified-6dff-20261005/1363-5.log.gz,1799,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	dcache_dir_open	native_import
@@ -3592,6 +3601,8 @@ r-unified-6dff-20261005/10593-program-entry.json,0,json,perf_event_task.program_
 r-unified-6dff-20261005/10593-program-entry.json,0,json,perf_event_task.role,48002
 r-unified-6dff-20261005/10593-program-entry.json,0,json,perf_event_task.source,perf_event_task
 r-unified-6dff-20261005/10593-program-entry.json,0,json,perf_event_task.typed_entry,
+r-unified-6dff-20261005/orchestration-tests.log,3,observation,text,Ran 6 tests in 0.146s
+r-unified-6dff-20261005/orchestration-tests.log,5,observation,text,OK
 r-unified-6dff-20261005/4383-entry.json,0,json,sched_ttwu_pending.arguments.length,1
 r-unified-6dff-20261005/4383-entry.json,0,json,sched_ttwu_pending.arguments[0],ptr
 r-unified-6dff-20261005/4383-entry.json,0,json,sched_ttwu_pending.btf_func,51906
@@ -6188,7 +6199,3 @@ r-unified-6dff-20261005/14164-codegen.log.gz,266878,observation,text,"error: ker
 r-unified-6dff-20261005/14164-codegen.log.gz,266884,observation,text,"error: kernel-src/fs/splice.c:733:50: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 r-unified-6dff-20261005/14164-codegen.log.gz,266887,observation,text,"error: kernel-src/fs/splice.c:733:60: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 r-unified-6dff-20261005/14164-codegen.log.gz,266893,observation,text,"error: kernel-src/lib/iov_iter.c:709:7: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-r-unified-6dff-20261005/14164-codegen.log.gz,266905,observation,text,"error: kernel-src/fs/splice.c:745:16: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-r-unified-6dff-20261005/14164-codegen.log.gz,266908,observation,text,"error: kernel-src/fs/splice.c:749:16: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-r-unified-6dff-20261005/14164-codegen.log.gz,266911,observation,text,"error: kernel-src/fs/splice.c:746:9: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-r-unified-6dff-20261005/14164-codegen.log.gz,266914,observation,text,"error: kernel-src/include/linux/pipe_fs_i.h:273:2: in function iter_file_splice_write void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."

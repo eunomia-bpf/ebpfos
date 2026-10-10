@@ -8408,3 +8408,10 @@ u-authorized-unified-20261005/fields.tsv,0,json,small_rows[422][5],0e79dff7b8219
 u-authorized-unified-20261005/fields.tsv,0,json,small_rows[422][6],count
 u-authorized-unified-20261005/fields.tsv,0,json,small_rows[422][7],40
 u-authorized-unified-20261005/fields.tsv,0,json,small_rows[422][8],4
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,regular_files,220
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,member_bytes,769633
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,169
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,extensions..json,4
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,23
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,extensions..log,23
+u-authorized-unified-20261005.tar.gz:artifact-counts,0,json,extensions.[no suffix],1

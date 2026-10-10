@@ -27,23 +27,22 @@ Observed results (source statements, including failed attempts):
 - `u-c775-retain-round-20261005/12417-9.log`: LLVM ERROR: Instruction Combining did not reach a fixpoint after 1 iterations
 - `u-c775-retain-round-20261005/round-driver.log`: {"cohort": 1009, "built": 145, "accepted": 22, "load_attempted": 22, "loaded": 22, "bound": 22, "running": 18, "exercised": 19, "compiled_calls": 2782, "fallbacks": 17, "typed_lease_present": true, "native_control_equal": true, "component": true, "note": "Exact admitted objects, native bindings emitted by LLVM.", "workload_ok": true, "clusters": [{"stage": "extract", "failure": "unavailable_native_import", "functions": 824}, {"stage": "load", "failure": "other_verifier_or_interleaved", "functions": 54}, {"stage": "load", "failure": "typed_container_offset", "functions": 22}, {"stage": "codegen", "failure": "<inline asm>:1:2: error:
 - `u-c775-retain-round-20261005/12417-9.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/u-c775-native/compiler/machine.so -passes=function(instcombine,dce),u-prune-unused-externs,verify /workspaces/repository/.build/u-c775-native/unified/functions/12417/8.bc -o /workspaces/repository/.build/u-c775-native/unified/functions/12417/9.bc
-- `u-c775-retain-round-20261005/12106-entry.json`: vm_stat_account.entry_calling_convention=0
-- `u-c775-retain-round-20261005/12106-entry.json`: vm_stat_account.result=void
 - `u-c775-retain-round-20261005/12106-entry.json`: vm_stat_account.source_calling_convention=0
+- `u-c775-retain-round-20261005.tar.gz:artifact-counts`: regular_files=5854
+- `u-c775-retain-round-20261005.tar.gz:artifact-counts`: member_bytes=4453416
 
-The extract contains 16,759 observation/field/table rows from 359 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 27,882 observation/field/table rows from 360 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 5,854 regular files and read 3,109 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 5,854 regular files and read 3,110 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Extraction limitations; raw is retained for further review:
+Reader inspection version: 9.
 
-- u-c775-retain-round-20261005/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- u-c775-retain-round-20261005/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
-CSV extracts: [u-c775-retain-round-20261005.tar.gz.001.csv](u-c775-retain-round-20261005.tar.gz.001.csv), [u-c775-retain-round-20261005.tar.gz.002.csv](u-c775-retain-round-20261005.tar.gz.002.csv).
+CSV extracts: [u-c775-retain-round-20261005.tar.gz.001.csv](u-c775-retain-round-20261005.tar.gz.001.csv), [u-c775-retain-round-20261005.tar.gz.002.csv](u-c775-retain-round-20261005.tar.gz.002.csv), [u-c775-retain-round-20261005.tar.gz.003.csv](u-c775-retain-round-20261005.tar.gz.003.csv), [u-c775-retain-round-20261005.tar.gz.004.csv](u-c775-retain-round-20261005.tar.gz.004.csv).

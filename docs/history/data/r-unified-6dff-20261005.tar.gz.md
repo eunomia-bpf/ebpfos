@@ -25,23 +25,22 @@ Observed results (source statements, including failed attempts):
 - `r-unified-6dff-20261005/4629-codegen.log.gz`: error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_irq_matrix_offline void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
 - `r-unified-6dff-20261005/4629-codegen.log.gz`: error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_pelt_hw_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
 - `r-unified-6dff-20261005/4629-codegen.log.gz`: error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_irq_matrix_online void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
-- `r-unified-6dff-20261005/12106-entry.json`: vm_stat_account.entry_calling_convention=0
-- `r-unified-6dff-20261005/12106-entry.json`: vm_stat_account.result=void
 - `r-unified-6dff-20261005/12106-entry.json`: vm_stat_account.source_calling_convention=0
+- `r-unified-6dff-20261005.tar.gz:artifact-counts`: regular_files=31342
+- `r-unified-6dff-20261005.tar.gz:artifact-counts`: member_bytes=77218214
 
-The extract contains 161,614 observation/field/table rows from 1772 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 161,644 observation/field/table rows from 1773 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 31,342 regular files and read 16,564 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 31,342 regular files and read 16,565 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-Extraction limitations; raw is retained for further review:
+Reader inspection version: 9.
 
-- r-unified-6dff-20261005/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- r-unified-6dff-20261005/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [r-unified-6dff-20261005.tar.gz.001.csv](r-unified-6dff-20261005.tar.gz.001.csv), [r-unified-6dff-20261005.tar.gz.002.csv](r-unified-6dff-20261005.tar.gz.002.csv), [r-unified-6dff-20261005.tar.gz.003.csv](r-unified-6dff-20261005.tar.gz.003.csv), [r-unified-6dff-20261005.tar.gz.004.csv](r-unified-6dff-20261005.tar.gz.004.csv), [r-unified-6dff-20261005.tar.gz.005.csv](r-unified-6dff-20261005.tar.gz.005.csv), [r-unified-6dff-20261005.tar.gz.006.csv](r-unified-6dff-20261005.tar.gz.006.csv), [r-unified-6dff-20261005.tar.gz.007.csv](r-unified-6dff-20261005.tar.gz.007.csv), [r-unified-6dff-20261005.tar.gz.008.csv](r-unified-6dff-20261005.tar.gz.008.csv), [r-unified-6dff-20261005.tar.gz.009.csv](r-unified-6dff-20261005.tar.gz.009.csv), [r-unified-6dff-20261005.tar.gz.010.csv](r-unified-6dff-20261005.tar.gz.010.csv), [r-unified-6dff-20261005.tar.gz.011.csv](r-unified-6dff-20261005.tar.gz.011.csv), [r-unified-6dff-20261005.tar.gz.012.csv](r-unified-6dff-20261005.tar.gz.012.csv), [r-unified-6dff-20261005.tar.gz.013.csv](r-unified-6dff-20261005.tar.gz.013.csv), [r-unified-6dff-20261005.tar.gz.014.csv](r-unified-6dff-20261005.tar.gz.014.csv), [r-unified-6dff-20261005.tar.gz.015.csv](r-unified-6dff-20261005.tar.gz.015.csv), [r-unified-6dff-20261005.tar.gz.016.csv](r-unified-6dff-20261005.tar.gz.016.csv), [r-unified-6dff-20261005.tar.gz.017.csv](r-unified-6dff-20261005.tar.gz.017.csv), [r-unified-6dff-20261005.tar.gz.018.csv](r-unified-6dff-20261005.tar.gz.018.csv), [r-unified-6dff-20261005.tar.gz.019.csv](r-unified-6dff-20261005.tar.gz.019.csv), [r-unified-6dff-20261005.tar.gz.020.csv](r-unified-6dff-20261005.tar.gz.020.csv).

@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[632].function,special_mapping_close
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[632].failure,
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[633].function,special_mapping_fault
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[633].failure,native_kfunc_permission
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[634].function,splice_file_to_pipe
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[634].failure,native_kfunc_permission
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[635].function,splice_folio_into_pipe
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[635].failure,typed_container_offset
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[636].function,splice_from_pipe_next
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[636].failure,other_verifier_or_interleaved
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[637].function,start_dl_timer
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[637].failure,typed_container_offset
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[638].function,swake_up_locked
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[638].failure,typed_container_offset
+r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[639].function,swake_up_one
 r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[639].failure,typed_container_offset
 r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[640].function,switch_task_namespaces
 r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,outcomes[640].failure,native_kfunc_permission
@@ -4833,6 +4848,10 @@ r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,small_rows[763]
 r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,small_rows[763][2],other_verifier_or_interleaved
 r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,small_rows[763][3],verifier
 r-unified-9ac-context-20261005/provider-hint-verdicts.tsv,0,json,small_rows[763][4],18: (63) *(u32 *)(r1 +112) = r9
+r-unified-9ac-context-20261005/resource-lock-host-test.log,3,observation,text,Ran 1 test in 0.010s
+r-unified-9ac-context-20261005/resource-lock-host-test.log,5,observation,text,OK
+r-unified-9ac-context-20261005/resume-host-test.log,4,observation,text,Ran 1 test in 0.008s
+r-unified-9ac-context-20261005/resume-host-test.log,6,observation,text,OK
 r-unified-9ac-context-20261005/source-context-diagnostic/pairs.tsv,0,json,rows,3
 r-unified-9ac-context-20261005/source-context-diagnostic/pairs.tsv,0,json,columns.length,3
 r-unified-9ac-context-20261005/source-context-diagnostic/pairs.tsv,0,json,columns[0],column_1
@@ -4869,3 +4888,12 @@ r-unified-9ac-context-20261005/whole-0.log,2085,observation,text,indirect_candid
 r-unified-9ac-context-20261005/whole-0.log,2935,observation,text,indirect_candidates	tty_ldisc_failto	2934	2	struct.tty_ldisc_ops:2
 r-unified-9ac-context-20261005/whole-0.log,3614,observation,text,indirect_candidates	input_pass_values	3613	74	type
 r-unified-9ac-context-20261005/whole-0.log,3615,observation,text,indirect_candidates	input_pass_values	3614	74	type
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,regular_files,8155
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,member_bytes,11698553
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..log,3857
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,3856
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..json,410
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..gz,11
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,8
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..h,11
+r-unified-9ac-context-20261005.tar.gz:artifact-counts,0,json,extensions..inc,2

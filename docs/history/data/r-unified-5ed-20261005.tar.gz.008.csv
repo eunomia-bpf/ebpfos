@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][3],335: (63) *(u32 *)(r1 +48) = r6
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[215][4],1
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216].length,5
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][0],change_protection
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][1],resolve
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][2],missing_extern_variable_btf
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][3],libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[216][4],1
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217].length,5
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][0],check_brk_limits
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][1],codegen
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][2],"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x614754d27a40: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"
+r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][3],"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x614754d27a40: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"
 r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[217][4],0
 r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[218].length,5
 r-unified-5ed-20261005/report/end-to-end.tsv,0,json,small_rows[218][0],check_vma_flags
@@ -11221,26 +11234,3 @@ r-unified-5ed-20261005/build.tsv,0,json,small_rows[88][5],
 r-unified-5ed-20261005/build.tsv,0,json,small_rows[89].length,6
 r-unified-5ed-20261005/build.tsv,0,json,small_rows[89][0],3552
 r-unified-5ed-20261005/build.tsv,0,json,small_rows[89][1],__task_pid_nr_ns
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[89][2],built
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[89][3],
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[89][4],ebpfos_program
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[89][5],/workspaces/repository/.build/r-5ed-route/unified/objects/3552.o
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90].length,6
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90][0],6452
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90][1],__timekeeping_advance
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90][2],entry
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90][3],native_btf_function_count_0
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90][4],
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[90][5],
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91].length,6
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91][0],12123
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91][1],__tlb_gather_mmu
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91][2],entry
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91][3],native_argument_count
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91][4],
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[91][5],
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[92].length,6
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[92][0],12112
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[92][1],__tlb_remove_folio_pages_size
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[92][2],entry
-r-unified-5ed-20261005/build.tsv,0,json,small_rows[92][3],native_argument_count

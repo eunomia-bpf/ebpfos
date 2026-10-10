@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[193].first_failure_stage,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[193].first_failure,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[194].function,autoremove_wake_function
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[194].first_failure_stage,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[194].first_failure,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[195].function,avg_vruntime
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[195].first_failure_stage,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[195].first_failure,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[196].function,bad_area_nosemaphore
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[196].first_failure_stage,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[196].first_failure,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[197].function,begin_new_exec
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[197].first_failure_stage,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[197].first_failure,
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[198].function,blake2s_compress
+r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[198].first_failure_stage,extract
 r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[198].first_failure,unavailable_native_import
 r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[199].function,blake2s_update
 r-unified-6dff-20261005/outcomes.tsv,0,json,outcomes[199].first_failure_stage,
@@ -9700,12 +9716,3 @@ r-unified-6dff-20261005/1363-5.log.gz,1784,observation,text,indirect_target	__SC
 r-unified-6dff-20261005/1363-5.log.gz,1785,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	comm_open	native_import
 r-unified-6dff-20261005/1363-5.log.gz,1786,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	comm_show	native_import
 r-unified-6dff-20261005/1363-5.log.gz,1787,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	compare_xstate_offsets	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1788,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	con_install	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1789,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	con_open	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1790,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	container_device_attach	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1791,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpcompare	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1792,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_latency_qos_open	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1793,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_latency_qos_release	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1794,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_subsys_match	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1795,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpu_uevent	native_import
-r-unified-6dff-20261005/1363-5.log.gz,1796,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	cpufreq_add_dev	native_import

@@ -2384,6 +2384,14 @@ r-unified-dd9ff-20261005/aborted-preparation/authority-bootstrap/whole-0.log,209
 r-unified-dd9ff-20261005/aborted-preparation/authority-bootstrap/whole-0.log,2940,observation,text,indirect_candidates	tty_ldisc_failto	2939	2	struct.tty_ldisc_ops:2
 r-unified-dd9ff-20261005/aborted-preparation/authority-bootstrap/whole-0.log,3619,observation,text,indirect_candidates	input_pass_values	3618	74	type
 r-unified-dd9ff-20261005/aborted-preparation/authority-bootstrap/whole-0.log,3620,observation,text,indirect_candidates	input_pass_values	3619	74	type
+r-unified-dd9ff-20261005/aborted-preparation/host-completed-logs.log,3,observation,text,Ran 2 tests in 0.016s
+r-unified-dd9ff-20261005/aborted-preparation/host-completed-logs.log,5,observation,text,OK
+r-unified-dd9ff-20261005/aborted-preparation/host-native-metadata.log,3,observation,text,Ran 1 test in 0.001s
+r-unified-dd9ff-20261005/aborted-preparation/host-native-metadata.log,5,observation,text,OK
+r-unified-dd9ff-20261005/aborted-preparation/host-unified-guest.log,3,observation,text,Ran 6 tests in 0.155s
+r-unified-dd9ff-20261005/aborted-preparation/host-unified-guest.log,5,observation,text,OK
+r-unified-dd9ff-20261005/aborted-preparation/host-unified-pin.log,3,observation,text,Ran 2 tests in 0.735s
+r-unified-dd9ff-20261005/aborted-preparation/host-unified-pin.log,5,observation,text,OK
 r-unified-dd9ff-20261005/aborted-preparation/native-declarations.json,0,json,____fput,declared
 r-unified-dd9ff-20261005/aborted-preparation/native-declarations.json,0,json,___d_drop,declared
 r-unified-dd9ff-20261005/aborted-preparation/native-declarations.json,0,json,___free_pages,declared
@@ -7450,10 +7458,3 @@ r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcome
 r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1965].symbol,fw_devlink_setup
 r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1965].status,mutable_pointer_needs_effect
 r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1966].symbol,fw_devlink_strict_setup
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1966].status,mutable_pointer_needs_effect
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1967].symbol,fw_devlink_sync_state_setup
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1967].status,mutable_pointer_needs_effect
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1968].symbol,g_stop
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1968].status,mutable_pointer_needs_effect
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1969].symbol,gds_parse_cmdline
-r-unified-dd9ff-20261005/authority-bootstrap/native-authority.tsv,0,json,outcomes[1969].status,mutable_pointer_needs_effect

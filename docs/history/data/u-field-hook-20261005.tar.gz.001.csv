@@ -6072,3 +6072,8 @@ u-field-hook-20261005/btf-id-diff.json,0,json,pinned.fput,35372
 u-field-hook-20261005/image-build.log,143,observation,text,CC      kernel/panic.o
 u-field-hook-20261005/image-build.log,1576,observation,text,CC      arch/x86/boot/compressed/error.o
 u-field-hook-20261005/image-build.log,1608,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#6)
+u-field-hook-20261005.tar.gz:artifact-counts,0,json,regular_files,7
+u-field-hook-20261005.tar.gz:artifact-counts,0,json,member_bytes,761541
+u-field-hook-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,3
+u-field-hook-20261005.tar.gz:artifact-counts,0,json,extensions..log,3
+u-field-hook-20261005.tar.gz:artifact-counts,0,json,extensions..json,1

@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[20][0],_copy_from_user
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[20][1],2
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[20][2],native_kfunc_permission
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[21].length,3
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[21][0],_raw_spin_lock_irq
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[21][1],2
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[21][2],native_kfunc_permission
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[22].length,3
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[22][0],_raw_spin_unlock
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[22][1],2
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[22][2],native_kfunc_permission
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[23].length,3
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[23][0],build_detached_freelist
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[23][1],2
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[23][2],native_kfunc_permission
+r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[24].length,3
 r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[24][0],copy_mc_enhanced_fast_string
 r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[24][1],2
 r-unified-6dff-20261005/report/import-hubs.tsv,0,json,small_rows[24][2],unavailable_native_import
@@ -2981,6 +2997,8 @@ r-unified-6dff-20261005/11047-program-entry.json,0,json,copy_from_kernel_nofault
 r-unified-6dff-20261005/11047-program-entry.json,0,json,copy_from_kernel_nofault.source,copy_from_kernel_nofault
 r-unified-6dff-20261005/11047-program-entry.json,0,json,copy_from_kernel_nofault.typed_entry,ebpfos_function_entry
 r-unified-6dff-20261005/1070-codegen.log,1,observation,text,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5a3f23fb4cc0: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments"
+r-unified-6dff-20261005/log-retention-tests.log,3,observation,text,Ran 2 tests in 0.016s
+r-unified-6dff-20261005/log-retention-tests.log,5,observation,text,OK
 r-unified-6dff-20261005/2736-program-entry.json,0,json,get_task_exe_file.argument_words,1
 r-unified-6dff-20261005/2736-program-entry.json,0,json,get_task_exe_file.attach_btf_id,41896
 r-unified-6dff-20261005/2736-program-entry.json,0,json,get_task_exe_file.entry,ebpfos_program
@@ -8402,24 +8420,3 @@ r-unified-6dff-20261005/build.tsv,0,json,outcomes[661].stage,built
 r-unified-6dff-20261005/build.tsv,0,json,outcomes[661].reason,
 r-unified-6dff-20261005/build.tsv,0,json,outcomes[661].entry,ebpfos_program
 r-unified-6dff-20261005/build.tsv,0,json,outcomes[662].id,10593
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[662].function,perf_event_task
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[662].stage,built
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[662].reason,
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[662].entry,ebpfos_program
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[663].id,10575
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[663].function,perf_event_task_tick
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[663].stage,built
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[663].reason,
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[663].entry,ebpfos_program
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[664].id,10533
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[664].function,perf_lock_task_context
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[664].stage,codegen
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[664].reason,<inline asm>:1:2: error: invalid register/token name
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[664].entry,ebpfos_program
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[665].id,10591
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[665].function,perf_pin_task_context
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[665].stage,built
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[665].reason,
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[665].entry,ebpfos_program
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[666].id,2482
-r-unified-6dff-20261005/build.tsv,0,json,outcomes[666].function,pgd_alloc

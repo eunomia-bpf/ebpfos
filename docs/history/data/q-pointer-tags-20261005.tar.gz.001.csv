@@ -1572,6 +1572,8 @@ q-pointer-tags-20261005/ranked-roots.tsv,0,json,small_rows[123][9],0
 q-pointer-tags-20261005/minimal-image-build.log,611,observation,text,CC      kernel/panic.o
 q-pointer-tags-20261005/minimal-image-build.log,1758,observation,text,CC      arch/x86/boot/compressed/error.o
 q-pointer-tags-20261005/minimal-image-build.log,1789,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+q-pointer-tags-20261005/generator-tests.log,3,observation,text,Ran 3 tests in 0.606s
+q-pointer-tags-20261005/generator-tests.log,5,observation,text,OK
 q-pointer-tags-20261005/inventory-test.log,1,observation,text,PASS: SSA alignment is distinguished from aligned encoded storage and pointer hashing
 q-pointer-tags-20261005/cut-source-bodies.tsv,0,json,rows,222
 q-pointer-tags-20261005/cut-source-bodies.tsv,0,json,columns.length,6
@@ -10271,4 +10273,3 @@ q-pointer-tags-20261005/canonical-reload/guests/8/guest.log,11102,observation,te
 q-pointer-tags-20261005/canonical-reload/guests/8/guest.log,11274,observation,text,calling kernel function tty_port_tty_get is not allowed
 q-pointer-tags-20261005/canonical-reload/guests/8/guest.log,11275,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 q-pointer-tags-20261005/canonical-reload/guests/8/guest.log,11497,observation,text,"libbpf: object '17759__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-pointer-tags-20261005/canonical-reload/guests/8/guest.log,11522,observation,text,libbpf: failed to load object '/objects/17759__unit__closure.o'

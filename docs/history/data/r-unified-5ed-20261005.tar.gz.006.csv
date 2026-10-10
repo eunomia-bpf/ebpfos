@@ -1,4 +1,22 @@
 member,line_in_preview,record,key,value
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[626][3],<inline asm>:1:2: error: invalid register/token name
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[627].length,4
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[627][0],note_interrupt
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[627][1],
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[627][2],
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[627][3],
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[628].length,4
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[628][0],notifier_call_chain
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[628][1],
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[628][2],
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[628][3],
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[629].length,4
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[629][0],notify_change
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[629][1],codegen
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[629][2],"error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[629][3],"error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[630].length,4
+r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[630][0],override_release
 r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[630][1],codegen
 r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[630][2],error: couldn't allocate output register for constraint '{cx}' at line 5089020
 r-unified-5ed-20261005/outcomes.tsv,0,json,small_rows[630][3],error: couldn't allocate output register for constraint '{cx}' at line 5089020
@@ -5762,6 +5780,8 @@ r-unified-5ed-20261005/3319-program-entry.json,0,json,do_prlimit.program_type,26
 r-unified-5ed-20261005/3319-program-entry.json,0,json,do_prlimit.role,33873
 r-unified-5ed-20261005/3319-program-entry.json,0,json,do_prlimit.source,do_prlimit
 r-unified-5ed-20261005/3319-program-entry.json,0,json,do_prlimit.typed_entry,ebpfos_function_entry
+r-unified-5ed-20261005/guest-tests.log,3,observation,text,Ran 4 tests in 0.147s
+r-unified-5ed-20261005/guest-tests.log,5,observation,text,OK
 r-unified-5ed-20261005/12294-program-entry.json,0,json,insert_vmap_area.argument_words,3
 r-unified-5ed-20261005/12294-program-entry.json,0,json,insert_vmap_area.attach_btf_id,37298
 r-unified-5ed-20261005/12294-program-entry.json,0,json,insert_vmap_area.entry,ebpfos_program
@@ -10434,22 +10454,3 @@ r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105].length,5
 r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][0],alloc_fs_context
 r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][1],0
 r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][2],libbpf_load_or_diagnostic
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][3],libbpf_load
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[105][4],libbpf: extern (var ksym) 'init_user_ns': not found in kernel BTF
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106].length,5
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][0],alloc_inode
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][1],0
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][2],libbpf_load_or_diagnostic
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][3],libbpf_load
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[106][4],libbpf: extern (var ksym) 'inode_cachep': not found in kernel BTF
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107].length,5
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][0],alloc_new_pud
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][1],0
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][2],libbpf_load_or_diagnostic
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][3],libbpf_load
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[107][4],libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108].length,5
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][0],alloc_pid
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][1],0
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][2],libbpf_load_or_diagnostic
-r-unified-5ed-20261005/stock-loads.tsv,0,json,small_rows[108][3],libbpf_load

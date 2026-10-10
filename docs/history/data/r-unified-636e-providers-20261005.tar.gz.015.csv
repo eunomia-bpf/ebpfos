@@ -1,4 +1,21 @@
 member,line_in_preview,record,key,value
+r-unified-636e-providers-20261005/load-summary.json,0,json,bound,0
+r-unified-636e-providers-20261005/load-summary.json,0,json,running,0
+r-unified-636e-providers-20261005/load-summary.json,0,json,exercised,0
+r-unified-636e-providers-20261005/load-summary.json,0,json,compiled_calls,0
+r-unified-636e-providers-20261005/load-summary.json,0,json,fallbacks,0
+r-unified-636e-providers-20261005/load-summary.json,0,json,typed_lease_present,true
+r-unified-636e-providers-20261005/load-summary.json,0,json,native_control_equal,true
+r-unified-636e-providers-20261005/load-summary.json,0,json,component,true
+r-unified-636e-providers-20261005/load-summary.json,0,json,note,Stock FENTRY load without attach. No native bindings installed; zero bound calls/fallbacks and native control equality are not composed execution.
+r-unified-636e-providers-20261005/native-declarations.json,0,json,____fput,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,___d_drop,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,___free_pages,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,___slab_alloc,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,___task_rq_lock,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,__accumulate_pelt_segments,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,__alloc_frozen_pages_noprof,declared
+r-unified-636e-providers-20261005/native-declarations.json,0,json,__anon_vma_interval_tree_augment_rotate,declared
 r-unified-636e-providers-20261005/native-declarations.json,0,json,__anon_vma_prepare,declared
 r-unified-636e-providers-20261005/native-declarations.json,0,json,__cleanup_sighand,declared
 r-unified-636e-providers-20261005/native-declarations.json,0,json,__common_interrupt,declared
@@ -10041,18 +10058,3 @@ r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[201].com
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[202].function,calculate_sigpending
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[202].first_failure_stage,load
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[202].first_failure,scalar_dereference
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[202].compiler_emitted,1
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].function,call_function_single_prep_ipi
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].first_failure_stage,load
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].first_failure,nullable_pointer_access
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].compiler_emitted,1
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].function,call_proc_get_link
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].first_failure_stage,load
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].first_failure,recursive_bpf_call
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].compiler_emitted,1
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].function,call_rcu
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].first_failure_stage,codegen
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].first_failure,<inline asm>:1:2: error: invalid register/token name
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].compiler_emitted,0
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[206].function,call_timer_fn
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[206].first_failure_stage,load

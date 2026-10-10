@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[202].compiler_emitted,1
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].function,call_function_single_prep_ipi
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].first_failure_stage,load
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].first_failure,nullable_pointer_access
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[203].compiler_emitted,1
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].function,call_proc_get_link
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].first_failure_stage,load
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].first_failure,recursive_bpf_call
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[204].compiler_emitted,1
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].function,call_rcu
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].first_failure_stage,codegen
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].first_failure,<inline asm>:1:2: error: invalid register/token name
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[205].compiler_emitted,0
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[206].function,call_timer_fn
+r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[206].first_failure_stage,load
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[206].first_failure,kernel_call_limit
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[206].compiler_emitted,1
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,outcomes[207].function,can_vma_merge_left
@@ -8916,19 +8931,3 @@ r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[963].l
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[963][0],vma_interval_tree_insert
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[963][1],load
 r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[963][2],typed_container_offset
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[963][3],access beyond struct rb_node at off 24 size 8
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[963][4],1
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[964].length,5
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[964][0],vma_interval_tree_insert_after
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[964][1],load
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[964][2],typed_container_offset
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[964][3],access beyond struct rb_node at off 24 size 8
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[964][4],1
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[965].length,5
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[965][0],vma_interval_tree_remove
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[965][1],load
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[965][2],bounds_or_loop
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[965][3],infinite loop detected at insn 23
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[965][4],1
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[966].length,5
-r-unified-636e-providers-20261005/report/end-to-end.tsv,0,json,small_rows[966][0],vma_link
