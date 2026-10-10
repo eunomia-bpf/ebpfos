@@ -2,14 +2,17 @@
 """Eight loop-counter-width fixtures; no whole-image compilation or load."""
 import argparse
 import json
+import importlib.util
 import re
 import shutil
-import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / 'experiments/wk-whole-kernel'))
-import run as wk
+# Load only the shared transport helpers; keep local module lookup unchanged.
+spec = importlib.util.spec_from_file_location(
+    'wk_prototype_helpers', ROOT / 'experiments/wk-whole-kernel/run.py')
+wk = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(wk)
 from audit import audit
 
 
