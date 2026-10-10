@@ -49,7 +49,7 @@ multiplexing. TSC ticks remain separate and the empty clocksource read supplies
 no identity. Same-kind controls cancel in argument contrasts; residual entry,
 map, state and measurement costs remain. Code placement, predecessors, warming,
 load timing and host scheduling do not isolate one CPU mechanism. The preceding
-[separate-map guest](px2-repeated-loads-change-argument-cost.md) also changed
+[separate-map guest](px2-resident-jit-timing-spread.md#px2-repeated-loads-change-argument-cost) also changed
 actual placement and harness code; its timing differences cannot be attributed
 solely to map sharing.
 

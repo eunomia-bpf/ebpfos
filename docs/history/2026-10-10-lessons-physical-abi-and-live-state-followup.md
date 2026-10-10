@@ -72,7 +72,7 @@ to enumerate cached references as well as queued buffers; stored method
 bindings and page storage remain different kinds of state.
 
 Completed [window reversal](../lessons/px2-resident-jit-timing-spread.md#px2-window-reversal-does-not-select-argument-order)
-and [repeated loads](../lessons/px2-repeated-loads-change-argument-cost.md)
+and [repeated loads](../lessons/px2-resident-jit-timing-spread.md#px2-repeated-loads-change-argument-cost)
 files keep code, stock work and cycle observations separate. The
 [window producer](../../experiments/proto/bpf-private-continuation-window-order/README.md)
 retains fixed-code forward/reverse controls whose signs oppose parts of the

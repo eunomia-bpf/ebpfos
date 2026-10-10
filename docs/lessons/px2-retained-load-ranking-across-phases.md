@@ -86,5 +86,5 @@ agreement without treating unobserved intermediate replays as tested histories.
 ## Related lessons
 
 [Shared-map loads](px2-shared-data-does-not-remove-load-variation.md),
-[repeated loads](px2-repeated-loads-change-argument-cost.md),
+[repeated loads](px2-resident-jit-timing-spread.md#px2-repeated-loads-change-argument-cost),
 [performance attribution](performance-attribution.md).
