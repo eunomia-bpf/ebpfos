@@ -3,6 +3,7 @@
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
 Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [history review](history/2026-10-10-lessons-review.md) records review scope and coverage.
+
 ## Process
 
 - [Pilots and documents displaced the whole-image compiler](lessons/whole-image-course-correction.md) — Local closures and extensive design work provided little whole-kernel progress.
@@ -12,10 +13,11 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Testing rules with no expected admission gain](lessons/zero-gain-probes.md) — A plausible idiom fix could not move functions with other unresolved barriers.
 - [New rules accumulated while old admissions regressed](lessons/regressions-before-new-rules.md) — Broad pass cleanup and changed contracts could invalidate formerly admitted bodies.
 - [Removing an architecture required removing its consumers](lessons/transitional-removal.md) — Retired recipes and adapters could restore deleted transitional mechanisms.
+- [Checks without a safety property obstructed delivery](lessons/unnecessary-admission-gates.md) — Signed admission and identity machinery repeated a retired gating pattern.
+- [Concurrent Git operations needed explicit-path commits and retries](lessons/shared-checkout-commits.md) — Index locks and remote ref races occurred during this documentation lane.
 
 ## Compilation and lifting
 
-- [Immutable table bounds were lost through quotient arithmetic](lessons/immutable-table-bounds.md) — Packed scalar constants cover narrow tables within the existing selection limit.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
@@ -33,8 +35,18 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
-- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Caller-register proofs must distinguish original and configured CALLs; inactive bytes and unsupported AVX instructions cannot supply execution evidence.
+- [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
 - [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation.
+- [Equivalent loop counts lost verifier index bounds](lessons/loop-scalar-range.md) — Pointer-loop normalization could break a scalar countdown that already carried useful bounds.
+- [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
+- [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
+- [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
+- [Globalizing maps did not repair section relocations](lessons/map-section-relocations.md) — Two-map controls caught a relocation still naming the wrong storage object.
+- [Kernel IR wrappers need matching LLVM module flags](lessons/px2-wrapper-module-flags.md) — The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
+- [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
+- [Immutable table bounds lost through quotient arithmetic](lessons/immutable-table-bounds.md) — Packing logical cells removed a table-folding limit without inventing memory authority.
+- [Safe MSR recovery preserves both value and error status](lessons/msr-safe-fault-status.md) — The invalid-MSR exception handler returned zero and -EIO, unlike ordinary MOV recovery.
 
 ## Verification model
 
@@ -50,6 +62,17 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
+- [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
+- [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
+- [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
+- [Global helpers lost caller-held preemption and RCU state](lessons/global-scope-effects.md) — Independent prototype checks could not transfer scope effects across the call.
+- [Source inventories did not establish exclusive ownership](lessons/source-census-authority.md) — Missing pointer members, interior aliases and ambiguous views limited discovery claims.
+- [An arena reservation was not a trapping guard page](lessons/reserved-arena-guard.md) — Allocation exclusion did not detect invalid accesses.
+- [Hard interrupts can arrive during softirq processing](lessons/hardirq-nests-over-softirq.md) — The recorded failed assumption treated interrupt context bits as mutually exclusive.
+- [Machine instruction results need different verifier contracts](lessons/koperation-scalar-and-irq-token.md) — integer machine results, pointer capabilities and saved IRQ-state tokens cannot share one abstract contract.
+- [Context conversion remains part of a compiled entry's ABI](lessons/syscall-prototype-context.md) — The verifier rewrote source context accesses to the socket-filter runtime context layout.
+- [Per-CPU object lifetime does not imply current-CPU identity](lessons/percpu-pointer-cpu-identity.md) — A valid per-CPU pointer can keep naming the old CPU after its holder migrates.
+- [Field permission did not establish stored-value safety](lessons/px2-field-authority-value-type.md) — An experimental destination-field table admitted an invalid integer value into a pointer field.
 
 ## Components and switching
 
@@ -59,9 +82,62 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Tracing and ops-table hooks were not a general replacement runtime](lessons/substitution-hooks.md) — ftrace, fentry, freplace and struct_ops had distinct context and lifetime limits.
 - [Redirecting methods did not transfer a live object](lessons/live-object-ownership.md) — Bounded live-file results and hook demos needed honest ownership limits.
 - [Per-call staging changed shared-object semantics](lessons/copy-in-staging.md) — Copy-in and delayed writeback obscured aliasing, partial effects and concurrent visibility.
+- [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
+- [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
+- [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
+- [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
+- [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
+- [Path selection was not implementation ownership](lessons/namei-ownership-boundary.md) — The original VFS hook solved a narrower problem than replaceable OS components.
+- [Executing pre-admitted code has fewer dependencies than loading new code](lessons/bootstrap-code-and-loader-dependencies.md) — executing already-admitted self-contained code and loading a new component have different prerequisite closures.
+- [BTF layout information does not supply live-object ownership](lessons/px1-btf-migration-quiescence.md) — offsets and widths describe a transform but supply neither stable source memory nor a complete live-object registry.
+- [Stop callback producers before draining their consumers](lessons/px1-effect-removal-order.md) — The timer was still a producer after work cancellation, so it could queue a fresh callback.
+- [Closing entries excludes new readers but does not drain existing sleepers](lessons/px1-entry-gate-existing-sleepers.md) — Closing admission cannot finish an already admitted sleeping call.
+- [Entry replay duplicates effects of a sleeping pipe write](lessons/px1-entry-restart-partial-effects.md) — The sleeping write had already published part of its source effect before interruption.
+- [Retaining field values does not retain pointers into relocated objects](lessons/px1-migration-interior-pointers.md) — Scalar field copying left aliases referring to the old allocation.
+- [Partial migrations require unpublished storage or undo](lessons/px1-migration-rollback-storage.md) — The in-place negative control made partial writes visible before a failed migration could commit.
+- [Object operation rebinding transfers code ownership as well as dispatch](lessons/px1-object-ops-reference.md) — Replacing the operations table transferred the code reference without acquiring its owning module reference.
+- [Publishing a binding is not retiring the old version](lessons/px1-rcu-publication-retirement.md) — publishing a new pointer and waiting until no old reader can execute are different events.
+- [RCU protection does not make repeated binding loads one version](lessons/px1-callback-entry-snapshot.md) — RCU protected both versions while repeated loads still selected a mixed callback.
+- [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 
 ## Measurement
 
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
+- [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results.
+- [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
+- [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
+- [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
+- [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
+- [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
+- [Call-shape and noisy timings did not establish product speed](lessons/performance-attribution.md) — Clock selection, baseline compilation and workload windows affected comparisons.
+- [Experiment caches had to retain the actual stock evidence](lessons/offline-cache-validity.md) — Unchanged source labels were insufficient for safe verdict reuse.
+- [Direct binding and retirement are different performance questions](lessons/px1-direct-binding-retirement-cost.md) — cheap ordinary direct dispatch and expensive patch/drain work are separate performance properties.
+- [A direct-call baseline can include different tail-call optimization](lessons/px2-native-tailcall-comparison.md) — The compared compilers used different call/return structures despite similar C dispatch.
+- [Function numbers belong to one prepared module](lessons/px2-prepared-inventory.md) — The numeric inventory described an older prepared module, so extraction selected another body.
+- [Verbose verifier logs can fail a valid timing load](lessons/px2-verifier-log-capacity.md) — The output buffer filled during verbose verification, independently of the instruction/state budgets.
+- [Worker overlap and weak controls matter in an ordering experiment](lessons/litmus-negative-controls-and-start.md) — A clean relaxed control reflected insufficient overlap rather than proof of a barrier.
+- [Optional program-BTF fallback changed the verification experiment](lessons/px2-optional-program-btf.md) — Loading after BTF failure tested caller-context checks instead of the intended global contracts.
+
+## Infrastructure
+
+- [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
+- [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
+- [One process OOM killed the whole Workspace](lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
+- [Deleting the devcontainer broke the Workspace bootstrap](lessons/workspace-dev-image.md) — Repository cleanup removed an external Workspace configuration dependency.
+- [Shared disk filled with duplicate inputs and raw runs](lessons/disk-pressure.md) — Canonical copies and small-file overhead exhausted the 125 GB volume.
+- [Repinning copied a retained library onto itself](lessons/same-library-copy.md) — SameFileError stopped orchestration before the intended measurement.
+- [Kernel wording triggered an agent-session risk flag](lessons/agent-session-wording.md) — The recorded tooling interruption required clearer compiler and OS descriptions.
+- [Reused output directories retained an obsolete optional report](lessons/stale-output-files.md) — Absent input left old candidate-opcodes.tsv looking current.
+- [TSV output corrupted original assembly fields](lessons/report-field-quoting.md) — Tabs, newlines and quotes needed byte-preserving quoting.
+- [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
+- [Reset info buffer lengths before requesting only JIT bytes](lessons/jit-info-buffer-query.md) — The first info query left a translated-length request active without a translated output buffer.
+- [Private ioctl numbers must not collide with VFS commands](lessons/prototype-module-toolchain.md) — The literal ioctl command collided with a common VFS ioctl handled before the private module.
+- [Native probe modules must use the test kernel compiler](lessons/px1-module-compiler.md) — Kbuild supplied flags from the GCC-built test kernel that Clang did not accept.
+- [A BPF section name can collide with a global symbol](lessons/px2-bpf-license-symbol.md) — The assembler saw the section and global variable under the same symbol name.
+- [A detached wait entry’s poisoned links were not membership evidence](lessons/detached-wait-membership.md) — list_empty on a deleted entry was an invalid queue-membership check.
+- [A halted Linux guest did not exit QEMU](lessons/kvm-halt-marker.md) — Completed serial evidence had to be distinguished from a live emulator process.
+- [Guest BTF discovery depended on mounting sysfs](lessons/px2-guest-btf-sysfs.md) — The image contained BTF, but the minimal guest did not expose its sysfs path.
+- [An incremental image retained an earlier test-context layout](lessons/px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
+- [A remembered MSR helper name did not match the configured header](lessons/msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
