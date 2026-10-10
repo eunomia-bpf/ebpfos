@@ -1,5 +1,11 @@
 # A runtime bound reversed a dispatch hint's verifier-work saving
 
+Equal emitted code widths do not predict verifier exploration. A bounded input can change scalar/path relations enough to reverse a dispatch hint's proof-work advantage, without changing verifier budgets. [Recorded source shapes](../../experiments/proto/bpf-dispatch-batch-size/README.md).
+
+## What happened
+
+On 2026-10-10 [bbe58314](https://github.com/eunomia-bpf/ebpfos/commit/bbe58314dc9162de2810e02a861968226a8b7d5c) publishes the following one-vCPU/4-GiB KVM control. Source/runtime inputs and separately compiled predecessor are identified in its [analysis and adjacent extracts](../../experiments/proto/bpf-dispatch-batch-size/README.md).
+
 The [PX2 batch-length prototype](../../experiments/proto/bpf-dispatch-batch-size/README.md)
 used the same six loaded BPF programs at 64, 128 and 256 records per entry.
 An added scalar gave the loop bound `(records_minus_one & 255) + 1`;
@@ -32,6 +38,8 @@ reversed this relation:
 | Inline | 35,511 | 52,084 | +16,573 | 2,197 | 2,247 | 156 | 242 |
 | Shared | 32,850 | 49,423 | +16,573 | 2,201 | 2,250 | 157 | 242 |
 
+## Root cause
+
 Maximum states per instruction were 26 tree/guard versus 31 hint. The new
 entry added only three ELF slots to express the bounded input, yet its
 proof-work response to dispatch ordering differed. Equal JIT widths did
@@ -42,34 +50,27 @@ weights describe frequency, not reachable-target authority; all eight
 functions remain in each loaded closure. Changing the runtime input needs
 no new proof after loading the bounded program.
 
-For timing, a permuted 64-record block (57 hot-target selections, one per
-other target) was repeated at larger sizes. Thus joint target/count/seed
-frequencies and the base sequence stayed fixed. Four 256-record warmups
-preceded every timed entry, regardless of timed length, with symmetric
-copies outside timing. Each program kept its JIT addresses across lengths;
-different programs still owned different copies. All 16 paired changes in
-per-record hint cost and all eight changes in target-mismatch cost had
-middle halves crossing zero. No consistent relative batch-size change or
-invariant-cost proof follows. In contrast, 44 of 48 adjusted absolute
-per-record length comparisons had negative middle halves. These are
-different quantities: the common baseline cancels in hint-minus-guard
-before dividing by length, but remains when subtracting adjusted absolute
-costs divided by different lengths. The README gives the exact arithmetic.
+## Options and trade-offs
 
-All 168 negative adjusted-cycle values, 24 negative adjusted TSC values and
-outliers remain; no sample/baseline multiplexing was observed. Hardware
-task cycles count user/kernel work and exclude hypervisor cycles; TSC ticks
-are separate. Frequency, physical affinity, host work and scheduling were
-uncontrolled. There is no isolated branch/entry price, general hint policy,
-Linux speed claim or WK gain. Final-field checks do not prove every store,
-fault or concurrent observation.
+Keeping a constant bound preserves that source shape, but replacing a requested length with unconditional full work changes valid behavior. A bounded runtime loop preserves requested work and proves the entire 1–256 domain once; it can cost different proof exploration even at equal widths. A constant outer bound with a source-faithful early exit is another compiler shape requiring its own proof/measurement, untested in this control. Hints may change ordering but cannot remove reachable targets or justify larger budgets. The exact pruning cause is unisolated; runtime performance and proof counts must be evaluated separately. [Design P3/P4/P6/P9](../design.md), [two shape verdicts and limits](../../experiments/proto/bpf-dispatch-batch-size/README.md).
+
+The same run's [different-length baseline lesson](per-record-baseline-length-comparisons.md) separately records why lower absolute per-record costs did not establish changed relative hint benefit. No Linux-function speed, whole-image admission gain or invariant-cost proof follows.
+
+## Decision and rule location
 
 Evidence: the prototype's 19 adjacent CSVs total 576,017 bytes. Seven
 executed sources, complete KVM serial/archive, verifier/code output and
 separately saved post-run inspection remain compressed under
 `results/proto-bpf-dispatch-batch-size-20261010/`. This records a source-shape
 and measurement fact, adding no product rule. Current requirements remain
-in [AGENTS.md](../../AGENTS.md) and [design P4/P6](../design.md). Related:
+in [AGENTS.md](../../AGENTS.md) and [design P3/P4/P6/P9](../design.md).
+
+## Notice it early
+
+Compare complete stock processed/state/peak counters for each actual bounded source shape, not just instruction/JIT sizes. Keep requested runtime values inside the admitted domain and preserve all targets. These are the recorded distinctions; a causal pruning explanation or a compiler policy still requires further evidence. [Full verifier/code extracts](../../experiments/proto/bpf-dispatch-batch-size/README.md).
+
+## Related lessons
+
 [Boolean dispatch proof work](px2-bpf-boolean-dispatch-proof-work.md),
 [absolute versus relative warmup cost](px2-dispatch-warmup-absolute-versus-relative.md),
 [performance attribution](performance-attribution.md).
