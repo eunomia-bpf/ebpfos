@@ -439,6 +439,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 
 ## Measurement
 
+- [The public translated dump represents map loads with map IDs](lessons/px2-map-load-dump.md) — Full byte inequality at real map relocations remained explicit while nonrelocated bytes matched.
 - [Historical workload reproduction and oracle limits](lessons/historical-workload-oracles.md) — External workload setup, adapters, subsets and expected-state observations summarized with their original evidence.
 - [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting problems summarized without reviving their evaluation harnesses.
 - [Global hook enablement affected cgroups without a policy](lessons/global-hook-enable-versus-cgroup-scope.md) — A globally enabled pathname hook can impose work on tasks with no effective policy when it changes lookup mode before checking the task’s cgroup.
