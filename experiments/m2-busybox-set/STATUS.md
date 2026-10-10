@@ -51,7 +51,7 @@ WK/M2 closure count agreement: True. Historical fixtures add no coverage.
 | --- | --- | --- |
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 | Whole-batch change | 17 gained, 1 lost; net +16. No per-rule attribution. | Owner's representative native/BPF KVM test required |
-| WK `loop-counts.so` comparison `103220` | Net +5 own-body; closure-complete −1. Full-batch headline above remains `073245`. | Stock-load comparison; entries not executed. [Analysis/CSV](../../docs/history/wk-runs/wk-20261010T103220Z.md) |
+| WK earlier `loop-counts.so`, diagnostic comparison `103220` | Six own-body gains; `tk_xtime_add` loses admission and closure. No closure gains. Canonical headline remains `073245`. | Saved stock loads; entries not executed. [Named results/CSV](../../docs/history/wk-runs/wk-20261010T103220Z-comparison.md) |
 
 Raw WK rows/graph/KVM logs:`results/wk-20261010T073245Z`; [M2 join](../../results/m2-wk-joined-073245-20261010.tar.gz).
 Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261010T073245Z --out results/m2-wk-joined-073245-20261010 --publish`.
