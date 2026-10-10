@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [call-effects, guarded-counts and continuing-owners follow-up](2026-10-10-lessons-domains-and-permissions-followup.md) continues through source `73f21d6e`: three new traps, four completed records (one selected later-publication supplement) and three related updates. Four existing-file index lines were restored by hand; the adjacent CSV and compressed checks retain source, publication and execution boundaries.
+
 The [copy-recovery, count-range and preparation-coverage follow-up](2026-10-10-lessons-recovery-and-cursors-followup.md) continues through source `685bdb21`, completing two fixed-delta records and two explicit later-publication supplements, extending the cache lesson and restoring four index lines by hand. Its adjacent CSV and compressed checks preserve source, publication and execution boundaries.
 
 The [physical-arguments, store-ordering and counted-traversal follow-up](2026-10-10-lessons-stride-and-abi-followup.md) continues through source `900c0998`: four new traps, five completed records and one related update, with adjacent CSV and separate publication membership. Six existing-file index lines were restored by hand; later indexed experiments keep their own source boundaries.
