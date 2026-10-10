@@ -1,0 +1,811 @@
+member,line_in_preview,record,key,value
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4438].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4438].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4439].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4439].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4440].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4440].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4441].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4441].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4442].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4442].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4443].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4443].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4444].function,tioclinux
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4444].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4445].function,set_vesa_blanking
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4445].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4446].function,set_vesa_blanking
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4446].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4447].function,con_get_cmap
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4447].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4448].function,con_get_cmap
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4448].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4449].function,con_font_op
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4449].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4450].function,con_font_op
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4450].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4451].function,con_set_trans_old
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4451].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4452].function,con_set_trans_old
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4452].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4453].function,con_get_trans_old
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4453].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4454].function,con_get_trans_old
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4454].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4455].function,con_get_trans_new
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4455].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4456].function,con_get_trans_new
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4456].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4457].function,con_get_unimap
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4457].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4458].function,con_get_unimap
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4458].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4459].function,con_get_unimap
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4459].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4460].function,con_get_unimap
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4460].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4461].function,uart_get_lsr_info
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4461].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4462].function,uart_get_lsr_info
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4462].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4463].function,uart_get_rs485_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4463].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4464].function,uart_get_rs485_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4464].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4465].function,uart_set_rs485_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4465].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4466].function,uart_set_rs485_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4466].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4467].function,uart_set_iso7816_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4467].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4468].function,uart_set_iso7816_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4468].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4469].function,uart_get_iso7816_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4469].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4470].function,uart_get_iso7816_config
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4470].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4471].function,read_zero
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4471].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4472].function,read_zero
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4472].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4473].function,try_to_generate_entropy
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4473].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4474].function,try_to_generate_entropy
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4474].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4475].function,try_to_generate_entropy
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4475].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4476].function,try_to_generate_entropy
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4476].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4477].function,try_to_generate_entropy
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4477].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4478].function,try_to_generate_entropy
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4478].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4479].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4479].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4480].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4480].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4481].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4481].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4482].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4482].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4483].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4483].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4484].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4484].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4485].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4485].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4486].function,random_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4486].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4487].function,cpu_map_shared_cache
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4487].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4488].function,cpu_map_shared_cache
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4488].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4489].function,cpu_map_shared_cache
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4489].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4490].function,update_per_cpu_data_slice_size
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4490].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4491].function,update_per_cpu_data_slice_size
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4491].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4492].function,trace_event_raw_event_devres
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4492].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4493].function,trace_event_raw_event_devres
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4493].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4494].function,perf_trace_devres
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4494].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4495].function,perf_trace_devres
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4495].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4496].function,serport_ldisc_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4496].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4497].function,serport_ldisc_ioctl
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4497].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4498].function,input_pass_values
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4498].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4499].function,input_pass_values
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4499].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4500].function,input_register_device
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4500].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4501].function,input_register_device
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4501].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4502].function,input_inject_event
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4502].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4503].function,input_inject_event
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4503].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4504].function,input_handler_for_each_handle
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4504].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4505].function,input_handler_for_each_handle
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4505].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4506].function,input_event_to_user
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4506].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4507].function,input_event_to_user
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4507].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4508].function,trace_event_raw_event_thermal_zone_trip
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4508].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4509].function,trace_event_raw_event_thermal_zone_trip
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4509].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4510].function,perf_trace_thermal_zone_trip
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4510].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4511].function,perf_trace_thermal_zone_trip
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4511].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4512].function,trace_event_raw_event_thermal_temperature
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4512].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4513].function,trace_event_raw_event_thermal_temperature
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4513].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4514].function,perf_trace_thermal_temperature
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4514].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4515].function,perf_trace_thermal_temperature
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4515].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4516].function,trace_event_raw_event_cdev_update
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4516].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4517].function,trace_event_raw_event_cdev_update
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4517].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4518].function,perf_trace_cdev_update
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4518].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4519].function,perf_trace_cdev_update
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4519].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4520].function,therm_throt_device_show_core_throttle_total_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4520].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4521].function,therm_throt_device_show_core_throttle_total_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4521].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4522].function,therm_throt_device_show_core_throttle_max_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4522].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4523].function,therm_throt_device_show_core_throttle_max_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4523].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4524].function,therm_throt_device_show_core_throttle_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4524].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].function,therm_throt_device_show_core_throttle_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4525].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].function,therm_throt_device_show_package_power_limit_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4526].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].function,therm_throt_device_show_package_power_limit_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4527].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].function,therm_throt_device_show_package_throttle_total_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4528].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].function,therm_throt_device_show_package_throttle_total_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4529].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].function,therm_throt_device_show_package_throttle_max_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4530].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].function,therm_throt_device_show_package_throttle_max_time_ms
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4531].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].function,therm_throt_device_show_package_throttle_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4532].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4533].function,therm_throt_device_show_package_throttle_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4533].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4534].function,therm_throt_device_show_core_power_limit_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4534].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4535].function,therm_throt_device_show_core_power_limit_count
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4535].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4536].function,trace_event_raw_event_amd_pstate_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4536].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4537].function,trace_event_raw_event_amd_pstate_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4537].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4538].function,perf_trace_amd_pstate_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4538].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].function,perf_trace_amd_pstate_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4539].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].function,trace_event_raw_event_amd_pstate_epp_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4540].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].function,trace_event_raw_event_amd_pstate_epp_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4541].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].function,perf_trace_amd_pstate_epp_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4542].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].function,perf_trace_amd_pstate_epp_perf
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4543].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4544].function,trace_event_raw_event_amd_pstate_cppc_req2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4544].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4545].function,trace_event_raw_event_amd_pstate_cppc_req2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4545].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4546].function,perf_trace_amd_pstate_cppc_req2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4546].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4547].function,perf_trace_amd_pstate_cppc_req2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4547].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4548].function,cpuidle_use_deepest_state
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4548].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4549].function,cpuidle_use_deepest_state
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4549].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4550].function,cpuidle_get_driver
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4550].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4551].function,cpuidle_get_driver
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4551].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4552].function,current_is_single_threaded
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4552].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4553].function,current_is_single_threaded
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4553].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4554].function,find_io_range_by_fwnode
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4554].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4555].function,find_io_range_by_fwnode
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4555].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4556].function,logic_pio_to_hwaddr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4556].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4557].function,logic_pio_to_hwaddr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4557].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4558].function,logic_pio_trans_cpuaddr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4558].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4559].function,logic_pio_trans_cpuaddr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4559].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4560].function,logic_pio_trans_cpuaddr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4560].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4561].function,logic_pio_trans_cpuaddr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4561].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4562].function,trace_event_raw_event_ma_write
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4562].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4563].function,trace_event_raw_event_ma_write
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4563].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4564].function,perf_trace_ma_write
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4564].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4565].function,perf_trace_ma_write
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4565].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4566].function,trace_event_raw_event_ma_read
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4566].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4567].function,trace_event_raw_event_ma_read
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4567].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4568].function,perf_trace_ma_read
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4568].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4569].function,perf_trace_ma_read
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4569].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4570].function,trace_event_raw_event_ma_op
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4570].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4571].function,trace_event_raw_event_ma_op
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4571].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4572].function,perf_trace_ma_op
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4572].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4573].function,perf_trace_ma_op
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4573].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4574].function,mtree_load
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4574].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4575].function,mtree_load
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4575].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4576].function,mt_prev
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4576].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4577].function,mt_prev
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4577].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4578].function,mt_next
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4578].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4579].function,mt_next
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4579].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4580].function,mt_find
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4580].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4581].function,mt_find
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4581].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4582].function,nmi_trigger_cpumask_backtrace
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4582].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4583].function,nmi_trigger_cpumask_backtrace
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4583].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4584].function,nmi_trigger_cpumask_backtrace
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4584].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].function,__radix_tree_preload
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4585].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].function,__radix_tree_preload
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4586].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].function,seq_buf_to_user
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4587].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].function,seq_buf_to_user
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4588].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].function,dentry_name
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4589].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].function,dentry_name
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4590].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].function,dentry_name
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4591].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].function,dentry_name
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4592].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].function,xa_load
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4593].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].function,xa_load
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4594].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].function,xa_get_mark
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4595].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].function,xa_get_mark
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4596].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].function,xa_get_mark
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4597].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].function,xa_find_after
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4598].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].function,xa_find_after
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4599].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].function,xa_find
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4600].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].function,xa_find
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4601].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].function,xa_extract
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4602].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].function,xa_extract
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4603].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].function,xa_extract
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4604].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].function,copy_mc_to_user
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4605].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].function,copy_mc_to_user
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4606].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].function,delay_tsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4607].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].function,delay_tsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4608].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].function,delay_tsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4609].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].function,delay_tsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4610].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].function,insn_fetch_from_user_inatomic
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4611].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].function,insn_fetch_from_user_inatomic
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4612].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].function,copy_from_user_nmi
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4613].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].function,copy_from_user_nmi
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[4614].lowering_status,not_lowered
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,small_rows.length,0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,rows,19
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns.length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[0],recipe_id
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[1],mc_opcode
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[2],encoding_hex
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[3],operation
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[4],descriptor
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[5],service
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,columns[6],abi
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,malformed_rows,0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,header_recognized,true
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,preface.length,0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_known,true
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,schema_source,named header
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PUSHF64,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLI,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.POPF64,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.STI,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64rc,4
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.MOV64cr,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSC,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDTSCP,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.RDSEED64r,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CPUID,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSH,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLFLUSHOPT,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.CLWB,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.INVLPG,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHT0,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,counts.mc_opcode.PREFETCHW,1
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,outcomes.length,0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows.length,19
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][0],PUSHF64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][1],PUSHF64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][2],9c
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][3],pushf64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][4],bpf_ebpfos_kop_pushf64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][5],bpf_ebpfos_x86_pushf64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[0][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][0],CLI
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][1],CLI
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][2],fa
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][3],cli_save
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][4],bpf_ebpfos_kop_cli_save
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][5],bpf_local_irq_save
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[1][6],void(unsigned long*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][0],POPF64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][1],POPF64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][2],9d
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][3],popf64_restore
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][4],bpf_ebpfos_kop_popf64_restore
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][5],bpf_local_irq_restore
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[2][6],void(unsigned long*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][0],STI
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][1],STI
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][2],fb
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][3],sti_restore
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][4],bpf_ebpfos_kop_sti_restore
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][5],bpf_local_irq_restore
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[3][6],void(unsigned long*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][0],MOV64rc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][1],MOV64rc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][2],0f20d8
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][3],read_cr3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][4],bpf_ebpfos_kop_read_cr3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][5],bpf_ebpfos_x86_read_cr3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[4][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][0],READ_CR0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][1],MOV64rc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][2],0f20c0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][3],read_cr0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][4],bpf_ebpfos_kop_read_cr0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][5],bpf_ebpfos_x86_read_cr0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[5][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][0],READ_CR2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][1],MOV64rc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][2],0f20d0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][3],read_cr2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][4],bpf_ebpfos_kop_read_cr2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][5],bpf_ebpfos_x86_read_cr2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[6][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][0],READ_CR4
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][1],MOV64rc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][2],0f20e0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][3],read_cr4
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][4],bpf_ebpfos_kop_read_cr4
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][5],bpf_ebpfos_x86_read_cr4
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[7][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][0],RELOAD_CR3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][1],MOV64cr
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][2],0f22d8
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][3],reload_cr3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][4],bpf_ebpfos_kop_reload_cr3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][5],bpf_ebpfos_x86_reload_cr3
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[8][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][0],RDTSC
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][1],RDTSC
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][2],0f31
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][3],rdtsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][4],bpf_ebpfos_kop_rdtsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][5],bpf_ebpfos_x86_rdtsc
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[9][6],u64()
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][0],RDTSCP
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][1],RDTSCP
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][2],0f01f9
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][3],rdtscp
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][4],bpf_ebpfos_kop_rdtscp
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][5],bpf_ebpfos_x86_rdtscp
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[10][6],u64(u32*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][0],RDSEED64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][1],RDSEED64r
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][2],480fc7f8
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][3],rdseed64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][4],bpf_ebpfos_kop_rdseed64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][5],bpf_ebpfos_x86_rdseed64
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[11][6],u64(u8*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][0],CPUID
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][1],CPUID
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][2],0fa2
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][3],cpuid
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][4],bpf_ebpfos_kop_cpuid
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][5],bpf_ebpfos_x86_cpuid
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[12][6],"u64(u32,u32,u64*)"
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][0],CLFLUSH
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][1],CLFLUSH
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][2],0fae3f
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][3],clflush
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][4],bpf_ebpfos_kop_clflush
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][5],bpf_ebpfos_x86_clflush
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[13][6],u64(u8*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][0],CLFLUSHOPT
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][1],CLFLUSHOPT
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][2],660fae3f
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][3],clflushopt
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][4],bpf_ebpfos_kop_clflushopt
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][5],bpf_ebpfos_x86_clflushopt
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[14][6],u64(u8*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][0],CLWB
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][1],CLWB
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][2],660fae37
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][3],clwb
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][4],bpf_ebpfos_kop_clwb
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][5],bpf_ebpfos_x86_clwb
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[15][6],u64(u8*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][0],INVLPG
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][1],INVLPG
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][2],0f013f
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][3],invlpg
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][4],bpf_ebpfos_kop_invlpg
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][5],bpf_ebpfos_x86_invlpg
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[16][6],u64(u64)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][0],PREFETCHT0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][1],PREFETCHT0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][2],0f180f
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][3],prefetcht0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][4],bpf_ebpfos_kop_prefetcht0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][5],bpf_ebpfos_x86_prefetcht0
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[17][6],u64(u8*)
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18].length,7
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][0],PREFETCHW
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][1],PREFETCHW
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][2],0f0d0f
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][3],prefetchw
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][4],bpf_ebpfos_kop_prefetchw
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][5],bpf_ebpfos_x86_prefetchw
+sc-local-callback-forwarding-20261010/source-before/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv,0,json,small_rows[18][6],u64(u8*)
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,3,observation,text,Build and run the C++ LLVM pass with the matching native BTF:
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,8,observation,text,-load-pass-plugin=.build/v-btf-types/btf-types.so \
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,8,field,load-pass-plugin,.build/v-btf-types/btf-types.so
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,25,observation,text,"When its prototype changes, the C++ pass updates both"
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,37,observation,text,and ordinary compiled-call type checking. Unsupported signature declaration tags cause
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,40,observation,text,"parameter, value and unknown declaration annotations remain unsupported."
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,60,observation,text,edges. Unsupported members also invalidate graphs reached through cached
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,79,observation,text,"pointer field loads and homogeneous joins, the pass records:"
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,102,observation,text,and ambiguous native VARs are skipped. The pass reports `global_storage_roots`.
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,141,observation,text,other native declaration annotations remain unsupported. The marker stays
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,154,observation,text,no generated non-null `arg:untrusted` contract. The C++ pass follows direct
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,157,observation,text,"calls pass NULL for an unused pointer operand, avoiding stock's whole-record"
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,164,observation,text,`ebpfos-btf-call-types` pass applies only the call descriptions.
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,171,observation,text,verified in its compiled caller context; it still needs complete admission
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,172,observation,text,"and a closure test. No native caller entry, argument helper or result channel"
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,183,observation,text,[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+sc-local-callback-forwarding-20261010/source-before/BTF-TYPES.md,186,observation,text,"and tags, a skipped ABI mismatch, and repeated-pass idempotence:"
+sc-local-callback-forwarding-20261010/source-before/idioms/field-write-table.md,38,observation,text,KVM differential result.
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,21,observation,text,Aggregate result-buffer checks retain their stricter structural agreement.
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,59,observation,text,on both sides. The fetching exchange remains even if its result dies;
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,66,observation,text,"`test_hardware_fences.py --plugin PASS.so --out RESULTS` checks 200,000 host"
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,76,observation,text,`btf_type_pass.cpp` uses stock `arg:untrusted` for source void/primitive
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,96,observation,text,A record writer may pass an exact source record or subobject to an ordinary
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,158,observation,text,result is nonwrapping and at most `a`. In the analysis copy combine LLVM known
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,170,observation,text,and unsupported/undefined folds supply no extra fact. Executable undef/poison
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,175,observation,text,now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
+sc-local-callback-forwarding-20261010/source-before/idioms/README.md,187,observation,text,"unions, integer addresses and wider/function pointer payloads stay unsupported."
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,21,observation,text,A fixed local data object can be passed to a private writing helper when its
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,26,observation,text,argument copies remain unsupported. This classifies source effects; it adds
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,37,observation,text,this summary does not lower an instruction or grant pointer authority.
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,82,observation,text,"For a copy from a known global object, the source summary includes only that"
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,102,observation,text,"must use a supported representation. Unsupported address observations,"
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,109,observation,text,unsupported.
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,112,observation,text,identities; a collision is a compiler error. The source's function equality
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,117,observation,text,Unknown writes/values are rejected by completeness analysis before this
+sc-local-callback-forwarding-20261010/source-before/indirect_calls/README.md,132,observation,text,versions and serialize publication at the design's drained epoch; this pass
+sc-local-callback-forwarding-20261010/source-before/static_calls/README.md,3,observation,text,"`pass.cpp` is an LLVM18 C++ plugin, built with `build.sh OUTPUT.so`."
+sc-local-callback-forwarding-20261010/source-before/static_calls/README.md,29,observation,text,The `ebpfos.static.calls` list makes the module-assembly pass exclude these
+sc-local-callback-forwarding-20261010/source-before/static_calls/README.md,68,observation,text,Exact object addresses pass through private actual arguments and defined
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,4,observation,text,`p-x86-koperation-data` module pass emits the existing L1 data headers and
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,8,observation,text,clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,12,observation,text,opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,12,field,load-pass-plugin,results/p.so
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,12,field,passes,p-x86-koperation-data
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,25,observation,text,rejected: the latter reach a separate MC callback whose default implementation
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,29,observation,text,"and symbolic data expressions, require source lifting and are rejected here."
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,50,observation,text,P can also pass an existing parsed `MCInst` directly to
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,54,observation,text,the reviewed ABI. The `Expected<const OpcodeRecipe *>` result is an error for
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,57,observation,text,the shared encoder behind this API and the data pass's streamer. Neither API
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,67,observation,text,"The result is an error for unresolved fixups, null for an unreviewed encoding,"
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,141,observation,text,discovered optional operations. The C++ pass continues to emit the same
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,146,observation,text,"pass, discover matching-image IDs from its manifest, then run the C++"
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,158,observation,text,"Unified builds with `lowering.lifter` also invoke the C++ data pass once,"
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,161,observation,text,that directory. A failed data pass stops preparation with its raw diagnostic.
+sc-local-callback-forwarding-20261010/source-before/plan/koperation-data.md,178,observation,text,execution unmeasured in its host summary.
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,3,observation,text,`inventory_pass.cpp` runs in Kbuild beside E2's `ir_pass.cpp`. It emits typed
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,23,observation,text,pass in the build. This is an inventory of statically discoverable table-backed
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,39,observation,text,bounded type result and provider. Per-call rows are in raw
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,44,observation,text,to constant-offset struct stores. Pass that report as `--table-flow-report`
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,53,observation,text,`caller_result_uses`; a store into caller memory stops the trace.
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,60,observation,text,result; the callee's stored value and path conditions remain unresolved.
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,69,observation,text,sh tools/ownership/build-ir-pass.sh results/p-planner-20261001/ownership-current.so
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,92,observation,text,pass the exact `vmlinux` used for the in-Kbuild records:
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,105,observation,text,were tried in KVM. None reached the verifier or a takeover: 23 fail external
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,110,observation,text,Round 4 reuses M2's `ebpfos-arena-abi` LLVM pass after retargeting and links
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,114,observation,text,`p-x86-aggregate-imports` pass also converts by-value aggregate arguments
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,120,observation,text,"one at missing program type, and one at no program. The full M2 pass alone"
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,136,observation,text,the Linux error code. The pass removes the paired x86 `rsp` read/write
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,146,observation,text,result slot to zero for the fault path and removes only the paired x86 `rsp`
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,161,observation,text,"pass was removed. Of the 30 current call-ABI stops, a diagnostic grouping"
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,167,observation,text,Round 9 applies U's committed `u-bound-imports` pass after M2's arena ABI
+sc-local-callback-forwarding-20261010/source-before/plan/README.md,168,observation,text,"pass, using U's generated `pairs.tsv`. The pass renames only bound `fget`"
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,rows,6
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,columns.length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,columns[0],column_1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,malformed_rows,0
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,header_recognized,false
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,preface.length,0
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,schema_known,false
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,schema_source,unknown
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,outcomes.length,0
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows.length,6
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[0].length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[0][0],"# Owned array cardinality is a semantic ownership fact, not encoded in BTF."
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[1].length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[1][0],# owner_type pointer_field scalar_count_field
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[2].length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[2][0],pipe_inode_info bufs ring_size
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[3].length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[3][0],"# BTF calls private an integer, but pipe_buf_operations can use it as an"
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[4].length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[4][0],# opaque pointer. Only the zero-valued anonymous-buffer case is portable.
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[5].length,1
+sc-local-callback-forwarding-20261010/source-before/migrate/rules.tsv,0,json,small_rows[5][0],zero pipe_buffer private
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,3,observation,text,`version_pass.cpp` reads old/new BTF through libbpf and emits
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,6,observation,text,reorders need no added field; unchanged layouts and unsupported field changes
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,58,observation,text,"restrictions on undeclared deletion, unsupported types and bitfields remain"
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,61,observation,text,Build with `build-version-pass.sh OUTPUT`. Test with
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,62,observation,text,`python3 test_version_pass.py OUTPUT`. Native execution in this test is a
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,64,observation,text,compiled to eBPF and admitted with its complete runtime closure.
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,78,observation,text,The M2 [migration prerequisite](../../../docs/idioms/component-switching.md#admitted-migration-prerequisite-2026-10-07)
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,108,observation,text,"retained values (160 valid, 224 invalid). The report independently checks all"
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,117,observation,text,callers pass canonical stock admission; separate four-vCPU native/eBPF guests
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,118,observation,text,"match 768 cases per caller, including complete post-states and invalid requests."
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,142,observation,text,"reverse projections,224 invalid extent/null/overlap requests and80"
+sc-local-callback-forwarding-20261010/source-before/migrate/README.md,158,observation,text,invalid requests with unchanged target. The report independently reconstructs
+sc-local-callback-forwarding-20261010/commands.md,1,observation,text,# Host diagnostics and scope
+sc-local-callback-forwarding-20261010/commands.md,3,observation,text,Canonical inputs were read in place:
+sc-local-callback-forwarding-20261010/commands.md,4,observation,text,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+sc-local-callback-forwarding-20261010/commands.md,5,observation,text,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+sc-local-callback-forwarding-20261010/commands.md,6,observation,text,"No canonical IR, BTF or image was copied. The lazy C++ readers materialize only"
+sc-local-callback-forwarding-20261010/commands.md,7,observation,text,"five bodies initially, then eight affected bodies in query-scoped.cpp. Printed"
+sc-local-callback-forwarding-20261010/commands.md,8,observation,text,"text is those selected functions, not a copied linked module. No verifier load,"
+sc-local-callback-forwarding-20261010/commands.md,9,observation,text,"source-body execution, closure fixture or whole-image round occurred."
+sc-local-callback-forwarding-20261010/commands.md,11,observation,text,"Queries built with clang++ -O1, -I kernel/tools/lib and llvm-config flags for"
+sc-local-callback-forwarding-20261010/commands.md,12,observation,text,"core analysis passes transformutils irreader mc mcparser x86, linking"
+sc-local-callback-forwarding-20261010/commands.md,13,observation,text,"libbpf.so.1, elf and z. Actual binaries are retained in tools/."
+sc-local-callback-forwarding-20261010/commands.md,14,observation,text,query.cpp uses source-before and prints before.txt.
+sc-local-callback-forwarding-20261010/commands.md,15,observation,text,"query-after.cpp and its tool produced the first diagnostic after.txt, before"
+sc-local-callback-forwarding-20261010/commands.md,16,observation,text,store forwarding was added. Its complete intermediate source snapshot was not
+sc-local-callback-forwarding-20261010/commands.md,17,observation,text,"retained before source-after was updated; the actual binary/output are retained,"
+sc-local-callback-forwarding-20261010/commands.md,18,observation,text,and no source-pinned intermediate comparison is claimed.
+sc-local-callback-forwarding-20261010/commands.md,19,observation,text,query-final.cpp uses the updated source-after and prints final.txt with LLVM verify.
+sc-local-callback-forwarding-20261010/commands.md,20,observation,text,query-scoped.cpp uses source-final and prints both phases in scoped.txt with LLVM
+sc-local-callback-forwarding-20261010/commands.md,21,observation,text,"verify. It selects sort, sort_r, sort_extable, __sort_r, do_swap, static_call_init,"
+sc-local-callback-forwarding-20261010/commands.md,22,observation,text,"groups_sort and sort_main_extable. These are real source functions, chosen from"
+sc-local-callback-forwarding-20261010/commands.md,23,observation,text,WK's saved sorting-helper users; transformation rules contain no function cases.
+sc-local-callback-forwarding-20261010/commands.md,24,observation,text,The scoped reader uses the final product rule. controls-source-final.cpp records
+sc-local-callback-forwarding-20261010/commands.md,25,observation,text,the subsequently refined control source that clears stale readonly promises in
+sc-local-callback-forwarding-20261010/commands.md,26,observation,text,the intentionally mutated writer case; source-final predates that refinement.
+sc-local-callback-forwarding-20261010/commands.md,28,observation,text,"The live product plugin was built with tools/componentizer/static_calls/build.sh,"
+sc-local-callback-forwarding-20261010/commands.md,29,observation,text,then the existing static_calls/test.py and indirect_calls/test.py ran with that
+sc-local-callback-forwarding-20261010/commands.md,30,observation,text,plugin and --out pointing at static-controls/ and indirect-controls/. Both
+sc-local-callback-forwarding-20261010/commands.md,31,observation,text,"completed with status zero. Actual plugins, control binaries and logs are retained;"
+sc-local-callback-forwarding-20261010/commands.md,32,observation,text,these suites use the shared live compiler dependencies at build time.
+sc-local-callback-forwarding-20261010/commands.md,34,observation,text,A final test_callback_values.cpp control was compiled with clang++ -O1 and the
+sc-local-callback-forwarding-20261010/commands.md,35,observation,text,"same LLVM/libbpf libraries and run against argument_escape_fixture-lowered.bc,"
+sc-local-callback-forwarding-20261010/commands.md,36,observation,text,argument_escape_fixture.bc/.o and argument_taken_fixture.bc/.o from the existing
+sc-local-callback-forwarding-20261010/commands.md,37,observation,text,indirect suite. It passed all seven local-record variants plus existing controls.
+sc-local-callback-forwarding-20261010/commands.md,38,observation,text,The final product plugin was rebuilt after adding its count to the JSON report.
+sc-local-callback-forwarding-20261010/commands.md,39,observation,text,EBPFOS_STATIC_CALL_BTF=indirect-controls/argument_escape_fixture.o
+sc-local-callback-forwarding-20261010/commands.md,39,field,EBPFOS_STATIC_CALL_BTF,indirect-controls/argument_escape_fixture.o
+sc-local-callback-forwarding-20261010/commands.md,40,observation,text,EBPFOS_FIELD_BINDINGS_OUT=final-bindings.json
+sc-local-callback-forwarding-20261010/commands.md,40,field,EBPFOS_FIELD_BINDINGS_OUT,final-bindings.json
+sc-local-callback-forwarding-20261010/commands.md,41,observation,text,"opt -load-pass-plugin=tools/static-calls-final.so -passes=ebpfos-indirect-lower,verify indirect-controls/argument_escape_fixture.bc -o final-control.bc"
+sc-local-callback-forwarding-20261010/commands.md,41,field,load-pass-plugin,tools/static-calls-final.so
+sc-local-callback-forwarding-20261010/commands.md,41,field,passes,"ebpfos-indirect-lower,verify"
+sc-local-callback-forwarding-20261010/commands.md,42,observation,text,The report records two local-record helpers inlined; LLVM verify passes.
+sc-local-callback-forwarding-20261010/commands.md,44,observation,text,extract.py extracts the small CSV. One earlier console-only count script had an
+sc-local-callback-forwarding-20261010/commands.md,45,observation,text,unmatched closing parenthesis and produced no counts; the corrected script and
+sc-local-callback-forwarding-20261010/commands.md,46,observation,text,paired reader outputs are retained. WK summary/delta/audit copies are previously
+sc-local-callback-forwarding-20261010/commands.md,47,observation,text,"completed stock-verifier evidence from 162136, not acceptance of this new rule."
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before.length,8
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[0].function,sort
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[0].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[0].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[0].direct[0],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[0].lines,18
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[1].function,sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[1].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[1].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[1].direct[0],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[1].lines,12
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[2].function,sort_extable
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[2].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[2].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[2].direct[0],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[2].lines,24
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[3].function,__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[3].indirect,8
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[3].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[3].direct[0],do_swap
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[3].lines,298
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[4].function,do_swap
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[4].indirect,2
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[4].direct.length,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[4].lines,79
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].function,static_call_init
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct.length,6
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct[0],__mutex_lock_slowpath
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct[1],__mutex_unlock_slowpath
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct[2],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct[3],arch_static_call_transform
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct[4],cpus_read_lock
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].direct[5],cpus_read_unlock
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[5].lines,213
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[6].function,groups_sort
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[6].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[6].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[6].direct[0],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[6].lines,23
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[7].function,sort_main_extable
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[7].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[7].direct.length,2
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[7].direct[0],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[7].direct[1],_printk
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,before[7].lines,31
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after.length,8
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[0].function,sort
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[0].indirect,12
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[0].direct.length,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[0].lines,533
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[1].function,sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[1].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[1].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[1].direct[0],__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[1].lines,12
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[2].function,sort_extable
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[2].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[2].direct.length,2
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[2].direct[0],cmp_ex_sort
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[2].direct[1],swap_ex
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[2].lines,238
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[3].function,__sort_r
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[3].indirect,8
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[3].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[3].direct[0],do_swap
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[3].lines,298
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[4].function,do_swap
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[4].indirect,2
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[4].direct.length,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[4].lines,79
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].function,static_call_init
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct.length,7
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[0],__mutex_lock_slowpath
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[1],__mutex_unlock_slowpath
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[2],arch_static_call_transform
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[3],cpus_read_lock
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[4],cpus_read_unlock
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[5],static_call_site_cmp
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].direct[6],static_call_site_swap
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[5].lines,420
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[6].function,groups_sort
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[6].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[6].direct.length,1
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[6].direct[0],gid_cmp
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[6].lines,306
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].function,sort_main_extable
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].indirect,0
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].direct.length,3
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].direct[0],_printk
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].direct[1],cmp_ex_sort
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].direct[2],swap_ex
+sc-local-callback-forwarding-20261010/scoped-counts.json,0,json,after[7].lines,236
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,regular_files,2559
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,member_bytes,40041234
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..txt,6
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..log,32
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..json,152
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..bc,147
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..ll,131
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..o,44
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..py,757
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..h,444
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,392
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..sh,51
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..md,37
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..c,249
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,15
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..lds,3
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..S,54
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..btf,11
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],9
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..so,2
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..gz,3
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..after,11
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,extensions..before,9
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,44
+sc-local-callback-forwarding-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,2
