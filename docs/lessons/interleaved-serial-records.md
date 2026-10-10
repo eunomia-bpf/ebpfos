@@ -1,10 +1,14 @@
-# Kernel notices interrupted structured guest records
+# Interrupted serial output changed verdict accounting
 
-An otherwise complete guest run can emit a structured record split by asynchronous kernel console text. Dropping the damaged record loses cases; filtering all notices can erase real failures. A repaired parsing view must remain distinguishable from the untouched raw output.
+An otherwise complete guest run can emit a structured record split by asynchronous kernel console text. Dropping the damaged record loses cases; filtering all notices can erase real failures. A repaired parsing view must remain distinguishable from the untouched raw output. Shutdown can also truncate records before the host receives them; transport failure must remain separate from the guest operation’s actual outcome.
 
 ## What happened
 
-The pre-October occurrence is September 22 [1d46971e](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05): its full report states that an asynchronous PS/2 probe printed inside a guest token and made an otherwise valid run fail its token check. The complete patch reduces kernel console verbosity with `busybox dmesg -n 1` before fixture oracles and compiler base64 output; it makes the same change in the donor init constructed by the stage runner. The record reports four-vCPU KVM stage/compiler/fixture positives and channel/failure negatives, without naming a raw directory for these particular controls. This audit read the complete patch and attributes that execution to its original report; it recovered no serial bytes and ran no guest. [Patch and dated report](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05).
+The 2026-08-17 [signed recovery review](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/signed-file-recovery-20260817/result-review.md) preserves a guest that completed assertions while stack-depth printk split the retirement marker. [9337b5fa](https://github.com/eunomia-bpf/ebpfos/commit/9337b5fa) moved that marker after cleanup; the next signed/control runs retained intact evidence. On 09-20 [f828df20](https://github.com/eunomia-bpf/ebpfos/commit/f828df20) also records reboot splitting compiler_exit=0 during console drain. These were evidence-transport failures, not provider rejection or proof that a successful guest had failed semantically.
+
+On 2026-08-21 [6fc2bd82](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77) replaced the split-repair test's ordinary formatted print with one complete write to /dev/kmsg. It formats into a 512-byte local record, refuses overflow, requires the write to consume the whole record and reports open/write/close errors. This is the specific earlier attempt to keep one diagnostic record intact; it does not make every surrounding marker atomic or change the provider operation. The [whole August 18 result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-result.md) and [plan](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-plan.md) identify the marker's reader/writer frontiers, pending append and exactly-once scope. Their clean historical KVM run used modified Linux 7.1.8-g99e60ab33538 under a signed test graph, with raw on the then-host at /home/will/workspace/ebpfos/results/split-reader-repair-committed-20260818a. That earlier provider result is not a rerun of the August 21 output repair or current stock-kernel closure credit; the repair commit retains no named new KVM invocation.
+
+The September22 recurrence is [1d46971e](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05): its full report states that an asynchronous PS/2 probe printed inside a guest token and made an otherwise valid run fail its token check. The complete patch reduces kernel console verbosity with `busybox dmesg -n 1` before fixture oracles and compiler base64 output; it makes the same change in the donor init constructed by the stage runner. The record reports four-vCPU KVM stage/compiler/fixture positives and channel/failure negatives, without naming a raw directory for these particular controls. This audit read the complete patch and attributes that execution to its original report; it recovered no serial bytes and ran no guest. [Patch and dated report](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05).
 
 Inference from the patch: lowering console verbosity reduces one interfering source but does not create atomic UART records, separate channels or a general reconstruction rule. Alert-level output can still reach the console, and suppressing ordinary messages reduces what the serial alone reveals about kernel behavior. A passing token after this change does not by itself establish that all earlier warnings or failure diagnostics were retained. The later exact parsing-view repairs below solve the same shared-stream problem while preserving their original compressed output. [Historical suppression choice](https://github.com/eunomia-bpf/ebpfos/commit/1d46971e0a171357e42e63469f710247ad61bd05).
 
@@ -14,11 +18,54 @@ On 2026-10-10 [bd4006ce](https://github.com/eunomia-bpf/ebpfos/commit/bd4006ce) 
 
 On October 4, U's `guest-8` candidate log records the same console interference inside one failed case return. The [exact fragments](../history/data/u-register-feedback-20261004.tar.gz.serial-fragments.csv) retain `F_CASE_RC 14216__unit` at line 728, the insertion `clocksource: Watchdog remote CPU 2 read timed out`, and `__closure 1` at line 729. Removing only that observed insertion in a parsing view reconstructs `F_CASE_RC 14216__unit__closure 1`; no missing return value is supplied. The [physical load-return extract](../history/data/u-register-feedback-20261004.tar.gz.load-outcomes.csv) therefore has 891 control and 890 intact candidate records, while the [eighteen guest batches](../history/data/u-register-feedback-20261004.tar.gz.guest-batches.csv) retain 891 completed cases per arm with QEMU exit zero. The repaired case is a failure, so neither arm gains an admission. Raw: `results/u-register-feedback-20261004/candidate891/guest-8/guest.log`; [recovered analysis](../history/data/u-register-feedback-20261004.tar.gz.md). The clock warning remains raw evidence; this is a reporting repair, not a clock or compiler repair.
 
+[Canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) record a split RC line undercounting `irq_fpu_usable` on 2026-10-03. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) records poweroff interleaving, three bitmap loaders killed before results, `WK_COMPLETE` host shutdown and retries of only missing records. Raw controls: `results/wk-transport-state-controls-20261008/`. Original partial compressed output remains retained.
+
+The [syscall user-memory prototype](../../experiments/proto/syscall-user-memory/README.md)
+completed 48 cases in `results/px3-syscall-user-memory-20261010-02/`, but a
+kernel stack-depth diagnostic split a result line and corrupted the base64
+log archive. Decoding produced a gzip error, so the counter alone could not
+support claims about the negative verifier diagnostics. The small control
+was repeated with kernel console messages suppressed; `-03/` contains all
+records and an intact archive. Its runner now validates gzip integrity and
+reads the actual negative diagnostics before publishing its summary. This
+check catches the observed transport bug and adds no admission condition.
+
+The [message-publication prototype](../../experiments/proto/message-publication/README.md)
+hit the same archive corruption in `results/px3-message-publication-20261010-02/`
+despite `dmesg -n 1`: emergency-level `reboot: Power down` split base64 output
+while serial data was still pending. Native measurement lines completed, but
+the verifier archive failed gzip validation. The final `-03/` run saves the
+kernel ring buffer, then sets console printk level zero after measurement
+and before export; both guest archives validate. Ordinary printk suppression
+alone did not exclude the shutdown message. The original corrupt output is
+retained, and the execution/report distinction remains unchanged.
+
+An independent 2026-10-03 shutdown defect in [10930374](https://github.com/eunomia-bpf/ebpfos/commit/10930374) powered off a `-no-reboot` guest while its serial tty still held the final log bytes. The dummy-network seed 1234/800 falsely failed 4/8 runs; a one-second drain produced 0/8 failures in that bounded check. The [differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) retains the three-seed rerun names. This diagnosis is transport truncation, not a verifier failure or a theorem that a fixed delay always drains serial output. Complete framed output or an acknowledged drain is stronger than assuming a short log or timing delay will suffice.
+
+On 2026-10-02 [b2aaf841](https://github.com/eunomia-bpf/ebpfos/commit/b2aaf841) and [the SCSI event-drain record](../history/toolchain-before-end-state/retired-takeover/experiments/modules/restricted/virtio-scsi-event-drain-live-summary.md) retain a missing phase-1 QMP action and timeout in `results/m3-vq-event-drain-20261002/live-final/`. The host reader began retaining partial serial lines between reads; `live-final3/` and `live-final4/` passed. The record explicitly treats partial-line loss as a possible cause, not a proven diagnosis. Buffering a record until complete is cheap orchestration work, preserves the actual Linux event, and is stronger than assuming each read ends at a line boundary. It grants no stock-verifier authority or general concurrency proof.
+
+On 10-03 [f0683884](https://github.com/eunomia-bpf/ebpfos/commit/f0683884) caught a substring test accepting `GUEST_LINUX_RC=01` (exit one) as zero. [c237b3de](https://github.com/eunomia-bpf/ebpfos/commit/c237b3de) also found first-match parsing could accept a concatenated earlier passing exit or ignore later fallback batches. Its four negative controls required the authoritative run's complete exit and every relevant dispatch record. The historical per-run evidence gate was later dropped, as [the differential STATUS](../history/toolchain-before-end-state/difftest/STATUS.md) explains; exact current-run parsing remains a measurement obligation, not a product admission/provenance policy.
+
+The 2026-10-10 U copy regression control completed all 512 compiled outputs and
+its success marker, but a poweroff printk interrupted one base64 line in the
+verifier-log archive. Removing exactly that observed message recovered the
+archive with valid gzip CRC and all expected tar members. The original serial
+stream and recovery record remain in `results/u-copy-regression-20261010.tar.gz`;
+the reproducer suppresses printk during transfer. This is transport recovery,
+not a missing or inferred verifier verdict.
+Commit `9d4e5e8a739449578d9b2b327e8dd9753792cd11` and the [original-body control](../../tests/record-copy-regression/README.md) record this exact recovery.
+
+On October 5 [the M2 console record](../history/m2-busybox-unified-rounds.md) repaired two concatenated gzip frames whose separator was missing, recovering the separate payloads and CRCs. All 784 verdicts matched the prior report (six loads admitted); raw `results/m2-unified-console-20261005/report/` and `results/m2-unified-typed-load-20261005/guest-wire.log`. The [U field record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/FIELD-DECLARATIONS.md) also caught case 14092’s RCU printk tearing its pass/return lines: parsing first reported 223 instead of 224. The intact LOAD_RESULT 0 and a focused guest retry confirmed the missing admission, with identical admitted IDs afterward; raw `results/u-program-fields-20261005/`. The [V form-origin record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/ABI-TYPE-PROPAGATION.md) retained six corrupt compressed transport blocks and replayed only their exact objects with printk kept separately, then obtained complete decoding. Raw `results/v-form-origin-20261005.tar.gz`. CRC-validated payload recovery can repair an unambiguous transport view without inventing verdicts; ambiguous or incomplete cases need matched replay. Neither a repaired count nor a decoder test is additional source execution or performance evidence. Keep original wire bytes beside the recovered view, check case identity and actual load results, and distinguish compression framing from compiler/stock-checker failures.
+
+On October 1 [the whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) and [status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md) retain `results/e3-provider-20261001T085302Z/`: the frozen adapter loaded and the raw console recorded its successful program FD, but kernel printk split E3_PROVIDER_LOAD_PASS and the shell exited one. This was the third reported blocker, after two actual load rejections. The record explicitly leaves package admission/publication, live-object use, migration and rollback unexecuted; recovering a load observation does not supply those results.
+
 ## Root cause
 
 The shared serial stream interleaved kernel messages with controller output. A line boundary in that stream did not reliably delimit the controller's own records. This is distinct from a malformed controller value or an incomplete guest case.
 
 The October 4 symbol-capture failure affected compiler input before a verdict existed. [complete Step 16](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-16-dispatch-under-the-cut-with-a-frozen-integrated-loader) reports five console-spliced records. The [complete supplemental mappings](../history/data/i-loader-20261004.tar.gz.addresses-001.csv) contain 33,252 original and 33,256 quiet-capture rows across seven shards; the quiet set restores four names with no removed name: `asm_sysvec_error_interrupt`, `branches_show.417`, `hybrid_format_is_visible` and `umask_show.767`. These table differences do not reconstruct all five raw insertions. The retry lets `apic_ack_irq` emit but still reject on missing `__fentry__` BTF; `__common_interrupt` reaches a backend failure instead. The inventory repair adds no admission. [recovered loader analysis](https://github.com/eunomia-bpf/ebpfos/blob/fe6cc1d5a9aa1dbb7bb0db82513355e269b6034f/docs/history/data/i-loader-20261004.tar.gz.md) and [original interrupted bytes](../history/data/i-loader-20261004.tar.gz.diagnostics-001.csv).
+
+The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
 
 ## Options and trade-offs
 
@@ -28,11 +75,19 @@ The September choice suppressed lower-priority console traffic at small harness 
 
 Validating symbol/address syntax is cheap but cannot notice filtered-out names. Comparing required source symbols against the captured image inventory catches this observed input loss; a separately labelled quiet recapture costs a diagnostic boot and narrows console visibility, while preserving the original stream keeps its warnings auditable. Neither guessed replacement addresses nor broadly erased notices preserve evidence. This choice changes compiler-input observation, not Linux effects, stock acceptance or measured runtime speed, and fits [Design Measurement](../design.md). [complete Step 16](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-16-dispatch-under-the-cut-with-a-frozen-integrated-loader), [recovered loader analysis](https://github.com/eunomia-bpf/ebpfos/blob/fe6cc1d5a9aa1dbb7bb0db82513355e269b6034f/docs/history/data/i-loader-20261004.tar.gz.md).
 
+Parsing any fragment maximizes apparent coverage but risks false outcomes. Discarding all partial batches loses complete measurements. Preserving complete records and retrying only missing loads on the same frozen inputs costs recovery effort and limits duplicate work. It keeps stock behavior unchanged and fits honest P9 measurement; successful transport says nothing about source execution or speed.
+
+For E3, preserving the FD observation alongside the damaged marker separates admission from transport at small reporting cost. Ignoring the shell error loses an observed harness defect; interpreting it as a checker rejection invents one. Framed output or a matched replay can resolve ambiguous records without changing Linux behavior or stock checks. No runtime speed or replacement result follows. [E3 status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
+
+Formatting once and submitting one kernel-log record reduces opportunities for printk to interrupt an ordinary userspace serial record, with a fixed record-size limit and dependency on access to /dev/kmsg. It cannot prevent later console drain loss or interference during separate artifact exports. Separate framed diagnostic transport avoids that shared channel with more runner effort; parser recovery is appropriate only when retained bytes resolve the record unambiguously. None of these choices changes Linux semantics or stock admission, and the [August 21 patch](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77) contains no performance comparison. The later shutdown and base64 failures above retain those remaining limits.
+
 ## Decision and rule location
 
 [AGENTS.md Execution evidence](../../AGENTS.md) owns raw KVM output and honest limits. The prototype analyses retain the unchanged compressed consoles, exact notice lists and complete-case checks. The historical September token-interference repair used console suppression; its original raw stream and general atomic-record guarantee remain unestablished in the cited record. This lesson adds no broad log-suppression or admission rule.
 
 For this U record the reconstruction is **fixed in the recovered parsing view**, while the original physical rows remain separate. The existing raw-preservation and honest-count rule in [AGENTS.md](../../AGENTS.md) applies; no broad filtering rule or compiler/kernel change follows. [Exact recovery scope](../history/data/u-register-feedback-20261004.tar.gz.serial-fragments.csv).
+
+[AGENTS.md Execution evidence](../../AGENTS.md) requires raw KVM output; [WK recovery protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) separates transport failures from verdicts.
 
 ## Notice it early
 
@@ -152,9 +207,19 @@ checksum passes. The README and 775-row CSV retain all cases, the exact
 notice and recovery metadata. No original decoded archive existed; recovery
 reran no guest and adds no broader filtering rule.
 
+Look for complete named checks and end records. Keep timeout, loader kill, boot stall and verifier rejection as different outcomes.
+
+Compare the program-load syscall outcome, raw console and shell marker before classifying a failed run. E3 retained all three, making the transport disagreement visible. [E3 status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
+
+Exercise record-size overflow and output-write failure as transport failures, then check complete records after shutdown. A single kernel-log write strengthens record emission; it does not establish receipt by the host or the operation's functional correctness. [Actual August marker emitter](https://github.com/eunomia-bpf/ebpfos/commit/6fc2bd82a53097dc06aad442d4ccd422f3b01d77).
+
 ## Related lessons
 
-[Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
+[global verification attribution](global-verification-attribution.md), [test run not execution](test-run-not-execution.md), [offline cache validity](offline-cache-validity.md).
+
+The 2026-06-13 [artifact-gate report](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-13-phase1-validation-and-artifact-gates-implementation.md) records another false verdict: a dmesg scan counted the command-line text panic=30 oops=panic as a crash. Matching actual diagnostic lines after the timestamp fixed it. Raw `results/phase1/20260613T161016Z-0effa4f9/`. Diagnostic words in configuration are not observations that the failure occurred. See the separate [command-line false-panic lesson](kernel-commandline-versus-failure-record.md) for that parser defect.
+
+[report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
 
 The [two sleeping copy-fault control](../history/data/px1-mapping-copy-double-fault-20261010a.md) has exact serial insertions inside a destination-word name and a fault-entry timestamp. Generic line extraction retains the interrupted observations but does not reconstruct complete cases. The published [experiment CSV](../../experiments/proto/mapping-copy-double-fault/measurements.csv) supplies the complete cases using its [explicit parsing-view joins](../../experiments/proto/mapping-copy-double-fault/extract.py); the data index now links it alongside the original observations. The unchanged compressed console retains both notices, including the clock-watchdog message. This repairs reporting completeness without another guest run or a broad message filter.
 
