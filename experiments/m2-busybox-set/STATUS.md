@@ -15,7 +15,7 @@ over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested
 Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
 Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
 Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
-[WK report](../wk-whole-kernel/STATUS.md) carries active compilation-only results;
+[WK report](../wk-whole-kernel/STATUS.md) carries active partial results;
 they do not replace these completed stock verdicts.
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
 closure-complete 2,610/21,462 (12.16%),

@@ -240,7 +240,7 @@ over the last completed batch's recorded graph.** All-eBPF boot/BusyBox untested
 
 Compiler: `{result.get('llvm_identity', 'see raw identity')}`. {guest_description}
 Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
-[WK report](../wk-whole-kernel/STATUS.md) carries active compilation-only results;
+[WK report](../wk-whole-kernel/STATUS.md) carries active partial results;
 they do not replace these completed stock verdicts.
 Frozen configured image: 21,462 ELF functions (497 lack original IR);
 closure-complete {image['closure_complete']:,}/{image['total']:,} ({100*image['closure_complete']/image['total']:.2f}%),
