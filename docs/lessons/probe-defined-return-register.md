@@ -8,11 +8,10 @@ On 2026-09-19 [4ec6c54c](https://github.com/eunomia-bpf/ebpfos/commit/4ec6c54c) 
 
 On 2026-10-10 the completed WK round's `map_lsapic_id` body stopped at
 instruction 17, an EXIT on its NULL-argument path, with **`R0 !read_ok`**.
-The report parser omitted that spelling and published an empty diagnostic.
-The earlier optional `UNKNOWN` argument-description error did not terminate
-the load. The parser now retains the actual register-initialization failure;
-an attribution regression test covers the named body and call-input form.
-This repairs reporting, not the source ABI or admission. Evidence is the
+The separate [diagnostic-coverage lesson](unreadable-register-diagnostic.md)
+records the parser's omitted spelling and recovery, including its earlier
+optional BTF note. That repair changes reporting rather than source ABI or
+admission. Evidence is the
 original cached verifier member
 `results/wk-cache/records/51/518cab81053cacfcdfb94eba107ac6485af723fdb7d73cb1b7f34ce2ff6816c2.zip`
 and the [committed loss extract](../../experiments/u-imports/wk-001808-losses.csv)

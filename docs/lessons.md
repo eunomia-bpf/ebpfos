@@ -325,6 +325,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Measurement
 
+- [A terminal register-initialization failure became an empty diagnostic](lessons/unreadable-register-diagnostic.md) — WK recovered an omitted stock unreadable-register message without changing the rejection or source ABI.
 - [Different diagnostic wording could reject equal source outcomes](lessons/prose-detail-versus-semantic-outcome.md) — A differential comparator that treats diagnostic prose as the semantic result can reject two arms that satisfy the same object-identity contract.
 - [Head and tail previews omitted the middle of diagnostic logs](lessons/bounded-log-previews.md) — Bounded full-log extraction preserves middle diagnostics and distinguishes source coordinates from preview coordinates.
 - [Parent wait4 did not account for unreaped FxMark workers](lessons/wait4-without-reaped-workers-omitted-client-work.md) — A parent process resource record is not automatically the aggregate work of a multiprocess benchmark.
