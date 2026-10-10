@@ -16,4 +16,4 @@ The named verdict pages preserve original field names; `source` distinguishes or
 
 ## Retention
 
-Raw remains until this analysis and every companion CSV are pushed and indexed. No canonical IR/BTF/image was copied.
+Raw removed after this analysis and its CSV were pushed (commit `9e5ff407`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

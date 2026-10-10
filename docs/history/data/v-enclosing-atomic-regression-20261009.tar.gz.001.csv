@@ -1052,3 +1052,5 @@ docs/history/data/v-enclosing-atomic-regression-20261009.tar.gz.md,42,prior_anal
 docs/history/data/v-enclosing-atomic-regression-20261009.tar.gz.md,43,prior_analysis,text,"This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here."
 docs/history/data/v-enclosing-atomic-regression-20261009.tar.gz.md,44,prior_analysis,text,
 docs/history/data/v-enclosing-atomic-regression-20261009.tar.gz.md,45,prior_analysis,text,CSV extracts: [v-enclosing-atomic-regression-20261009.tar.gz.001.csv](v-enclosing-atomic-regression-20261009.tar.gz.001.csv).
+v-enclosing-atomic-regression-20261009.tar.gz,0,retention,freed_allocated_bytes,7380992
+v-enclosing-atomic-regression-20261009.tar.gz,0,retention,deleted_after_pushed_commit,9e5ff40778d9f3b9326ab48e56e6d6745a196ced
