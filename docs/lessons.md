@@ -161,6 +161,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [A recursion guard protected storage by skipping nested work](lessons/recursion-guard-skipped-work.md) — Zero value errors coexisted with 2,159 skipped nested timer calls, leaving required OS work unestablished.
 - [Selected children worked while their directory root failed](lessons/selected-directory-final-operation-gap.md) — Implementing intermediate path selection leaves final-component operations as a separate VFS obligation.
 - [Automatic futex restart re-read an unmapped or reused word](lessons/px1-futex-restart-mapping-state.md) — A retained queued key did not preserve restart behavior after its original mapping changed.
 - [Unmapping a private futex word did not remove its queued waiter](lessons/px1-futex-unmap-registration.md) — An old address-keyed registration survived unmap and consumed a replacement object's first wake.
@@ -257,6 +258,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A corrupted entry-kind spill hid which invocation failed](lessons/entry-kind-spill-accounting.md) — Nested private-frame aliasing moved outer calls into the timer bucket and made a zero task-error counter misleading.
 - [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md) — Equal static and global code sizes concealed sharply different repeated loop-analysis work.
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
 - [Aggregate operation latency included sample output](lessons/sample-output-inside-operation-timer.md) — A timer around an instrumented loop includes formatting and writing observations.
