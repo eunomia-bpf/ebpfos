@@ -4,6 +4,12 @@ A four-byte packed return with explicit byte extraction need not recover the
 admissions lost by an eight-byte packed return. Bounded scalar values surviving
 selected paths are separate from completing verifier exploration.
 
+## What happened
+
+On 2026-10-10 [ef28c51da](https://github.com/eunomia-bpf/ebpfos/commit/ef28c51da03e08a0731192ec79bdf1ae09626855)
+published this paired control; the [saved-run assessment](../history/data/proto-bpf-private-continuation-byte-progress-20261010.md)
+separates its native comparisons from all eight rejected stock loads.
+
 The [byte-progress prototype](../../experiments/proto/bpf-private-continuation-byte-progress/README.md)
 pairs wide and byte encodings at step sizes 1/4/16/40. Both carry private pointer,
 end, cursor and index into a static step and retain the same 24-byte state,
@@ -36,6 +42,32 @@ admits or executes, and no JIT size or timing is measured. The report and
 14 adjacent CSVs cite compressed raw at
 `results/proto-bpf-private-continuation-byte-progress-20261010/`.
 
+## Root cause
+
+The observed failure is exhaustion of contextual verifier work, not a missing
+byte-range fact or memory refusal. Narrower packing still changes return
+width, shifts, masks and caller value flow together. The retained selected
+paths establish exact values on those paths; attributing all exploration to
+one operation would be an inference unsupported by this control.
+[Counters and trace excerpts](../../experiments/proto/bpf-private-continuation-byte-progress/README.md).
+
+## Options and trade-offs
+
+These options are inferred from the paired source and code measurements.
+Byte packing saves native step bytes and one BPF step instruction, but adds
+caller instructions and admits no form here. Wide packing avoids byte
+decoding but also rejects. Cursor-only returns with separately transported
+index preserve small-step admissions in the related control, at the cost of
+another argument and changed register/value flow. Compacting general Linux
+progress would require source range and observable-effect proofs; this
+fixture supplies only private 0–255 values and final snapshots. Enlarging
+budgets or hiding steps from the stock verifier would violate
+[Design P3/P4 and Execution](../design.md). No measured timing supports a
+runtime preference, and a generic C++ lowering still needs real-source
+differential evidence and WK gains.
+
+## Decision and rule location
+
 Measure complete caller/callee representations rather than assuming that a
 narrow result and explicit field masks make private continuation verification
 cheap. This native comparison does not establish BPF equivalence, Linux
@@ -44,5 +76,15 @@ pointer authority, a compiler rule or WK gain. [Design Execution and Verificatio
 retain those obligations. Moving index reads into the caller with cursor-only
 returns is a separate control for argument transport without result packing.
 
-Related: [wide packed progress](px2-packed-progress-loses-small-step-admission.md),
+## Notice it early
+
+Pair physical LLVM/BTF signatures, caller decoding, frame sizes, processed
+work and complete verdicts. Preserve rejected prefixes as censored work and
+count zero's initial call; do not assign a JIT size or execution result to
+failed loads. The [producer's adjacent extracts](../../experiments/proto/bpf-private-continuation-byte-progress/README.md)
+retain those checks.
+
+## Related lessons
+
+[Wide packed progress](px2-packed-progress-loses-small-step-admission.md),
 [carried cursor](px2-carried-cursor-reduces-work-with-larger-code.md).

@@ -4,6 +4,12 @@ Moving the last private state read into a fifth scalar argument need not
 reduce a static step's frame or verifier work. Equal total and peak state
 counts do not imply equal processed instruction counts.
 
+## What happened
+
+On 2026-10-10 [e1c9f63aa](https://github.com/eunomia-bpf/ebpfos/commit/e1c9f63aa697d4b3a3d705da353076d2695ac312)
+published the paired five-argument control; its [saved-run assessment](../history/data/proto-bpf-private-continuation-caller-sum-20261010.md)
+preserves the admitted and rejected forms and their execution boundary.
+
 The [caller-sum prototype](../../experiments/proto/bpf-private-continuation-caller-sum/README.md)
 pairs step-read and caller-read sum at step sizes 1/4/16/40. Both pass private
 state, captured end, previous returned cursor and caller-read index, then
@@ -39,6 +45,31 @@ patterns. Rejected BPF forms never execute; no timings are measured. The report
 and 13 adjacent CSVs cite compressed raw at
 `results/proto-bpf-private-continuation-caller-sum-20261010/`.
 
+## Root cause
+
+Removing a private callee load changes argument registers and caller value
+flow without removing the continuation's stores or the values live across
+calls. Actual individual frames stay unchanged; total/peak states stay equal
+while processed work changes. The counterexample is observed; explaining a
+particular register allocator or verifier mechanism remains an inference.
+[Code, frames and counters](../../experiments/proto/bpf-private-continuation-caller-sum/README.md).
+
+## Options and trade-offs
+
+These alternatives are inferred from the paired source. Reading sum inside
+the step uses four arguments and slightly less successful verifier work at
+four/sixteen visits. Carrying it as argument five preserves admission and
+index-before-sum order in this private fixture, reduces some step text, and
+enlarges the entry without saving frame storage. Reordering arguments is a
+separate register-placement control; increasing the budget changes neither
+source effects nor the unchanged stock requirement. General Linux use must
+prove the moved read's ordering, fault and concurrency behavior. No measured
+runtime clock makes smaller step text a performance win. A generic C++ rule
+and whole-image/differential checks remain the effort required by
+[Design P2/P3/P4/P9](../design.md); these private controls supply no such rule.
+
+## Decision and rule location
+
 Measure complete call interfaces and emitted frames before expecting fewer
 callee reads to relieve verification or register pressure. Snapshot matches
 do not establish Linux volatile read/write history, faults, concurrency,
@@ -47,6 +78,16 @@ lock/IRQ/RCU safety, independent pointer authority, a compiler rule or WK gain.
 Swapping state and sum positions while retaining all five arguments is a
 separate control for argument register placement.
 
-Related: [caller index](px2-caller-index-preserves-cursor-return-admission.md),
+## Notice it early
+
+Inspect the emitted frame and argument registers before predicting spill
+relief. Preserve per-instruction maximum states as well as total/peak states
+and processed work. Compare all continuation fields and unchanged inputs in
+admitted executions; failed forty-visit prefixes give no completed-work
+delta. [Producer extracts](../../experiments/proto/bpf-private-continuation-caller-sum/README.md).
+
+## Related lessons
+
+[Caller index](px2-caller-index-preserves-cursor-return-admission.md),
 [live values and spills](px2-call-live-value-spills.md),
 [callee visibility](px2-visible-callee-call-boundary.md).
