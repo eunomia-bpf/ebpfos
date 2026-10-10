@@ -1,0 +1,4 @@
+entry,shape,style,dispatch,switches,conditional_branches,profile_weights
+ge_guard_inline,ge,inline,guard,1,4,
+eq_guard_inline,eq,inline,guard,1,3,
+bound_guard_inline,bound,inline,guard,1,3,

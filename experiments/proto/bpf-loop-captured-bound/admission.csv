@@ -1,0 +1,4 @@
+entry,shape,dispatch,style,rc,errno,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+ge_guard_inline,ge,guard,inline,0,22,642,3804,260,39641,1000000,37,2410,238,0
+eq_guard_inline,eq,guard,inline,0,22,639,3788,244,39638,1000000,37,2410,238,0
+bound_guard_inline,bound,guard,inline,0,22,642,3804,260,39641,1000000,37,2410,238,0
