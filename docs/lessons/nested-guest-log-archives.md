@@ -58,3 +58,5 @@ guest exit, measured device observations and missing identities.
 - [Streaming tar text adapter](streaming-tar-text-wrapper.md).
 - [Raw retention before publication](raw-retention-before-data-publication.md).
 - [Device reprogramming](device-reprogramming-kept-original-dma.md).
+
+The later [DMA interrupt-identity control](../history/data/px3-device-irq-completion-identity-20261010-01.md) also stores separate `PX3_DMAIRQ_IRQ` records inside the nested archive. Selecting only device, case and final-result markers omitted the handler register observations, buffer contents, execution context and elapsed time. The reader now selects the observed IRQ marker too; its corrected CSV was compared against the original nested log with line coordinates. The [device lesson](device-irq-status-versus-transfer-identity.md) owns the OS finding: sticky interrupt status does not identify the newly submitted transfer. This correction changes reporting only and reruns no guest.

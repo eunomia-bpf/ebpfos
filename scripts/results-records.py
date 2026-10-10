@@ -280,6 +280,13 @@ def inspect(names):
                             header = ["callback", "queue_device_offset_bytes_or_direct", "device_private_offset_bytes"]
                             schema_known = True
                             schema_source = "b13f89eea:tools/componentizer/context/build_vq_work.py owner-bind output and 072b381e:context/vq_owner_bind_pass.cpp readRules (retired native owner-binding route)"
+                        elif (not has_header and base == "route.tsv" and len(first) == 15
+                              and all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", first[i]) for i in (0, 1, 3))
+                              and all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", cell) for cell in first[2].split(","))
+                              and all(cell.isdigit() for cell in first[4:]) and int(first[12]) > 0):
+                            header = ["callback", "registration_function", "remove_functions", "element_type", "queue_device_offset_bytes", "device_private_offset_bytes", "queue_index_offset_bytes", "owner_array_offset_bytes", "element_size_bytes", "element_queue_offset_bytes", "element_napi_offset_bytes", "element_calls_offset_bytes_or_uint32_max", "queue_index_divisor", "queue_index_bias", "effect_flags"]
+                            schema_known = True
+                            schema_source = "12f7f42c9:tools/componentizer/context/build_vq_napi.py output and 072b381e:context/vq_napi_route_pass.cpp readRules (retired native NAPI route)"
                         elif (not has_header and re.fullmatch(r"[0-9]+\.tsv", base)
                               and len(first) == 3 and all(cell.isdigit() for cell in first)
                               and any(part.startswith("field-") or part.endswith("-field-load") or part in {"load-before", "load-after"}
@@ -476,7 +483,7 @@ def key_log_line(member, line, base=None):
     is_input = bool(re.search(r"command|identity|version|kernel-head", base))
     is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
     return bool(is_input or is_summary or IMPORTANT.search(line) or
-                re.search(r"\bPX[0-9]+_[A-Z_]*(?:DEVICE|CASE|ROW|RESULT)\b", line) or
+                re.search(r"\bPX[0-9]+_[A-Z_]*(?:DEVICE|CASE|ROW|RESULT|IRQ)\b", line) or
                 re.fullmatch(r"(?:Ran \d+ tests? in [\d.]+s|OK)", line) or
                 re.search(r"(?:[A-Za-z]+Error|[A-Za-z]+Exception):|Segmentation fault|Bus error|Aborted \(core dumped\)", line) or
                 re.search(r"!read_ok|\bexpected=|wasn't created|misaligned|prohibited|jump out of range|unknown (?:opcode|func)|stack of .*too deep", line) or
