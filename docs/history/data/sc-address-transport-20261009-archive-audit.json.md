@@ -1,6 +1,6 @@
 # sc-address-transport-20261009-archive-audit.json
 
-Recorded 2026-10-10 from `results/sc-address-transport-20261009-archive-audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Recorded 2026-10-10 from `results/sc-address-transport-20261009-archive-audit.json`. Run date 2026-10-09 (name); lane SC.
 
 No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc address transport 20261009 archive audit.json. The commands, tables and diagnostics below define the recoverable scope.
 
@@ -12,9 +12,8 @@ Observed results (source statements, including failed attempts):
 - `sc-address-transport-20261009-archive-audit.json`: member_bytes=343824905
 - `sc-address-transport-20261009-archive-audit.json`: owned_files.experiments/sc-static-calls/STATUS.md=06a2418ab5f6ba46b95cbcf26bc0abd6ec2ffc6750e762e98a30bf413bc8f99f
 - `sc-address-transport-20261009-archive-audit.json:artifact-counts`: regular_files=1
-- `sc-address-transport-20261009-archive-audit.json:artifact-counts`: member_bytes=2847
 
-The extract contains 61 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
