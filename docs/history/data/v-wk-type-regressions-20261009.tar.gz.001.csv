@@ -5680,3 +5680,5 @@ v-wk-type-regressions-20261009/frozen-source/tools/componentizer/whole_kernel/ko
 v-wk-type-regressions-20261009/frozen-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1916].function,bpf_copy_to_user
 v-wk-type-regressions-20261009/frozen-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1916].lowering_status,not_lowered
 v-wk-type-regressions-20261009/frozen-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1917].function,bpf_copy_to_user
+v-wk-type-regressions-20261009.tar.gz,0,retention,freed_allocated_bytes,28090368
+v-wk-type-regressions-20261009.tar.gz,0,retention,deleted_after_pushed_commit,96c01ce8a133ad4b690dd3ece416deee7d2e2110
