@@ -47,6 +47,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Fault recovery does not supply a result value by itself](lessons/unmapped-load-register-retention.md) — The native fixup skipped an instruction and preserved the destination’s earlier value; explicit initialization produced zero.
 - [Immutable table bounds lost through quotient arithmetic](lessons/immutable-table-bounds.md) — Packing logical cells removed a table-folding limit without inventing memory authority.
 - [Safe MSR recovery preserves both value and error status](lessons/msr-safe-fault-status.md) — The invalid-MSR exception handler returned zero and -EIO, unlike ordinary MOV recovery.
+- [Derived addresses lost the callable-storage effect](lessons/callable-storage-derived-pointers.md) — A variable record address was classified as data-only after its source object transported code.
 
 ## Verification model
 
