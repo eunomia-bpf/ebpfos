@@ -392,3 +392,5 @@ m2-core-wk-121314-20261009/CORE.md,44,archived_report,text,
 m2-core-wk-121314-20261009/CORE.md,45,archived_report,text,| Rule | Functions newly admitted | Differential test |
 m2-core-wk-121314-20261009/CORE.md,46,archived_report,text,| --- | ---: | --- |
 m2-core-wk-121314-20261009/CORE.md,47,archived_report,text,| Current WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |
+m2-core-wk-121314-20261009.tar.gz,0,retention,freed_allocated_bytes,241664
+m2-core-wk-121314-20261009.tar.gz,0,retention,deleted_after_pushed_commit,0f5025eba635b6da2fa5e5cbf1ee5c1dc1461f21

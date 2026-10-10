@@ -18,4 +18,4 @@ Missing identities remain unknown. Extracted log repetitions retain occurrence c
 
 ## Retention
 
-Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.
+Raw removed after this analysis and its CSV were pushed (commit `0f5025eb`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
