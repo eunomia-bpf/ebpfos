@@ -1,52 +1,13 @@
-# proto-bpf-loop-record-static-at-36-20261010
+# Static pointer dispatch at visit bound 36
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-record-static-at-36-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-record-static-at-36-20261010/`. Clang/LLVM 18.1.3 builds BPF v3 with optimized debug information, no jump tables and no strict-overflow assumption. A C++ libbpf harness uses a one-vCPU KVM guest, canonical Linux 7.1.8 #10 built October 6, with unchanged stock verifier, JIT and budgets. The guarded record pointer, volatile count/seed/selector and global recurrences match the preceding bound-35 fixture; four-visit groups precede the remainder.
 
-The existing committed document records experiment context and inputs:
+The [admission extract](proto-bpf-loop-record-static-at-36-20261010.admission.csv) shows static caller-context dispatch admitted while the global stock-nonnull dispatcher exhausts caller processed work. Its final failure is during address formation; independent callee validation does not begin, and no invalid-memory diagnostic supplies the terminal reason. The [work differences](proto-bpf-loop-record-static-at-36-20261010.proof-delta.csv) compare one completed verification with a capped failed prefix, so they cannot rank two completed proofs. Static work rises against its admitted bound-35 predecessor; this is an adjacent bound observation, not a general per-iteration cost or monotonicity result.
 
-From [experiments/proto/bpf-loop-record-static-at-36/README.md](../../../experiments/proto/bpf-loop-record-static-at-36/README.md):
+The [execution extract](proto-bpf-loop-record-static-at-36-20261010.execution.csv) records admitted static BPF and both native forms matching the single-step oracle across command patterns, recurrence distributions and the selected visit domain. Rejected global BPF never executes. Both dispatchers retain a physical pointer argument and matching unlinked instruction bytes; entry relocations differ by static/global symbol. The producer [analysis and CSVs](../../../experiments/proto/bpf-loop-record-static-at-36/README.md) preserve full failure trace, linkage, BTF and adjacent-bound evidence.
 
-> **Data/raw:** `results/proto-bpf-loop-record-static-at-36-20261010/`.
-> This analysis and adjacent CSVs (443,671 bytes total) cover one KVM run and
-> host code/BTF diagnostics. Prior raw is
-> `results/proto-bpf-loop-record-static-at-35-20261010/` and
-> `results/proto-bpf-loop-record-nonnull-work-20261010/`, covered by their
-> bound-35 and
-> bound-40 native controls reports.
-> The earlier global-36 raw is
-> `results/proto-bpf-loop-record-pointer-smaller-bounds-20261010/`, analyzed
-> there.
-> Compressed sources/build output, complete stock logs, KVM output, public
-> BPF/JIT dumps and byte-exact archived scratch remain. Only archived scratch
-> retires after analysis/extracts are pushed; compressed raw stays.
+Current assessment: verification boundary and contract affect admission despite matching generated instructions. This bounded fixture finds no static failure threshold, timing ranking, intermediate-write equivalence, automatic Linux lowering, field-authority rule or WK gain. The [existing resource lesson](../../lessons/px2-static-pointer-dispatch-work-and-states-diverge.md) records the completed/prefix distinction.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-loop-record-static-at-36-20261010/checks.txt.gz`: libbpf: prog 'n36_guard_inline_entry': BPF program load failed: -E2BIG
-- `proto-bpf-loop-record-static-at-36-20261010/checks.txt.gz`: libbpf: prog 'n36_guard_inline_entry': failed to load: -E2BIG
-- `proto-bpf-loop-record-static-at-36-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-record-static-at-36-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-record-static-at-36-20261010/parameters.json.gz`: counts[0]=0
-- `proto-bpf-loop-record-static-at-36-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-loop-record-static-at-36-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-loop-record-static-at-36-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=20.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 80 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-record-static-at-36-20261010.001.csv](proto-bpf-loop-record-static-at-36-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
