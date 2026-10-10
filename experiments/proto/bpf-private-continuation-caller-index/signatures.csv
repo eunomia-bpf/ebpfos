@@ -1,0 +1,17 @@
+name,physical_args,definition,btf_args,btf_linkage
+step1_step,3,"define internal fastcc i32 @step1_step(ptr noundef %0, i32 noundef %1, i32 noundef %2) unnamed_addr #2 !dbg !105 {",3,0
+step1_record,1,define internal fastcc i64 @step1_record(ptr noundef %0) unnamed_addr #2 !dbg !143 {,1,0
+caller1_step,4,"define internal fastcc i32 @caller1_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !107 {",4,0
+caller1_record,1,define internal fastcc i64 @caller1_record(ptr noundef %0) unnamed_addr #2 !dbg !145 {,1,0
+step4_step,3,"define internal fastcc i32 @step4_step(ptr noundef %0, i32 noundef %1, i32 noundef %2) unnamed_addr #2 !dbg !105 {",3,0
+step4_record,1,define internal fastcc i64 @step4_record(ptr noundef %0) unnamed_addr #2 !dbg !147 {,1,0
+caller4_step,4,"define internal fastcc i32 @caller4_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !107 {",4,0
+caller4_record,1,define internal fastcc i64 @caller4_record(ptr noundef %0) unnamed_addr #2 !dbg !149 {,1,0
+step16_step,3,"define internal fastcc i32 @step16_step(ptr noundef %0, i32 noundef %1, i32 noundef %2) unnamed_addr #2 !dbg !105 {",3,0
+step16_record,1,define internal fastcc i64 @step16_record(ptr noundef %0) unnamed_addr #2 !dbg !147 {,1,0
+caller16_step,4,"define internal fastcc i32 @caller16_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !107 {",4,0
+caller16_record,1,define internal fastcc i64 @caller16_record(ptr noundef %0) unnamed_addr #2 !dbg !149 {,1,0
+step40_step,3,"define internal fastcc i32 @step40_step(ptr noundef %0, i32 noundef %1, i32 noundef %2) unnamed_addr #2 !dbg !105 {",3,0
+step40_record,1,define internal fastcc i64 @step40_record(ptr noundef %0) unnamed_addr #2 !dbg !147 {,1,0
+caller40_step,4,"define internal fastcc i32 @caller40_step(ptr noundef %0, i32 noundef %1, i32 noundef %2, i32 noundef %3) unnamed_addr #2 !dbg !107 {",4,0
+caller40_record,1,define internal fastcc i64 @caller40_record(ptr noundef %0) unnamed_addr #2 !dbg !149 {,1,0
