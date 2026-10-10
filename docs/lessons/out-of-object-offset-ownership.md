@@ -1,0 +1,23 @@
+# Offsets outside every matching object were counted as ownership evidence
+
+An exact numeric IR offset need not identify a field within the BTF object to which an analysis attributes it. Using an offset outside every matching layout as a write to that object creates ownership evidence from an invalid type/offset join.
+
+## What happened
+
+On October 4 at 12:58 UTC, 71a138e6 excluded 61 E2 offsets at or beyond every matching BTF object's size, while retaining their readers/writers and matching sizes in out-of-bounds-offsets.tsv. This removed one component candidate and three BusyBox assignments: 1,235→1,234 components, 575→572 assigned of 1,031. Raw: results/m3-component-offset-bounds-20261004/{comparison.json,link-plan.json}. Its source control excludes @bit32 from a four-byte old record, then retains it as an in-bounds observation after that layout grows. These static classifications do not prove that Linux performed an invalid runtime access; the cause of each nominal type/offset mismatch remains unestablished by this record. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
+
+## Root cause
+
+Before the repair, every E2 exact access entered per-function read/write sets before checking the available BTF object extents. The repaired source checks an offset against the largest matching extent and moves excluded observations into a separate diagnostic view. Inference: exact address arithmetic was mistaken for an exact object attribution. A nominal type mismatch, lost source view or other analysis defect can produce this symptom without an executed Linux out-of-bounds access. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
+
+## Options and trade-offs
+
+Keeping all exact offsets is easy but supplies false object-write evidence. Silently deleting mismatches would hide the analysis limitation. Recording excluded offsets separately while withholding their ownership effect costs modest analysis/report work and preserves the original observation for diagnosis. Excluding only offsets outside every available extent avoids arbitrarily selecting one layout, but does not establish a unique type, access width, lifetime or valid within-object path. Recovering the actual source view and complete layout is more work and fits [Design Types and layouts](../design.md). Stock checking still needs real memory bounds and authority. No runtime speed or admission result follows from the smaller inventory. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
+
+## Decision and rule location
+
+The historical inventory retained out-of-object observations as diagnostics and removed them from object ownership. [Design Components, data and versions and Safety](../design.md) owns actual field writes and type safety; [AGENTS.md](../../AGENTS.md) owns honest limitations. This bounds filter was implemented; attribution of unsupported source views and complete ownership remain open. Historical Python discovery is not today's C++ product path. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
+
+## Notice it early
+
+Put an exact offset at the old record's end, then grow the record so that location becomes a real member. The observation should move between excluded and in-bounds views without being silently lost. Test multiple possible layouts, access widths, unknown sizes and source-type mismatches; a nominal extent check alone is not proof of a field access. [Whole dated status](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/STATUS.md), [source repair and old/new extent control](https://github.com/eunomia-bpf/ebpfos/commit/71a138e6), [whole README](https://github.com/eunomia-bpf/ebpfos/blob/71a138e6/experiments/m3-components/README.md).
