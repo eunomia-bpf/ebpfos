@@ -1,0 +1,13 @@
+entry,bytes,conditional_branches,direct_calls,pushes,pops,leaves
+runtime_tree_inline,242,9,8,4,3,1
+runtime_guard_inline,242,9,8,4,3,1
+runtime_hint_inline,242,9,8,4,3,1
+runtime_tree_shared,242,9,8,4,3,1
+runtime_guard_shared,242,9,8,4,3,1
+runtime_hint_shared,242,9,8,4,3,1
+early_tree_inline,274,10,8,5,4,1
+early_guard_inline,274,10,8,5,4,1
+early_hint_inline,274,10,8,5,4,1
+early_tree_shared,274,10,8,5,4,1
+early_guard_shared,274,10,8,5,4,1
+early_hint_shared,274,10,8,5,4,1

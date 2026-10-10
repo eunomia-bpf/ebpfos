@@ -1,0 +1,13 @@
+entry,shape,style,dispatch,switches,conditional_branches,profile_weights
+runtime_tree_inline,runtime,inline,tree,1,2,
+runtime_guard_inline,runtime,inline,guard,1,2,
+runtime_hint_inline,runtime,inline,hint,1,2,"i32 58720256, i32 -469762048, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256"
+early_tree_inline,early,inline,tree,1,3,
+early_guard_inline,early,inline,guard,1,3,
+early_hint_inline,early,inline,hint,1,3,"i32 58720256, i32 -469762048, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256"
+runtime_tree_shared,runtime,shared,tree,1,2,
+runtime_guard_shared,runtime,shared,guard,1,2,
+runtime_hint_shared,runtime,shared,hint,1,2,"i32 58720256, i32 -469762048, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256"
+early_tree_shared,early,shared,tree,1,3,
+early_guard_shared,early,shared,guard,1,3,
+early_hint_shared,early,shared,hint,1,3,"i32 58720256, i32 -469762048, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256, i32 58720256"

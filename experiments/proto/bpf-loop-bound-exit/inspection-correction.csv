@@ -1,0 +1,13 @@
+entry,original_pushes,corrected_pushes,original_pops,corrected_pops,original_conditional_branches,corrected_conditional_branches,original_direct_calls,corrected_direct_calls
+runtime_tree_inline,3,4,3,3,9,9,8,8
+runtime_guard_inline,3,4,3,3,9,9,8,8
+runtime_hint_inline,3,4,3,3,9,9,8,8
+runtime_tree_shared,3,4,3,3,9,9,8,8
+runtime_guard_shared,3,4,3,3,9,9,8,8
+runtime_hint_shared,3,4,3,3,9,9,8,8
+early_tree_inline,4,5,4,4,10,10,8,8
+early_guard_inline,4,5,4,4,10,10,8,8
+early_hint_inline,4,5,4,4,10,10,8,8
+early_tree_shared,4,5,4,4,10,10,8,8
+early_guard_shared,4,5,4,4,10,10,8,8
+early_hint_shared,4,5,4,4,10,10,8,8

@@ -1,0 +1,7 @@
+style,dispatch,comparison,early_text_bytes,runtime_text_bytes,equal_unlinked_text,early_relocations,runtime_relocations,equal_relocations
+inline,tree,early_minus_runtime,408,376,0,10,10,0
+inline,guard,early_minus_runtime,408,376,0,10,10,0
+inline,hint,early_minus_runtime,408,376,0,10,10,0
+shared,tree,early_minus_runtime,408,376,0,10,10,0
+shared,guard,early_minus_runtime,408,376,0,10,10,0
+shared,hint,early_minus_runtime,408,376,0,10,10,0

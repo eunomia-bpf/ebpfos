@@ -1,0 +1,7 @@
+style,dispatch,comparison,early_rc,runtime_rc,translated_slots_delta,jit_bytes_delta,entry_jit_bytes_delta,processed_delta,max_states_per_insn_delta,total_states_delta,peak_states_delta
+inline,tree,early_minus_runtime,0,0,4,32,32,-620,3,237,59
+inline,guard,early_minus_runtime,0,0,4,32,32,-620,3,237,59
+inline,hint,early_minus_runtime,0,0,4,32,32,58,0,1,2
+shared,tree,early_minus_runtime,0,0,4,32,32,-620,3,236,61
+shared,guard,early_minus_runtime,0,0,4,32,32,-620,3,236,61
+shared,hint,early_minus_runtime,0,0,4,32,32,58,0,1,2

@@ -1,0 +1,13 @@
+entry,expect_calls,probability_values
+runtime_tree_inline,0,
+runtime_guard_inline,0,
+runtime_hint_inline,1,8.906250e-01
+early_tree_inline,0,
+early_guard_inline,0,
+early_hint_inline,1,8.906250e-01
+runtime_tree_shared,0,
+runtime_guard_shared,0,
+runtime_hint_shared,1,8.906250e-01
+early_tree_shared,0,
+early_guard_shared,0,
+early_hint_shared,1,8.906250e-01
