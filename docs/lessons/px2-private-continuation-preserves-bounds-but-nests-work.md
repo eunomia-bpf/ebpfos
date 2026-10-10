@@ -6,7 +6,8 @@ an independent stock-verifier budget.
 
 ## What happened
 
-The [private record-loop prototype](../../experiments/proto/bpf-private-record-continuation/README.md)
+On 2026-10-10 [e858b05f6](https://github.com/eunomia-bpf/ebpfos/commit/e858b05f6) published
+the [private record-loop prototype](../../experiments/proto/bpf-private-record-continuation/README.md), which
 loaded six entries in one stock Linux 7.1.8 #10 KVM guest, using LLVM 18.1.3/BPF
 v3 and unchanged budgets. A caller initialized a 24-byte stack continuation
 with cursor/index/sum zero and `end=records & 255`. Static steps updated that
@@ -22,7 +23,7 @@ Raw remains compressed under
 `results/proto-bpf-private-record-continuation-20261010/`; the report and adjacent
 CSVs cover verdicts, state counters, code differences and execution counts.
 
-## What the logs establish
+## Root cause
 
 The two failed programs exhaust work while exploring nested caller/step/
 dispatcher paths, before independent global recurrence validation. Neither
@@ -38,7 +39,13 @@ in the map fixture. Caller frames are 24 bytes; steps use 8 or 24 bytes. This is
 contextual verification of scalar fields in caller-owned stack storage, not an
 independently verified pointer/field-authority contract.
 
-## Consequence
+The admitted full-one/full-four forms have 690/709 instruction slots and 4,046/4,111 JIT bytes; each has 11 functions. These are loaded code sizes, not processed verifier work. All 4/16/40 variants retain the same object structure except the step/caller bound immediates. **Inference:** shrinking the number of direct calls alone does not bound the nested exploration of each larger loop. The two failures are work-limited explored prefixes; their exact eventual totals remain unknown. [Code, counters and failure traces](../../experiments/proto/bpf-private-record-continuation/README.md).
+
+## Options and trade-offs
+
+Keeping initialized private state in caller-owned stack storage preserves the source-established ranges across the measured contextual calls, avoiding the public map fixture's entry checks. It still pays nested verification and uses active stack frames. Public re-entry lets each separately loaded step establish its own domain, but transport, intermediate progress, context and faithful Linux behavior require proof; it is not an isolated faster alternative here. One/four-visit direct calls admit full runs with more call opportunities, while sixteen/forty reduce fixed call counts but exhaust unchanged work limits. Stopping calls at completion is an untested option in this source snapshot. Global independent contracts may reduce repeated contextual work, but these static steps supply no such contract. These choices fit [Design P3/P4 Execution](../design.md) only when source events, ordering and continuation context are preserved; the fixture has no timing, fault or intermediate-effect comparison. Raising budgets or hiding loop structure is prohibited by [AGENTS.md](../../AGENTS.md).
+
+## Decision and rule location
 
 Keep source-established address ranges distinct from the amount of exploration
 needed to verify repeated calls. Public reloads need an explicit valid-state
@@ -54,6 +61,14 @@ splitting-cost estimate. It measures final arithmetic state only: no timings,
 intermediate effects, fault/concurrency proof, Linux context rule, product
 lowering or WK gain follows.
 
-Related: [public cursor domain](px2-bpf-continuation-needs-cursor-domain.md),
+The producer retains admitted small-step forms and both rejected larger forms without executing the latter. [Design Verification/Execution](../design.md) owns the current requirement; this observation selects no product step size or runtime state layout. [Archived data assessment](../history/data/proto-bpf-private-record-continuation-20261010.md).
+
+## Notice it early
+
+Check initialized-state bounds, physical pointer signatures, BTF linkage, active frame costs and caller exploration separately. Vary both step quantum and call count, retain full failing logs, and identify whether the actual stop is a memory rejection, nested work limit or independent-global phase. Compare every final continuation field; do not infer intermediate effects or CPU cost from a matching final sum. [Admission and execution extracts](../../experiments/proto/bpf-private-record-continuation/README.md).
+
+## Related lessons
+
+[Public cursor domain](px2-bpf-continuation-needs-cursor-domain.md),
 [native continuation costs](px2-native-continuation-size-and-cost.md),
 [bounded-step context](bounded-step-context-and-cost.md).

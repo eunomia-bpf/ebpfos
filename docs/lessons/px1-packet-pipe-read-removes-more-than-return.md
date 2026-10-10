@@ -1,5 +1,7 @@
 # A packet pipe read can remove more bytes than it returns
 
+A packet boundary does not give a rollback read producer ownership, and a short read's returned count does not measure its entire queue effect. Restoring local fields and matching a remaining length can therefore leave unrelated output lost and abandoned output present. [Executed packet rollback analysis](../../experiments/proto/rollback-packet-pipe-drain/analysis.md).
+
 ## What happened
 
 On 2026-10-10 the [native packet rollback prototype](../../experiments/proto/rollback-packet-pipe-drain/README.md)
@@ -40,6 +42,8 @@ but still removes the wrong producer when it is first. Failing before any
 write gives clean controls; delaying ordinary effects can change Linux
 semantics and is not a general migration fix. No selective-removal method
 is proposed here.
+
+The paired ordinary/packet experiment distinguishes copied drain bytes (672) from queue bytes removed (688), with receivers obtaining 400 bytes from 1,088 produced. The reversed-order packet count-limited arm copies 32 bytes but removes 48; before/after occupancy supplies the separate queue observation. Across both modes 272 other-producer bytes were lost and 96 abandoned bytes leaked. Retaining both quantities costs diagnostic work without changing stock acceptance, while treating the syscall return as the effect loses actual Linux behavior. Buffer/source accounting fits [Design P4/P5](../design.md), but inventing tags or deferred output would change the interface and needs its own semantics argument. [Measured totals and field meanings](../../experiments/proto/rollback-packet-pipe-drain/analysis.md).
 
 ## Decision and rule location
 
