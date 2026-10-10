@@ -1,0 +1,29 @@
+scope,check,function,before,after,detail,evidence
+representative KVM,paired cases,code_forward,,4096,separate native/eBPF boots; six output words,generic/comparison.json
+representative KVM,differences,code_forward,,0,full outputs,generic/comparison.json
+representative KVM,distinct returns,code_forward,,2480,sample variation,generic/comparison.json
+representative KVM,independent globals,code_forward,,6,named stock prototype verification,generic/stock-verifier.log
+representative KVM,processed instructions,code_forward,,118,limits unchanged,generic/stock-verifier.log
+WK073245,regression status,regsafe,not_checked,admitted,whole-image body admitted; no exclusive rule attribution,wk-selected-rows.json
+WK073245,regression status,regs_exact,not_checked,admitted,whole-image body admitted; no exclusive rule attribution,wk-selected-rows.json
+WK073245,former FUNC_PROTO case gained,acpi_os_set_prepare_sleep,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,devres_node_init,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,dl_server_init,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,klist_init,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,ring_buffer_set_clock,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,serial8250_set_isa_configurator,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,tasklet_init,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,former FUNC_PROTO case gained,tasklet_setup,0,1,"prior stored-code rule cohort; mixed artifacts, no exclusive attribution",docs/history/wk-runs/wk-20261010T073245Z-delta.csv
+WK073245,eligible cluster,unsupported argument ABI,90,83,largest remaining non-provenance ABI cluster; one core relay root demonstrated,experiments/wk-whole-kernel/STATUS.md
+scoped Linux,codegen,irq_domain_set_info,stack arguments rejected,compiled,each version uses its own three-body preparation; no Linux admission claimed,irq-original/codegen.log;irq-final/codegen.log
+host,code shapes,,3,6,ten exclusions; transitive body recheck; reversed module order; musttail/bundles,host-complete/summary.json
+host,existing address ABI,,,23,positive cases; 34 exclusions; linking controls pass,address-complete/summary.json
+host,existing scalar packets,,,pass,mixed widths; source ABI compatibility; sequential/nested lifetimes,packets-complete/summary.json
+acceptance,WK delta,forwarded code arguments,,pending,no new admission claim for relay rule,experiments/wk-whole-kernel/STATUS.md
+identity,stock/native image,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,read in place; derived compiler binary retained
+identity,test-run BPF image,,,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,.build/kernel-x86_64/arch/x86/boot/bzImage,read in place; derived compiler binary retained
+identity,array ABI plugin,,,d0a15a80426e2375e8d69a5902550b9e4dcbf9e963d73aceac34f4a977ecc1dd,.build/v-abi-next-20261010/stack-abi.so,read in place; derived compiler binary retained
+identity,relay packet plugin,,,5005b7cdc2eeea2697d3d338bbb2328eadf1490a70d0671a8efafc0c416505a9,.build/v-abi-next-20261010/forward-final.so,read in place; derived compiler binary retained
+development,failed controls,,,retained,leaf-first rewriting suppressed relay; using candidate preparation for baseline made both emit; shared WK linker removed mid-test,host/;irq-baseline/;packets/;address/
+final artifact,relay bitcode,,,identical,final frozen packet and ABI plugins reproduce the actual executed control,final-control.json;final-abi-relay.json
+archive,verified files and SHA256,,3163,70fed017d864596f2ad41c49bd01e0cc25a1c79c72f1f9a6bab897bf245d6f56,56072583 bytes; complete streaming member verification,results/v-code-forwarding-20261010.tar.gz

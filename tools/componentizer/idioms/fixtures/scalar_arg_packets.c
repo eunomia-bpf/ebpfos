@@ -44,7 +44,16 @@ typedef code_pointer code_argument;
 #endif
 static code_pointer code_saved;
 static word code_accumulator;
+#ifdef CODE_POINTER_FORWARD_CONTROL
+static volatile word code_effects;
+__attribute__((noinline)) void code_configure(word seed) {
+  code_saved = 0; code_accumulator = seed; code_effects = 0;
+}
+#endif
 __attribute__((noinline)) word code_produce(word seed) {
+#ifdef CODE_POINTER_FORWARD_CONTROL
+  code_effects++;
+#endif
   return (seed & 15) ? (seed | 1) : 0;
 }
 __attribute__((noinline)) void code_store(code_argument value, word salt) {
@@ -53,15 +62,36 @@ __attribute__((noinline)) void code_store(code_argument value, word salt) {
   code_saved = pointer;
   code_accumulator = (code_accumulator ^ salt) + (previous == pointer ? 7 : 13);
 }
+#ifdef CODE_POINTER_FORWARD_CONTROL
+__attribute__((noinline)) void code_relay(code_argument value, word salt) {
+  code_effects++;
+  code_store(value, salt);
+}
+__attribute__((noinline)) void code_forward(code_argument value, code_argument other,
+    word salt, word choose) {
+  code_relay(choose ? value : other, salt);
+}
+#define CODE_STORE(value, salt, other, choose) code_forward(value, other, salt, choose)
+#else
+#define CODE_STORE(value, salt, other, choose) code_store(value, salt)
+#endif
 __attribute__((noinline)) word code_observe(word salt) {
-  return (word)code_saved ^ code_accumulator ^ salt;
+  return (word)code_saved ^ code_accumulator ^ salt
+#ifdef CODE_POINTER_FORWARD_CONTROL
+      ^ code_effects
+#endif
+      ;
 }
 __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
+#ifdef CODE_POINTER_FORWARD_CONTROL
+  code_configure(p->argument[2]);
+#else
   code_accumulator = p->argument[2];
+#endif
   word a = code_produce(p->argument[0]);
-  code_store(CODE_ARGUMENT(a), p->argument[1]);
+  CODE_STORE(CODE_ARGUMENT(a), p->argument[1], CODE_ARGUMENT(0), p->argument[3] & 1);
   word b = code_produce(p->argument[1]);
-  code_store(CODE_ARGUMENT(b), p->argument[0]);
+  CODE_STORE(CODE_ARGUMENT(b), p->argument[0], CODE_ARGUMENT(a), p->argument[4] & 1);
   p->argument[3] = code_observe(0);
   p->argument[4] = code_observe(p->argument[2]);
   p->result = code_accumulator;

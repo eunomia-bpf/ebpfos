@@ -119,6 +119,27 @@ inline bool codeValueArgument(llvm::Argument &argument) {
       if(auto *compare=dyn_cast<ICmpInst>(user);compare && compare->isEquality()) {
         observed=true;continue;
       }
+      // Forwarding is a value use when the real destination formal has the
+      // same closed code-only use graph. Extracted declarations retain the
+      // existing code descriptor; available bodies must still be rechecked.
+      // This conveys neither readable memory nor an invocation target set.
+      if(auto *call=dyn_cast<CallInst>(user)) {
+        auto *callee=call->getCalledFunction();
+        if(!call->isArgOperand(&use) || !callee || callee->isVarArg() ||
+            callee->isIntrinsic() || callee->hasFnAttribute(Attribute::Naked) ||
+            call->getFunctionType()!=callee->getFunctionType() ||
+            call->getCallingConv()!=callee->getCallingConv() ||
+            call->isMustTailCall() || call->hasOperandBundles())return false;
+        auto *formal=callee->getArg(call->getArgOperandNo(&use));
+        if(!codeValueSourceArgument(*formal))return false;
+        if(callee->isDeclaration()) {
+          auto descriptor=callee->getAttributes().getParamAttr(formal->getArgNo(),
+              "ebpfos.address.value");
+          if(!descriptor.isStringAttribute() || descriptor.getValueAsString()!="code")return false;
+          observed=true;
+        } else pending.push_back(formal);
+        continue;
+      }
       auto *instruction=dyn_cast<Instruction>(user);
       if(instruction && instruction->getType()->isPointerTy() &&
           !instruction->getType()->getPointerAddressSpace() &&
@@ -371,6 +392,15 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
     }
   }
   unsigned changed = 0;
+  // A leaf rewrite inserts scalar-packet uses in its callers. Analyze the
+  // original closed forwarding graph before changing any callable, so source
+  // order cannot erase the caller's proved code-only representation uses.
+  SmallPtrSet<Argument *,32> checkedCodeValues;
+  for(Function *function:functions)
+    if(!function->isDeclaration())
+      for(Argument &argument:function->args())
+        if(argument.getType()->isPointerTy() && codeValueArgument(argument))
+          checkedCodeValues.insert(&argument);
   for (Function *old : functions) {
     // The caller-owned tail already has its complete memory ABI. Its address
     // is not another source address input to transport in a nested record.
@@ -407,7 +437,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       return argument.getType()->isPointerTy() &&
           ((!old->isDeclaration() && unusedAddressArgument(argument)) ||
            (descriptor.isStringAttribute() && descriptor.getValueAsString()=="unused") ||
-           numericAddressArgument(argument) || codeValueArgument(argument) ||
+           numericAddressArgument(argument) || checkedCodeValues.contains(&argument) ||
            (descriptor.isStringAttribute() && descriptor.getValueAsString()=="code") || (descriptor.isStringAttribute() &&
            descriptor.getValueAsString()=="i64" && unusedAddressArgument(argument)) ||
            returnedRead || checkedReturnedReaders.contains(&argument) || copiedReaders.contains(&argument) || indexedReaders.contains(&argument) || exchangeAddressArgument(argument) || userAddressArgument(argument) || (old->isDeclaration() &&
@@ -452,7 +482,7 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       bool numericDescriptor = descriptor.isStringAttribute() && descriptor.getValueAsString() == "i64";
       bool numeric = !old->isDeclaration() ? numericAddressArgument(argument) : numericDescriptor;
       bool codeDescriptor=descriptor.isStringAttribute() && descriptor.getValueAsString()=="code";
-      bool code=!old->isDeclaration() ? codeValueArgument(argument) :
+      bool code=!old->isDeclaration() ? checkedCodeValues.contains(&argument) :
           codeDescriptor && codeValueSourceArgument(argument);
       // Optimization can erase a prepared observation. Retain its word slot,
       // while a changed body with actual uses must satisfy the graph again.

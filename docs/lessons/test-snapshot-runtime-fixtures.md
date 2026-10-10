@@ -15,6 +15,18 @@ On October 6 [e131bc8d](https://github.com/eunomia-bpf/ebpfos/commit/e131bc8d) r
 
 The earlier era also exposed runtime inputs hidden by disk cleanup. The October 3 [c26e5167 whole dispatch record](https://github.com/eunomia-bpf/ebpfos/blob/c26e5167/experiments/i-indirect/STATUS.md) excludes `invalid-bindings/`, which used a path repository cleanup had compressed, from its canonical comparison. On October 4 the [1fa79546 entry/member regression](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) stopped before KVM because its old export directory had been compressed. The retry extracted only the object and two metadata tables into the owned cache, retained the setup diagnostic, and then completed the recorded dynamic regression. Raw: `results/i-indirect-20261003/` and `results/lk-entries-20261004/dynamic-regression/`. Neither missing-path attempt is a stock rejection or a guest execution result; this review performed no extraction or rerun.
 
+The V relay/stack-array session hit the same cleanup trap when WK finished
+`073245`: its shared linker disappeared between a successful compile and the
+host linking checks. The retry retained an owned linker and restored the exact
+frozen WK plugins from the compressed compiler directory. Both existing ABI
+suites then pass. Its scoped stock log collection also needed BusyBox gzip
+invoked explicitly; tar's warning text had to be separated from base64 data.
+The saved serial stream supplied complete logs without another load after the
+extraction correction. Failed setup/collection outputs remain beside the
+successful controls in `results/v-code-forwarding-20261010.tar.gz`.
+[Relay/CSV](../../experiments/v-verifier/CODE-FORWARDING-20261010.md),
+[stack-array/CSV](../../experiments/v-verifier/STACK-ARRAY-REGRESSION-20261010.md).
+
 ## Root cause
 
 The 2026-10-10 immediate-port replay also stopped before compilation when

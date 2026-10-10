@@ -44,3 +44,11 @@ compiler identity,code-arg-packets.so,,,,,sha256=726184fa2ddeea4e591e53322a17f8f
 compiler identity,subprograms.so,,,,,sha256=5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
 compiler identity,types.so,,,,,sha256=b25ce349c602e146789b981fed872f8e89ad4a8fc25b72b5580dede85dd771bd
 retained failed development diagnostic,word-control/native-source.log,,failed before KVM,,,initial source typedef/redefinition error; corrected word control admitted but did not execute on canonical
+WK073245 observed cohort,acpi_os_set_prepare_sleep,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,devres_node_init,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,dl_server_init,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,klist_init,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,ring_buffer_set_clock,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,serial8250_set_isa_configurator,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,tasklet_init,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution
+WK073245 observed cohort,tasklet_setup,not admitted,admitted,,,docs/history/wk-runs/wk-20261010T073245Z-delta.csv; mixed artifacts; no exclusive per-rule attribution

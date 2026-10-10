@@ -8,6 +8,28 @@ On 2026-10-10 [6cc328d2](https://github.com/eunomia-bpf/ebpfos/commit/6cc328d2) 
 
 The representative producer/store/equality control matches 4,096 separate native/eBPF KVM pairs across six words, with 2,355 distinct returns and three independently safe globals processing 59 instructions. LLVM is 18.1.3; native uses the canonical image and BPF execution uses existing stock test-run image #108 (`48cdc9785170`). An earlier word control admitted on canonical stock but test-run returned `-524`: zero executed BPF cases. It supplies no differential evidence. Six focused objects remain byte-identical after the final descriptor correction; no full-image batch or per-CPU candidate check was performed. These scopes and the failed host controls are explicit in the [analysis/CSV](../../experiments/v-verifier/CODE-PROTOTYPES-20261010.md).
 
+Completed WK `073245` gains admission for eight former FUNC_PROTO cases
+listed in the [relay analysis/CSV](../../experiments/v-verifier/CODE-FORWARDING-20261010.md).
+This is the observed cohort delta among mixed compiler artifacts, not exclusive
+per-rule attribution. The next ABI obstruction is forwarding to a known
+code-only formal. An initial extension still failed the leaf-first relay test:
+rewriting the storing leaf inserted packet uses before its caller was analyzed.
+Computing the complete graph before any callable rewrite removes that order
+dependence. Reversed-order, extracted-declaration and changed-body tests pass;
+unknown invocation, memory access, constrained calls and stale descriptors
+remain excluded. Each available reached body is rechecked.
+
+The scoped `irq_domain_set_info` baseline still rejects stack arguments when
+using its own preparation. Candidate preparation permits compilation through
+the original handler formals; supplying that candidate preparation to both
+versions misleadingly made both emit. Retaining each version's actual
+preparation exposes the difference. Six generic exports match 4,096 separate
+native/eBPF KVM pairs, including producer/relay effects and equality; next WK
+admission remains pending. Raw `results/v-code-forwarding-20261010.tar.gz`
+retains the pass-order failure, both preparation comparisons and successful
+controls. No target identity, data-pointer provenance or write authority was
+added.
+
 ## Root cause
 
 The physical argument description conflated an observed code representation with sized readable storage. This is separate from an unobserved pointer: source stores and equality require the original value. The [implemented use analysis](https://github.com/eunomia-bpf/ebpfos/blob/6cc328d2/tools/componentizer/idioms/address_value_arguments.h) requires a 64-bit ordinary integral-address-space function-pointer source and a closed graph of supported stores/equality and value joins. A descriptor on an extracted declaration cannot authorize a later changed definition; the real source type and available body are rechecked. The retained stale-descriptor failures explain that guard, rather than a hypothetical provenance requirement.

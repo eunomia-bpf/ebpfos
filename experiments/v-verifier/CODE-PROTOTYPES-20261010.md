@@ -2,7 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Carry a stored function-pointer value in the existing scalar tail; retain its logical source type and stores | Canonical focused checks admit `dl_server_init` and `tasklet_setup`; **WK full-run delta pending**. `open_softirq` reaches its separate unbounded-index rejection | 4,096 separate native/eBPF KVM pairs; zero differences across six output words; 2,355 returns; three named globals independently safe, 59 processed instructions |
+| Carry a stored function-pointer value in the existing scalar tail; retain its logical source type and stores | Canonical focused checks admit `dl_server_init` and `tasklet_setup`; completed WK `073245` gains eight former FUNC_PROTO cases (mixed artifacts, no exclusive attribution). `open_softirq` still reaches its separate unbounded-index rejection | 4,096 separate native/eBPF KVM pairs; zero differences across six output words; 2,355 returns; three named globals independently safe, 59 processed instructions |
 
 WK `001808` reports 108 reference-size failures, including 16 `FUNC_PROTO`
 rows. These are candidates, not 16 admission gains. Larger provenance/write
@@ -38,3 +38,9 @@ Raw: `results/v-code-prototype-20261010/`, retained compressed as
 counts and image/compiler identities. Derived inputs, exact binaries, objects,
 commands and guest logs are retained; canonical IR/BTF/images were referenced
 in place.
+
+Completed WK `073245` now observes eight gains in this former prototype cohort,
+listed in [the relay report/CSV](CODE-FORWARDING-20261010.md). It also admits
+`regsafe` and `regs_exact`; the newer array/record/scalar repairs await a
+containing run. Whole-image totals are +16 own-body and +11 closure-complete;
+these mixed-artifact deltas are not an isolated count for this rule.

@@ -15,6 +15,9 @@ volatile word effects;
 struct record { callback slot; };
 __attribute__((noinline)) callback produce(word bits) { effects++; return (callback)bits; }
 __attribute__((noinline)) void save(callback p) { saved = p; }
+__attribute__((noinline)) void relay(callback p) { save(p); }
+__attribute__((noinline)) void chain(callback p) { relay(p); }
+void forward_selected(callback p, callback q, word choose) { relay(choose ? p : q); }
 void field(struct record *r, callback p) { r->slot = p; }
 word selected(callback p, callback q, word choose) {
  callback value = choose ? p : q;
@@ -24,7 +27,10 @@ word selected(callback p, callback q, word choose) {
 void caller(word bits) { save(produce(bits)); }
 void *data;
 void data_store(void *p) { data = p; }
-void invoke(callback p) { p(); }
+__attribute__((noinline)) void invoke(callback p) { p(); }
+void forward_invocation(callback p) { invoke(p); }
+__attribute__((noinline)) void dereference(callback p) { *(volatile char *)p = 7; }
+void forward_memory(callback p) { dereference(p); }
 extern void unknown(callback);
 void forwarded(callback p) { unknown(p); }
 void contract(callback p __attribute__((btf_decl_tag("arg:ctx")))) { saved = p; }
@@ -64,9 +70,10 @@ def main():
     run('repeat', [*opt, a.out / 'fixed.bc', '-o', a.out / 'twice.bc'])
     assert (a.out / 'fixed.bc').read_bytes() == (a.out / 'twice.bc').read_bytes()
     text = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
-    for name in ('save', 'field', 'selected'):
+    for name in ('save', 'field', 'selected', 'relay', 'chain', 'forward_selected'):
         assert 'scalar_tail' in definition(text, name), definition(text, name)
-    for name in ('data_store', 'invoke', 'forwarded', 'contract', 'atomic_store', 'escaped'):
+    for name in ('data_store', 'invoke', 'forwarded', 'contract', 'atomic_store', 'escaped',
+                 'forward_invocation', 'dereference', 'forward_memory'):
         assert 'scalar_tail' not in definition(text, name), definition(text, name)
         assert 'ptr ' in definition(text, name)
     assert 'ebpfos.source.value-abi' in text
@@ -84,6 +91,11 @@ def main():
     group = re.search(r'#([0-9]+)', declaration).group(1)
     assert '"ebpfos.scalar-tail"' in next(line for line in caller.splitlines() if line.startswith('attributes #' + group + ' =')), declaration
     assert 'call ptr @produce' in caller and 'call void @save(ptr' in caller
+    ident = next(row['id'] for row in rows if row['function'] == 'chain')
+    run('chain', [*opt, a.out / f'units/{ident}.bc', '-o', a.out / 'chain.bc'])
+    chain = run('chain-ir', ['llvm-dis-18', a.out / 'chain.bc', '-o', '-'])
+    assert 'scalar_tail' in definition(chain, 'chain')
+    assert 'call void @relay(ptr' in chain
     prepared = run('prepared-ir', ['llvm-dis-18', a.out / 'prepared/linked.bc', '-o', '-'])
     start = prepared.index(definition(prepared, 'save'))
     end = prepared.index('\n}', start)
@@ -94,11 +106,36 @@ def main():
     run('changed', [*opt, a.out / 'changed.ll', '-o', a.out / 'changed.bc'])
     changed = run('changed-ir', ['llvm-dis-18', a.out / 'changed.bc', '-o', '-'])
     assert 'scalar_tail' not in definition(changed, 'save')
+    assert 'scalar_tail' not in definition(changed, 'relay')
+    assert 'scalar_tail' not in definition(changed, 'chain')
     assert 'store volatile i8 7' in changed
     # Exercise an actual LLVM type tag. Clang 18 did not emit the tag for
     # the attempted function-pointer attribute placements; those diagnostics
     # are front-end observations, not exclusion coverage.
     source_ir = run('source-ir', ['llvm-dis-18', a.out / 'source.bc', '-o', '-'])
+    # Both caller-first and callee-first module order need the original graph
+    # facts. Rewriting a leaf must not suppress a later relay's conversion.
+    bodies = re.findall(r'^define [^\n]*\{\n.*?^\}', source_ir, re.MULTILINE | re.DOTALL)
+    reversed_ir = source_ir
+    for body in bodies:
+        reversed_ir = reversed_ir.replace(body, '', 1)
+    position = reversed_ir.index('attributes #')
+    reversed_ir = reversed_ir[:position] + '\n'.join(reversed(bodies)) + '\n' + reversed_ir[position:]
+    (a.out / 'reversed.ll').write_text(reversed_ir)
+    run('reversed', [*opt, a.out / 'reversed.ll', '-o', a.out / 'reversed.bc'])
+    reversed_text = run('reversed-ir', ['llvm-dis-18', a.out / 'reversed.bc', '-o', '-'])
+    for name in ('save', 'relay', 'chain', 'forward_selected'):
+        assert 'scalar_tail' in definition(reversed_text, name)
+    relay_body = next(body for body in bodies if '@relay(' in body.splitlines()[0])
+    for label, call in [('musttail', 'musttail call void @save(ptr noundef %0)'),
+                        ('bundle', 'tail call void @save(ptr noundef %0) ["deopt"(i32 1)]')]:
+        revised = relay_body.replace('tail call void @save(ptr noundef %0)', call)
+        assert revised != relay_body
+        (a.out / (label + '.ll')).write_text(source_ir.replace(relay_body, revised))
+        run(label, [*opt, a.out / (label + '.ll'), '-o', a.out / (label + '.bc')])
+        revised = run(label + '-ir', ['llvm-dis-18', a.out / (label + '.bc'), '-o', '-'])
+        assert 'scalar_tail' not in definition(revised, 'relay')
+        assert 'scalar_tail' not in definition(revised, 'chain')
     callback = next(line for line in source_ir.splitlines() if 'name: "callback"' in line)
     pointer_id = re.search(r'baseType: (![0-9]+)', callback).group(1)
     pointer = next(line for line in source_ir.splitlines() if line.startswith(pointer_id + ' ='))
@@ -127,8 +164,10 @@ declare !dbg !0 void @data_store(ptr "ebpfos.address.value"="code")
     stale_ir = run('stale-ir', ['llvm-dis-18', a.out / 'stale.bc', '-o', '-'])
     declaration = next(line for line in stale_ir.splitlines() if line.startswith('declare ') and '@data_store(' in line)
     assert '"ebpfos.scalar-tail"' not in stale_ir
-    summary = dict(lowered=3, excluded=7, idempotent=True, native_unchanged=True,
+    summary = dict(lowered=6, excluded=10, idempotent=True, native_unchanged=True,
                    extracted_declaration_consistent=True, changed_body_rechecked=True,
+                   transitive_body_rechecked=True, extracted_forwarding_consistent=True,
+                   module_order_independent=True, constrained_calls_excluded=True,
                    stale_data_pointer_descriptor_excluded=True, producer_effect_retained=True)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

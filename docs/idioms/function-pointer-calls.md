@@ -68,6 +68,13 @@ scalar slot, retaining the logical function-pointer prototype for linking
 and target analysis. This transport does not assign new function identities
 or close a target set; any earlier closed-channel encoding remains unchanged.
 Every source store, equality and operand-producing effect stays in place.
+Exact direct forwarding can use the same representation when every reached
+formal has a complete code-only use graph. Available definitions are checked
+again; extracted declarations require the existing code descriptor and real
+function-pointer source type. Compute these facts before rewriting any callee,
+so a leaf's new scalar packet cannot hide a caller's original uses. Musttail,
+operand bundles and unknown forwarding remain outside this transport.
+[Relay control/CSV](../../experiments/v-verifier/CODE-FORWARDING-20261010.md).
 No data-pointer argument, address observation, indirect invocation, pointer
 arithmetic, atomic store or unknown forwarding is covered by this rule.
 Observed annotations and special ABI promises remain excluded. Available
