@@ -33,5 +33,4 @@ Inspection streamed 385 regular members; 235 selected text observations. Images,
 
 ## Retention
 
-Raw retained: 2 extraction limitations. v-source-null-slots-20261008/initial-analysis/changed-parameters.tsv: column meanings unknown; row count includes the first positional record. v-source-null-slots-20261008/compatible-changed-parameters.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+Raw retained for the linked historical report. The archived analyzer resolves all 14 initial and 24 compatible rows as function, zero-based argument index, previous-record-writer predicate and writable-source-record predicate. Every recorded change is 0 to 1; cohorts are separate and may overlap. Named cells and the writer coordinates are now in the CSV, alongside the earlier positional cells. These are recognized source contracts, not stock admissions.
