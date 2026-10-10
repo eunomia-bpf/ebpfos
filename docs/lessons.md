@@ -19,7 +19,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
-- [Native extension promises did not bound independent scalar inputs](lessons/scalar-entry-extension.md) — BTF-global entry registers did not inherit the native caller’s high-bit promises.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
@@ -77,6 +76,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Per-CPU object lifetime does not imply current-CPU identity](lessons/percpu-pointer-cpu-identity.md) — A valid per-CPU pointer can keep naming the old CPU after its holder migrates.
 - [Field permission did not establish stored-value safety](lessons/px2-field-authority-value-type.md) — An experimental destination-field table admitted an invalid integer value into a pointer field.
 - [Small loops can exhaust stock verifier proof work](lessons/px2-loop-proof-work.md) — Ten-to-fifteen-instruction fixtures reached the processed-instruction limit despite tiny static code.
+- [Kernel privilege did not identify the active GS base](lessons/swapgs-active-base-state.md) — SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner.
 
 ## Components and switching
 
@@ -125,6 +125,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Verbose verifier logs can fail a valid timing load](lessons/px2-verifier-log-capacity.md) — The output buffer filled during verbose verification, independently of the instruction/state budgets.
 - [Worker overlap and weak controls matter in an ordering experiment](lessons/litmus-negative-controls-and-start.md) — A clean relaxed control reflected insufficient overlap rather than proof of a barrier.
 - [Optional program-BTF fallback changed the verification experiment](lessons/px2-optional-program-btf.md) — Loading after BTF failure tested caller-context checks instead of the intended global contracts.
+- [Syscall-driven re-entry did not establish kernel continuation cost](lessons/bounded-step-context-and-cost.md) — A resumable recurrence matched native values but did not preserve arbitrary kernel contexts.
 
 ## Infrastructure
 
