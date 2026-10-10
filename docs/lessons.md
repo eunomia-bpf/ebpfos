@@ -289,6 +289,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [An HTTP response did not prove configuration reload](lessons/service-response-without-reload-evidence.md) — A service can return expected bytes without loading a new configuration, particularly when the test changes response files directly or an old worker keeps serving them.
 - [A virtual PID did not identify a fresh checkpoint restart](lessons/virtual-pid-versus-restart-instance.md) — Checkpoint software can preserve the application-visible process ID across restart.
 - [A directory error was mistaken for an absent entry](lessons/directory-open-error-versus-hidden-entry.md) — A failed directory read cannot establish that a policy hid a particular entry.
 - [Terminal summaries reported planned counts after early failure](lessons/planned-counts-reported-as-completed-work.md) — A constant planned event count can appear in a failed terminal summary even when the runner stopped before those events.
@@ -431,6 +432,8 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [Recursive evidence counts escaped direct-boot validation](lessons/recursive-evidence-count-versus-direct-validation.md) — A validator can count recursively discovered files while checking only direct boot directories.
+- [Published analysis bundles omitted their replay inputs](lessons/published-summary-without-replay-inputs.md) — A tracked summary and analyzer are insufficient for reproducible analysis when raw inputs are absent or the manifest points only to one host’s absolute paths.
 - [An analyzer failure rewrote completed collection as failed](lessons/analysis-failure-versus-collected-run.md) — Expensive guest collection and repeatable analysis have separate failure boundaries.
 - [The service runner depended on a disabled proc interface](lessons/proc-children-runtime-dependency.md) — A workload runner can time out before its advertised readiness probe when an earlier process-observation step requires a kernel configuration option that the guest lacks.
 - [The first IR definition was not consistently the measured function](lessons/ir-function-order-reporting.md) — Linkage changed definition order, so the report needed the named recurrence rather than the first body.

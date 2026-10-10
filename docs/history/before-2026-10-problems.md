@@ -141,6 +141,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [An analyzer failure rewrote completed collection as failed](../lessons/analysis-failure-versus-collected-run.md) — Historical lifecycle repaired; failed analysis still supplies no performance verdict.
 - **07-28:** [Invalid target errors depended on pathname walk mode](../lessons/zero-target-error-walk-mode.md) — Historical resolver and cold/warm oracle repaired; no stock-compiler completion claim.
 - **07-28:** [A virtual PID did not identify a fresh checkpoint restart](../lessons/virtual-pid-versus-restart-instance.md) — Plan oracle corrected; general restored continuation remains open.
+- **07-28:** [Published analysis bundles omitted their replay inputs](../lessons/published-summary-without-replay-inputs.md) — Historical publication repaired; host replay supplies no new guest execution.
+- **07-28:** [Recursive evidence counts escaped direct-boot validation](../lessons/recursive-evidence-count-versus-direct-validation.md) — Historical boot-boundary validator repaired and bounded Agent preflight passed.
+- **07-28:** [An HTTP response did not prove configuration reload](../lessons/service-response-without-reload-evidence.md) — Plan corrected; full service-rotation execution remains open.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
