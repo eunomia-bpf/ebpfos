@@ -47,6 +47,8 @@ Commit `9d4e5e8a739449578d9b2b327e8dd9753792cd11` and the [original-body control
 
 On October 5 [the M2 console record](../history/m2-busybox-unified-rounds.md) repaired two concatenated gzip frames whose separator was missing, recovering the separate payloads and CRCs. All 784 verdicts matched the prior report (six loads admitted); raw `results/m2-unified-console-20261005/report/` and `results/m2-unified-typed-load-20261005/guest-wire.log`. The [U field record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/FIELD-DECLARATIONS.md) also caught case 14092’s RCU printk tearing its pass/return lines: parsing first reported 223 instead of 224. The intact LOAD_RESULT 0 and a focused guest retry confirmed the missing admission, with identical admitted IDs afterward; raw `results/u-program-fields-20261005/`. The [V form-origin record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/ABI-TYPE-PROPAGATION.md) retained six corrupt compressed transport blocks and replayed only their exact objects with printk kept separately, then obtained complete decoding. Raw `results/v-form-origin-20261005.tar.gz`. CRC-validated payload recovery can repair an unambiguous transport view without inventing verdicts; ambiguous or incomplete cases need matched replay. Neither a repaired count nor a decoder test is additional source execution or performance evidence. Keep original wire bytes beside the recovered view, check case identity and actual load results, and distinguish compression framing from compiler/stock-checker failures.
 
+On October 1 [the whole E3 record](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) and [status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md) retain `results/e3-provider-20261001T085302Z/`: the frozen adapter loaded and the raw console recorded its successful program FD, but kernel printk split E3_PROVIDER_LOAD_PASS and the shell exited one. This was the third reported blocker, after two actual load rejections. The record explicitly leaves package admission/publication, live-object use, migration and rollback unexecuted; recovering a load observation does not supply those results.
+
 ## Root cause
 
 The transport lost or interleaved evidence after or during a real load. Inference: failure to observe a complete record was confused with a semantic verdict.
@@ -55,6 +57,8 @@ The transport lost or interleaved evidence after or during a real load. Inferenc
 
 Parsing any fragment maximizes apparent coverage but risks false outcomes. Discarding all partial batches loses complete measurements. Preserving complete records and retrying only missing loads on the same frozen inputs costs recovery effort and limits duplicate work. It keeps stock behavior unchanged and fits honest P9 measurement; successful transport says nothing about source execution or speed.
 
+For E3, preserving the FD observation alongside the damaged marker separates admission from transport at small reporting cost. Ignoring the shell error loses an observed harness defect; interpreting it as a checker rejection invents one. Framed output or a matched replay can resolve ambiguous records without changing Linux behavior or stock checks. No runtime speed or replacement result follows. [E3 status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
+
 ## Decision and rule location
 
 [AGENTS.md Execution evidence](../../AGENTS.md) requires raw KVM output; [WK recovery protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) separates transport failures from verdicts.
@@ -62,6 +66,8 @@ Parsing any fragment maximizes apparent coverage but risks false outcomes. Disca
 ## Notice it early
 
 Look for complete named checks and end records. Keep timeout, loader kill, boot stall and verifier rejection as different outcomes.
+
+Compare the program-load syscall outcome, raw console and shell marker before classifying a failed run. E3 retained all three, making the transport disagreement visible. [E3 status](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/STATUS.md).
 
 ## Related lessons
 

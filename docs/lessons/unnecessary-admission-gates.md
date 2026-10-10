@@ -12,6 +12,8 @@ The [July 25 cleanup record](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53
 
 The [July 16 experiment checklist](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/全面实验清单-Motivation-Eval-概念PoC-2026-07-16.md) proposes stopping later interpretation when the PASS/native threshold fails; the accompanying [concern review](https://github.com/eunomia-bpf/ebpfos/blob/3022791a/docs/review/技术担忧清单-2026-07-16.md) nevertheless explicitly retains the direction of the scoped FUSE comparison while leaving the clean PASS residual unknown. These are review proposals, not evidence that this new stop rule actually discarded a run. Inference: a performance target tests a hypothesis; failing it can be a valid negative result rather than an invalid experiment. Missing prerequisites or mismatched subjects can invalidate a comparison for a concrete reason. Keeping those reasons separate avoids replacing scientific outcomes with unrelated publication thresholds or another mandatory gate.
 
+The October 1 [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) preserves `results/e3-kernel-20261001/build.log`, stopped at “admission provenance does not cover the exact public file set”. The lane left the profile directory and its credential files untouched. A direct substrate image ran the native 30,000-record baseline in `results/e3-20261001T075311Z/`; the repaired wrapper later built the routed image in `results/e3-repair-20261001/routed-build.log`. These baselines establish fixture operation, not replacement. The initial error alone does not prove a check is unnecessary; [648f44a1's audit/removal](https://github.com/eunomia-bpf/ebpfos/commit/648f44a1) supplies that decision.
+
 ## Root cause
 
 Inference: procedural completeness and self-declared identity became substitutes for the actual safety invariant. Repetition across two architectures shows this was a process trap as well as implementation overhead.
@@ -19,6 +21,8 @@ Inference: procedural completeness and self-declared identity became substitutes
 ## Options and trade-offs
 
 Extra signatures and provenance gates can protect a defined adversarial property, but here the audit found no such property for removed fields. Deleting redundant checks reduces build/load effort. Retaining typed bounds, lifetime, coherent epochs and checks catching actual wrong layouts or IDs preserves real safety. This fits AGENTS.md and P3/P5; fewer gates alone proves no runtime speedup.
+
+Repairing unrelated signed metadata would add effort while retaining the audited non-safety gate; deleting that gate lets real compiler and guest failures remain visible. Using the available direct image was a bounded diagnostic with a different identified image, rather than a passing wrapper build. Neither path authorizes credential edits or weakens stock verification, and neither baseline demonstrates a speed gain. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md), [removal](https://github.com/eunomia-bpf/ebpfos/commit/648f44a1).
 
 ## Decision and rule location
 

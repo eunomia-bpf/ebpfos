@@ -22,6 +22,8 @@ On October 4 the [whole V status](https://github.com/eunomia-bpf/ebpfos/blob/85e
 
 The [August 8 ConfigMap formal review](https://github.com/eunomia-bpf/ebpfos/blob/94f21a66/docs/tmp/2026-08-08-kubernetes-configmap-quantitative-formal01-result-review.md) explicitly records a changed setup implementation after the third preflight: registration moved from one child helper per target to one helper issuing repeated control writes. Independent modified-kernel functional checks, AB/BA controls and host checks covered the new path; all twenty formal boots then exercised it. The review retained the frozen source baseline, workload, primary interval and oracle. This is an acknowledged forward implementation change, not evidence that the old failed preflight ran the new harness or that preflight/formal timing differences isolate one kernel improvement. Retain the tested path and comparison scope rather than treating a shared experiment name as identical code.
 
+On October 1 [E3's whole README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md) states that lane R's uncommitted effect-service changes were present during `results/e3-repair-20261001/routed-build.log`. Its routed Linux run `results/e3-20261001T083759Z/` transferred 30,000 records, CRC32 f8225997, with stable PID/FD/OFD/inode and 30,000 native entries per pipe end. The report identifies the measured image hash as more precise than the parent gitlink. The [tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md) similarly retains dirty guest version 7.1.8-00118-g7cdde962e973-dirty and image identity for its load. Neither result can be attributed to committed source alone.
+
 ## Root cause
 
 Inference: shared names and totals concealed changed experiment inputs. More observed calls can come from a different measurement window, not improved code.
@@ -29,6 +31,8 @@ Inference: shared names and totals concealed changed experiment inputs. More obs
 ## Options and trade-offs
 
 Comparing newest totals is cheap but misleading. Frozen before/after input and one changed pass gives causal attribution at extra experiment cost. When multiple changes are unavoidable, report combined movement and new baseline honestly. Compact actual identities catch observed collisions without inventing runtime provenance gates. Design P4/P9 demands matching native source and meaningful image deltas; performance also needs comparable timing conditions.
+
+Recording the bytes actually built and the dirty-source limitation preserves this diagnostic without copying the shared image. A clean, coordinated producer is needed for a controlled source delta; substituting today's gitlink cannot recover the old inputs. This is experiment attribution, not a new product identity binding. No performance or complete compiled-object result follows from the native baseline. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
 
 ## Decision and rule location
 
