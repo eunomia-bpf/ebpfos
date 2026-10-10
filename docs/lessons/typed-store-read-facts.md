@@ -18,3 +18,8 @@ confirmed this pin has no `bpf_reg_state::off` (use `var_off`) and the shared LL
 plugin requires PIC libbpf objects. The final no-JIT probe's unmatched tar glob
 interleaved stderr into base64; filtering base64-only lines recovered the archived
 verifier output without rerunning the unsafe case. All failed attempts remain raw.
+
+Archive retirement also caught a member-root mismatch: the validation used
+`results/<run>/...` although tar members began at `<run>/...`. The failed lookup
+kept raw intact; relative lookup then verified every byte before deletion.
+[Retirement extract](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv).

@@ -60,3 +60,10 @@ establish general lifetime safety: it rejects live cross-object publication as
 well. The additional wrong-null admission defeats this candidate's effective
 nullability check. Implementation stopped immediately; restoring checkout and
 publishing evidence are the only subsequent steps. [Reproduction](../../tests/typed-pointer-stores/README.md).
+
+Raw retirement: [five-row extract](typed-pointer-stores-retirement-20261010.csv).
+After `2fd4a2c87` pushed the analysis and three key-data extracts, the raw archive
+was checked byte-for-byte, then the raw directory and both rejected own builds
+were removed. The initial archive lookup wrongly included `results/` outside
+its explicit member root; `KeyError` prevented deletion, and the corrected
+relative lookup passed. No canonical file or another lane’s build was removed.

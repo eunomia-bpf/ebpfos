@@ -1,0 +1,6 @@
+action,path,bytes,files,evidence
+raw_archive,results/u-typed-pointer-stores-20261010.tar.gz,2155494,89,byte equality verified; analysis and verdict/output CSVs already pushed in 2fd4a2c87
+build_removed,.build/u-typed-pointer-store-control,75567106,,rejected own build; no canonical files copied/deleted
+build_removed,.build/u-endstate-kernel,693184240,,rejected own build; no canonical files copied/deleted
+raw_removed,results/u-typed-pointer-stores-20261010,,,only after pushed analysis/CSVs and byte-equal archive validation
+validation_retry,results/u-typed-pointer-stores-20261010.tar.gz,,,first lookup included results/ outside explicit tar root; KeyError retained raw; corrected relative lookup passed
