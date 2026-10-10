@@ -1,0 +1,9 @@
+case,shape,style,global_linkage,rc,errno,comparisons,emitted_slots,translated_slots,callee_slots,jit_bytes,observed_calls,optimized_ir_calls,named_global_safe,optimized_callee_arguments,callee_phi_integer_types,verdict,processed_insns,processed_limit,max_states_per_insn,total_states,peak_states,mark_read,matched_comparisons,odd_count_cases,even_nonzero_count_cases,zero_count_cases,loaded_callee_matches_emitted,recurrence_multipliers,recurrence_addends
+static_u32_ascending,ascending,u32,0,0,22,4096,81,81,19,408,1,1,False,2,i64;i32;i64,loaded,430,1000000,4,23,22,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_u32_ascending,ascending,u32,1,0,22,4096,81,81,19,408,1,1,True,2,i64;i32;i64,loaded,245,1000000,2,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_u8_ascending,ascending,u8,0,0,22,4096,81,81,19,414,1,1,False,2,i64;i64;i64,loaded,430,1000000,4,23,22,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_u8_ascending,ascending,u8,1,0,22,4096,81,81,19,414,1,1,True,2,i64;i64;i64,loaded,245,1000000,2,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_u32_descending,descending,u32,0,0,22,4096,81,81,19,408,1,1,False,2,i64;i32;i64,loaded,382,1000000,4,17,17,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_u32_descending,descending,u32,1,0,22,4096,81,81,19,408,1,1,True,2,i64;i32;i64,loaded,245,1000000,2,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_u8_descending,descending,u8,0,0,22,4096,81,81,19,414,1,1,False,2,i64;i64;i64,loaded,382,1000000,4,17,17,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_u8_descending,descending,u8,1,0,22,4096,81,81,19,414,1,1,True,2,i64;i64;i64,loaded,245,1000000,2,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
