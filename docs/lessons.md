@@ -158,6 +158,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Selected children worked while their directory root failed](lessons/selected-directory-final-operation-gap.md) — Implementing intermediate path selection leaves final-component operations as a separate VFS obligation.
 - [Automatic futex restart re-read an unmapped or reused word](lessons/px1-futex-restart-mapping-state.md) — A retained queued key did not preserve restart behavior after its original mapping changed.
 - [Unmapping a private futex word did not remove its queued waiter](lessons/px1-futex-unmap-registration.md) — An old address-keyed registration survived unmap and consumed a replacement object's first wake.
 - [Stack barrier storage survived actual hard-interrupt re-entry](lessons/stack-barrier-nested-entry.md) — Per-call storage preserved tested nested state while an aliased shared-word control exposed corruption.
@@ -251,6 +252,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
+- [Aggregate operation latency included sample output](lessons/sample-output-inside-operation-timer.md) — A timer around an instrumented loop includes formatting and writing observations.
 - [A benchmark oracle contained an unnamed test placeholder](lessons/placeholder-test-name-oracle.md) — An expected-test list containing a placeholder cannot reliably name the behavior it intends to check.
 - [The evaluator passed a subset while the full test command failed](lessons/expected-test-subset-versus-whole-run.md) — Passing the declared fail-to-pass and pass-to-pass sets can coexist with failures elsewhere in the same test command.
 - [Reported task accuracy omitted an unfinished attempt](lessons/requested-versus-reported-task-denominator.md) — A harness summary can cover fewer tasks than the command requested.

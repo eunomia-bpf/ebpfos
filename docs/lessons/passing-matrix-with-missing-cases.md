@@ -1,0 +1,23 @@
+# A passing matrix could omit planned cases
+
+A runner can report that all emitted cases passed while never emitting important cases from the intended workload. Checking only failures makes an incomplete matrix look complete.
+
+## What happened
+
+The July 13 [matrix repair](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-13-agent-workspace-matrix-completion-gates.md) found the experiment target could pass without planned lower-filesystem controls, final manifests, metrics or invalid-target cases. July 14 [follow-up](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-14-agent-workspace-matrix-rq2-hard-gates.md) added missing source-like `.git`/`src` and parent-directory coherence rows after inspecting the first new raw run. The corrected `results/experiments/agent-workspace-matrix/20260714T225035Z-deaf17c0/` supplied those cases, but source-workload review remained pending. These checks protected observed missing semantic cases, not arbitrary identities or document hashes.
+
+## Root cause
+
+The success predicate covered observed failures without covering required semantic observations. The reports directly identify the missing-case gap; inference: the target’s matrix name encouraged a broader completion reading than its emitted cases supported.
+
+## Options and trade-offs
+
+Checking the actual required operations and terminal outcomes is inexpensive and catches this observed omission. A global list of unrelated signatures or provenance identities adds effort without establishing semantics. Narrowing the claim to the cases actually emitted is honest, but leaves the full experiment unfinished. Today complete source closures and Linux oracles remain separate from stock BPF admission; an empty or partial successful matrix establishes no omitted behavior or its performance.
+
+## Decision and rule location
+
+Historical semantic-case coverage was repaired, with independent source-oracle limits retained. [AGENTS.md Execution evidence](../../AGENTS.md) owns checks for real observed bugs; [design Measurement and What is proven](../design.md) own completion scope.
+
+## Notice it early
+
+Compare the intended operations with emitted results, not just the number of failures. A missing required semantic outcome needs an incomplete verdict even when every available row passes.

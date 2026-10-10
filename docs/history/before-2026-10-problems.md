@@ -65,6 +65,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [A benchmark oracle contained an unnamed test placeholder](../lessons/placeholder-test-name-oracle.md) — Unnamed expected marker and actual Maven failure remain unresolved historically.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
+- **07-13:** [A passing matrix could omit planned cases](../lessons/passing-matrix-with-missing-cases.md) — Observed semantic omissions repaired; full source-oracle scope remained separate.
+- **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.
+- **07-14:** [Aggregate operation latency included sample output](../lessons/sample-output-inside-operation-timer.md) — Both historical runners repaired aggregate latency; broad performance remained unproven.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
