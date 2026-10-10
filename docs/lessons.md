@@ -201,6 +201,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Dirty status did not preserve an experimental implementation](lessons/unrecorded-experiment-patch.md) — A commit plus a list of modified filenames does not reconstruct the code used in an experiment.
+- [A PASS fast path made real redirects slower](lessons/rcu-pass-fastpath-redirect-regression.md) — Optimizing the no-change policy path can add duplicate work to the path that actually redirects.
+- [A quantile of batch averages was called syscall tail latency](lessons/batch-quantiles-versus-call-latency.md) — Timing a batch and dividing by its operation count produces an average for that batch.
 - [An oracle required initial values after the protocol had advanced](lessons/protocol-oracle-phase-state.md) — A valid staged or retained protocol state can be mistaken for corruption when a test assumes every auxiliary field is still zero or every local operation starts the global sequence.
 - [A scalar lookup in tuple keys produced a false negative](lessons/diagnostic-set-key-shape.md) — A diagnostic can deny that a transformation affected an instruction merely because it compares the wrong key shape.
 - [A runtime checksum was not an independent mutation witness](lessons/self-reported-forensic-witness.md) — The mechanism under test cannot establish that its fault provider mutated private state merely by printing its own checksum.
