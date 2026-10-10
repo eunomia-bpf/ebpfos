@@ -4,7 +4,9 @@ An NMI can enter with IRQs disabled while an interrupted SWAPGS sequence has
 GS pointing at another owner. Saved privilege and pointer bounds do not
 identify which per-CPU state a GS-relative access will reach.
 
-## Measured control
+## What happened
+
+On 2026-10-10 [3ba58b59](https://github.com/eunomia-bpf/ebpfos/commit/3ba58b59) published this boundary control.
 
 The [NMI/GS prototype](../../experiments/proto/nmi-swapgs-entry/README.md) runs
 one native x86 KVM guest with two mapped self-pointer slots, A/kernel and
@@ -27,7 +29,7 @@ log: its raw-image carrier supplies a single writable/executable mapping,
 so ELF permissions do not define this guest's access protections. This is
 entry-state evidence, not memory-protection or stock admission evidence.
 
-## What went wrong in the negative control
+## Root cause
 
 Saved CS answers the privilege at the interrupted instruction. SWAPGS changes
 GS ownership without changing that privilege. An NMI at the middle of the
@@ -43,7 +45,17 @@ state so the interrupted sequence resumes with the base it expects.
 [Design P4/P7/P8](../design.md) owns faithful machine/context semantics;
 [AGENTS.md](../../AGENTS.md) owns execution evidence and safety rules.
 
-## Limits and next question
+## Options and trade-offs
+
+Saved privilege is cheap to inspect but missed the other GS owner in 64 measured entries. Reading actual base state distinguished the fixture's two known owners and required paired restoration; its instruction cost was not measured. A general Linux entry must also establish page-table and stack state and cannot use this fixture's address comparison as a universal ownership rule. Disabling IRQs does not exclude NMI, and skipping restoration would change the interrupted SWAPGS sequence. Native boundary injection isolates this state mismatch with less compiler work than a full Linux entry; lifting the real entry still needs generic C++ MC rules and compiled execution. These choices fit [Design P1/P4/P7/P8](../design.md), change no stock-verifier semantics, and establish no compiled admission or performance result.
+
+## Decision and rule location
+
+[Design Execution/Bootstrap](../design.md) owns hardware-entry context and KOperation semantics; [AGENTS.md](../../AGENTS.md) owns unchanged stock verification and evidence scope. The observed native control requires active GS state and restoration, not a new product guard or trusted pointer cast.
+
+## Notice it early
+
+Inject a real NMI on both sides of each state change and retain host request plus guest delivery evidence. Give the wrong owner a mapped, distinguishable slot: a fault-only check would miss the 64 successful wrong-owner reads. Record saved CPL, active GS and restored interrupted state independently, as in the cited control.
 
 Requests stop the guest at explicit I/O boundaries before resuming with a
 queued NMI. They do not sample arbitrary instruction windows or interrupt
@@ -58,3 +70,7 @@ Raw: `results/px3-nmi-swapgs-entry-20261010-01/`, analyzed by the prototype
 README and its neighboring [266-record CSV](../../experiments/proto/nmi-swapgs-entry/measurements.csv).
 The host requests and handler executions are both retained; injection
 requests alone would not establish delivery.
+
+## Related lessons
+
+[Earlier GS ownership](swapgs-active-base-state.md), [SYSCALL mixed machine state](syscall-entry-mixed-machine-state.md), [entry register facts](inline-alternative-input-facts.md), [private-stack guard](private-stack-entry-guard.md).

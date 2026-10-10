@@ -5,7 +5,9 @@ separates a page-table store, asynchronous remote dispatch and acknowledgment
 of the actual `INVLPG`. An access that already follows the new PTE can also
 precede the remote operation; freshness does not identify completion.
 
-## Observed result
+## What happened
+
+On 2026-10-10 [b219f2c8](https://github.com/eunomia-bpf/ebpfos/commit/b219f2c8) published the two controls below.
 
 Two four-vCPU KVM runs use the existing Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63 image, GCC 13.3/GNU ld 2.42,
@@ -29,7 +31,7 @@ acknowledgment still pending, before the invalidation instruction executes.
 The compiler/controller must not interpret that cleared lock as completion
 of the callback's memory effect or as the end of its data lifetime.
 
-## Source mechanism and limits
+## Root cause
 
 [Linux SMP dispatch](../../kernel/kernel/smp.c) handles `CSD_TYPE_ASYNC` by
 copying the function and argument, calling `csd_unlock`, then invoking the
@@ -46,7 +48,11 @@ that IPI request submission itself invalidates native translations would exceed
 this evidence. The first and second carriers differ in two ways, so their
 comparison does not isolate the effect of removing clock calls either.
 
-## What this changes
+## Options and trade-offs
+
+Treating a cleared dispatch lock as completion avoids extra coordination and is contradicted by all 768 callback-entry observations. An acknowledgment published after the actual source operation can order completion, but requires memory-order, lifetime and progress reasoning; the fixture uses `INVLPG` followed by `MFENCE` before publication. Synchronous dispatch can supply a join with more waiting; using it for an intentionally asynchronous source operation would change scheduling. Keeping old pages allocated avoids a reclamation hazard here and leaves real reclamation untested. Hardware/KVM tracing could explain early freshness at added measurement effort; it was not run. Faithful local/remote effects fit [Design P4/P8](../design.md), leave the stock verifier unchanged, and have no measured compiled performance or admission result.
+
+## Decision and rule location
 
 [Design P4/P8](../design.md) requires faithful page-table and machine-operation
 ordering. Publishing a new PTE, completing local invalidation and obtaining
@@ -63,8 +69,13 @@ stores still buffered at invalidation, or an implementation of a compiled
 shootdown. No instruction cost is measured. A useful next control is the
 minimum ordering needed before completion publication after old-page stores.
 
+## Notice it early
+
+Measure callback entry, actual invalidation and completion publication separately. Hold target IRQs disabled, distinguish old/new physical-page patterns, and sample the queue lock before the instruction. A fresh target access cannot identify the cause or certify the outstanding callback's lifetime. The two cited controls retain old-page effects and an explicit acknowledgment without reusing either page.
+
 Raw: `results/px3-remote-tlb-completion-20261010-01/` and
 `results/px3-remote-tlb-completion-20261010-02/`; both are analyzed by the
 prototype README with its neighboring [16-record CSV](../../experiments/proto/remote-tlb-completion/measurements.csv).
-See also [PTE fences versus invalidation](pte-fence-versus-tlb-invalidation.md)
-and [SMP callbacks in task context](smp-callback-task-context.md).
+## Related lessons
+
+[PTE fences versus invalidation](pte-fence-versus-tlb-invalidation.md), [SMP callbacks in task context](smp-callback-task-context.md), [mapping transitions](nofault-mapping-transitions.md), [fault-store effects](fault-status-store-effects.md).
