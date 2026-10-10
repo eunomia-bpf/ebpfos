@@ -12,6 +12,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup.md) extends the source review through `3c5d7dbb`: scoped compilation, fault effects, counter relations, callback lifetimes and cache/report recovery, with its adjacent CSV and retained compressed checks.
 
+The [loop and retirement review](history/2026-10-10-lessons-loop-and-retirement-followup.md) extends the source review through `a95e05cb`: physical result metadata, inline register facts, loop representation, copy effects, timer producers and evidence retention, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
