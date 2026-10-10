@@ -1,35 +1,19 @@
-# p-local-exchanges-20261008.tar.gz
+# Local exchanges: historical compiler and stock-load evidence
 
-Reviewed 2026-10-10 from `results/p-local-exchanges-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Raw: `results/p-local-exchanges-20261008.tar.gz`. [Original key extract](p-local-exchanges-20261008.tar.gz.key.csv) retains source inventories, table distributions, commands and diagnostics. Saved schemas, complete small summaries/source and compressed stock records: [p-local-exchanges-20261008.tar.gz.schema.001.csv](p-local-exchanges-20261008.tar.gz.schema.001.csv). The recovery preserves the previous analysis's technical content; no new execution.
 
-## Scope
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| Bind unlocked XADD/CMPXCHG32/64 at actual addresses with existing span proofs | None in this saved WK family check | Family oracle lives in separate `results/p-local-exchanges-kvm-20261008.tar.gz`; not recovered or rerun here |
 
-Retained p local exchanges 20261008 experiment output.
-Original experiment context: [2026-10-08-assembly-batch-before-short-report.md](../../../docs/history/2026-10-08-assembly-batch-before-short-report.md), [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md).
+## Current result and open problems
 
-No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
+The saved canonical-source comparison resolves assembly sites but does not measure whole-image admission. Its separate LFENCE-image comparison has different counts and remains a distinct cohort. The selected stock check rejects `perf_swevent_set_period`, `pt_update_head` and `task_clock_event_update` on nullable-pointer access/arithmetic. `rb_move_tail` stops at the global pointer-return ABI before its own-body check; it is unchecked, not a named-body rejection. Real dependency loads were deferred. Complete saved summaries and actual compressed stock records remain in the linked CSVs.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+The initial family codegen fails; its empty final controller log is not evidence of successful execution. The [historical P account](../2026-10-10-p-inline-asm-rounds.md) cites the separate family oracle. This archive's LLVM 18.1.3/head `1b232238` and `.build/u-endstate-kernel` image/BTF/plugin identities remain in CSV; they are not today's WK guest. Host controls, replay compilation and fewer native-assembly sites do not establish boot, BusyBox or source equivalence.
 
-## Observations
+## Table meaning and retention
 
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `p-local-exchanges-20261008/admission-summary.json` | `admitted` | 0 |
-| `p-local-exchanges-20261008/admit-wk.log` | `diagnostic` | KVM batch complete; admitted 0 |
-| `p-local-exchanges-20261008/cli-report.json` | `failure_clusters.call requires a linked scalar C register ABI` | 1 |
-| `p-local-exchanges-20261008/cli-report.json` | `failure_clusters.exception recovery required at offset 13: type/data 3, fixup section .text offset 192` | 4 |
-| `p-local-exchanges-20261008/cli-report.json` | `failure_clusters.exception recovery required at offset 15: type/data 3, fixup section .text offset 30` | 1 |
-| `p-local-exchanges-20261008/cli-report.json` | `failure_clusters.exception recovery required at offset 15: type/data 3, fixup section .text offset 89` | 1 |
+The saved tables exactly match historical `e3a8a9736` ownership directives and `1f8543dc9` fixture data. Owned pointer/count declarations differ from `zero owner field`; decimal expected IDs belong to that fixture image. The two catalog tables have explicit distinct headers, confirmed by the saved C++ writer and image-ID consumer. Recipe proof labels establish no new proof or authority. The removed migration route is not restored.
 
-
-[Key extract](p-local-exchanges-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 1,217 regular members; 95 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
-
-## Retention
-
-Raw retained: 5 extraction limitations. Key extract exceeded 900,000 bytes; raw retained. p-local-exchanges-20261008/compiler-source/componentizer/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. p-local-exchanges-20261008/compiler-source/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All four table-schema notes are resolved. The old extractor's 900 KB threshold is not the repository's 1 MB limit: the unchanged original key CSV and every supplemental CSV satisfy that limit. Selected observations/distributions remain rather than complete large artifact lists or repeated-log ordering. No current tool consumer was found. Raw remains until this analysis and every companion extract are pushed and indexed; retirement still checks age. No compiler, verifier, whole-image batch or KVM ran here, and no canonical IR/BTF/image was copied.
