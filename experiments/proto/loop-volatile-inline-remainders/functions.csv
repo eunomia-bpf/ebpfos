@@ -1,0 +1,13 @@
+style,name,translated_offset,translated_slots,jit_bytes
+inline,inline_entry,0,74,396
+inline,inline_recurrence,74,123,772
+chunks,chunks_entry,0,74,396
+chunks,chunks_recurrence,74,31,146
+chunks,chunks_group16,105,52,355
+chunks,chunks_group8,157,28,195
+chunks,chunks_group4,185,16,115
+chunks,chunks_group2,201,10,75
+chunks,chunks_step,211,7,55
+hybrid,hybrid_entry,0,74,396
+hybrid,hybrid_recurrence,74,76,458
+hybrid,hybrid_group16,150,52,355
