@@ -7,10 +7,10 @@ at the end of this page. If it admits any wrong-value, incompatible-pointee,
 unauthorized or expired-reference store, (b) fails and the question returns
 to the operator.
 
-**Recommendation: consider (b), including lifetime and writer-authority checks,
-as an explicit design change. No implementation is authorized yet.** It changes
-P3's unchanged-verifier requirement; (c) and (d) also conflict with the current
-layout/storage or safety requirements. None is a proven whole-kernel solution.
+This approval changes P3's former unchanged-verifier requirement only for the
+generic typed-store check. Budgets stay unchanged. Options (c) and (d) still
+conflict with the current layout/storage or safety requirements; none is a
+proven whole-kernel solution.
 
 ## Requirement and measured boundary
 
@@ -86,7 +86,7 @@ states. This establishes those global read contracts, not arbitrary pointer
 trust. Raw: `results/u-typed-memory-20261010.tar.gz`; CSV above. Do not reuse
 PX2's optional-BTF fallback as the baseline.
 
-**Decisive control, specified for after the decision; not executed:** one
+**Approved decisive control; not executed yet:** one
 four-vCPU KVM matrix on the canonical configuration with the proposed generic
 rule, unchanged limits. Keep source readers/writers as independently checked
 `BTF_FUNC_GLOBAL` functions, named parameters and matching image BTF; require
