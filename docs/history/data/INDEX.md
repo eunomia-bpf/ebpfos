@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T12:15:54.910541+00:00. 2841 entries.
+Inventory updated 2026-10-10T12:15:59.360452+00:00. 2841 entries.
 
 Recorded retained storage: 29,123,276,800 allocated bytes (27.123 GiB). Raw storage freed and recorded in this inventory: 54,174,240,768 allocated bytes (50.454 GiB).
 
@@ -2815,7 +2815,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-type-next-20261010.tar.gz | 20,402,176 | 2026-10-10 | V: v-type-next-20261010 | [v-type-next-20261010.tar.gz.md](../../../docs/history/data/v-type-next-20261010.tar.gz.md) | [v-type-next-20261010.tar.gz.001.csv](../../../docs/history/data/v-type-next-20261010.tar.gz.001.csv) | retained archive |
 | v-unused-prototype-20261010.tar.gz | 15,122,432 | 2026-10-10 | V: v-unused-prototype-20261010 | [v-unused-prototype-20261010.tar.gz.md](../../../docs/history/data/v-unused-prototype-20261010.tar.gz.md) | [v-unused-prototype-20261010.tar.gz.001.csv](../../../docs/history/data/v-unused-prototype-20261010.tar.gz.001.csv) | retained archive |
 | v-varargs-fixed-20261010 | 29,143,040 | 2026-10-10 | V: v-varargs-fixed-20261010 | [v-varargs-fixed-20261010.md](../../../docs/history/data/v-varargs-fixed-20261010.md) | [v-varargs-fixed-20261010.001.csv](../../../docs/history/data/v-varargs-fixed-20261010.001.csv) | missing since prior inventory (removed outside DA) |
-| v-varargs-fixed-20261010.tar.gz | 40,894,464 | 2026-10-10 | V: v-varargs-fixed-20261010 |  |  | retained archive |
+| v-varargs-fixed-20261010.tar.gz | 40,894,464 | 2026-10-10 | V: v-varargs-fixed-20261010 | [v-varargs-fixed-20261010.tar.gz.md](../../../docs/history/data/v-varargs-fixed-20261010.tar.gz.md) | [v-varargs-fixed-20261010.tar.gz.001.csv](../../../docs/history/data/v-varargs-fixed-20261010.tar.gz.001.csv) | retained archive |
 | v-varargs-results-20261010.tar.gz | 13,455,360 | 2026-10-10 | V: v-varargs-results-20261010 | [v-varargs-results-20261010.tar.gz.md](../../../docs/history/data/v-varargs-results-20261010.tar.gz.md) | [v-varargs-results-20261010.tar.gz.001.csv](../../../docs/history/data/v-varargs-results-20261010.tar.gz.001.csv) | retained archive |
 | v-wk-regressions-20261010.tar.gz | 43,413,504 | 2026-10-10 | V: v-wk-regressions-20261010 | [v-wk-regressions-20261010.tar.gz.md](../../../docs/history/data/v-wk-regressions-20261010.tar.gz.md) | [v-wk-regressions-20261010.tar.gz.001.csv](../../../docs/history/data/v-wk-regressions-20261010.tar.gz.001.csv) | retained archive |
 | wk-cache-backing-control-20261010 | 8,192 | 2026-10-10 | WK: wk-cache-backing-control-20261010 | [wk-cache-backing-control-20261010.md](../../../docs/history/data/wk-cache-backing-control-20261010.md) | [wk-cache-backing-control-20261010.001.csv](../../../docs/history/data/wk-cache-backing-control-20261010.001.csv) | retained WK (excluded from cleanup) (further review retained) |
