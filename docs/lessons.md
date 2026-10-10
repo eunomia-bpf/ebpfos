@@ -1331,7 +1331,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A macro edit retained its obsolete body](lessons/macro-edit-retained-obsolete-body.md) — GCC rejected a leftover macro fragment before KVM, so the failed build supplies no instruction comparison.
 - [BTF diagnostics entered the numeric operation-ID table](lessons/stderr-contaminated-data-table.md) — Keep raw diagnostics separate from machine-readable compiler input.
 - [Archiving runners can break repository lookup](lessons/archive-relocation.md) — Relocation changed the meaning of fixed-depth repository lookup.
-- [Reusing an info result requested unowned output buffers](lessons/jit-info-buffer-query.md) — Size-query counts and lengths remained active without matching caller-owned arrays.
+- [Reusing an info result requested unowned output buffers](lessons/jit-info-buffer-query.md) — Kernel outputs describe counts that become copy capacities when replayed; every query must request only caller-owned buffers.
 - [A byte counter counted one machine operation twice](lessons/overlapping-jit-sequence-counts.md) — Consume complete overlapping JIT sequences so a prefixed instruction or recipe is not counted twice.
 - [An operand-free mnemonic made a multiline parser skip the next instruction](lessons/px2-disassembly-operandless-lines.md) — A line-local recount repaired push totals from retained JIT bytes while preserving the original executed report and failure.
 - [Private ioctl numbers must not collide with VFS commands](lessons/prototype-module-toolchain.md) — The literal ioctl command collided with a common VFS ioctl handled before the private module.
