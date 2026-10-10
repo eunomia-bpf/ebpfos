@@ -1,0 +1,1203 @@
+member,line_in_preview,record,key,value
+p-file-admission-20261010/selected.json,0,json,.length,10
+p-file-admission-20261010/selected.json,0,json,[0],__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2
+p-file-admission-20261010/selected.json,0,json,[1],__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001
+p-file-admission-20261010/selected.json,0,json,[2],__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001
+p-file-admission-20261010/selected.json,0,json,[3],__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001
+p-file-admission-20261010/selected.json,0,json,[4],copy_to_nontemporal
+p-file-admission-20261010/selected.json,0,json,[5],csum_partial_copy_generic
+p-file-admission-20261010/selected.json,0,json,[6],rdmsr_safe_regs
+p-file-admission-20261010/selected.json,0,json,[7],rep_movs_alternative
+p-file-admission-20261010/selected.json,0,json,[8],rep_stos_alternative
+p-file-admission-20261010/selected.json,0,json,[9],wrmsr_safe_regs
+p-file-admission-20261010/wk-stages.json,0,json,.length,5
+p-file-admission-20261010/wk-stages.json,0,json,[0].length,3
+p-file-admission-20261010/wk-stages.json,0,json,[0][0],idioms
+p-file-admission-20261010/wk-stages.json,0,json,[0][1].length,3
+p-file-admission-20261010/wk-stages.json,0,json,[0][1][0],sections
+p-file-admission-20261010/wk-stages.json,0,json,[0][1][1],clamp
+p-file-admission-20261010/wk-stages.json,0,json,[0][1][2],fences
+p-file-admission-20261010/wk-stages.json,0,json,[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-file-admission-20261010/wk-stages.json,0,json,[1].length,3
+p-file-admission-20261010/wk-stages.json,0,json,[1][0],assembly
+p-file-admission-20261010/wk-stages.json,0,json,[1][1].length,2
+p-file-admission-20261010/wk-stages.json,0,json,[1][1][0],kop-bindings
+p-file-admission-20261010/wk-stages.json,0,json,[1][1][1],assembly
+p-file-admission-20261010/wk-stages.json,0,json,[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-file-admission-20261010/wk-stages.json,0,json,[2].length,3
+p-file-admission-20261010/wk-stages.json,0,json,[2][0],optimize
+p-file-admission-20261010/wk-stages.json,0,json,[2][1].length,14
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][0],assembly
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][1],memory
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][2],bounds
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][3],cttz
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][4],returns
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][5],induction
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][6],loop-counts
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][7],offsets
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][8],scaled
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][9],rounded
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][10],identities
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][11],roundtrips
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][12],tables
+p-file-admission-20261010/wk-stages.json,0,json,[2][1][13],scalar-switches
+p-file-admission-20261010/wk-stages.json,0,json,[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-file-admission-20261010/wk-stages.json,0,json,[3].length,3
+p-file-admission-20261010/wk-stages.json,0,json,[3][0],types
+p-file-admission-20261010/wk-stages.json,0,json,[3][1].length,6
+p-file-admission-20261010/wk-stages.json,0,json,[3][1][0],types
+p-file-admission-20261010/wk-stages.json,0,json,[3][1][1],abi
+p-file-admission-20261010/wk-stages.json,0,json,[3][1][2],arg-packets
+p-file-admission-20261010/wk-stages.json,0,json,[3][1][3],subprograms
+p-file-admission-20261010/wk-stages.json,0,json,[3][1][4],fences
+p-file-admission-20261010/wk-stages.json,0,json,[3][1][5],wide-integers
+p-file-admission-20261010/wk-stages.json,0,json,[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-file-admission-20261010/wk-stages.json,0,json,[4].length,3
+p-file-admission-20261010/wk-stages.json,0,json,[4][0],assembly-requirements
+p-file-admission-20261010/wk-stages.json,0,json,[4][1].length,1
+p-file-admission-20261010/wk-stages.json,0,json,[4][1][0],assembly
+p-file-admission-20261010/wk-stages.json,0,json,[4][2],"p-x86-require-lowered,verify"
+p-file-admission-20261010/wrmsr-existing-family-summary.json,0,json,native_cases,1024
+p-file-admission-20261010/wrmsr-existing-family-summary.json,0,json,bpf_cases,1024
+p-file-admission-20261010/wrmsr-existing-family-summary.json,0,json,differences,0
+p-file-admission-20261010/wrmsr-existing-family-summary.json,0,json,scope,"safe WRMSR success/fault, original register/error and flags; TSC_AUX restored, invalid MSR faults, one guest CPU"
+p-file-admission-20261010/wrmsr-existing-family-summary.json,0,json,controls,"MC controls for handler data, register overlap and missing image descriptor"
+p-file-admission-20261010/wrmsr-existing-family-summary.json,0,json,image_admission_delta,unmeasured
+p-file-admission-20261010/compile/0/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/0/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/0/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/0/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/0/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/0/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/0/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/0/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/0/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/0/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/0/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/0/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/0/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/0/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/0/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/0/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/0/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/0/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/0/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/0/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/0/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/0/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,pointer_values,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/0/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/0/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/0/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/0/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/0/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/0/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/0/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/0.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-0/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/0/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/0/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/0/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/0/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/0/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/39/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/39/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/39/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/39/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/39/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/39/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/39/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/39/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/39/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/39/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/39/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/39/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/39/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/39/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/39/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/39/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/39/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/39/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/39/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/39/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/39/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/39/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,pointer_values,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/39/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/39/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/program.o""], ""rc"": 1}"
+p-file-admission-20261010/compile/39/codegen.gz,1,json_log_field,rc,1
+p-file-admission-20261010/compile/39/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/39/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/39/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/39/codegen.gz,2,observation,text,"error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"
+p-file-admission-20261010/compile/39/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/39.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-39/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/39/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/39/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/39/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/39/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/39/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/8/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/8/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/8/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/8/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/8/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/8/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/8/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/8/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/8/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/8/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/8/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/8/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/8/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/8/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/8/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/8/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/8/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/8/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/8/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/8/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/8/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/8/types.gz,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,call_parameters,1
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,field_accesses,2
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,pointer_values,6
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/8/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/8/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/8/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/8/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/8/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/8/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/8/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/8.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-8/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/8/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/8/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/8/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/8/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/8/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/7/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/7/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/7/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/7/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/7/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/7/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/7/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/7/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/7/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/7/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/7/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/7/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/7/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/7/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/7/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/7/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/7/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/7/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/7/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/7/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/7/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/7/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,integer_pointer_values,2
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,pointer_values,2
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/7/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/7/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/7/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/7/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/7/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/7/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/7/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/7.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-7/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/7/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/7/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/7/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/7/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/7/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/9/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/9/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/9/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/9/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/9/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/9/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/9/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/9/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/9/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/9/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/9/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/9/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/9/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/9/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/9/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/9/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/9/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/9/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/9/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/9/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/9/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/9/types.gz,5,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":6,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,call_parameters,1
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,field_accesses,2
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,pointer_values,6
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/9/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/9/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/9/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/9/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/9/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/9/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/9/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/9.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-9/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/9/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/9/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/9/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/9/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/9/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/38/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/38/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/38/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/38/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/38/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/38/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/38/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/38/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/38/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/38/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/38/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/38/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/38/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/38/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/38/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/38/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/38/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/38/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/38/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/38/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/38/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/38/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,pointer_values,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/38/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/38/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/program.o""], ""rc"": 1}"
+p-file-admission-20261010/compile/38/codegen.gz,1,json_log_field,rc,1
+p-file-admission-20261010/compile/38/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/38/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/38/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/38/codegen.gz,2,observation,text,"error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported"
+p-file-admission-20261010/compile/38/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/38.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-38/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/38/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/38/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/38/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/38/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/38/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/3/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/3/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/3/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/3/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/3/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/3/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/3/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/3/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/3/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/3/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/3/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/3/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/3/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/3/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/3/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/3/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/3/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/3/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/3/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/3/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/3/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/3/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,pointer_values,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/3/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/3/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/3/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/3/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/3/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/3/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/3/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/3.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-3/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/3/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/3/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/3/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/3/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/3/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/1/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/1/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/1/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/1/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/1/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/1/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/1/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/1/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/1/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/1/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/1/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/1/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/1/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/1/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/1/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/1/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/1/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/1/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/1/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/1/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/1/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/1/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,pointer_values,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/1/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/1/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/1/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/1/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/1/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/1/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/1/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/1.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-1/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/1/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/1/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/1/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/1/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/1/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/2/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/2/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/2/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/2/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/2/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/2/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/2/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/2/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/2/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/2/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/2/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/2/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/2/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/2/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/2/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/2/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/2/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/2/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/2/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/2/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/2/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/2/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,integer_pointer_values,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,pointer_values,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/2/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/2/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/2/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/2/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/2/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/2/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/2/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/2.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-2/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/2/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/2/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/2/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/2/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/2/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/compile/6/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/types.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/assembly-requirements.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/6/assembly-requirements.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/6/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/6/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+p-file-admission-20261010/compile/6/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/idioms.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/assembly.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/6/assembly.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/6/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/kop-bindings.so"","
+p-file-admission-20261010/compile/6/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/6/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+p-file-admission-20261010/compile/6/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/assembly.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/optimize.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/6/optimize.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/assembly.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/memory.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/bounds.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/cttz.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/returns.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/induction.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/loop-counts.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/offsets.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scaled.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/rounded.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/identities.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/roundtrips.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/tables.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/scalar-switches.so"","
+p-file-admission-20261010/compile/6/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+p-file-admission-20261010/compile/6/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/optimize.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/types.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/6/types.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/6/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/types.so"","
+p-file-admission-20261010/compile/6/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/abi.so"","
+p-file-admission-20261010/compile/6/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/arg-packets.so"","
+p-file-admission-20261010/compile/6/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/subprograms.so"","
+p-file-admission-20261010/compile/6/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/6/types.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/wide-integers.so"","
+p-file-admission-20261010/compile/6/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+p-file-admission-20261010/compile/6/types.gz,5,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":2,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":2,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,call_parameters,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,container_relations,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,field_accesses,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,fixed_memory_equalities,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,forward_enums,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,global_storage_roots,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,import_prototypes,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,integer_pointer_values,2
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,koperation_pointer_results,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,loop_pointer_values,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,pointer_exchanges,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,pointer_values,2
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,prototypes,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,read_chain_loads,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,same_object_pointer_differences,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,unused_pointer_operands,0
+p-file-admission-20261010/compile/6/types.gz,5,json_log_field,user_address_copies,0
+p-file-admission-20261010/compile/6/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/program.o""], ""rc"": 0}"
+p-file-admission-20261010/compile/6/codegen.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/6/codegen.gz,1,field,mtriple,"bpf"","
+p-file-admission-20261010/compile/6/codegen.gz,1,field,mcpu,"v3"","
+p-file-admission-20261010/compile/6/codegen.gz,1,field,filetype,"obj"","
+p-file-admission-20261010/compile/6/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/p-file-admission-20261010/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/.build/p-file-admission-20261010/selected/6.bc"", ""-o"", ""/workspaces/repository/.build/p-file-admission-20261010/lower-6/idioms.bc""], ""rc"": 0}"
+p-file-admission-20261010/compile/6/idioms.gz,1,json_log_field,rc,0
+p-file-admission-20261010/compile/6/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/sections.so"","
+p-file-admission-20261010/compile/6/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/clamp.so"","
+p-file-admission-20261010/compile/6/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/.build/p-file-admission-20261010/fences.so"","
+p-file-admission-20261010/compile/6/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+p-file-admission-20261010/msr-default-existing-family-summary.json,0,json,native_cases,1024
+p-file-admission-20261010/msr-default-existing-family-summary.json,0,json,bpf_cases,1024
+p-file-admission-20261010/msr-default-existing-family-summary.json,0,json,differences,0
+p-file-admission-20261010/msr-default-existing-family-summary.json,0,json,scope,"RDMSR/WRMSR default recovery, full AX/DX preserved on fault, original 32-bit error fixup and flags; TSC_AUX restored, stable reads and invalid MSR faults, one guest CPU"
+p-file-admission-20261010/msr-default-existing-family-summary.json,0,json,controls,"MC controls for handler data, register overlap and missing image descriptor"
+p-file-admission-20261010/msr-default-existing-family-summary.json,0,json,image_admission_delta,unmeasured
+p-file-admission-20261010/source-snapshot.json,0,json,parent,62a9dd830589a07aeae0f1dc13ccf1b4210ea06e
+p-file-admission-20261010/source-snapshot.json,0,json,kernel,070ca0e24090c5b801ef2430b8fe1a87b7a513c2
+p-file-admission-20261010/source-snapshot.json,0,json,product_rule,unchanged; configured BTF exposes existing descriptors
+p-file-admission-20261010/rows.json,0,json,.length,10
+p-file-admission-20261010/rows.json,0,json,[0].id,0
+p-file-admission-20261010/rows.json,0,json,[0].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2
+p-file-admission-20261010/rows.json,0,json,[0].compiled,true
+p-file-admission-20261010/rows.json,0,json,[0].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[0].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[0].instructions,6
+p-file-admission-20261010/rows.json,0,json,[0].verification,not_checked
+p-file-admission-20261010/rows.json,0,json,[0].admitted,false
+p-file-admission-20261010/rows.json,0,json,[0].rc,-22
+p-file-admission-20261010/rows.json,0,json,[0].errno,22
+p-file-admission-20261010/rows.json,0,json,[0].stage,load
+p-file-admission-20261010/rows.json,0,json,[0].load_instructions,15
+p-file-admission-20261010/rows.json,0,json,[0].global_functions,0
+p-file-admission-20261010/rows.json,0,json,[0].global_root_verified,false
+p-file-admission-20261010/rows.json,0,json,[0].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[0].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[0].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[0].verifier_class,load_entry
+p-file-admission-20261010/rows.json,0,json,[0].load_verification,verifier_failure
+p-file-admission-20261010/rows.json,0,json,[0].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[0].load_verifier_instruction,7
+p-file-admission-20261010/rows.json,0,json,[0].load_verifier_class,btf_prototype
+p-file-admission-20261010/rows.json,0,json,[0].subprogram_verdicts.length,0
+p-file-admission-20261010/rows.json,0,json,[0].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[0].own_body_verdict,not_checked
+p-file-admission-20261010/rows.json,0,json,[1].id,1
+p-file-admission-20261010/rows.json,0,json,[1].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001
+p-file-admission-20261010/rows.json,0,json,[1].compiled,true
+p-file-admission-20261010/rows.json,0,json,[1].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[1].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[1].instructions,6
+p-file-admission-20261010/rows.json,0,json,[1].verification,not_checked
+p-file-admission-20261010/rows.json,0,json,[1].admitted,false
+p-file-admission-20261010/rows.json,0,json,[1].rc,-22
+p-file-admission-20261010/rows.json,0,json,[1].errno,22
+p-file-admission-20261010/rows.json,0,json,[1].stage,load
+p-file-admission-20261010/rows.json,0,json,[1].load_instructions,15
+p-file-admission-20261010/rows.json,0,json,[1].global_functions,0
+p-file-admission-20261010/rows.json,0,json,[1].global_root_verified,false
+p-file-admission-20261010/rows.json,0,json,[1].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[1].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[1].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[1].verifier_class,load_entry
+p-file-admission-20261010/rows.json,0,json,[1].load_verification,verifier_failure
+p-file-admission-20261010/rows.json,0,json,[1].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[1].load_verifier_instruction,7
+p-file-admission-20261010/rows.json,0,json,[1].load_verifier_class,btf_prototype
+p-file-admission-20261010/rows.json,0,json,[1].subprogram_verdicts.length,0
+p-file-admission-20261010/rows.json,0,json,[1].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[1].own_body_verdict,not_checked
+p-file-admission-20261010/rows.json,0,json,[2].id,2
+p-file-admission-20261010/rows.json,0,json,[2].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001
+p-file-admission-20261010/rows.json,0,json,[2].compiled,true
+p-file-admission-20261010/rows.json,0,json,[2].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[2].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[2].instructions,6
+p-file-admission-20261010/rows.json,0,json,[2].verification,not_checked
+p-file-admission-20261010/rows.json,0,json,[2].admitted,false
+p-file-admission-20261010/rows.json,0,json,[2].rc,-22
+p-file-admission-20261010/rows.json,0,json,[2].errno,22
+p-file-admission-20261010/rows.json,0,json,[2].stage,load
+p-file-admission-20261010/rows.json,0,json,[2].load_instructions,15
+p-file-admission-20261010/rows.json,0,json,[2].global_functions,0
+p-file-admission-20261010/rows.json,0,json,[2].global_root_verified,false
+p-file-admission-20261010/rows.json,0,json,[2].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[2].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[2].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[2].verifier_class,load_entry
+p-file-admission-20261010/rows.json,0,json,[2].load_verification,verifier_failure
+p-file-admission-20261010/rows.json,0,json,[2].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[2].load_verifier_instruction,7
+p-file-admission-20261010/rows.json,0,json,[2].load_verifier_class,btf_prototype
+p-file-admission-20261010/rows.json,0,json,[2].subprogram_verdicts.length,0
+p-file-admission-20261010/rows.json,0,json,[2].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[2].own_body_verdict,not_checked
+p-file-admission-20261010/rows.json,0,json,[3].id,3
+p-file-admission-20261010/rows.json,0,json,[3].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001
+p-file-admission-20261010/rows.json,0,json,[3].compiled,true
+p-file-admission-20261010/rows.json,0,json,[3].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[3].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[3].instructions,6
+p-file-admission-20261010/rows.json,0,json,[3].verification,not_checked
+p-file-admission-20261010/rows.json,0,json,[3].admitted,false
+p-file-admission-20261010/rows.json,0,json,[3].rc,-22
+p-file-admission-20261010/rows.json,0,json,[3].errno,22
+p-file-admission-20261010/rows.json,0,json,[3].stage,load
+p-file-admission-20261010/rows.json,0,json,[3].load_instructions,15
+p-file-admission-20261010/rows.json,0,json,[3].global_functions,0
+p-file-admission-20261010/rows.json,0,json,[3].global_root_verified,false
+p-file-admission-20261010/rows.json,0,json,[3].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[3].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[3].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[3].verifier_class,load_entry
+p-file-admission-20261010/rows.json,0,json,[3].load_verification,verifier_failure
+p-file-admission-20261010/rows.json,0,json,[3].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[3].load_verifier_instruction,7
+p-file-admission-20261010/rows.json,0,json,[3].load_verifier_class,btf_prototype
+p-file-admission-20261010/rows.json,0,json,[3].subprogram_verdicts.length,0
+p-file-admission-20261010/rows.json,0,json,[3].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[3].own_body_verdict,not_checked
+p-file-admission-20261010/rows.json,0,json,[4].id,6
+p-file-admission-20261010/rows.json,0,json,[4].function,copy_to_nontemporal
+p-file-admission-20261010/rows.json,0,json,[4].compiled,true
+p-file-admission-20261010/rows.json,0,json,[4].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[4].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[4].instructions,563
+p-file-admission-20261010/rows.json,0,json,[4].verification,not_checked
+p-file-admission-20261010/rows.json,0,json,[4].admitted,false
+p-file-admission-20261010/rows.json,0,json,[4].rc,-22
+p-file-admission-20261010/rows.json,0,json,[4].errno,22
+p-file-admission-20261010/rows.json,0,json,[4].stage,load
+p-file-admission-20261010/rows.json,0,json,[4].load_instructions,572
+p-file-admission-20261010/rows.json,0,json,[4].global_functions,0
+p-file-admission-20261010/rows.json,0,json,[4].global_root_verified,false
+p-file-admission-20261010/rows.json,0,json,[4].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[4].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[4].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[4].verifier_class,load_entry
+p-file-admission-20261010/rows.json,0,json,[4].load_verification,verifier_failure
+p-file-admission-20261010/rows.json,0,json,[4].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[4].load_verifier_instruction,7
+p-file-admission-20261010/rows.json,0,json,[4].load_verifier_class,btf_prototype
+p-file-admission-20261010/rows.json,0,json,[4].subprogram_verdicts.length,0
+p-file-admission-20261010/rows.json,0,json,[4].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[4].own_body_verdict,not_checked
+p-file-admission-20261010/rows.json,0,json,[5].id,7
+p-file-admission-20261010/rows.json,0,json,[5].function,csum_partial_copy_generic
+p-file-admission-20261010/rows.json,0,json,[5].compiled,true
+p-file-admission-20261010/rows.json,0,json,[5].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[5].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[5].instructions,695
+p-file-admission-20261010/rows.json,0,json,[5].verification,not_checked
+p-file-admission-20261010/rows.json,0,json,[5].admitted,false
+p-file-admission-20261010/rows.json,0,json,[5].rc,-22
+p-file-admission-20261010/rows.json,0,json,[5].errno,22
+p-file-admission-20261010/rows.json,0,json,[5].stage,load
+p-file-admission-20261010/rows.json,0,json,[5].load_instructions,704
+p-file-admission-20261010/rows.json,0,json,[5].global_functions,0
+p-file-admission-20261010/rows.json,0,json,[5].global_root_verified,false
+p-file-admission-20261010/rows.json,0,json,[5].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[5].verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[5].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[5].verifier_class,load_entry
+p-file-admission-20261010/rows.json,0,json,[5].load_verification,verifier_failure
+p-file-admission-20261010/rows.json,0,json,[5].load_verifier_message,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+p-file-admission-20261010/rows.json,0,json,[5].load_verifier_instruction,7
+p-file-admission-20261010/rows.json,0,json,[5].load_verifier_class,btf_prototype
+p-file-admission-20261010/rows.json,0,json,[5].subprogram_verdicts.length,0
+p-file-admission-20261010/rows.json,0,json,[5].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[5].own_body_verdict,not_checked
+p-file-admission-20261010/rows.json,0,json,[6].id,8
+p-file-admission-20261010/rows.json,0,json,[6].function,rdmsr_safe_regs
+p-file-admission-20261010/rows.json,0,json,[6].compiled,true
+p-file-admission-20261010/rows.json,0,json,[6].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[6].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[6].instructions,213
+p-file-admission-20261010/rows.json,0,json,[6].verification,admitted
+p-file-admission-20261010/rows.json,0,json,[6].admitted,true
+p-file-admission-20261010/rows.json,0,json,[6].rc,0
+p-file-admission-20261010/rows.json,0,json,[6].errno,22
+p-file-admission-20261010/rows.json,0,json,[6].stage,load
+p-file-admission-20261010/rows.json,0,json,[6].load_instructions,217
+p-file-admission-20261010/rows.json,0,json,[6].global_functions,2
+p-file-admission-20261010/rows.json,0,json,[6].global_root_verified,true
+p-file-admission-20261010/rows.json,0,json,[6].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[6].verifier_class,null
+p-file-admission-20261010/rows.json,0,json,[6].verifier_message,
+p-file-admission-20261010/rows.json,0,json,[6].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[6].load_verification,admitted
+p-file-admission-20261010/rows.json,0,json,[6].load_verifier_message,
+p-file-admission-20261010/rows.json,0,json,[6].load_verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[6].load_verifier_class,null
+p-file-admission-20261010/rows.json,0,json,[6].subprogram_verdicts.length,1
+p-file-admission-20261010/rows.json,0,json,[6].subprogram_verdicts[0].function,rdmsr_safe_regs
+p-file-admission-20261010/rows.json,0,json,[6].subprogram_verdicts[0].raw_function,__wk_btf_72646d73725f736166655f72656773
+p-file-admission-20261010/rows.json,0,json,[6].subprogram_verdicts[0].subprogram,1
+p-file-admission-20261010/rows.json,0,json,[6].subprogram_verdicts[0].verdict,admitted
+p-file-admission-20261010/rows.json,0,json,[6].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[6].own_body_verdict,admitted
+p-file-admission-20261010/rows.json,0,json,[7].id,9
+p-file-admission-20261010/rows.json,0,json,[7].function,wrmsr_safe_regs
+p-file-admission-20261010/rows.json,0,json,[7].compiled,true
+p-file-admission-20261010/rows.json,0,json,[7].compiler_stage,compiled
+p-file-admission-20261010/rows.json,0,json,[7].compiler_message,
+p-file-admission-20261010/rows.json,0,json,[7].instructions,188
+p-file-admission-20261010/rows.json,0,json,[7].verification,admitted
+p-file-admission-20261010/rows.json,0,json,[7].admitted,true
+p-file-admission-20261010/rows.json,0,json,[7].rc,0
+p-file-admission-20261010/rows.json,0,json,[7].errno,22
+p-file-admission-20261010/rows.json,0,json,[7].stage,load
+p-file-admission-20261010/rows.json,0,json,[7].load_instructions,192
+p-file-admission-20261010/rows.json,0,json,[7].global_functions,2
+p-file-admission-20261010/rows.json,0,json,[7].global_root_verified,true
+p-file-admission-20261010/rows.json,0,json,[7].stock_verifier_attempted,true
+p-file-admission-20261010/rows.json,0,json,[7].verifier_class,null
+p-file-admission-20261010/rows.json,0,json,[7].verifier_message,
+p-file-admission-20261010/rows.json,0,json,[7].verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[7].load_verification,admitted
+p-file-admission-20261010/rows.json,0,json,[7].load_verifier_message,
+p-file-admission-20261010/rows.json,0,json,[7].load_verifier_instruction,null
+p-file-admission-20261010/rows.json,0,json,[7].load_verifier_class,null
+p-file-admission-20261010/rows.json,0,json,[7].subprogram_verdicts.length,1
+p-file-admission-20261010/rows.json,0,json,[7].subprogram_verdicts[0].function,wrmsr_safe_regs
+p-file-admission-20261010/rows.json,0,json,[7].subprogram_verdicts[0].raw_function,__wk_btf_77726d73725f736166655f72656773
+p-file-admission-20261010/rows.json,0,json,[7].subprogram_verdicts[0].subprogram,1
+p-file-admission-20261010/rows.json,0,json,[7].subprogram_verdicts[0].verdict,admitted
+p-file-admission-20261010/rows.json,0,json,[7].failed_subprogram,null
+p-file-admission-20261010/rows.json,0,json,[7].own_body_verdict,admitted
+p-file-admission-20261010/rows.json,0,json,[8].id,38
+p-file-admission-20261010/rows.json,0,json,[8].function,rep_movs_alternative
+p-file-admission-20261010/rows.json,0,json,[8].compiled,false
+p-file-admission-20261010/rows.json,0,json,[8].compiler_stage,codegen
+p-file-admission-20261010/rows.json,0,json,[8].compiler_message,"error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported"
+p-file-admission-20261010/rows.json,0,json,[8].instructions,null
+p-file-admission-20261010/rows.json,0,json,[8].verification,pending
+p-file-admission-20261010/rows.json,0,json,[8].admitted,false
+p-file-admission-20261010/rows.json,0,json,[9].id,39
+p-file-admission-20261010/rows.json,0,json,[9].function,rep_stos_alternative
+p-file-admission-20261010/rows.json,0,json,[9].compiled,false
+p-file-admission-20261010/rows.json,0,json,[9].compiler_stage,codegen
+p-file-admission-20261010/rows.json,0,json,[9].compiler_message,"error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"
+p-file-admission-20261010/rows.json,0,json,[9].instructions,null
+p-file-admission-20261010/rows.json,0,json,[9].verification,pending
+p-file-admission-20261010/rows.json,0,json,[9].admitted,false
+p-file-admission-20261010/selected-inventory.json,0,json,.length,10
+p-file-admission-20261010/selected-inventory.json,0,json,[0].id,0
+p-file-admission-20261010/selected-inventory.json,0,json,[0].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2
+p-file-admission-20261010/selected-inventory.json,0,json,[0].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[0].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[0].assembly,1
+p-file-admission-20261010/selected-inventory.json,0,json,[1].id,1
+p-file-admission-20261010/selected-inventory.json,0,json,[1].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001
+p-file-admission-20261010/selected-inventory.json,0,json,[1].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[1].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[1].assembly,1
+p-file-admission-20261010/selected-inventory.json,0,json,[2].id,2
+p-file-admission-20261010/selected-inventory.json,0,json,[2].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001
+p-file-admission-20261010/selected-inventory.json,0,json,[2].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[2].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[2].assembly,1
+p-file-admission-20261010/selected-inventory.json,0,json,[3].id,3
+p-file-admission-20261010/selected-inventory.json,0,json,[3].function,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001
+p-file-admission-20261010/selected-inventory.json,0,json,[3].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[3].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[3].assembly,1
+p-file-admission-20261010/selected-inventory.json,0,json,[4].id,6
+p-file-admission-20261010/selected-inventory.json,0,json,[4].function,copy_to_nontemporal
+p-file-admission-20261010/selected-inventory.json,0,json,[4].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[4].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[4].assembly,34
+p-file-admission-20261010/selected-inventory.json,0,json,[5].id,7
+p-file-admission-20261010/selected-inventory.json,0,json,[5].function,csum_partial_copy_generic
+p-file-admission-20261010/selected-inventory.json,0,json,[5].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[5].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[5].assembly,29
+p-file-admission-20261010/selected-inventory.json,0,json,[6].id,8
+p-file-admission-20261010/selected-inventory.json,0,json,[6].function,rdmsr_safe_regs
+p-file-admission-20261010/selected-inventory.json,0,json,[6].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[6].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[6].assembly,1
+p-file-admission-20261010/selected-inventory.json,0,json,[7].id,9
+p-file-admission-20261010/selected-inventory.json,0,json,[7].function,wrmsr_safe_regs
+p-file-admission-20261010/selected-inventory.json,0,json,[7].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[7].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[7].assembly,1
+p-file-admission-20261010/selected-inventory.json,0,json,[8].id,38
+p-file-admission-20261010/selected-inventory.json,0,json,[8].function,rep_movs_alternative
+p-file-admission-20261010/selected-inventory.json,0,json,[8].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[8].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[8].assembly,7
+p-file-admission-20261010/selected-inventory.json,0,json,[9].id,39
+p-file-admission-20261010/selected-inventory.json,0,json,[9].function,rep_stos_alternative
+p-file-admission-20261010/selected-inventory.json,0,json,[9].callees,
+p-file-admission-20261010/selected-inventory.json,0,json,[9].indirect,0
+p-file-admission-20261010/selected-inventory.json,0,json,[9].assembly,10
+p-file-admission-20261010/summary.json,0,json,selected,10
+p-file-admission-20261010/summary.json,0,json,compiled,8
+p-file-admission-20261010/summary.json,0,json,admitted,2
+p-file-admission-20261010/summary.json,0,json,named_admissions.length,2
+p-file-admission-20261010/summary.json,0,json,named_admissions[0],rdmsr_safe_regs
+p-file-admission-20261010/summary.json,0,json,named_admissions[1],wrmsr_safe_regs
+p-file-admission-20261010/summary.json,0,json,original_ir_bodies,0
+p-file-admission-20261010/summary.json,0,json,new_differential_execution,false
+p-file-admission-20261010/summary.json,0,json,whole_image_run,false
+p-file-admission-20261010/summary.json,0,json,wk_delta_pending,true
+p-file-admission-20261010/loader-command.json,0,json,.length,13
+p-file-admission-20261010/loader-command.json,0,json,[0],clang++-18
+p-file-admission-20261010/loader-command.json,0,json,[1],-O2
+p-file-admission-20261010/loader-command.json,0,json,[2],-std=c++17
+p-file-admission-20261010/loader-command.json,0,json,[3],-static
+p-file-admission-20261010/loader-command.json,0,json,[4],-I/workspaces/repository/kernel/tools/lib
+p-file-admission-20261010/loader-command.json,0,json,[5],-I/workspaces/repository/kernel/tools/include
+p-file-admission-20261010/loader-command.json,0,json,[6],/workspaces/repository/tools/componentizer/whole_kernel/batch_load.cpp
+p-file-admission-20261010/loader-command.json,0,json,[7],/workspaces/repository/.build/p-canonical-kops-20261010/host-libbpf/libbpf.a
+p-file-admission-20261010/loader-command.json,0,json,[8],-lelf
+p-file-admission-20261010/loader-command.json,0,json,[9],-lz
+p-file-admission-20261010/loader-command.json,0,json,[10],-lzstd
+p-file-admission-20261010/loader-command.json,0,json,[11],-o
+p-file-admission-20261010/loader-command.json,0,json,[12],/workspaces/repository/.build/p-file-admission-20261010/loader
+p-file-admission-20261010/final-image.json,0,json,kernel,070ca0e24090c5b801ef2430b8fe1a87b7a513c2
+p-file-admission-20261010/final-image.json,0,json,btf_generator,"upstream pahole v1.31, standard Kbuild features; no global_var option"
+p-file-admission-20261010/final-image.json,0,json,inputs./workspaces/repository/.build/p-canonical-kops-20261010/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+p-file-admission-20261010/final-image.json,0,json,inputs./workspaces/repository/.build/p-canonical-kops-20261010/vmlinux,ddb1106213d315a3453e0633d21819293a88cebee6c965c430f00278a3d49fc1
+p-file-admission-20261010/final-image.json,0,json,inputs./workspaces/repository/.build/p-canonical-kops-20261010/arch/x86/boot/bzImage,b17664762efb1db3fcb502f4426a9a3980e78025ed3aa9a3b9dff00ce542b7c7
+p-file-admission-20261010/final-image.json,0,json,inputs./workspaces/repository/.build/p-canonical-kops-20261010/host-libbpf/libbpf.a,c86f53db5982c31a71fc2d169b1d2ff0e0d70992019497adbc96f7ce8fcb93f3
+p-file-admission-20261010/load-results.json,0,json,0.rc,-22
+p-file-admission-20261010/load-results.json,0,json,0.errno,22
+p-file-admission-20261010/load-results.json,0,json,0.stage,load
+p-file-admission-20261010/load-results.json,0,json,0.load_instructions,15
+p-file-admission-20261010/load-results.json,0,json,0.global_functions,0
+p-file-admission-20261010/load-results.json,0,json,0.verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f32
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f32')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,0.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/0.o'
+"
+p-file-admission-20261010/load-results.json,0,json,1.rc,-22
+p-file-admission-20261010/load-results.json,0,json,1.errno,22
+p-file-admission-20261010/load-results.json,0,json,1.stage,load
+p-file-admission-20261010/load-results.json,0,json,1.load_instructions,15
+p-file-admission-20261010/load-results.json,0,json,1.global_functions,0
+p-file-admission-20261010/load-results.json,0,json,1.verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f325f61725f325f33325f305f31303031
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f325f61725f325f33325f305f31303031')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/1.o'
+"
+p-file-admission-20261010/load-results.json,0,json,2.rc,-22
+p-file-admission-20261010/load-results.json,0,json,2.errno,22
+p-file-admission-20261010/load-results.json,0,json,2.stage,load
+p-file-admission-20261010/load-results.json,0,json,2.load_instructions,15
+p-file-admission-20261010/load-results.json,0,json,2.global_functions,0
+p-file-admission-20261010/load-results.json,0,json,2.verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f325f61725f325f33325f313030305f31303031
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f325f61725f325f33325f313030305f31303031')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,2.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/2.o'
+"
+p-file-admission-20261010/load-results.json,0,json,3.rc,-22
+p-file-admission-20261010/load-results.json,0,json,3.errno,22
+p-file-admission-20261010/load-results.json,0,json,3.stage,load
+p-file-admission-20261010/load-results.json,0,json,3.load_instructions,15
+p-file-admission-20261010/load-results.json,0,json,3.global_functions,0
+p-file-admission-20261010/load-results.json,0,json,3.verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f325f61725f325f33325f315f31303031
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Caller passes invalid args into func#1 ('__wk_btf_5f5f656270666f735f61736d5f63616c6c5f636f70795f6d635f656e68616e6365645f666173745f737472696e675f7a685f325f61725f325f33325f315f31303031')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,3.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/3.o'
+"
+p-file-admission-20261010/load-results.json,0,json,6.rc,-22
+p-file-admission-20261010/load-results.json,0,json,6.errno,22
+p-file-admission-20261010/load-results.json,0,json,6.stage,load
+p-file-admission-20261010/load-results.json,0,json,6.load_instructions,572
+p-file-admission-20261010/load-results.json,0,json,6.global_functions,0
+p-file-admission-20261010/load-results.json,0,json,6.verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_636f70795f746f5f6e6f6e74656d706f72616c
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Caller passes invalid args into func#1 ('__wk_btf_636f70795f746f5f6e6f6e74656d706f72616c')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,6.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/6.o'
+"
+p-file-admission-20261010/load-results.json,0,json,7.rc,-22
+p-file-admission-20261010/load-results.json,0,json,7.errno,22
+p-file-admission-20261010/load-results.json,0,json,7.stage,load
+p-file-admission-20261010/load-results.json,0,json,7.load_instructions,704
+p-file-admission-20261010/load-results.json,0,json,7.global_functions,0
+p-file-admission-20261010/load-results.json,0,json,7.verifier_log,"func#0 @0
+func#1 @9
+topo_order[0] = __wk_btf_6373756d5f7061727469616c5f636f70795f67656e65726963
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Caller passes invalid args into func#1 ('__wk_btf_6373756d5f7061727469616c5f636f70795f67656e65726963')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,7.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/7.o'
+"
+p-file-admission-20261010/load-results.json,0,json,8.rc,0
+p-file-admission-20261010/load-results.json,0,json,8.errno,22
+p-file-admission-20261010/load-results.json,0,json,8.stage,load
+p-file-admission-20261010/load-results.json,0,json,8.load_instructions,217
+p-file-admission-20261010/load-results.json,0,json,8.global_functions,2
+p-file-admission-20261010/load-results.json,0,json,8.verifier_log,"func#0 @0
+func#1 @4
+topo_order[0] = __wk_btf_72646d73725f736166655f72656773
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_72646d73725f736166655f72656773') is safe for any args that match its prototype
+processed 298 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,8.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+"
+p-file-admission-20261010/load-results.json,0,json,9.rc,0
+p-file-admission-20261010/load-results.json,0,json,9.errno,22
+p-file-admission-20261010/load-results.json,0,json,9.stage,load
+p-file-admission-20261010/load-results.json,0,json,9.load_instructions,192
+p-file-admission-20261010/load-results.json,0,json,9.global_functions,2
+p-file-admission-20261010/load-results.json,0,json,9.verifier_log,"func#0 @0
+func#1 @4
+topo_order[0] = __wk_btf_77726d73725f736166655f72656773
+topo_order[1] = __wk_btf_5f5f776b5f6c6f61645f74657374
+Func#1 ('__wk_btf_77726d73725f736166655f72656773') is safe for any args that match its prototype
+processed 192 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0"
+p-file-admission-20261010/load-results.json,0,json,9.libbpf_log,"libbpf: elf: skipping unrecognized data section(19) .eh_frame
+libbpf: elf: skipping relo section(20) .rel.eh_frame for section(19) .eh_frame
+"
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,native_cases,1024
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,bpf_cases,1024
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,differences,0
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,scope,"safe RDMSR success/fault, full result/error registers and preserved source flags; stable MSRs only"
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,controls,"MC controls for handler data, register overlap and missing image descriptor"
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,image_admission_delta,unmeasured
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,fault_cases,256
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,success_cases,768
+p-file-admission-20261010/rdmsr-existing-family-summary.json,0,json,observed_flags,CF/ZF
+p-file-admission-20261010/check.log,20,repeated_observation,occurrences,6
+p-file-admission-20261010/check.log,20,repeated_observation,last_source_line,155
+p-file-admission-20261010/check.log,31,repeated_observation,occurrences,6
+p-file-admission-20261010/check.log,31,repeated_observation,last_source_line,166
+p-file-admission-20261010/check.log,181,repeated_observation,occurrences,2
+p-file-admission-20261010/check.log,181,repeated_observation,last_source_line,215
+p-file-admission-20261010/check.log,182,repeated_observation,occurrences,2
+p-file-admission-20261010/check.log,182,repeated_observation,last_source_line,216
+p-file-admission-20261010/check.log,193,repeated_observation,occurrences,2
+p-file-admission-20261010/check.log,193,repeated_observation,last_source_line,227
+p-file-admission-20261010/check.log,202,repeated_observation,occurrences,2
+p-file-admission-20261010/check.log,202,repeated_observation,last_source_line,236
+p-file-admission-20261010/check.log,206,repeated_observation,occurrences,2
+p-file-admission-20261010/check.log,206,repeated_observation,last_source_line,240
+p-file-admission-20261010/check.log,250,repeated_observation,occurrences,2
+p-file-admission-20261010/check.log,250,repeated_observation,last_source_line,260
+p-file-admission-20261010/check.log,1,observation,text,"{'id': 0, 'function': '__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 6, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,2,observation,text,"{'id': 1, 'function': '__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 6, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,3,observation,text,"{'id': 2, 'function': '__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 6, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,4,observation,text,"{'id': 3, 'function': '__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 6, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,5,observation,text,"{'id': 6, 'function': 'copy_to_nontemporal', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 563, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,6,observation,text,"{'id': 7, 'function': 'csum_partial_copy_generic', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 695, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,7,observation,text,"{'id': 8, 'function': 'rdmsr_safe_regs', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 213, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,8,observation,text,"{'id': 9, 'function': 'wrmsr_safe_regs', 'compiled': True, 'compiler_stage': 'compiled', 'compiler_message': '', 'instructions': 188, 'verification': 'ready', 'admitted': False}"
+p-file-admission-20261010/check.log,9,observation,text,"{'id': 38, 'function': 'rep_movs_alternative', 'compiled': False, 'compiler_stage': 'codegen', 'compiler_message': 'error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported', 'instructions': None, 'verification': 'pending', 'admitted': False}"
+p-file-admission-20261010/check.log,10,observation,text,"{'id': 39, 'function': 'rep_stos_alternative', 'compiled': False, 'compiler_stage': 'codegen', 'compiler_message': 'error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported', 'instructions': None, 'verification': 'pending', 'admitted': False}"
+p-file-admission-20261010/check.log,20,observation,text,"""admitted"": false,"
+p-file-admission-20261010/check.log,31,observation,text,"""load_verification"": ""verifier_failure"","
+p-file-admission-20261010/check.log,181,observation,text,"""verification"": ""admitted"","
+p-file-admission-20261010/check.log,182,observation,text,"""admitted"": true,"
+p-file-admission-20261010/check.log,193,observation,text,"""load_verification"": ""admitted"","
+p-file-admission-20261010/check.log,202,observation,text,"""verdict"": ""admitted"""
+p-file-admission-20261010/check.log,206,observation,text,"""own_body_verdict"": ""admitted"""
+p-file-admission-20261010/check.log,247,observation,text,"""compiler_message"": ""error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported"","
+p-file-admission-20261010/check.log,250,observation,text,"""admitted"": false"
+p-file-admission-20261010/check.log,257,observation,text,"""compiler_message"": ""error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported"","
+p-file-admission-20261010.tar.gz:artifact-counts,0,json,regular_files,133
+p-file-admission-20261010.tar.gz:artifact-counts,0,json,member_bytes,2563797
+p-file-admission-20261010.tar.gz:artifact-counts,0,json,extensions..json,12
+p-file-admission-20261010.tar.gz:artifact-counts,0,json,extensions..gz,118
+p-file-admission-20261010.tar.gz:artifact-counts,0,json,extensions..py,1
+p-file-admission-20261010.tar.gz:artifact-counts,0,json,extensions..log,2
