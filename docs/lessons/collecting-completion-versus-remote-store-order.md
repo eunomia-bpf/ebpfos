@@ -4,6 +4,8 @@ Completion collection has its own machine semantics. A collecting CPU's
 fence and a different count representation cannot substitute silently for
 the ordering effects on the CPUs that performed the source stores.
 
+## What happened
+
 On 2026-10-10 PX3's
 [three-writer native control](../../experiments/proto/multi-cpu-completion-order/README.md)
 ran 90,000 trials / 2,160,000 word observations in one four-vCPU KVM guest.
@@ -29,6 +31,10 @@ INVLPG positions and locked decrement. All common cleanup drains run only
 once the complete reader snapshot has been acknowledged. Later alias probes
 read B in every trial; both pages stayed allocated. No SMP callback API ran.
 
+[a02f9d0a](https://github.com/eunomia-bpf/ebpfos/commit/a02f9d0a) publishes this control and CSV. Native Linux 7.1.8 #63 used GCC 13.3.0/GNU ld 2.42 and four vCPUs/512 MiB on EPYC 7R12 KVM. Each of six modes ran 15,000 trials; the source/disassembly retains actual store, fence and decrement positions. [Identity and raw scope](../../experiments/proto/multi-cpu-completion-order/README.md).
+
+## Root cause
+
 The compiler must retain source atomic and fence effects in addition to the
 numeric completion result. Decomposing a shared locked count into separate
 release flags changes the tested ordering of streaming stores, even though
@@ -38,6 +44,14 @@ one word; no isolated instruction cost was measured. These observations
 extend [single-writer publication](non-temporal-stores-before-completion.md)
 and [invalidation position](invalidation-position-versus-store-completion.md).
 [Design P4/P8](../design.md) owns faithful lowering; no product rule changed.
+
+## Options and trade-offs
+
+Separate flags distribute completion storage but the tested release/acquire sequence leaves streaming stores outstanding. A collector MFENCE adds work and still exposes stale words here. Writer SFENCE before each flag, stores before INVLPG, and the shared LOCK DECL count are measured clean variants, each with distinct source effects; zero observations do not establish a universal sufficient/minimal protocol. A locked shared count serializes updates to one word and may add contention, but no cost ranking was measured. Retaining the source atomic/fence operation costs compiler effort and fits faithful Linux lowering; substituting a numerically equivalent collection loses those observed effects. None of this native evidence establishes stock admission or safe reclamation. [Six-mode comparison](../../experiments/proto/multi-cpu-completion-order/README.md), [design P4/P8](../design.md).
+
+## Decision and rule location
+
+[Design Compilation and KOperations](../design.md) owns faithful store, atomic and fence lowering. This prototype changes no product path, verifier rule or budget. The source's completion protocol remains the operation to preserve, with hardware-IPI and reclamation obligations explicitly untested. [Control scope](../../experiments/proto/multi-cpu-completion-order/README.md).
 
 Scope: native GCC 13.3.0, existing Linux #63 / AMD EPYC 7R12 KVM, no BPF
 compiler/verifier/JIT or compiled component. Zero stale observations provide
@@ -51,3 +65,11 @@ watchdog notice and the original archive-decoder failure. Exact shutdown
 insertion removal recovered the archive with full gzip checksum validation;
 original console and recovery metadata remain. No guest was rerun.
 [AGENTS.md](../../AGENTS.md) owns execution evidence.
+
+## Notice it early
+
+Record each writer's stale words as well as the aggregate completion result, and inspect what publication actually emits. Check whether fences run on the producer or only the collector, and ensure cleanup drains occur after the reader's full snapshot. All three writers could remain stale after successful collection here; collecting every flag was not missing a producer. [Per-writer and batch extract](../../experiments/proto/multi-cpu-completion-order/measurements.csv).
+
+## Related lessons
+
+[Instruction position and stores](invalidation-position-versus-store-completion.md), [streaming-store publication](non-temporal-stores-before-completion.md), [scratch contention](locked-barrier-scratch-false-sharing.md), [callback acknowledgment versus completion](async-csd-reuse-overlaps-callbacks.md).
