@@ -6,13 +6,15 @@ Different program files and successful branch tests do not demonstrate that a pr
 
 The 2026-06-15 [policy-diversity audit](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-15-policy-diversity-and-c8-blocker-audit.md) found several literal-name branches and an exact-table control passing the W1–W4 probes. The sampled real ccache compile also passed with the table, matching object hashes and direct_cache_hit=2. It retained this as negative evidence for the stronger C8 necessity claim. Raw `results/phase1/20260615T-parent-key-poc/table-budget.jsonl`; the report also names policy and table compile runs.
 
+The June 17 [cache transition run](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-17-w4-cache-transition-counterfactual.md) strengthened the negative control: the static table produced 40 wrong-local hits, but the updated exact table passed all 80 transitions with the same 160 update writes as the policy. The June 29 [mechanism update](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-29-c8-killer-experiment-update.md) then used 16-object epoch fixtures and a budget of ten. Per-object table/materialized/FUSE updates cost sixteen writes versus one preloaded policy epoch switch, but the reports explicitly withheld full workload credit. Even the trace-derived cache test used generated epoch payloads rather than live compile consumption: `results/phase1/20260629T-w4-ccache-bulk-cache-epoch-c8-release-v1/`. The June 30 [formal selection](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-06-30-formal-workload-selection.md) stopped making table insufficiency the research objective. A selected implementation’s write count and a configured threshold are observations, not a lower bound on all competing mechanisms.
+
 ## Root cause
 
 The tests distinguished program packaging and branch behavior, while failing to distinguish the proposed algorithm from its simpler competing implementation.
 
 ## Options and trade-offs
 
-A table is cheap for a fixed mapping but may incur updates and stale-state costs; a program can compute dynamic decisions at dispatch and verifier cost. The deciding comparison must use the same actual workload and relevant budget, rather than a contrived table ceiling. Neither policy count nor this old workload proves present Linux compilation, stock closure admission or product speed.
+A table is cheap for a fixed mapping but may incur updates and stale-state costs; a program can compute dynamic decisions at dispatch and verifier cost. The deciding comparison must use the same actual workload and relevant budget, rather than a contrived table ceiling. A competing daemon or indirection scheme could also preload generations and switch selection; that is an available design option inferred from the epoch contract, not a measured outcome in these reports. Fair comparison charges preparation, transition correctness and operations during updates, at extra experiment effort. Neither policy count nor this old workload proves present Linux compilation, stock closure admission or product speed.
 
 ## Decision and rule location
 
