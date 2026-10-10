@@ -935,7 +935,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A prototype's C++ global collided with POSIX link](lessons/prototype-posix-link-name-collision.md) — An included function declaration conflicted with the controller handle name and stopped the host build before KVM.
 - [The first map was not the arena map](lessons/map-role-versus-position.md) — Multi-map requests exposed a positional loader assumption.
 - [An error-valued map BTF record crashed publication](lessons/error-valued-map-btf-record.md) — An unrelated scalar map carried ERR_PTR(-EINVAL); a NULL-only metadata guard crashed after stock admission.
-- [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — The generated successor halted on addresses described but never mapped.
+- [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — Installing hardware aliases avoided a halt while leaving the low-address classification difference.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
 - [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Shared library/image outputs raced and resume overwrote an initial failure log.
 - [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.

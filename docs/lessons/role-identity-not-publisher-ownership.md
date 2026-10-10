@@ -6,6 +6,8 @@ A role number or equal program bytes identifies what can be called, not who hold
 
 On 2026-09-23 [commit afea7fc4](https://github.com/eunomia-bpf/ebpfos/commit/afea7fc4) allowed republication when role counts and IDs matched the existing root. Three minutes later [commit 14294361](https://github.com/eunomia-bpf/ebpfos/commit/14294361) withdrew it: another publisher could own the same roles with different live program FDs, and equal tags/digests also failed to identify that owner. The loader returned to initial publication only instead of inventing an identity gate.
 
+The complete [initial planner patch and fixtures](https://github.com/eunomia-bpf/ebpfos/commit/afea7fc42337a80e584103d539f64c5bf7236087) called a matching snapshot an owned root and advanced epoch 7 to 8. Its count/role/overflow mutation controls tested that implementation's predicates, not the missing relation to the actual FD holder. The complete [withdrawal patch](https://github.com/eunomia-bpf/ebpfos/commit/14294361c19f31224ba27fa08e2a90215779b38d) replaces those republication fixtures with refusal even for an exactly matching role set. It also removes the now-unreachable overflow guard and the repeated capacity check: the parsed package was bounded to 16 entries against 20 root slots. This was a narrower initial-publication policy, not a new ownership lookup or a demonstrated replacement run. The reported negative mutation check is attributed to the commit; this audit repeated no fixture or KVM execution.
+
 ## Root cause
 
 The first change confused dispatch identity with resource ownership; the correction explicitly identifies the counterexample.
