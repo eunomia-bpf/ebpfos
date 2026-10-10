@@ -1,0 +1,8 @@
+source,diagnostic
+runner-timeout.log.gz,"Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/proto/rcu-function-switch/run.py"", line 117, in <module>
+    main()
+  File ""/workspaces/repository/experiments/proto/rcu-function-switch/run.py"", line 95, in main
+    raise RuntimeError('KVM probe timed out')
+RuntimeError: KVM probe timed out
+"
