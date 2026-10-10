@@ -1,5 +1,9 @@
 # Per-CPU counter fields on the matching BusyBox set
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 On the same 993 BusyBox-executed functions, BPF compilation rises from
 **159 to 215 (+56)**; stock-verifier admissions stay **59 (+0)**. No previously
 compiled or admitted function is lost. This is a compiler-coverage gain,
@@ -35,66 +39,10 @@ a stock pointer-type rejection. Missing-BTF failures rise 4→59. Unmapped
 preflight closures remain 724. The compiler improvement therefore does not
 improve admission: the tracepoint import and pointer contracts remain open.
 
-## Paired matching-image run
+## Open problems and evidence
 
-The selection is the 993 BusyBox-executed names in
-`results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`.
-Trace, linked LLVM IR, and load guests all match image SHA-256
-`1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e`.
-The image is saved outside results in
-`.build/s-busybox-counter-fields/bzImage`; the reused IR is
-`/tmp/u-busybox-ipi-20261003/cmpxchg8-vmlinux.o.0.4.opt.bc`.
-No new kernel build directory was created.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-The paired driver freezes all existing plugins, maps, form tables and bound
-imports from `results/u-busybox-cmpxchg8-20261003/candidate/`; only the
-candidate machine plugin differs. The existing compiler snapshot is
-`3a0298ea2bbbb90a7a5a548f06c44e9004a065b0`, with its separately saved byte
-compare-exchange machine plugin (committed as `dd6f576f`). Both arms use
-Clang/LLVM 18.1.3, synthetic syscall entries, 4096-byte ×16 checked roots,
-and the stock Linux 7.1.8 verifier with its 1,000,000 complexity limit.
-Caller-context lowering is off in both arms to isolate this rule.
+Recorded raw evidence: `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`, `results/u-busybox-cmpxchg8-20261003/candidate/`, `results/s-busybox-counter-fields-20261003/`, `results/s-busybox-counter-fields-20261003/paired.py`.
 
-Both arms reuse the 724 unchanged preflight stops, regenerate all 269 roots
-that cleared preflight, and load every emitted BPF object afresh in real
-four-vCPU KVM (`-enable-kvm -cpu host -smp 4`). Raw sources, recipe,
-compilation logs, coverage, objects and guest logs are under
-`results/s-busybox-counter-fields-20261003/`:
-
-- `control-full/coverage.tsv` and `candidate-full/coverage.tsv` cover the
-  entire selected set, including the cited unchanged preflight stops.
-- `control-full/guests/*/guest.log` and `candidate-full/guests/*/guest.log`
-  record loader and stock-verifier results; their `initramfs.cpio.gz` files
-  retain the exact guest input. Generated BPF assembly in `*/work/*/*.s.gz`
-  is compressed in place, recovering about 1.8 GB.
-- `paired.py`, `machine-{control,candidate}.cpp`, and
-  `koperation-ids.tsv` retain the experiment recipe and sources. Replays use
-  `python3 results/s-busybox-counter-fields-20261003/paired.py control-repeat`
-  and the same command with `candidate-repeat`, reusing the saved plugins
-  and matching image.
-
-All five full-run guests (two control, three candidate) report four CPUs,
-`F_GUEST_END`, QEMU exit 0, and the matching image hash. The same case times
-out during verification in both arms and counts as neither admission nor
-rejection. `newly-compiled.tsv` lists every newly emitted function.
-
-The control log contains an RCU-stall report that splits the BEGIN, OBJECT,
-and loading-object lines for `pcpu_block_update`. The old parser attached
-its pass to the preceding `pcpu_free_area` rejection. The parser now recovers
-the boundary from libbpf's intact object-license line and requires the
-passing loader status to name the same case. Both coverage tables were
-reprocessed from unchanged guest logs; original tables remain as
-`coverage-original-parser.tsv`. The aggregate counts do not change, and the
-corrected identities show no lost admissions. The regression
-`python3 tools/componentizer/whole_kernel/test_guest_results.py` passes.
-
-The host compiler regression passes:
-`python3 tools/componentizer/imports/test_machine_counters.py
-.build/s-busybox-counter-fields/machine.so`. It checks address preservation
-for named fields, loaded fields and loaded bases, and leaves unknown bases
-and mismatched memory operands unchanged. This host check is not verifier
-or execution evidence.
-
-These are synthetic-entry load results, not compiled BusyBox takeover or
-live execution of per-CPU counter updates. Arena compat isolation is not
-verification. Runtime `D_L` is unchanged.
+[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#percpu-counter-fields).

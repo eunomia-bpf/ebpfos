@@ -1,5 +1,9 @@
 # Folded assembly tables: admission and qualification — 2026-10-07
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 **Closure-complete headline unchanged: 84/21,462 (0.3914%).** The AVX512
 stack failure is now a historical compiler control. The folded object loads,
 but the separately run original native assembly traps on this CPU. This
@@ -27,39 +31,10 @@ does not replay the initial MC source lift or prove instruction equivalence.
 Two initially incomplete header snapshots failed to build the subprogram
 plugin; those diagnostics are retained alongside the successful replay.
 
-The saved guest's compressed execution payload is checked against its separate
-execution file. Independent bounded integer Blake2s arithmetic checks every
-one of the 50 reported words in each of 1,024 BPF cases for each body: the
-128-byte state, unchanged 256-byte source, return and untouched indicators.
-The cases cover one to four blocks, increments0/1/64/UINT32_MAX, counter carry
-and finalization fields. The SSE native payload matches the BPF payload.
-The AVX original native payload contains only `Illegal instruction`, with
-four CPUs and status132. Lifted-native execution is retained as a diagnostic;
-it cannot replace the original native oracle. Execution uses the separately
-identified historical `b809cfaaf37b-dirty #63` test bed; fresh admission uses
-the canonical image. No historical execution-image hash is invented.
+## Open problems and evidence
 
-The original caller's CPU-feature predicate and FPU/preemption entry contract
-remain open. These private buffer tests establish no general caller admission,
-shared-state ownership, complete subsystem, runtime switch or kernel view.
-No verifier change, CPU-feature override, native fallback or instruction
-interpreter is used. The earlier stack control stays in
-[compiler attempts](closure-compilation-attempts.json); the successful but
-unqualified AVX retry is in [diagnostics](closure-diagnostics.json).
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-The source graph and qualified outcome set have no change in this review.
-The shared report retains 490 roots without bodies,13,709 reaching unavailable
-bodies,1,324 reaching unresolved indirect calls,5,855 closed/unverified and84
-qualified. Conditional coverage remains518 additional closure idiom sets for
-field writes and1,178 after adding globals, unknown static loop bounds and
-per-CPU. Complete subsystem/switch/two-view KVM tests remain0.
+Recorded raw evidence: `results/m2-folded-avx-review-20261007.tar.gz`, `results/m2-folded-avx-review-20261007`.
 
-Raw: `results/m2-folded-avx-review-20261007.tar.gz` retains both exact objects,
-selected lifted/final IR, frozen C++ producers, command logs, saved execution
-and native trap, fresh canonical loads, and `review.json`. Whole linked IR and
-images are not duplicated. Reproduce the report after extracting it:
-
-```sh
-python3 experiments/m2-busybox-set/review-folded-blake.py \
-  --raw results/m2-folded-avx-review-20261007
-```
+[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#folded-blake-review).

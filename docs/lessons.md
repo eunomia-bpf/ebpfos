@@ -100,3 +100,6 @@ How to record:
 13. Linux exception-table types differ in meaning: type 3 recovers with a
     fault status, type 20 zero-pads a word load whose first word must be
     readable, type 9 covers MSR access (`7ebc90da`, `87fc5a70`, `032cd541`).
+14. Copying an already-retained shared library onto itself raises Python
+    `SameFileError`; the repin orchestrator skips that copy. Evidence:
+    `results/m2-repin-2d3e88d-20261006.tar.gz` (see repin rounds in history).

@@ -1,5 +1,9 @@
 # Private diagnostic stack mirrors, 2026-10-03
 
+This is a retained report snapshot. Current whole-image admission is tracked by [WK](../wk-whole-kernel/STATUS.md); earlier pilot, fixture or native-route results do not establish end-state closure coverage.
+
+## Recorded result
+
 The generic entry-root compiler rule now retries finite graphs whose dense
 stack mirrors exceed the existing allowance. After the established dense
 and opaque-leaf choices fail, an internal diagnostic target can qualify by
@@ -35,63 +39,10 @@ were extracted once, supplying identical unit IR to both arms. This run
 does not test whether early LLVM optimization could clear any of those
 preflight exclusions. All emitted objects were loaded afresh.
 
-| Full matching arm | BPF compiled | Stock-verifier admitted |
-| --- | ---: | ---: |
-| Existing private caller layouts | 232/993 | 77/993 |
-| Sparse mirror selection + ordinary LLVM optimization | 232/993 | 78/993 |
-| Paired change | +0 | +1 |
+## Open problems and evidence
 
-`set_tracefs_inode_owner` is the only new admission. No compiled object or
-previous admission is lost. Its five-object graph has 1232 bytes of dense
-mirrored extents; the accessed-word estimate is 64 bytes. The control fails
-on a scalar pointer dereference. In the candidate, ordinary optimization
-removes the ownership assignments into the private inode and the input
-reads needed only by those unobserved assignments; the resulting entry's
-43 processed BPF instructions are admitted. This is admission of the
-diagnostic caller contract, not evidence that native inode ownership
-updates execute correctly or that their memory operations are verified.
+The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Three other roots use the new selection and remain rejected:
-`set_task_max_allowed_capacity` still has a scalar-pointer dereference;
-`task_fork_fair` and `rcu_watching_snap_save` encounter the existing
-`map is exclusively owned by another BPF program` gate (`-EBUSY`). An initial
-full-copy variant with SROA alone gained no admissions and encountered the
-same gate; the final ordinary LLVM pipeline removes unused allocations
-where possible. The ownership gate was not relaxed.
+Recorded raw evidence: `results/u-busybox-cmpxchg8-20261003/trace/executed-functions.tsv`, `results/s-busybox-sparse-layout-20261003/optimized/full/`.
 
-The previous matching result was 230 compiled / 77 admitted. Fresh shared
-extraction now compiles `_raw_read_lock` and `uprobe_munmap` in both arms,
-where the previous extraction stopped on inline assembly. Those two shared
-codegen gains are outside the paired rule effect. The new rule contributes
-**+0 compiled / +1 admitted**; the latest candidate census is **232/78**.
-
-The seven-function pilot was **7 compiled / 3 admitted → 7 compiled /
-4 admitted**, also adding only `set_tracefs_inode_owner`. Host regressions
-check sparse and negative-prefix layouts, preservation of unknown scalar
-loads and branches, map-extent boundaries, and conservative fallback for
-returned aliases, external targets and dense memory copies. Existing
-pointer-field, graph, graph-argument, pointer-select, opaque-leaf and scalar
-callee tests pass. These are compiler diagnostics, not verifier proofs or
-native-equivalence checks.
-
-Raw paired results, frozen source variants, objects, recipes, manifests and
-KVM serial output are under
-`results/s-busybox-sparse-layout-20261003/optimized/full/`. The replay recipe
-is `paired-shared.py`, using frozen `run-driver.py`; `paired-counts.json`
-and `newly-admitted.tsv` record the complete census. Each arm uses three
-real KVM guests with four vCPUs and 100/100/32 cases. All six guests reached
-`F_GUEST_END`, reported four CPUs and QEMU exit 0. After the completed
-census, the minimal image reports unsupported final `ioperm` and an init
-panic; the harness returns 1 because it expects a different debug-exit code.
-This is complete loader evidence, not successful guest shutdown or source
-body execution.
-
-The existing image, linked IR and plugin build directory are reused. No
-kernel build directory or image copy was added. Completed assembly is
-compressed in place; obsolete diagnostic extraction and duplicate finished
-guest filesystem trees are removed, retaining initramfs archives and logs.
-
-These counts are stock-verifier admissions of synthetic caller inputs for
-BusyBox-executed source functions. They do not measure composed BusyBox
-execution, native-object takeover or a reduction in `D_L`. Arena compat
-provides isolation, not verification.
+[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#sparse-stack-mirrors).
