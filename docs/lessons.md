@@ -586,6 +586,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [A provider name lookup missed a packed function alias](lessons/provider-symbol-versus-packed-alias.md) — A representative symbol search falsely denied reachability; alias ownership and source-relation availability were separate.
 - [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace shares, processed work and loop trips needed separate units; corrected instruction coordinates did not prove source argument relationships.
 - [Repeating a shuffled trace during warmup changed measured costs](lessons/px2-shuffled-caller-warmup.md) — Identical timed records had different placement costs after replayed versus other warmup permutations.
 - [A native dispatch option changed both code shape and warmup sensitivity](lessons/px2-native-dispatch-shape-warmup.md) — Common callee bodies retained different measured history effects when native entries used jump tables or branch trees.
