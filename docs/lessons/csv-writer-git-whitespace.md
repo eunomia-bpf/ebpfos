@@ -69,3 +69,23 @@ The initial correction refreshed the summaries without changing CSV values, hist
 The generated [bus-master record](../history/data/px3-device-busmaster-completion-20261010-01.md) later repeated CSV row and byte totals by quoting its owner report, even though the writer no longer generated its own totals. The 2026-10-10 correction links context containing those totals instead of repeating the excerpt. The corrected record links the CSV and explains its device observations; CSV cells and execution scope are unchanged. Source excerpts are another way displayed totals can become stale.
 
 The [MC shuffle extract](../../experiments/p-asm-files/shuffle-pressure-20261010.csv) repeated this trap on October 10: 515 CSV records match after CRLF→LF repair. Raw `results/p-shuffle-pressure-20261010.tar.gz` retains the failed publication check and parsed-value comparison; compiler measurements are unchanged.
+
+## CRLF inside a quoted notice field
+
+The [pipe ring/cache prototype](../../experiments/proto/pipe-ring-resize-cache/analysis.md)
+already used LF CSV record endings, but its first staged whitespace check
+returned 2 for an original CRLF inside a quoted, two-line console notice.
+Valid CSV quoting did not prevent Git from treating that physical carriage
+return as trailing whitespace. Numerical extraction and all 48 native KVM
+cases had passed before this separate host publication failure.
+
+The extractor changed only notice representation to reversible JSON strings.
+Every parsed non-notice field stayed identical; decoding the JSON and applying
+the original trim reproduces the old notice fields. Full decoded fragments,
+including the now-retained final CRLF, occur verbatim in the unchanged raw
+console. The adjacent CSV records the failed check. The original CSV,
+extractor and reproduced diagnostic remain compressed under
+`results/px1-pipe-ring-resize-cache-20261010a/`, cited by that analysis. This
+repairs publication representation without another KVM run or a new gate;
+changing the record terminator alone cannot remove embedded source CRLF
+without also changing a log field's value.
