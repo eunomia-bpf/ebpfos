@@ -1,0 +1,463 @@
+member,line_in_preview,record,key,value
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,rows,31
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,columns.length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,columns[0],function
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,columns[1],metric
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,columns[2],change
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,malformed_rows,0
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,header_recognized,true
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,preface.length,0
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,schema_known,true
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,schema_source,named header
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,outcomes.length,0
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows.length,31
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[0].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[0][0],__probestub_percpu_alloc_percpu
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[0][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[0][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[1].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[1][0],__probestub_percpu_free_percpu
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[1][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[1][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[2].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[2][0],acpi_os_set_prepare_sleep
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[2][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[2][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[3].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[3][0],amd_pmu_event_map
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[3][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[3][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[4].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[4][0],cpufreq_parse_policy
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[4][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[4][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[5].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[5][0],dattrs_equal
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[5][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[5][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[6].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[6][0],devres_node_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[6][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[6][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[7].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[7][0],dl_server_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[7][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[7][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[8].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[8][0],klist_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[8][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[8][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[9].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[9][0],maybe_widen_reg
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[9][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[9][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[10].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[10][0],regs_exact
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[10][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[10][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[11].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[11][0],regsafe
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[11][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[11][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[12].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[12][0],ring_buffer_set_clock
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[12][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[12][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[13].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[13][0],serial8250_set_isa_configurator
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[13][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[13][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[14].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[14][0],tasklet_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[14][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[14][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[15].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[15][0],tasklet_setup
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[15][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[15][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[16].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[16][0],tk_xtime_add
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[16][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[16][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[17].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[17][0],init_scattered_cpuid_features
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[17][1],admission
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[17][2],lost
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[18].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[18][0],__probestub_percpu_alloc_percpu
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[18][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[18][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[19].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[19][0],__probestub_percpu_free_percpu
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[19][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[19][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[20].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[20][0],acpi_os_set_prepare_sleep
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[20][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[20][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[21].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[21][0],amd_pmu_event_map
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[21][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[21][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[22].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[22][0],devres_node_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[22][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[22][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[23].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[23][0],dl_server_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[23][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[23][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[24].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[24][0],klist_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[24][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[24][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[25].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[25][0],ring_buffer_set_clock
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[25][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[25][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[26].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[26][0],serial8250_set_isa_configurator
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[26][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[26][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[27].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[27][0],tasklet_init
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[27][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[27][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[28].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[28][0],tasklet_setup
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[28][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[28][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[29].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[29][0],tk_xtime_add
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[29][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[29][2],gained
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[30].length,3
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[30][0],init_scattered_cpuid_features
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[30][1],closure
+m2-wk-joined-073245-20261010/changed-functions.tsv,0,json,small_rows[30][2],lost
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,full_batch,true
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,denominator,20965
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,measured,20965
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,compiled,13885
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,admitted,2856
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,closure_complete,2650
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,wk_reported_closure_complete,2650
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,wk_closure_count_agrees,true
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,recovered_collection,null
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,shared_state_external,true
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,complete_functions.length,2650
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,auxiliary.measured,355
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,auxiliary.compiled,226
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,auxiliary.admitted,11
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,auxiliary.closure_complete,10
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,configured_image.total,21462
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,configured_image.measured,20994
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,configured_image.admitted,2864
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,configured_image.closure_complete,2658
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures.length,90
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[0].stage,libbpf_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[0].class,unresolved_symbol
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[0].functions,9472
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[1].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[1].class,assembly: typed CPU/context storage binding required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[1].functions,3711
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[2].stage,types
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[2].class,LLVM ERROR: unresolved indirect call target set before BPF code generation
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[2].functions,2168
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[3].stage,not_checked
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[3].class,load_entry
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[3].functions,388
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[4].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[4].class,pointer_provenance
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[4].functions,373
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[5].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[5].class,assembly: opcode=TRAP; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[5].functions,252
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[6].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[6].class,loop_bound
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[6].functions,182
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[7].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[7].class,no_diagnostic_store
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[7].functions,147
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[8].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[8].class,offset_bounds
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[8].functions,141
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[9].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[9].class,unimplemented opcode
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[9].functions,106
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[10].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[10].class,assembly: opcode=STAC; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[10].functions,89
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[11].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[11].class,unsupported argument ABI
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[11].functions,83
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[12].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[12].class,"assembly: Linux exception recovery (RDMSR, type 9)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[12].functions,68
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[13].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[13].class,memory_bounds
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[13].functions,65
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[14].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[14].class,return_abi
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[14].functions,64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[15].stage,link_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[15].class,linked_types
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[15].functions,64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[16].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[16].class,other
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[16].functions,63
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[17].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[17].class,assembly: opcode=OR8mi; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[17].functions,61
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[18].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[18].class,assembly: opcode=CLI; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[18].functions,60
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[19].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[19].class,assembly: opcode=CALL64pcrel32; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[19].functions,48
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[20].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[20].class,verifier_limit
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[20].functions,39
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[21].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[21].class,aggregate returns are not supported
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[21].functions,37
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[22].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[22].class,"assembly: Linux exception recovery (WRMSR, type 8)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[22].functions,31
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[23].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[23].class,assembly: opcode=AND8mi; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[23].functions,29
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[24].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[24].class,only small returns supported
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[24].functions,28
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[25].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[25].class,assembly: opcode=OUT8rr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[25].functions,23
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[26].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[26].class,assembly: opcode=STI; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[26].functions,22
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[27].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[27].class,assembly: opcode=OUT8ir; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[27].functions,21
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[28].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[28].class,assembly: opcode=IN8rr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[28].functions,20
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[29].stage,libbpf_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[29].class,elf_section
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[29].functions,18
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[30].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[30].class,assembly: opcode=XOR8mi; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[30].functions,18
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[31].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[31].class,unsupported LLVM opcode
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[31].functions,17
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[32].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[32].class,BPF stack limit exceeded
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[32].functions,16
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[33].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[33].class,"assembly: Linux exception recovery (RDMSR, type 11)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[33].functions,13
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[34].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[34].class,assembly: opcode=IN32rr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[34].functions,12
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[35].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[35].class,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[35].functions,12
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[36].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[36].class,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[36].functions,11
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[37].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[37].class,assembly: opcode=IN8ri; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[37].functions,8
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[38].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[38].class,assembly: opcode=OUT32rr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[38].functions,8
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[39].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[39].class,assembly: opcode=OUT16rr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[39].functions,8
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[40].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[40].class,"assembly: Linux exception recovery (WRMSR, type 10)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[40].functions,7
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[41].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[41].class,"assembly: Linux exception recovery (MOV64rm, type 20)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[41].functions,7
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[42].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[42].class,assembly: opcode=MOV32rs; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[42].functions,6
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[43].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[43].class,assembly: opcode=MOV64cr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[43].functions,5
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[44].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[44].class,assembly: opcode=XADD64rm; KOperation binding missing: local_add64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[44].functions,5
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[45].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[45].class,no_diagnostic
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[45].functions,5
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[46].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[46].class,assembly: opcode=CMPXCHG64rm; KOperation binding missing: local_cmpxchg64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[46].functions,4
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[47].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[47].class,assembly: opcode=LIDT64m; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[47].functions,4
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[48].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[48].class,"assembly: Linux exception recovery (MOV32rm, type 3)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[48].functions,4
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[49].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[49].class,stack
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[49].functions,4
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[50].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[50].class,assembly: opcode=INC64m; KOperation binding missing: local_add64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[50].functions,4
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[51].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[51].class,assembly: opcode=VERWm; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[51].functions,3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[52].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[52].class,assembly: opcode=LGDT64m; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[52].functions,3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[53].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[53].class,assembly: opcode=RDRAND64r; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[53].functions,3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[54].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[54].class,assembly: opcode=BTS64mr; KOperation binding missing: local_bit64_carry
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[54].functions,3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[55].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[55].class,assembly: opcode=WBINVD; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[55].functions,3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[56].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[56].class,assembly: opcode=ADD64mr; KOperation binding missing: local_add64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[56].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[57].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[57].class,assembly: opcode=SWAPGS; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[57].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[58].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[58].class,assembly: opcode=MOV64rd; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[58].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[59].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[59].class,assembly: opcode=LEA64r; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[59].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[60].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[60].class,"assembly: Linux exception recovery (XRSTORS64, type 15)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[60].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[61].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[61].class,btf_prototype
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[61].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[62].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[62].class,assembly: MC instruction parse failed
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[62].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[63].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[63].class,assembly: opcode=IN16rr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[63].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[64].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[64].class,assembly: opcode=SGDT64m; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[64].functions,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[65].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[65].class,assembly: opcode=RDPMC; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[65].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[66].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[66].class,assembly: opcode=FXSAVE; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[66].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[67].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[67].class,assembly: opcode=FNINIT; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[67].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[68].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[68].class,"assembly: Linux exception recovery (XSAVE64, type 17)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[68].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[69].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[69].class,assembly: opcode=XSETBV; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[69].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[70].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[70].class,"assembly: Linux exception recovery (XSAVES64, type 15)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[70].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[71].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[71].class,"assembly: Linux exception recovery (MOV32sr, type 5)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[71].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[72].stage,verifier_failure
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[72].class,lock_state
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[72].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[73].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[73].class,assembly: opcode=ADD64mi32; KOperation binding missing: local_add64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[73].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[74].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[74].class,"assembly: Linux exception recovery (WAIT, type 1)"
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[74].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[75].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[75].class,assembly: opcode=MOV64rc; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[75].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[76].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[76].class,assembly: opcode=DEC64m; KOperation binding missing: local_add64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[76].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[77].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[77].class,assembly: opcode=XOR8mr; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[77].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[78].stage,codegen
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[78].class,unsupported variadic function ABI
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[78].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[79].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[79].class,assembly: opcode=CMPXCHG16B; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[79].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[80].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[80].class,assembly: opcode=OUTSB; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[80].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[81].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[81].class,assembly: opcode=OUTSL; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[81].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[82].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[82].class,assembly: opcode=OUTSW; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[82].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[83].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[83].class,assembly: opcode=INSB; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[83].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[84].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[84].class,assembly: opcode=INSL; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[84].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[85].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[85].class,assembly: opcode=INSW; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[85].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[86].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[86].class,assembly: opcode=BTC64mr; KOperation binding missing: local_btc64
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[86].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[87].stage,not_global
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[87].class,global_linkage
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[87].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[88].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[88].class,assembly: opcode=BTR64mr; KOperation binding missing: local_bit64_carry
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[88].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[89].stage,assembly-requirements
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[89].class,assembly: opcode=MOV64rm; instruction or operand lowering required
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,failures[89].functions,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.total,1928
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.measured,1926
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.compiled,777
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.admitted,72
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.closure_complete,58
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.unmeasured.length,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.unmeasured[0],__switch_to_asm
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core.unmeasured[1],copy_mc_enhanced_fast_string
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,unmeasured_graph_nodes,0
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,wk_delta.compiled,10
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,wk_delta.admitted,16
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,wk_delta.closure_complete,11
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,previous,results/wk-20261010T035509Z
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,measurement,per-subprogram
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,measurement_protocol.verifier_log_level,2
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,measurement_repair,null
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,attribution_delta,null
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,llvm_identity,Ubuntu LLVM version 18.1.3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,guest.image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,guest.btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,guest.kernel_build,/workspaces/canonical/20261006-2d3e88d9f
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,wk_run,/workspaces/repository/results/wk-20261010T073245Z
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,core_archive,results/m2-core-wk-073245-20261010.tar.gz
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,join_archive,results/m2-wk-joined-073245-20261010.tar.gz
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,batch_comparison.admissions_added,17
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,batch_comparison.admissions_removed,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,batch_comparison.admission_net,16
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,batch_comparison.closures_added,12
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,batch_comparison.closures_removed,1
+m2-wk-joined-073245-20261010/joined-summary.json,0,json,batch_comparison.shared_state_visibility_changed,false
+m2-wk-joined-073245-20261010.tar.gz:artifact-counts,0,json,regular_files,3
+m2-wk-joined-073245-20261010.tar.gz:artifact-counts,0,json,member_bytes,113433
+m2-wk-joined-073245-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,1
+m2-wk-joined-073245-20261010.tar.gz:artifact-counts,0,json,extensions..py,1
+m2-wk-joined-073245-20261010.tar.gz:artifact-counts,0,json,extensions..json,1
