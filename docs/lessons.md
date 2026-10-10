@@ -117,6 +117,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A compiled exception path lacked the guest’s unwind support](lessons/bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 - [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
+- [Reference guards and context state](lessons/reference-guard-versus-context-state.md) — Release balance, entry lifetime and preemption state require separate evidence.
 - [Address arithmetic equality did not create pointer authority](lessons/pointer-roundtrip-origin.md) — Round-trip and tag rules needed a complete original pointer graph.
 - [A copied object's address was not the original Linux address](lessons/address-representation-substitution.md) — Map and arena address substitutions changed physical-address calculations and object identity.
 - [A numeric counter or free call did not prove lifetime](lessons/allocation-reference-protocols.md) — Owning producers, aliases and cleanup paths had to compile together.
@@ -243,6 +244,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Restoring a base archive overwrote newer compiled objects](lessons/archive-overlay-order.md) — Wrong extraction order replaced 66 deltas before the replay was corrected.
 - [Two assembly scanners classified the same instruction differently](lessons/assembly-census-class-parity.md) — Correct totals concealed inconsistent subtotals and stale prose.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
+- [Verifier log endpoints](lessons/verifier-log-endpoints.md) — A final printed store is not a proved missing exit or an identified denial branch.
 - [Queued guest deadlines](lessons/queued-guest-deadlines.md) — Start the VM execution budget after resource waiting; retain child cleanup.
 - [A concurrent probe shared progress and lost observations](lessons/probe-counter-concurrency.md) — Per-CPU progress and atomic test accounting repaired bounded loop fixtures.
 - [Lifecycle probe hold window](lessons/lifecycle-probe-hold-window.md) — Observe closure and retirement before explicitly releasing the held call.

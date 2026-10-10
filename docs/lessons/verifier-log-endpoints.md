@@ -1,0 +1,25 @@
+# The last logged instruction was mistaken for a missing exit
+
+The last instruction printed before verifier rejection need not be the program's last instruction. Treating a store-ending log as a missing-exit error sends compiler work toward control flow when the observed failure concerns memory access.
+
+## What happened
+
+On 2026-10-06 [dd57ab6c](https://github.com/eunomia-bpf/ebpfos/commit/dd57ab6c) reclassified 109 assigned “terminal instruction” failures as 39 atomic and 70 store endpoints. The [whole contemporary report](https://github.com/eunomia-bpf/ebpfos/blob/dd57ab6c/experiments/p-planner/TERMINAL-ENDPOINTS.md) records zero `last insn is not an exit` diagnostics. All 109 returned EACCES during instruction analysis. The field-access callback could reject readonly, untrusted or nullable pointers, or missing field declarations, without identifying its branch in the log; the stock loader supplied no field declarations. Exact individual denial causes remained uncertain.
+
+Replaying retained real-KVM output changed no object, stage, diagnostic or verdict. The source992 control had 111 endpoints; the 1,006-root projection excluded two store cases and still had 27 missing builds, so it was not a matching rebuild. Fifty-eight reporting controls retained explicit missing-exit errors separately. Raw: `results/p-terminal-20261006.tar.gz`, replaying `results/m2-repin-6531-20261006.tar.gz`. No fresh guest or admission gain was claimed.
+
+## Root cause
+
+The reporter confused the endpoint of an unsuccessful analysis with the endpoint of executable control flow. The silent callback also prevented attribution to a particular memory-denial branch.
+
+## Options and trade-offs
+
+Adding an exit is cheap but cannot supply bounds, lifetime or write authority and may change Linux behavior. Reporting the observed instruction kind and preserving the raw error costs little and avoids false attribution. Establishing the actual pointer/field contract requires compiler and memory-model work; the unchanged stock verifier must then admit the actual program. More diagnostics can clarify a real failure, but inventing a reason or changing verifier policy cannot. Today's [typed-memory design](../design.md) makes permission, type and lifetime separate obligations. Reclassification establishes no runtime performance benefit.
+
+## Decision and rule location
+
+[AGENTS.md](../../AGENTS.md) requires honest raw failures; [design.md](../design.md) forbids hiding structure from the verifier. Preserve genuine control-flow diagnostics and label uncertain log endpoints as observations, not proved causes.
+
+## Notice it early
+
+Compare the printed endpoint with the actual program and search for the explicit verifier diagnostic. Retain errno, stage and raw text. Use a deliberate missing-exit control and distinguish projections from rebuilt cohorts.
