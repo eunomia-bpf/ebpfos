@@ -31,8 +31,8 @@ Canonical LLVM 18.1.3 IR/BTF; stock guest image `b068d04e3e74`, BTF `2148e80a7b6
 | --- | --- | --- |
 | Canonical full-batch change from `110731` | 38 gained, 0 lost; no per-rule attribution | Owner representative native/eBPF KVM test required |
 | Prior-plugin replay versus canonical | 6 gained, 1 lost; net +5; closures −1 | Saved stock KVM verdict comparison; no entry execution or new M2 run |
-| Current-source `162136` third early selection | `build_open_how` admitted/closed; full run pending | [WK selected verdicts/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-early-gains-3.md); [V separate KVM oracle/CSV](../v-verifier/INTEGER-SRET-ABI-20261010.md) preserves all returned bytes |
+| Current-source `162136` fourth early selection | `build_open_how` admitted/closed; full run pending | [WK selected verdicts/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-early-gains-4.md); [V separate KVM oracle/CSV](../v-verifier/INTEGER-SRET-ABI-20261010.md) preserves all returned bytes |
 
-The [current-source compiler checkpoint/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md) emits 32 additional originals without losses. This selected leaf is outside CORE. Partial loads do not replace the completed canonical/replay join above or isolate a rule.
+The [current-source compiler checkpoint/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-compiler-checkpoint.md) emits 32 additional originals without losses. The selected leaf is outside CORE. `rtc_ktime_to_tm`: entry 36-byte access exceeds 16-byte map; named body unmeasured. Partial loads do not replace the completed canonical/replay join above or isolate a rule.
 
 Raw: `results/wk-20261010T132432Z/`, `results/wk-20261010T155611Z/`. [Canonical WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md); [changed names CSV](STATUS-132432-changes.csv); [history](../../docs/history/2026-10-10-m2-busybox-set-rounds.md). Historical fixtures add no coverage. [IDIOMS](IDIOMS.md) and [switching obligations](../../docs/idioms/component-switching.md) remain frozen; P10/VIEWS/model extensions deferred.
