@@ -1,0 +1,668 @@
+member,line_in_preview,record,key,value
+m3-balloon-20261002/image-committed.log,85,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/virtio -Idrivers/virtio '-DKBUILD_MODFILE=""drivers/virtio/virtio_balloon""' '-DKBUILD_BASENAME=""virtio_balloon""' '-DKBUILD_MODNAME=""virtio_balloon""' -D__KBUILD_MODNAME=virtio_balloon -o /workspaces/repository/results/m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/source.ll /workspaces/repository/kernel/drivers/virtio/virtio_balloon.c -S -emit-llvm"
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,std,gnu11
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,march,x86-64
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mtune,generic
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_MODFILE,"""drivers/virtio/virtio_balloon"""
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_BASENAME,"""virtio_balloon"""
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_MODNAME,"""virtio_balloon"""
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,D__KBUILD_MODNAME,virtio_balloon
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,rows,20
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,later_rows_with_inferred_keys.length,19
+m3-balloon-20261002/live2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00204-gf1b88ef8fb9e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT_DYNAMIC Fri Oct  2 01:11:32 UTC 2026"
+m3-balloon-20261002/live2/guest.log,356,observation,text,M3_BALLOON_PASS
+m3-balloon-20261002/live-committed/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00205-ge13712743a02 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT_DYNAMIC Fri Oct  2 01:14:36 UTC 2026"
+m3-balloon-20261002/live-committed/guest.log,358,observation,text,M3_BALLOON_PASS
+m3-balloon-20261002/fd-route-regression2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00205-ge13712743a02-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #5 SMP PREEMPT_DYNAMIC Fri Oct  2 01:19:51 UTC 2026"
+m3-balloon-20261002/fd-route-regression2/guest.log,286,observation,text,M3_HPET_READ phase=native result=8 count=64
+m3-balloon-20261002/fd-route-regression2/guest.log,286,field,phase,native
+m3-balloon-20261002/fd-route-regression2/guest.log,286,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,286,field,count,64
+m3-balloon-20261002/fd-route-regression2/guest.log,292,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-balloon-20261002/fd-route-regression2/guest.log,294,observation,text,libbpf: BTF loading error: -EINVAL
+m3-balloon-20261002/fd-route-regression2/guest.log,320,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m3-balloon-20261002/fd-route-regression2/guest.log,322,observation,text,M3_HPET_READ phase=fault result=8 count=65
+m3-balloon-20261002/fd-route-regression2/guest.log,322,field,phase,fault
+m3-balloon-20261002/fd-route-regression2/guest.log,322,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,322,field,count,65
+m3-balloon-20261002/fd-route-regression2/guest.log,326,observation,text,M3_HPET_READ phase=attached_native result=8 count=64
+m3-balloon-20261002/fd-route-regression2/guest.log,326,field,phase,attached_native
+m3-balloon-20261002/fd-route-regression2/guest.log,326,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,326,field,count,64
+m3-balloon-20261002/fd-route-regression2/guest.log,328,observation,text,M3_HPET_READ phase=component result=8 count=65
+m3-balloon-20261002/fd-route-regression2/guest.log,328,field,phase,component
+m3-balloon-20261002/fd-route-regression2/guest.log,328,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,328,field,count,65
+m3-balloon-20261002/fd-route-regression2/guest.log,332,observation,text,M3_HPET_READ phase=nonperiodic_native result=8 count=63
+m3-balloon-20261002/fd-route-regression2/guest.log,332,field,phase,nonperiodic_native
+m3-balloon-20261002/fd-route-regression2/guest.log,332,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,332,field,count,63
+m3-balloon-20261002/fd-route-regression2/guest.log,336,observation,text,M3_HPET_READ phase=periodic_component result=8 count=64
+m3-balloon-20261002/fd-route-regression2/guest.log,336,field,phase,periodic_component
+m3-balloon-20261002/fd-route-regression2/guest.log,336,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,336,field,count,64
+m3-balloon-20261002/fd-route-regression2/guest.log,340,observation,text,M3_HPET_READ phase=return_native result=8 count=64
+m3-balloon-20261002/fd-route-regression2/guest.log,340,field,phase,return_native
+m3-balloon-20261002/fd-route-regression2/guest.log,340,field,result,8
+m3-balloon-20261002/fd-route-regression2/guest.log,340,field,count,64
+m3-balloon-20261002/fd-route-regression2/guest.log,344,observation,text,M3_HPET_PASS
+m3-balloon-20261002/fd-route-regression2/guest.log,350,observation,text,M3_VQ_WRITE phase=native result=0
+m3-balloon-20261002/fd-route-regression2/guest.log,350,field,phase,native
+m3-balloon-20261002/fd-route-regression2/guest.log,350,field,result,0
+m3-balloon-20261002/fd-route-regression2/guest.log,356,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-balloon-20261002/fd-route-regression2/guest.log,358,observation,text,libbpf: BTF loading error: -EINVAL
+m3-balloon-20261002/fd-route-regression2/guest.log,384,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m3-balloon-20261002/fd-route-regression2/guest.log,386,observation,text,M3_VQ_WRITE phase=fault result=0
+m3-balloon-20261002/fd-route-regression2/guest.log,386,field,phase,fault
+m3-balloon-20261002/fd-route-regression2/guest.log,386,field,result,0
+m3-balloon-20261002/fd-route-regression2/guest.log,390,observation,text,M3_VQ_WRITE phase=attached_native result=0
+m3-balloon-20261002/fd-route-regression2/guest.log,390,field,phase,attached_native
+m3-balloon-20261002/fd-route-regression2/guest.log,390,field,result,0
+m3-balloon-20261002/fd-route-regression2/guest.log,392,observation,text,M3_VQ_WRITE phase=component result=0
+m3-balloon-20261002/fd-route-regression2/guest.log,392,field,phase,component
+m3-balloon-20261002/fd-route-regression2/guest.log,392,field,result,0
+m3-balloon-20261002/fd-route-regression2/guest.log,396,observation,text,M3_VQ_WRITE phase=return_native result=0
+m3-balloon-20261002/fd-route-regression2/guest.log,396,field,phase,return_native
+m3-balloon-20261002/fd-route-regression2/guest.log,396,field,result,0
+m3-balloon-20261002/fd-route-regression2/guest.log,400,observation,text,M3_VQ_PASS
+m3-balloon-20261002/fd-route-regression2/guest.log,404,observation,text,M3_VQ_BOTH_PASS
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/char -Idrivers/char '-DKBUILD_MODFILE=""drivers/char/hpet""' '-DKBUILD_BASENAME=""hpet""' '-DKBUILD_MODNAME=""hpet""' -D__KBUILD_MODNAME=hpet -o /workspaces/repository/results/m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/source.ll /workspaces/repository/kernel/drivers/char/hpet.c -S -emit-llvm"
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,std,gnu11
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,march,x86-64
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mtune,generic
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,DKBUILD_MODFILE,"""drivers/char/hpet"""
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,DKBUILD_BASENAME,"""hpet"""
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,DKBUILD_MODNAME,"""hpet"""
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,D__KBUILD_MODNAME,hpet
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,rows,82
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,later_rows_with_inferred_keys.length,81
+m3-balloon-20261002/fd-route-regression2/hpet/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-balloon-20261002/fd-route-regression2/hpet/filter.log,1,field,context,irq
+m3-balloon-20261002/fd-route-regression2/hpet/filter.log,1,field,imports,0
+m3-balloon-20261002/fd-route-regression2/hpet/filter.log,1,field,rejected,0
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,columns[1],context
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,columns[2],status
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/imports.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,rows,1
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record.length,14
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[0],hpet_interrupt
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[1],hpet_lock
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[2],0
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[3],48
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[4],96
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[5],8
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[6],32
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[7],32
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[8],40
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[9],64
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[10],72
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[11],8
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[12],14
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,first_data_record[13],14
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,columns[1],contexts
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,columns[2],may_sleep
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/capabilities.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression2/hpet/frontend.log,1,observation,text,X86_IR_PASS drivers/char/hpet.c /workspaces/repository/results/m3-balloon-20261002/fd-route-regression2/hpet/x86/sources/drivers/char/hpet/source.ll
+m3-balloon-20261002/fd-route-regression2/image-build.log,121,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#5)
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,observation,text,"clang -fno-inline-functions -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/char -Idrivers/char '-DKBUILD_MODFILE=""drivers/char/virtio_console""' '-DKBUILD_BASENAME=""virtio_console""' '-DKBUILD_MODNAME=""virtio_console""' -D__KBUILD_MODNAME=virtio_console -o /workspaces/repository/results/m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/source.ll /workspaces/repository/kernel/drivers/char/virtio_console.c -S -emit-llvm"
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,std,gnu11
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,march,x86-64
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mtune,generic
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,DKBUILD_MODFILE,"""drivers/char/virtio_console"""
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,DKBUILD_BASENAME,"""virtio_console"""
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,DKBUILD_MODNAME,"""virtio_console"""
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,D__KBUILD_MODNAME,virtio_console
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,rows,28
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,later_rows_with_inferred_keys.length,27
+m3-balloon-20261002/fd-route-regression2/vq/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-balloon-20261002/fd-route-regression2/vq/filter.log,1,field,context,irq
+m3-balloon-20261002/fd-route-regression2/vq/filter.log,1,field,imports,0
+m3-balloon-20261002/fd-route-regression2/vq/filter.log,1,field,rejected,0
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,columns[1],context
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,columns[2],status
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/vq/imports.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,rows,1
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,first_data_record.length,5
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,first_data_record[0],out_intr
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,first_data_record[1],find_port_by_vq
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,first_data_record[2],32
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,first_data_record[3],840
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,first_data_record[4],152
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/vq/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,columns[1],contexts
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,columns[2],may_sleep
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression2/vq/capabilities.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression2/vq/frontend.log,1,observation,text,X86_IR_PASS drivers/char/virtio_console.c /workspaces/repository/results/m3-balloon-20261002/fd-route-regression2/vq/x86/sources/drivers/char/virtio_console/source.ll
+m3-balloon-20261002/image-final.log,87,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+m3-balloon-20261002/fd-route-regression/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00205-ge13712743a02 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT_DYNAMIC Fri Oct  2 01:17:02 UTC 2026"
+m3-balloon-20261002/fd-route-regression/guest.log,288,observation,text,M3_HPET_READ phase=native result=8 count=64
+m3-balloon-20261002/fd-route-regression/guest.log,288,field,phase,native
+m3-balloon-20261002/fd-route-regression/guest.log,288,field,result,8
+m3-balloon-20261002/fd-route-regression/guest.log,288,field,count,64
+m3-balloon-20261002/fd-route-regression/guest.log,294,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-balloon-20261002/fd-route-regression/guest.log,296,observation,text,libbpf: BTF loading error: -EINVAL
+m3-balloon-20261002/fd-route-regression/guest.log,322,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m3-balloon-20261002/fd-route-regression/guest.log,324,observation,text,M3_HPET_READ phase=fault result=8 count=65
+m3-balloon-20261002/fd-route-regression/guest.log,324,field,phase,fault
+m3-balloon-20261002/fd-route-regression/guest.log,324,field,result,8
+m3-balloon-20261002/fd-route-regression/guest.log,324,field,count,65
+m3-balloon-20261002/fd-route-regression/guest.log,328,observation,text,M3_HPET_READ phase=attached_native result=8 count=65
+m3-balloon-20261002/fd-route-regression/guest.log,328,field,phase,attached_native
+m3-balloon-20261002/fd-route-regression/guest.log,328,field,result,8
+m3-balloon-20261002/fd-route-regression/guest.log,328,field,count,65
+m3-balloon-20261002/fd-route-regression/guest.log,330,observation,text,M3_HPET_READ phase=component result=8 count=64
+m3-balloon-20261002/fd-route-regression/guest.log,330,field,phase,component
+m3-balloon-20261002/fd-route-regression/guest.log,330,field,result,8
+m3-balloon-20261002/fd-route-regression/guest.log,330,field,count,64
+m3-balloon-20261002/fd-route-regression/guest.log,334,observation,text,M3_HPET_READ phase=nonperiodic_native result=8 count=64
+m3-balloon-20261002/fd-route-regression/guest.log,334,field,phase,nonperiodic_native
+m3-balloon-20261002/fd-route-regression/guest.log,334,field,result,8
+m3-balloon-20261002/fd-route-regression/guest.log,334,field,count,64
+m3-balloon-20261002/fd-route-regression/guest.log,342,observation,text,M3_VQ_WRITE phase=native result=0
+m3-balloon-20261002/fd-route-regression/guest.log,342,field,phase,native
+m3-balloon-20261002/fd-route-regression/guest.log,342,field,result,0
+m3-balloon-20261002/fd-route-regression/guest.log,348,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-balloon-20261002/fd-route-regression/guest.log,350,observation,text,libbpf: BTF loading error: -EINVAL
+m3-balloon-20261002/fd-route-regression/guest.log,376,observation,text,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring."
+m3-balloon-20261002/fd-route-regression/guest.log,378,observation,text,M3_VQ_WRITE phase=fault result=0
+m3-balloon-20261002/fd-route-regression/guest.log,378,field,phase,fault
+m3-balloon-20261002/fd-route-regression/guest.log,378,field,result,0
+m3-balloon-20261002/fd-route-regression/guest.log,382,observation,text,M3_VQ_WRITE phase=attached_native result=0
+m3-balloon-20261002/fd-route-regression/guest.log,382,field,phase,attached_native
+m3-balloon-20261002/fd-route-regression/guest.log,382,field,result,0
+m3-balloon-20261002/fd-route-regression/guest.log,390,observation,text,M3_VQ_WRITE phase=component result=0
+m3-balloon-20261002/fd-route-regression/guest.log,390,field,phase,component
+m3-balloon-20261002/fd-route-regression/guest.log,390,field,result,0
+m3-balloon-20261002/fd-route-regression/guest.log,394,observation,text,M3_VQ_WRITE phase=return_native result=0
+m3-balloon-20261002/fd-route-regression/guest.log,394,field,phase,return_native
+m3-balloon-20261002/fd-route-regression/guest.log,394,field,result,0
+m3-balloon-20261002/fd-route-regression/guest.log,398,observation,text,M3_VQ_PASS
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/char -Idrivers/char '-DKBUILD_MODFILE=""drivers/char/hpet""' '-DKBUILD_BASENAME=""hpet""' '-DKBUILD_MODNAME=""hpet""' -D__KBUILD_MODNAME=hpet -o /workspaces/repository/results/m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/source.ll /workspaces/repository/kernel/drivers/char/hpet.c -S -emit-llvm"
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,std,gnu11
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,march,x86-64
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mtune,generic
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,DKBUILD_MODFILE,"""drivers/char/hpet"""
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,DKBUILD_BASENAME,"""hpet"""
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,DKBUILD_MODNAME,"""hpet"""
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/command.txt,1,field,D__KBUILD_MODNAME,hpet
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,rows,82
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/forms.tsv,0,json,later_rows_with_inferred_keys.length,81
+m3-balloon-20261002/fd-route-regression/hpet/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-balloon-20261002/fd-route-regression/hpet/filter.log,1,field,context,irq
+m3-balloon-20261002/fd-route-regression/hpet/filter.log,1,field,imports,0
+m3-balloon-20261002/fd-route-regression/hpet/filter.log,1,field,rejected,0
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,columns[1],context
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,columns[2],status
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/hpet/imports.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,rows,1
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record.length,14
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[0],hpet_interrupt
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[1],hpet_lock
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[2],0
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[3],48
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[4],96
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[5],8
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[6],32
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[7],32
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[8],40
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[9],64
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[10],72
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[11],8
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[12],14
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,first_data_record[13],14
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/hpet/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,columns[1],contexts
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,columns[2],may_sleep
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/hpet/capabilities.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression/hpet/frontend.log,1,observation,text,X86_IR_PASS drivers/char/hpet.c /workspaces/repository/results/m3-balloon-20261002/fd-route-regression/hpet/x86/sources/drivers/char/hpet/source.ll
+m3-balloon-20261002/fd-route-regression/image-build.log,79,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,observation,text,"clang -fno-inline-functions -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/char -Idrivers/char '-DKBUILD_MODFILE=""drivers/char/virtio_console""' '-DKBUILD_BASENAME=""virtio_console""' '-DKBUILD_MODNAME=""virtio_console""' -D__KBUILD_MODNAME=virtio_console -o /workspaces/repository/results/m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/source.ll /workspaces/repository/kernel/drivers/char/virtio_console.c -S -emit-llvm"
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,std,gnu11
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,march,x86-64
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mtune,generic
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,DKBUILD_MODFILE,"""drivers/char/virtio_console"""
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,DKBUILD_BASENAME,"""virtio_console"""
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,DKBUILD_MODNAME,"""virtio_console"""
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/command.txt,1,field,D__KBUILD_MODNAME,virtio_console
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,rows,28
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/forms.tsv,0,json,later_rows_with_inferred_keys.length,27
+m3-balloon-20261002/fd-route-regression/vq/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-balloon-20261002/fd-route-regression/vq/filter.log,1,field,context,irq
+m3-balloon-20261002/fd-route-regression/vq/filter.log,1,field,imports,0
+m3-balloon-20261002/fd-route-regression/vq/filter.log,1,field,rejected,0
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,columns[1],context
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,columns[2],status
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/vq/imports.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,rows,1
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,first_data_record.length,5
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,first_data_record[0],out_intr
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,first_data_record[1],find_port_by_vq
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,first_data_record[2],32
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,first_data_record[3],840
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,first_data_record[4],152
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/vq/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,rows,0
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,columns.length,3
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,columns[0],import
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,columns[1],contexts
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,columns[2],may_sleep
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/fd-route-regression/vq/capabilities.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/fd-route-regression/vq/frontend.log,1,observation,text,X86_IR_PASS drivers/char/virtio_console.c /workspaces/repository/results/m3-balloon-20261002/fd-route-regression/vq/x86/sources/drivers/char/virtio_console/source.ll
+m3-balloon-20261002/frontend.log,1,observation,text,X86_IR_PASS drivers/virtio/virtio_balloon.c /workspaces/repository/results/m3-balloon-20261002/x86/sources/drivers/virtio/virtio_balloon/source.ll
+m3-balloon-20261002/live1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00204-gf1b88ef8fb9e-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT_DYNAMIC Fri Oct  2 01:11:32 UTC 2026"
+m3-balloon-20261002/live1/guest.log,350,observation,text,libbpf: Error loading ELF section .BTF.ext: -EINVAL. Ignored and continue.
+m3-balloon-20261002/live1/guest.log,354,observation,text,M3_BALLOON_LOAD_FAIL path=/source.bpf.o
+m3-balloon-20261002/live1/guest.log,354,field,path,/source.bpf.o
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/virtio -Idrivers/virtio '-DKBUILD_MODFILE=""drivers/virtio/virtio_balloon""' '-DKBUILD_BASENAME=""virtio_balloon""' '-DKBUILD_MODNAME=""virtio_balloon""' -D__KBUILD_MODNAME=virtio_balloon -o /workspaces/repository/results/m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/source.ll /workspaces/repository/kernel/drivers/virtio/virtio_balloon.c -S -emit-llvm"
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,std,gnu11
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,march,x86-64
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mtune,generic
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_MODFILE,"""drivers/virtio/virtio_balloon"""
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_BASENAME,"""virtio_balloon"""
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_MODNAME,"""virtio_balloon"""
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,D__KBUILD_MODNAME,virtio_balloon
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,rows,20
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,later_rows_with_inferred_keys.length,19
+m3-balloon-20261002/provider/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-balloon-20261002/provider/filter.log,1,field,context,irq
+m3-balloon-20261002/provider/filter.log,1,field,imports,0
+m3-balloon-20261002/provider/filter.log,1,field,rejected,0
+m3-balloon-20261002/provider/layout.tsv,0,json,rows,7
+m3-balloon-20261002/provider/layout.tsv,0,json,columns.length,2
+m3-balloon-20261002/provider/layout.tsv,0,json,columns[0],field
+m3-balloon-20261002/provider/layout.tsv,0,json,columns[1],offset
+m3-balloon-20261002/provider/layout.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider/layout.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows.length,7
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[0].field,CALLBACK
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[0].offset,balloon_ack
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[1].field,QSIZE
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[1].offset,64
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[2].field,DSIZE
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[2].offset,856
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[3].field,OSIZE
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[3].offset,1656
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[4].field,VDEV
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[4].offset,32
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[5].field,DPRIV
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[5].offset,840
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[6].field,WAIT
+m3-balloon-20261002/provider/layout.tsv,0,json,small_rows[6].offset,208
+m3-balloon-20261002/provider/imports.tsv,0,json,rows,0
+m3-balloon-20261002/provider/imports.tsv,0,json,columns.length,3
+m3-balloon-20261002/provider/imports.tsv,0,json,columns[0],import
+m3-balloon-20261002/provider/imports.tsv,0,json,columns[1],context
+m3-balloon-20261002/provider/imports.tsv,0,json,columns[2],status
+m3-balloon-20261002/provider/imports.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider/imports.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider/imports.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/provider/route.tsv,0,json,rows,1
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record.length,6
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record[0],balloon_ack
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record[1],virtballoon_probe
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record[2],virtballoon_remove
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record[3],32
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record[4],840
+m3-balloon-20261002/provider/route.tsv,0,json,first_data_record[5],208
+m3-balloon-20261002/provider/route.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider/route.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-balloon-20261002/provider/capabilities.tsv,0,json,rows,0
+m3-balloon-20261002/provider/capabilities.tsv,0,json,columns.length,3
+m3-balloon-20261002/provider/capabilities.tsv,0,json,columns[0],import
+m3-balloon-20261002/provider/capabilities.tsv,0,json,columns[1],contexts
+m3-balloon-20261002/provider/capabilities.tsv,0,json,columns[2],may_sleep
+m3-balloon-20261002/provider/capabilities.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider/capabilities.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider/capabilities.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/provider/frontend.log,1,observation,text,X86_IR_PASS drivers/virtio/virtio_balloon.c /workspaces/repository/results/m3-balloon-20261002/provider/x86/sources/drivers/virtio/virtio_balloon/source.ll
+m3-balloon-20261002/image-build.log,254,observation,text,CC      arch/x86/boot/compressed/error.o
+m3-balloon-20261002/image-build.log,288,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,observation,text,"clang -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werror=strict-prototypes -Wno-format-security -Wno-trigraphs -Wno-frame-address -Wno-address-of-packed-member -Wmissing-declarations -Wmissing-prototypes -Wframe-larger-than=2048 -Wno-format-overflow-non-kprintf -Wno-format-truncation-non-kprintf -Wno-type-limits -Wno-pointer-sign -Wcast-function-type -Wimplicit-fallthrough -Werror=date-time -Werror=incompatible-pointer-types -Wenum-conversion -Wunused -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-format-overflow -Wno-override-init -Wno-pointer-to-enum-cast -Wno-tautological-constant-out-of-range-compare -Wno-unaligned-access -Wno-enum-compare-conditional -Wno-missing-field-initializers -Wno-shift-negative-value -Wno-enum-enum-conversion -Wno-sign-compare -Wno-unused-parameter -g -I/workspaces/repository/kernel/drivers/virtio -Idrivers/virtio '-DKBUILD_MODFILE=""drivers/virtio/virtio_balloon""' '-DKBUILD_BASENAME=""virtio_balloon""' '-DKBUILD_MODNAME=""virtio_balloon""' -D__KBUILD_MODNAME=virtio_balloon -o /workspaces/repository/results/m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/source.ll /workspaces/repository/kernel/drivers/virtio/virtio_balloon.c -S -emit-llvm"
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,target,x86_64-linux-gnu
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,unknown-warning-option
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,ignored-optimization-argument
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,option-ignored
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,unused-command-line-argument
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fmacro-prefix-map,/workspaces/repository/kernel/=
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,std,gnu11
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fcf-protection,branch
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,falign-loops,1
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-alignment,8
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,march,x86-64
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mtune,generic
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mcmodel,kernel
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-protector-guard-reg,gs
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mstack-protector-guard-symbol,__ref_stack_chk_guard
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,mfunction-return,thunk-extern
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fpatchable-function-entry,"16,16"
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,ftrivial-auto-var-init,zero
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,falign-functions,16
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,fstrict-flex-arrays,3
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,implicit-function-declaration
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,implicit-int
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,return-type
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,strict-prototypes
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Wframe-larger-than,2048
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,date-time
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,Werror,incompatible-pointer-types
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_MODFILE,"""drivers/virtio/virtio_balloon"""
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_BASENAME,"""virtio_balloon"""
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,DKBUILD_MODNAME,"""virtio_balloon"""
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/command.txt,1,field,D__KBUILD_MODNAME,virtio_balloon
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,rows,20
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record.length,7
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[0],module_asm
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[1],LnNlY3Rpb24JIi5pbml0Y2FsbDYuaW5pdCIsICJhIgkJ
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[2],
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[3],
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[4],<module>
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[5],1
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,first_data_record[6],module
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/forms.tsv,0,json,later_rows_with_inferred_keys.length,19
+m3-balloon-20261002/provider2/filter.log,1,observation,text,context=irq imports=0 rejected=0
+m3-balloon-20261002/provider2/filter.log,1,field,context,irq
+m3-balloon-20261002/provider2/filter.log,1,field,imports,0
+m3-balloon-20261002/provider2/filter.log,1,field,rejected,0
+m3-balloon-20261002/provider2/layout.tsv,0,json,rows,7
+m3-balloon-20261002/provider2/layout.tsv,0,json,columns.length,2
+m3-balloon-20261002/provider2/layout.tsv,0,json,columns[0],field
+m3-balloon-20261002/provider2/layout.tsv,0,json,columns[1],offset
+m3-balloon-20261002/provider2/layout.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider2/layout.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows.length,7
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[0].field,CALLBACK
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[0].offset,balloon_ack
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[1].field,QSIZE
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[1].offset,64
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[2].field,DSIZE
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[2].offset,856
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[3].field,OSIZE
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[3].offset,1656
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[4].field,VDEV
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[4].offset,32
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[5].field,DPRIV
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[5].offset,840
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[6].field,WAIT
+m3-balloon-20261002/provider2/layout.tsv,0,json,small_rows[6].offset,208
+m3-balloon-20261002/provider2/imports.tsv,0,json,rows,0
+m3-balloon-20261002/provider2/imports.tsv,0,json,columns.length,3
+m3-balloon-20261002/provider2/imports.tsv,0,json,columns[0],import
+m3-balloon-20261002/provider2/imports.tsv,0,json,columns[1],context
+m3-balloon-20261002/provider2/imports.tsv,0,json,columns[2],status
+m3-balloon-20261002/provider2/imports.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider2/imports.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider2/imports.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/provider2/route.tsv,0,json,rows,1
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record.length,6
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record[0],balloon_ack
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record[1],virtballoon_probe
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record[2],virtballoon_remove
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record[3],32
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record[4],840
+m3-balloon-20261002/provider2/route.tsv,0,json,first_data_record[5],208
+m3-balloon-20261002/provider2/route.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider2/route.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider2/route.tsv,0,json,later_rows_with_inferred_keys.length,0
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,rows,0
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,columns.length,3
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,columns[0],import
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,columns[1],contexts
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,columns[2],may_sleep
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,malformed_rows,0
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,outcomes.length,0
+m3-balloon-20261002/provider2/capabilities.tsv,0,json,small_rows.length,0
+m3-balloon-20261002/provider2/frontend.log,1,observation,text,X86_IR_PASS drivers/virtio/virtio_balloon.c /workspaces/repository/results/m3-balloon-20261002/provider2/x86/sources/drivers/virtio/virtio_balloon/source.ll

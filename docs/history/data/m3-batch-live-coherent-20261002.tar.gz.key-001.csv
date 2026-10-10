@@ -1736,26 +1736,7 @@ m3-batch-live-coherent-20261002/planner-coverage.tsv,0,json,small_rows[336].obje
 m3-batch-live-coherent-20261002/planner-coverage.tsv,0,json,small_rows[336].subset,outside
 m3-batch-live-coherent-20261002/planner-coverage.tsv,0,json,small_rows[336].reasons,"cross_unit_entry_uncut,unknown_private_ownership,unmapped_import,btf_type_unverified"
 m3-batch-live-coherent-20261002/planner-coverage.tsv,0,json,small_rows[336].unmapped_imports,1
-m3-batch-live-coherent-20261002/inputs.txt,1,observation,text,planner_sha256=5e2e53e5fdb75449ef00f2a0e53c933743134cf7653b37fc659704c98e8ca9cb
-m3-batch-live-coherent-20261002/inputs.txt,1,field,planner_sha256,5e2e53e5fdb75449ef00f2a0e53c933743134cf7653b37fc659704c98e8ca9cb
-m3-batch-live-coherent-20261002/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-live-coherent-20261002/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-live-coherent-20261002/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -1780,7 +1761,6 @@ m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-live-coherent-20261002/arena_abi_pass.so
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,3,observation,text,Thread model: posix
@@ -1797,25 +1777,10 @@ m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offset
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile.log,123,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:406:3: error: call to undeclared function 'outb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,compile_exit,1
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,.length,14
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -1840,7 +1805,6 @@ m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/command.txt,1
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-live-coherent-20261002/arena_abi_pass.so
-m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-live-coherent-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -2006,10 +1970,6 @@ m3-batch-live-coherent-20261002/packages/char/package-plan.json,0,json,tables[0]
 m3-batch-live-coherent-20261002/packages/char/package-plan.json,0,json,tables[1],zero_fops
 m3-batch-live-coherent-20261002/packages/char/package-plan.json,0,json,tables[2],full_fops
 m3-batch-live-coherent-20261002/packages/char/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/char/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/char/source
-m3-batch-live-coherent-20261002/packages/char/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/char/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-live-coherent-20261002/packages/char/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/char/source
 m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
 m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,ops_type,file_operations
@@ -2138,15 +2098,6 @@ m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,t
 m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,tables[1],zero_fops
 m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,tables[2],full_fops
 m3-batch-live-coherent-20261002/packages/char/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,1,observation,text,PACKAGE_SEAL table=null_fops+zero_fops+full_fops effects=7 mask=0xce
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,1,field,table,null_fops+zero_fops+full_fops
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,1,field,effects,7
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,1,field,mask,0xce
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=null_fops+zero_fops+full_fops methods=13 mask=0xce package=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/char/package
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,2,field,tables,null_fops+zero_fops+full_fops
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,2,field,methods,13
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,2,field,mask,0xce
-m3-batch-live-coherent-20261002/packages/char/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/char/package
 m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,.length,22
 m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2170,13 +2121,6 @@ m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,[18],--t
 m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,[19],full_fops
 m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,[20],--handle-base
 m3-batch-live-coherent-20261002/packages/char/batch-command.json,0,json,[21],0xe4000001
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/batch-command.json,0,json,.length,20
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2231,10 +2175,6 @@ m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/pack
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-plan.json,0,json,method_mask,128
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/loop.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,field,source,drivers/block/loop.c
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/block/loop.c
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,table,loop_ctl_fops
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,ops_type,file_operations
@@ -2251,15 +2191,6 @@ m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/pack
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,method_mask,128
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,observation,text,PACKAGE_SEAL table=loop_ctl_fops effects=0 mask=0x80
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,field,table,loop_ctl_fops
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,field,effects,0
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,field,mask,0x80
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=loop_ctl_fops methods=1 mask=0x80 package=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,tables,loop_ctl_fops
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,methods,1
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,mask,0x80
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,.length,18
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2279,10 +2210,6 @@ m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batc
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[15],loop_ctl_fops
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/source
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/source
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/file-imports.tsv,0,json,rows,1
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-live-coherent-20261002/packages/drivers_block_loop.c_loop_ctl_fops/file-imports.tsv,0,json,columns[0],target
@@ -2324,10 +2251,6 @@ m3-batch-live-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2
 m3-batch-live-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].target,veth_get_iflink
 m3-batch-live-coherent-20261002/packages/veth/package-plan.json,0,json,methods[2].method_id,7
 m3-batch-live-coherent-20261002/packages/veth/package-plan.json,0,json,method_mask,146
-m3-batch-live-coherent-20261002/packages/veth/source-compile.log,1,observation,text,compile_exit=0 source=drivers/net/veth.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/veth/source
-m3-batch-live-coherent-20261002/packages/veth/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/veth/source-compile.log,1,field,source,drivers/net/veth.c
-m3-batch-live-coherent-20261002/packages/veth/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/veth/source
 m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/net/veth.c
 m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,table,veth_netdev_ops
 m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,ops_type,net_device_ops
@@ -2357,15 +2280,6 @@ m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,m
 m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].target,veth_get_iflink
 m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,methods[2].method_id,7
 m3-batch-live-coherent-20261002/packages/veth/package/package-plan.json,0,json,method_mask,146
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,1,observation,text,PACKAGE_SEAL table=veth_netdev_ops effects=14 mask=0x92
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,1,field,table,veth_netdev_ops
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,1,field,effects,14
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,1,field,mask,0x92
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=veth_netdev_ops methods=3 mask=0x92 package=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/veth/package
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,2,field,tables,veth_netdev_ops
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,2,field,methods,3
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,2,field,mask,0x92
-m3-batch-live-coherent-20261002/packages/veth/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/veth/package
 m3-batch-live-coherent-20261002/packages/veth/batch-command.json,0,json,.length,16
 m3-batch-live-coherent-20261002/packages/veth/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/veth/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2425,10 +2339,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package-
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.json,0,json,method_mask,128
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/source
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,table,memory_fops
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,ops_type,file_operations
@@ -2445,15 +2355,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,method_mask,128
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,observation,text,PACKAGE_SEAL table=memory_fops effects=0 mask=0x80
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,field,table,memory_fops
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,field,effects,0
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,field,mask,0x80
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=memory_fops methods=1 mask=0x80 package=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,tables,memory_fops
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,methods,1
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,mask,0x80
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/package
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,.length,18
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2473,10 +2374,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-co
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[15],memory_fops
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/source
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/source
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,rows,1
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,columns[0],target
@@ -2489,13 +2386,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imp
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,small_rows[0].status,compiled
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/nvram.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,field,source,drivers/char/nvram.c
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-command.json,0,json,.length,18
 m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2548,10 +2438,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package-p
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.json,0,json,method_mask,128
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/misc.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,field,source,drivers/char/misc.c
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/source
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/misc.c
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,table,misc_fops
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,ops_type,file_operations
@@ -2568,15 +2454,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/p
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,method_mask,128
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,observation,text,PACKAGE_SEAL table=misc_fops effects=0 mask=0x80
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,field,table,misc_fops
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,field,effects,0
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,field,mask,0x80
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=misc_fops methods=1 mask=0x80 package=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,tables,misc_fops
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,methods,1
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,mask,0x80
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/package
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,.length,18
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2596,10 +2473,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-com
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[15],misc_fops
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/source
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/source
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,rows,1
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,columns[0],target
@@ -2612,10 +2485,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-impo
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,small_rows[0].status,compiled
 m3-batch-live-coherent-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
-m3-batch-live-coherent-20261002/packages/null_blk/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/null_blk/source
-m3-batch-live-coherent-20261002/packages/null_blk/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/null_blk/source-compile.log,1,field,source,drivers/block/null_blk/main.c
-m3-batch-live-coherent-20261002/packages/null_blk/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/null_blk/source
 m3-batch-live-coherent-20261002/packages/null_blk/batch-command.json,0,json,.length,16
 m3-batch-live-coherent-20261002/packages/null_blk/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/null_blk/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2653,10 +2522,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrde
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/unsupported-methods.tsv,0,json,malformed_rows,0
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/unsupported-methods.tsv,0,json,outcomes.length,0
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/unsupported-methods.tsv,0,json,small_rows.length,0
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/hw_random/core.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,source,drivers/char/hw_random/core.c
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,.length,18
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2676,10 +2541,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrde
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[15],rng_chrdev_ops
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[16],--handle-base
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/source
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/source
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/file-imports.tsv,0,json,rows,1
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/file-imports.tsv,0,json,columns.length,3
 m3-batch-live-coherent-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/file-imports.tsv,0,json,columns[0],target
@@ -2746,10 +2607,6 @@ m3-batch-live-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[
 m3-batch-live-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].target,dummy_change_carrier
 m3-batch-live-coherent-20261002/packages/dummy/package-plan.json,0,json,methods[5].method_id,6
 m3-batch-live-coherent-20261002/packages/dummy/package-plan.json,0,json,method_mask,126
-m3-batch-live-coherent-20261002/packages/dummy/source-compile.log,1,observation,text,compile_exit=0 source=drivers/net/dummy.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/dummy/source
-m3-batch-live-coherent-20261002/packages/dummy/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/dummy/source-compile.log,1,field,source,drivers/net/dummy.c
-m3-batch-live-coherent-20261002/packages/dummy/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/dummy/source
 m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,source,drivers/net/dummy.c
 m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,table,dummy_netdev_ops
 m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,ops_type,net_device_ops
@@ -2804,15 +2661,6 @@ m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,
 m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].target,dummy_change_carrier
 m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].method_id,6
 m3-batch-live-coherent-20261002/packages/dummy/package/package-plan.json,0,json,method_mask,126
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,1,observation,text,PACKAGE_SEAL table=dummy_netdev_ops effects=8 mask=0x7e
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,1,field,table,dummy_netdev_ops
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,1,field,effects,8
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,1,field,mask,0x7e
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=dummy_netdev_ops methods=6 mask=0x7e package=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/dummy/package
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,2,field,tables,dummy_netdev_ops
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,2,field,methods,6
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,2,field,mask,0x7e
-m3-batch-live-coherent-20261002/packages/dummy/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/dummy/package
 m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,.length,16
 m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2830,10 +2678,6 @@ m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,[12],--
 m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,[13],/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/dummy
 m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,[14],--table
 m3-batch-live-coherent-20261002/packages/dummy/batch-command.json,0,json,[15],dummy_netdev_ops
-m3-batch-live-coherent-20261002/packages/drivers_block_brd/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_brd/source
-m3-batch-live-coherent-20261002/packages/drivers_block_brd/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_block_brd/source-compile.log,1,field,source,drivers/block/brd.c
-m3-batch-live-coherent-20261002/packages/drivers_block_brd/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_brd/source
 m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,json,.length,16
 m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2851,13 +2695,6 @@ m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,
 m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,json,[13],/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_block_brd
 m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,json,[14],--table
 m3-batch-live-coherent-20261002/packages/drivers_block_brd/batch-command.json,0,json,[15],brd_fops
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/hpet.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,field,source,drivers/char/hpet.c
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,.length,18
 m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2922,10 +2759,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/unsupported
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-methods.tsv,0,json,malformed_rows,0
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-methods.tsv,0,json,outcomes.length,0
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-methods.tsv,0,json,small_rows.length,0
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/source
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/source
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,.length,20
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2949,45 +2782,6 @@ m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/batch-comma
 m3-batch-live-coherent-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[19],0xe4000001
 m3-batch-live-coherent-20261002/char-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-live-coherent-20261002/char-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
-m3-batch-live-coherent-20261002/char-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-live-coherent-20261002/char-kvm/guest.log,16,field,console,ttyS0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,16,field,init,/init
-m3-batch-live-coherent-20261002/char-kvm/guest.log,16,field,panic,-1
-m3-batch-live-coherent-20261002/char-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-live-coherent-20261002/char-kvm/guest.log,74,observation,text,[    0.002379] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-live-coherent-20261002/char-kvm/guest.log,226,observation,text,"[    1.835976]   ""trace_clock=local"""
-m3-batch-live-coherent-20261002/char-kvm/guest.log,226,field,trace_clock,"local"""
-m3-batch-live-coherent-20261002/char-kvm/guest.log,276,observation,text,M3_LIVE_FD name=null fd=5 inode_route=attached
-m3-batch-live-coherent-20261002/char-kvm/guest.log,276,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,276,field,fd,5
-m3-batch-live-coherent-20261002/char-kvm/guest.log,276,field,inode_route,attached
-m3-batch-live-coherent-20261002/char-kvm/guest.log,278,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,278,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,278,field,count,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,278,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,280,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,280,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,280,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,280,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,282,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,282,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,282,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,282,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,284,observation,text,M3_NATIVE_ROUTE name=null linux_entries=3
-m3-batch-live-coherent-20261002/char-kvm/guest.log,284,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,284,field,linux_entries,3
-m3-batch-live-coherent-20261002/char-kvm/guest.log,286,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,286,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,286,field,count,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,286,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,288,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,288,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,288,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,288,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,290,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,290,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,290,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,290,field,errno,0
 m3-batch-live-coherent-20261002/char-kvm/guest.log,292,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
 m3-batch-live-coherent-20261002/char-kvm/guest.log,292,field,name,null
 m3-batch-live-coherent-20261002/char-kvm/guest.log,292,field,linux_entries,6
@@ -2995,187 +2789,29 @@ m3-batch-live-coherent-20261002/char-kvm/guest.log,294,observation,text,M3_FIRST
 m3-batch-live-coherent-20261002/char-kvm/guest.log,294,field,native_calls,2008
 m3-batch-live-coherent-20261002/char-kvm/guest.log,296,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
 m3-batch-live-coherent-20261002/char-kvm/guest.log,296,field,provider_fd,6
-m3-batch-live-coherent-20261002/char-kvm/guest.log,298,observation,text,M3_PUBLISHED handle=3825205249 role=3825205505
-m3-batch-live-coherent-20261002/char-kvm/guest.log,298,field,handle,3825205249
-m3-batch-live-coherent-20261002/char-kvm/guest.log,298,field,role,3825205505
 m3-batch-live-coherent-20261002/char-kvm/guest.log,300,observation,text,M3_TWO_GATE_HANDOFF_PASS name=null
 m3-batch-live-coherent-20261002/char-kvm/guest.log,300,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,302,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,302,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,302,field,count,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,302,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,304,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,304,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,304,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,304,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,306,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,306,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,306,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,306,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,308,observation,text,M3_VECTOR name=null read=0 write=64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,308,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,308,field,read,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,308,field,write,64
 m3-batch-live-coherent-20261002/char-kvm/guest.log,310,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
 m3-batch-live-coherent-20261002/char-kvm/guest.log,310,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,312,observation,text,M3_READ name=null count=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,312,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,312,field,count,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,312,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,314,observation,text,M3_WRITE name=null count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,314,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,314,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,314,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,316,observation,text,M3_LLSEEK name=null pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,316,field,name,null
-m3-batch-live-coherent-20261002/char-kvm/guest.log,316,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,316,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,318,observation,text,M3_LIVE_FD name=zero fd=5 inode_route=attached
-m3-batch-live-coherent-20261002/char-kvm/guest.log,318,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,318,field,fd,5
-m3-batch-live-coherent-20261002/char-kvm/guest.log,318,field,inode_route,attached
-m3-batch-live-coherent-20261002/char-kvm/guest.log,320,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,320,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,320,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,320,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,322,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,322,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,322,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,322,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,324,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,324,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,324,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,324,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,326,observation,text,M3_NATIVE_ROUTE name=zero linux_entries=3
-m3-batch-live-coherent-20261002/char-kvm/guest.log,326,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,326,field,linux_entries,3
-m3-batch-live-coherent-20261002/char-kvm/guest.log,328,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,328,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,328,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,328,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,330,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,330,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,330,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,330,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,332,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,332,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,332,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,332,field,errno,0
 m3-batch-live-coherent-20261002/char-kvm/guest.log,334,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
 m3-batch-live-coherent-20261002/char-kvm/guest.log,334,field,name,zero
 m3-batch-live-coherent-20261002/char-kvm/guest.log,334,field,linux_entries,6
 m3-batch-live-coherent-20261002/char-kvm/guest.log,336,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
 m3-batch-live-coherent-20261002/char-kvm/guest.log,336,field,provider_fd,8
-m3-batch-live-coherent-20261002/char-kvm/guest.log,338,observation,text,M3_PUBLISHED handle=3825205250 role=3825205506
-m3-batch-live-coherent-20261002/char-kvm/guest.log,338,field,handle,3825205250
-m3-batch-live-coherent-20261002/char-kvm/guest.log,338,field,role,3825205506
 m3-batch-live-coherent-20261002/char-kvm/guest.log,340,observation,text,M3_TWO_GATE_HANDOFF_PASS name=zero
 m3-batch-live-coherent-20261002/char-kvm/guest.log,340,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,342,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,342,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,342,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,342,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,344,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,344,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,344,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,344,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,346,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,346,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,346,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,346,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,348,observation,text,M3_VECTOR name=zero read=64 write=64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,348,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,348,field,read,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,348,field,write,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,350,observation,text,M3_LARGE_ZERO_READ count=16384
-m3-batch-live-coherent-20261002/char-kvm/guest.log,350,field,count,16384
 m3-batch-live-coherent-20261002/char-kvm/guest.log,352,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
 m3-batch-live-coherent-20261002/char-kvm/guest.log,352,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,354,observation,text,M3_READ name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,354,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,354,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,354,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,356,observation,text,M3_WRITE name=zero count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,356,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,356,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,356,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,358,observation,text,M3_LLSEEK name=zero pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,358,field,name,zero
-m3-batch-live-coherent-20261002/char-kvm/guest.log,358,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,358,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,360,observation,text,M3_LIVE_FD name=full fd=5 inode_route=attached
-m3-batch-live-coherent-20261002/char-kvm/guest.log,360,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,360,field,fd,5
-m3-batch-live-coherent-20261002/char-kvm/guest.log,360,field,inode_route,attached
-m3-batch-live-coherent-20261002/char-kvm/guest.log,362,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,362,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,362,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,362,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,364,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,364,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,364,field,count,-1
-m3-batch-live-coherent-20261002/char-kvm/guest.log,364,field,errno,28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,366,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,366,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,366,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,366,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,368,observation,text,M3_NATIVE_ROUTE name=full linux_entries=3
-m3-batch-live-coherent-20261002/char-kvm/guest.log,368,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,368,field,linux_entries,3
-m3-batch-live-coherent-20261002/char-kvm/guest.log,370,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,370,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,370,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,370,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,372,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,372,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,372,field,count,-1
-m3-batch-live-coherent-20261002/char-kvm/guest.log,372,field,errno,28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,374,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,374,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,374,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,374,field,errno,0
 m3-batch-live-coherent-20261002/char-kvm/guest.log,376,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
 m3-batch-live-coherent-20261002/char-kvm/guest.log,376,field,name,full
 m3-batch-live-coherent-20261002/char-kvm/guest.log,376,field,linux_entries,6
 m3-batch-live-coherent-20261002/char-kvm/guest.log,378,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
 m3-batch-live-coherent-20261002/char-kvm/guest.log,378,field,provider_fd,10
-m3-batch-live-coherent-20261002/char-kvm/guest.log,380,observation,text,M3_PUBLISHED handle=3825205251 role=3825205507
-m3-batch-live-coherent-20261002/char-kvm/guest.log,380,field,handle,3825205251
-m3-batch-live-coherent-20261002/char-kvm/guest.log,380,field,role,3825205507
 m3-batch-live-coherent-20261002/char-kvm/guest.log,382,observation,text,M3_TWO_GATE_HANDOFF_PASS name=full
 m3-batch-live-coherent-20261002/char-kvm/guest.log,382,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,384,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,384,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,384,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,384,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,386,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,386,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,386,field,count,-1
-m3-batch-live-coherent-20261002/char-kvm/guest.log,386,field,errno,28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,388,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,388,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,388,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,388,field,errno,0
 m3-batch-live-coherent-20261002/char-kvm/guest.log,390,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
 m3-batch-live-coherent-20261002/char-kvm/guest.log,390,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,392,observation,text,M3_READ name=full count=64 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,392,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,392,field,count,64
-m3-batch-live-coherent-20261002/char-kvm/guest.log,392,field,errno,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,394,observation,text,M3_WRITE name=full count=-1 errno=28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,394,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,394,field,count,-1
-m3-batch-live-coherent-20261002/char-kvm/guest.log,394,field,errno,28
-m3-batch-live-coherent-20261002/char-kvm/guest.log,396,observation,text,M3_LLSEEK name=full pos=0 errno=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,396,field,name,full
-m3-batch-live-coherent-20261002/char-kvm/guest.log,396,field,pos,0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,396,field,errno,0
 m3-batch-live-coherent-20261002/char-kvm/guest.log,398,observation,text,M3_CHAR_NATIVE_PASS
-m3-batch-live-coherent-20261002/char-kvm/guest.log,400,observation,text,M3_CHAR_ORACLE_RC=0
-m3-batch-live-coherent-20261002/char-kvm/guest.log,400,field,M3_CHAR_ORACLE_RC,0
-m3-batch-live-coherent-20261002/char-kvm/batch-runner.log,1,observation,text,M3_RUN=/workspaces/repository/results/m3-batch-live-coherent-20261002/char-kvm QEMU_RC=1
-m3-batch-live-coherent-20261002/char-kvm/batch-runner.log,1,field,M3_RUN,/workspaces/repository/results/m3-batch-live-coherent-20261002/char-kvm
-m3-batch-live-coherent-20261002/char-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-live-coherent-20261002/char-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-live-coherent-20261002/char-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-live-coherent-20261002/char-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/char/run-native-kvm.sh
@@ -3188,66 +2824,12 @@ m3-batch-live-coherent-20261002/char-kvm/command.txt,2,observation,text,build=/w
 m3-batch-live-coherent-20261002/char-kvm/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-live-coherent-20261002/veth-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,16,field,console,ttyS0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,16,field,init,/init
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,16,field,panic,-1
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,74,observation,text,[    0.002384] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,184,observation,text,"[    2.265088] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,270,observation,text,"[    2.554246]   ""trace_clock=local"""
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,270,field,trace_clock,"local"""
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,324,observation,text,VETH_INSMOD_RC=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,324,field,VETH_INSMOD_RC,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,330,observation,text,VETH_GRO_OFF_RC=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,330,field,VETH_GRO_OFF_RC,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,338,observation,text,M2_TRAFFIC phase=native before=2 after=7 ping_status=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,338,field,phase,native
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,338,field,before,2
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,338,field,after,7
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,338,field,ping_status,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,340,observation,text,M2_TRAFFIC phase=fault-rollback before=7 after=13 ping_status=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,340,field,phase,fault-rollback
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,340,field,before,7
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,340,field,after,13
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,340,field,ping_status,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,342,observation,text,M2_FAULT linux=11 component=0 faults=1
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,342,field,linux,11
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,342,field,component,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,342,field,faults,1
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,344,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,344,field,provider_fd,5
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,346,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,346,field,handle,3808428033
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,346,field,role,3808428034
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,348,observation,text,M2_TRAFFIC phase=component before=13 after=18 ping_status=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,348,field,phase,component
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,348,field,before,13
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,348,field,after,18
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,348,field,ping_status,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,350,observation,text,M2_COMPONENT linux=11 component=5 faults=1
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,350,field,linux,11
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,350,field,component,5
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,350,field,faults,1
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,352,observation,text,M2_VETH_SOURCE_IFLINK entries=1 peer_ifindex=2
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,352,field,entries,1
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,352,field,peer_ifindex,2
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,354,observation,text,M2_DELEGATED entries=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,354,field,entries,0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,356,observation,text,M2_TRAFFIC phase=return-native before=18 after=23 ping_status=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,356,field,phase,return-native
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,356,field,before,18
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,356,field,after,23
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,356,field,ping_status,0
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,358,observation,text,M2_ORACLE_PASS packets=23 fault_rollback=1 component_entries=6
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,358,field,packets,23
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,358,field,fault_rollback,1
 m3-batch-live-coherent-20261002/veth-kvm/guest.log,358,field,component_entries,6
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,360,observation,text,M2_ORACLE_RC=0
-m3-batch-live-coherent-20261002/veth-kvm/guest.log,360,field,M2_ORACLE_RC,0
-m3-batch-live-coherent-20261002/veth-kvm/batch-runner.log,1,observation,text,M2_RUN=/workspaces/repository/results/m3-batch-live-coherent-20261002/veth-kvm QEMU_RC=1
-m3-batch-live-coherent-20261002/veth-kvm/batch-runner.log,1,field,M2_RUN,/workspaces/repository/results/m3-batch-live-coherent-20261002/veth-kvm
-m3-batch-live-coherent-20261002/veth-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-live-coherent-20261002/veth-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-live-coherent-20261002/veth-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-live-coherent-20261002/veth-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/net/run-veth-takeover-kvm.sh
@@ -3263,67 +2845,12 @@ m3-batch-live-coherent-20261002/veth-kvm/command.txt,3,observation,text,run=/wor
 m3-batch-live-coherent-20261002/veth-kvm/command.txt,3,field,run,/workspaces/repository/results/m3-batch-live-coherent-20261002/veth-kvm
 m3-batch-live-coherent-20261002/dummy-kvm/qemu-exit-code.txt,1,observation,text,1
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00216-g4f7c21d9b5fb (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #69 SMP PREEMPT_DYNAMIC Fri Oct  2 04:20:15 UTC 2026"
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,16,observation,text,[    0.000000] Command line: console=ttyS0 init=/init panic=-1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,16,field,console,ttyS0
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,16,field,init,/init
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,16,field,panic,-1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,64,observation,text,[    0.000000] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,74,observation,text,[    0.002345] last_pfn = 0x7ffdf max_arch_pfn = 0x400000000
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,176,observation,text,"[    1.738594] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,262,observation,text,"[    2.000883]   ""trace_clock=local"""
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,262,field,trace_clock,"local"""
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,316,observation,text,DUMMY_INSMOD_RC=0
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,316,field,DUMMY_INSMOD_RC,0
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,324,observation,text,M2_TRAFFIC phase=native before=0 after=5 ping_status=256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,324,field,phase,native
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,324,field,before,0
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,324,field,after,5
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,324,field,ping_status,256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,332,observation,text,M2_TRAFFIC phase=fault-rollback before=5 after=10 ping_status=256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,332,field,phase,fault-rollback
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,332,field,before,5
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,332,field,after,10
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,332,field,ping_status,256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,334,observation,text,M2_FAULT linux=15 component=0 faults=1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,334,field,linux,15
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,334,field,component,0
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,334,field,faults,1
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,336,observation,text,M2_STOCK_VERIFIER_PASS provider_fd=5
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,336,field,provider_fd,5
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,338,observation,text,M2_PUBLISHED handle=3808428033 role=3808428034
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,338,field,handle,3808428033
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,338,field,role,3808428034
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,340,observation,text,M2_TRAFFIC phase=component before=10 after=15 ping_status=256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,340,field,phase,component
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,340,field,before,10
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,340,field,after,15
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,340,field,ping_status,256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,342,observation,text,M2_COMPONENT linux=16 component=7 faults=1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,342,field,linux,16
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,342,field,component,7
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,342,field,faults,1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,observation,text,M2_ALL_OPS xmit=5 validate=1 rx_mode=2 mac=1 stats=11 carrier=2 faults=1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,xmit,5
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,validate,1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,rx_mode,2
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,mac,1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,stats,11
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,carrier,2
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,350,field,faults,1
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,352,observation,text,M2_TRAFFIC phase=return-native before=15 after=20 ping_status=256
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,352,field,phase,return-native
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,352,field,before,15
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,352,field,after,20
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,352,field,ping_status,256
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,354,observation,text,M2_ORACLE_PASS packets=20 fault_rollback=1 component_entries=22
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,354,field,packets,20
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,354,field,fault_rollback,1
 m3-batch-live-coherent-20261002/dummy-kvm/guest.log,354,field,component_entries,22
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,356,observation,text,M2_ORACLE_RC=0
-m3-batch-live-coherent-20261002/dummy-kvm/guest.log,356,field,M2_ORACLE_RC,0
-m3-batch-live-coherent-20261002/dummy-kvm/batch-runner.log,1,observation,text,M2_RUN=/workspaces/repository/results/m3-batch-live-coherent-20261002/dummy-kvm QEMU_RC=1
-m3-batch-live-coherent-20261002/dummy-kvm/batch-runner.log,1,field,M2_RUN,/workspaces/repository/results/m3-batch-live-coherent-20261002/dummy-kvm
-m3-batch-live-coherent-20261002/dummy-kvm/batch-runner.log,1,field,QEMU_RC,1
 m3-batch-live-coherent-20261002/dummy-kvm/batch-command.json,0,json,argv.length,2
 m3-batch-live-coherent-20261002/dummy-kvm/batch-command.json,0,json,argv[0],sh
 m3-batch-live-coherent-20261002/dummy-kvm/batch-command.json,0,json,argv[1],/workspaces/repository/experiments/modules/net/run-takeover-kvm.sh

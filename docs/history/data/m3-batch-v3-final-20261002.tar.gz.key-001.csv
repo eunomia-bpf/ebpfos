@@ -1736,26 +1736,7 @@ m3-batch-v3-final-20261002/planner-coverage.tsv,0,json,small_rows[336].object,se
 m3-batch-v3-final-20261002/planner-coverage.tsv,0,json,small_rows[336].subset,outside
 m3-batch-v3-final-20261002/planner-coverage.tsv,0,json,small_rows[336].reasons,"cross_unit_entry_uncut,unknown_private_ownership,unmapped_import,btf_type_unverified"
 m3-batch-v3-final-20261002/planner-coverage.tsv,0,json,small_rows[336].unmapped_imports,1
-m3-batch-v3-final-20261002/inputs.txt,1,observation,text,planner_sha256=5e2e53e5fdb75449ef00f2a0e53c933743134cf7653b37fc659704c98e8ca9cb
-m3-batch-v3-final-20261002/inputs.txt,1,field,planner_sha256,5e2e53e5fdb75449ef00f2a0e53c933743134cf7653b37fc659704c98e8ca9cb
-m3-batch-v3-final-20261002/inputs.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
-m3-batch-v3-final-20261002/inputs.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64
 m3-batch-v3-final-20261002/inputs.txt,3,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,.length,14
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -1780,7 +1761,6 @@ m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-v3-final-20261002/arena_abi_pass.so
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/clang-version.txt,3,observation,text,Thread model: posix
@@ -1797,25 +1777,10 @@ m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-com
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/mem_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,observation,text,"-DKBUILD_MODFILE=""drivers/char/mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,2,field,DKBUILD_MODFILE,"""drivers/char/mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,observation,text,"-DKBUILD_BASENAME=""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,3,field,DKBUILD_BASENAME,"""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,observation,text,"-DKBUILD_MODNAME=""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,4,field,DKBUILD_MODNAME,"""mem"""
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,observation,text,-D__KBUILD_MODNAME=mem
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/kbuild-metadata.txt,5,field,D__KBUILD_MODNAME,mem
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/scaffold.log,1,observation,text,compile_exit=0
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/scaffold.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile.log,123,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:406:3: error: call to undeclared function 'outb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,compile_exit,1
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,source,drivers/char/mem.c
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-runner.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,.length,14
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/arch/ebpf/compile-source.py
@@ -1840,7 +1805,6 @@ m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,fiel
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,field,DKBUILD_MODNAME,"""mem"""
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,field,D__KBUILD_MODNAME,mem
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/command.txt,1,field,fpass-plugin,/workspaces/repository/results/m3-batch-v3-final-20261002/arena_abi_pass.so
-m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,103,observation,text,"59 | #define QSTR_INIT(n,l) { { { .len = l } }, .name = n }"
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,110,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:7: error: call to undeclared function '__put_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,117,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:381:18: error: call to undeclared function 'inb'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/compile-attempt-0.log,120,observation,text,/workspaces/repository/kernel/drivers/char/mem.c:401:7: error: call to undeclared function '__get_user'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
@@ -1861,13 +1825,6 @@ m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/arch/rq-offsets-co
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,target,bpf
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,mcpu,v3
 m3-batch-v3-final-20261002/class/drivers/char/mem.c/port_fops/arch/rq-offsets-command.txt,1,field,std,gnu11
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/random.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/source-compile.log,1,field,source,drivers/char/random.c
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_random.c_urandom_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -1918,10 +1875,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_f
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/unsupported-methods.tsv,0,json,small_rows[0].method,release
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/unsupported-methods.tsv,0,json,small_rows[0].target,single_release
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/unsupported-methods.tsv,0,json,small_rows[0].reason,no_frame_adapter
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/virtio_console.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/source-compile.log,1,field,source,drivers/char/virtio_console.c
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/source
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -1941,10 +1894,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_f
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/batch-command.json,0,json,[15],port_debugfs_fops
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/imports/fs/seq_file/compile.log,1,observation,text,compile_exit=0 source=fs/seq_file.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/imports/fs/seq_file/source
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/imports/fs/seq_file/compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/imports/fs/seq_file/compile.log,1,field,source,fs/seq_file.c
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/imports/fs/seq_file/compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/imports/fs/seq_file/source
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/file-imports.tsv,0,json,rows,3
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_debugfs_fops/file-imports.tsv,0,json,columns[0],target
@@ -2108,10 +2057,6 @@ m3-batch-v3-final-20261002/packages/char/package-plan.json,0,json,tables[0],null
 m3-batch-v3-final-20261002/packages/char/package-plan.json,0,json,tables[1],zero_fops
 m3-batch-v3-final-20261002/packages/char/package-plan.json,0,json,tables[2],full_fops
 m3-batch-v3-final-20261002/packages/char/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/char/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/char/source
-m3-batch-v3-final-20261002/packages/char/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/char/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-v3-final-20261002/packages/char/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/char/source
 m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,table,null_fops+zero_fops+full_fops
 m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,ops_type,file_operations
@@ -2240,15 +2185,6 @@ m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,tables
 m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,tables[1],zero_fops
 m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,tables[2],full_fops
 m3-batch-v3-final-20261002/packages/char/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,1,observation,text,PACKAGE_SEAL table=null_fops+zero_fops+full_fops effects=7 mask=0xce
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,1,field,table,null_fops+zero_fops+full_fops
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,1,field,effects,7
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,1,field,mask,0xce
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=null_fops+zero_fops+full_fops methods=13 mask=0xce package=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/char/package
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,2,field,tables,null_fops+zero_fops+full_fops
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,2,field,methods,13
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,2,field,mask,0xce
-m3-batch-v3-final-20261002/packages/char/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/char/package
 m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,.length,22
 m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2272,13 +2208,6 @@ m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,[18],--table
 m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,[19],full_fops
 m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,[20],--handle-base
 m3-batch-v3-final-20261002/packages/char/batch-command.json,0,json,[21],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/batch-command.json,0,json,.length,20
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2333,10 +2262,6 @@ m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-p
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-plan.json,0,json,method_mask,128
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/loop.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,field,source,drivers/block/loop.c
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/source
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/block/loop.c
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,table,loop_ctl_fops
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,ops_type,file_operations
@@ -2353,15 +2278,6 @@ m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/p
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,method_mask,128
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,observation,text,PACKAGE_SEAL table=loop_ctl_fops effects=0 mask=0x80
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,field,table,loop_ctl_fops
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,field,effects,0
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,1,field,mask,0x80
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=loop_ctl_fops methods=1 mask=0x80 package=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,tables,loop_ctl_fops
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,methods,1
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,mask,0x80
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/package
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2381,10 +2297,6 @@ m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-com
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[15],loop_ctl_fops
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/source
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/imports/fs/read_write/source
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/file-imports.tsv,0,json,rows,1
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-v3-final-20261002/packages/drivers_block_loop.c_loop_ctl_fops/file-imports.tsv,0,json,columns[0],target
@@ -2426,10 +2338,6 @@ m3-batch-v3-final-20261002/packages/veth/package-plan.json,0,json,methods[2].arg
 m3-batch-v3-final-20261002/packages/veth/package-plan.json,0,json,methods[2].target,veth_get_iflink
 m3-batch-v3-final-20261002/packages/veth/package-plan.json,0,json,methods[2].method_id,7
 m3-batch-v3-final-20261002/packages/veth/package-plan.json,0,json,method_mask,146
-m3-batch-v3-final-20261002/packages/veth/source-compile.log,1,observation,text,compile_exit=0 source=drivers/net/veth.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/veth/source
-m3-batch-v3-final-20261002/packages/veth/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/veth/source-compile.log,1,field,source,drivers/net/veth.c
-m3-batch-v3-final-20261002/packages/veth/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/veth/source
 m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/net/veth.c
 m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,table,veth_netdev_ops
 m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,ops_type,net_device_ops
@@ -2459,15 +2367,6 @@ m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,method
 m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,methods[2].target,veth_get_iflink
 m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,methods[2].method_id,7
 m3-batch-v3-final-20261002/packages/veth/package/package-plan.json,0,json,method_mask,146
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,1,observation,text,PACKAGE_SEAL table=veth_netdev_ops effects=14 mask=0x92
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,1,field,table,veth_netdev_ops
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,1,field,effects,14
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,1,field,mask,0x92
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=veth_netdev_ops methods=3 mask=0x92 package=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/veth/package
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,2,field,tables,veth_netdev_ops
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,2,field,methods,3
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,2,field,mask,0x92
-m3-batch-v3-final-20261002/packages/veth/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/veth/package
 m3-batch-v3-final-20261002/packages/veth/batch-command.json,0,json,.length,16
 m3-batch-v3-final-20261002/packages/veth/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/veth/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2527,10 +2426,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.json,0,json,method_mask,128
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/source
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/mem.c
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,table,memory_fops
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,ops_type,file_operations
@@ -2547,15 +2442,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/packa
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,method_mask,128
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,observation,text,PACKAGE_SEAL table=memory_fops effects=0 mask=0x80
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,field,table,memory_fops
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,field,effects,0
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,1,field,mask,0x80
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=memory_fops methods=1 mask=0x80 package=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,tables,memory_fops
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,methods,1
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,mask,0x80
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/package
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2575,10 +2461,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[15],memory_fops
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/source
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/imports/fs/read_write/source
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,rows,1
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_memory_fops/file-imports.tsv,0,json,columns[0],target
@@ -2629,10 +2511,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/unsu
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/unsupported-methods.tsv,0,json,small_rows[1].method,release
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/unsupported-methods.tsv,0,json,small_rows[1].target,port_fops_release
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/unsupported-methods.tsv,0,json,small_rows[1].reason,no_frame_adapter
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/virtio_console.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/source-compile.log,1,field,source,drivers/char/virtio_console.c
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/source
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2652,25 +2530,10 @@ m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batc
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batch-command.json,0,json,[15],port_fops
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/unsupported.txt,1,observation,text,"Command '['llc', '-march=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/probe/optimized.bc', '-o', '/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/probe/provider.bpf.o']' returned non-zero exit status 1."
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/unsupported.txt,1,field,march,"bpf',"
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/unsupported.txt,1,field,mcpu,"v3',"
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/unsupported.txt,1,field,filetype,"obj',"
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_read/probe/llc.log,1,observation,text,"error: <unknown>:0:0: in function _dev_warn void (ptr, ptr, ...): variadic functions are not supported"
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/unsupported.txt,1,observation,text,"Command '['llc', '-march=bpf', '-mcpu=v3', '-filetype=obj', '/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/probe/optimized.bc', '-o', '/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/probe/provider.bpf.o']' returned non-zero exit status 1."
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/unsupported.txt,1,field,march,"bpf',"
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/unsupported.txt,1,field,mcpu,"v3',"
-m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/unsupported.txt,1,field,filetype,"obj',"
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/probe/llc.log,1,observation,text,"error: <unknown>:0:0: in function __send_to_port i64 (ptr, ptr, i32, i64, ptr, i1): stack arguments are not supported"
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/probe/llc.log,3,observation,text,"error: kernel/include/linux/overflow.h:334:6: in function alloc_buf ptr (ptr, i64, i32): A call to built-in function '__multi3' is not supported."
 m3-batch-v3-final-20261002/packages/drivers_char_virtio_console.c_port_fops/methods/port_fops_write/probe/llc.log,5,observation,text,"error: kernel/include/linux/overflow.h:334:6: in function alloc_buf ptr (ptr, i64, i32): only small returns supported"
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/nvram.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,field,source,drivers/char/nvram.c
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_nvram.c_nvram_misc_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2723,10 +2586,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.j
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.json,0,json,method_mask,128
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/misc.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,field,source,drivers/char/misc.c
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/source
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,source,/workspaces/repository/kernel/drivers/char/misc.c
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,table,misc_fops
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,ops_type,file_operations
@@ -2743,15 +2602,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/packag
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,methods[0].method_id,7
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,method_mask,128
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package/package-plan.json,0,json,handle_base,3825205249
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,observation,text,PACKAGE_SEAL table=misc_fops effects=0 mask=0x80
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,field,table,misc_fops
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,field,effects,0
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,1,field,mask,0x80
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=misc_fops methods=1 mask=0x80 package=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,tables,misc_fops
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,methods,1
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,mask,0x80
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/package
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2771,10 +2621,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[15],misc_fops
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/source
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/imports/fs/read_write/source
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,rows,1
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,columns.length,3
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,columns[0],target
@@ -2787,10 +2633,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.t
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,small_rows[0].target,noop_llseek
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,small_rows[0].status,compiled
 m3-batch-v3-final-20261002/packages/drivers_char_misc.c_misc_fops/file-imports.tsv,0,json,small_rows[0].source,fs/read_write.c
-m3-batch-v3-final-20261002/packages/null_blk/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/null_blk/main.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/null_blk/source
-m3-batch-v3-final-20261002/packages/null_blk/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/null_blk/source-compile.log,1,field,source,drivers/block/null_blk/main.c
-m3-batch-v3-final-20261002/packages/null_blk/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/null_blk/source
 m3-batch-v3-final-20261002/packages/null_blk/batch-command.json,0,json,.length,16
 m3-batch-v3-final-20261002/packages/null_blk/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/null_blk/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2828,10 +2670,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/unsupported-methods.tsv,0,json,malformed_rows,0
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/unsupported-methods.tsv,0,json,outcomes.length,0
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/unsupported-methods.tsv,0,json,small_rows.length,0
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/hw_random/core.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,source,drivers/char/hw_random/core.c
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/source
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -2851,10 +2689,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[15],rng_chrdev_ops
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,observation,text,compile_exit=0 source=fs/read_write.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/source
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,field,source,fs/read_write.c
-m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/imports/fs/read_write/source
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/file-imports.tsv,0,json,rows,1
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/file-imports.tsv,0,json,columns.length,3
 m3-batch-v3-final-20261002/packages/drivers_char_hw_random_core.c_rng_chrdev_ops/file-imports.tsv,0,json,columns[0],target
@@ -2921,10 +2755,6 @@ m3-batch-v3-final-20261002/packages/dummy/package-plan.json,0,json,methods[5].ar
 m3-batch-v3-final-20261002/packages/dummy/package-plan.json,0,json,methods[5].target,dummy_change_carrier
 m3-batch-v3-final-20261002/packages/dummy/package-plan.json,0,json,methods[5].method_id,6
 m3-batch-v3-final-20261002/packages/dummy/package-plan.json,0,json,method_mask,126
-m3-batch-v3-final-20261002/packages/dummy/source-compile.log,1,observation,text,compile_exit=0 source=drivers/net/dummy.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/dummy/source
-m3-batch-v3-final-20261002/packages/dummy/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/dummy/source-compile.log,1,field,source,drivers/net/dummy.c
-m3-batch-v3-final-20261002/packages/dummy/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/dummy/source
 m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,source,drivers/net/dummy.c
 m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,table,dummy_netdev_ops
 m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,ops_type,net_device_ops
@@ -2979,15 +2809,6 @@ m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,metho
 m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].target,dummy_change_carrier
 m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,methods[5].method_id,6
 m3-batch-v3-final-20261002/packages/dummy/package/package-plan.json,0,json,method_mask,126
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,1,observation,text,PACKAGE_SEAL table=dummy_netdev_ops effects=8 mask=0x7e
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,1,field,table,dummy_netdev_ops
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,1,field,effects,8
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,1,field,mask,0x7e
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,2,observation,text,PACKAGE_BUILD tables=dummy_netdev_ops methods=6 mask=0x7e package=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/dummy/package
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,2,field,tables,dummy_netdev_ops
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,2,field,methods,6
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,2,field,mask,0x7e
-m3-batch-v3-final-20261002/packages/dummy/batch-runner.log,2,field,package,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/dummy/package
 m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,.length,16
 m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -3005,10 +2826,6 @@ m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,[12],--out
 m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,[13],/workspaces/repository/results/m3-batch-v3-final-20261002/packages/dummy
 m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,[14],--table
 m3-batch-v3-final-20261002/packages/dummy/batch-command.json,0,json,[15],dummy_netdev_ops
-m3-batch-v3-final-20261002/packages/drivers_block_brd/source-compile.log,1,observation,text,compile_exit=0 source=drivers/block/brd.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_brd/source
-m3-batch-v3-final-20261002/packages/drivers_block_brd/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_block_brd/source-compile.log,1,field,source,drivers/block/brd.c
-m3-batch-v3-final-20261002/packages/drivers_block_brd/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_brd/source
 m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,.length,16
 m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -3026,13 +2843,6 @@ m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,
 m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,[13],/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_block_brd
 m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,[14],--table
 m3-batch-v3-final-20261002/packages/drivers_block_brd/batch-command.json,0,json,[15],brd_fops
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/hpet.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,field,source,drivers/char/hpet.c
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -3052,13 +2862,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.
 m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[15],hpet_fops
 m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[16],--handle-base
 m3-batch-v3-final-20261002/packages/drivers_char_hpet.c_hpet_fops/batch-command.json,0,json,[17],0xe4000001
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/source-compile.log,1,observation,text,compile_exit=1 source=drivers/char/random.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/source-compile.log,1,field,compile_exit,1
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/source-compile.log,1,field,source,drivers/char/random.c
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/batch-runner.log,9,observation,text,"subprocess.run([str(part) for part in argv], cwd=ROOT, env=env,"
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/batch-runner.log,9,field,cwd,"ROOT,"
-m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/batch-runner.log,9,field,env,"env,"
 m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/batch-command.json,0,json,.length,18
 m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_random.c_random_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py
@@ -3104,10 +2907,6 @@ m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-meth
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-methods.tsv,0,json,malformed_rows,0
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-methods.tsv,0,json,outcomes.length,0
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/unsupported-methods.tsv,0,json,small_rows.length,0
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,observation,text,compile_exit=0 source=drivers/char/mem.c out=/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/source
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,compile_exit,0
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,source,drivers/char/mem.c
-m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/source-compile.log,1,field,out,/workspaces/repository/results/m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/source
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,.length,20
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[0],/usr/bin/python3
 m3-batch-v3-final-20261002/packages/drivers_char_mem.c_mem_fops/batch-command.json,0,json,[1],/workspaces/repository/tools/componentizer/package/build.py

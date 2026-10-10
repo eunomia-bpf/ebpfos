@@ -1,0 +1,13 @@
+member,line_in_preview,record,key,value
+m3-balloon-lifecycle-20261002/live2/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00209-g5062a5178938 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 01:39:39 UTC 2026"
+m3-balloon-lifecycle-20261002/live2/guest.log,358,observation,text,M3_STATS_REMOVE_FAIL
+m3-balloon-lifecycle-20261002/live4/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00209-g5062a5178938 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT_DYNAMIC Fri Oct  2 01:47:19 UTC 2026"
+m3-balloon-lifecycle-20261002/image-hotplug.log,193,observation,text,CC      drivers/net/net_failover.o
+m3-balloon-lifecycle-20261002/image-hotplug.log,313,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#10)
+m3-balloon-lifecycle-20261002/live3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00209-g5062a5178938 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT_DYNAMIC Fri Oct  2 01:47:19 UTC 2026"
+m3-balloon-lifecycle-20261002/live3/guest.log,357,observation,text,M3_STATS_REMOVE_FAIL
+m3-balloon-lifecycle-20261002/live1/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00209-g5062a5178938 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT_DYNAMIC Fri Oct  2 01:39:39 UTC 2026"
+m3-balloon-lifecycle-20261002/live1/guest.log,356,observation,text,M3_STATS_REMOVE_FAIL
+m3-balloon-lifecycle-20261002/live1/stats.log,10,observation,text,"RuntimeError: {'error': {'class': 'GenericError', 'desc': ""Bus 'pcie.0' does not support hotplugging""}}"
+m3-balloon-lifecycle-20261002/live5/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00209-g5062a5178938 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #10 SMP PREEMPT_DYNAMIC Fri Oct  2 01:47:19 UTC 2026"
+m3-balloon-lifecycle-20261002/live5/guest.log,362,observation,text,M3_STATS_PASS

@@ -1,0 +1,49 @@
+member,line_in_preview,record,key,value
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,184,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,observation,text,M3_BATCH_LOAD_FAIL name=4-dummy errno=22 verifier_errno=22 truncated=0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,name,4-dummy
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,verifier_errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,188,field,truncated,0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,236,observation,text,processed 74 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,observation,text,BPF_PROG_LOAD /opt/m3/5-veth.bpf.o/syscall/ebpfos_component_call: Invalid argument (log=1048576 true=1580 verifier_log=COMPLETE)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,field,log,1048576
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,field,true,1580
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,238,field,verifier_log,COMPLETE)
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,286,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,observation,text,M3_BATCH_LOAD_FAIL name=5-veth errno=22 verifier_errno=22 truncated=0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,name,5-veth
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,verifier_errno,22
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,290,field,truncated,0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,338,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,340,observation,text,M3_BATCH_LOAD_SUMMARY passed=3 total=6
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,340,field,passed,3
+m3-batch-rebind-20261002/baseline-fixed-link/guest.log,340,field,total,6
+m3-batch-rebind-20261002/baseline-fixed-link/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-rebind-20261002/baseline-fixed-link/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-rebind-20261002/rebound/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00230-gf368cbacc312 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #77 SMP PREEMPT_DYNAMIC Fri Oct  2 06:09:19 UTC 2026"
+m3-batch-rebind-20261002/rebound/guest.log,342,observation,text,M3_BATCH_LOAD_PASS name=0-char fd=3
+m3-batch-rebind-20261002/rebound/guest.log,342,field,name,0-char
+m3-batch-rebind-20261002/rebound/guest.log,342,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,344,observation,text,M3_BATCH_LOAD_PASS name=1-drivers_block_loop.c_loop_ctl_fops fd=3
+m3-batch-rebind-20261002/rebound/guest.log,344,field,name,1-drivers_block_loop.c_loop_ctl_fops
+m3-batch-rebind-20261002/rebound/guest.log,344,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,346,observation,text,M3_BATCH_LOAD_PASS name=2-drivers_char_mem.c_memory_fops fd=3
+m3-batch-rebind-20261002/rebound/guest.log,346,field,name,2-drivers_char_mem.c_memory_fops
+m3-batch-rebind-20261002/rebound/guest.log,346,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,348,observation,text,M3_BATCH_LOAD_PASS name=3-drivers_char_misc.c_misc_fops fd=3
+m3-batch-rebind-20261002/rebound/guest.log,348,field,name,3-drivers_char_misc.c_misc_fops
+m3-batch-rebind-20261002/rebound/guest.log,348,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,350,observation,text,M3_BATCH_LOAD_PASS name=4-dummy fd=3
+m3-batch-rebind-20261002/rebound/guest.log,350,field,name,4-dummy
+m3-batch-rebind-20261002/rebound/guest.log,350,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,352,observation,text,M3_BATCH_LOAD_PASS name=5-veth fd=3
+m3-batch-rebind-20261002/rebound/guest.log,352,field,name,5-veth
+m3-batch-rebind-20261002/rebound/guest.log,352,field,fd,3
+m3-batch-rebind-20261002/rebound/guest.log,354,observation,text,M3_BATCH_LOAD_SUMMARY passed=6 total=6
+m3-batch-rebind-20261002/rebound/guest.log,354,field,passed,6
+m3-batch-rebind-20261002/rebound/guest.log,354,field,total,6
+m3-batch-rebind-20261002/rebound/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-batch-rebind-20261002/rebound/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
