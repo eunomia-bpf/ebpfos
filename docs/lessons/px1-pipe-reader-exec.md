@@ -1,5 +1,11 @@
 # Exec ends a sibling call without replacing a surviving file's operations
 
+Successful replacement of a user program image can remove sibling execution while preserving open file descriptions. A new process kernel view must respect the layouts, methods and release callbacks of files that survive exec, rather than treating exec as their retirement.
+
+## What happened
+
+On 2026-10-10 [d61eee6a](https://github.com/eunomia-bpf/ebpfos/commit/d61eee6a) published this native control with four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. This lesson reads its evidence; it executes no new guest.
+
 The [sibling-exec prototype](../../experiments/proto/pipe-reader-exec/README.md)
 ran 24 native KVM cases with ring/linear objects and the reader descriptor's
 close-on-exec flag set or cleared. Every original interruptible read unwound
@@ -7,6 +13,10 @@ with internal `-ERESTARTSYS`; its thread disappeared and no completion was
 reported. All twelve surviving descriptors retained their original object
 layout and read method, and the new program image read 32 checked bytes through
 each. The twelve flagged descriptors were closed and returned `EBADF`.
+
+The [analysis and 24-row CSV](../../experiments/proto/pipe-reader-exec/analysis.md) cite `results/px1-pipe-reader-exec-20261010a/`. Twelve surviving-file payloads match all 384 bytes. Flagged cases call no second read: their zero data/timing fields mean absent operations, not EOF or zero-cost reads. Module totals retain 36 entries, 24 interruptions, 12 successful reads/writes and 24 clean endpoint releases; repeated `run_*` columns are not summed. Trigger-to-image timing includes command delivery, cleanup/loading and client checks; tracing-clock diagnostics and outliers have no established causal relation.
+
+## Root cause
 
 The trap is treating replacement of a user program image as replacement or
 retirement of its kernel objects. Exec can remove an in-flight sibling while
@@ -34,3 +44,19 @@ The [analysis and CSV](../../experiments/proto/pipe-reader-exec/analysis.md)
 record timings, retained raw, the tracing-clock diagnostic and limitations.
 No eBPF or actual component replacement ran, and the bounded experiment does
 not establish global compiled-code retirement or failed-exec behavior.
+
+## Options and trade-offs
+
+Treating exec as a global kernel-object reset simplifies version selection and changes surviving file behavior. Applying close-on-exec only to flagged descriptors and retaining other installed operations preserves Linux at ordinary file-reference cost. A new creation policy can apply to later objects while old objects retain their contracts. Layout migration or method replacement needs complete reference/call and state proofs with more compiler/runtime effort; this control implements neither. [Design P4/P5/P10](../design.md) requires that distinction; compiled stock acceptance and switching cost remain unmeasured. Failed exec and uninterruptible waits cannot inherit the successful-exec result.
+
+## Decision and rule location
+
+[Design Safety and Per-process kernels](../design.md) own object binding and retirement. Native Linux owns successful exec's sibling cleanup and descriptor-flag handling; the prototype owns its bounded wait/release observations. [AGENTS.md](../../AGENTS.md) owns evidence scope. No product gate or native coexistence rule follows.
+
+## Notice it early
+
+Compare set/cleared close-on-exec flags with an actual sleeping sibling, then inspect old TID disappearance, wait cleanup and surviving method/layout after the new image starts. Observe final file release separately from allocation release. Keep successful and failed exec evidence separate.
+
+## Related lessons
+
+[Process exit and aliases](px1-pipe-reader-exit.md), [signal-time fd lookup](px1-pipe-restart-fd-rebind.md), [sleeping object views](px1-sleeping-pipe-views.md), [publication versus retirement](px1-rcu-publication-retirement.md).
