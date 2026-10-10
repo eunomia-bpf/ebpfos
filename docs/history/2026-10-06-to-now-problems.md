@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [bootstrap, dispatch and mapping-owner follow-up](2026-10-10-lessons-bootstrap-and-dispatch-followup.md) continues through source `c8dff9d0`, with five completed current lessons, two related updates and separate later-publication index checks. It preserves earlier source and execution scopes.
+
 The [memory and mappings follow-up](2026-10-10-lessons-memory-and-mappings-followup.md)
 continues through source `83dbaf1f`, preserving the [ports/entered-calls review](2026-10-10-lessons-ports-and-entered-calls-followup.md)'s earlier `fb0a629d` scope and recording later publication membership separately.
 
