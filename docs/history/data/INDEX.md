@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T18:23:48.579523+00:00. 3082 entries.
+Inventory updated 2026-10-10T18:24:17.657591+00:00. 3082 entries.
 
 Recorded retained storage: 17,237,188,608 allocated bytes (16.053 GiB). Raw storage freed and recorded in this inventory: 64,722,124,800 allocated bytes (60.277 GiB).
 
@@ -3091,4 +3091,4 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-20261010T155611Z | 328,548,352 | 2026-10-10T15:56:11Z | WK: wk-20261010T155611Z | [wk-20261010T155611Z.md](../../../docs/history/data/wk-20261010T155611Z.md) | [wk-20261010T155611Z.001.csv](../../../docs/history/data/wk-20261010T155611Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T162136Z | 545,423,360 | 2026-10-10T16:21:36Z | WK: wk-20261010T162136Z | [wk-20261010T162136Z.md](../../../docs/history/data/wk-20261010T162136Z.md) | [wk-20261010T162136Z.001.csv](../../../docs/history/data/wk-20261010T162136Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-history | 1,472,798,720 | 2026-10-10T18:18:01.450052+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-20261010T181917Z | 7,823,360 | 2026-10-10T18:19:17Z | WK: wk-20261010T181917Z | [wk-20261010T181917Z.md](../../../docs/history/data/wk-20261010T181917Z.md) | [wk-20261010T181917Z.001.csv](../../../docs/history/data/wk-20261010T181917Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-20261010T181917Z | 7,823,360 | 2026-10-10T18:19:17Z | WK: wk-20261010T181917Z | [wk-20261010T181917Z.md](../../../docs/history/data/wk-20261010T181917Z.md) | [wk-20261010T181917Z.001.csv](../../../docs/history/data/wk-20261010T181917Z.001.csv), [wk-20261010T181917Z.inspection-scope.csv](../../../docs/history/data/wk-20261010T181917Z.inspection-scope.csv) | retained WK (excluded from cleanup) (further review retained) |
