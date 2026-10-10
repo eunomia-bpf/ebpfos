@@ -1,0 +1,22 @@
+source,path,scope
+changed-analysis-scope.json.gz,docs/history/data/i-flexible-var-btf-20261005.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/lessons-continuation-and-results-review-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/lessons-packet-and-private-review-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/p-mc-configured-20261008T233556Z.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/p-shuffle-pressure-20261010.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/proto-bpf-private-continuation-early-stop-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/proto-bpf-private-continuation-return-flag-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/proto-bpf-private-record-continuation-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px1-packet-mode-existing-buffer-20261010a.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px1-sleeping-pipe-packet-mode-20261010a.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px3-movbe-fault-conversion-20261010-01.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px3-word-byte-swap-carry-20261010-01.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px3-xchg-memory-implicit-lock-20261010-01.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/px3-xchg-memory-implicit-lock-20261010-02.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-code-dependencies-20261010.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-stack-code-transport-20261009-archive-audit.json.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-stack-code-transport-20261009-commit.json.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/sc-stack-code-transport-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/u-union-padding-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/v-enclosing-atomic-regression-20261009.tar.gz.md,retained source prose selected for LS reading
+changed-analysis-scope.json.gz,docs/history/data/wk-20261010T152947Z.md,retained source prose selected for LS reading
