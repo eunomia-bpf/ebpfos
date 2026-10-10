@@ -1,0 +1,2 @@
+source,guest,rc,stage,admitted,correct_batches,native_batches
+results.json.gz,"[""Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux""]",0,bpf-private-continuation-return-flag,5,20480,32768

@@ -1,34 +1,13 @@
-# proto-bpf-private-continuation-return-flag-20261010
+# Returned completion changes admission of a private step
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-return-flag-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-return-flag-20261010/`. Clang/LLVM 18.1.3 compiles a C fixture at BPF v3 with `-O2 -g -fno-jump-tables -fno-strict-overflow`; a C++ libbpf harness runs it in one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT. The stock verifier, JIT and work budget are unchanged. Private scalar stack state contains sum, cursor, index and a masked record end; a static record-pointer dispatcher calls the same global recurrences. This is a source fixture, with no product transformation or kernel change.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation return flag 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [load verdicts and work](proto-bpf-private-continuation-return-flag-20261010.admission.csv) retain loader returns and stock counters. Incidental errno 22 with a zero loader return remains success. Work-limit failures stop checking and do not estimate eventual completed work. The [final comparisons](proto-bpf-private-continuation-return-flag-20261010.checks.csv) preserve counts, command distributions, recurrence cohorts and forward/backward/alternating/random patterns. Admitted BPF and native outputs match the single-visit oracle; rejected BPF entries never execute. There are no timings, intermediate observations or step-call-count instrumentation. The [run scope](proto-bpf-private-continuation-return-flag-20261010.run-scope.csv) records the saved guest and harness completion separately from diagnostic work.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Both forms stop after completion and retain one call for count zero. One caller reloads volatile cursor/end after its void step; the other receives unsigned completion computed from the step's captured values. The continuation stores and volatile result writes remain. Returning the flag regresses one-visit processed work, improves four-visit work and admits the sixteen-visit form that the reload form rejects. Both forty-visit forms still reach the work limit. The [producer analysis](../../../experiments/proto/bpf-private-continuation-return-flag/README.md) also shows changed step code and return type, so this does not isolate the cost of removing caller loads.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the returned scalar can materially change stock checking for this fixture despite growing parts of its code. It is no universal benefit or exact admission threshold. Lower peak state occupancy does not establish budget completion. Final comparisons establish no volatile-read history, faults, concurrency, lock/IRQ/RCU continuation safety or general Linux lowering. The [returned-completion lesson](../../lessons/px2-returned-completion-admits-private-sixteen-visit-steps.md) applies; no BPF cycle claim or WK gain follows.
 
-- `proto-bpf-private-continuation-return-flag-20261010/checks.txt.gz`: libbpf: prog 'reload16_entry': BPF program load failed: -E2BIG
-- `proto-bpf-private-continuation-return-flag-20261010/checks.txt.gz`: libbpf: prog 'reload16_entry': failed to load: -E2BIG
-- `proto-bpf-private-continuation-return-flag-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
-- `proto-bpf-private-continuation-return-flag-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-return-flag-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-private-continuation-return-flag-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=40.0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 249 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-return-flag-20261010.001.csv](proto-bpf-private-continuation-return-flag-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
