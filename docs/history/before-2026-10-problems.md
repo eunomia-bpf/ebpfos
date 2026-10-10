@@ -274,6 +274,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-23:** [Widening an unsigned value lost the intended 32-bit sign](../lessons/signed-width-after-widening.md) — Fixed in the recorded scope.
 - **09-23:** [An unresolved call placeholder executed as a self-call](../lessons/unresolved-call-placeholder.md) — Fixed in the recorded scope.
 - **09-23:** [A QMP transport exception masked the guest's reported outcome](../lessons/qmp-transport-failure-masked-guest-outcome.md) — Read/write error reporting repaired; underlying VM/connection-loss diagnosis remains **open** historically.
+- **09-24:** [A launch that lacked executable code was already marked started](../lessons/failed-launch-marked-started.md) — Missing-entry check moved before state mutation; executor retired; compiled bootstrap failure paths remain **open**.
 - **09-24:** [Address arithmetic equality did not create pointer authority](../lessons/pointer-roundtrip-origin.md) — Provider alignment casts removed; source ordering, dynamic memory bounds and full stock admission remain **open**.
 - **09-24:** [Dropping malformed records turned missing calls into a success claim](../lessons/malformed-records-erased-obligations.md) — Invalid records retained as failures rather than dropped obligations.
 - **09-24:** [LLVM inbounds did not establish an array index bound](../lessons/array-member-bounds-versus-allocation.md) — Historical mask narrowed after one-past/larger-allocation counterexamples; general effective-address/allocation proof remains **open**.
