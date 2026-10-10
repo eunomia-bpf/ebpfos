@@ -37,4 +37,4 @@ The linked CSV preserves the explicit `containing_function`, `inlined_source` an
 
 ## Retention
 
-Schema hold resolved; eligible for raw retirement after this repaired analysis and extract are pushed.
+Raw removed after this analysis and its CSV were pushed (commit `5266bb2d`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
