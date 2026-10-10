@@ -873,7 +873,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
 - [A smaller later failure count concealed earlier pipeline stops](lessons/earlier-stops-mask-later-failure-counts.md) — Follow per-root transitions: a later cluster can shrink through extraction failures or cohort loss.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
-- [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results, including the register-alternative control.
+- [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Unsupported/marked invocation is separate from admission; syscall ctx_in is copied back on the inspected pin; source correctness of that channel is not an executed witness.
 - [Admitted objects were offered to a guest without composition devices](lessons/composition-prerequisites.md) — An admission image may lack the runtime needed to invoke its objects.
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized entries, generated state methods and partial placement timings did not establish original Linux bodies or full installation cost.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Removed calls, values and scan backedges changed the checked subject; restoration obligations were not source-equivalence proofs; faithful stock closure remains open.
@@ -938,7 +938,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A clean x86 message-passing control did not distinguish ordering variants](lessons/x86-message-publication-controls.md) — Identical native instructions made zero stale reads unable to demonstrate an added barrier’s effect.
 - [Optional program-BTF fallback changed the verification experiment](lessons/px2-optional-program-btf.md) — Loading after BTF failure tested caller-context checks instead of the intended global contracts.
 - [Syscall-driven re-entry did not establish kernel continuation cost](lessons/bounded-step-context-and-cost.md) — A resumable recurrence matched native values but did not preserve arbitrary kernel contexts.
-- [A 32-bit test-run result could not carry a 64-bit sentinel](lessons/test-run-return-width.md) — The oracle compared the narrow syscall result with a full-width memory word.
+- [A 32-bit test-run result could not carry a 64-bit sentinel](lessons/test-run-return-width.md) — The u32 return channel could not observe a u64 sentinel; September scalar driver narrows expected values but leaves the full result domain open.
 - [An ext4 mount could still have memory-backed or shared-host storage](lessons/benchmark-storage-backing.md) — The visible filesystem type concealed the actual timed I/O substrate.
 - [A page cutoff hid required low-frequency failure causes](lessons/cause-table-mandatory-blockers.md) — A correct full ranking could still publish a misleading truncated cause table.
 - [Emitting frequently called bodies did not make their JIT cost measurable](lessons/hot-functions-without-executable-closures.md) — Seven hot-function objects stopped at unresolved real callees before verification or timing.

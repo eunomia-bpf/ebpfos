@@ -31,6 +31,8 @@ execution claim. Evidence: `results/p-combined-cr3-20261010.tar.gz`,
 `differential-final/native-execution.log`, `differential-matching/` and
 `scoped/verdict.json`; [CSV](../../experiments/p-asm-files/combined-cr3-20261010.csv).
 
+The short-lived September 25 [generated-state runner](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/runner-kvm.c) uses a syscall program with `ctx_in` pointing at its 304-byte frame and no `ctx_out`, then checks modified output bytes. That is consistent with the pinned kernel's complete `bpf_prog_test_run_syscall` implementation: it duplicates the input, executes, returns u32 `retval` and copies the modified context back through `ctx_in`; it explicitly rejects `ctx_out`. The historical pin is [a15b1437](https://github.com/eunomia-bpf/ebpfos-linux/commit/a15b1437c8165a78111130bb81fc8d2a9bb64e29), and the API source is [net/bpf/test_run.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/a15b1437c8165a78111130bb81fc8d2a9bb64e29/net/bpf/test_run.c). Absence of `ctx_out` is therefore not evidence of a missing result-copy operation for this program type. Neither the [addition](https://github.com/eunomia-bpf/ebpfos/commit/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117) nor [withdrawal](https://github.com/eunomia-bpf/ebpfos/commit/02d81ac0cdeecb6c81af2bd818b9f393b9af0651) names an executed demonstration. Reading the API resolves a source-review hypothesis, not the missing KVM witness.
+
 ## Root cause
 
 The configured test-run facility differed from the admission path. Inference: one success flag could conceal that the body never ran.
@@ -45,6 +47,8 @@ An opt-in test-run can cheaply expose wrong scalar results after load, but a 32-
 [AGENTS.md Execution evidence](../../AGENTS.md) requires real KVM output; [design Measurement](../design.md) separates admission and differential execution.
 
 ## Notice it early
+
+Inspect the operation for the actual program type before assuming that identically named test attributes have the same input/output rules. For this historical syscall implementation, adding `ctx_out` would introduce EINVAL; context-size and guest-configuration requirements still apply, and successful copy-back supplies no permission to invoke a component through a prohibited route. Frame fields, scalar retval and persistent map state are separate observations. [Pinned API](https://github.com/eunomia-bpf/ebpfos-linux/blob/a15b1437c8165a78111130bb81fc8d2a9bb64e29/net/bpf/test_run.c), [September runner](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/runner-kvm.c), [width lesson](test-run-return-width.md).
 
 Require completed body observations, not only LOAD_RESULT. Keep admission, invocation return and native/eBPF comparison separately reported.
 
