@@ -5,6 +5,8 @@ source/destination progress and the actual failing read or write matter.
 
 ## What happened
 
+On 2026-10-10, [8f294fe0](https://github.com/eunomia-bpf/ebpfos/commit/8f294fe035079a57a1e3a5fd234c6de777c9b279)
+published these native observations and the adjacent CSV.
 The [REP copy prototype](../../experiments/proto/rep-movs-fault-side/README.md)
 ran 512 native cases / 256 hard timers in real four-vCPU KVM. Its 192 partial
 cases retained two copied words and RCX=2; RSI and RDI both advanced 16 bytes

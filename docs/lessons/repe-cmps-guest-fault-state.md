@@ -6,6 +6,8 @@ platform whose source behavior the compiler must preserve.
 
 ## What happened
 
+On 2026-10-10, [ea2e31e8](https://github.com/eunomia-bpf/ebpfos/commit/ea2e31e823cd48df30612af78b06ca36f15f4a0a)
+published the failed oracle expectation, subsequent observations and CSV.
 The [REPE CMPSQ prototype](../../experiments/proto/repe-cmps-fault-flags/README.md)
 seeded arithmetic flags `0x95` or `0x40` before equal comparisons. The initial
 four-vCPU KVM run expected fault flags to restore the seed, following Intel's
@@ -31,7 +33,7 @@ their full gzip checksums. Native GCC 13.3.0, Linux
 `7.1.8-00269-gb809cfaaf37b-dirty #63` and an AMD EPYC 7R12 KVM guest supply
 this evidence; there was no BPF admission or compiled BPF entry.
 
-## Root cause and remaining uncertainty
+## Root cause
 
 The measured partial-fault flags reflect the last completed comparison.
 The [Intel September 2016 reference](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-2b-manual.pdf#page=553)

@@ -6,6 +6,8 @@ with the memory effects, rather than a status bit alone.
 
 ## What happened
 
+On 2026-10-10, [7c14160c](https://github.com/eunomia-bpf/ebpfos/commit/7c14160c0100a201730b9297ae963014be0a3562)
+published the native observations, incomplete first export and adjacent CSV.
 The [REP store prototype](../../experiments/proto/rep-stos-fault-progress/README.md)
 ran 512 native cases / 256 hard timers on four-vCPU KVM. In all 128 partial
 cases, `REP STOSQ` requested four words and faulted after storing two. Both

@@ -5,6 +5,8 @@ the serial console. Successful guest work does not supply missing evidence.
 
 ## What happened
 
+On 2026-10-10, [7c14160c](https://github.com/eunomia-bpf/ebpfos/commit/7c14160c0100a201730b9297ae963014be0a3562)
+retained the failed export beside the corrected fresh KVM run.
 The first [REP store run](../../experiments/proto/rep-stos-fault-progress/README.md)
 reported `PX3_EXIT=0`, began its base64 log export, and powered off before
 `LOGS_END` reached the host. The exact `[    2.469396] reboot: Power down`
@@ -39,6 +41,10 @@ actual observed loss. Neither promises a fixed delay will drain all future
 payloads. An explicit acknowledged export or separate output device costs
 more harness work and could remove that timing assumption. Silently accepting
 an exit row or guessed reconstruction would lose the measurements.
+
+These changes affect output transport after the measured work, with no change
+to Linux instruction semantics or stock verification and no measured runtime
+speed gain. Reliable evidence supports [design Measurement](../design.md).
 
 ## Decision and rule location
 
