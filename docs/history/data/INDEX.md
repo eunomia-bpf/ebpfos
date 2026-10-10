@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T05:50:55.320650+00:00. 2484 entries.
+Inventory updated 2026-10-10T05:51:03.501703+00:00. 2484 entries.
 
 Recorded raw storage: 61,517,799,424 allocated bytes (57.293 GiB). Freed by this lane: 13,915,578,368 allocated bytes (12.960 GiB).
 
@@ -1832,8 +1832,8 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-wide-integers-20261008.tar.gz | 344,064 | 2026-10-08 | V: v-wide-integers-20261008 | [v-wide-integers-20261008.tar.gz.md](../../../docs/history/data/v-wide-integers-20261008.tar.gz.md) | [v-wide-integers-20261008.tar.gz.key.csv](../../../docs/history/data/v-wide-integers-20261008.tar.gz.key.csv) | retained archive; M2 reviewed (further review retained) |
 | v-writer-observations-20261008.tar.gz | 5,705,728 | 2026-10-08 | V: v-writer-observations-20261008 | [v-writer-observations-20261008.tar.gz.md](../../../docs/history/data/v-writer-observations-20261008.tar.gz.md) | [v-writer-observations-20261008.tar.gz.key.csv](../../../docs/history/data/v-writer-observations-20261008.tar.gz.key.csv) | retained archive; M2 reviewed (further review retained) |
 | v-zero-extent-arguments-20261008.tar.gz | 274,432 | 2026-10-08 | V: v-zero-extent-arguments-20261008 | [v-zero-extent-arguments-20261008.tar.gz.md](../../../docs/history/data/v-zero-extent-arguments-20261008.tar.gz.md) | [v-zero-extent-arguments-20261008.tar.gz.key.csv](../../../docs/history/data/v-zero-extent-arguments-20261008.tar.gz.key.csv) | retained archive; M2 reviewed (further review retained) |
-| wk-full-audit-20261008.py | 12,288 | 2026-10-08 | WK: wk-full-audit-20261008.py |  |  | retained WK (excluded from cleanup) |
-| wk-section-controls-20261008.tar.gz | 2,695,168 | 2026-10-08 | WK: wk-section-controls-20261008 |  |  | retained WK (excluded from cleanup) |
+| wk-full-audit-20261008.py | 12,288 | 2026-10-08 | WK: wk-full-audit-20261008.py | [wk-full-audit-20261008.py.md](../../../docs/history/data/wk-full-audit-20261008.py.md) | [wk-full-audit-20261008.py.001.csv](../../../docs/history/data/wk-full-audit-20261008.py.001.csv) | retained WK (excluded from cleanup) (further review retained) |
+| wk-section-controls-20261008.tar.gz | 2,695,168 | 2026-10-08 | WK: wk-section-controls-20261008 | [wk-section-controls-20261008.tar.gz.md](../../../docs/history/data/wk-section-controls-20261008.tar.gz.md) | [wk-section-controls-20261008.tar.gz.001.csv](../../../docs/history/data/wk-section-controls-20261008.tar.gz.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-subprogram-controls-20261008.tar.gz | 16,384 | 2026-10-08 | WK: wk-subprogram-controls-20261008 |  |  | retained WK (excluded from cleanup) |
 | wk-transport-state-controls-20261008.tar.gz | 32,768 | 2026-10-08 | WK: wk-transport-state-controls-20261008 |  |  | retained WK (excluded from cleanup) |
 | .wk-retention.lock | 0 | 2026-10-08T12:37:42.464775+00:00 | .WK: .wk-retention.lock |  |  | retained WK (excluded from cleanup) |
