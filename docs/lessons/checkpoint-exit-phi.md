@@ -1,0 +1,23 @@
+# An iterator exhaustion edge left loop exit PHIs incomplete
+
+Adding a bounded iterator's exhaustion path changes the source control-flow graph. Every exit value must still have the correct incoming value on every predecessor, including cleanup blocks created by LLVM's loop transformations.
+
+## What happened
+
+The [2026-10-05 unified loop record](../history/toolchain-before-end-state/p-loop-native-entries/UNIFIED.md) reports that the first loop-enabled cohort compiled 776 roots: `folio_batch_move_lru` and `folios_put_refs` regressed to invalid LLVM modules. `SplitEdge` created LCSSA PHIs in iterator cleanup, and the added exhaustion edge had no incoming value. Supplying the original latch's last-iteration value restored both objects. The final combined comparison was 778 to 779 compiled; its sole new object came from the separate [DIV scratch fix](static-helper-scratch-allocation.md). No cohort admission or running gain was measured. Native LCSSA controls matched 4,000 inputs; a matching four-vCPU KVM fixture admitted parent/child at 87/72 processed instructions while the original million-iteration control rejected. Raw: `results/p-unified-loops-20261005/{11107-4.log,11113-4.log,iterators-lcssa-native.log,lcssa-kvm/console.log}`.
+
+## Root cause
+
+The report identifies incomplete SSA maintenance after edge splitting. Inference: testing only loop-body outputs missed values used after cleanup and the extra predecessor introduced by the transformation.
+
+## Options and trade-offs
+
+Leaving the source loop unchanged avoids the defect but retains its stock proof-work failure. Completing PHIs with the source's last-iteration value requires CFG/SSA analysis and preserves the original exit result; inventing zero would make valid IR with wrong behavior. Bounded iterators add setup/cleanup work, whose cost must be measured. This is generic C++ compiler work fitting [Design P2/P3/P4](../design.md), with stock budgets unchanged.
+
+## Decision and rule location
+
+The loop transformation repaired the actual edges and reran the cohort. [Implementation lane rules](../implementation.md) require repairing regressions before new rules; [Design Execution](../design.md) requires faithful bounded work. The observed PHI bug was repaired; general kernel continuation remains open.
+
+## Notice it early
+
+Force LCSSA in controls and observe live values after the loop. Run LLVM verification immediately after each CFG mutation; include bypass, exhaustion and early-exit paths.
