@@ -69,3 +69,8 @@ preserves that boundary.
 [PTE accessed/dirty state](cleared-pte-bits-do-not-reset-cached-translation.md),
 [physical call ABI](bpf-call-abi.md),
 [prototype module toolchain](prototype-module-toolchain.md).
+
+
+## Optimized-save page-replacement recurrence
+
+The [first page-replacement attempt](../history/data/px3-xsaveopt-page-replacement-20261010-01.md) repeats this format/type mismatch with pte_val(READ_ONCE(*ptep)). [Failed-build extract](../history/data/px3-xsaveopt-page-replacement-20261010-01.failed-build.csv) retains the native GCC diagnostic and no-guest outcome. The successor casts only that printed argument to u64, matching `%llu` in these headers; [the second run](../history/data/px3-xsaveopt-page-replacement-20261010-02.md) separately supplies actual KVM saved-state observations. No warning or PTE instruction is changed.
