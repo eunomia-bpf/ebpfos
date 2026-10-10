@@ -1,7 +1,7 @@
 # October 6–10 problems and lessons
 
-The [ports and entered-calls follow-up](2026-10-10-lessons-ports-and-entered-calls-followup.md)
-continues through source `fb0a629d`, preserving the [register/cycle review](2026-10-10-lessons-register-and-cycle-followup.md)'s earlier `74626249` scope and recording later publication membership separately.
+The [memory and mappings follow-up](2026-10-10-lessons-memory-and-mappings-followup.md)
+continues through source `83dbaf1f`, preserving the [ports/entered-calls review](2026-10-10-lessons-ports-and-entered-calls-followup.md)'s earlier `fb0a629d` scope and recording later publication membership separately.
 
 The [small CSV extract](2026-10-06-to-now-problems.csv) records retained check counts from `results/lessons-era-review-20261010/checks.log.gz`. Extraction on 2026-10-10 adds the data record required by AGENTS.md; it changes no earlier scope or execution claim. The compressed raw log remains retained.
 

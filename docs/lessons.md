@@ -38,6 +38,8 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 
 The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entered-calls-followup.md) extends the source review through `fb0a629d`: immediate operands, actual interrupt context, original file users, dispatch controls and fixture preparation, with its adjacent CSV and retained compressed checks.
 
+The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-followup.md) extends the source review through `83dbaf1f`: approved typed-store obligations, source-width index flow, inherited mapping methods, discarded probability hints and actual incremental stock-load scope, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [Aligned copy bases did not align a backward word access](lessons/backward-copy-end-alignment.md) — The reverse cursor also depended on length; false align-8 promises were removed with the old word path.
