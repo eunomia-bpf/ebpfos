@@ -19,7 +19,7 @@ Retained-log reread recovers the unittest summary: 311 host tests in 44.558 seco
 | Same log | Bounded event / interleaving / reference states | 1,061 / 17 / 5,138 |
 
 
-[Key extract](u-kfifo-final-host-tests-20261007.tar.gz.key.csv): 8 rows, 1,228 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](u-kfifo-final-host-tests-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
