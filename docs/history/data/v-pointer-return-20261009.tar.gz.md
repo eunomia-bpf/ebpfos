@@ -1,37 +1,40 @@
-# v-pointer-return-20261009.tar.gz
+# Typed pointer-result source ABI: historical evidence
 
-Reviewed 2026-10-10 from `results/v-pointer-return-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+Raw: `results/v-pointer-return-20261009.tar.gz`. Original key data: [v-pointer-return-20261009.tar.gz.key.csv](v-pointer-return-20261009.tar.gz.key.csv).
+[Source/schema extract](v-pointer-return-20261009.tar.gz.schema.csv) preserves both snapshots' four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Typed pointer-result source ABI | Unmeasured; no Linux-function/WK credit | Saved KVM `seven_pointer_result`: 4096 paired cases, zero differences; first arguments 128–191. |
 
-Retained v pointer return 20261009 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+## Current result and open problems
 
-Recorded invocation/tool observation (`v-pointer-return-20261009/host-results-verified/bad-declaration.log`):
+The verified pointer-result cohort retains pointer values, executable instructions, extracted return-source types, native code and nonintegral pointer results, and rejects different return records. Separate address/packet regressions retain reader slots, callback/logical ABI, unused effects and pointer/record or width/extension refusals. Cohorts explicitly decline stock admission credit. The comparison has no BPF bitcode path; recorded emitted root and execution observations remain distinct from that missing input identity. Linux source-export/CORE execution and rule-attributed WK gains remain unmeasured.
 
-!5 = distinct !DICompileUnit(language: DW_LANG_C11, file: !6, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, splitDebugInlining: false, nameTableKind: None)
+Saved guest comparisons use LLVM 18.1.3 and historical image SHA-256
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`;
+plugin and source identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-Host type/ABI controls explicitly decline stock admission claims. The CSV keeps their included/excluded shapes, linker/type checks and instruction-preservation observations as separate cohorts. No KVM execution or source-export admission is established.
+## Table meaning
 
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `v-pointer-return-20261009/host-address-final/summary.json` | `positive_cases` | 13 |
-| `v-pointer-return-20261009/host-address-final/summary.json` | `excluded_cases` | 18 |
-| `v-pointer-return-20261009/host-address-final/summary.json` | `linker_refuses_pointer_record_mismatch` | True |
-| `v-pointer-return-20261009/host-address-final/summary.json` | `unused_argument_linker_refuses_pointer_record_mismatch` | True |
-| `v-pointer-return-20261009/host-packets-verified/summary.json` | `typed_linker_refuses_tail_width_and_extension_mismatches` | True |
-| `v-pointer-return-20261009/differential-complete/comparison.json` | `differences` | 0 |
-
-
-[Key extract](v-pointer-return-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 1,849 regular members; 431 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
 ## Retention
 
-Raw retained: 8 extraction limitations. v-pointer-return-20261009/snapshots/after/tools/componentizer/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. v-pointer-return-20261009/snapshots/after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. v-pointer-return-20261009/snapshots/after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All eight table-schema holds are resolved. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
