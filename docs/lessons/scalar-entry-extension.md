@@ -28,6 +28,4 @@ Compare real formal width/attributes with emitted BPF at the independently verif
 
 [immutable table bounds](immutable-table-bounds.md), [bpf call abi](bpf-call-abi.md), [loop scalar range](loop-scalar-range.md).
 
-## Boolean result ABI in host controls
-
-The 2026-10-10 table-predicate diagnostic declared raw LLVM `i1` without a native `zeroext` result attribute, then called it through `ctypes.c_bool`, which interprets the whole AL byte. All 256 lowered low bits matched; 62 false values still had nonzero upper AL bits. Adding the C-compatible `zeroext i1` declaration made the 1,802-pair host control pass. This was a control ABI defect, separate from global input-width normalization. Evidence: `results/v-acpi-regression-20261010.tar.gz` members `i1-ffi-diagnostic.json`, `storage-test/source.ll` and `storage-test-final/summary.json`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
+The separate [Boolean host-result ABI lesson](boolean-ffi-result-width.md) records the 2026-10-10 ACPI control's mismatched `i1`/C Boolean interface. It does not change the independently checked global input-width rule.

@@ -1,0 +1,27 @@
+# A Boolean control read the whole return byte instead of the declared bit
+
+A raw LLVM function returning `i1` need not supply the same upper return-register bits as a C-compatible Boolean function. Calling it through a foreign-function interface that reads a whole byte can report mismatches even when the lowered Boolean value is correct.
+
+## What happened
+
+On 2026-10-10 [3061e803](https://github.com/eunomia-bpf/ebpfos/commit/3061e803) retained the failed ACPI table-predicate host control. Its raw LLVM declaration lacked native `zeroext` on the `i1` return, while `ctypes.c_bool` interpreted all of AL. All 256 compared low bits matched; 62 false values still had nonzero upper AL bits. Adding the C-compatible `zeroext i1` result declaration made the 1,802-pair storage/predicate host control pass. Evidence: [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md), `results/v-acpi-regression-20261010.tar.gz` members `i1-ffi-diagnostic.json`, `storage-test/source.ll` and `storage-test-final/summary.json`. This ABI diagnosis is host evidence, distinct from that report's separate 4,096-pair KVM control.
+
+## Root cause
+
+The diagnostic mixed a one-bit LLVM result contract with a C Boolean calling contract. The mismatch was outside the table lowering: low-bit comparisons isolated the intended result, and the corrected native declaration supplied the missing interface promise. The cited diagnostic establishes that explanation; it does not excuse mismatches at correctly declared source interfaces.
+
+## Options and trade-offs
+
+Masking the returned byte diagnoses the bit computation but bypasses the interface under test. Declaring the real C-compatible result ABI gives the host oracle a defined contract and costs no product semantic change. Changing the compiler to clear upper bits solely for this malformed oracle would add unnecessary operations and conceal the control defect. LLVM/C ABI matching requires test effort; Linux fidelity, unchanged stock acceptance and runtime performance remain separate obligations under [Design P2/P3/P4](../design.md). A passing host control alone supplies no admission.
+
+## Decision and rule location
+
+[The constant-storage host control](../../tools/componentizer/idioms/test_constant_storage_tables.py) owns its declaration and FFI match. [Design Measurement](../design.md) owns the difference between diagnostics and execution evidence. The independently checked global input-width rule remains in its [scalar-entry idiom](../idioms/scalar-entry-extension.md); input normalization and this host result declaration are different boundaries.
+
+## Notice it early
+
+Compare the declared result type and extension attributes with the consumer's ABI before changing lowering. Include true/false results and inspect both the meaningful bit and the full register byte. Retain the malformed and repaired controls so a passed FFI test cannot obscure the original failure.
+
+## Related lessons
+
+[Independent scalar inputs](scalar-entry-extension.md), [physical void result BTF](physical-void-result-btf.md), [narrow scalar diagnostic coverage](narrow-scalar-differential-driver.md), [immutable record predicates](immutable-record-sentinel-predicates.md).

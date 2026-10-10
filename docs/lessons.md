@@ -613,6 +613,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 ## Infrastructure
 
+- [A Boolean control read the whole return byte instead of the declared bit](lessons/boolean-ffi-result-width.md) — Matching the LLVM result declaration to the C Boolean ABI repaired a host oracle whose meaningful low bits already agreed.
 - [A QMP transport exception masked the guest's reported outcome](lessons/qmp-transport-failure-masked-guest-outcome.md) — A dead diagnostic connection raised a traceback and obscured the original outcome.
 - [Manual additions duplicated existing lesson links](lessons/manual-index-duplicate-insertion.md) — Exact-target checks caught two manual additions to files that already had index entries.
 - [Two unbounded option values produced different cache recipes](lessons/unbounded-option-cache-recipe.md) — Reusing the recorded CLI option repaired a diagnostic cache miss before unchanged restore timing began.
