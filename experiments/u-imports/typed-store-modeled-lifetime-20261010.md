@@ -40,8 +40,9 @@ snapshots contain all fourteen list edges, both counts, rotation, node
 CPU/type/ref/pending-free and return value, encoded as indices rather than
 addresses. Padding is not compared. Other admitted globals are load controls.
 
-Raw: `results/u-modeled-store-20261010/` (to be compressed after this analysis
-and extracts are pushed). Candidate Linux **#2**, base `39766d799e0f`, SHA
+Raw: `results/u-modeled-store-20261010.tar.gz` (compressed and byte-verified
+after this analysis and the follow-up extracts were pushed;
+[retirement CSV](typed-store-source-views-retirement-20261010.csv)). Candidate Linux **#2**, base `39766d799e0f`, SHA
 `1fd938cf3f334496eba585e9918a6383bebf237c1473e46f178f8301d1d0872f`;
 LLVM **18.1.3**, pahole **1.31**, canonical configuration plus diagnostic L1,
 **unchanged limits**. Canonical native image SHA

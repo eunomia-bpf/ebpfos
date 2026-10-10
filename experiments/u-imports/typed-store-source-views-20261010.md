@@ -72,8 +72,9 @@ Current-task slots, scalar per-CPU writes and whole-DATASEC typing remain open.
 
 ## Evidence and reproducibility
 
-Raw: `results/u-modeled-store-20261010/`, shared with the initial phase;
-compressed only after analyses and CSV extracts are pushed. Follow-up files:
+Raw retained as `results/u-modeled-store-20261010.tar.gz`, shared with the
+initial phase. Its original directory was compressed and byte-verified after
+analysis/extract commit `0df18484e` was pushed. Follow-up files:
 `views.serial.log`, `source-views.serial.log`, `source-fields.serial.log`,
 `null-chain.serial.log` and matching `*-verifier.tar.gz`; exact
 `views-source-argv.json`, `field-source-argv.json`, `null-chain-argv.json`;
@@ -84,3 +85,11 @@ The final NULL-chain controller differs from the earlier executed controller
 only by the added load-only negative. Canonical IR/BTF/images are referenced,
 not copied; only selected affected functions were compiled. The diagnostic
 kernel patch is exactly reversed; no kernel submodule changes are committed.
+
+[Retirement CSV](typed-store-source-views-retirement-20261010.csv): 115 raw files,
+107,312,784 bytes, retained as a 6,886,964-byte archive; SHA256
+`028a466c9ac24367855bfe32c4f49926466ef2cadeaad78eac54bc0d47c9efbc`.
+Each archived file was checked against its size/hash before deleting the raw
+directory. Inactive U kernel/control builds (642,498,488 / 134,289,317 bytes)
+were deleted; reproduction rebuilds the diagnostic image from the retained
+patch/configuration. No canonical image, IR or BTF was copied or deleted.

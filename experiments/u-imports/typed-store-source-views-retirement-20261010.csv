@@ -1,0 +1,5 @@
+path,state,files,bytes
+results/u-modeled-store-20261010,archived_and_verified,115,107312784
+results/u-modeled-store-20261010.tar.gz,retained,1,6886964
+.build/u-modeled-store-kernel,deleted_inactive_build,4250,642498488
+.build/u-modeled-store-control,deleted_inactive_build,193,134289317
