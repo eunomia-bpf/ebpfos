@@ -2953,3 +2953,80 @@ under `results/sc-ops-kvm-publication-20261007/` (3,584 matches, eight bodies,
 151 verifier instructions).
 [Discovery](#indirect), [M2 measurement](../../experiments/sc-static-calls/INDIRECT-MEASUREMENT.md),
 [compiler argument](../idioms/function-pointer-calls.md).
+
+
+## Key escape priority before condensation
+
+# SC call barriers, ranked against CORE.md
+
+WK 212020 graph: **2,081 core image members / 21,462 image roots**.
+M2's existing reachability tool counted distinct roots reaching recorded open
+owners. Sets overlap; earlier C++ site projections can overcount owners with
+mixed open/closed calls. These are priorities, not predicted admissions.
+
+| Binding / value source | Core roots | Image roots |
+| --- | ---: | ---: |
+| `struct clocksource.read` | 1,491 | 14,389 |
+| `struct fwnode_operations.get_parent` | 1,490 | 14,367 |
+| `struct fwnode_operations.put` | 1,490 | 14,364 |
+| `struct pmu.pmu_enable` | 1,489 | 14,353 |
+| `struct pmu.pmu_disable` | 1,489 | 14,352 |
+| `struct regex.match` | 1,489 | 14,349 |
+| `struct fwnode_operations.get` | 1,488 | 14,352 |
+| `struct event_command.count_func` | 1,488 | 14,348 |
+| `struct event_command.trigger` | 1,488 | 14,348 |
+| `struct pmu.del` | 1,488 | 14,348 |
+| `struct wait_queue_entry.func` | 1,486 | 14,349 |
+| `__SCK__apic_call_read` | 1,485 | 14,368 |
+
+**First priority:** APIC read blocks **8,923 compiled closures**;
+`ktime_get_with_offset` blocks **8,918** through open clock read.
+No SC-owned admission regressions in WK 212020.
+
+| Observed target | WK 212020 next barrier |
+| --- | --- |
+| `native_apic_mem_read`, `noop_apic_read` | Closure-complete |
+| `read_tsc` | Closure-complete |
+| `acpi_pm_read` | Port I/O `IN32rr` lowering (P) |
+| `read_hpet` | Linked compilation needs segmented `MOV32rm` storage (P) |
+| `dummy_clock_read` | Unresolved `local_clock` dependency |
+| `jiffies_read` | External `.data..cacheline_aligned` section |
+
+Unknown update destinations, unknown writes and NULL initialization keep APIC
+open despite its two observed targets being admitted. Closing clock's target
+set still leaves four target dependencies unfinished. APIC NULL definitions
+require initialization before use; they supply no return-zero target.
+
+Focused source-effect checks preserve **217 store / 587 pointer-value rows**,
+including **126 nonzero native identities**. Unresolved stores: scheduler 19,
+reclaim 16, page free 12, allocator 11/9/10 (**77 total**). Requiring source
+array-index bounds reopens nine unsafe data exclusions. Complete native
+alternatives, source bounds and empty intervals constrain effects; unknown
+inputs, changed layouts/strides, overruns and unguarded NULL arms supply no
+pointer authority. Both leading target sets remain open.
+
+Active WK 001808 ranks APIC at **8,737 compiled roots**; full admission and
+closure verdicts are pending. These counts use a different compiled cohort
+from completed WK 212020.
+
+The updater's two local pointer-slot stores no longer contribute global
+callback effects: their merged addresses have only bounded, noncapturing
+readers. All other **65 hub/update rows** and **804 core rows** are unchanged.
+Remaining unknown updates/writes keep both leading bindings open; no immediate
+closure gain is predicted. Compiler controls cover foreign domains, writes,
+capture, overruns, callback views and advancing cycles. Acceptance awaits WK.
+Raw: `results/sc-key-escape-20261010.tar.gz` (`key-delta.json`, `stores-delta.json`,
+`summary.json`, compiler-control logs). The externally visible APIC key remains
+subject to unknown writers; its IR users alone do not prove exclusivity
+(`uses.json`). No KVM differential or admission credit.
+
+Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
+Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
+(`bindings.json`, `verdicts.json`, `hubs.json`, `checks.json`, `check.py`).
+Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
+(numeric address-origin repair; all 804 focused rows unchanged);
+`results/sc-array-index-effects-20261010.tar.gz`;
+`results/sc-indexed-code-erasure-20261010.tar.gz`;
+`results/sc-array-member-effects-20261010.tar.gz`.
+Earlier immutable-array specialization and compiler controls: [STATUS.md](../../experiments/sc-static-calls/STATUS.md),
+`results/sc-private-callback-dependencies-20261009.tar.gz`.

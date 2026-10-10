@@ -50,16 +50,7 @@ Active WK 001808 ranks APIC at **8,737 compiled roots**; full admission and
 closure verdicts are pending. These counts use a different compiled cohort
 from completed WK 212020.
 
-The updater's two local pointer-slot stores no longer contribute global
-callback effects: their merged addresses have only bounded, noncapturing
-readers. All other **65 hub/update rows** and **804 core rows** are unchanged.
-Remaining unknown updates/writes keep both leading bindings open; no immediate
-closure gain is predicted. Compiler controls cover foreign domains, writes,
-capture, overruns, callback views and advancing cycles. Acceptance awaits WK.
-Raw: `results/sc-key-escape-20261010.tar.gz` (`key-delta.json`, `stores-delta.json`,
-`summary.json`, compiler-control logs). The externally visible APIC key remains
-subject to unknown writers; its IR users alone do not prove exclusivity
-(`uses.json`). No KVM differential or admission credit.
+Two local pointer-slot stores lose global callback effects: merged addresses have bounded, noncapturing readers. Other **65 hub/update rows**/**804 core rows** unchanged. Unknown updates/writes keep leading bindings open; no predicted gain. Controls: foreign domains, writes/capture, overruns, callback views, advancing cycles; WK acceptance pending. `results/sc-key-escape-20261010.tar.gz`: key/store deltas, summary, logs, `uses.json`. APIC's external key still has unknown writers; IR uses do not prove exclusivity. No KVM differential/admission credit.
 
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`
@@ -71,3 +62,5 @@ Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
 `results/sc-array-member-effects-20261010.tar.gz`.
 Earlier immutable-array specialization and compiler controls: [STATUS.md](STATUS.md),
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
+
+[Full report](../../docs/history/2026-10-10-sc-static-calls-rounds.md#key-escape-priority-before-condensation). [Audit](../../results/docs-cleanup-sc-key-escape-priority-20261010.tar.gz).
