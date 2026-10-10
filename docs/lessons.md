@@ -917,6 +917,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A serializer fixture expected metadata the extractor did not copy](lessons/unit-context-control-expected-uncopied-metadata.md) — Testing retained source attachments isolated the serializer from an unsupported upstream metadata expectation.
 - [The synthetic request used a stale subprogram size](lessons/generated-call-stride-lagged-body-size.md) — Subprogram stride repaired; fixed synthetic KVM runs supply placement evidence, not Linux workload execution.
 - [Unused context metadata names invalidated unit hashes](lessons/context-metadata-kind-cache-invalidation.md) — Identical printed to_ratio IR had different bitcode kind tables; the active compiler checkpoint recorded zero original input-hash matches.
 - [A hardlink saved file data but still added archive bytes](lessons/hardlink-payload-versus-archive-size.md) — Zero file payload still needs a newc header, pathname and padding; the reported zero-byte claim is corrected by source arithmetic.
