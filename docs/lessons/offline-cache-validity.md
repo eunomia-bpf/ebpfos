@@ -6,6 +6,8 @@ An offline compiler/admission cache can save substantial repeated work, but must
 
 [6243b3af](https://github.com/eunomia-bpf/ebpfos/commit/6243b3af), 2026-10-09, adds content-based stage and stock-load reuse. [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) records keys over actual inputs/binaries, real loaded ELF, image/BTF, loader and protocol; failed transient preparations are not reused. It preserves complete cached raw triplets and audits named successes and closure fixed points. Earlier shared-input changes in [canonical round notes](../history/m2-busybox-set-canonical-round-notes.md) invalidated 71 retry cases before codegen.
 
+On 2026-10-10, a bounded control replayed 12 already prepared entries from the active `001808` snapshot: four closed leaves, four closed groups with real callees, and four open dependency graphs. The existing `assemble_all` workflow took 1.584 seconds with two workers, made zero compiler or KVM calls, and reproduced all 12 loaded ELF objects byte for byte. The control made any compiler cache miss fail immediately. [Measured objects/operations](../../results/wk-cache-preparation-controls-20261010/result.json.gz) and [compressed reproduction script](../../results/wk-cache-preparation-controls-20261010/control.py.gz) retain the evidence. This establishes reuse for those preparations; whole-image timing after a pass change still requires the queued replay. Generated control objects and intermediate units were removed.
+
 ## Root cause
 
 Inference: recipe labels or previous idiom matches would miss changed applicability or real dependency bodies. This is a reuse design risk addressed by the recorded cache, not a claim that every wrong-key scenario occurred.
