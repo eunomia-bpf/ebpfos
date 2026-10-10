@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [complete-effects, copy-continuation and device-ownership follow-up](2026-10-10-lessons-copy-and-device-followup.md) continues through source `609e1b7b`: three new individual traps, seven completed records and two related updates, with adjacent CSV and separate later-publication membership check. Five publication index omissions were restored by hand; earlier source and execution scopes remain fixed.
+
 The [lifetime, completion-order and saved-address follow-up](2026-10-10-lessons-lifetimes-and-ordering-followup.md) continues through source `da868efc`: three new individual traps, seven completed records and three related updates, with its adjacent CSV and separate later-publication membership check. Four missing index lines were restored by hand; earlier review and execution scopes remain fixed.
 
 The [context and loop-exit follow-up](2026-10-10-lessons-context-and-loop-exits-followup.md) continues through source `fd3f3ebf`: two new individual traps, nine completed records and one related update, with its adjacent CSV and a separate later-publication membership check. It preserves earlier source scopes and restores index lines by hand.
