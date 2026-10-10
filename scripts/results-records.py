@@ -366,6 +366,8 @@ def inspect(names):
                         count = 0
                         malformed = 0
                         for cells in reader:
+                            if not cells:
+                                continue
                             count += 1
                             malformed += int(len(cells) < 3 if variable_width else len(cells) != len(header))
                             if count <= 1000:
