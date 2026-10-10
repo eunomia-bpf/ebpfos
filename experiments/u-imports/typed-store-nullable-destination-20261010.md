@@ -31,7 +31,7 @@ BTF. No compiler NULL checks were inserted into canonical bodies.
 | Expired RCU / expired acquired reference / reference escape | Reject, 7 / 10 / 8; lifetime messages unchanged |
 | Correct-BTF invalid global argument | Reject, 2: `Caller passes invalid args into func#1` |
 | Canonical LRU, includes list deletion and insertion | Reject, 29: `R1 invalid mem access 'ptr_or_null_'` |
-| Canonical hlist add (`__add_hash_entry`) | Reject, 21: `arg#0 reference type('UNKNOWN ') size cannot be determined: -22` |
+| Canonical hlist add (`__add_hash_entry`) | Reject, 21: `R4 pointer arithmetic on ptr_or_null_ prohibited, null-check it first` |
 | Canonical hlist delete (`free_hash_entry`) | No verifier verdict: libbpf cannot resolve `kfree` |
 | Canonical `rb_insert_color` / `rb_erase` | Reject, 9 / 16: `R3` / `R4 invalid mem access 'scalar'` |
 | Per-CPU struct read/write | Admit, 4 / 5; load-only, unchanged addresses/layouts |

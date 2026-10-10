@@ -19,7 +19,7 @@ for line in summary['cases']:
   name='current-task-slot';log=logs.get(name+'.verifier','');admitted=fields.get('admitted')=='1'
  else:
   name=fields.get('scalar_slot','unknown')+('-write' if fields.get('write')=='1' else '-read');log=logs.get(name+'.verifier','');admitted=fields.get('admitted')=='1'
- messages=[s.strip() for s in log.splitlines() if re.search(r'pointer store:|invalid|only read|cannot |not allowed|ambiguous|expected=|type=scalar|reference type',s)]
+ messages=[s.strip() for s in log.splitlines() if re.search(r'pointer store:|invalid|only read|cannot |not allowed|ambiguous|expected=|type=scalar|reference type|pointer arithmetic|prohibited',s)]
  message=messages[-1] if messages else ''
  store=[s for s in messages if 'pointer store:' in s]
  if store:message=store[-1]
@@ -28,7 +28,7 @@ for line in summary['cases']:
  globals=re.findall(r'Validating (.*?)\(\) func#(\d+)',log)
  verdict='not tested' if 'prerequisite_missing' in fields or 'BTF_LOAD_FAILED' in line or (kind=='CASE' and not admitted and not processed) else ('admitted' if admitted else 'rejected')
  if verdict=='not tested':message='prerequisite or object binding missing; no verifier verdict'
- rows.append({'kind':kind,'case':name,'verdict':verdict,'admitted':int(admitted),'btf_fd':fields.get('btf_fd',''),'globals_validated':';'.join(n+'#'+i for n,i in globals),'processed':processed[-1] if processed else '', 'verifier_message':message,'executed':int(fields.get('executed','64' if name=='chain-untrusted.o' and admitted else '0')),'raw_log':next((n for n,v in logs.items() if n==name+'.verifier' or n=='matrix-'+name+'.verifier' or n==name+'.verifier'),'')})
+ rows.append({'kind':kind,'case':name,'verdict':verdict,'admitted':int(admitted),'btf_fd':fields.get('btf_fd',''),'globals_validated':';'.join(n+'#'+i for n,i in globals),'processed':processed[-1] if processed else '', 'verifier_message':message,'executed':int(fields.get('executed','64' if name=='chain-untrusted.o' and admitted else '0')),'raw_log':next((n for n in (name+'.verifier','matrix-'+name+'.verifier') if n in logs),'')})
 keys=list(rows[0]);a.csv.parent.mkdir(parents=True,exist_ok=True)
 with a.csv.open('w',newline='') as f:
  w=csv.DictWriter(f,keys,lineterminator='\n');w.writeheader();w.writerows(rows)

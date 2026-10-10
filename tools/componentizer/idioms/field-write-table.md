@@ -36,3 +36,20 @@ unresolved sites. Run after instruction lifting/memory lowering to include
 stores those rules expose. This output alone proves no admission; WK must
 consume it and report the before/after whole-image count and representative
 KVM differential result.
+
+## Pointer authority and all-writer candidates
+
+Add `--pointer-table pointers.tsv --nullability facts.tsv` to analyze original
+pointer writes across the same complete input module. Pointer authority stays
+grouped by source function and includes the stored value's proof obligation.
+Both normal and atomic writers are included. Initializers (including implicit
+aggregate zero), partial writes, unknown aliases, bulk operations and unresolved
+assembly/external writers affect the nullability candidates. A poison integer
+address is not a non-null pointee proof.
+
+`candidate_nonnull` is source evidence only. `effective_nullable` remains true
+until L1 has checked every reached writer and construction/publication state;
+this output cannot promote read types or serve as a per-program non-null
+promise. Missing fields default nullable. Run on the whole image after lifting
+to expose assembly writes; the original-image analysis reports its unresolved
+writers honestly. [Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).

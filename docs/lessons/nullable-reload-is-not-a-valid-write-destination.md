@@ -33,6 +33,23 @@ cannot be carried forward. Rbtree integer parent addresses and hlist storage
 remain separate reported gaps. The temporary private fixture is diagnostic;
 whole-image facts and construction/publication tracking are still required.
 
+The [all-writer compiler control](../../experiments/u-imports/pointer-field-facts-20261010.md)
+adds a second NULL writer, initializers, unknown aliases and partial/bulk/assembly
+writes to the candidate facts. `isKnownNonZero` alone cannot establish a BTF
+pointee: Linux's poison constants are nonzero integer addresses. The host
+negative keeps those as unproved values and permits no read-side promotion.
+Candidates must also account for external initialization; missing definitions
+cannot establish a non-null field. These diagnostics do not implement L1's
+construction/publication proof.
+
+The same canonical image has a resolved NULL store in `list_sort` to
+`list_head.next`, reported with 278 resolved writes and one initializer for
+that slot. A global non-null list annotation would conflict with actual
+Linux behavior before considering opaque assembly. Keep the field nullable
+until a checked phase obligation distinguishes temporary construction or
+exclusive mutation from published reads. This is source analysis, not a
+new guest execution or permission to drop the store.
+
 ## Decision and rule location
 
 The operator selected strict destination facts and directed work to continue

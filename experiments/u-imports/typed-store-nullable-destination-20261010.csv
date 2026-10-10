@@ -7,7 +7,7 @@ CASE,global-untrusted.o,admitted,1,4,task_prio#1,9,processed 9 insns (limit 1000
 CASE,invalid-global-typed-arg.o,rejected,0,4,,2,Caller passes invalid args into func#1 ('task_prio'),0,invalid-global-typed-arg.o.verifier
 CASE,list-write.o,rejected,0,4,__bpf_lru_node_move_to_free#1,29,R1 invalid mem access 'ptr_or_null_',0,list-write.o.verifier
 CASE,list-untrusted.o,rejected,0,4,__bpf_lru_node_move_to_free#1,13,pointer store: destination is not writable,0,list-untrusted.o.verifier
-CASE,core-hlist-add.o,rejected,0,4,__add_hash_entry#1,21,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,0,core-hlist-add.o.verifier
+CASE,core-hlist-add.o,rejected,0,4,__add_hash_entry#1,21,"R4 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",0,core-hlist-add.o.verifier
 CASE,core-hlist-del.o,not tested,0,-1,,,prerequisite or object binding missing; no verifier verdict,0,core-hlist-del.o.verifier
 CASE,core-rbtree-insert.o,rejected,0,4,rb_insert_color#1,9,R3 invalid mem access 'scalar',0,core-rbtree-insert.o.verifier
 CASE,core-rbtree-erase.o,rejected,0,4,rb_erase#1,16,R4 invalid mem access 'scalar',0,core-rbtree-erase.o.verifier

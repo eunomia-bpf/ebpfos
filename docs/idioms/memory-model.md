@@ -155,7 +155,7 @@ negatives still reject. Complete explicitly checked insertion admits (13),
 two-level reads match 64/64. No source checks are inserted into canonical IR.
 
 Canonical LRU (list add/del) rejects (29), `R1 invalid mem access 'ptr_or_null_'`;
-hlist add rejects (21), `reference type('UNKNOWN ') size cannot be determined`;
+hlist add rejects (21), `R4 pointer arithmetic on ptr_or_null_ prohibited`;
 hlist delete has unresolved `kfree`, **no verifier verdict**. Rbtree insert/erase
 reject (9/16), `R3/R4 invalid mem access 'scalar'` from integer parent addresses.
 Per-CPU struct read/write admit (4/5); actual current-task slot still loads a
@@ -166,3 +166,12 @@ The corrective choice is checked image-wide facts and construction/publication
 state, rather than assuming non-null list links or inserting guards. The generic
 kernel rule and compiler rollout continue; this conservative retry alone does
 not complete either, and the private fixture must not land in L1.
+
+The [C++ all-writer accounting](../../experiments/u-imports/pointer-field-facts-20261010.md)
+visits all 20,965 canonical functions without compiling/loading a second batch.
+It records 2,824 resolved pointer-field slots and conservatively preserves
+nullable facts for unresolved aliases/assembly, partial/bulk writes and initializers.
+Canonical `list_sort` stores NULL into `list_head.next`: no blanket non-null
+list annotation is sound. Construction/publication and exclusive mutation
+obligations must be checked before any stronger field fact is consumed; the
+current compiler output promotes no read. Work continues on that generic model.

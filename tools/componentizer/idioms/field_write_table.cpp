@@ -15,6 +15,8 @@
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Image("btf", cl::Required),
     Table("table", cl::Required), Report("report", cl::Required);
+static cl::opt<std::string> PointerTable("pointer-table", cl::init("")),
+    Nullability("nullability", cl::init(""));
 
 struct Leaf { std::string name, reason; unsigned id=0; };
 // A declaration names one scalar member and precisely the source access span.
@@ -156,6 +158,137 @@ static Binding pointerBinding(Value *pointer,Function &function,const btf_type *
   active.erase(pointer);
   return result;
 }
+
+// Whole-image candidates, never read-side assumptions. A nonzero integer
+// representation (notably Linux's list poison) supplies no pointer proof.
+// Unknown aliases and bulk/assembly writers conservatively affect every
+// candidate. L1 must check each writer and object publication before a fact
+// can be consumed by a reader; this report cannot promote a verifier type.
+struct PointerFact {
+  std::string name;
+  unsigned writes=0, nulls=0, maybe=0, candidates=0, initializers=0;
+};
+static int pointerFacts(Module &module,const ebpfos::BTF &image) {
+  if (PointerTable.empty() && Nullability.empty()) return 0;
+  if (PointerTable.empty() || Nullability.empty()) {
+    errs()<<"--pointer-table and --nullability must be supplied together\n";return 1;
+  }
+  std::error_code ec;
+  raw_fd_ostream table(PointerTable,ec);
+  if (ec) { errs()<<ec.message()<<'\n';return 1; }
+  raw_fd_ostream facts(Nullability,ec);
+  if (ec) { errs()<<ec.message()<<'\n';return 1; }
+  table<<"function\tbtf_id\toffset\tsize\tfield\tvalue_obligation\n";
+  std::map<std::pair<unsigned,uint64_t>,PointerFact> fields;
+  unsigned unknown=0;
+  const auto &layout=module.getDataLayout();
+  auto registerSlot=[&](unsigned root,uint64_t offset,unsigned bytes) -> PointerFact * {
+    std::set<unsigned> active;
+    auto slot=scalarLeaf(image,root,offset,bytes,active,true);
+    if (!slot.reason.empty() || bytes!=layout.getPointerSize(0)) return nullptr;
+    auto &fact=fields[{root,offset}];fact.name=slot.name;return &fact;
+  };
+  for (Function &function:module) {
+    if (function.isDeclaration() || function.isIntrinsic()) continue;
+    const auto *signature=prototype(function,image);
+    std::set<std::tuple<unsigned,uint64_t,unsigned,std::string>> authority;
+    for (Instruction &instruction:instructions(function)) {
+      Value *destination=nullptr,*value=nullptr;
+      if (auto *store=dyn_cast<StoreInst>(&instruction)) {
+        destination=store->getPointerOperand();value=store->getValueOperand();
+      } else if (auto *exchange=dyn_cast<AtomicCmpXchgInst>(&instruction)) {
+        destination=exchange->getPointerOperand();value=exchange->getNewValOperand();
+      } else if (auto *rmw=dyn_cast<AtomicRMWInst>(&instruction)) {
+        destination=rmw->getPointerOperand();value=rmw->getValOperand();
+      } else if (auto *call=dyn_cast<CallBase>(&instruction)) {
+        // Defined callees are traversed separately. A declaration or asm
+        // can mutate pointer cells even if its returned value is scalar.
+        if (!call->onlyReadsMemory() &&
+            (!call->getCalledFunction() || call->getCalledFunction()->isDeclaration()) &&
+            !isa<DbgInfoIntrinsic>(instruction)) ++unknown;
+        continue;
+      }
+      if (!destination || isa<AllocaInst>(getUnderlyingObject(destination))) continue;
+      SmallPtrSet<Value *,32> path;
+      auto binding=pointerBinding(destination,function,signature,image,path);
+      auto width=layout.getTypeStoreSize(value->getType());
+      if (!binding.root || binding.offset<0 || width.isScalable()) { ++unknown;continue; }
+      unsigned bytes=width.getFixedValue();
+      auto *fact=registerSlot(binding.root,binding.offset,bytes);
+      if (!fact) {
+        // A scalar member cannot hold a pointer. Other regions, including
+        // partial/overlapping pointer writes, still taint nullability.
+        std::set<unsigned> active;
+        if (!scalarLeaf(image,binding.root,binding.offset,bytes,active).reason.empty()) ++unknown;
+        continue;
+      }
+      ++fact->writes;
+      std::string obligation="maybe_null";
+      if (isa<ConstantPointerNull>(value) ||
+          (isa<ConstantInt>(value) && cast<ConstantInt>(value)->isZero())) {
+        ++fact->nulls;obligation="null";
+      } else if (value->getType()->isPointerTy() &&
+                 !isa<IntToPtrInst>(value) &&
+                 !(isa<ConstantExpr>(value) && cast<ConstantExpr>(value)->getOpcode()==Instruction::IntToPtr) &&
+                 isKnownNonZero(value,layout)) {
+        ++fact->candidates;obligation="verify_nonnull_pointee";
+      } else { ++fact->maybe; }
+      authority.emplace(binding.root,binding.offset,bytes,obligation);
+    }
+    for (auto [root,offset,bytes,obligation]:authority)
+      table<<function.getName()<<'\t'<<root<<'\t'<<offset<<'\t'<<bytes<<'\t'
+           <<fields[{root,offset}].name<<'\t'<<obligation<<'\n';
+  }
+  // Account for original global initializers, including implicit aggregate
+  // zeros. Fresh allocations need separate construction/publication proof;
+  // an initializer is not such a proof and never promotes a field.
+  for (GlobalVariable &global:module.globals()) {
+    if (!global.hasInitializer()) {
+      if (!global.isConstant()) ++unknown;
+      continue;
+    }
+    auto ids=image.find(BTF_KIND_VAR,global.getName());
+    if (ids.size()!=1) { if (!global.isConstant()) ++unknown;continue; }
+    unsigned root=image.strip(image.type(ids.front())->type);
+    if (!storageLayout(global.getValueType(),root,image,layout)) {
+      if (!global.isConstant()) ++unknown;continue;
+    }
+    auto visit=[&](auto &&self,Constant *value,Type *type,uint64_t offset) -> void {
+      if (type->isPointerTy()) {
+        if (auto *fact=registerSlot(root,offset,layout.getPointerSize(0))) {
+          ++fact->initializers;
+          if (value->isNullValue()) ++fact->nulls;
+          else ++fact->maybe; // Loaded-address/pointee proof is an L1 obligation.
+        }
+      } else if (auto *record=dyn_cast<StructType>(type)) {
+        if (record->isOpaque()) return;
+        const auto *positions=layout.getStructLayout(record);
+        for (unsigned i=0;i<record->getNumElements();++i)
+          if (auto *element=value->getAggregateElement(i))
+            self(self,element,record->getElementType(i),offset+positions->getElementOffset(i));
+      } else if (auto *array=dyn_cast<ArrayType>(type)) {
+        auto bytes=layout.getTypeAllocSize(array->getElementType());
+        if (bytes.isScalable()) { ++unknown;return; }
+        for (unsigned i=0;i<array->getNumElements();++i)
+          if (auto *element=value->getAggregateElement(i))
+            self(self,element,array->getElementType(),offset+i*bytes.getFixedValue());
+      }
+    };
+    visit(visit,global.getInitializer(),global.getValueType(),0);
+  }
+  facts<<"btf_id\ttype\tfield\toffset\twrites\tnulls\tmaybe\tnonnull_candidates\tinitializers\tunknown_writers\tcandidate_nonnull\teffective_nullable\tproof_obligation\n";
+  for (const auto &[key,fact]:fields) {
+    auto [root,offset]=key;
+    bool candidate=fact.writes && !fact.nulls && !fact.maybe && !unknown;
+    facts<<root<<'\t'<<image.name(root)<<'\t'<<fact.name<<'\t'<<offset<<'\t'
+         <<fact.writes<<'\t'<<fact.nulls<<'\t'<<fact.maybe<<'\t'<<fact.candidates<<'\t'
+         <<fact.initializers<<'\t'<<unknown<<'\t'<<candidate
+         <<"\t1\tverify_all_writers_and_construction_publication\n";
+  }
+  outs()<<"POINTER_FIELD_FACTS fields="<<fields.size()<<" unknown_writers="<<unknown
+        <<" read_promotions=0\n";
+  return 0;
+}
 int main(int argc,char **argv) {
   cl::ParseCommandLineOptions(argc,argv);
   LLVMContext context; SMDiagnostic error;
@@ -167,6 +300,7 @@ int main(int argc,char **argv) {
   if (btf__pointer_size(image.data)!=module->getDataLayout().getPointerSize(0)) {
     errs()<<"source BTF/IR pointer sizes differ\n"; return 1;
   }
+  if (int result=pointerFacts(*module,image)) return result;
   std::error_code ec;
   raw_fd_ostream table(Table,ec);
   if (ec) { errs()<<ec.message()<<'\n'; return 1; }
