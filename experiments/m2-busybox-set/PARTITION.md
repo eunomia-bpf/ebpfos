@@ -21,6 +21,6 @@ Unmapped trace calls: 7; parse failures: 0. Merges: 0. This is the share of ftra
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-local-layouts-20261007.tar.gz](../../results/m2-local-layouts-20261007.tar.gz), [results/m2-code-copy-census-20261007.tar.gz](../../results/m2-code-copy-census-20261007.tar.gz), [results/m2-switching-design-20261006.tar.gz](../../results/m2-switching-design-20261006.tar.gz).
+Recorded evidence: [local-layout run analysis and CSV](../../docs/history/data/m2-local-layouts-20261007.tar.gz.md), [results/m2-code-copy-census-20261007.tar.gz](../../results/m2-code-copy-census-20261007.tar.gz), [results/m2-switching-design-20261006.tar.gz](../../results/m2-switching-design-20261006.tar.gz).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#partition).

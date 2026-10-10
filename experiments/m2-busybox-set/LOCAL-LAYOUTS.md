@@ -37,4 +37,4 @@ Debug value records can describe fragments in registers, undef locations or opti
 | union  (1057) | 0 | 45 |
 | struct  (1058) | 0 | 45 |
 
-Raw:`results/m2-local-layouts-20261007.tar.gz` retains all per-function variables, complete matches/unresolved declarations and joined obligations. Prior access/containment:`results/m2-code-copy-census-20261007.tar.gz`. Stock source admissions and complete subsystem/switch counts remain those in [STATUS.md](STATUS.md).
+The original `results/m2-local-layouts-20261007.tar.gz` contained all per-function variables, complete matches/unresolved declarations and joined obligations; raw was removed after [its analysis and key CSV](../../docs/history/data/m2-local-layouts-20261007.tar.gz.md) were pushed. Prior access/containment:`results/m2-code-copy-census-20261007.tar.gz`. Stock source admissions and complete subsystem/switch counts remain those in [STATUS.md](STATUS.md).
