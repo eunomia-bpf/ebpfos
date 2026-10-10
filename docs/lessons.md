@@ -343,6 +343,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Verification model
 
+- [A blanket program-load restriction excluded normal function BTF](lessons/function-btf-versus-blanket-load-restrictions.md) — The custom invariant flag rejected function metadata before normal BTF checks; a source-only repair is distinct from layout or body admission.
 - [Component metadata checks rejected ordinary KOperation loads](lessons/component-metadata-check-broke-unsealed-koperations.md) — Nonzero component-authority metadata was imposed on unsealed descriptors; the requirement was restricted to the component mode that needed it.
 - [A descriptor family did not describe each KOperation payload](lessons/koperation-descriptor-versus-call-payload.md) — Descriptor-table aggregation missed per-call requirements and repeated instances; exact payload requirements were retained before proof expansion.
 - [JIT failure could expose restored KOperation calls to the interpreter](lessons/koperation-jit-failure-fallback.md) — KOperation descriptors required JIT execution after proof expansion; the printed fallback label did not inject a failed JIT.
