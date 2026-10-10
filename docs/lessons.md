@@ -550,6 +550,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Component grouping could not define safety authority](lessons/function-type-safety-units.md) — Functions and types replaced components as the safety and layout units.
 - [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
 - [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
+- [A source update did not establish live layout migration](lessons/source-revision-versus-layout-migration.md) — A proposed union update did not establish moved offsets or supported migration; the queue-split candidate needed live waiter reconstruction.
 - [A migration probe read only the field written after migration](lessons/migration-probe-omitted-copied-state.md) — A newly written candidate field and native abort retention did not observe retained state in the migrated candidate.
 - [A migration parser silently omitted the object's pointer member](lessons/migration-parser-omitted-members.md) — Recognizing some fields cannot establish a complete migration layout; unsupported members must remain visible.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
@@ -783,6 +784,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Unexpanded assembly macros disappeared from the instruction inventory](lessons/assembly-textual-scan-macro-omissions.md) — Pasted mnemonics and whole-template macros were omitted before row totals could see them.
 - [Path filtering counted foreign architecture and GPU assembly as x86](lessons/assembly-inventory-architecture-scope.md) — Architecture scope must follow actual paths and configured source selection.
 - [A passing guest was rejected by an obsolete success record](lessons/guest-success-record-field-drift.md) — A new epoch-gap field invalidated the old wrapper expectation; guest and wrapper outcomes stayed separate.
+- [Average overhead was stated without its aggregation](lessons/mean-overhead-versus-worst-case.md) — An under-1% literature average did not bound the reported workload maxima or predict compiled-kernel performance.
 - [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [A booted diagnostic guest had no serial console](lessons/guest-serial-console-configuration.md) — Check the actual diagnostic image’s serial console before classifying missing output.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
