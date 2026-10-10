@@ -1,0 +1,11 @@
+source,source_line,caller,callee,kind
+lk-bound-import-20261005/calls.tsv,2,root,?,indirect_or_machine
+lk-bound-import-20261005/calls.tsv,3,root,a,compiled_indirect_candidate
+lk-bound-import-20261005/calls.tsv,4,root,b,component_indirect_entry_pending
+lk-bound-import-20261005/calls.tsv,5,root,c,component_indirect_entry_pending
+lk-bound-import-20261005/current-only/calls.tsv,2,root,?,indirect_or_machine
+lk-bound-import-20261005/current-only/calls.tsv,3,root,a,compiled_indirect_candidate
+lk-bound-import-20261005/current-only/calls.tsv,4,root,b,component_indirect_entry_pending
+lk-bound-import-20261005/current-only/calls.tsv,5,root,c,component_indirect_entry_pending
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,2,root,foo,component_entry_pending
+lk-bound-import-20261005/direct-controls/image-native-calls.tsv,3,root,?,indirect_or_machine

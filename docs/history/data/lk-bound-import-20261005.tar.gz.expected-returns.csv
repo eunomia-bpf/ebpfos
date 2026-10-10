@@ -1,0 +1,4 @@
+source,source_line,function,expected_test_retval,scope
+lk-bound-import-20261005/test-returns.tsv,1,root,142,"expected-return input, not a load or execution verdict"
+lk-bound-import-20261005/current-only/test-returns.tsv,1,root,142,"expected-return input, not a load or execution verdict"
+lk-bound-import-20261005/oracle-kvm/test-returns.tsv,1,root,142,"expected-return input, not a load or execution verdict"

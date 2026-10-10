@@ -1,0 +1,7 @@
+source,variant,comparisons,wrong_results,native_calls,uncounted_native_b_calls,host_only
+lk-bound-import-20261005/bound-results.json,before-bound-explicit,24,6,6,6,True
+lk-bound-import-20261005/bound-results.json,before-bound-automatic,24,6,6,6,True
+lk-bound-import-20261005/bound-results.json,after-bound-explicit,24,0,6,0,True
+lk-bound-import-20261005/bound-results.json,after-bound-automatic,24,0,6,0,True
+lk-bound-import-20261005/current-only/bound-results.json,after-bound-explicit,24,0,6,0,True
+lk-bound-import-20261005/current-only/bound-results.json,after-bound-automatic,24,0,6,0,True

@@ -1,0 +1,9 @@
+source,scope,observation
+lk-bound-import-20261005/initial-inlined-fixture.log,failed host fixture preparation,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-imports.py"", line 303, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-indirect-imports.py"", line 205, in main
+    declaration = next(line for line in text.splitlines() if line.startswith('declare ') and
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+"

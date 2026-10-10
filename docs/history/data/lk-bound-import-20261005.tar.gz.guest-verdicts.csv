@@ -1,0 +1,14 @@
+source,source_line,record,program,symbol,linkage,comparisons,cpus,object,rc,object_programs,programs_loaded,admitted_functions,global,static,member_copies,verification_load_wall_ns,per_call_cost,composed_count,execution,active
+lk-bound-import-20261005/oracle-kvm/console.log,411,LK_COMPONENT_FUNCTION,root,root,1,,,,,,,,,,,,,,,
+lk-bound-import-20261005/oracle-kvm/console.log,412,LK_COMPONENT_FUNCTION,root,a,1,,,,,,,,,,,,,,,
+lk-bound-import-20261005/oracle-kvm/console.log,413,LK_COMPONENT_FUNCTION,root,b,1,,,,,,,,,,,,,,,
+lk-bound-import-20261005/oracle-kvm/console.log,414,LK_COMPONENT_FUNCTION,root,c,1,,,,,,,,,,,,,,,
+lk-bound-import-20261005/oracle-kvm/console.log,415,LK_COMPONENT_EXECUTION,root,,,24,4,,,,,,,,,,,,,
+lk-bound-import-20261005/oracle-kvm/console.log,416,LK_COMPONENT_RESULT,,,,24,,/object-0.o,0,1,1,4,4,0,4,1711310,unmeasured,0,fixture_test_run,
+lk-bound-import-20261005/oracle-kvm/console.log,417,LK_COMPONENT_TOTAL,,,,24,,,,,1,4,,,,,unmeasured,0,fixture_test_run,1
+lk-bound-import-20261005/oracle-kvm/console.log,421,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,
+lk-bound-import-20261005/before-pending-kvm/console.log,210,LK_COMPONENT_RESULT,,,,0,,/object-0.o,-22,1,0,0,0,0,0,14500327,unmeasured,0,not_run,
+lk-bound-import-20261005/before-pending-kvm/console.log,211,LK_COMPONENT_TOTAL,,,,0,,,,,0,0,,,,,unmeasured,0,not_run,0
+lk-bound-import-20261005/before-pending-kvm/console.log,213,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,
+lk-bound-import-20261005/pending-kvm/console.log,205,LK_COMPONENT_HARNESS_FAIL,,,,,,,,,,,,,,,,,,
+lk-bound-import-20261005/pending-kvm/console.log,206,LK_COMPONENT_GUEST_EXIT,,,,,,,,,,,,,,,,,,

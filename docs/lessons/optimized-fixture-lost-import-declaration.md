@@ -1,0 +1,7 @@
+# Optimizing a host fixture removed the import it intended to inspect
+
+The [bound-import archive](../history/data/lk-bound-import-20261005.tar.gz.md) retains an initial `StopIteration` while its Python host fixture searched disassembled LLVM IR for the component declaration. The [attempt extract](../history/data/lk-bound-import-20261005.tar.gz.attempts.csv) preserves this preparation failure; it is neither a refused component contract nor a verifier rejection.
+
+The [historical fixture writer](https://github.com/eunomia-bpf/ebpfos/blob/2b8caf8e/tools/componentizer/component_link/test-indirect-imports.py) uses explicit and automatic optimization callbacks, then checks that the selected component declaration and call metadata survive. Source `noinline` functions make the controlled callable edges visible through these stages. The later completed host controls exercise both binding modes and native-only IPI lowering, without executing an IPI. The saved traceback alone does not identify every optimization that removed the declaration; the archive's name records the producer's initial inlining diagnosis.
+
+Construct a fixture that retains the actual import being tested, and inspect its generated declaration and call before interpreting the later pass's behavior. Stronger optimization can eliminate the subject rather than test its contract. Preserve that failed preparation separately from completed controls and guest outcomes. This is a host fixture fact with no admission or runtime speed benefit; LS owns the lesson index.
