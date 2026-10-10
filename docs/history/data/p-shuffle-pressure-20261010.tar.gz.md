@@ -4,7 +4,7 @@ Recorded from `results/p-shuffle-pressure-20261010.tar.gz`. P compares shared sh
 
 The candidates retain the same image definitions, aliases and unavailable bodies, while outlining adds a private IR helper. SHA RORX still exceeds the unchanged BPF frame limit; the proposed rewrites increase spills and scheduling controls do not rescue it. No product rule is retained, no stock load or differential KVM execution occurs, and these host-only trials supply no whole-image gain. Core descriptor and CPU/context obligations remain open in the completed WK evidence cited by the producer.
 
-The raw also preserves the [erased builder insertion-point crash](../../lessons/llvm-builder-erased-insertion-point.md), [large SmallVector element build refusal](../../lessons/llvm-smallvector-large-elements.md), and CSV CRLF publication failure repaired to LF with identical parsed cells. The existing [CSV lesson](../../lessons/csv-writer-git-whitespace.md) covers that formatting trap; this extract writes LF directly.
+The raw also preserves the [erased builder insertion-point crash](../../lessons/irbuilder-insertion-point-erased-by-rewrite.md), [large SmallVector element build refusal](../../lessons/smallvector-large-record-needs-explicit-capacity.md), and CSV CRLF publication failure repaired to LF with identical parsed cells. The existing [CSV lesson](../../lessons/csv-writer-git-whitespace.md) covers that formatting trap; this extract writes LF directly.
 
 Current assessment: fewer apparent shuffle operations do not establish cheaper BPF code or verifier work. The [producer report](../../../experiments/p-asm-files/BATCH.md) correctly withholds these candidates. No original source execution, admission, kernel boot or current WK credit follows.
 
