@@ -277,6 +277,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A generic child EIO hid the stopping stage](lessons/aggregate-child-error-hid-failure-stage.md) — Collapsing early child exit, readiness timeout and failed postconditions into EIO removes the evidence needed to distinguish a launch failure from a workload failure.
 - [Most lookup cost remained before the BPF decision](lessons/negative-dispatch-cost-before-bpf.md) — Reducing program invocations does not remove the dispatch work done to decide whether a program should run.
 - [Disabled hook state still enlarged ordinary lookup code](lessons/inactive-hook-inlined-stack-footprint.md) — A false static-key branch does not by itself remove the compiler’s surrounding stack allocation and control flow.
 - [Per-component BPF counters changed the measured policy](lessons/bpf-measurement-counters-perturbed-policy.md) — Adding map lookups and atomic counters to prove policy engagement can materially change the fast path being measured.
@@ -406,6 +407,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Quiet upstream harness mode discarded the restart assertion](lessons/upstream-harness-suppressed-assertion.md) — A failure code and timeout preserve that a test failed, but suppressing its stderr can discard the cause.
+- [A successful action wrote markers the exact oracle rejected](lessons/marker-newline-versus-exact-oracle.md) — An extra newline in a synchronization marker can make a successful application fail an exact string oracle.
 - [Guest Git rejection silently left kernel metadata empty](lessons/guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.
 - [Old workload numbers named different current cases](lessons/reused-workload-numbering.md) — Reusing a short workload ID for a different operating-system workflow makes plans and result interpretation ambiguous.
 - [Each experiment copied its privileged lifecycle](lessons/copied-privileged-experiment-lifecycle.md) — Suite-local cgroup, attachment, child and cleanup code can diverge as new workloads are added.

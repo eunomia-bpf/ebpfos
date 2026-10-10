@@ -125,6 +125,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.
 - **07-28:** [An unused post-destroy lookup had disabled the baseline’s normal cache](../lessons/sandboxfs-baseline-cache-ttl.md) — Fixed in the recorded scope.
 - **07-28:** [Source inventories did not establish exclusive ownership](../lessons/source-census-authority.md) — Recorded inventory errors repaired; complete source ownership inference remains **open**.
+- **07-28:** [A successful action wrote markers the exact oracle rejected](../lessons/marker-newline-versus-exact-oracle.md) — Host repair retained; original KVM repair remained unvalidated at budget closure.
+- **07-28:** [A generic child EIO hid the stopping stage](../lessons/aggregate-child-error-hid-failure-stage.md) — Historical generic errors retained; future protocol required explicit failure stages.
+- **07-28:** [Quiet upstream harness mode discarded the restart assertion](../lessons/upstream-harness-suppressed-assertion.md) — Verbose repeat established the actual ownership assertion; warning attribution rejected.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
