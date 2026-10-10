@@ -8,6 +8,7 @@ u-busybox-import-frontier-20261002/aliases.tsv,0,json,columns[3],column_4
 u-busybox-import-frontier-20261002/aliases.tsv,0,json,columns[4],column_5
 u-busybox-import-frontier-20261002/aliases.tsv,0,json,malformed_rows,0
 u-busybox-import-frontier-20261002/aliases.tsv,0,json,header_recognized,false
+u-busybox-import-frontier-20261002/aliases.tsv,0,json,preface.length,0
 u-busybox-import-frontier-20261002/aliases.tsv,0,json,schema_known,false
 u-busybox-import-frontier-20261002/aliases.tsv,0,json,schema_source,unknown
 u-busybox-import-frontier-20261002/aliases.tsv,0,json,outcomes.length,0
@@ -73,6 +74,7 @@ u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,columns[1],column_2
 u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,columns[2],column_3
 u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,malformed_rows,0
 u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,header_recognized,false
+u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,preface.length,0
 u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,schema_known,false
 u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,schema_source,unknown
 u-busybox-import-frontier-20261002/alias-uses.tsv,0,json,outcomes.length,0
@@ -93,6 +95,7 @@ u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,columns[2],missing
 u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,columns[3],classification
 u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,malformed_rows,0
 u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,header_recognized,true
+u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,preface.length,0
 u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,schema_known,true
 u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,schema_source,named header
 u-busybox-import-frontier-20261002/same-ir-externs.tsv,0,json,outcomes.length,0
@@ -142,6 +145,7 @@ u-busybox-import-frontier-20261002/function-uses.tsv,0,json,columns[4],root_ir_u
 u-busybox-import-frontier-20261002/function-uses.tsv,0,json,columns[5],use_function
 u-busybox-import-frontier-20261002/function-uses.tsv,0,json,malformed_rows,0
 u-busybox-import-frontier-20261002/function-uses.tsv,0,json,header_recognized,true
+u-busybox-import-frontier-20261002/function-uses.tsv,0,json,preface.length,0
 u-busybox-import-frontier-20261002/function-uses.tsv,0,json,schema_known,true
 u-busybox-import-frontier-20261002/function-uses.tsv,0,json,schema_source,named header
 u-busybox-import-frontier-20261002/function-uses.tsv,0,json,outcomes.length,0
@@ -204,6 +208,7 @@ u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,columns[3],boundar
 u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,columns[4],guest_batch
 u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,malformed_rows,0
 u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,header_recognized,true
+u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,preface.length,0
 u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,schema_known,true
 u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,schema_source,named header
 u-busybox-import-frontier-20261002/extern-frontier.tsv,0,json,outcomes.length,0

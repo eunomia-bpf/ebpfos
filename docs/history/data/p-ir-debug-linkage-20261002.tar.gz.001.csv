@@ -5,6 +5,7 @@ p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,columns[0],column_1
 p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,columns[1],column_2
 p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,malformed_rows,0
 p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,header_recognized,false
+p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,preface.length,0
 p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,schema_known,false
 p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,schema_source,unknown
 p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv,0,json,outcomes.length,0
@@ -21,6 +22,7 @@ p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,columns[0],column_1
 p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,columns[1],column_2
 p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,malformed_rows,0
 p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,header_recognized,false
+p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,preface.length,0
 p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,schema_known,false
 p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,schema_source,unknown
 p-ir-debug-linkage-20261002/entry-btf-linkage.tsv,0,json,outcomes.length,0
@@ -71,6 +73,7 @@ p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,columns[0],column_1
 p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,columns[1],column_2
 p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,malformed_rows,0
 p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,header_recognized,false
+p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,preface.length,0
 p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,schema_known,false
 p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,schema_source,unknown
 p-ir-debug-linkage-20261002/timer-btf-linkage.tsv,0,json,outcomes.length,0
