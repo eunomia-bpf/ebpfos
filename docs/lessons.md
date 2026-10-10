@@ -24,6 +24,7 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Compilation and lifting
 
+- [An i32 return type did not authorize a new errno path](lessons/return-width-is-not-error-contract.md) — A pointer pass invented -EFAULT without the source error and cleanup contract.
 - [An unused pointer still imposed a stock global prototype check](lessons/unused-pointer-prototype-checks.md) — Proved unobserved pointer inputs became zero scalar words while source linking types and argument-producing effects remained intact.
 - [A register-only opcode did not describe its exception handler's storage effects](lessons/safe-msr-callback-effects.md) — Actual safe MSR recovery metadata narrowed source-storage effects while unchecked logging handlers stayed visible.
 - [ELF section names were used as relocation identities](lessons/elf-section-name-versus-index.md) — Preserve actual indexed targets when section names repeat.

@@ -229,6 +229,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-17:** [A copied object's address was not the original Linux address](../lessons/address-representation-substitution.md) — Copy/alias route retired; source addresses and object identity remain **open**.
 - **09-18:** [A scalar lookup in tuple keys produced a false negative](../lessons/diagnostic-set-key-shape.md) — Fixed in the recorded scope.
 - **09-18:** [Changing the loop API did not establish the length bound](../lessons/loop-api-without-length-bound.md) — Iterator proposal withheld; faithful dynamic-copy admission remains **open**.
+- **09-19:** [An i32 return type did not authorize a new errno path](../lessons/return-width-is-not-error-contract.md) — Invented errno fallback removed; arena route retired; faithful full error/cleanup closure remains **open**.
 - **09-19:** [Arena acceptance did not prove object memory safety](../lessons/arena-confinement.md) — Arena route retired; real object bounds, type and lifetime remain **open**.
 - **09-19:** [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) — Fixed in the recorded scope.
 - **09-19:** [Placed JIT instructions also needed matching fault fixups](../lessons/jit-fault-fixup-placement.md) — Fixed in the recorded scope.
