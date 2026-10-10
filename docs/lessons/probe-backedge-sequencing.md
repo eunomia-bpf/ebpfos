@@ -1,0 +1,29 @@
+# A probe’s unsequenced counter update changed its branch target
+
+A faulty instruction builder can make a loop probe report wrong traversal counts even when the verifier and runtime behave consistently with the emitted code. Using an incremented instruction index and reading that index in the same unsequenced C expression changed the intended backedge.
+
+## What happened
+
+On 2026-09-19 [9bb94a2b](https://github.com/eunomia-bpf/ebpfos/commit/9bb94a2b) corrected `code[n++] = I(..., L - (n + 1), ...)`: this toolchain evaluated the increment first, targeting `L - 1`, the visit-counter initializer. The baseline printed `visited=1`; saved-index construction and an asserted count produced the expected six visits in KVM. [5049ad1e](https://github.com/eunomia-bpf/ebpfos/commit/5049ad1e) repaired the same defect in the companion walk probe, which had failed its two-node count assertion. Corrected results included the natural 200,001-visit walk.
+
+Raw historical paths are `results/maygoto-probe-backedge-fix-v2-kvm-20260919/`, `results/maygoto-walkprobe-fixed-kvm-20260919/` and failed `results/maygoto-walkprobe-repro1-kvm-20260919/`. These used the then-modified arena-storage kernel, not current stock admission. This lane reran none of them.
+
+## Root cause
+
+The instruction index read was unsequenced against its increment. The emitted branch landed before the loop body and reset the observation counter.
+
+## Options and trade-offs
+
+Combining emit and offset arithmetic is terse but introduces undefined C evaluation order. Saving the instruction index before calculating the offset is a small harness fix with no runtime overhead beyond the intended branch. Asserting expected visits catches the observed bug rather than adding a generic gate. The historical may_goto route does not justify current verifier changes or truncating Linux loops; P4 still requires actual source traversal.
+
+## Decision and rule location
+
+The probe builder owns sequenced offset construction; [AGENTS.md](../../AGENTS.md) owns honest bounded evidence and stock semantics. [Design P4](../design.md) owns preserved source behavior.
+
+## Notice it early
+
+Decode the actual backedge destination and assert complete traversal counts; inspect harness code before blaming pointer coherence or verifier behavior.
+
+## Related lessons
+
+[loop caps short io](loop-caps-short-io.md), [loop scalar range](loop-scalar-range.md), [workload oracle boundaries](workload-oracle-boundaries.md).
