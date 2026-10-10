@@ -9,13 +9,12 @@ Original experiment context: [m2-closure-measurement-rounds.md](../../../docs/hi
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-This is retained historical read-only embedding/layout evidence, not a newly run census. Large field/partition JSON and unnamed edge columns remain unreviewed; no compiled component or admission is inferred from source layout.
+This is retained historical read-only embedding/layout evidence, not a newly run census. The saved field/partition JSON and source-defined edge columns are recovered below; no compiled component or admission is inferred from source layout.
 
 ## Observations
 
 | Raw member | Recorded field | Value |
 |---|---|---|
-| `m2-embedding-layout-census-20261007/edges.tsv` | `rows` | 2084 |
 | `m2-embedding-layout-census-20261007/PARTITION.md` | `diagnostic` | Pin `20261006-2d3e88d9f`; 20,965 original LLVM bodies. **Analysis grouping, not a verified component package.** No native binding or code generation. |
 | `m2-embedding-layout-census-20261007/PARTITION.md` | `diagnostic` | The C++ structure pass recovers each function’s original debug compilation unit, the callback tables and their declared members, stores/atomic stores/assembly outputs and IR instruction size. Each configured source compi |
 | `m2-embedding-layout-census-20261007/PARTITION.md` | `diagnostic` | Unmapped trace calls: 7; parse failures: 0. Merges: 0. This is the share of ftrace-visible calls on the recorded BusyBox workload, not all calls: inlined bodies, notrace code and unrecorded callers are outside it. It is  |
@@ -26,9 +25,14 @@ This is retained historical read-only embedding/layout evidence, not a newly run
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 25 regular members; 20 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. Saved field/partition JSON was parsed in full; no other structured/text member exceeds the original inspection bound. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Recovered key data
+
+[m2-embedding-layout-census-20261007.tar.gz.structured.001.csv](m2-embedding-layout-census-20261007.tar.gz.structured.001.csv): saved field/layout summaries, initial/refined component and co-write aggregates, containment obligations, and every source-defined caller/callee/trace-count cell. Large nested collections retain lengths and per-field aggregates; row sums can overlap and are not distinct-function coverage or complete migration sets. Earlier edge interpretations remain labelled in the existing extract.
+
+The archived trace parser and edge writer establish caller, callee and observed trace-call count, with no header. The edge count sum agrees with saved trace events. Source grouping and shared fields describe a historical diagnostic partition, not verified component ownership. These are ftrace-visible recorded calls; inlining, notrace code and unrecorded callers remain excluded. No new partition, census, compiler, admission or execution was run.
 
 ## Retention
 
-Raw retained: 3 extraction limitations. m2-embedding-layout-census-20261007/fields.json: 67603893 m2-embedding-layout-census-20261007/partition.json: 41664313 m2-embedding-layout-census-20261007/edges.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+The saved JSON/schema holds are resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run.
