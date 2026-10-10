@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4816].symbol,trace_raw_output_initcall_finish
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4816].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4817].symbol,trace_raw_output_initcall_level
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4817].status,mutable_pointer_needs_effect
@@ -8529,4 +8530,3 @@ u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3856]
 u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3857].symbol,acpi_processor_notifier
 u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3857].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3858].symbol,add_event_to_ctx
-u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3858].status,mutable_pointer_needs_effect

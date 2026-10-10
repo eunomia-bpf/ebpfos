@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/13093-codegen.log.gz,151604,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-tagged-fixed-20261006/13093-codegen.log.gz,155696,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+u-tagged-fixed-20261006/13093-codegen.log.gz,159788,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-tagged-fixed-20261006/13093-codegen.log.gz,163880,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_workqueue_execute_start void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-tagged-fixed-20261006/13093-codegen.log.gz,167972,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_regs_deactivated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-tagged-fixed-20261006/13093-codegen.log.gz,172064,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sb_mark_inode_writeback void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -6212,17 +6215,3 @@ u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.arguments[0],ptr
 u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.arguments[1],i32
 u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.btf_func,40331
 u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.btf_proto,18277
-u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.entry,ebpfos_function_entry
-u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.entry_calling_convention,0
-u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.result,i32
-u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.source_calling_convention,8
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments.length,5
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[0],ptr
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[1],i64
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[2],i64
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[3],i64
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[4],i64
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.btf_func,52860
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.btf_proto,21835
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.entry,ebpfos_function_entry
-u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.entry_calling_convention,0

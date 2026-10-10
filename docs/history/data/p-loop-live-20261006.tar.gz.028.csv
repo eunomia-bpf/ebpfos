@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143].length,6
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][0],5046
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][1],_raw_spin_lock_irqsave
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][2],codegen
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][3],<inline asm>:1:2: error: invalid register/token name
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][4],ebpfos_program
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][5],
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144].length,6
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][0],5045
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][1],_raw_spin_trylock
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][2],built
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][3],
+p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][4],ebpfos_program
 p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/5045.o
 p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[145].length,6
 p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[145][0],5043
@@ -8646,14 +8659,3 @@ p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outc
 p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[674].function,place_entity
 p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[674].first_failure_stage,load
 p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[674].first_failure,native_kfunc_permission
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[674].compiler_emitted,1
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].function,pmd_install
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].first_failure_stage,load
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].first_failure,pointer_integer_operation
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].compiler_emitted,1
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].function,post_init_entity_util_avg
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].first_failure_stage,load
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].first_failure,native_readonly_access
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].compiler_emitted,1
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[677].function,prep_compound_page
-p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[677].first_failure_stage,load

@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][2],built
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][3],
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][4],ebpfos_program
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/11997.o
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388].length,6
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][0],5718
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][1],finish_rcuwait
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][2],built
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][3],
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][4],ebpfos_program
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/5718.o
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389].length,6
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][0],4812
+p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][1],finish_swait
 p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][2],built
 p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][3],
 p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][4],ebpfos_program
@@ -9690,16 +9704,3 @@ p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[234][4
 p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[234][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/13605.o
 p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235].length,6
 p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][0],13068
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][1],do_execveat_common
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][2],built
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][3],
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][4],ebpfos_program
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/13068.o
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236].length,6
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][0],2919
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][1],do_exit
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][2],codegen
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][3],<inline asm>:1:2: error: invalid register/token name
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][4],ebpfos_program
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][5],
-p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[237].length,6

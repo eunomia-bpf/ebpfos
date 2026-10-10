@@ -31,26 +31,26 @@ Observed results (source statements, including failed attempts):
 - `p-stack-calls-20261006/final-config.json`: whole_steps[0].passes=ebpfos-indirect-candidates,ebpfos-module-asm-return,verify
 - `p-stack-calls-20261006/final-config.json`: pre_entry_steps[0].passes=ebpfos-btf-types,verify
 - `p-stack-calls-20261006/final-config.json`: steps[0].passes=p-loop-iterators,p-loop-steps,verify
-- `p-stack-calls-20261006/build.tsv`: counts.reason.error: <unknown>:0:0: in function vfs_parse_fs_qstr void (ptr, ptr, ptr, ptr): unsupported dynamic stack allocation=1
-- `p-stack-calls-20261006/build.tsv`: counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x6340d40e2c40: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments=1
-- `p-stack-calls-20261006/build.tsv`: counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x5711b3f47180: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments=1
+- `p-stack-calls-20261006.tar.gz:artifact-counts`: regular_files=9543
+- `p-stack-calls-20261006.tar.gz:artifact-counts`: member_bytes=237349107
+- `p-stack-calls-20261006.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=2
 
-The extract contains 67,171 observation/field/table rows from 1272 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 71,242 observation/field/table rows from 1273 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 9,543 regular files and read 5,408 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 9,543 regular files and read 5,409 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - p-stack-calls-20261006/reproduction/final-split/context-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-stack-calls-20261006/cached-koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-stack-calls-20261006/cached-koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-stack-calls-20261006/discarded/cohort/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-stack-calls-20261006/discarded/cohort/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [p-stack-calls-20261006.tar.gz.001.csv](p-stack-calls-20261006.tar.gz.001.csv), [p-stack-calls-20261006.tar.gz.002.csv](p-stack-calls-20261006.tar.gz.002.csv), [p-stack-calls-20261006.tar.gz.003.csv](p-stack-calls-20261006.tar.gz.003.csv), [p-stack-calls-20261006.tar.gz.004.csv](p-stack-calls-20261006.tar.gz.004.csv), [p-stack-calls-20261006.tar.gz.005.csv](p-stack-calls-20261006.tar.gz.005.csv), [p-stack-calls-20261006.tar.gz.006.csv](p-stack-calls-20261006.tar.gz.006.csv), [p-stack-calls-20261006.tar.gz.007.csv](p-stack-calls-20261006.tar.gz.007.csv), [p-stack-calls-20261006.tar.gz.008.csv](p-stack-calls-20261006.tar.gz.008.csv), [p-stack-calls-20261006.tar.gz.009.csv](p-stack-calls-20261006.tar.gz.009.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [p-stack-calls-20261006.tar.gz.001.csv](p-stack-calls-20261006.tar.gz.001.csv), [p-stack-calls-20261006.tar.gz.002.csv](p-stack-calls-20261006.tar.gz.002.csv), [p-stack-calls-20261006.tar.gz.003.csv](p-stack-calls-20261006.tar.gz.003.csv), [p-stack-calls-20261006.tar.gz.004.csv](p-stack-calls-20261006.tar.gz.004.csv), [p-stack-calls-20261006.tar.gz.005.csv](p-stack-calls-20261006.tar.gz.005.csv), [p-stack-calls-20261006.tar.gz.006.csv](p-stack-calls-20261006.tar.gz.006.csv), [p-stack-calls-20261006.tar.gz.007.csv](p-stack-calls-20261006.tar.gz.007.csv), [p-stack-calls-20261006.tar.gz.008.csv](p-stack-calls-20261006.tar.gz.008.csv), [p-stack-calls-20261006.tar.gz.009.csv](p-stack-calls-20261006.tar.gz.009.csv), [p-stack-calls-20261006.tar.gz.010.csv](p-stack-calls-20261006.tar.gz.010.csv).

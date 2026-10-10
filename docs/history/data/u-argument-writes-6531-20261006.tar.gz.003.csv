@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[379].symbol,delayed_put_pid
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[379].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[380].symbol,delayed_put_task_struct
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[380].status,mutable_pointer_needs_effect
@@ -8872,4 +8873,3 @@ u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4814].symb
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4814].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4815].symbol,trace_raw_output_hrtimer_start
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4815].status,mutable_pointer_needs_effect
-u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[4816].symbol,trace_raw_output_initcall_finish

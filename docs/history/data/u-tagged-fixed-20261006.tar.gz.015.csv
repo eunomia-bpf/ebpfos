@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[690].entry,ebpfos_function_entry
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].id,14613
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].function,proc_pid_instantiate
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].stage,built
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].reason,
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].entry,ebpfos_program
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].id,14612
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].function,proc_pid_lookup
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].stage,built
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].reason,
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].entry,ebpfos_program
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].id,14603
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].function,proc_pid_make_base_inode
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].stage,entry
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].reason,native_argument_count
+u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].entry,
 u-tagged-fixed-20261006/build.tsv,0,json,outcomes[694].id,14541
 u-tagged-fixed-20261006/build.tsv,0,json,outcomes[694].function,proc_pid_make_inode
 u-tagged-fixed-20261006/build.tsv,0,json,outcomes[694].stage,codegen
@@ -10065,10 +10081,3 @@ u-tagged-fixed-20261006/1364-6.log.gz,1573,observation,text,indirect_target	__SC
 u-tagged-fixed-20261006/1364-6.log.gz,1574,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_thermal_temperature	compiled_subprogram
 u-tagged-fixed-20261006/1364-6.log.gz,1575,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_timer_cancel	compiled_subprogram
 u-tagged-fixed-20261006/1364-6.log.gz,1576,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_timer_expire_exit	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1577,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_timer_init	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1578,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_workqueue_activate_work	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1579,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_workqueue_execute_start	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1580,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_bdi_register	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1581,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_dirty_inode_enqueue	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1582,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_lazytime	compiled_subprogram
-u-tagged-fixed-20261006/1364-6.log.gz,1583,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_sb_inodes_requeue	compiled_subprogram

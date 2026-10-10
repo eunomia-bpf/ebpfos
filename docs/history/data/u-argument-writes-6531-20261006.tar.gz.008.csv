@@ -1,4 +1,14 @@
 member,line_in_preview,record,key,value
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47959,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_open	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47960,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_poll	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47961,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_sys_readdir	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47962,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_task_readdir	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47963,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_tgid_base_readdir	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47964,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	proc_tid_base_readdir	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47965,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	processor_get_cur_state	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47966,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	processor_get_max_state	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47967,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	profile_class_registered	native_import
+u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47968,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	profile_open	native_import
 u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47969,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	prog_array_map_poke_track	native_import
 u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47970,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	propagate_has_child_subreaper	native_import
 u-argument-writes-6531-20261006/trial-shared-abi/4630-6.log.gz,47971,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	pseudo_fs_fill_super	native_import
@@ -6478,20 +6488,3 @@ u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[62].
 u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[62].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[63].symbol,avg_vruntime
 u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[63].status,eligible
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[64].symbol,do_dec_rlimit_put_ucounts
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[64].status,mutable_pointer_needs_effect
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[65].symbol,filename_lookup
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[65].status,mutable_pointer_needs_effect
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[66].symbol,get_pid_task
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[66].status,pointer_return_needs_lifetime
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[67].symbol,get_random_u64
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[67].status,program_type_not_registered
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[68].symbol,mntns_get
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[68].status,pointer_return_needs_lifetime
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[69].symbol,perf_event_task
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[69].status,mutable_pointer_needs_effect
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[70].symbol,proc_alloc_inode
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[70].status,pointer_return_needs_lifetime
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[71].symbol,strchr
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[71].status,pointer_return_needs_lifetime
-u-argument-writes-6531-20261006/native-authority-strict.tsv,0,json,outcomes[72].symbol,uprobe_munmap

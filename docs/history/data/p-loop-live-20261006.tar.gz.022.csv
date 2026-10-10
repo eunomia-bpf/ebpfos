@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48066,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_datasec_resolve	native_import
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48067,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_decl_tag_resolve	native_import
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48068,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_df_resolve	native_import
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48069,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_func_resolve	native_import
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48070,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_id_cmp_func.10397	compiled_subprogram
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48071,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_kfunc_kop_desc_cmp	native_import
+p-loop-live-20261006/paired-candidate/14166-5.log.gz,48072,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_modifier_resolve	native_import
 p-loop-live-20261006/paired-candidate/14166-5.log.gz,48073,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_ptr_resolve	native_import
 p-loop-live-20261006/paired-candidate/14166-5.log.gz,48074,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_release	native_import
 p-loop-live-20261006/paired-candidate/14166-5.log.gz,48075,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	btf_sec_info_cmp	native_import
@@ -5471,15 +5478,3 @@ p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_
 p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.expected_attach_type,24
 p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.program_type,26
 p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.role,49951
-p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.source,proc_root_lookup
-p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.typed_entry,
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments.length,4
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[0],ptr
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[1],i16
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[2],ptr
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[3],ptr
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.btf_func,54368
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.btf_proto,22232
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.entry,ebpfos_function_entry
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.entry_calling_convention,0
-p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.result,void

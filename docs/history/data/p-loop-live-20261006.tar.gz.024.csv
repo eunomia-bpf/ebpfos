@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,9747,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__traceiter_bpf_xdp_link_attach_failed	native_import
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,9809,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__traceiter_x86_fpu_xstate_check_failed	native_import
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,10409,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,10471,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,10487,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,10549,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
+p-loop-live-20261006/paired-candidate/4630-5.log.gz,11149,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
 p-loop-live-20261006/paired-candidate/4630-5.log.gz,11211,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
 p-loop-live-20261006/paired-candidate/4630-5.log.gz,11227,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
 p-loop-live-20261006/paired-candidate/4630-5.log.gz,11289,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
@@ -6061,10 +6068,3 @@ p-loop-live-20261006/paired-candidate/6375-5.log.gz,43804,observation,text,indir
 p-loop-live-20261006/paired-candidate/6375-5.log.gz,43820,observation,text,indirect_target	__SCT__tp_func_writeback_bdi_register	__traceiter_bpf_xdp_link_attach_failed	native_import
 p-loop-live-20261006/paired-candidate/6375-5.log.gz,43882,observation,text,indirect_target	__SCT__tp_func_writeback_bdi_register	__traceiter_x86_fpu_xstate_check_failed	native_import
 p-loop-live-20261006/paired-candidate/6375-5.log.gz,44482,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,44544,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,44560,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,44622,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,45222,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,45284,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,45300,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-loop-live-20261006/paired-candidate/6375-5.log.gz,45362,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__traceiter_x86_fpu_xstate_check_failed	native_import

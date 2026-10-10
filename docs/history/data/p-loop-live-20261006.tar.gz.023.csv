@@ -1,4 +1,16 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.source,proc_root_lookup
+p-loop-live-20261006/paired-candidate/14533-program-entry.json,0,json,proc_root_lookup.typed_entry,
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments.length,4
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[0],ptr
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[1],i16
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[2],ptr
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.arguments[3],ptr
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.btf_func,54368
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.btf_proto,22232
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.entry,ebpfos_function_entry
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.entry_calling_convention,0
+p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.result,void
 p-loop-live-20261006/paired-candidate/14539-entry.json,0,json,task_dump_owner.source_calling_convention,0
 p-loop-live-20261006/paired-candidate/14539-program-entry.json,0,json,task_dump_owner.argument_words,4
 p-loop-live-20261006/paired-candidate/14539-program-entry.json,0,json,task_dump_owner.attach_btf_id,54368
@@ -7128,10 +7140,3 @@ p-loop-live-20261006/paired-candidate/4630-5.log.gz,9007,observation,text,indire
 p-loop-live-20261006/paired-candidate/4630-5.log.gz,9069,observation,text,indirect_target	__SCT__tp_func_irq_matrix_reserve	__traceiter_x86_fpu_xstate_check_failed	native_import
 p-loop-live-20261006/paired-candidate/4630-5.log.gz,9669,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
 p-loop-live-20261006/paired-candidate/4630-5.log.gz,9731,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,9747,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,9809,observation,text,indirect_target	__SCT__tp_func_mem_disconnect	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,10409,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,10471,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,10487,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,10549,observation,text,indirect_target	__SCT__tp_func_mm_filemap_add_to_page_cache	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-loop-live-20261006/paired-candidate/4630-5.log.gz,11149,observation,text,indirect_target	__SCT__tp_func_mm_filemap_delete_from_page_cache	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram

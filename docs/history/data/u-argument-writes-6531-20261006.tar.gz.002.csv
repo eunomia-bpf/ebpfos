@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1183].symbol,do_flush_tlb_all
 u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1183].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1184].symbol,do_kernel_range_flush
 u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1184].status,mutable_pointer_needs_effect
@@ -8835,4 +8836,3 @@ u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[377].symbo
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[377].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[378].symbol,delayed_mntput
 u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[378].status,mutable_pointer_needs_effect
-u-argument-writes-6531-20261006/control-authority.tsv,0,json,outcomes[379].symbol,delayed_put_pid

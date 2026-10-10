@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.result,void
 p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.source_calling_convention,0
 p-loop-live-20261006/full-candidate/3934-program-entry.json,0,json,__ns_ref_active_get.argument_words,1
 p-loop-live-20261006/full-candidate/3934-program-entry.json,0,json,__ns_ref_active_get.attach_btf_id,26331
@@ -9761,4 +9762,3 @@ p-loop-live-20261006/full-control/12416-codegen.log,601,repeated_observation,occ
 p-loop-live-20261006/full-control/12416-codegen.log,601,repeated_observation,last_source_line,604
 p-loop-live-20261006/full-control/12416-codegen.log,616,repeated_observation,occurrences,2
 p-loop-live-20261006/full-control/12416-codegen.log,616,repeated_observation,last_source_line,619
-p-loop-live-20261006/full-control/12416-codegen.log,625,repeated_observation,occurrences,2

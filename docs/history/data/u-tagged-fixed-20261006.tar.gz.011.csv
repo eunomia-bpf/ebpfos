@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.entry,ebpfos_function_entry
+u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.entry_calling_convention,0
+u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.result,i32
+u-tagged-fixed-20261006/13571-entry.json,0,json,expand_files.source_calling_convention,8
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments.length,5
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[0],ptr
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[1],i64
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[2],i64
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[3],i64
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.arguments[4],i64
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.btf_func,52860
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.btf_proto,21835
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.entry,ebpfos_function_entry
+u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.entry_calling_convention,0
 u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.result,i64
 u-tagged-fixed-20261006/11398-entry.json,0,json,shmem_get_unmapped_area.source_calling_convention,0
 u-tagged-fixed-20261006/12227-program-entry.json,0,json,unlink_anon_vmas.argument_words,1
@@ -8156,18 +8170,3 @@ u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[474][4],calling kernel
 u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475].length,5
 u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][0],pcpu_free_area
 u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][1],0
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][2],native_kfunc_permission
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][3],verifier
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][4],calling kernel function _find_next_bit is not allowed
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476].length,5
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][0],pcpu_next_fit_region
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][1],0
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][2],other_verifier_or_interleaved
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][3],verifier
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][4],R4 type=scalar expected=fp
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477].length,5
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][0],pcpu_next_md_free_region
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][1],0
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][2],other_verifier_or_interleaved
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][3],verifier
-u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][4],R2 type=scalar expected=fp

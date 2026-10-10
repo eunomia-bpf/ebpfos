@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4566].status,pointer_return_needs_lifetime
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4567].symbol,refcount_dec_and_lock_irqsave
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4567].status,mutable_pointer_needs_effect
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4568].symbol,refill_sheaf
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4568].status,mutable_pointer_needs_effect
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4569].symbol,register_trigger
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4569].status,mutable_pointer_needs_effect
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4570].symbol,release_pages
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4570].status,unsupported_argument
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4571].symbol,relocate_vma_down
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4571].status,mutable_pointer_needs_effect
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4572].symbol,remap_pfn_range_prepare
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4572].status,mutable_pointer_needs_effect
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4573].symbol,remove_arg_zero
+p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4573].status,mutable_pointer_needs_effect
 p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4574].symbol,remove_entity_load_avg
 p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4574].status,mutable_pointer_needs_effect
 p-loop-live-20261006/native-authority.tsv,0,json,outcomes[4575].symbol,remove_hrtimer
@@ -7813,11 +7828,3 @@ p-loop-live-20261006/paired-candidate/12781-5.log.gz,47753,observation,text,indi
 p-loop-live-20261006/paired-candidate/12781-5.log.gz,47754,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_set_open	native_import
 p-loop-live-20261006/paired-candidate/12781-5.log.gz,47755,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_set_pid_open	native_import
 p-loop-live-20261006/paired-candidate/12781-5.log.gz,47756,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_show_filters_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47757,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_show_triggers_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47758,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_filter_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47759,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_formats_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47760,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_graph_notrace_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47761,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_graph_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47762,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_graph_release	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47763,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_no_pid_open	native_import
-p-loop-live-20261006/paired-candidate/12781-5.log.gz,47764,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_notrace_open	native_import

@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][1],do_execveat_common
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][2],built
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][3],
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][4],ebpfos_program
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[235][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/13068.o
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236].length,6
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][0],2919
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][1],do_exit
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][2],codegen
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][3],<inline asm>:1:2: error: invalid register/token name
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][4],ebpfos_program
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[236][5],
+p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[237].length,6
 p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[237][0],13244
 p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[237][1],do_file_open
 p-loop-live-20261006/paired-candidate/partial-build.tsv,0,json,small_rows[237][2],built
@@ -9438,16 +9451,3 @@ p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[142][
 p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[142][3],<inline asm>:1:2: error: invalid register/token name
 p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[142][4],ebpfos_program
 p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[142][5],
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143].length,6
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][0],5046
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][1],_raw_spin_lock_irqsave
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][2],codegen
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][3],<inline asm>:1:2: error: invalid register/token name
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][4],ebpfos_program
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[143][5],
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144].length,6
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][0],5045
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][1],_raw_spin_trylock
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][2],built
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][3],
-p-loop-live-20261006/paired-candidate-composed/build.tsv,0,json,small_rows[144][4],ebpfos_program

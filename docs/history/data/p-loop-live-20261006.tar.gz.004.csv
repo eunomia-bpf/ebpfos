@@ -3102,12 +3102,12 @@ p-loop-live-20261006/compiler-snapshot/cohort.tsv,0,json,small_rows[980][4],
 p-loop-live-20261006/compiler-snapshot/cohort.tsv,0,json,small_rows[980][5],exact
 p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,rows,33372
 p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,columns.length,2
-p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,columns[0],column_1
-p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,columns[1],column_2
+p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,columns[0],symbol
+p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,columns[1],native_address_hex
 p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,malformed_rows,0
 p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,header_recognized,false
-p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,schema_known,false
-p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,schema_source,unknown
+p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,schema_known,true
+p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)
 p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,outcomes.length,0
 p-loop-live-20261006/compiler-snapshot/native-addresses.tsv,0,json,small_rows.length,0
 p-loop-live-20261006/compiler-snapshot/native-btf-functions.txt,354,observation,text,__bpf_trace_bpf_xdp_link_attach_failed
@@ -9556,4 +9556,3 @@ p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.b
 p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.btf_proto,14164
 p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.entry,ebpfos_function_entry
 p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.entry_calling_convention,0
-p-loop-live-20261006/full-candidate/3934-entry.json,0,json,__ns_ref_active_get.result,void

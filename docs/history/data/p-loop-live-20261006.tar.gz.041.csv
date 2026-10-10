@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control/6375-codegen.log.gz,65672,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_writeback_sb_inodes_requeue void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-loop-live-20261006/paired-control/6375-codegen.log.gz,69764,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_sched_wait_task void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-loop-live-20261006/paired-control/6375-codegen.log.gz,73856,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_x86_fpu_dropped void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-loop-live-20261006/paired-control/6375-codegen.log.gz,77948,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-control/6375-codegen.log.gz,82040,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_irq_matrix_offline void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-control/6375-codegen.log.gz,86132,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_notifier_register void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-control/6375-codegen.log.gz,90224,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_pelt_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -10288,22 +10292,3 @@ p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[681][1],prepare_
 p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[681][2],built
 p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[681][3],
 p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[681][4],ebpfos_program
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[681][5],/workspaces/repository/.build/p-x86-active/current/full/objects/4791.o
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682].length,6
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682][0],14220
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682][1],prepend
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682][2],built
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682][3],
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682][4],ebpfos_program
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[682][5],/workspaces/repository/.build/p-x86-active/current/paired-control/objects/14220.o
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683].length,6
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683][0],14219
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683][1],prepend_name
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683][2],built
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683][3],
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683][4],ebpfos_program
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[683][5],/workspaces/repository/.build/p-x86-active/current/paired-control/objects/14219.o
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[684].length,6
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[684][0],14222
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[684][1],prepend_path
-p-loop-live-20261006/paired-control/build.tsv,0,json,small_rows[684][2],built

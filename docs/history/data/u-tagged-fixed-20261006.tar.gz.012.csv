@@ -1,4 +1,19 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][2],native_kfunc_permission
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][3],verifier
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[475][4],calling kernel function _find_next_bit is not allowed
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476].length,5
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][0],pcpu_next_fit_region
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][1],0
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][2],other_verifier_or_interleaved
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][3],verifier
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[476][4],R4 type=scalar expected=fp
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477].length,5
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][0],pcpu_next_md_free_region
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][1],0
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][2],other_verifier_or_interleaved
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][3],verifier
+u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[477][4],R2 type=scalar expected=fp
 u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[478].length,5
 u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[478][0],perf_adjust_freq_unthr_context
 u-tagged-fixed-20261006/stock-loads.tsv,0,json,small_rows[478][1],0
@@ -7164,10 +7179,3 @@ u-tagged-fixed-20261006/13723-6.log.gz,47488,observation,text,indirect_target	__
 u-tagged-fixed-20261006/13723-6.log.gz,47489,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_process_wait	compiled_subprogram
 u-tagged-fixed-20261006/13723-6.log.gz,47490,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_util_est_cfs_tp	compiled_subprogram
 u-tagged-fixed-20261006/13723-6.log.gz,47491,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_util_est_se_tp	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47492,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_wait_task	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47493,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_wakeup	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47494,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_wakeup_new	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47495,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_waking	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47496,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_thermal_temperature	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47497,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_cancel	compiled_subprogram
-u-tagged-fixed-20261006/13723-6.log.gz,47498,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_expire_exit	compiled_subprogram

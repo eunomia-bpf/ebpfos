@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/4630-6.log.gz,2040,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pipe_release	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2041,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	platform_match	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2042,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	platform_uevent	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2043,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pnp_bus_match	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2044,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pnp_uevent	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2045,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pnpacpi_allocated_resource	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2046,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pnpacpi_count_resources	native_import
+u-tagged-fixed-20261006/4630-6.log.gz,2047,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pnpacpi_option_resource	native_import
 u-tagged-fixed-20261006/4630-6.log.gz,2048,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	pnpacpi_type_resources	native_import
 u-tagged-fixed-20261006/4630-6.log.gz,2049,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	power_supply_match_device_by_name	native_import
 u-tagged-fixed-20261006/4630-6.log.gz,2050,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	power_supply_match_device_fwnode	native_import
@@ -10301,16 +10309,3 @@ u-tagged-fixed-20261006/14286-program-entry.json,0,json,vfs_parse_fs_param_sourc
 u-tagged-fixed-20261006/14286-program-entry.json,0,json,vfs_parse_fs_param_source.program_type,26
 u-tagged-fixed-20261006/14286-program-entry.json,0,json,vfs_parse_fs_param_source.role,58211
 u-tagged-fixed-20261006/14286-program-entry.json,0,json,vfs_parse_fs_param_source.source,vfs_parse_fs_param_source
-u-tagged-fixed-20261006/14286-program-entry.json,0,json,vfs_parse_fs_param_source.typed_entry,ebpfos_function_entry
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.argument_words,1
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.attach_btf_id,41685
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.entry,ebpfos_program
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.entry_mode,typed-native-context
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.expected_attach_type,24
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.program_type,26
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.role,41685
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.source,futex_cleanup
-u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.typed_entry,
-u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.argument_words,1
-u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.attach_btf_id,37273
-u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.entry,ebpfos_program

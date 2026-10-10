@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][2],instruction_at_verifier_log_end
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][3],19: (7b) *(u64 *)(r2 +224) = r1
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][4],1
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716].length,5
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][0],put_task_stack
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][1],load
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][2],instruction_at_verifier_log_end
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][3],"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2088), r1)"
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][4],1
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717].length,5
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][0],put_task_struct_rcu_user
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][1],load
+u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][2],instruction_at_verifier_log_end
 u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][3],"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2024), r1)"
 u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][4],1
 u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[718].length,5
@@ -9314,19 +9327,3 @@ u-tagged-fixed-20261006/build.tsv,0,json,outcomes[690].id,14571
 u-tagged-fixed-20261006/build.tsv,0,json,outcomes[690].function,proc_pid_get_link
 u-tagged-fixed-20261006/build.tsv,0,json,outcomes[690].stage,entry
 u-tagged-fixed-20261006/build.tsv,0,json,outcomes[690].reason,LLVM ERROR: publish_entry_nonstruct_pointer_result
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[690].entry,ebpfos_function_entry
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].id,14613
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].function,proc_pid_instantiate
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].stage,built
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].reason,
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[691].entry,ebpfos_program
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].id,14612
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].function,proc_pid_lookup
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].stage,built
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].reason,
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[692].entry,ebpfos_program
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].id,14603
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].function,proc_pid_make_base_inode
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].stage,entry
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].reason,native_argument_count
-u-tagged-fixed-20261006/build.tsv,0,json,outcomes[693].entry,

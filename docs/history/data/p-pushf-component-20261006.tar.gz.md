@@ -26,28 +26,26 @@ Observed results (source statements, including failed attempts):
 - `p-pushf-component-20261006/no-net-fixture-probe/qemu-exit-code.txt`: 0
 - `p-pushf-component-20261006/no-net-fixture-probe/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `p-pushf-component-20261006/no-net-fixture-probe/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `p-pushf-component-20261006/control/metadata/native-functions.txt`: trace_raw_output_percpu_alloc_percpu_fail
-- `p-pushf-component-20261006/control/metadata/native-functions.txt`: tracefs_failed_creating
 - `p-pushf-component-20261006/control/metadata/native-functions.txt`: tty_ldisc_failto
+- `p-pushf-component-20261006.tar.gz:artifact-counts`: regular_files=93
+- `p-pushf-component-20261006.tar.gz:artifact-counts`: member_bytes=147089260
 
-The extract contains 11,065 observation/field/table rows from 23 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 11,092 observation/field/table rows from 24 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 93 regular files and read 60 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 93 regular files and read 61 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - p-pushf-component-20261006/candidate-native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-pushf-component-20261006/unpatched-metadata/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-pushf-component-20261006/candidate/metadata/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-pushf-component-20261006/control/metadata/koperation-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-pushf-component-20261006/control/metadata/koperation-data/opcode-manifest.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-pushf-component-20261006/control/metadata/koperation-data/btf-bindings.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- p-pushf-component-20261006/control/metadata/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [p-pushf-component-20261006.tar.gz.001.csv](p-pushf-component-20261006.tar.gz.001.csv), [p-pushf-component-20261006.tar.gz.002.csv](p-pushf-component-20261006.tar.gz.002.csv).

@@ -1,4 +1,17 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/14286-program-entry.json,0,json,vfs_parse_fs_param_source.typed_entry,ebpfos_function_entry
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.argument_words,1
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.attach_btf_id,41685
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.entry,ebpfos_program
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.entry_mode,typed-native-context
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.expected_attach_type,24
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.program_type,26
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.role,41685
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.source,futex_cleanup
+u-tagged-fixed-20261006/6657-program-entry.json,0,json,futex_cleanup.typed_entry,
+u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.argument_words,1
+u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.attach_btf_id,37273
+u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.entry,ebpfos_program
 u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.entry_mode,typed-native-context
 u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.expected_attach_type,24
 u-tagged-fixed-20261006/12958-program-entry.json,0,json,deactivate_super.program_type,26
@@ -6874,6 +6887,3 @@ u-tagged-fixed-20261006/13093-codegen.log.gz,135236,observation,text,"error: /wo
 u-tagged-fixed-20261006/13093-codegen.log.gz,139328,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_wakeup void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-tagged-fixed-20261006/13093-codegen.log.gz,143420,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_copy_dst void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 u-tagged-fixed-20261006/13093-codegen.log.gz,147512,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_xstate_check_failed void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-u-tagged-fixed-20261006/13093-codegen.log.gz,151604,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-u-tagged-fixed-20261006/13093-codegen.log.gz,155696,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_x86_fpu_regs_activated void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
-u-tagged-fixed-20261006/13093-codegen.log.gz,159788,observation,text,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/kallsyms.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."

@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control/1364-5.log.gz,47995,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	select_collect2	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,47996,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	select_collect_umount	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,47997,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_fdinfo_open	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,47998,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_release	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,47999,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_release_private	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,48000,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	seq_show	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,48001,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial8250_verify_port	native_import
+p-loop-live-20261006/paired-control/1364-5.log.gz,48002,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial_base_match	native_import
 p-loop-live-20261006/paired-control/1364-5.log.gz,48003,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial_match_port	native_import
 p-loop-live-20261006/paired-control/1364-5.log.gz,48004,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serial_pnp_probe	native_import
 p-loop-live-20261006/paired-control/1364-5.log.gz,48005,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	serio_bus_match	native_import
@@ -5472,10 +5480,3 @@ p-loop-live-20261006/paired-control/13730-5.log.gz,3916,observation,text,indirec
 p-loop-live-20261006/paired-control/13730-5.log.gz,4516,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
 p-loop-live-20261006/paired-control/13730-5.log.gz,4578,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
 p-loop-live-20261006/paired-control/13730-5.log.gz,4594,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-loop-live-20261006/paired-control/13730-5.log.gz,4656,observation,text,indirect_target	__SCT__tp_func_hrtimer_expire_exit	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-loop-live-20261006/paired-control/13730-5.log.gz,5256,observation,text,indirect_target	__SCT__tp_func_initcall_level	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-loop-live-20261006/paired-control/13730-5.log.gz,5318,observation,text,indirect_target	__SCT__tp_func_initcall_level	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
-p-loop-live-20261006/paired-control/13730-5.log.gz,5334,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_bpf_xdp_link_attach_failed	native_import
-p-loop-live-20261006/paired-control/13730-5.log.gz,5396,observation,text,indirect_target	__SCT__tp_func_initcall_level	__traceiter_x86_fpu_xstate_check_failed	native_import
-p-loop-live-20261006/paired-control/13730-5.log.gz,5996,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
-p-loop-live-20261006/paired-control/13730-5.log.gz,6058,observation,text,indirect_target	__SCT__tp_func_initcall_start	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram

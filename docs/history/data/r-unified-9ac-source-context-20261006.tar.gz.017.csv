@@ -1,4 +1,21 @@
 member,line_in_preview,record,key,value
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[693][4],calling kernel function unshare_fd is not allowed
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694].length,5
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][0],unshare_sighand
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][1],0
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][2],native_kfunc_permission
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][3],verifier
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][4],calling kernel function kmem_cache_alloc_noprof is not allowed
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695].length,5
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][0],unwind_deferred_task_exit
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][1],0
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][2],scalar_dereference
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][3],verifier
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][4],R8 invalid mem access 'scalar'
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696].length,5
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][0],up_read
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][1],0
+r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][2],typed_container_offset
 r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][3],verifier
 r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][4],access beyond struct (anon) at off 0 size 32
 r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[697].length,5
@@ -8512,21 +8529,3 @@ r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[64
 r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[647][4],0
 r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648].length,5
 r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][0],perf_event_exit_task
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][1],load
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][2],instruction_at_verifier_log_end
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][3],"37: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1824), r0, r9)"
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][4],1
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649].length,5
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][0],perf_event_exit_task_context
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][1],load
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][2],native_kfunc_permission
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][3],calling kernel function perf_pin_task_context is not allowed
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][4],1
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650].length,5
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][0],perf_event_fork
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][1],load
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][2],native_kfunc_permission
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][3],calling kernel function perf_event_task is not allowed
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][4],1
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651].length,5
-r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651][0],perf_event_init_task

@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/1364-6.log.gz,1577,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_timer_init	compiled_subprogram
+u-tagged-fixed-20261006/1364-6.log.gz,1578,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_workqueue_activate_work	compiled_subprogram
+u-tagged-fixed-20261006/1364-6.log.gz,1579,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_workqueue_execute_start	compiled_subprogram
+u-tagged-fixed-20261006/1364-6.log.gz,1580,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_bdi_register	compiled_subprogram
+u-tagged-fixed-20261006/1364-6.log.gz,1581,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_dirty_inode_enqueue	compiled_subprogram
+u-tagged-fixed-20261006/1364-6.log.gz,1582,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_lazytime	compiled_subprogram
+u-tagged-fixed-20261006/1364-6.log.gz,1583,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_sb_inodes_requeue	compiled_subprogram
 u-tagged-fixed-20261006/1364-6.log.gz,1584,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_writeback_wake_background	compiled_subprogram
 u-tagged-fixed-20261006/1364-6.log.gz,1585,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_x86_fpu_after_save	compiled_subprogram
 u-tagged-fixed-20261006/1364-6.log.gz,1586,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	__SCT__tp_func_x86_fpu_before_save	compiled_subprogram
@@ -1761,3 +1768,14 @@ u-tagged-fixed-20261006/14171-entry.json,0,json,direct_splice_actor.entry,ebpfos
 u-tagged-fixed-20261006/14171-entry.json,0,json,direct_splice_actor.entry_calling_convention,0
 u-tagged-fixed-20261006/14171-entry.json,0,json,direct_splice_actor.result,i32
 u-tagged-fixed-20261006/14171-entry.json,0,json,direct_splice_actor.source_calling_convention,0
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,regular_files,34487
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,member_bytes,40623008
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,16355
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..log,16324
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..json,1738
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..gz,40
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..txt,2
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,14
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..h,11
+u-tagged-fixed-20261006.tar.gz:artifact-counts,0,json,extensions..md,1

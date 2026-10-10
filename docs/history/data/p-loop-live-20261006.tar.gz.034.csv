@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control/13132-5.log.gz,1701,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_bus_match	native_import
+p-loop-live-20261006/paired-control/13132-5.log.gz,1702,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_bus_post_eject	native_import
+p-loop-live-20261006/paired-control/13132-5.log.gz,1703,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_button_state_seq_show	native_import
+p-loop-live-20261006/paired-control/13132-5.log.gz,1704,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_ccel_data_init	native_import
+p-loop-live-20261006/paired-control/13132-5.log.gz,1705,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_check_serial_bus_slave	native_import
+p-loop-live-20261006/paired-control/13132-5.log.gz,1706,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_cmos_rtc_attach	native_import
+p-loop-live-20261006/paired-control/13132-5.log.gz,1707,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_dev_for_one_check	native_import
 p-loop-live-20261006/paired-control/13132-5.log.gz,1708,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_dev_get_next_consumer_dev_cb	native_import
 p-loop-live-20261006/paired-control/13132-5.log.gz,1709,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_dev_match_cb	native_import
 p-loop-live-20261006/paired-control/13132-5.log.gz,1710,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	acpi_dev_process_resource	native_import
@@ -6124,10 +6131,3 @@ p-loop-live-20261006/paired-control/1356-5.log.gz,1906,observation,text,indirect
 p-loop-live-20261006/paired-control/1356-5.log.gz,1907,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	input_devices_seq_show	native_import
 p-loop-live-20261006/paired-control/1356-5.log.gz,1908,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	input_ff_flush	native_import
 p-loop-live-20261006/paired-control/1356-5.log.gz,1909,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	input_handlers_seq_show	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1910,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	input_proc_devices_open	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1911,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	input_proc_devices_poll	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1912,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	input_proc_handlers_open	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1913,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	ioperm_active	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1914,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	irq_affinity_hint_proc_show	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1915,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	irq_affinity_list_proc_open	native_import
-p-loop-live-20261006/paired-control/1356-5.log.gz,1916,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	irq_affinity_list_proc_show	native_import

@@ -1,4 +1,15 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[674].compiler_emitted,1
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].function,pmd_install
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].first_failure_stage,load
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].first_failure,pointer_integer_operation
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[675].compiler_emitted,1
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].function,post_init_entity_util_avg
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].first_failure_stage,load
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].first_failure,native_readonly_access
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[676].compiler_emitted,1
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[677].function,prep_compound_page
+p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[677].first_failure_stage,load
 p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[677].first_failure,instruction_at_verifier_log_end
 p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[677].compiler_emitted,1
 p-loop-live-20261006/paired-candidate-composed/composed-outcomes.tsv,0,json,outcomes[678].function,prep_new_page
@@ -8041,15 +8052,3 @@ p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[39].stage,
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[39].reason,"error: kernel-src/mm/vmalloc.c:3226:7: in function __get_vm_area_node void (ptr): 0x5885e7bdbd20: i64 = GlobalAddress<ptr @alloc_vmap_area> 0, kernel-src/mm/vmalloc.c:3226:7 too many arguments"
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[39].entry,ebpfos_program
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].id,5358
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].function,__handle_irq_event_percpu
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].stage,codegen
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].reason,<inline asm>:1:2: error: invalid register/token name
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].entry,ebpfos_program
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].id,6348
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].function,__hrtimer_get_next_event
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].stage,built
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].reason,
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].entry,ebpfos_program
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].id,6375
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].function,__hrtimer_run_queues
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].stage,codegen

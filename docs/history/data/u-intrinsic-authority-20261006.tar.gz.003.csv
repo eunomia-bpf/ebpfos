@@ -3093,3 +3093,12 @@ u-intrinsic-authority-20261006/provider-non-sleeping.txt,1271,observation,text,_
 u-intrinsic-authority-20261006/provider-non-sleeping.txt,1306,observation,text,__probestub_percpu_alloc_percpu_fail
 u-intrinsic-authority-20261006/provider-non-sleeping.txt,1821,observation,text,platform_probe_fail
 u-intrinsic-authority-20261006/test-cut.log,1,observation,text,"closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass"
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,regular_files,20
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,member_bytes,3358009
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..json,4
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,4
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..log,6
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..sh,1
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,1
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..inc,2
+u-intrinsic-authority-20261006.tar.gz:artifact-counts,0,json,extensions..txt,2

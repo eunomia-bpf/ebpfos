@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control/14166-codegen.log.gz,200593,observation,text,"error: kernel-src/fs/seq_file.c:675:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-loop-live-20261006/paired-control/14166-codegen.log.gz,200602,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4415:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-loop-live-20261006/paired-control/14166-codegen.log.gz,200608,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4495:6: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+p-loop-live-20261006/paired-control/14166-codegen.log.gz,200611,observation,text,"error: kernel-src/fs/seq_file.c:0:0: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-control/14166-codegen.log.gz,200614,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4502:12: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-control/14166-codegen.log.gz,200617,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4506:7: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-control/14166-codegen.log.gz,200620,observation,text,"error: kernel-src/kernel/trace/ftrace.c:4507:18: in function t_show void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
@@ -6043,17 +6047,3 @@ p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_r
 p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.attach_btf_id,31415
 p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.entry,ebpfos_program
 p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.entry_mode,typed-export
-p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.expected_attach_type,24
-p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.program_type,26
-p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.role,31415
-p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.source,add_device_randomness
-p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.typed_entry,ebpfos_function_entry
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.arguments.length,1
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.arguments[0],ptr
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.btf_func,28662
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.btf_proto,14723
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.entry,ebpfos_function_entry
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.entry_calling_convention,0
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.result,i64
-p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.source_calling_convention,0
-p-loop-live-20261006/paired-control/18428-program-entry.json,0,json,__x64_sys_getrandom.argument_words,1

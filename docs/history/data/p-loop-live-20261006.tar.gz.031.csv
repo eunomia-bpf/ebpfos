@@ -1,4 +1,15 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][3],
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][4],ebpfos_program
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/5061.o
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721].length,6
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][0],3011
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][1],raise_softirq
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][2],codegen
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][3],<inline asm>:1:2: error: invalid register/token name
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][4],ebpfos_program
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][5],
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[722].length,6
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[722][0],11503
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[722][1],randomize_page
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[722][2],built
@@ -8676,14 +8687,3 @@ p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[60
 p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[607][0],shmem_file_read_iter
 p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[607][1],0
 p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[607][2],native_kfunc_permission
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[607][3],verifier
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[607][4],calling kernel function filemap_get_entry is not allowed
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[608].length,5
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[608][0],shmem_file_splice_read
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[608][1],0
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[608][2],scalar_dereference
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[608][3],verifier
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[608][4],R5 invalid mem access 'scalar'
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[609].length,5
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[609][0],shmem_free_fc
-p-loop-live-20261006/paired-candidate-stock/stock-loads.tsv,0,json,small_rows[609][1],0

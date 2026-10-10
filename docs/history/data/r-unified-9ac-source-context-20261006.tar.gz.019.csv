@@ -1,4 +1,22 @@
 member,line_in_preview,record,key,value
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[691][4],calling kernel function __do_trace_sched_dl_throttle_tp is not allowed
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692].length,5
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][0],update_deadline
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][1],0
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][2],other_verifier_or_interleaved
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][3],verifier
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][4],36: (7b) *(u64 *)(r2 +40) = r3
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693].length,5
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][0],update_dl_rq_load_avg
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][1],0
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][2],typed_container_offset
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][3],verifier
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][4],access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694].length,5
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][0],update_group_capacity
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][1],0
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][2],typed_container_offset
+r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][3],verifier
 r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][4],cannot access ptr member parent with moff 0 in struct sched_domain with off 0 size 168
 r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[695].length,5
 r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[695][0],update_other_load_avgs
@@ -371,3 +389,15 @@ r-unified-9ac-source-context-20261006/summary.json,0,json,loaded,null
 r-unified-9ac-source-context-20261006/summary.json,0,json,running,null
 r-unified-9ac-source-context-20261006/summary.json,0,json,compiled_calls,null
 r-unified-9ac-source-context-20261006/summary.json,0,json,fallbacks,null
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,regular_files,34472
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,member_bytes,40874874
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..log,16313
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,16338
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..json,1745
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..gz,40
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,18
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..txt,2
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..inc,2
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..h,11
+r-unified-9ac-source-context-20261006.tar.gz:artifact-counts,0,json,extensions..md,1

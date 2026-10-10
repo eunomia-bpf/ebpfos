@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,44544,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,44560,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__traceiter_bpf_xdp_link_attach_failed	native_import
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,44622,observation,text,indirect_target	__SCT__tp_func_writeback_dirty_inode_enqueue	__traceiter_x86_fpu_xstate_check_failed	native_import
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,45222,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,45284,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,45300,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__traceiter_bpf_xdp_link_attach_failed	native_import
+p-loop-live-20261006/paired-candidate/6375-5.log.gz,45362,observation,text,indirect_target	__SCT__tp_func_writeback_lazytime	__traceiter_x86_fpu_xstate_check_failed	native_import
 p-loop-live-20261006/paired-candidate/6375-5.log.gz,45962,observation,text,indirect_target	__SCT__tp_func_writeback_sb_inodes_requeue	__SCT__tp_func_bpf_xdp_link_attach_failed	compiled_subprogram
 p-loop-live-20261006/paired-candidate/6375-5.log.gz,46024,observation,text,indirect_target	__SCT__tp_func_writeback_sb_inodes_requeue	__SCT__tp_func_x86_fpu_xstate_check_failed	compiled_subprogram
 p-loop-live-20261006/paired-candidate/6375-5.log.gz,46040,observation,text,indirect_target	__SCT__tp_func_writeback_sb_inodes_requeue	__traceiter_bpf_xdp_link_attach_failed	native_import
@@ -9213,17 +9220,3 @@ p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[386][5],
 p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387].length,6
 p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][0],11997
 p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][1],finish_fault
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][2],built
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][3],
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][4],ebpfos_program
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[387][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/11997.o
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388].length,6
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][0],5718
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][1],finish_rcuwait
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][2],built
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][3],
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][4],ebpfos_program
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[388][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/5718.o
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389].length,6
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][0],4812
-p-loop-live-20261006/paired-candidate/build.tsv,0,json,small_rows[389][1],finish_swait

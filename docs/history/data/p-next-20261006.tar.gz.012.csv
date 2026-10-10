@@ -9672,12 +9672,12 @@ p-next-20261006/full-isolated-build.log,16,observation,text,"""reason"": ""<inli
 p-next-20261006/full-isolated-build.log,32,observation,text,"""reason"": ""error: <unknown>:0:0: in function sched_balance_rq void (ptr): unsupported dynamic stack allocation"","
 p-next-20261006/compiler/koperation-ids.tsv,0,json,rows,29
 p-next-20261006/compiler/koperation-ids.tsv,0,json,columns.length,2
-p-next-20261006/compiler/koperation-ids.tsv,0,json,columns[0],column_1
-p-next-20261006/compiler/koperation-ids.tsv,0,json,columns[1],column_2
+p-next-20261006/compiler/koperation-ids.tsv,0,json,columns[0],operation
+p-next-20261006/compiler/koperation-ids.tsv,0,json,columns[1],btf_id
 p-next-20261006/compiler/koperation-ids.tsv,0,json,malformed_rows,0
 p-next-20261006/compiler/koperation-ids.tsv,0,json,header_recognized,false
-p-next-20261006/compiler/koperation-ids.tsv,0,json,schema_known,false
-p-next-20261006/compiler/koperation-ids.tsv,0,json,schema_source,unknown
+p-next-20261006/compiler/koperation-ids.tsv,0,json,schema_known,true
+p-next-20261006/compiler/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 p-next-20261006/compiler/koperation-ids.tsv,0,json,outcomes.length,0
 p-next-20261006/compiler/koperation-ids.tsv,0,json,small_rows.length,29
 p-next-20261006/compiler/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -9865,4 +9865,3 @@ p-next-20261006/compiler/scan-input.tsv,0,json,small_rows[24][1],/workspaces/rep
 p-next-20261006/compiler/scan-input.tsv,0,json,small_rows[25].length,2
 p-next-20261006/compiler/scan-input.tsv,0,json,small_rows[25][0],fpregs_mark_activate
 p-next-20261006/compiler/scan-input.tsv,0,json,small_rows[25][1],/workspaces/repository/.build/m2-unified-c850/unified/units/units/1364.bc
-p-next-20261006/compiler/scan-input.tsv,0,json,small_rows[26].length,2

@@ -4809,3 +4809,13 @@ m2-repin-c850-20261006/worker-resume/verification.json,0,json,first_exit,7
 m2-repin-c850-20261006/worker-resume/verification.json,0,json,resume_exit,0
 m2-repin-c850-20261006/worker-resume/verification.json,0,json,completed_phase_executions,1
 m2-repin-c850-20261006/worker-resume/verification.json,0,json,failed_phase_exit_retained_before_resume,7
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,regular_files,111
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,member_bytes,29859645
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..json,31
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,25
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..log,32
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,6
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..txt,11
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..md,3
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions..py,1
+m2-repin-c850-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],2

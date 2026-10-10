@@ -1,4 +1,22 @@
 member,line_in_preview,record,key,value
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][1],load
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][2],instruction_at_verifier_log_end
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][3],"37: (db) r0 = atomic64_cmpxchg((u64 *)(r7 +1824), r0, r9)"
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[648][4],1
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649].length,5
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][0],perf_event_exit_task_context
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][1],load
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][2],native_kfunc_permission
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][3],calling kernel function perf_pin_task_context is not allowed
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[649][4],1
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650].length,5
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][0],perf_event_fork
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][1],load
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][2],native_kfunc_permission
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][3],calling kernel function perf_event_task is not allowed
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[650][4],1
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651].length,5
+r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651][0],perf_event_init_task
 r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651][1],codegen
 r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651][2],"error: kernel-src/kernel/events/core.c:14775:16: in function inherit_event void (ptr, ptr, ptr, ptr, ptr): 0x5dc6ccf51890: i64 = GlobalAddress<ptr @perf_event_alloc> 0, kernel-src/kernel/events/core.c:14775:16 too many arguments"
 r-unified-9ac-source-context-20261006/report/end-to-end.tsv,0,json,small_rows[651][3],"error: kernel-src/kernel/events/core.c:14775:16: in function inherit_event void (ptr, ptr, ptr, ptr, ptr): 0x5dc6ccf51890: i64 = GlobalAddress<ptr @perf_event_alloc> 0, kernel-src/kernel/events/core.c:14775:16 too many arguments"
@@ -9287,21 +9305,3 @@ r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[691][0],
 r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[691][1],0
 r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[691][2],native_kfunc_permission
 r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[691][3],verifier
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[691][4],calling kernel function __do_trace_sched_dl_throttle_tp is not allowed
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692].length,5
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][0],update_deadline
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][1],0
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][2],other_verifier_or_interleaved
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][3],verifier
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[692][4],36: (7b) *(u64 *)(r2 +40) = r3
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693].length,5
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][0],update_dl_rq_load_avg
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][1],0
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][2],typed_container_offset
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][3],verifier
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[693][4],access beyond the end of member nr_running (mend:4) in struct rq with off 0 size 2944
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694].length,5
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][0],update_group_capacity
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][1],0
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][2],typed_container_offset
-r-unified-9ac-source-context-20261006/stock-loads.tsv,0,json,small_rows[694][3],verifier

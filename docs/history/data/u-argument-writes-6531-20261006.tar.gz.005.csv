@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3858].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3859].symbol,add_interrupt_randomness
 u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3859].status,void_return_needs_effect
 u-argument-writes-6531-20261006/native-authority-final.tsv,0,json,outcomes[3860].symbol,add_timer_on
@@ -8589,4 +8590,3 @@ u-argument-writes-6531-20261006/trial-shared-abi/12286-6.log.gz,48506,observatio
 u-argument-writes-6531-20261006/trial-shared-abi/12286-6.log.gz,48507,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	empty_dir_readdir	native_import
 u-argument-writes-6531-20261006/trial-shared-abi/12286-6.log.gz,48508,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	environ_open	native_import
 u-argument-writes-6531-20261006/trial-shared-abi/12286-6.log.gz,48509,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	eprobe_dyn_event_show	native_import
-u-argument-writes-6531-20261006/trial-shared-abi/12286-6.log.gz,48510,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	eprobe_trigger_print	native_import

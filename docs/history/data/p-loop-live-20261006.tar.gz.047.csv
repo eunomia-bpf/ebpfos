@@ -1,4 +1,22 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[750][1],release_task
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[750][2],built
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[750][3],
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[750][4],ebpfos_program
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[750][5],/workspaces/repository/.build/p-x86-active/current/full/objects/2922.o
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751].length,6
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751][0],12426
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751][1],relocate_vma_down
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751][2],built
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751][3],
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751][4],ebpfos_program
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[751][5],/workspaces/repository/.build/p-x86-active/current/full/objects/12426.o
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752].length,6
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752][0],4499
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752][1],remove_entity_load_avg
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752][2],built
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752][3],
+p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752][4],ebpfos_program
 p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[752][5],/workspaces/repository/.build/p-x86-active/current/full/objects/4499.o
 p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[753].length,6
 p-loop-live-20261006/paired-control-stock/build.tsv,0,json,small_rows[753][0],12376
@@ -8838,20 +8856,3 @@ p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[668]
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[668][4],calling kernel function _raw_spin_lock_irqsave is not allowed
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669].length,5
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][0],tty_update_time
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][1],0
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][2],native_kfunc_permission
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][3],verifier
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][4],calling kernel function _raw_spin_lock is not allowed
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670].length,5
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][0],tty_wakeup
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][1],0
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][2],typed_container_offset
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][3],verifier
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][4],access beyond struct kref at off 0 size 616
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671].length,5
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][0],tty_write_lock
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][1],0
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][2],typed_container_offset
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][3],verifier
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][4],access beyond struct kref at off 0 size 616
-p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[672].length,5

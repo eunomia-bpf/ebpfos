@@ -1,4 +1,21 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][1],0
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][2],native_kfunc_permission
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][3],verifier
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[669][4],calling kernel function _raw_spin_lock is not allowed
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670].length,5
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][0],tty_wakeup
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][1],0
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][2],typed_container_offset
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][3],verifier
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[670][4],access beyond struct kref at off 0 size 616
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671].length,5
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][0],tty_write_lock
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][1],0
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][2],typed_container_offset
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][3],verifier
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[671][4],access beyond struct kref at off 0 size 616
+p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[672].length,5
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[672][0],uart_flush_chars
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[672][1],0
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[672][2],native_kfunc_permission
@@ -497,3 +514,19 @@ p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[754]
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[754][3],verifier
 p-loop-live-20261006/paired-control-stock/stock-loads.tsv,0,json,small_rows[754][4],18: (63) *(u32 *)(r1 +112) = r9
 p-loop-live-20261006/paired-guests-driver.log,4,observation,text,"GUEST_COMPLETE control composed {'cohort': 981, 'built': 755, 'accepted': 23, 'load_attempted': 23, 'loaded': 23, 'bound': 23, 'running': 20, 'exercised': 20, 'compiled_calls': 2066, 'fallbacks': 0, 'typed_lease_present': True, 'native_control_equal': True, 'component': True, 'note': 'Exact admitted objects, native bindings emitted by LLVM.', 'workload_ok': True, 'clusters': [{'stage': 'load', 'failure': 'native_kfunc_permission', 'functions': 246}, {'stage': 'load', 'failure': 'instruction_at_verifier_log_end', 'functions': 117}, {'stage': 'load', 'failure': 'typed_container_offset', 'functions': 116}, {'stage': 'load', 'failure': 'scalar_dereference', 'functions': 73}, {'stage': 'codegen', 'failure': '<inline asm>:1:2: error: invalid register/token name', 'functions': 39}, {'stage': 'codegen', 'failure': 'call_argument_limit', 'functions': 38}, {'stage': 'entry', 'failure': 'LLVM ERROR: publish_entry_nonstruct_pointer_result', 'functions': 26}, {'stage': 'load', 'failure': 'scalar_for_pointer_argument', 'functions': 26}, {'stage': 'load', 'failure': 'btf_argument_type_incomplete', 'functions': 24}, {'stage': 'load', 'failure': 'recursive_bpf_call', 'functions': 22}, {'stage': 'codegen', 'failure': 'bpf_stack_limit', 'functions': 21}, {'stage': 'load', 'failure': 'unsupported_call_abi', 'functions': 21}, {'stage': 'entry', 'failure': 'native_btf_function_count_0', 'functions': 18}, {'stage': 'load', 'failure': 'native_readonly_access', 'functions': 17}, {'stage': 'load', 'failure': 'kernel_call_limit', 'functions': 16}, {'stage': 'entry', 'failure': 'native_argument_count', 'functions': 15}, {'stage': 'codegen', 'failure': 'register_constraint_output:{cx}', 'functions': 15}, {'stage': 'load', 'failure': 'bounds_or_loop', 'functions': 12}, {'stage': 'load', 'failure': 'pointer_integer_operation', 'functions': 12}, {'stage': 'extract', 'failure': 'unavailable_native_import', 'functions': 11}, {'stage': 'load', 'failure': 'other_verifier_or_interleaved', 'functions': 10}, {'stage': 'codegen', 'failure': 'return_size_limit', 'functions': 8}, {'stage': 'codegen', 'failure': 'register_constraint_output:{rsp}', 'functions': 7}, {'stage': 'load', 'failure': 'nullable_pointer_access', 'functions': 6}, {'stage': 'load', 'failure': 'unknown_effect_pointer', 'functions': 5}, {'stage': 'entry', 'failure': 'LLVM ERROR: publish_entry_context_result_abi', 'functions': 4}, {'stage': 'entry', 'failure': 'native_parameter_type', 'functions': 4}, {'stage': 'codegen', 'failure': ""error: invalid operand in inline asm: 'shrl $$12,${0:k}"", 'functions': 4}, {'stage': 'load', 'failure': 'global_argument_type_unsupported', 'functions': 4}, {'stage': 'lower', 'failure': 'invalid_no_cfi_record', 'functions': 3}, {'stage': 'codegen', 'failure': 'dynamic_stack_allocation', 'functions': 3}, {'stage': 'codegen', 'failure': 'register_constraint_input:{ax}', 'functions': 3}, {'stage': 'codegen', 'failure': 'register_constraint_input:{cx}', 'functions': 3}, {'stage': 'load', 'failure': 'koperation_permission', 'functions': 3}, {'stage': 'workload', 'failure': 'not_exercised', 'functions': 3}, {'stage': 'entry', 'failure': 'native_return_type', 'functions': 2}, {'stage': 'resolve', 'failure': 'missing_extern_variable_btf', 'functions': 2}, {'stage': 'codegen', 'failure': ""error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149298455"", 'functions': 1}, {'stage': 'codegen', 'failure': 'register_constraint_output:{ax}', 'functions': 1}]}"
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,regular_files,95835
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,member_bytes,264830883
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..log,45163
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,45187
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..json,5218
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,52
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..py,7
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..gz,108
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,12
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..txt,16
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..cpp,22
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..so,22
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..h,22
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,extensions..inc,1
+p-loop-live-20261006.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,22

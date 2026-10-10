@@ -1,4 +1,20 @@
 member,line_in_preview,record,key,value
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[812][3],calling kernel function kmem_cache_alloc_lru_noprof is not allowed
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[812][4],1
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[813].length,5
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[813][0],shmem_fault
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[813][1],load
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[813][2],native_kfunc_permission
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[813][3],calling kernel function shmem_falloc_wait is not allowed
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[813][4],1
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[814].length,5
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[814][0],shmem_file_open
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[814][1],load
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[814][2],instruction_at_verifier_log_end
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[814][3],10: (63) *(u32 *)(r2 +4) = r3
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[814][4],1
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[815].length,5
+m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[815][0],shmem_file_read_iter
 m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[815][1],load
 m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[815][2],native_kfunc_permission
 m2-unified-c850-20261006/report/end-to-end.tsv,0,json,small_rows[815][3],calling kernel function filemap_get_entry is not allowed
@@ -8873,3 +8889,16 @@ m2-unified-c850-20261006/whole-0.log,2085,observation,text,indirect_candidates	_
 m2-unified-c850-20261006/whole-0.log,2935,observation,text,indirect_candidates	tty_ldisc_failto	2934	2	struct.tty_ldisc_ops:2
 m2-unified-c850-20261006/whole-0.log,3614,observation,text,indirect_candidates	input_pass_values	3613	74	type
 m2-unified-c850-20261006/whole-0.log,3615,observation,text,indirect_candidates	input_pass_values	3614	74	type
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,regular_files,35065
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,member_bytes,174457905
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..log,16595
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..stdout,16611
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..json,1773
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..gz,40
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,20
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..py,9
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..sha256,2
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..txt,2
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..h,11
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..sh,1
+m2-unified-c850-20261006.tar.gz:artifact-counts,0,json,extensions..md,1

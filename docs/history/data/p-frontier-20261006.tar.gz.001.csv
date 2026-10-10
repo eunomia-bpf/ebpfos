@@ -979,3 +979,9 @@ p-frontier-20261006/unified-native-differential.log,6,field,exclusions,9
 p-frontier-20261006/unified-native-differential.log,6,field,SP_exclusions,2
 p-frontier-20261006/unified-native-differential.log,6,field,LLVM_verified,1
 p-frontier-20261006/unified-native-differential.log,6,field,BPF_codegen,7
+p-frontier-20261006.tar.gz:artifact-counts,0,json,regular_files,41
+p-frontier-20261006.tar.gz:artifact-counts,0,json,member_bytes,79073
+p-frontier-20261006.tar.gz:artifact-counts,0,json,extensions..log,33
+p-frontier-20261006.tar.gz:artifact-counts,0,json,extensions..json,3
+p-frontier-20261006.tar.gz:artifact-counts,0,json,extensions..tsv,3
+p-frontier-20261006.tar.gz:artifact-counts,0,json,extensions..txt,2

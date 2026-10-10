@@ -1,4 +1,18 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.expected_attach_type,24
+p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.program_type,26
+p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.role,31415
+p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.source,add_device_randomness
+p-loop-live-20261006/paired-control/18417-program-entry.json,0,json,add_device_randomness.typed_entry,ebpfos_function_entry
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.arguments.length,1
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.arguments[0],ptr
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.btf_func,28662
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.btf_proto,14723
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.entry,ebpfos_function_entry
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.entry_calling_convention,0
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.result,i64
+p-loop-live-20261006/paired-control/18428-entry.json,0,json,__x64_sys_getrandom.source_calling_convention,0
+p-loop-live-20261006/paired-control/18428-program-entry.json,0,json,__x64_sys_getrandom.argument_words,1
 p-loop-live-20261006/paired-control/18428-program-entry.json,0,json,__x64_sys_getrandom.attach_btf_id,28662
 p-loop-live-20261006/paired-control/18428-program-entry.json,0,json,__x64_sys_getrandom.entry,ebpfos_program
 p-loop-live-20261006/paired-control/18428-program-entry.json,0,json,__x64_sys_getrandom.entry_mode,typed-export
@@ -6723,12 +6737,3 @@ p-loop-live-20261006/paired-control/4630-5.log.gz,48111,observation,text,indirec
 p-loop-live-20261006/paired-control/4630-5.log.gz,48112,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_single_release_tr	native_import
 p-loop-live-20261006/paired-control/4630-5.log.gz,48113,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_open	native_import
 p-loop-live-20261006/paired-control/4630-5.log.gz,48114,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_stat_release	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48115,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_open	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48116,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_time_stamp_mode_show	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48117,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_open	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48118,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tracing_trace_options_show	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48119,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tramp_mremap	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48120,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	trigger_show	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48121,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_ldiscs_seq_show	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48122,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_open	native_import
-p-loop-live-20261006/paired-control/4630-5.log.gz,48123,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	tty_poll	native_import

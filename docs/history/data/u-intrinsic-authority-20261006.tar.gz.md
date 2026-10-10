@@ -21,22 +21,26 @@ Observed results (source statements, including failed attempts):
 - `u-intrinsic-authority-20261006/bindings.tsv`: rows=43552
 - `u-intrinsic-authority-20261006/body-comparison.json`: imported_additions[0].status=unsupported_return
 - `u-intrinsic-authority-20261006/body-comparison.json`: imported_additions[0].admitted_roots=0
-- `u-intrinsic-authority-20261006/provider-non-sleeping.txt`: __probestub_percpu_alloc_percpu_fail
-- `u-intrinsic-authority-20261006/provider-non-sleeping.txt`: platform_probe_fail
 - `u-intrinsic-authority-20261006/test-cut.log`: closure, native cut, denied/BTF fallback, targeted export dispatch, recursion: pass
+- `u-intrinsic-authority-20261006.tar.gz:artifact-counts`: regular_files=20
+- `u-intrinsic-authority-20261006.tar.gz:artifact-counts`: member_bytes=3358009
 
-The extract contains 20,780 observation/field/table rows from 8 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 20,789 observation/field/table rows from 9 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 20 regular files and read 16 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 20 regular files and read 17 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - u-intrinsic-authority-20261006/common-set-counts.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [u-intrinsic-authority-20261006.tar.gz.001.csv](u-intrinsic-authority-20261006.tar.gz.001.csv), [u-intrinsic-authority-20261006.tar.gz.002.csv](u-intrinsic-authority-20261006.tar.gz.002.csv), [u-intrinsic-authority-20261006.tar.gz.003.csv](u-intrinsic-authority-20261006.tar.gz.003.csv).

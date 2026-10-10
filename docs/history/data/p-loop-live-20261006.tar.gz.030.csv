@@ -1,4 +1,16 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].function,__handle_irq_event_percpu
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].stage,codegen
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].reason,<inline asm>:1:2: error: invalid register/token name
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[40].entry,ebpfos_program
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].id,6348
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].function,__hrtimer_get_next_event
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].stage,built
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].reason,
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[41].entry,ebpfos_program
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].id,6375
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].function,__hrtimer_run_queues
+p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].stage,codegen
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].reason,"error: /workspaces/repository/.build/m2-canonical-de109/kernel-src/kernel/pid.c:0:0: in function __SCT__tp_func_sched_cpu_capacity_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[42].entry,ebpfos_program
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,outcomes[43].id,6362
@@ -9736,14 +9748,3 @@ p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720].len
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][0],5061
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][1],queued_spin_lock_slowpath
 p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][2],built
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][3],
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][4],ebpfos_program
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[720][5],/workspaces/repository/.build/p-x86-active/current/paired-candidate/objects/5061.o
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721].length,6
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][0],3011
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][1],raise_softirq
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][2],codegen
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][3],<inline asm>:1:2: error: invalid register/token name
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][4],ebpfos_program
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[721][5],
-p-loop-live-20261006/paired-candidate-stock/build.tsv,0,json,small_rows[722].length,6

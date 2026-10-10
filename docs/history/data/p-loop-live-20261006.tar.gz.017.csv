@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47757,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_event_show_triggers_open	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47758,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_filter_open	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47759,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_formats_open	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47760,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_graph_notrace_open	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47761,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_graph_open	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47762,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_graph_release	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47763,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_no_pid_open	native_import
+p-loop-live-20261006/paired-candidate/12781-5.log.gz,47764,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_notrace_open	native_import
 p-loop-live-20261006/paired-candidate/12781-5.log.gz,47765,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_pid_open	native_import
 p-loop-live-20261006/paired-candidate/12781-5.log.gz,47766,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_pid_release	native_import
 p-loop-live-20261006/paired-candidate/12781-5.log.gz,47767,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	ftrace_regex_release	native_import
@@ -5910,15 +5918,3 @@ p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,228163,repeated_obser
 p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,228163,repeated_observation,last_source_line,232252
 p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,232255,repeated_observation,occurrences,1364
 p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,232255,repeated_observation,last_source_line,236344
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,236347,repeated_observation,occurrences,1364
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,236347,repeated_observation,last_source_line,240436
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,240439,repeated_observation,occurrences,1364
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,240439,repeated_observation,last_source_line,244528
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,244531,repeated_observation,occurrences,1364
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,244531,repeated_observation,last_source_line,248620
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,248623,repeated_observation,occurrences,1364
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,248623,repeated_observation,last_source_line,252712
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,252715,repeated_observation,occurrences,1364
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,252715,repeated_observation,last_source_line,256804
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,256807,repeated_observation,occurrences,1364
-p-loop-live-20261006/paired-candidate/13093-codegen.log.gz,256807,repeated_observation,last_source_line,260896

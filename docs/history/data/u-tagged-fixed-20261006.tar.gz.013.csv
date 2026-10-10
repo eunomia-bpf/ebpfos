@@ -1,4 +1,11 @@
 member,line_in_preview,record,key,value
+u-tagged-fixed-20261006/13723-6.log.gz,47492,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_wait_task	compiled_subprogram
+u-tagged-fixed-20261006/13723-6.log.gz,47493,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_wakeup	compiled_subprogram
+u-tagged-fixed-20261006/13723-6.log.gz,47494,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_wakeup_new	compiled_subprogram
+u-tagged-fixed-20261006/13723-6.log.gz,47495,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_sched_waking	compiled_subprogram
+u-tagged-fixed-20261006/13723-6.log.gz,47496,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_thermal_temperature	compiled_subprogram
+u-tagged-fixed-20261006/13723-6.log.gz,47497,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_cancel	compiled_subprogram
+u-tagged-fixed-20261006/13723-6.log.gz,47498,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_expire_exit	compiled_subprogram
 u-tagged-fixed-20261006/13723-6.log.gz,47499,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_timer_init	compiled_subprogram
 u-tagged-fixed-20261006/13723-6.log.gz,47500,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_workqueue_activate_work	compiled_subprogram
 u-tagged-fixed-20261006/13723-6.log.gz,47501,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	__SCT__tp_func_workqueue_execute_start	compiled_subprogram
@@ -9313,16 +9320,3 @@ u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[714][4],1
 u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715].length,5
 u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][0],put_prev_task_idle
 u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][1],load
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][2],instruction_at_verifier_log_end
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][3],19: (7b) *(u64 *)(r2 +224) = r1
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[715][4],1
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716].length,5
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][0],put_task_stack
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][1],load
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][2],instruction_at_verifier_log_end
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][3],"12: (c3) r1 = atomic_fetch_add((u32 *)(r7 +2088), r1)"
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[716][4],1
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717].length,5
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][0],put_task_struct_rcu_user
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][1],load
-u-tagged-fixed-20261006/report/end-to-end.tsv,0,json,small_rows[717][2],instruction_at_verifier_log_end

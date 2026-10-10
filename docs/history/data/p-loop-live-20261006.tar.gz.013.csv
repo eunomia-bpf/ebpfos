@@ -1,4 +1,12 @@
 member,line_in_preview,record,key,value
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[756].function,__x64_sys_setns
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[756].lowering_status,not_lowered
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[757].function,__x64_sys_setns
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[757].lowering_status,not_lowered
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[758].function,__x64_sys_setns
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[758].lowering_status,not_lowered
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[759].function,__x64_sys_listns
+p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[759].lowering_status,not_lowered
 p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[760].function,__x64_sys_listns
 p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[760].lowering_status,not_lowered
 p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[761].function,__x64_sys_listns
@@ -7682,10 +7690,3 @@ p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,o
 p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4600].function,find_io_range_by_fwnode
 p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4600].lowering_status,not_lowered
 p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4601].function,logic_pio_to_hwaddr
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4601].lowering_status,not_lowered
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4602].function,logic_pio_to_hwaddr
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4602].lowering_status,not_lowered
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4603].function,logic_pio_trans_cpuaddr
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4603].lowering_status,not_lowered
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4604].function,logic_pio_trans_cpuaddr
-p-loop-live-20261006/full-control/koperation-data/intrinsic-opcodes.tsv,0,json,outcomes[4604].lowering_status,not_lowered

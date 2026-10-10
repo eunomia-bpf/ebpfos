@@ -1,4 +1,25 @@
 member,line_in_preview,record,key,value
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[309][0],do_notify_parent
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[309][1],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[309][2],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[309][3],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[310].length,4
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[310][0],do_open_execat
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[310][1],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[310][2],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[310][3],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[311].length,4
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[311][0],do_output_char
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[311][1],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[311][2],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[311][3],
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[312].length,4
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[312][0],do_pipe2
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[312][1],codegen
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[312][2],error: couldn't allocate output register for constraint '{cx}' at line 5116026
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[312][3],error: couldn't allocate output register for constraint '{cx}' at line 5116026
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[313].length,4
+r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[313][0],do_prlimit
 r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[313][1],
 r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[313][2],
 r-unified-9ac-source-context-20261006/outcomes.tsv,0,json,small_rows[313][3],
@@ -9162,20 +9183,3 @@ r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_ro
 r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[693][1],0
 r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[693][2],native_kfunc_permission
 r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[693][3],verifier
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[693][4],calling kernel function unshare_fd is not allowed
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694].length,5
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][0],unshare_sighand
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][1],0
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][2],native_kfunc_permission
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][3],verifier
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[694][4],calling kernel function kmem_cache_alloc_noprof is not allowed
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695].length,5
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][0],unwind_deferred_task_exit
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][1],0
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][2],scalar_dereference
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][3],verifier
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[695][4],R8 invalid mem access 'scalar'
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696].length,5
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][0],up_read
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][1],0
-r-unified-9ac-source-context-20261006/provider-hint-verdicts.tsv,0,json,small_rows[696][2],typed_container_offset

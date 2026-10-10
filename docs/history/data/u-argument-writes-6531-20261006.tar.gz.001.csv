@@ -4186,6 +4186,7 @@ u-argument-writes-6531-20261006/runtime-test.log,57,observation,text,ERROR: test
 u-argument-writes-6531-20261006/runtime-test.log,72,observation,text,"subprocess.CalledProcessError: Command '['opt', '-load-pass-plugin=/workspaces/repository/.build/i-indirect/route_native_abi.so', '-passes=ebpfos-route-native-abi', '-disable-output', '/tmp/r-unified-majmc7_b/source.bc']' returned non-zero exit status 1."
 u-argument-writes-6531-20261006/runtime-test.log,72,field,load-pass-plugin,"/workspaces/repository/.build/i-indirect/route_native_abi.so',"
 u-argument-writes-6531-20261006/runtime-test.log,72,field,passes,"ebpfos-route-native-abi',"
+u-argument-writes-6531-20261006/runtime-test.log,75,observation,text,Ran 9 tests in 1929.544s
 u-argument-writes-6531-20261006/runtime-test.log,77,observation,text,"FAILED (errors=4, skipped=2)"
 u-argument-writes-6531-20261006/runtime-test.log,77,field,errors,"4,"
 u-argument-writes-6531-20261006/runtime-test.log,77,field,skipped,2)
@@ -9958,4 +9959,3 @@ u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1181].symbo
 u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1181].status,mutable_pointer_needs_effect
 u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1182].symbol,do_emergency_remount
 u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1182].status,mutable_pointer_needs_effect
-u-argument-writes-6531-20261006/native-authority.tsv,0,json,outcomes[1183].symbol,do_flush_tlb_all
