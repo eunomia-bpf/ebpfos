@@ -24,6 +24,8 @@ The [bindings and joins review](history/2026-10-10-lessons-bindings-and-joins-fo
 
 ## Compilation and lifting
 
+- [An unused pointer still imposed a stock global prototype check](lessons/unused-pointer-prototype-checks.md) — Proved unobserved pointer inputs became zero scalar words while source linking types and argument-producing effects remained intact.
+- [A register-only opcode did not describe its exception handler's storage effects](lessons/safe-msr-callback-effects.md) — Actual safe MSR recovery metadata narrowed source-storage effects while unchecked logging handlers stayed visible.
 - [ELF section names were used as relocation identities](lessons/elf-section-name-versus-index.md) — Preserve actual indexed targets when section names repeat.
 - [An encoded Linux error was classified as an unknown pointer](lessons/error-pointer-sentinel-versus-live-object.md) — Encoded Linux errors require preserved value semantics without live-object authority.
 - [A scalar select cannot become a branch without preserving poison semantics](lessons/scalar-select-branch-poison.md) — Freezing the selector avoids introducing immediate undefined behavior when integer choices become branches.

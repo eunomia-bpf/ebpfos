@@ -1,0 +1,27 @@
+# An unused pointer still imposed a stock global prototype check
+
+A function can ignore a pointer completely while its independently checked BTF prototype still asks the stock verifier to determine the pointee's size. Empty tracepoint bodies therefore failed for unknown reference types even though no source operation needed an address or capability. Restricting unused-argument lowering to wide prototypes left this smaller-arity case uncovered.
+
+## What happened
+
+On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) applied the existing unused-pointer zero-word ABI at every arity and retained BTF type tags in the logical signature. Baselines for `__probestub_percpu_free_percpu` and `__probestub_percpu_alloc_percpu` rejected `UNKNOWN` reference size; an initial tagged candidate still rejected. Final focused bodies independently admitted with 9/33 processed instructions. [Analysis and CSV](../../experiments/v-verifier/UNUSED-PROTOTYPES-20261010.md) retain those attempts in `results/v-unused-prototype-20261010.tar.gz`. The generic control matched 4,096 separate native/eBPF KVM pairs across six words and 512 returns; its three globals admitted with 40 processed instructions. LLVM was 18.1.3, BPF used stock image #108, and native booted the separate canonical image. Six positive/seven negative host shapes, declarations, changed bodies, annotations, native preservation and repeat runs passed. WK's 108 reference-size failures are a screening cluster, not 108 predicted gains; full-image credit remained pending.
+
+## Root cause
+
+Global argument validation sees the physical prototype before the body's absence of pointer uses can discharge its reference-size requirement. The previous arity condition and tag filter retained that unnecessary pointer interface. The [C++ pass and controls](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) distinguish unobserved inputs from observed pointers and retain the logical linking contract; this is not CPU-instance resolution or a general scalar-to-pointer conversion.
+
+## Options and trade-offs
+
+Keeping the pointer interface preserves its spelling and retains the measured rejection. Inlining can avoid a global boundary but enlarges callers and couples their proof work. Passing scalar zero for a proved unobserved value needs use/effect analysis and logical/physical ABI separation, avoids transporting address authority, and leaves argument-producing calls and their ordering intact. Deleting those producers would change Linux effects even when their results are ignored. Observed tagged pointers, unknown annotations, declarations with incompatible contracts and escaped callables remain excluded. The KVM control's producer/consumer state also matches the explicit order in all 4,096 pairs. Calls, code size and runtime speed need separate measurement. This generic lowering fits [Design P2/P3/P4/P6](../design.md) without changing stock checks or kernel source.
+
+## Decision and rule location
+
+[The tagged-pointer idiom](../idioms/tagged-pointers.md) and [C++ argument pass](../../tools/componentizer/idioms/address_value_arguments.h) own the unobserved-input proof and retained source signature. Logical BTF types/tags still govern linking; a zero physical word grants no pointer permission. WK owns full-image admission accounting.
+
+## Notice it early
+
+Compare source uses, physical global BTF and the exact failing argument, including prototypes below five arguments. Keep effectful input producers, tagged and observed negatives, changed-body rechecks and incompatible logical linking controls. Check extracted names before using numeric IDs from another prepared module; that separate selection error produced no valid load evidence.
+
+## Related lessons
+
+[BPF call ABI](bpf-call-abi.md), [annotation operands](llvm-debug-annotation-operand-shape.md), [prepared-module IDs](px2-prepared-inventory.md), [logical versus physical results](physical-void-result-btf.md), [unused native metadata](unused-native-extern-metadata.md).
