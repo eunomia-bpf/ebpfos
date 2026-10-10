@@ -1,0 +1,267 @@
+member,line_in_preview,record,key,value
+v-integer-results-20261010/buffer-control/bpf-kvm.log,11,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=18
+v-integer-results-20261010/buffer-control/bpf-kvm.log,11,field,btf,13
+v-integer-results-20261010/buffer-control/bpf-kvm.log,11,field,functions,2
+v-integer-results-20261010/buffer-control/bpf-kvm.log,11,field,globals,2
+v-integer-results-20261010/buffer-control/bpf-kvm.log,11,field,instructions,18
+v-integer-results-20261010/buffer-control/commands.json,0,json,.length,8
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].label,native-source
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv.length,8
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[0],clang-18
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[1],-O2
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[2],-g
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[3],-emit-llvm
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[4],-c
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[5],/workspaces/repository/.build/v-integer-results-20261010/buffer-control.c
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[6],-o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/native.bc
+v-integer-results-20261010/buffer-control/commands.json,0,json,[0].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].label,bpf-source
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv.length,10
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[0],clang-18
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[1],-target
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[2],bpf
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[3],-O2
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[4],-g
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[5],-emit-llvm
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[6],-c
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-integer-results-20261010/buffer-control.c
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[8],-o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].argv[9],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/bpf.bc
+v-integer-results-20261010/buffer-control/commands.json,0,json,[1].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].label,bpf-export-linkage
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv.length,8
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[0],opt-18
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-integer-results-20261010/frozen/subprograms.so
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/bpf.bc
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[6],-o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/fixed.bc
+v-integer-results-20261010/buffer-control/commands.json,0,json,[2].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].label,bpf-object
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv.length,7
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[0],llc-18
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[3],-filetype=obj
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/fixed.bc
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[5],-o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/program.o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[3].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].label,native-runner
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv.length,8
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[0],clang-18
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[1],-O2
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[2],-static
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/native.bc
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[6],-o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/native
+v-integer-results-20261010/buffer-control/commands.json,0,json,[4].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].label,bpf-runner
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv.length,14
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[0],clang-18
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[1],-O2
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[2],-static
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[4],-I
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[6],-I
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[9],-lelf
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[10],-lz
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[11],-lzstd
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[12],-o
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/bpf
+v-integer-results-20261010/buffer-control/commands.json,0,json,[5].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].label,native-kvm
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv.length,16
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[1],-enable-kvm
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[2],-cpu
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[3],host
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[4],-smp
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[5],4
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[6],-m
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[7],1024
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[8],-kernel
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[10],-initrd
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/native-initramfs.gz
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[12],-append
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[14],-nographic
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].argv[15],-no-reboot
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[6].stopped_after_marker,true
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].label,bpf-kvm
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv.length,16
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[1],-enable-kvm
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[2],-cpu
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[3],host
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[4],-smp
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[5],4
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[6],-m
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[7],1024
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[8],-kernel
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[10],-initrd
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-integer-results-20261010/buffer-control/bpf-initramfs.gz
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[12],-append
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[14],-nographic
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].argv[15],-no-reboot
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].returncode,0
+v-integer-results-20261010/buffer-control/commands.json,0,json,[7].stopped_after_marker,true
+v-integer-results-20261010/buffer-control/comparison.json,0,json,entry,buffer_result
+v-integer-results-20261010/buffer-control/comparison.json,0,json,paired_cases,64
+v-integer-results-20261010/buffer-control/comparison.json,0,json,differences,0
+v-integer-results-20261010/buffer-control/comparison.json,0,json,writer_address_input_mask,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,scalar_input_limit,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,percpu_scalar_storage,false
+v-integer-results-20261010/buffer-control/comparison.json,0,json,observation_start,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,observation_selector,false
+v-integer-results-20261010/buffer-control/comparison.json,0,json,writer_view,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,pinned_guest_cpu,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,verifier_entry,__wk_btf_6275666665725f726573756c74
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results.length,64
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[0],0000000000000001
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[1],0000000000000002
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[2],0000000000000003
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[3],0000000000000004
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[4],0000000000000005
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[5],0000000000000006
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[6],0000000000000007
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[7],0000000000000008
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[8],0000000000000009
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[9],000000000000000a
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[10],000000000000000b
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[11],000000000000000c
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[12],000000000000000d
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[13],000000000000000e
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[14],000000000000000f
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[15],0000000000000010
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[16],0000000000000011
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[17],0000000000000012
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[18],0000000000000013
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[19],0000000000000014
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[20],0000000000000015
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[21],0000000000000016
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[22],0000000000000017
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[23],0000000000000018
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[24],0000000000000019
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[25],000000000000001a
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[26],000000000000001b
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[27],000000000000001c
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[28],000000000000001d
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[29],000000000000001e
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[30],000000000000001f
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[31],0000000000000020
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[32],0000000000000021
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[33],0000000000000022
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[34],0000000000000023
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[35],0000000000000024
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[36],0000000000000025
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[37],0000000000000026
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[38],0000000000000027
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[39],0000000000000028
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[40],0000000000000029
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[41],000000000000002a
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[42],000000000000002b
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[43],000000000000002c
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[44],000000000000002d
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[45],000000000000002e
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[46],000000000000002f
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[47],0000000000000030
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[48],0000000000000031
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[49],0000000000000032
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[50],0000000000000033
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[51],0000000000000034
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[52],0000000000000035
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[53],0000000000000036
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[54],0000000000000037
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[55],0000000000000038
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[56],0000000000000039
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[57],000000000000003a
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[58],000000000000003b
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[59],000000000000003c
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[60],000000000000003d
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[61],000000000000003e
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[62],000000000000003f
+v-integer-results-20261010/buffer-control/comparison.json,0,json,distinct_results[63],0000000000000040
+v-integer-results-20261010/buffer-control/comparison.json,0,json,first_argument_range.length,2
+v-integer-results-20261010/buffer-control/comparison.json,0,json,first_argument_range[0],1
+v-integer-results-20261010/buffer-control/comparison.json,0,json,first_argument_range[1],64
+v-integer-results-20261010/buffer-control/comparison.json,0,json,vcpus,4
+v-integer-results-20261010/buffer-control/comparison.json,0,json,input_seed_stride,1
+v-integer-results-20261010/buffer-control/comparison.json,0,json,native_source,/workspaces/repository/.build/v-integer-results-20261010/buffer-control.c
+v-integer-results-20261010/buffer-control/comparison.json,0,json,native_control_bitcode,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-integer-results-20261010/buffer-control/comparison.json,0,json,bpf_unit,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,bpf_control_bitcode,null
+v-integer-results-20261010/buffer-control/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-integer-results-20261010/buffer-control/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-integer-results-20261010/buffer-control/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-integer-results-20261010/buffer-control/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-integer-results-20261010/buffer-control/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-integer-results-20261010/buffer-control/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-integer-results-20261010/buffer-control/stock-verifier.log,115,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-integer-results-20261010:artifact-counts,0,json,regular_files,11
+v-integer-results-20261010:artifact-counts,0,json,member_bytes,29741
+v-integer-results-20261010:artifact-counts,0,json,extensions..log,9
+v-integer-results-20261010:artifact-counts,0,json,extensions..json,2
