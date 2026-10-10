@@ -911,6 +911,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [A hardlink saved file data but still added archive bytes](lessons/hardlink-payload-versus-archive-size.md) — Zero file payload still needs a newc header, pathname and padding; the reported zero-byte claim is corrected by source arithmetic.
 - [A passing end record can outlive missing case records](lessons/printk-buffer-drops-completed-cases.md) — The printk ring overwrote 64 completed case records before a valid archive exported the surviving tail.
 - [The Workspace image assumed its builder supplied an architecture](lessons/workspace-build-missing-target-architecture.md) — An amd64 default repaired absent-argument selection; the external builder invocation and startup outcome remain unreported.
 - [A clear-DF control triggered objtool's redundant-CLD diagnostic](lessons/objtool-redundant-cld-in-controls.md) — Separate assembly paths preserved both tested flag modes and cleared the build warning without changing the measured outcomes.
