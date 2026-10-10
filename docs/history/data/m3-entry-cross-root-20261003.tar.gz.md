@@ -1,5 +1,7 @@
 # m3-entry-cross-root-20261003.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/m3-entry-cross-root-20261003.tar.gz`. Run date 2026-10-03 (name); lane M3; stored allocation 39,706,624 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -50,7 +52,7 @@ Observed results (source statements, including failed attempts):
 - `m3-entry-cross-root-20261003/full/machine-table.tsv`: counts.call_kind.callbr=11
 - `m3-entry-cross-root-20261003/full/machine-table.tsv`: counts.call_kind.module=384
 
-The extract contains 129,905 observation/field/table rows from 64 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 30,994 observation/field/table rows from 64 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -69,4 +71,4 @@ Extraction limitations; raw is retained for further review:
 
 51 limitations in total; large-text/table limitations are recorded in the CSV. The displayed list is abbreviated.
 
-CSV extracts: [m3-entry-cross-root-20261003.tar.gz.001.csv](m3-entry-cross-root-20261003.tar.gz.001.csv), [m3-entry-cross-root-20261003.tar.gz.002.csv](m3-entry-cross-root-20261003.tar.gz.002.csv), [m3-entry-cross-root-20261003.tar.gz.003.csv](m3-entry-cross-root-20261003.tar.gz.003.csv), [m3-entry-cross-root-20261003.tar.gz.004.csv](m3-entry-cross-root-20261003.tar.gz.004.csv), [m3-entry-cross-root-20261003.tar.gz.005.csv](m3-entry-cross-root-20261003.tar.gz.005.csv), [m3-entry-cross-root-20261003.tar.gz.006.csv](m3-entry-cross-root-20261003.tar.gz.006.csv), [m3-entry-cross-root-20261003.tar.gz.007.csv](m3-entry-cross-root-20261003.tar.gz.007.csv), [m3-entry-cross-root-20261003.tar.gz.008.csv](m3-entry-cross-root-20261003.tar.gz.008.csv), [m3-entry-cross-root-20261003.tar.gz.009.csv](m3-entry-cross-root-20261003.tar.gz.009.csv), [m3-entry-cross-root-20261003.tar.gz.010.csv](m3-entry-cross-root-20261003.tar.gz.010.csv), [m3-entry-cross-root-20261003.tar.gz.011.csv](m3-entry-cross-root-20261003.tar.gz.011.csv), [m3-entry-cross-root-20261003.tar.gz.012.csv](m3-entry-cross-root-20261003.tar.gz.012.csv), [m3-entry-cross-root-20261003.tar.gz.013.csv](m3-entry-cross-root-20261003.tar.gz.013.csv), [m3-entry-cross-root-20261003.tar.gz.014.csv](m3-entry-cross-root-20261003.tar.gz.014.csv), [m3-entry-cross-root-20261003.tar.gz.015.csv](m3-entry-cross-root-20261003.tar.gz.015.csv).
+CSV extracts: [m3-entry-cross-root-20261003.tar.gz.key-001.csv](m3-entry-cross-root-20261003.tar.gz.key-001.csv), [m3-entry-cross-root-20261003.tar.gz.key-002.csv](m3-entry-cross-root-20261003.tar.gz.key-002.csv), [m3-entry-cross-root-20261003.tar.gz.key-003.csv](m3-entry-cross-root-20261003.tar.gz.key-003.csv), [m3-entry-cross-root-20261003.tar.gz.key-004.csv](m3-entry-cross-root-20261003.tar.gz.key-004.csv).
