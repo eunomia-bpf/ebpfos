@@ -272,7 +272,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Re-entering a loop could reload a value the source captured once](lessons/checkpoint-scalar-snapshots.md) — Mutable pre-loop loads and calls needed retained scalar snapshots.
 - [Rebuilding PHIs invalidated the compiler’s saved use list](lessons/llvm-rewrite-erased-saved-users.md) — Destructive PHI repair needed to follow live-user replacement; copied instruction pointers did not survive erasure.
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
-- [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — August reference-release caps and later I/O caps bounded compiler work while skipping source completion; faithful continuation remains required.
+- [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — August nested pointer/retry caps and later I/O caps bounded chosen work without establishing source completion; faithful continuation remains required.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
 - [Excluding every parameter lost an inlined callee's enclosing-object view](lessons/inlined-parameter-source-views.md) — An inlined callee parameter is a local source view only with its actual scope evidence.
 - [Recursive native types were imported before their nodes were complete](lessons/recursive-debug-graph-construction.md) — Empty record merging and callback cycles lost distinct native graphs.
