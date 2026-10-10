@@ -6,6 +6,8 @@ Lowering a machine read to LLVM memory operations must carry real source alignme
 
 On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) records an eight-byte GS source read lowered with alignment one and split into byte loads. Using the source object’s alignment restored the full-width access. The [preparer](../../tests/typed-kernel-memory/prepare.cpp) combines symbol alignment with the constant offset. Final BPF and JIT exports are in `results/u-typed-memory-20261010.tar.gz`; [the report](../../tests/typed-kernel-memory/README.md) distinguishes load-only per-CPU observations from the 64 executed device-pointer cases.
 
+The same compiler fact appeared on 2026-09-18: [473f12ef](https://github.com/eunomia-bpf/ebpfos/commit/473f12ef) compared an i64 access with alignment one (22 BPF instructions) against alignment eight (one). [a59d3700](https://github.com/eunomia-bpf/ebpfos/commit/a59d3700) records wide memory primitives reducing memset from 101 to 37, memcpy from 90 to 57 and memmove from 89 to 56 instructions. These are emitted-code observations from the old route, not a Linux throughput measurement or proof of dynamic extents. Retaining genuine alignment can improve emission; inventing alignment remains unsound.
+
 ## Root cause
 
 The diagnostic discarded a source alignment fact while materializing the helper-selected address. The backend therefore lacked the fact needed for its full-width access.

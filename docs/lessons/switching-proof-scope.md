@@ -6,6 +6,10 @@ A bounded event model or symbolic lemma check can reveal protocol defects, but c
 
 The 2026-10-07 [M2 closure history](../history/m2-closure-measurement-rounds.md) records an event diagnostic with 1,061 states/3,050 transitions and a conditional preservation argument with Z3 5.1.0: sixteen UNSAT queries and ten SAT missing-premise controls. Raw `results/m2-switching-preservation-20261007.tar.gz`; complete subsystem/KVM switches stayed zero. [Current switching obligations](../idioms/component-switching.md) freezes the expanded model until core admission and lists missing compiled runtime, weak-memory and liveness premises.
 
+The 2026-08-20 [cold-restore model result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-cold-restore-formal-result.md) checked two writes, one call and three epochs (2,796 distinct states), explicitly excluding fairness, cryptographic correspondence, C refinement and crash durability. The 08-21 [private-conversion model](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-private-conversion-model-result.md) checked 119,716 states and 24 premise-removal mutants but likewise established no real adapter or KVM execution. These are useful bounded counterexample searches, not proofs of compiled Linux replacement.
+
+The 2026-08-21 [hot-publication result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-hot-publication-result.md) additionally distinguishes syscall completion from no-pause service: both clean runs had drained=0 and roughly 0.814–0.832-second gate closures. Its 227,232-state model and successful harness workers do not exercise nonzero in-flight draining or prove latency bounds. The printed mixed_roles=0 was a verdict summary, not an independent epoch-tagged call trace. Raw `results/split-hot-publish-final-20260821a/`.
+
 ## Root cause
 
 Inference: a mathematically useful result could be promoted beyond its stated premises, especially when no complete source closure supplied the modeled actions.
