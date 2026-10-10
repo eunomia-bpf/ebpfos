@@ -10,6 +10,8 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 The [fault and control review](history/2026-10-10-lessons-fault-and-control-followup.md) extends the source review through `cd117a69`: immutable scalar fields, loop controls, native cleanup state and fault/reporting boundaries, with its adjacent CSV and retained compressed checks.
 
+The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup.md) extends the source review through `3c5d7dbb`: scoped compilation, fault effects, counter relations, callback lifetimes and cache/report recovery, with its adjacent CSV and retained compressed checks.
+
 ## Compilation and lifting
 
 - [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Adding executable glue after the compiler’s source analysis means the admitted image contains code whose pointers and imports were not analyzed with the rest of the source.
