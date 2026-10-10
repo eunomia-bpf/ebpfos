@@ -40,6 +40,15 @@ isolated timing or containing WK credit.
 
 The diagnostic offers a seed stride. [AGENTS.md](../../AGENTS.md) owns honest bounded evidence and [design P4](../design.md) owns differential comparisons.
 
+The 2026-10-10 [single-word control](../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md)
+varies both 64 bit positions and 64 initialized taint words, with 4,096
+matching guest pairs and both results. Unlike the pruned-return comparison's
+defined-shift domain, this restriction omits defined neighboring-word accesses
+of the original memory BTQ. The independently admitted candidate is withdrawn,
+not validated by its diverse restricted sample. The [address-span lesson](bit-index-address-versus-base-operand.md)
+owns that counterexample; coverage counts must name which defined source
+behaviors the caller excluded as well as which values it exercised.
+
 ## Notice it early
 
 Report per-axis values, table rows and observed branch outputs alongside count. Include at least one nontrivial result and retain the exact sampled corpus.

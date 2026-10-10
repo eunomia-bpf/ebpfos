@@ -71,12 +71,27 @@ no compiled performance or concurrency result.
 
 Preserving the full indexed span adds address/range and exception analysis to the C++ lifter; using the named base-word extent is cheaper but cannot authorize these neighboring accesses. That effort belongs to [Design P2/P3/P4](../design.md), without weakening stock checks. The separate [serial transport lesson](interleaved-serial-records.md) retains the recovered archive insertion; transport repair is not an instruction-semantic fix.
 
+The 2026-10-10 [scalar-global diagnostic](https://github.com/eunomia-bpf/ebpfos/commit/efdf9b9fffd2f070ce8d2a22a958e207bc07dc03)
+initializes cloned mutable integer state identically in both callers, preserving
+the exact empty memory-clobber barrier. Its [source comparison](../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md)
+has 3,528 zero and 568 one results, all agreeing with the independent bit
+formula. This costs driver work and exercises varied state, but the 0–63 mask
+still excludes the neighboring-word counterexample. Extending a scalar object
+to a one-cell array to gain admission is therefore withheld; formula agreement
+inside the restricted domain cannot justify the changed address outside it.
+
 ## Decision and rule location
 
 [Design P4, Verification and field write authority](../design.md) own faithful
 address selection and bounds/authority at that address. This lesson records a
 native boundary control and adds no kernel extension, verifier rule, runtime
 admission check or product implementation.
+
+The retained [C++ scalar driver](../../tools/componentizer/whole_kernel/scalar_test_driver.cpp)
+owns diagnostic state initialization and [its host controls](../../tools/componentizer/whole_kernel/test_scalar_result_driver.py)
+refuse unknown globals, duplicate assignments and invalid request indices.
+Those checks protect the stated comparison input, not unrestricted source
+memory semantics; the withdrawn index change has no product rule location.
 
 ## Notice it early
 
