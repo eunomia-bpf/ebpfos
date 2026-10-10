@@ -66,3 +66,29 @@ retains the final-joins diagnostic and the separate passing 32-case matrix.
 [Sleeping unregister](px1-notifier-sleeping-unregister.md),
 [helper-name collision](fixture-helper-collided-with-linux-entry.md),
 [flush return versus completion](flush-return-versus-work-completion.md).
+
+## A persistent private observation event
+
+The later [sleeping pipe ring-resize prototype](../../experiments/proto/sleeping-pipe-ring-resize/analysis.md)
+exposed the same consumption mistake without a second timeout. Its first
+guest, `results/px1-sleeping-pipe-ring-resize-20261010a/`, failed the final
+`one-native-write` check and exited 1. `JOIN` successfully consumed a private
+`complete()` token, then `completion_done()` described that empty token
+count as unfinished work. The failure console gives the aggregate client
+check, not individual snapshots; this cause is source-derived. The displayed
+client errno 16 was left over from the expected pipe-shrink `EBUSY`.
+
+This fixture intends a permanent worker-finished notification, including
+repeated observations after an early growth-path wait. Both terminal private
+notification sites were changed to `complete_all()`, followed by an actual
+`kthread_stop_put` join before initializing the next case. This intentionally
+changes the private observer protocol; it does not change native pipe
+synchronization. `completion_done` does not count remaining waiters; the
+real pipe wait queue is observed separately. The corrected second guest
+passes all 48 cases. Original module/client sources, both consoles and the
+failure/notice/case data are retained in the adjacent 56-record CSV.
+
+Remembering a consumed success remains appropriate for a counted protocol,
+as in the notifier experiment above. A persistent completion is appropriate
+for this explicitly permanent private event. Neither repair authorizes
+substituting persistent completion for a counted event in compiled Linux.
