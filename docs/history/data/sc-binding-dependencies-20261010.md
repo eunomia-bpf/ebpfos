@@ -6,6 +6,6 @@ The [host control snapshot](sc-binding-dependencies-20261010.host-controls.csv) 
 
 Current assessment: the preparation snapshot is superseded by the linked completed host archive, with its initial host selection failure preserved separately. Selected dependencies are not stock load verdicts, executed targets, runtime publication or full discovery. There is no KVM differential, whole-image run, closure-admission increase, BusyBox boot or WK gain in this retained snapshot.
 
-Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+Storage, date and raw status are in the [index](INDEX.md). The producer archived this preparation directory outside DA; its current availability is recorded in the index. The completed archive remains protected while younger than a day. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
