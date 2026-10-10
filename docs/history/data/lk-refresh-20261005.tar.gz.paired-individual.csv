@@ -1,0 +1,15 @@
+symbol,admitted,console,verification_us
+__accumulate_pelt_segments,True,/workspaces/repository/results/lk-refresh-20261005/baseline/__accumulate_pelt_segments/kvm/console.log,20115
+bprm_stack_limits,True,/workspaces/repository/results/lk-refresh-20261005/baseline/bprm_stack_limits/kvm/console.log,1532
+can_vma_merge_left,True,/workspaces/repository/results/lk-refresh-20261005/baseline/can_vma_merge_left/kvm/console.log,1393
+can_vma_merge_right,True,/workspaces/repository/results/lk-refresh-20261005/baseline/can_vma_merge_right/kvm/console.log,73705
+copy_from_kernel_nofault_allowed,True,/workspaces/repository/results/lk-refresh-20261005/baseline/copy_from_kernel_nofault_allowed/kvm/console.log,2115
+fault_in_kernel_space,True,/workspaces/repository/results/lk-refresh-20261005/baseline/fault_in_kernel_space/kvm/console.log,695
+inode_just_drop,True,/workspaces/repository/results/lk-refresh-20261005/baseline/inode_just_drop/kvm/console.log,1650
+is_mergeable_anon_vma,True,/workspaces/repository/results/lk-refresh-20261005/baseline/is_mergeable_anon_vma/kvm/console.log,5182
+mm_free_global_asid,True,/workspaces/repository/results/lk-refresh-20261005/baseline/mm_free_global_asid/kvm/console.log,324
+set_normalized_timespec64,True,/workspaces/repository/results/lk-refresh-20261005/baseline/set_normalized_timespec64/kvm/console.log,8661
+shmem_file_open,True,/workspaces/repository/results/lk-refresh-20261005/baseline/shmem_file_open/kvm/console.log,21862
+special_mapping_close,True,/workspaces/repository/results/lk-refresh-20261005/baseline/special_mapping_close/kvm/console.log,107605
+tracefs_d_revalidate,True,/workspaces/repository/results/lk-refresh-20261005/baseline/tracefs_d_revalidate/kvm/console.log,468
+vruntime_eligible,True,/workspaces/repository/results/lk-refresh-20261005/baseline/vruntime_eligible/kvm/console.log,16197

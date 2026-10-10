@@ -1,0 +1,13 @@
+symbol,policy,loaded_copies
+bprm_stack_limits,static,1
+can_vma_merge_left,static,1
+can_vma_merge_right,static,1
+is_mergeable_anon_vma,static,2
+inode_just_drop,global,1
+tracefs_d_revalidate,static,1
+vruntime_eligible,static,1
+__accumulate_pelt_segments,global,1
+fault_in_kernel_space,global,1
+copy_from_kernel_nofault_allowed,static,1
+shmem_file_open,static,1
+set_normalized_timespec64,static,1

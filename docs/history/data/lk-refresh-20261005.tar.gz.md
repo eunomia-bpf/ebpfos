@@ -1,57 +1,19 @@
-# lk-refresh-20261005.tar.gz
+# Refreshed native-route collection: scoped composition and missing BTF
 
-Recorded 2026-10-10 from `results/lk-refresh-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 30,908,416 bytes.
+Raw: `results/lk-refresh-20261005.tar.gz`.
 
-The existing committed analysis describes the experiment and its inputs:
+The [historical LK status](../toolchain-before-end-state/lk-native-routes/STATUS.md) records annotated callback input and refreshed native addresses/KOperation IDs for selected provider packages. LLVM 18.1.3 compiles them; the composed four-vCPU, 3 GiB KVM guest runs Linux 7.1.8 #15 on image `edca11712467dd8e910454b6f3c04a1e45f0b6ab7e0435c9821d39cb45aa8194`. This is the historical generated native-route/component image, not today's end-state stock admission or fully compiled kernel.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+The native-address extracts ([lk-refresh-20261005.tar.gz.native-addresses-1.csv](lk-refresh-20261005.tar.gz.native-addresses-1.csv), [lk-refresh-20261005.tar.gz.native-addresses-2.csv](lk-refresh-20261005.tar.gz.native-addresses-2.csv), [lk-refresh-20261005.tar.gz.native-addresses-3.csv](lk-refresh-20261005.tar.gz.native-addresses-3.csv), [lk-refresh-20261005.tar.gz.native-addresses-4.csv](lk-refresh-20261005.tar.gz.native-addresses-4.csv), [lk-refresh-20261005.tar.gz.native-addresses-5.csv](lk-refresh-20261005.tar.gz.native-addresses-5.csv), [lk-refresh-20261005.tar.gz.native-addresses-6.csv](lk-refresh-20261005.tar.gz.native-addresses-6.csv), [lk-refresh-20261005.tar.gz.native-addresses-7.csv](lk-refresh-20261005.tar.gz.native-addresses-7.csv), [lk-refresh-20261005.tar.gz.native-addresses-8.csv](lk-refresh-20261005.tar.gz.native-addresses-8.csv), [lk-refresh-20261005.tar.gz.native-addresses-9.csv](lk-refresh-20261005.tar.gz.native-addresses-9.csv), [lk-refresh-20261005.tar.gz.native-addresses-10.csv](lk-refresh-20261005.tar.gz.native-addresses-10.csv), [lk-refresh-20261005.tar.gz.native-addresses-11.csv](lk-refresh-20261005.tar.gz.native-addresses-11.csv), [lk-refresh-20261005.tar.gz.native-addresses-12.csv](lk-refresh-20261005.tar.gz.native-addresses-12.csv)) resolve the sole remaining schema hold. Columns are source symbol and hexadecimal native address. The [historical C++ reader](https://github.com/eunomia-bpf/ebpfos/blob/072b381e/tools/componentizer/indirect/native_identity.cpp) parses base 16; order and repeated names are preserved without inferring unique source identity or executing these addresses. The [existing table-schema lesson](../../lessons/headerless-result-tables.md) records this recurrence. The retained CPU-feature vector names an earlier image hash than the composed guest; its comment does not prove identical-image input. The [image-drift lesson](../../lessons/measurement-identity-drift.md) explains why measured load image and cached inputs remain distinct.
 
-> Thirty-provider refresh (2026-10-05): STATUS.md, raw
-> `results/lk-refresh-20261005/composed/`. R image #15 `edca1171…`, four-vCPU KVM:
-> **29 active / 32 cumulative component programs**, 16 observers, **30 admitted
-> functions**, **12 linked (3 global / 9 static)**, duplication **13/12 = 1.083**.
-> **28 confirmed initially**; phases **28/28/27/29**, all twelve linked members
-> every phase, entry calls 802/891/888/890. Output equal; zero fallbacks/import
-> calls; stateless epoch replacement/stale refusal/rollback pass, zero importer
-> reloads. Initial linked verification 54.064 ms, one noisy observation.
+The [paired individual loads](lk-refresh-20261005.tar.gz.paired-individual.csv) and [new linked failures](lk-refresh-20261005.tar.gz.new-linked-failures.csv) keep different admissions separate. Annotated input repairs the unsupported indirect-register-call code generation for `special_mapping_close`; both new linked candidates then lose optional BTF because their fault-result parameter is unnamed. Ordinary BPF loading succeeds after libbpf drops BTF, but the component loader refuses the missing member descriptions. Guest failure remains explicit, and the original individual providers remain in the collection. The [existing parameter-name lesson](../../lessons/unnamed-btf-function-parameters.md) records these actual `Invalid arg#2` refusals.
 
-Recorded command/input/tool observations:
+The [phase table](lk-refresh-20261005.tar.gz.phases.csv), checked against [guest observations](lk-refresh-20261005.tar.gz.guest-observations.csv), shows initial, replacement, stale refusal and rollback on the historical native-route substrate. Selected linked members execute in every phase, output matches the native control and recorded fallbacks/native imports are zero. The internal VMA helper is observed without double-counting its entry. Observer programs remain separate from component totals; [source copies](lk-refresh-20261005.tar.gz.source-copies.csv) and [source JIT records](lk-refresh-20261005.tar.gz.source-jit.csv) preserve internal duplication. Stateless replacement and unchanged importer routes do not establish live-state retirement, arbitrary continuation safety or closure-complete compilation.
 
-- `lk-refresh-20261005/initial/new-special_mapping_close/sections.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/.build/r-f696-route/section-entry/sections.so -passes=u-section-conventions,verify /workspaces/repository/.build/lk-component-linker/route/source.bc -o /workspaces/repository/.build/lk-component-linker/route/sections.bc
-- `lk-refresh-20261005/initial/new-special-with-features/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-refresh-20261005/new-special_mapping_close/component.o
-- `lk-refresh-20261005/initial/new-mm_free_global_asid/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/lk-component-linker/route/component.bc -o /workspaces/repository/results/lk-refresh-20261005/new-mm_free_global_asid/component.o
+The [summary](lk-refresh-20261005.tar.gz.summary.csv) and [bundle loads](lk-refresh-20261005.tar.gz.bundle-loads.csv) retain planning scope, program/function counters and verification times. The full pinned cohort is a partial plan, not an executed linked-admission census. Verification observations use different object groupings and entry layouts and include noise; no speedup or fresh call-cost comparison follows. The composed console contains ACPI initialization errors and later clocksource instability, retains successful guest completion, and ends with host QEMU termination after the experiment. Neither host termination nor success markers erase those diagnostics.
 
-Observed results (source statements, including failed attempts):
+The recorded bounded composition remains a historical fact. Its native/eBPF coexistence and generated route mechanism are retired by the [current design](../../design.md); none of its admissions count toward current end-state compilation or an eBPF kernel boot. The original full observation extracts remain linked by the index alongside the named data above.
 
-- `lk-refresh-20261005/composed/console.log`: LK_COMPOSED phase=stale-rejected symbol=bprm_stack_limits calls=4 fallbacks=0 epoch=2 provider=73
-- `lk-refresh-20261005/composed/console.log`: LK_SUBPROGRAM phase=stale-rejected entry=lk_bprm_stack_limits_entry member=bprm_stack_limits calls=4
-- `lk-refresh-20261005/composed/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `lk-refresh-20261005/composed/console.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `lk-refresh-20261005/composed/console.log`: stack depth 0+0+0+0+0
-- `lk-refresh-20261005.tar.gz:artifact-counts`: regular_files=467
-- `lk-refresh-20261005.tar.gz:artifact-counts`: member_bytes=79833402
-- `lk-refresh-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=11
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 467 regular files and read 419 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-refresh-20261005/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-refresh-20261005.tar.gz.001.csv](lk-refresh-20261005.tar.gz.001.csv), [lk-refresh-20261005.tar.gz.002.csv](lk-refresh-20261005.tar.gz.002.csv), [lk-refresh-20261005.tar.gz.003.csv](lk-refresh-20261005.tar.gz.003.csv), [lk-refresh-20261005.tar.gz.004.csv](lk-refresh-20261005.tar.gz.004.csv), [lk-refresh-20261005.tar.gz.005.csv](lk-refresh-20261005.tar.gz.005.csv), [lk-refresh-20261005.tar.gz.006.csv](lk-refresh-20261005.tar.gz.006.csv), [lk-refresh-20261005.tar.gz.007.csv](lk-refresh-20261005.tar.gz.007.csv), [lk-refresh-20261005.tar.gz.008.csv](lk-refresh-20261005.tar.gz.008.csv), [lk-refresh-20261005.tar.gz.009.csv](lk-refresh-20261005.tar.gz.009.csv), [lk-refresh-20261005.tar.gz.010.csv](lk-refresh-20261005.tar.gz.010.csv), [lk-refresh-20261005.tar.gz.011.csv](lk-refresh-20261005.tar.gz.011.csv), [lk-refresh-20261005.tar.gz.012.csv](lk-refresh-20261005.tar.gz.012.csv), [lk-refresh-20261005.tar.gz.013.csv](lk-refresh-20261005.tar.gz.013.csv), [lk-refresh-20261005.tar.gz.014.csv](lk-refresh-20261005.tar.gz.014.csv), [lk-refresh-20261005.tar.gz.015.csv](lk-refresh-20261005.tar.gz.015.csv), [lk-refresh-20261005.tar.gz.016.csv](lk-refresh-20261005.tar.gz.016.csv), [lk-refresh-20261005.tar.gz.017.csv](lk-refresh-20261005.tar.gz.017.csv), [lk-refresh-20261005.tar.gz.018.csv](lk-refresh-20261005.tar.gz.018.csv), [lk-refresh-20261005.tar.gz.019.csv](lk-refresh-20261005.tar.gz.019.csv), [lk-refresh-20261005.tar.gz.020.csv](lk-refresh-20261005.tar.gz.020.csv), [lk-refresh-20261005.tar.gz.021.csv](lk-refresh-20261005.tar.gz.021.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

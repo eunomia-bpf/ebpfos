@@ -1,0 +1,3 @@
+symbol,admitted,console,failure
+mm_free_global_asid,False,/workspaces/repository/results/lk-refresh-20261005/initial/new-mm_free_global_asid/guest-0/console.log,kernel BTF Invalid arg#2; component loader refused missing BTF
+special_mapping_close,False,/workspaces/repository/results/lk-refresh-20261005/new-special_mapping_close/guest-0/console.log,kernel BTF Invalid arg#2; component loader refused missing BTF

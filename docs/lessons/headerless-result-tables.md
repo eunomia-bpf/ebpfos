@@ -202,3 +202,5 @@ The [preemption-binding archive](../history/data/lk-preempt-binding-20261005.tar
 
 
 The [provider-availability archive](../history/data/lk-provider-availability-20261005.tar.gz.md) resolves its remaining addresses.tsv hold through the historical test writer and C++ reader. The writer emits symbol then address token; readNativeAddresses parses the token with radix 16, so `1000`/`2000` are hexadecimal fixture tokens, not decimal addresses or execution measurements. [Named cells and writer/consumer coordinates](../history/data/lk-provider-availability-20261005.tar.gz.native-addresses.csv) preserve that distinction. No source field authority or guest address validity is inferred.
+
+The [thirty-provider refresh archive](../history/data/lk-refresh-20261005.tar.gz.md) contains the same headerless symbol/address format. Its named extracts preserve hexadecimal spelling, source line order and repeated symbol names rather than treating a repeated name as a unique identity. The historical native-identity reader uses `std::stoull(hex, nullptr, 16)`; these are image-specific compiler inputs, not workload outputs or current pointer permissions.

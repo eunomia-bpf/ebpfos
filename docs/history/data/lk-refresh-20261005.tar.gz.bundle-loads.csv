@@ -1,0 +1,13 @@
+component,programs,rc,wall_ns,verification_us
+5497561778014408526,1,0,77706979,"{""lk_bprm_stack_limits_entry"": 4453}"
+5497561778014408527,2,0,12601105,"{""lk_can_vma_merge_left_entry"": 3764, ""lk_can_vma_merge_right_entry"": 3370}"
+5497561778014408528,2,0,14944497,"{""lk_inode_just_drop_entry"": 1055, ""lk_tracefs_d_revalidate_entry"": 1092}"
+5497561778014408529,1,0,5392618,"{""lk_vruntime_eligible_entry"": 3162}"
+5497561778014408530,1,0,37728515,"{""lk___accumulate_pelt_segments_entry"": 32639}"
+5497561778014408531,1,0,3927530,"{""lk_fault_in_kernel_space_entry"": 397}"
+5497561778014408532,1,0,3399620,"{""lk_copy_from_kernel_nofault_allowed_entry"": 853}"
+5497561778014408533,1,0,3638470,"{""lk_shmem_file_open_entry"": 937}"
+5497561778014408534,1,0,5966390,"{""lk_set_normalized_timespec64_entry"": 2342}"
+5497561778014408526,1,0,4789700,"{""lk_bprm_stack_limits_entry"": 1652}"
+5497561778014408526,1,0,12080170,"{""lk_bprm_stack_limits_entry"": 2080}"
+5497561778014408526,1,0,6199070,"{""lk_bprm_stack_limits_entry"": 2603}"
