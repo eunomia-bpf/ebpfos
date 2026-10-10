@@ -1,0 +1,206 @@
+scope,metric,value
+WK 073245/vt_do_kdgkbmode,id,17990
+WK 073245/vt_do_kdgkbmode,function,vt_do_kdgkbmode
+WK 073245/vt_do_kdgkbmode,compiled,True
+WK 073245/vt_do_kdgkbmode,admitted,False
+WK 073245/vt_do_kdgkbmode,own_body_verdict,rejected
+WK 073245/vt_do_kdgkbmode,verifier_class,offset_bounds
+WK 073245/vt_do_kdgkbmode,verifier_message,"R2 unbounded memory access, make sure to bounds check any such access"
+WK 073245/vt_do_kdgkbmeta,id,17991
+WK 073245/vt_do_kdgkbmeta,function,vt_do_kdgkbmeta
+WK 073245/vt_do_kdgkbmeta,compiled,True
+WK 073245/vt_do_kdgkbmeta,admitted,False
+WK 073245/vt_do_kdgkbmeta,own_body_verdict,rejected
+WK 073245/vt_do_kdgkbmeta,verifier_class,offset_bounds
+WK 073245/vt_do_kdgkbmeta,verifier_message,"R2 unbounded memory access, make sure to bounds check any such access"
+WK 073245/vt_get_kbd_mode_bit,id,17995
+WK 073245/vt_get_kbd_mode_bit,function,vt_get_kbd_mode_bit
+WK 073245/vt_get_kbd_mode_bit,compiled,True
+WK 073245/vt_get_kbd_mode_bit,admitted,False
+WK 073245/vt_get_kbd_mode_bit,own_body_verdict,rejected
+WK 073245/vt_get_kbd_mode_bit,verifier_class,offset_bounds
+WK 073245/vt_get_kbd_mode_bit,verifier_message,"R3 unbounded memory access, make sure to bounds check any such access"
+WK 110731/vt_do_kdgkbmode,prepared id,17979
+stock/vt_do_kdgkbmode/before,rc,-13
+stock/vt_do_kdgkbmode/before,errno,13
+stock/vt_do_kdgkbmode/before,stage,load
+stock/vt_do_kdgkbmode/before,load_instructions,29
+stock/vt_do_kdgkbmode/before,global_functions,0
+stock/vt_do_kdgkbmode/before,independent named success,False
+stock/vt_do_kdgkbmode/before,processed instructions,9
+stock/vt_do_kdgkbmode/before,diagnostic entry executed,False
+stock/vt_do_kdgkbmode/before,failure,"R2 unbounded memory access, make sure to bounds check any such access"
+stock/vt_do_kdgkbmode/current,rc,0
+stock/vt_do_kdgkbmode/current,errno,22
+stock/vt_do_kdgkbmode/current,stage,load
+stock/vt_do_kdgkbmode/current,load_instructions,29
+stock/vt_do_kdgkbmode/current,global_functions,2
+stock/vt_do_kdgkbmode/current,independent named success,True
+stock/vt_do_kdgkbmode/current,processed instructions,34
+stock/vt_do_kdgkbmode/current,diagnostic entry executed,False
+stock/vt_do_kdgkbmode/current,failure,
+WK 110731/vt_do_kdgkbmeta,prepared id,17980
+stock/vt_do_kdgkbmeta/before,rc,-13
+stock/vt_do_kdgkbmeta/before,errno,13
+stock/vt_do_kdgkbmeta/before,stage,load
+stock/vt_do_kdgkbmeta/before,load_instructions,16
+stock/vt_do_kdgkbmeta/before,global_functions,0
+stock/vt_do_kdgkbmeta/before,independent named success,False
+stock/vt_do_kdgkbmeta/before,processed instructions,9
+stock/vt_do_kdgkbmeta/before,diagnostic entry executed,False
+stock/vt_do_kdgkbmeta/before,failure,"R2 unbounded memory access, make sure to bounds check any such access"
+stock/vt_do_kdgkbmeta/current,rc,0
+stock/vt_do_kdgkbmeta/current,errno,22
+stock/vt_do_kdgkbmeta/current,stage,load
+stock/vt_do_kdgkbmeta/current,load_instructions,16
+stock/vt_do_kdgkbmeta/current,global_functions,2
+stock/vt_do_kdgkbmeta/current,independent named success,True
+stock/vt_do_kdgkbmeta/current,processed instructions,15
+stock/vt_do_kdgkbmeta/current,diagnostic entry executed,False
+stock/vt_do_kdgkbmeta/current,failure,
+WK 110731/vt_get_kbd_mode_bit,prepared id,17984
+stock/vt_get_kbd_mode_bit/before,rc,-13
+stock/vt_get_kbd_mode_bit/before,errno,13
+stock/vt_get_kbd_mode_bit/before,stage,load
+stock/vt_get_kbd_mode_bit/before,load_instructions,18
+stock/vt_get_kbd_mode_bit/before,global_functions,0
+stock/vt_get_kbd_mode_bit/before,independent named success,False
+stock/vt_get_kbd_mode_bit/before,processed instructions,11
+stock/vt_get_kbd_mode_bit/before,diagnostic entry executed,False
+stock/vt_get_kbd_mode_bit/before,failure,"R3 unbounded memory access, make sure to bounds check any such access"
+stock/vt_get_kbd_mode_bit/current,rc,0
+stock/vt_get_kbd_mode_bit/current,errno,22
+stock/vt_get_kbd_mode_bit/current,stage,load
+stock/vt_get_kbd_mode_bit/current,load_instructions,18
+stock/vt_get_kbd_mode_bit/current,global_functions,2
+stock/vt_get_kbd_mode_bit/current,independent named success,True
+stock/vt_get_kbd_mode_bit/current,processed instructions,15
+stock/vt_get_kbd_mode_bit/current,diagnostic entry executed,False
+stock/vt_get_kbd_mode_bit/current,failure,
+WK next containing run,admission delta,pending
+scope,compiler rule,existing record-array rule 2601114b9; current plugin includes loop rule 75a6a58fd
+scope,own full batch launched,False
+scope,pointer/write/per-CPU contracts changed,False
+published WK early checkpoint/CPUID,record,root
+published WK early checkpoint/CPUID,function,init_scattered_cpuid_features
+published WK early checkpoint/CPUID,id,1473
+published WK early checkpoint/CPUID,value,admitted
+published WK early checkpoint/CPUID,previous,not_admitted
+published WK early checkpoint/CPUID,detail,"{""closure_complete"": true, ""compiled"": true, ""load_rc"": 0, ""load_verifier_message"": """", ""missing_dependencies"": 0, ""normalized_cause"": null, ""object_sha256"": ""9eaafb6c09783cc1d5720f3ecbbaf8ca0ccf37791636070c641cc9781d549362"", ""verdict_cache_key"": ""f310da685115250033ac1b78ee12ba2f771dfac5ea35dc0dffcaf38f60edf768""}"
+published WK early checkpoint/CPUID,whole-image delta,False
+host,positive_functions,16
+host,bounded_geps,18
+host,bounded_loop_counts,6
+host,implicit_and_early_exit_counts_unchanged,True
+host,excluded_functions,23
+host,idempotent,True
+host,native_no_change,True
+host,wrapping_pointer_identity_controls,2
+host,host_pairs,441
+host,host_differences,0
+KVM/generic,paired_cases,4096
+KVM/generic,differences,0
+KVM/generic,vcpus,4
+KVM/generic,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+KVM/generic,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+KVM/generic,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+KVM/generic,verifier_entry,__wk_btf_7265636f72645f6d6f6465
+KVM/generic,distinct search results,18
+KVM/generic,processed instructions,634
+KVM/generic,independently safe exports,6
+KVM/generic,btf id,13
+KVM/generic,functions,7
+KVM/generic,globals,7
+KVM/generic,translated instructions,139
+KVM/generic coverage,mode=0;meta_bit=0,274
+KVM/generic coverage,mode=0;meta_bit=1,212
+KVM/generic coverage,mode=1;meta_bit=0,264
+KVM/generic coverage,mode=1;meta_bit=1,305
+KVM/generic coverage,mode=2;meta_bit=0,258
+KVM/generic coverage,mode=2;meta_bit=1,254
+KVM/generic coverage,mode=3;meta_bit=0,266
+KVM/generic coverage,mode=3;meta_bit=1,302
+KVM/generic coverage,mode=4;meta_bit=0,256
+KVM/generic coverage,mode=4;meta_bit=1,223
+KVM/generic coverage,mode=5;meta_bit=0,260
+KVM/generic coverage,mode=5;meta_bit=1,255
+KVM/generic coverage,mode=6;meta_bit=0,249
+KVM/generic coverage,mode=6;meta_bit=1,196
+KVM/generic coverage,mode=7;meta_bit=0,238
+KVM/generic coverage,mode=7;meta_bit=1,284
+KVM/native,kernel identity,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+KVM/native,complete case count,4096
+KVM/bpf,kernel identity,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+KVM/bpf,complete case count,4096
+canonical reference,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+canonical reference,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+canonical reference,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+compiler identity,.build/v-nested-array-20261010/offsets-current.so,89da520a622b52f4aa3faa41de012641abc1def7c5214fc884165932215adf9f
+compiler identity,.build/v-nested-array-20261010/frozen/offsets.so,25dc0aa3a9e49bc4780dbc963242f234a7490b5dba39425c0c95e5df82e8b50c
+compiler identity,.build/v-nested-array-20261010/frozen/loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+compiler identity,.build/v-nested-array-20261010/frozen/driver,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f
+compiler identity,.build/v-nested-array-20261010/frozen/subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+compiler identity,.build/v-nested-array-20261010/frozen/abi.so,841e6554b9da7785eb6d6c680fd06cbb672d6b0662c6c4dcc3ab9701595135d9
+compiler identity,.build/v-nested-array-20261010/frozen/types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+source identity,tools/componentizer/idioms/constant_pointer_offsets.cpp,585bd13f795084d16919b532dc450b1629322d96de577c9dda474c298f089d58
+source identity,tools/componentizer/idioms/fixed_global_array_indices.h,3b3bde78b3285e1bfb50eb476f0cc49bab14bc410f4d0603d3c0e3fd9d950c69
+source identity,tools/componentizer/idioms/test_fixed_global_array_indices.py,2830cbfd0277dfef5c3da009881d817e6a53baecf345d9e3914520cd216d8cce
+source identity,tools/componentizer/idioms/fixtures/record_array_reads.c,f389eb4197d2c761a7008b984a67b0ffe59fb61feda1dd0431e463ee9565ab58
+source identity,experiments/v-verifier/run-scalar-differential.py,c085086599d81ea97e401818e7eca7736db4e5bcbc4ac5e5b8e267f2bd7ab3b3
+source identity,experiments/v-verifier/scalar_differential_runner.c,b2b7f8f30c5bc7dc75e7bbff0e4ef45aa59d067e6ebbe7e5375bf5de5294cf7e
+source identity,tools/componentizer/whole_kernel/batch_load.cpp,e3496551c91bd7716f2d503e031fa4a8a9421028395558e5fdfa223dc8076b6b
+archive,path,results/v-bitfield-array-check-20261010.tar.gz
+archive,manifest entries,232
+archive,bytes,23514143
+archive,sha256,e9b2b988451db811000c1c1eb5f7d8420b99b108558a63f2f0e5ef188ce041e8
+archive,full member audit,passed

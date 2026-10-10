@@ -67,6 +67,16 @@ omissions remain in the cited archive rather than being counted as gains.
 
 The implementation lives in [fixed_global_array_indices.h](../../tools/componentizer/idioms/fixed_global_array_indices.h), invoked by the constant-pointer-offset pass. [Design Compilation and Verification](../design.md) owns faithful generic lowering; [implementation.md](../implementation.md) requires WK admission evidence before crediting progress. This scalar index rule does not resolve held pointer-provenance or write-authority contracts. [Published boundary](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
 
+The [bitfield check and CSV](../../experiments/v-verifier/BITFIELD-ARRAY-CHECK-20261010.md)
+confirm that the existing record rule also covers packed bitfield getters:
+their actual LLVM access is a complete byte load followed by masks or shifts.
+Three prepared Linux keyboard readers reproduce unbounded-offset failures
+with the frozen WK compiler and independently load with the current rule.
+No bitfield is repacked and no compiler rule was added in this check.
+The extended generic control matches 4,096 separate native/eBPF KVM pairs,
+covering every three-bit mode and both observed flag values. Those scoped
+admissions remain separate from WK's pending whole-image delta.
+
 ## Notice it early
 
 Check the actual initialized allocation, cell width, every pointer use and scaling overflow before inserting a bound. Retain wrapping, escaping, partial, atomic and per-CPU negatives alongside a non-power-of-two positive. Verify emitted IR after optimization and a repeated pass, then inspect the named stock rejection separately from fixture agreement. These checks caught real control and repeat-pass failures in the cited report; wider coverage remains proposed. [Controls and failures](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
