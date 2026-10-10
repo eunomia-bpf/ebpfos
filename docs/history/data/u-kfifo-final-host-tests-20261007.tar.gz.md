@@ -9,16 +9,17 @@ Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/hist
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+Retained-log reread recovers the unittest summary: 311 host tests in 44.558 seconds, ending in `OK`. Three bounded model summaries and the libbpf header warning are also extracted. These are host diagnostics; no KVM execution or stock admission is established.
 
 ## Observations
 
 | Raw member | Recorded field | Value |
 |---|---|---|
-| Selected raw text | Execution/admission result | Not established |
+| `m2-host-tests.log` | Host tests / seconds / summary | 311 / 44.558 / OK |
+| Same log | Bounded event / interleaving / reference states | 1,061 / 17 / 5,138 |
 
 
-[Key extract](u-kfifo-final-host-tests-20261007.tar.gz.key.csv): 2 rows, 232 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](u-kfifo-final-host-tests-20261007.tar.gz.key.csv): 8 rows, 1,228 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -26,5 +27,5 @@ Inspection streamed 1 regular members; 1 selected text observations. Images, IR/
 
 ## Retention
 
-Raw retained: 1 extraction limitations. No result observations recovered. Full limitation fields are in the CSV.
+Raw retained for the linked historical report. The previously unrecovered host summary is now extracted with original line numbers; it does not establish a guest result.
 
