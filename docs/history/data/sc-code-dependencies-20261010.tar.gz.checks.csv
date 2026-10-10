@@ -1,0 +1,2 @@
+source,roots,reference_recovered,direct_recovered,known_imports_by_symbol,added_code_edges,unique_added_functions,removed_edges,indirect_and_assembly_counts,product_inventory_matches_collector,differential_execution,wk_acceptance,worklist_repeat,indirect_mutable_callback,transitive_recovered
+sc-code-dependencies-20261010/checks.json,34,31,0,"{""acpi_fwnode_device_is_available"": 11, ""ftrace_stub"": 9, ""rcu_sr_normal_gp_cleanup_work"": 11}",222,24,0,unchanged,True,not run,pending,same canonical rows and inventory,still unresolved in existing extractor control,3

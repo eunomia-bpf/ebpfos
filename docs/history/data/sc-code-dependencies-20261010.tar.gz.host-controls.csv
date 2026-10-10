@@ -1,0 +1,32 @@
+source,observation,scope
+sc-code-dependencies-20261010/batch-build-complete-libs.log,"In file included from tools/componentizer/whole_kernel/batch_units.cpp:17:
+In file included from tools/componentizer/whole_kernel/../idioms/writable_source_record_arguments.h:3:
+In file included from tools/componentizer/whole_kernel/../idioms/writable_record_arguments.h:3:
+In file included from tools/componentizer/whole_kernel/../idioms/../btf_image_types.h:5:
+tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+    4 | #include <bpf/btf.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+",saved host diagnostic
+sc-code-dependencies-20261010/batch-build.log,"In file included from tools/componentizer/whole_kernel/batch_units.cpp:17:
+In file included from tools/componentizer/whole_kernel/../idioms/writable_source_record_arguments.h:3:
+In file included from tools/componentizer/whole_kernel/../idioms/writable_record_arguments.h:3:
+In file included from tools/componentizer/whole_kernel/../idioms/../btf_image_types.h:5:
+tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+    4 | #include <bpf/btf.h>
+      |          ^~~~~~~~~~~
+1 error generated.
+",saved host diagnostic
+sc-code-dependencies-20261010/controls.log,"initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass
+",saved host diagnostic
+sc-code-dependencies-20261010/lazy-units.log,"selected PASS
+shard PASS
+inventory PASS
+prepare PASS
+aliases PASS
+data aliases PASS
+text PASS
+prepared contracts PASS
+",saved host diagnostic
+sc-code-dependencies-20261010/unit-context.log,"PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF
+",saved host diagnostic

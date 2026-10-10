@@ -1,0 +1,4 @@
+source,function,path,old_reachable
+sc-code-dependencies-20261010/transitive-paths.json,acpi_fwnode_property_present,"[""acpi_fwnode_property_present"", ""acpi_node_prop_get"", ""acpi_fwnode_device_is_available""]",False
+sc-code-dependencies-20261010/transitive-paths.json,acpi_fwnode_property_read_int_array,"[""acpi_fwnode_property_read_int_array"", ""acpi_node_prop_read"", ""acpi_fwnode_device_is_available""]",False
+sc-code-dependencies-20261010/transitive-paths.json,acpi_fwnode_property_read_string_array,"[""acpi_fwnode_property_read_string_array"", ""acpi_node_prop_read"", ""acpi_fwnode_device_is_available""]",False

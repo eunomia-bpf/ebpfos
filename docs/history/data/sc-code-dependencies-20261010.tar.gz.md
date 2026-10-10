@@ -1,53 +1,15 @@
-# sc-code-dependencies-20261010.tar.gz
+# Used initializer function values enter the compiled dependency graph
 
-Recorded 2026-10-10 from `results/sc-code-dependencies-20261010.tar.gz`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/sc-code-dependencies-20261010.tar.gz`. The C++ collector and ordinary source splitter compare code references from instruction operands and used aggregate initializers against selected canonical `20261006-2d3e88d9f` roots, with Clang/LLVM 18.1.3 and source base `969557a6d`. Canonical IR remains in place. The [producer analysis](../../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md) records completed host query and controls, with no KVM run.
 
-The existing committed document records experiment context and inputs:
+The [selected roots](sc-code-dependencies-20261010.tar.gz.selected-roots.csv) resolve headerless `roots.tsv` as function and reported import, cross-checked against named final JSONL records. The [dependency changes](sc-code-dependencies-20261010.tar.gz.dependency-delta.csv) and [checks](sc-code-dependencies-20261010.tar.gz.checks.csv) show recovery of retained function values beyond direct calls, with unchanged indirect/assembly counts. Baseline/new/worklist inventories remain indexed. Cyclic initializer and alias walks cache only completed traversals; debug metadata and retention lists introduce no dependencies. Unresolved mutable callback targets stay unresolved.
 
-From [experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md](../../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md):
+The [transitive paths](sc-code-dependencies-20261010.tar.gz.transitive-paths.csv) distinguish firmware roots that reach the import through existing callees from direct root inventory recovery. The [saved target verdicts](sc-code-dependencies-20261010.tar.gz.saved-target-verdicts.csv) are observations copied from the earlier WK context, not fresh SC loads. RCU and ACPI dependencies still lack checked own-body success, so supplying a symbol does not establish closure admission. The [priority ranking](sc-code-dependencies-20261010.tar.gz.priority.csv) orders unresolved groups from completed WK `132432`; it is no execution frequency, cost estimate or new admission delta.
 
-> Current first priority: `clocksource.read` (**1,491 core / 14,389 image roots**).
-> APIC read is **1,485 / 14,368**; both remain open on source effects.
-> Full ranking; scoped key data.
-> Raw: `results/sc-code-dependencies-20261010.tar.gz` (paired inventories,
-> canonical query, controls, builds including failed include-path invocations,
-> frozen sources, `checks.json`, `priority.json`, and M2 ranking script).
-> No image compilation round, trampoline compilation or entry execution was run.
+The [host controls](sc-code-dependencies-20261010.tar.gz.host-controls.csv) retain missing libbpf include-path failures separately from completed graph/extractor/unit-context controls. Completed unit-context checks report stable unit bytes, changed used metadata retained and equal full IR/BPF ELF. Empty successful build/query logs alone do not supply KVM evidence.
 
-Recorded command/input/tool observations:
+Current assessment: this repairs dependency accounting while preserving source graphs; it supplies no current whole-image gain, dynamic dispatch or replacement equivalence. The [earlier preparation](sc-code-dependencies-20261010.md) is now linked to this completed archive. No image compilation round, trampoline compilation, entry execution or eBPF BusyBox boot is claimed.
 
-- `sc-code-dependencies-20261010/compiler-version.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-- `sc-code-dependencies-20261010/inventory-baseline-command.txt`: .build/sc-code-dependencies-20261010/batch-baseline
-- `sc-code-dependencies-20261010/inventory-baseline-command.txt`: --input
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `sc-code-dependencies-20261010/batch-build-complete-libs.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
-- `sc-code-dependencies-20261010/batch-build.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
-- `sc-code-dependencies-20261010/archive-files.json`: target-verdicts.json=649d007d4193169cdfa6ee1add9e4d2fd53688b28482b4ffcf072ac94001e9b1
-- `sc-code-dependencies-20261010/batch-build-complete-libs.log`: 1 error generated.
-- `sc-code-dependencies-20261010/target-verdicts.json`: [1].verdict_cache_origin.run=/workspaces/repository/results/wk-20261010T073245Z
-- `sc-code-dependencies-20261010/target-verdicts.json`: [1].verdict_cached=true
-- `sc-code-dependencies-20261010/unit-context.log`: PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 51 regular files and read 45 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- sc-code-dependencies-20261010/roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-CSV extracts: [sc-code-dependencies-20261010.tar.gz.001.csv](sc-code-dependencies-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
