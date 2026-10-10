@@ -1,5 +1,11 @@
 # A numeric descriptor can name a different object after syscall restart
 
+A runtime cannot pin a syscall's original object across a user signal handler and assume Linux would use it again. Automatic restart performs another descriptor lookup, so a handler's replacement can change selected data, EOF and wait queues.
+
+## What happened
+
+On 2026-10-10 [dfc905e2](https://github.com/eunomia-bpf/ebpfos/commit/dfc905e2) published this bounded native experiment. GCC/G++ 13.3.0 and QEMU 8.2.2 ran four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63. No compiled eBPF or stock admission was tested; this lesson reviews the published evidence.
+
 [This native KVM prototype](../../experiments/proto/pipe-restart-fd-rebind/README.md)
 held a read on an inherited ring or linear pipe-like object. The signal handler
 used `SA_RESTART` and either left its reader fd alone or replaced it with the
@@ -13,6 +19,10 @@ reader during separate 30 ms observations. Selected data and writer close
 returned matching bytes/EOF; every unselected payload remained intact for its
 later drain. Handler dup2 took 1.430–2.740 us. All 48 objects were freed with no
 wrong-layout accesses, and native module unload succeeded.
+
+All 48 matching transfers compare 1,536 bytes, including unselected payloads' later drains. All 24 old waits return internal ERESTARTSYS; unchanged controls reinstall an old-object waiter, replacements install a new-object waiter. The analysis retains 96 read entries, 24 interruptions, 72 successful reads and 48 writes. Module-wide `run_*` counters repeat across CSV rows and are not summed. Timing includes clock/syscall/handler work and scheduling; it establishes no switching latency.
+
+## Root cause
 
 Linux retries the syscall instruction for this signal action, and `ksys_read`
 looks up the numeric fd on each new entry. The handler changes the fd-table
@@ -29,4 +39,20 @@ extraction joins only their recorded fragments and preserves compressed raw.
 
 [Analysis, timing limitations and raw path](../../experiments/proto/pipe-restart-fd-rebind/analysis.md)
 and [24-row CSV](../../experiments/proto/pipe-restart-fd-rebind/measurements.csv)
-provide the evidence. Lane LS maintains the lesson index.
+provide the evidence, with raw `results/px1-pipe-restart-fd-rebind-20261010a/`. Original raw and outliers remain; split console rows are joined only from their recorded fragments.
+
+## Options and trade-offs
+
+Pinning the initial object across the signal handler simplifies runtime version ownership but changes the observed Linux lookup contract. Repeating the numeric lookup at the real restart boundary preserves it with ordinary source lookup/reference work. Redirecting an already-entered attempt would instead change its wait/lifetime semantics. Migrating layouts needs additional proof and runtime effort; this control retains both objects and measures no migration. The faithful boundary fits [Design P4/P5/P10](../design.md), while stock verification of the compiled runtime remains separate. No general performance benefit follows from bounded dup2 timings.
+
+## Decision and rule location
+
+[Design Safety and Per-process kernels](../design.md) own source-faithful restart and object binding. The prototype read method owns its ERESTARTSYS return and waiter cleanup; native Linux owns automatic retry and the fresh `ksys_read` lookup. [AGENTS.md](../../AGENTS.md) owns evidence scope. No product coexistence rule is added.
+
+## Notice it early
+
+Use different layouts and distinct queued bytes, inspect both wait queues, and replace the fd in a real user handler. Compare automatic restart with an entered operation that never exits. An unchanged numeric fd or later ioctl does not identify the earlier attempt's binding.
+
+## Related lessons
+
+[Interrupted pipe restart](px1-pipe-signal-restart.md), [in-flight descriptor replacement](px1-pipe-inflight-fd-rebind.md), [sleeping object views](px1-sleeping-pipe-views.md), [partial restart effects](px1-entry-restart-partial-effects.md).
