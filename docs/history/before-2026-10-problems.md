@@ -104,6 +104,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-02:** [Passing application tests left a container behind](../lessons/successful-tests-with-incomplete-cleanup.md) — Recorded container removed; upstream cleanup cause remains undiagnosed.
 - **07-10:** [Writing refinement silently narrowed the research goal](../lessons/silent-goal-narrowing.md) — Historical framing corrected; full compiler and runtime obligations remain open.
 - **07-10:** [Citations remained undefined without a bibliography command](../lessons/missing-bibliography-command.md) — Bibliography integration repaired; rendering remained separate from citation verification.
+- **07-10:** [Undefined design shorthand obscured the actual behavior](../lessons/undefined-design-shorthand-obscured-behavior.md) — Historical terminology corrected; clarity remains an ongoing documentation obligation.
+- **07-10:** [Run workflow displaced the implementation description](../lessons/implementation-description-replaced-by-run-workflow.md) — Historical descriptions repaired; compiled implementation completeness remains open.
+- **07-10:** [Bibliography metadata disagreed with the primary sources](../lessons/bibliography-metadata-versus-primary-source.md) — Historical active citations corrected; no new external verification claimed.
 - **07-12:** [The described action set exceeded the implemented ABI](../lessons/design-action-set-outran-implemented-abi.md) — Historical claims corrected; hook retired. Full source behavior remains open.
 - **07-13:** [A Make dry-run executed recursive recipes](../lessons/recursive-make-dry-run.md) — Dry-run execution behavior recorded; the diagnostic supplied no guest result.
 - **07-13:** [Selected children worked while their directory root failed](../lessons/selected-directory-final-operation-gap.md) — Final-directory operations repaired in the retired selection prototype.

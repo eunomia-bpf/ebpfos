@@ -762,6 +762,9 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Process
 
+- [Bibliography metadata disagreed with the primary sources](lessons/bibliography-metadata-versus-primary-source.md) — A reachable URL or a compiling citation does not establish correct authors, publication identity or support for the cited claim.
+- [Run workflow displaced the implementation description](lessons/implementation-description-replaced-by-run-workflow.md) — A description of builds, checks and result storage can occupy the space where a reader needs to understand the actual compiler or kernel mechanism.
+- [Undefined design shorthand obscured the actual behavior](lessons/undefined-design-shorthand-obscured-behavior.md) — Internal workload labels and compressed design terms can conceal which operation, object or correctness condition a statement means.
 - [A rewrite removed required semantic observations](lessons/rewrite-erased-semantic-obligations.md) — A clearer or shorter document can lose a required behavior or measurement while still retaining its research question and compiling successfully.
 - [A writing review lacked its starting baseline](lessons/missing-writing-entry-baseline.md) — A final review cannot reliably detect what a rewrite removed if it has no record of the text at entry.
 - [The described action set exceeded the implemented ABI](lessons/design-action-set-outran-implemented-abi.md) — A design can describe useful actions that the current program cannot express.
