@@ -1,46 +1,15 @@
-# v-singleword-bounds-20261010.tar.gz
+# Single-word candidate admits only after an unsound index restriction
 
-Recorded 2026-10-10 from `results/v-singleword-bounds-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-singleword-bounds-20261010.tar.gz`, completing the earlier directory snapshot. A withheld C++ LLVM 18.1.3 candidate treats an integer scalar global as a fixed array cell and refines its lifted word index to zero. Actual `test_taint` and canonical IR/BTF are read in place; frozen WK plugins are inputs, without reading active WK raw. BPF v3 compilation and libbpf load use unchanged stock limits. The [stock/preparation outcomes](v-singleword-bounds-20261010.tar.gz.stock-and-preparation.csv) retain baseline rejection and candidate admission independently from host build/assembly attempts. A successful load's residual errno is not a failure verdict.
 
-The existing committed document records experiment context and inputs:
+The [scope outcomes](v-singleword-bounds-20261010.tar.gz.scope-outcomes.csv) preserve original out-of-bounds map access and independently checked candidate-global admission. This is no shipped compiler repair: source memory BTQ can select neighboring words beyond the named eight-byte operand. The [existing address-span lesson](../../lessons/bit-index-address-versus-base-operand.md) and native neighboring-word/fault controls establish why scalar object size does not authorize replacing that index. The candidate was withdrawn; the producer reports zero WK credit and no whole-image run.
 
-From [experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md](../../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md):
+The [comparison domain](v-singleword-bounds-20261010.tar.gz.comparison-domain.csv) and [restricted pairs](v-singleword-bounds-20261010.tar.gz.restricted-pairs.csv) preserve separate native canonical Linux 7.1.8 #10 and eBPF test-run-enabled Linux 7.1.8-48cdc9785170 #108 KVM guests, each with four vCPUs. The diagnostic caller masks input bits to 0–63 and initializes cloned mutable scalar state. All returned words also agree with the independent integer formula inside that domain; the candidate's independently checked global prototype remains unrestricted. No out-of-domain execution occurred. Native instructions match the selected canonical body, which does not make the restricted caller a validation of wider memory effects.
 
-> Key data and archive audit,
-> all restricted paired cases.
-> Raw: `results/v-singleword-bounds-20261010/`, compressed as
-> `results/v-singleword-bounds-20261010.tar.gz`. It retains the initial premature
-> constant-fold assertion and the scoped assembly attempt missing the required
-> BTF environment. Final compiler stages, host checks and all three KVM guests
-> complete. Canonical IR/BTF/images are referenced in place.
+The [guest/failure observations](v-singleword-bounds-20261010.tar.gz.guest-and-failure-observations.csv) retain actual guest completion separately from an initial missing-BTF assembly abort. The [completed producer](../../../experiments/v-verifier/SINGLE-WORD-BOUNDS-CONTROL-20261010.md) also retains the premature constant-fold expectation and completed host retry. The reusable diagnostic state input and exact empty compiler barriers remain; host cases do not become Linux admission counts.
 
-Recorded command/input/tool observations:
+Current assessment: the restricted corpus is valid evidence for its stated inputs, and the rejected source-span argument still fails today. No unrestricted semantic equivalence, shipped admission rule, pointer/per-CPU authority, compiled boot or whole-kernel gain follows.
 
-- `v-singleword-bounds-20261010/source-assembly.log`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so -passes=ebpfos-koperation-bindings,p-x86-lower,verify /workspaces/repository/.build/v-singleword-bounds-20261010/source/2793.bc -o /workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `v-singleword-bounds-20261010/source-assembly.log`: LLVM ERROR: EBPFOS_TYPE_BTF required for KOperation bindings
-- `v-singleword-bounds-20261010/build-offsets.log`: tools/componentizer/idioms/fixed_global_array_indices.h:70:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
-- `v-singleword-bounds-20261010/build-offsets.log`: tools/componentizer/idioms/fixed_global_array_indices.h:74:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
-- `v-singleword-bounds-20261010/differential/bpf-kvm.log`: ADMITTED btf=13 functions=2 globals=2 instructions=19
-- `v-singleword-bounds-20261010/scope-types.log`: {"call_parameters":0,"container_relations":0,"field_accesses":0,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":0,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-singleword-bounds-20261010/source-assembly.log`: 0.	Program arguments: opt-18 -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so -load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so -passes=ebpfos-koperation-bindings,p-x86-lower,verify /workspaces/repository/.build/v-singleword-bounds-20261010/source/2793.bc -o /workspaces/repository/.build/v-singleword-bounds-20261010/assembly.bc
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 217 regular files and read 99 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-singleword-bounds-20261010.tar.gz.001.csv](v-singleword-bounds-20261010.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

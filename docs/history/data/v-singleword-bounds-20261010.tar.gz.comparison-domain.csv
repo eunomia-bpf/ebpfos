@@ -1,0 +1,2 @@
+entry,paired_cases,differences,scalar_argument_masks,scalar_global_words,first_argument_range,vcpus,distinct_results,native_source,native_image,image
+test_taint,4096,0,"[""0=63""]","[""tainted_mask=1""]","[0, 63]",4,"[""0000000000000000"", ""0000000000000001""]",/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage

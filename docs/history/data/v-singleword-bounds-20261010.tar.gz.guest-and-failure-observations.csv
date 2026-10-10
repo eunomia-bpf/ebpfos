@@ -1,0 +1,11 @@
+source,line,text
+differential/bpf-kvm.log,10,c[?7l[2JLinux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+differential/bpf-kvm.log,4132,V_SCALAR_RC=0
+differential/native-kvm.log,10,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+differential/native-kvm.log,4109,V_SCALAR_RC=0
+differential/stock-verifier.log,90,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+host/driver/unknown_global.log,1,invalid scalar global word: missing=1
+host/driver-final/unknown_global.log,1,invalid scalar global word: missing=1
+scope-types.log,4,SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=0
+source-assembly.log,12," #7 0x0000743072cef0c2 llvm::report_fatal_error(llvm::Twine const&, bool) (/usr/lib/llvm-18/bin/../lib/libLLVM.so.18.1+0xcfe0c2)"
+stock/serial.log,10,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
