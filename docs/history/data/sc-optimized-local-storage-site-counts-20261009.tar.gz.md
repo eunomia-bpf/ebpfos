@@ -16,4 +16,4 @@ This supersedes the numerical interpretation in the [original local-storage anal
 
 ## Retention
 
-Raw remains until this report and every CSV are pushed and actual file/member timestamps are older than a day. [INDEX](INDEX.md) records retirement; historical paths name the original evidence.
+Raw removed after this analysis and its CSV were pushed (commit `a5c9dd4e`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

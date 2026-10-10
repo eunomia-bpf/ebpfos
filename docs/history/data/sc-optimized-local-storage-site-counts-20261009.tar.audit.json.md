@@ -14,4 +14,4 @@ The correction separates existing write-site descriptions from resolved or new s
 
 ## Retention
 
-Raw remains until this report and its CSV are pushed and the actual timestamp is older than a day. [INDEX](INDEX.md) records retirement; historical raw paths identify the original evidence.
+Raw removed after this analysis and its CSV were pushed (commit `a5c9dd4e`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.

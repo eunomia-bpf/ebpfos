@@ -44,3 +44,5 @@ sc-optimized-local-storage-site-counts-20261009.commit.json,0,complete_saved_jso
 sc-optimized-local-storage-site-counts-20261009.commit.json,0,complete_saved_json,archive_sha256,"""02c54a699bf31fb3f84bd3c50970216b921b603a5d3bcb7c154ff0486f732bdd"""
 sc-optimized-local-storage-site-counts-20261009.commit.json,0,complete_saved_json,original_product_commit,"""4e3a2f29"""
 sc-optimized-local-storage-site-counts-20261009.commit.json,0,complete_saved_json,correction,"""Counts only; no compiler changes"""
+sc-optimized-local-storage-site-counts-20261009.commit.json,0,retention,freed_allocated_bytes,4096
+sc-optimized-local-storage-site-counts-20261009.commit.json,0,retention,deleted_after_pushed_commit,a5c9dd4e436b2e189a204c3c659278453636daf4
