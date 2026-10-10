@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Current-era review through source `aed5879e`: two further individual traps, seven current records completed, recurring ownership/phase/transport findings retained; current compiler/runtime work first; manual index edits preserve concurrent entries | [Ownership/reporting review and checks](history/2026-10-10-lessons-ownership-and-reporting-followup.md), [preceding review](history/2026-10-10-lessons-registration-and-storage-followup.md) and [October 6–10 problems](history/2026-10-06-to-now-problems.md); 830 history files, 30 idioms and 44 design revisions revisited; 309 reviewed records checked; later source findings remain for the next continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; twenty measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; twenty-one measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | Continuing full pre-October source reviews: extend existing lessons or add one per distinct problem, with trade-offs and evidence; preserve the grouped index by individual lines | [Chronological collection](history/before-2026-10-problems.md); open obligations and unresolved historical diagnoses marked; first pass contained 130 problems |
 | H2 | assistant (assistant model) | October 1–6 review continuing: 90 new lessons and 36 existing lessons extended with dated evidence, trade-offs and current rule locations; full era git log, archived toolchain/runtime and removal records, BusyBox unified rounds, planner archive and complete S/U era documents read | [160 dated problem entries, with open obligations marked](history/2026-10-01-to-06-problems.md); small explicit-path commits pushed; remaining planner/BusyBox experiment details and final problem-coverage audit remain in progress |
 | DA | assistant (assistant model) | Data records: every results/ run gets a committed analysis and a small CSV extract (AGENTS.md "Execution evidence"); index in docs/history/data/INDEX.md; raw deleted only after both are pushed | Index complete; freed space reported |
@@ -78,7 +78,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Twenty controls measured and published individually on 2026-10-10. Native code
+Twenty-one controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -106,12 +106,13 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Early BTF and call registration](../experiments/proto/bootstrap-btf-kfunc/README.md) | 28 boot admission observations: BTF parses before workqueues, but RCU calls reject until stock registration. The balanced four-instruction/37-byte component then executes; unowned unlock and unfinished scopes still reject. |
 | [Interrupt RCU pointers](../experiments/proto/interrupt-rcu-pointers/README.md) | 12,288 correct compiled calls under native task nesting 1/2/3 and hard-timer nesting 0/1/2. The raw entry adds one RCU level. Local unlock revokes a saved parent's qualifier for task storage; a fresh load admits, and a scalar read through the untrusted pointer also admits. |
 | [Untrusted BTF faults](../experiments/proto/untrusted-btf-faults/README.md) | 1,280 compiled calls at ten kernel addresses: typed reads return zero on unmapped and crossing loads; the helper also reports EFAULT, while native recovery retains its sentinel and fault flag. Scalar dereference and typed stores reject. Native NULL faults before exception lookup under SMAP. |
+| [Narrow signed faults](../experiments/proto/narrow-signed-faults/README.md) | Sixteen v3/v4 components admit; 6,656 reads include 2,432 actual faults returning zero. Mapped sign extension matches native. Signed v4 saves two instructions at 8/16/32 bits; its probe modes survive the public bytecode dump. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
 point; prerequisites for registering pointer-taking and sleepable calls earlier
 in bootstrap; actual
 task-register typing and user writes at syscall entry; parent replacement
-during protected reads, and narrow/signed faulting loads at page boundaries; actual NMI arrival
+during protected reads, and fault status controlling later stores; actual NMI arrival
 during a GS entry sequence; private-stack entry under NMI and nested subprogram
 calls; acquire/release controls on a weaker
 memory model. These are still open and should remain small controls, with the raw

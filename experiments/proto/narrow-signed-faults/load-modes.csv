@@ -1,0 +1,17 @@
+run,name,load_pc,object_opcode,exported_opcode,field_offset
+px3-narrow-signed-faults-20261010-01,u8-v3,16,0x71,0x71,18
+px3-narrow-signed-faults-20261010-01,u8-v4,16,0x71,0x71,18
+px3-narrow-signed-faults-20261010-01,s8-v3,16,0x71,0x71,18
+px3-narrow-signed-faults-20261010-01,s8-v4,16,0x91,0x51,18
+px3-narrow-signed-faults-20261010-01,u16-v3,16,0x69,0x69,16
+px3-narrow-signed-faults-20261010-01,u16-v4,16,0x69,0x69,16
+px3-narrow-signed-faults-20261010-01,s16-v3,16,0x69,0x69,16
+px3-narrow-signed-faults-20261010-01,s16-v4,16,0x89,0x49,16
+px3-narrow-signed-faults-20261010-01,u32-v3,16,0x61,0x61,1524
+px3-narrow-signed-faults-20261010-01,u32-v4,16,0x61,0x61,1524
+px3-narrow-signed-faults-20261010-01,s32-v3,16,0x61,0x61,1524
+px3-narrow-signed-faults-20261010-01,s32-v4,16,0x81,0x41,1524
+px3-narrow-signed-faults-20261010-01,u64-v3,16,0x79,0x79,0
+px3-narrow-signed-faults-20261010-01,u64-v4,16,0x79,0x79,0
+px3-narrow-signed-faults-20261010-01,s64-v3,16,0x79,0x79,0
+px3-narrow-signed-faults-20261010-01,s64-v4,16,0x79,0x79,0

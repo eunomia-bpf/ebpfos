@@ -51,6 +51,11 @@ read live mapped tasks and did not exercise a fault or count exception-table
 entries. Raw bytecode/JIT snapshots and verifier logs are compressed under
 `results/px3-interrupt-rcu-pointers-20261010-03/`.
 
+The later [signed-load control](signed-probe-dump-modes.md) limits this
+normalization observation: signed `BPF_PROBE_MEMSX` opcodes survived the
+public dump in the same image. Its real guard-page faults still returned
+zero. Do not extend the unsigned-mode conversion to every internal load mode.
+
 ## Related lessons
 
 [RCU pointer qualifiers](rcu-pointer-qualifier-after-unlock.md), [fault semantics](fault-semantics.md), [placed fault fixups](jit-fault-fixup-placement.md), [typed helper versus instruction emission](typed-helper-versus-instruction-emission.md).
