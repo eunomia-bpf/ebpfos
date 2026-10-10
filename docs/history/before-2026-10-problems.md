@@ -12,7 +12,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **06-13:** [A workspace bind mount concealed missing image inputs](../lessons/container-bind-mount-hidden-inputs.md) — Fixed in the recorded scope.
 - **06-13:** [Interrupted or interleaved serial output changed verdict accounting](../lessons/guest-output-attribution.md) — Fixed in the recorded scope.
 - **06-13:** [An interrupted incremental build left unusable kernel products](../lessons/interrupted-build-intermediates.md) — Fixed in the recorded scope.
-- **06-13:** [BTF generation crashed with the default debug format](../lessons/btf-generator-debug-format-crash.md) — DWARF4 retained BTF and repaired the historical build; exact generator diagnosis remains **open**.
+- **06-13:** [BTF generation crashed with the default debug format](../lessons/btf-generator-debug-format-crash.md) — Committed DWARF4/BTF fragment and reported build completion support the workaround; the exact pahole defect remains **historically open**, with no compiled-kernel admission credit.
 - **06-13:** [Repeated run-ID expansion could split host and guest outputs](../lessons/recursive-run-id-expansion.md) — Invocation-stable run ID repaired the reported output-path hazard.
 - **06-13:** [The generic cgroup runner treated policy PASS as denial](../lessons/cgroup-runner-return-contract.md) — Return convention handled explicitly in the retired action runner.
 - **06-13:** [Clang combined byte writes into a wider context store](../lessons/coalesced-context-stores.md) — Safe output widths repaired in the retired custom context ABI; stock target remains unchanged.

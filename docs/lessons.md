@@ -1237,7 +1237,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [The diagnostic used a register-state member absent from its kernel pin](lessons/pinned-verifier-register-offset-api.md) — Matching the internal offset API repaired host compilation while the proposed safety rule still needed independent controls.
 - [Kernel command-line text was counted as a panic](lessons/kernel-commandline-versus-failure-record.md) — Searching boot logs for a failure word can match configuration text rather than a failure event.
 - [Repeated run-ID expansion could split host and guest outputs](lessons/recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
-- [BTF generation crashed with the default debug format](lessons/btf-generator-debug-format-crash.md) — A kernel compiler build can reach BTF generation and crash in the debug-information tool.
+- [BTF generation crashed with the default debug format](lessons/btf-generator-debug-format-crash.md) — The early kernel build retained BTF through a DWARF4 workaround; finding pahole and requesting a config fragment did not establish completed type generation.
 - [Distilled module BTF had several matching base types](lessons/distilled-module-btf-ambiguity.md) — IRQ fixtures failed at module load before exercising their gate.
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
 - [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
