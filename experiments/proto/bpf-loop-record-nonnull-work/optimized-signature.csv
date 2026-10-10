@@ -1,0 +1,4 @@
+name,optimized_ir_arg_count,optimized_ir_definition,btf_arg_count,btf_arg0_kind,btf_arg0_tags
+inline_record,1,define dso_local i64 @inline_record(ptr noundef %0) local_unnamed_addr #0 !dbg !8 {,1,2,
+nonnull_record,1,define dso_local i64 @nonnull_record(ptr noundef %0) local_unnamed_addr #0 !dbg !8 {,1,2,arg:nonnull
+static_record,1,define internal fastcc i64 @static_record(ptr noundef %0) unnamed_addr #1 !dbg !169 {,1,2,

@@ -1,0 +1,22 @@
+entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,record_dispatch,arg_nonnull,record_argument,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+s40_guard_inline,s40,40,64,4,last,static-noinline,0,const volatile Input pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,889951,1000000,60,42774,1741,0
+o40_guard_inline,o40,40,64,4,last,global-noinline,0,const volatile Input pointer,pointer,,,-fno-strict-overflow,guard,inline,-7,7,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+114: (b4) w4 = 1                      ; R4=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:30
+115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar(id=100447) R7=scalar(id=100449) R8=map_value(ks=4,vs=6424,imm=6180) R9=767 R10=fp0 fp-16=1 fp-24=scalar(id=100445) fp-32=scalar(id=100448) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=100445) R10=fp0 fp-24=scalar(id=100445)
+26: (0f) r6 += r1                     ; R1=scalar(id=100445) R6=scalar()
+27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=100448) R10=fp0 fp-32=scalar(id=100448)
+28: (0f) r6 += r1
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 27 total_states 38628 peak_states 215 mark_read 0",,,,1000001,1000000,27,38628,215,0
+n40_guard_inline,n40,40,64,4,last,global-noinline,1,const volatile Input pointer,pointer,,,-fno-strict-overflow,guard,inline,-7,7,"113: (54) w1 &= 1                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+114: (b4) w4 = 1                      ; R4=1
+; if (reverse) return (index - 1) & (INPUTS - 1); @ entries.c:30
+115: (16) if w1 == 0x0 goto pc-91 25: R0=scalar() R4=1 R6=scalar(id=100447) R7=scalar(id=100449) R8=map_value(ks=4,vs=6424,imm=6180) R9=767 R10=fp0 fp-16=1 fp-24=scalar(id=100445) fp-32=scalar(id=100448) fp-40=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=100445) R10=fp0 fp-24=scalar(id=100445)
+26: (0f) r6 += r1                     ; R1=scalar(id=100445) R6=scalar()
+27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=100448) R10=fp0 fp-32=scalar(id=100448)
+28: (0f) r6 += r1
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 27 total_states 38628 peak_states 215 mark_read 0",,,,1000001,1000000,27,38628,215,0

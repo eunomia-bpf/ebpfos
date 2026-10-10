@@ -1,0 +1,3 @@
+entry,global_symbol,log_bytes,caller_global_assumption_messages,independent_dispatch_validation_messages,invalid_memory_messages,work_limit_messages
+o40_guard_inline,inline_record,72676,40,0,,1
+n40_guard_inline,nonnull_record,72716,40,0,,1

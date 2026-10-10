@@ -1,0 +1,5 @@
+left,right,left_bytes,right_bytes,equal_instruction_bytes,equal_relocations,equal_relocations_after_record_symbol_normalization,differing_byte_offsets
+n40_guard_inline-entry-disassembly,o40_guard_inline-entry-disassembly,1200,1200,1,0,1,
+s40_guard_inline-entry-disassembly,o40_guard_inline-entry-disassembly,1200,1200,1,0,1,
+nonnull-dispatch-disassembly,dispatch-disassembly,224,224,1,1,1,
+static-dispatch-disassembly,dispatch-disassembly,224,224,1,1,1,

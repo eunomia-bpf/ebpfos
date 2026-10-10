@@ -1,0 +1,3 @@
+entry,prior_raw,current_admitted,prior_admitted,equal_entry_text,equal_entry_relocations,equal_statistics
+o40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,0,0,1,1,1
+s40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,1,1,1,1,1
