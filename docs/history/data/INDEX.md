@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T10:50:37.518745+00:00. 2786 entries.
+Inventory updated 2026-10-10T10:50:40.785900+00:00. 2786 entries.
 
 Recorded retained storage: 30,601,224,192 allocated bytes (28.500 GiB). Raw storage freed and recorded in this inventory: 52,533,059,584 allocated bytes (48.925 GiB).
 
@@ -2582,7 +2582,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px3-inherited-irq-rcu-20261010-01 | 36,864 | 2026-10-10 | PX3: px3-inherited-irq-rcu-20261010-01 | [px3-inherited-irq-rcu-20261010-01.md](../../../docs/history/data/px3-inherited-irq-rcu-20261010-01.md) | [px3-inherited-irq-rcu-20261010-01.001.csv](../../../docs/history/data/px3-inherited-irq-rcu-20261010-01.001.csv) | retained directory |
 | px3-interrupt-20261010-01.tar.gz | 4,096 | 2026-10-10 | PX3: px3-interrupt-20261010-01 | [px3-interrupt-20261010-01.tar.gz.md](../../../docs/history/data/px3-interrupt-20261010-01.tar.gz.md) | [px3-interrupt-20261010-01.tar.gz.001.csv](../../../docs/history/data/px3-interrupt-20261010-01.tar.gz.001.csv) | retained archive |
 | px3-interrupt-20261010-02.tar.gz | 8,192 | 2026-10-10 | PX3: px3-interrupt-20261010-02 | [px3-interrupt-20261010-02.tar.gz.md](../../../docs/history/data/px3-interrupt-20261010-02.tar.gz.md) | [px3-interrupt-20261010-02.tar.gz.001.csv](../../../docs/history/data/px3-interrupt-20261010-02.tar.gz.001.csv) | retained archive |
-| px3-interrupt-fpu-ownership-20261010-01 | 15,314,944 | 2026-10-10 | PX3: px3-interrupt-fpu-ownership-20261010-01 |  |  | retained directory |
+| px3-interrupt-fpu-ownership-20261010-01 | 15,314,944 | 2026-10-10 | PX3: px3-interrupt-fpu-ownership-20261010-01 | [px3-interrupt-fpu-ownership-20261010-01.md](../../../docs/history/data/px3-interrupt-fpu-ownership-20261010-01.md) | [px3-interrupt-fpu-ownership-20261010-01.001.csv](../../../docs/history/data/px3-interrupt-fpu-ownership-20261010-01.001.csv) | retained directory |
 | px3-interrupt-rcu-pointers-20261010-01 | 98,304 | 2026-10-10 | PX3: px3-interrupt-rcu-pointers-20261010-01 | [px3-interrupt-rcu-pointers-20261010-01.md](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-01.md) | [px3-interrupt-rcu-pointers-20261010-01.001.csv](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-01.001.csv) | retained directory |
 | px3-interrupt-rcu-pointers-20261010-02 | 172,032 | 2026-10-10 | PX3: px3-interrupt-rcu-pointers-20261010-02 | [px3-interrupt-rcu-pointers-20261010-02.md](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-02.md) | [px3-interrupt-rcu-pointers-20261010-02.001.csv](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-02.001.csv) | retained directory |
 | px3-interrupt-rcu-pointers-20261010-03 | 225,280 | 2026-10-10 | PX3: px3-interrupt-rcu-pointers-20261010-03 | [px3-interrupt-rcu-pointers-20261010-03.md](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-03.md) | [px3-interrupt-rcu-pointers-20261010-03.001.csv](../../../docs/history/data/px3-interrupt-rcu-pointers-20261010-03.001.csv) | retained directory |
