@@ -29,20 +29,28 @@ Observed results (source statements, including failed attempts):
 - `q-feature-effect-canonical-20261004/feature-only-coverage.tsv`: counts.first_failure.unresolved_external_btf=43
 - `q-feature-effect-canonical-20261004/feature-only-coverage.tsv`: counts.first_failure.unmapped_x86_operation=89
 - `q-feature-effect-canonical-20261004/feature-only-coverage.tsv`: rows=1031
-- `q-feature-effect-canonical-20261004/source-audit.tsv`: outcomes[145].status=source_body
-- `q-feature-effect-canonical-20261004/retry-two.log`: tlb_flush_mmu pass
-- `q-feature-effect-canonical-20261004/retry-two.log`: create_init_stack_vma pass
+- `q-feature-effect-canonical-20261004.tar.gz:artifact-counts`: member_bytes=264340471
+- `q-feature-effect-canonical-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=6
+- `q-feature-effect-canonical-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=20
 
-The extract contains 72,685 observation/field/table rows from 45 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 75,106 observation/field/table rows from 46 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 300 regular files and read 207 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 300 regular files and read 208 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - q-feature-effect-canonical-20261004/scope-repair-executable-comparison.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - q-feature-effect-canonical-20261004/run/whole-ready-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - q-feature-effect-canonical-20261004/tlb-debug-run/whole-ready-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [q-feature-effect-canonical-20261004.tar.gz.001.csv](q-feature-effect-canonical-20261004.tar.gz.001.csv), [q-feature-effect-canonical-20261004.tar.gz.002.csv](q-feature-effect-canonical-20261004.tar.gz.002.csv), [q-feature-effect-canonical-20261004.tar.gz.003.csv](q-feature-effect-canonical-20261004.tar.gz.003.csv), [q-feature-effect-canonical-20261004.tar.gz.004.csv](q-feature-effect-canonical-20261004.tar.gz.004.csv), [q-feature-effect-canonical-20261004.tar.gz.005.csv](q-feature-effect-canonical-20261004.tar.gz.005.csv), [q-feature-effect-canonical-20261004.tar.gz.006.csv](q-feature-effect-canonical-20261004.tar.gz.006.csv), [q-feature-effect-canonical-20261004.tar.gz.007.csv](q-feature-effect-canonical-20261004.tar.gz.007.csv), [q-feature-effect-canonical-20261004.tar.gz.008.csv](q-feature-effect-canonical-20261004.tar.gz.008.csv), [q-feature-effect-canonical-20261004.tar.gz.009.csv](q-feature-effect-canonical-20261004.tar.gz.009.csv).

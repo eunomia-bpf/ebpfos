@@ -144,7 +144,10 @@ q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,header_recognized,true
 q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,schema_known,true
 q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,schema_source,named header
 q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,counts.first_failure.codegen_failed,1
-q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,outcomes.length,0
+q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,outcomes.length,1
+q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,outcomes[0].id,2526
+q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,outcomes[0].function,flush_tlb_kernel_range
+q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,outcomes[0].first_failure,codegen_failed
 q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.count,1
 q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.min,2.0
 q-flush-kernel-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.max,2.0
@@ -9577,6 +9580,3 @@ q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][0]
 q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][1],asm
 q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][2],others
 q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][3],bW92ICQwLCVjcjM=
-q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][4],cix+e21lbW9yeX0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][5],dm9pZCAoaTY0KQ==
-q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][6],1

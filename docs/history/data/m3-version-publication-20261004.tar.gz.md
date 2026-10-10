@@ -41,18 +41,22 @@ Observed results (source statements, including failed attempts):
 - `m3-version-publication-20261004/kvm-call/qemu-exit-code.txt`: 3
 - `m3-version-publication-20261004/kvm-call/guest.log`: [    1.228373] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
 - `m3-version-publication-20261004/kvm-call/guest.log`: [    1.623765] x86/mm: Checked W+X mappings: passed, no W+X pages found.
-- `m3-version-publication-20261004/kvm-rollback/guest.log`: G_LIVE_ARENA_PASS native_retained=1
-- `m3-version-publication-20261004/kvm-rollback/guest.log`: [    2.153461] g-arena (92) used greatest stack depth: 13016 bytes left
 - `m3-version-publication-20261004/kvm-rollback/guest.log`: G_PIPE_VERSION_FAULT migrated=8 error=EINVAL
+- `m3-version-publication-20261004.tar.gz:artifact-counts`: regular_files=35
+- `m3-version-publication-20261004.tar.gz:artifact-counts`: member_bytes=3766877
 
-The extract contains 308 observation/field/table rows from 6 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 168,856 observation/field/table rows from 8 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 35 regular files and read 35 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 35 regular files and read 36 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-- m3-version-publication-20261004/manifest.json.gz: decompressed text exceeds 32000000 bytes bytes of text not read
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
-CSV extracts: [m3-version-publication-20261004.tar.gz.001.csv](m3-version-publication-20261004.tar.gz.001.csv).
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [m3-version-publication-20261004.tar.gz.001.csv](m3-version-publication-20261004.tar.gz.001.csv), [m3-version-publication-20261004.tar.gz.002.csv](m3-version-publication-20261004.tar.gz.002.csv), [m3-version-publication-20261004.tar.gz.003.csv](m3-version-publication-20261004.tar.gz.003.csv), [m3-version-publication-20261004.tar.gz.004.csv](m3-version-publication-20261004.tar.gz.004.csv), [m3-version-publication-20261004.tar.gz.005.csv](m3-version-publication-20261004.tar.gz.005.csv), [m3-version-publication-20261004.tar.gz.006.csv](m3-version-publication-20261004.tar.gz.006.csv), [m3-version-publication-20261004.tar.gz.007.csv](m3-version-publication-20261004.tar.gz.007.csv), [m3-version-publication-20261004.tar.gz.008.csv](m3-version-publication-20261004.tar.gz.008.csv), [m3-version-publication-20261004.tar.gz.009.csv](m3-version-publication-20261004.tar.gz.009.csv), [m3-version-publication-20261004.tar.gz.010.csv](m3-version-publication-20261004.tar.gz.010.csv), [m3-version-publication-20261004.tar.gz.011.csv](m3-version-publication-20261004.tar.gz.011.csv), [m3-version-publication-20261004.tar.gz.012.csv](m3-version-publication-20261004.tar.gz.012.csv), [m3-version-publication-20261004.tar.gz.013.csv](m3-version-publication-20261004.tar.gz.013.csv), [m3-version-publication-20261004.tar.gz.014.csv](m3-version-publication-20261004.tar.gz.014.csv), [m3-version-publication-20261004.tar.gz.015.csv](m3-version-publication-20261004.tar.gz.015.csv), [m3-version-publication-20261004.tar.gz.016.csv](m3-version-publication-20261004.tar.gz.016.csv), [m3-version-publication-20261004.tar.gz.017.csv](m3-version-publication-20261004.tar.gz.017.csv), [m3-version-publication-20261004.tar.gz.018.csv](m3-version-publication-20261004.tar.gz.018.csv), [m3-version-publication-20261004.tar.gz.019.csv](m3-version-publication-20261004.tar.gz.019.csv), [m3-version-publication-20261004.tar.gz.020.csv](m3-version-publication-20261004.tar.gz.020.csv), [m3-version-publication-20261004.tar.gz.021.csv](m3-version-publication-20261004.tar.gz.021.csv), [m3-version-publication-20261004.tar.gz.022.csv](m3-version-publication-20261004.tar.gz.022.csv), [m3-version-publication-20261004.tar.gz.023.csv](m3-version-publication-20261004.tar.gz.023.csv).

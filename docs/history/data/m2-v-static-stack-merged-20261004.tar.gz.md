@@ -21,15 +21,23 @@ Observed results (source statements, including failed attempts):
 - `m2-v-static-stack-merged-20261004/selection/coverage.tsv`: counts.first_failure.unmapped_x86_operation=92
 - `m2-v-static-stack-merged-20261004/route-eligibility/unsupported.tsv`: rows=1
 - `m2-v-static-stack-merged-20261004/route-eligibility/unsupported.tsv`: counts.reason.slab_alloc_node: expected one BTF FUNC, found 0=1
-- `m2-v-static-stack-merged-20261004/selection/coverage.tsv`: rows=1031
-- `m2-v-static-stack-merged-20261004/full-load/guest-2/guest.log`: infinite loop detected at insn 14
-- `m2-v-static-stack-merged-20261004/full-load/guest-2/guest.log`: processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+- `m2-v-static-stack-merged-20261004/route-eligibility/unsupported.tsv`: outcomes[0].reason=slab_alloc_node: expected one BTF FUNC, found 0
 - `m2-v-static-stack-merged-20261004/full-load/guest-2/guest.log`: Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+- `m2-v-static-stack-merged-20261004.tar.gz:artifact-counts`: regular_files=71
+- `m2-v-static-stack-merged-20261004.tar.gz:artifact-counts`: member_bytes=17740666
 
-The extract contains 14,844 observation/field/table rows from 14 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 14,170 observation/field/table rows from 15 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 71 regular files and read 60 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 71 regular files and read 61 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [m2-v-static-stack-merged-20261004.tar.gz.001.csv](m2-v-static-stack-merged-20261004.tar.gz.001.csv), [m2-v-static-stack-merged-20261004.tar.gz.002.csv](m2-v-static-stack-merged-20261004.tar.gz.002.csv).

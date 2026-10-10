@@ -18,27 +18,34 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `m2-q-pinned-opcode-ids-20261004/driver.log`: experiments/m2-busybox-set/run-current.sh: 204: Syntax error: "fi" unexpected
-- `m2-q-pinned-opcode-ids-20261004/cut/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
+- `m2-q-pinned-opcode-ids-20261004/cut/guests/0/guest.log`: libbpf: failed to find BTF for extern '__ebpfos_packed___get_unmapped_area': -2
 - `m2-q-pinned-opcode-ids-20261004/resume.log`: total=1031 bpf=871 verified=145
 - `m2-q-pinned-opcode-ids-20261004/resume.log`: total=43 bpf=43 verified=2
 - `m2-q-pinned-opcode-ids-20261004/resume.log`: functions=1031 bpf=871 verified=147 btf_retries_selected=2
-- `m2-q-pinned-opcode-ids-20261004/cut/source-p-table.tsv`: counts.call_kind.call=571
-- `m2-q-pinned-opcode-ids-20261004/cut/source-p-table.tsv`: counts.call_kind.callbr=11
-- `m2-q-pinned-opcode-ids-20261004/cut/source-p-table.tsv`: counts.call_kind.module=384
+- `m2-q-pinned-opcode-ids-20261004.tar.gz:artifact-counts`: member_bytes=1857671512
+- `m2-q-pinned-opcode-ids-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=22
+- `m2-q-pinned-opcode-ids-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=2699
 
-The extract contains 104,854 observation/field/table rows from 115 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 106,607 observation/field/table rows from 116 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 20,117 regular files and read 17,158 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 20,117 regular files and read 17,159 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
-- m2-q-pinned-opcode-ids-20261004/cut/koperation-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m2-q-pinned-opcode-ids-20261004/cut/bound-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m2-q-pinned-opcode-ids-20261004/cut/btf-retry/whole-ready-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m2-q-pinned-opcode-ids-20261004/cut/whole-ready-forms.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m2-q-pinned-opcode-ids-20261004/cut/section-features.tsv: 768 rows disagree with the table header
 - m2-q-pinned-opcode-ids-20261004/cut/section-features.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [m2-q-pinned-opcode-ids-20261004.tar.gz.001.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.001.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.002.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.002.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.003.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.003.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.004.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.004.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.005.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.005.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.006.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.006.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.007.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.007.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.008.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.008.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.009.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.009.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.010.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.010.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.011.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.011.csv), [m2-q-pinned-opcode-ids-20261004.tar.gz.012.csv](m2-q-pinned-opcode-ids-20261004.tar.gz.012.csv).

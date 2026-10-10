@@ -123,7 +123,10 @@ q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,header_recognized,tr
 q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,schema_known,true
 q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,schema_source,named header
 q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,counts.first_failure.llvm_error,1
-q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,outcomes.length,0
+q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,outcomes.length,1
+q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,outcomes[0].id,1404
+q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,outcomes[0].function,arch_set_user_pkey_access
+q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,outcomes[0].first_failure,llvm_error
 q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,numeric.internal_calls.count,1
 q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,numeric.internal_calls.min,0.0
 q-ac-pkey-selected-20261004/arch-before-coverage.tsv,0,json,numeric.internal_calls.max,0.0
@@ -190,7 +193,13 @@ q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,schema_known,true
 q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,schema_source,named header
 q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,counts.first_failure.llvm_error,1
 q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,counts.first_failure.builtin_memcpy,1
-q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes.length,0
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes.length,2
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes[0].id,1404
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes[0].function,arch_set_user_pkey_access
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes[0].first_failure,llvm_error
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes[1].id,11925
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes[1].function,handle_mm_fault
+q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,outcomes[1].first_failure,builtin_memcpy
 q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,numeric.internal_calls.count,2
 q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,numeric.internal_calls.min,0.0
 q-ac-pkey-selected-20261004/two-roots-coverage.tsv,0,json,numeric.internal_calls.max,88.0
@@ -317,8 +326,9 @@ q-ac-pkey-selected-20261004/run/guests/0/cases.json,0,json,[0].unit,1404
 q-ac-pkey-selected-20261004/run/guests/0/cases.json,0,json,[0].function,unit
 q-ac-pkey-selected-20261004/run/guests/0/cases.json,0,json,[0].mode,closure
 q-ac-pkey-selected-20261004/run/guests/0/cases.json,0,json,[0].object,/workspaces/repository/results/q-ac-pkey-selected-20261004/run/objects/1404.o
+q-ac-pkey-selected-20261004/run/work/1404/codegen-unoptimized-asm.log,1,repeated_observation,occurrences,2
+q-ac-pkey-selected-20261004/run/work/1404/codegen-unoptimized-asm.log,1,repeated_observation,last_source_line,2
 q-ac-pkey-selected-20261004/run/work/1404/codegen-unoptimized-asm.log,1,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 1583542
-q-ac-pkey-selected-20261004/run/work/1404/codegen-unoptimized-asm.log,2,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 1583542
 q-ac-pkey-selected-20261004/run/work/1404/forms.tsv,0,json,rows,7
 q-ac-pkey-selected-20261004/run/work/1404/forms.tsv,0,json,columns.length,7
 q-ac-pkey-selected-20261004/run/work/1404/forms.tsv,0,json,columns[0],kind
@@ -455,7 +465,10 @@ q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,header_recognized,true
 q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,schema_known,true
 q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,schema_source,named header
 q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,counts.first_failure.,1
-q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,outcomes.length,0
+q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,outcomes.length,1
+q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,outcomes[0].id,1404
+q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,outcomes[0].function,arch_set_user_pkey_access
+q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,outcomes[0].first_failure,
 q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.count,1
 q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.min,0.0
 q-ac-pkey-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.max,0.0
@@ -10031,17 +10044,3 @@ q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[730][6],1
 q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[730][7],call
 q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[730][8],4
 q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[730][9],0
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[730][10],0
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[730][11],unmapped
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731].length,12
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][0],732
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][1],asm
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][2],percpu
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][3],bW92bCAlZ3MsJHswOmt9
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][4],PXIsfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][5],aTY0ICgp
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][6],1
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][7],call
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][8],4
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][9],0
-q-ac-pkey-selected-20261004/run/machine-table.tsv,0,json,small_rows[731][10],0

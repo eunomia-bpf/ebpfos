@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][8],1
 q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][9],1
 q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][10],2
 q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][11],module_export_metadata
@@ -6684,12 +6685,12 @@ q-invlpg-scalar-canonical-20261004/standard/preflight.tsv,0,json,outcomes.length
 q-invlpg-scalar-canonical-20261004/standard/preflight.tsv,0,json,small_rows.length,0
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,rows,9
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,columns.length,2
-q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[0],column_1
-q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[1],column_2
+q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[0],operation
+q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,columns[1],btf_id
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,malformed_rows,0
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,header_recognized,false
-q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_known,false
-q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_source,unknown
+q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_known,true
+q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,outcomes.length,0
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows.length,9
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -6720,6 +6721,84 @@ q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[8][0],cmp_mask
 q-invlpg-scalar-canonical-20261004/standard/koperation-ids.tsv,0,json,small_rows[8][1],29729
 q-invlpg-scalar-canonical-20261004/standard/guests/0/qemu-exit-code.txt,1,observation,text,0
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,218,repeated_observation,occurrences,34
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,218,repeated_observation,last_source_line,32918
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,219,repeated_observation,occurrences,35
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,219,repeated_observation,last_source_line,32919
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,263,repeated_observation,occurrences,65
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,263,repeated_observation,last_source_line,32757
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,264,repeated_observation,occurrences,65
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,264,repeated_observation,last_source_line,32758
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,267,repeated_observation,occurrences,8
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,267,repeated_observation,last_source_line,28278
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,268,repeated_observation,occurrences,8
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,268,repeated_observation,last_source_line,28279
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,361,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,361,repeated_observation,last_source_line,1408
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,364,repeated_observation,occurrences,27
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,364,repeated_observation,last_source_line,28990
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,365,repeated_observation,occurrences,8
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,365,repeated_observation,last_source_line,28288
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,503,repeated_observation,occurrences,27
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,503,repeated_observation,last_source_line,32841
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,505,repeated_observation,occurrences,38
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,505,repeated_observation,last_source_line,32843
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,818,repeated_observation,occurrences,9
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,818,repeated_observation,last_source_line,28903
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1000,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1000,repeated_observation,last_source_line,28472
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1156,repeated_observation,occurrences,5
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1156,repeated_observation,last_source_line,4921
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1305,repeated_observation,occurrences,17
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1305,repeated_observation,last_source_line,27220
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1306,repeated_observation,occurrences,17
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1306,repeated_observation,last_source_line,27221
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1412,repeated_observation,occurrences,17
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1412,repeated_observation,last_source_line,27392
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1548,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1548,repeated_observation,last_source_line,2338
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1908,repeated_observation,occurrences,11
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1908,repeated_observation,last_source_line,28655
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1948,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1948,repeated_observation,last_source_line,2707
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2337,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2337,repeated_observation,last_source_line,23136
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2393,repeated_observation,occurrences,5
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2393,repeated_observation,last_source_line,24941
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2664,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2664,repeated_observation,last_source_line,23465
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4150,repeated_observation,occurrences,4
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4150,repeated_observation,last_source_line,26578
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4151,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4151,repeated_observation,last_source_line,5651
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4610,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4610,repeated_observation,last_source_line,5716
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5432,repeated_observation,occurrences,4
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5432,repeated_observation,last_source_line,28283
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5433,repeated_observation,occurrences,6
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5433,repeated_observation,last_source_line,28987
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7031,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7031,repeated_observation,last_source_line,7179
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7283,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7283,repeated_observation,last_source_line,25021
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7370,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7370,repeated_observation,last_source_line,28980
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7371,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7371,repeated_observation,last_source_line,28981
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7381,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7381,repeated_observation,last_source_line,28991
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22633,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22633,repeated_observation,last_source_line,23464
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22908,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22908,repeated_observation,last_source_line,25060
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24884,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24884,repeated_observation,last_source_line,25145
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25511,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25511,repeated_observation,last_source_line,27638
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27772,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27772,repeated_observation,last_source_line,32838
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32878,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32878,repeated_observation,last_source_line,32917
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -6738,650 +6817,183 @@ q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,364,observation,t
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,364,field,fd,-2
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,365,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,416,observation,text,"libbpf: object '1347__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,420,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,421,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,500,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,503,observation,text,PROGRAM f_probe_entry PASS fd=6
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,503,field,fd,6
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,505,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,554,observation,text,"libbpf: object '1354__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,555,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,556,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,815,observation,text,processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,818,observation,text,PROGRAM f_probe_entry PASS fd=7
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,818,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,820,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,856,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_x86_fpu_regs_deactivated': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,857,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,858,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,894,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_x86_fpu_regs_activated': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,895,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,896,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,940,observation,text,"libbpf: object '2080__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,943,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,944,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1000,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1003,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1003,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1005,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1042,observation,text,"libbpf: object '2081__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1045,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1046,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1080,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1083,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1083,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1085,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1122,observation,text,"libbpf: object '2422__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1125,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1126,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1156,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1159,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1159,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1161,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1203,observation,text,"libbpf: object '2541__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1206,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1207,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1238,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1241,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1241,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1243,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1296,observation,text,"libbpf: object '2722__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1301,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1302,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1305,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1306,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1307,observation,text,libbpf: failed to load object '/objects/2722__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1408,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1411,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1411,field,fd,-2
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1412,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1446,observation,text,"libbpf: object '2770__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1447,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1448,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1548,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1551,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1551,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1553,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1593,observation,text,"libbpf: object '2936__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1594,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1595,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1778,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1781,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1781,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1783,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1824,observation,text,"libbpf: object '3001__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1827,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1828,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1858,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1861,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1861,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1863,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1908,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1909,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1910,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1948,observation,text,libbpf: failed to find BTF for extern '__ebpfos_packed___SCT__tp_func_cap_capable': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1949,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1950,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,1997,observation,text,"libbpf: object '3162__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2001,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2002,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2007,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2008,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2009,observation,text,libbpf: failed to load object '/objects/3162__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2159,observation,text,kernel function bpf_ebpfos_effect_atomic_or8 args#0 pointer type UNKNOWN  is not supported
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2160,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2163,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2163,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2164,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2201,observation,text,"libbpf: object '3163__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2204,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2205,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2208,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2209,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2210,observation,text,libbpf: failed to load object '/objects/3163__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2337,observation,text,R2 invalid mem access 'scalar'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2338,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2341,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2341,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2342,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2370,observation,text,"libbpf: object '3257__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2371,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2372,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2393,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2396,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2396,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2398,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2451,observation,text,"libbpf: object '3297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2455,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2456,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2461,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2462,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2463,observation,text,libbpf: failed to load object '/objects/3297__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2663,observation,text,"R1 is ptr_pid invalid variable offset: off=136, var_off=(0x0; 0xffffffff0)"
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2663,field,off,"136,"
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2663,field,var_off,(0x0;
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2664,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2667,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2667,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2668,observation,text,LOAD_RESULT -13
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2707,observation,text,libbpf: failed to find BTF for extern '__ebpfos_packed___SCT__tp_func_cap_capable': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2708,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2709,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2752,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2753,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2754,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2794,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2795,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2796,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2840,observation,text,"libbpf: object '3404__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2841,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2842,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2848,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2849,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,2850,observation,text,libbpf: failed to load object '/objects/3404__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3163,observation,text,R0 invalid mem access 'scalar'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3164,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3167,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3167,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3168,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3214,observation,text,"libbpf: object '3414__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3217,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3218,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3223,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3224,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3225,observation,text,libbpf: failed to load object '/objects/3414__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3900,observation,text,math between fp pointer and 7046029254386353131 is not allowed
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3901,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3904,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3904,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3905,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3941,observation,text,"libbpf: object '3418__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3942,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3943,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3946,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3947,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,3948,observation,text,libbpf: failed to load object '/objects/3418__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4150,observation,text,R1 invalid mem access 'scalar'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4151,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4154,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4154,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4155,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4203,observation,text,"libbpf: object '3502__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4207,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4208,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4545,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4548,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4548,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4550,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4582,observation,text,"libbpf: object '3542__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4583,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4584,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4610,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4613,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4613,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4615,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4661,observation,text,"libbpf: object '3545__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4665,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4666,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4669,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4670,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4671,observation,text,libbpf: failed to load object '/objects/3545__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4734,observation,text,R1 invalid mem access 'scalar'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4735,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4738,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4738,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4739,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4785,observation,text,"libbpf: object '3546__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4789,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4790,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4821,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4824,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4824,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4826,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4872,observation,text,"libbpf: object '3551__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4876,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4877,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4880,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4881,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4882,observation,text,libbpf: failed to load object '/objects/3551__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4920,observation,text,R1 invalid mem access 'scalar'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4921,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4924,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4924,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4925,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4964,observation,text,"libbpf: object '3570__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4965,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4966,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4971,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4972,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,4973,observation,text,libbpf: failed to load object '/objects/3570__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5319,observation,text,R0 bitwise operator &= on pointer prohibited
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5320,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5323,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5323,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5324,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5352,observation,text,"libbpf: object '3899__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5353,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5354,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5375,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5378,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5378,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5380,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5421,observation,text,"libbpf: object '3931__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5422,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5423,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5427,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5428,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5429,observation,text,libbpf: failed to load object '/objects/3931__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5432,observation,text,unknown opcode 8d
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5433,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5436,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5436,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5437,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5478,observation,text,"libbpf: object '3932__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5479,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5480,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5484,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5485,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5486,observation,text,libbpf: failed to load object '/objects/3932__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5490,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5493,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5493,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5494,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5530,observation,text,"libbpf: object '3953__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5531,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5532,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5651,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5654,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5654,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5656,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5688,observation,text,"libbpf: object '4104__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5689,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5690,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5716,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5719,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5719,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5721,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5839,observation,text,"libbpf: object '4303__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5847,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5848,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5864,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5865,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,5866,observation,text,libbpf: failed to load object '/objects/4303__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6736,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6739,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6739,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6740,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6776,observation,text,libbpf: failed to find BTF for extern '__traceiter_sched_migrate_task': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6777,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6778,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6812,observation,text,libbpf: failed to find BTF for extern '__traceiter_sched_wake_idle_without_ipi': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6813,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6814,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6847,observation,text,libbpf: failed to find BTF for extern 'native_smp_send_reschedule': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6848,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6849,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6886,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_wake_idle_without_ipi': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6887,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6888,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6924,observation,text,"libbpf: object '4448__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6925,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,6926,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7031,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7034,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7034,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7036,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7072,observation,text,"libbpf: object '4450__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7073,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7074,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7179,observation,text,processed 20 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7182,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7182,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7184,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7237,observation,text,OPEN_FAIL -4005
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7238,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7283,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_se_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7284,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7285,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7356,observation,text,"libbpf: object '4472__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7362,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7363,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7370,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7371,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7372,observation,text,libbpf: failed to load object '/objects/4472__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7377,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7380,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7380,field,fd,-2
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7381,observation,text,LOAD_RESULT -16
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7416,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_stat_runtime': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7417,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7418,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7464,observation,text,"libbpf: object '4483__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7465,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,7466,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8173,observation,text,processed 182 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8176,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8176,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8178,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8212,observation,text,"libbpf: object '4485__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8213,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8214,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8279,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8282,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8282,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8284,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8334,observation,text,"libbpf: object '4486__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8335,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8336,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8347,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8348,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,8349,observation,text,libbpf: failed to load object '/objects/4486__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21224,observation,text,invalid read from stack R6 off=64 size=8
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21224,field,off,64
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21224,field,size,8
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21225,observation,text,processed 118 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21228,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21228,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21229,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21273,observation,text,"libbpf: object '4487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21274,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21275,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21284,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21285,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,21286,observation,text,libbpf: failed to load object '/objects/4487__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22633,observation,text,R6 invalid mem access 'scalar'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22634,observation,text,processed 109 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22637,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22637,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22638,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22678,observation,text,"libbpf: object '4488__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22679,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22680,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22870,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22873,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22873,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22875,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22908,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22909,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22910,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22966,observation,text,"libbpf: object '4491__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22970,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22971,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22976,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22977,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,22978,observation,text,libbpf: failed to load object '/objects/4491__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23136,observation,text,R2 invalid mem access 'scalar'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23137,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23140,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23140,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23141,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23181,observation,text,"libbpf: object '4499__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23184,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23185,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23276,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23279,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23279,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23281,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23353,observation,text,"libbpf: object '4501__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23356,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23357,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23363,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23364,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23365,observation,text,libbpf: failed to load object '/objects/4501__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23464,observation,text,R6 invalid mem access 'scalar'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23465,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23468,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23468,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23469,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23507,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_cpu_capacity_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23508,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23509,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23561,observation,text,"libbpf: object '4505__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23564,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23565,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23589,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23592,observation,text,PROGRAM f_probe_entry PASS fd=9
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23592,field,fd,9
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23594,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23645,observation,text,"libbpf: object '4516__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23646,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,23647,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24786,observation,text,processed 341 insns (limit 1000000) max_states_per_insn 0 total_states 21 peak_states 21 mark_read 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24789,observation,text,PROGRAM f_probe_entry PASS fd=8
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24789,field,fd,8
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24791,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24819,observation,text,"libbpf: object '4556__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24820,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24821,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24842,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24845,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24845,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24847,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24884,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_rt_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24885,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24886,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24917,observation,text,"libbpf: object '4609__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24918,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24919,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24941,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24944,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24944,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24946,observation,text,LOAD_RESULT 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24982,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_se_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24983,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,24984,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25021,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_se_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25022,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25023,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25060,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_cfs_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25061,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25062,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25099,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_dl_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25100,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25101,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25145,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_pelt_rt_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25146,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25147,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25198,observation,text,"libbpf: object '4681__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25202,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25203,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25208,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25209,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25210,observation,text,libbpf: failed to load object '/objects/4681__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25511,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25514,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25514,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25515,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25578,observation,text,"libbpf: object '4685__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25583,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25584,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25589,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25590,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25591,observation,text,libbpf: failed to load object '/objects/4685__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25984,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25987,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25987,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,25988,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26056,observation,text,"libbpf: object '4748__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26062,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26063,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26071,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26072,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26073,observation,text,libbpf: failed to load object '/objects/4748__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26578,observation,text,R1 invalid mem access 'scalar'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26579,observation,text,processed 68 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26582,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26582,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26583,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26619,observation,text,"libbpf: object '4763__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26620,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26621,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26624,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26625,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26626,observation,text,libbpf: failed to load object '/objects/4763__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26630,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26633,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26633,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26634,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26689,observation,text,"libbpf: object '4883__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26690,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26691,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26969,observation,text,processed 73 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26972,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26972,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,26974,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27013,observation,text,"libbpf: object '4884__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27014,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27015,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27176,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27179,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27179,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27181,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27215,observation,text,"libbpf: object '4957__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27216,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27217,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27220,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27221,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27222,observation,text,libbpf: failed to load object '/objects/4957__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27387,observation,text,R3 bitwise operator |= on pointer prohibited
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27388,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27391,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27391,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27392,observation,text,LOAD_RESULT -13
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27432,observation,text,"libbpf: object '5009__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27436,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27437,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27440,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27441,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27442,observation,text,libbpf: failed to load object '/objects/5009__unit__closure.o'
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27635,observation,text,infinite loop detected at insn 24
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27638,observation,text,processed 40 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27641,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27641,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27642,observation,text,LOAD_RESULT -22
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27682,observation,text,"libbpf: object '5041__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27686,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27687,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27772,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27775,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27775,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27777,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27817,observation,text,"libbpf: object '5043__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27821,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27822,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27967,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27970,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27970,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,27972,observation,text,LOAD_RESULT 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28010,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28011,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28012,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28052,observation,text,"libbpf: object '5051__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28056,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28057,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28146,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28149,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28149,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28151,observation,text,LOAD_RESULT 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28192,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28193,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28194,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28231,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28232,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28233,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28273,observation,text,"libbpf: object '5477__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28274,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28275,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28278,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28279,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28280,observation,text,libbpf: failed to load object '/objects/5477__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28284,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28287,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28287,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28288,observation,text,LOAD_RESULT -22
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28329,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28330,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28331,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28366,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_sched_set_state_tp': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28367,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28368,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28413,observation,text,"libbpf: object '5812__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28416,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28417,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28472,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28475,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28475,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28477,observation,text,LOAD_RESULT 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28517,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28518,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28519,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28561,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28562,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28563,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28609,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28610,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28611,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28655,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28656,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28657,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28698,observation,text,"libbpf: object '5826__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28699,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28700,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28900,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28903,observation,text,PROGRAM f_probe_entry PASS fd=7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28903,field,fd,7
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28905,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28967,observation,text,"libbpf: object '5887__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28972,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28973,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28980,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EBUSY
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28981,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EBUSY
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28982,observation,text,libbpf: failed to load object '/objects/5887__unit__closure.o'
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28987,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28990,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28990,field,fd,-2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,28991,observation,text,LOAD_RESULT -16
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29041,observation,text,"libbpf: object '5944__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29042,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29043,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29814,observation,text,processed 166 insns (limit 1000000) max_states_per_insn 0 total_states 11 peak_states 11 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29817,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29817,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29819,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29863,observation,text,"libbpf: object '5949__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29864,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,29865,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,30992,observation,text,processed 182 insns (limit 1000000) max_states_per_insn 2 total_states 13 peak_states 13 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,30995,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,30995,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,30997,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,31045,observation,text,"libbpf: object '5950__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,31046,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,31047,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32555,observation,text,processed 243 insns (limit 1000000) max_states_per_insn 1 total_states 16 peak_states 16 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32558,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32558,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32560,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32594,observation,text,"libbpf: object '6198__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32595,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32596,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32680,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32683,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32683,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32685,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32720,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_timer_cancel': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32721,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32722,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32756,observation,text,"libbpf: object '6309__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32757,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32758,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32838,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32841,observation,text,PROGRAM f_probe_entry PASS fd=6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32841,field,fd,6
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32843,observation,text,LOAD_RESULT 0
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32878,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_timer_start': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32879,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32880,observation,text,LOAD_RESULT 1
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32917,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_timer_start': -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32918,observation,text,OPEN_FAIL -2
-q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32919,observation,text,LOAD_RESULT 1
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32924,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
 q-invlpg-scalar-canonical-20261004/standard/guests/0/guest.log,32924,field,exitcode,0x00000100
 q-invlpg-scalar-canonical-20261004/standard/guests/0/kernel-head.txt,1,observation,text,e4d1ebfe1b0f2bf0dfd843e9eab629e514ca1cb2
@@ -7485,3 +7097,446 @@ q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[23].obje
 q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[24].unit,3414
 q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[24].function,unit
 q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[24].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[24].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3414.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[25].unit,3418
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[25].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[25].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[25].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3418.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[26].unit,3502
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[26].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[26].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[26].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3502.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[27].unit,3542
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[27].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[27].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[27].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3542.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[28].unit,3545
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[28].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[28].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[28].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3545.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[29].unit,3546
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[29].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[29].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[29].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3546.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[30].unit,3551
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[30].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[30].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[30].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3551.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[31].unit,3570
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[31].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[31].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[31].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3570.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[32].unit,3899
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[32].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[32].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[32].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3899.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[33].unit,3931
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[33].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[33].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[33].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3931.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[34].unit,3932
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[34].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[34].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[34].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3932.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[35].unit,3953
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[35].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[35].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[35].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/3953.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[36].unit,4104
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[36].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[36].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[36].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4104.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[37].unit,4303
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[37].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[37].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[37].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4303.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[38].unit,4307
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[38].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[38].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[38].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4307.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[39].unit,4315
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[39].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[39].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[39].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4315.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[40].unit,4345
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[40].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[40].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[40].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4345.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[41].unit,4383
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[41].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[41].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[41].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4383.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[42].unit,4448
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[42].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[42].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[42].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4448.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[43].unit,4450
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[43].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[43].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[43].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4450.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[44].unit,4456
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[44].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[44].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[44].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4456.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[45].unit,4466
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[45].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[45].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[45].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4466.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[46].unit,4472
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[46].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[46].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[46].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4472.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[47].unit,4482
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[47].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[47].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[47].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4482.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[48].unit,4483
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[48].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[48].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[48].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4483.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[49].unit,4485
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[49].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[49].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[49].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4485.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[50].unit,4486
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[50].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[50].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[50].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4486.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[51].unit,4487
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[51].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[51].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[51].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4487.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[52].unit,4488
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[52].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[52].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[52].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4488.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[53].unit,4490
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[53].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[53].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[53].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4490.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[54].unit,4491
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[54].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[54].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[54].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4491.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[55].unit,4499
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[55].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[55].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[55].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4499.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[56].unit,4501
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[56].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[56].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[56].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4501.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[57].unit,4504
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[57].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[57].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[57].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4504.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[58].unit,4505
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[58].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[58].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[58].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4505.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[59].unit,4516
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[59].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[59].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[59].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4516.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[60].unit,4556
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[60].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[60].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[60].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4556.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[61].unit,4607
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[61].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[61].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[61].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4607.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[62].unit,4609
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[62].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[62].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[62].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4609.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[63].unit,4625
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[63].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[63].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[63].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4625.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[64].unit,4627
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[64].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[64].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[64].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4627.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[65].unit,4628
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[65].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[65].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[65].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4628.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[66].unit,4630
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[66].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[66].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[66].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4630.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[67].unit,4632
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[67].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[67].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[67].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4632.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[68].unit,4681
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[68].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[68].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[68].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4681.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[69].unit,4685
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[69].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[69].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[69].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4685.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[70].unit,4748
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[70].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[70].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[70].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4748.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[71].unit,4763
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[71].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[71].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[71].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4763.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[72].unit,4883
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[72].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[72].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[72].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4883.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[73].unit,4884
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[73].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[73].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[73].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4884.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[74].unit,4957
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[74].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[74].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[74].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/4957.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[75].unit,5009
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[75].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[75].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[75].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5009.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[76].unit,5041
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[76].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[76].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[76].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5041.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[77].unit,5043
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[77].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[77].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[77].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5043.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[78].unit,5047
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[78].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[78].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[78].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5047.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[79].unit,5051
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[79].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[79].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[79].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5051.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[80].unit,5056
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[80].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[80].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[80].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5056.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[81].unit,5059
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[81].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[81].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[81].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5059.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[82].unit,5477
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[82].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[82].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[82].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5477.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[83].unit,5479
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[83].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[83].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[83].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5479.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[84].unit,5716
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[84].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[84].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[84].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5716.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[85].unit,5812
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[85].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[85].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[85].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5812.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[86].unit,5815
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[86].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[86].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[86].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5815.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[87].unit,5823
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[87].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[87].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[87].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5823.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[88].unit,5824
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[88].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[88].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[88].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5824.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[89].unit,5825
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[89].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[89].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[89].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5825.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[90].unit,5826
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[90].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[90].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[90].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5826.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[91].unit,5887
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[91].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[91].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[91].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5887.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[92].unit,5944
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[92].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[92].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[92].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5944.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[93].unit,5949
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[93].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[93].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[93].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5949.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[94].unit,5950
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[94].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[94].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[94].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/5950.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[95].unit,6198
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[95].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[95].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[95].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/6198.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[96].unit,6303
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[96].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[96].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[96].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/6303.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[97].unit,6309
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[97].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[97].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[97].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/6309.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[98].unit,6310
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[98].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[98].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[98].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/6310.o
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[99].unit,6311
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[99].function,unit
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[99].mode,closure
+q-invlpg-scalar-canonical-20261004/standard/guests/0/cases.json,0,json,[99].object,/workspaces/repository/results/q-invlpg-scalar-canonical-20261004/standard/objects/6311.o
+q-invlpg-scalar-canonical-20261004/standard/guests/1/qemu-exit-code.txt,1,observation,text,0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,235,repeated_observation,occurrences,25
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,235,repeated_observation,last_source_line,84743
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,236,repeated_observation,occurrences,25
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,236,repeated_observation,last_source_line,84744
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,276,repeated_observation,occurrences,75
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,276,repeated_observation,last_source_line,84327
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,277,repeated_observation,occurrences,75
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,277,repeated_observation,last_source_line,84328
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,280,repeated_observation,occurrences,15
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,280,repeated_observation,last_source_line,83867
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,281,repeated_observation,occurrences,15
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,281,repeated_observation,last_source_line,83868
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,700,repeated_observation,occurrences,45
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,700,repeated_observation,last_source_line,84050
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,701,repeated_observation,occurrences,15
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,701,repeated_observation,last_source_line,84051
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,777,repeated_observation,occurrences,27
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,777,repeated_observation,last_source_line,80815
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,778,repeated_observation,occurrences,27
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,778,repeated_observation,last_source_line,80816
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2578,repeated_observation,occurrences,27
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2578,repeated_observation,last_source_line,82569
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4521,repeated_observation,occurrences,23
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4521,repeated_observation,last_source_line,84352
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4523,repeated_observation,occurrences,30
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4523,repeated_observation,last_source_line,84354
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5247,repeated_observation,occurrences,6
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5247,repeated_observation,last_source_line,83742
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5248,repeated_observation,occurrences,9
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5248,repeated_observation,last_source_line,83743
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6629,repeated_observation,occurrences,9
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6629,repeated_observation,last_source_line,80747
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6679,repeated_observation,occurrences,16
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6679,repeated_observation,last_source_line,84742
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7208,repeated_observation,occurrences,6
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7208,repeated_observation,last_source_line,82889
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,11676,repeated_observation,occurrences,4
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,11676,repeated_observation,last_source_line,26866
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,22826,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,22826,repeated_observation,last_source_line,27830
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,28066,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,28066,repeated_observation,last_source_line,49739
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,36250,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,36250,repeated_observation,last_source_line,47022
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,36962,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,36962,repeated_observation,last_source_line,84047
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47702,repeated_observation,occurrences,4
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47702,repeated_observation,last_source_line,82886
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47960,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47960,repeated_observation,last_source_line,83176
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47961,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47961,repeated_observation,last_source_line,83177
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47972,repeated_observation,occurrences,3
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,47972,repeated_observation,last_source_line,83186
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,48008,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,48008,repeated_observation,last_source_line,83439
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,48181,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,48181,repeated_observation,last_source_line,50254
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,48746,repeated_observation,occurrences,4
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,48746,repeated_observation,last_source_line,84349
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,80748,repeated_observation,occurrences,2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,80748,repeated_observation,last_source_line,83677
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,174,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,176,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,234,observation,text,libbpf: failed to find BTF for extern '__traceiter_timer_expire_entry': -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,235,observation,text,OPEN_FAIL -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,236,observation,text,LOAD_RESULT 1
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,275,observation,text,"libbpf: object '6341__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,276,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,277,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,280,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,281,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,282,observation,text,libbpf: failed to load object '/objects/6341__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,694,observation,text,infinite loop detected at insn 61
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,697,observation,text,processed 81 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,700,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,700,field,fd,-2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,701,observation,text,LOAD_RESULT -22
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,768,observation,text,"libbpf: object '6343__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,777,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,778,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,779,observation,text,libbpf: failed to load object '/objects/6343__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2573,observation,text,R3 invalid mem access 'scalar'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2574,observation,text,processed 161 insns (limit 1000000) max_states_per_insn 0 total_states 12 peak_states 12 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2578,observation,text,LOAD_RESULT -13
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2623,observation,text,"libbpf: object '6345__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,2636,observation,text,libbpf: failed to load object '/objects/6345__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4409,observation,text,invalid variable-offset read from stack R2 var_off=(0x8; 0x1c0) off=120 size=8
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4409,field,var_off,(0x8;
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4409,field,off,120
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4409,field,size,8
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4410,observation,text,processed 109 insns (limit 1000000) max_states_per_insn 1 total_states 9 peak_states 9 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4450,observation,text,"libbpf: object '6346__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4518,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4521,observation,text,PROGRAM f_probe_entry PASS fd=6
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4521,field,fd,6
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4523,observation,text,LOAD_RESULT 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4564,observation,text,"libbpf: object '6355__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4573,observation,text,libbpf: failed to load object '/objects/6355__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4929,observation,text,processed 70 insns (limit 1000000) max_states_per_insn 0 total_states 6 peak_states 6 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,4973,observation,text,"libbpf: object '6360__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5149,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5190,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_hrtimer_setup': -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5234,observation,text,"libbpf: object '6402__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5244,observation,text,libbpf: failed to load object '/objects/6402__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5247,observation,text,unknown opcode 8d
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5248,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5294,observation,text,"libbpf: object '6422__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5304,observation,text,libbpf: failed to load object '/objects/6422__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5351,observation,text,"libbpf: object '6439__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5359,observation,text,libbpf: failed to load object '/objects/6439__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5645,observation,text,infinite loop detected at insn 37
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5648,observation,text,processed 75 insns (limit 1000000) max_states_per_insn 1 total_states 6 peak_states 6 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5696,observation,text,"libbpf: object '6452__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,5705,observation,text,libbpf: failed to load object '/objects/6452__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6011,observation,text,infinite loop detected at insn 14
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6014,observation,text,processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6066,observation,text,"libbpf: object '6624__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6075,observation,text,libbpf: failed to load object '/objects/6624__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6629,observation,text,R2 invalid mem access 'scalar'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6630,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6679,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_contention_begin': -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6727,observation,text,"libbpf: object '10733__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6737,observation,text,libbpf: failed to load object '/objects/10733__unit__closure.o'
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6854,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6882,observation,text,libbpf: failed to find BTF for extern 'page_cache_pipe_buf_confirm': -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,6931,observation,text,"libbpf: object '10983__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7205,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7208,observation,text,PROGRAM f_probe_entry PASS fd=7
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7208,field,fd,7
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7248,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_activate': -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7288,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_mm_lru_insertion': -2
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7326,observation,text,"libbpf: object '11330__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7467,observation,text,processed 28 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7506,observation,text,"libbpf: object '11391__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,7983,observation,text,processed 107 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,8033,observation,text,"libbpf: object '11406__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,10441,observation,text,processed 530 insns (limit 1000000) max_states_per_insn 2 total_states 40 peak_states 40 mark_read 0
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,10488,observation,text,"libbpf: object '11453__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+q-invlpg-scalar-canonical-20261004/standard/guests/1/guest.log,10498,observation,text,libbpf: failed to load object '/objects/11453__unit__closure.o'

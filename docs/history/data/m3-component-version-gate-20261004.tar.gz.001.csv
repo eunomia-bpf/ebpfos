@@ -30,9 +30,21 @@ m3-component-version-gate-20261004/guest.log,407,field,type,pipe_inode_info
 m3-component-version-gate-20261004/guest.log,407,field,arena_bytes,816
 m3-component-version-gate-20261004/guest.log,407,field,error,-12
 m3-component-version-gate-20261004/guest.log,407,field,allocations,2
+m3-component-version-gate-20261004/guest.log,414,observation,text,G_ARENA_PROBE retval=3765760256 expected=3765760256
+m3-component-version-gate-20261004/guest.log,414,field,retval,3765760256
+m3-component-version-gate-20261004/guest.log,414,field,expected,3765760256
 m3-component-version-gate-20261004/guest.log,415,observation,text,G_LIVE_ARENA_PASS native_retained=1
 m3-component-version-gate-20261004/guest.log,415,field,native_retained,1
 m3-component-version-gate-20261004/guest.log,416,observation,text,[    2.964041] g-arena (93) used greatest stack depth: 13016 bytes left
+m3-component-version-gate-20261004/guest.log,420,observation,text,G_VERSION_PROBE retval=305419881 expected=305419881
+m3-component-version-gate-20261004/guest.log,420,field,retval,305419881
+m3-component-version-gate-20261004/guest.log,420,field,expected,305419881
+m3-component-version-gate-20261004/guest.log,421,observation,text,G_VERSION_MUTATE retval=305419883 expected=305419883
+m3-component-version-gate-20261004/guest.log,421,field,retval,305419883
+m3-component-version-gate-20261004/guest.log,421,field,expected,305419883
+m3-component-version-gate-20261004/guest.log,422,observation,text,G_VERSION_DIRTY retval=305419883 expected=305419883
+m3-component-version-gate-20261004/guest.log,422,field,retval,305419883
+m3-component-version-gate-20261004/guest.log,422,field,expected,305419883
 m3-component-version-gate-20261004/g-baseline-guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
 m3-component-version-gate-20261004/g-baseline-guest.log,280,observation,text,[    2.384879] kwatchdog (51) used greatest stack depth: 15568 bytes left
 m3-component-version-gate-20261004/g-baseline-guest.log,356,observation,text,"[    3.038036] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
@@ -50,6 +62,14 @@ m3-component-version-gate-20261004/g-baseline-guest.log,409,field,type,pipe_inod
 m3-component-version-gate-20261004/g-baseline-guest.log,409,field,arena_bytes,816
 m3-component-version-gate-20261004/g-baseline-guest.log,409,field,error,-12
 m3-component-version-gate-20261004/g-baseline-guest.log,409,field,allocations,2
+m3-component-version-gate-20261004/g-baseline-guest.log,416,observation,text,G_ARENA_PROBE retval=3765760256 expected=3765760256
+m3-component-version-gate-20261004/g-baseline-guest.log,416,field,retval,3765760256
+m3-component-version-gate-20261004/g-baseline-guest.log,416,field,expected,3765760256
 m3-component-version-gate-20261004/g-baseline-guest.log,417,observation,text,G_LIVE_ARENA_PASS native_retained=1
 m3-component-version-gate-20261004/g-baseline-guest.log,417,field,native_retained,1
 m3-component-version-gate-20261004/g-baseline-guest.log,418,observation,text,[    4.051001] g-arena (94) used greatest stack depth: 13016 bytes left
+m3-component-version-gate-20261004.tar.gz:artifact-counts,0,json,regular_files,5
+m3-component-version-gate-20261004.tar.gz:artifact-counts,0,json,member_bytes,58686
+m3-component-version-gate-20261004.tar.gz:artifact-counts,0,json,extensions..txt,1
+m3-component-version-gate-20261004.tar.gz:artifact-counts,0,json,extensions..json,1
+m3-component-version-gate-20261004.tar.gz:artifact-counts,0,json,extensions..log,3

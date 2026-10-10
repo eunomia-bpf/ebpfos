@@ -17,19 +17,27 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `m2-v-static-stack-pinned-20261004/full-paired/guests/0/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `m2-v-static-stack-pinned-20261004/full-paired/guests/0/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+- `m2-v-static-stack-pinned-20261004/full-paired/guests/0/guest.log`: libbpf: failed to find BTF for extern '__ebpfos_packed___get_unmapped_area': -2
+- `m2-v-static-stack-pinned-20261004/full-paired/guests/0/guest.log`: OPEN_FAIL -2
 - `m2-v-static-stack-pinned-20261004/full-paired/inventory/functions.tsv`: rows=20895
 - `m2-v-static-stack-pinned-20261004/full-paired/inventory/functions.tsv`: numeric.internal_calls.count=20895
 - `m2-v-static-stack-pinned-20261004/full-paired/inventory/functions.tsv`: numeric.donor_calls.count=20895
-- `m2-v-static-stack-pinned-20261004/full-paired-driver.log`: guest=8 verified=131
-- `m2-v-static-stack-pinned-20261004/full-paired-driver.log`: guest=9 verified=146
-- `m2-v-static-stack-pinned-20261004/full-paired-driver.log`: total=1031 bpf=868 verified=146
+- `m2-v-static-stack-pinned-20261004.tar.gz:artifact-counts`: member_bytes=1081309200
+- `m2-v-static-stack-pinned-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=32
+- `m2-v-static-stack-pinned-20261004.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1764
 
-The extract contains 55,831 observation/field/table rows from 196 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 54,143 observation/field/table rows from 197 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 21,571 regular files and read 19,576 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 21,571 regular files and read 19,577 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [m2-v-static-stack-pinned-20261004.tar.gz.001.csv](m2-v-static-stack-pinned-20261004.tar.gz.001.csv), [m2-v-static-stack-pinned-20261004.tar.gz.002.csv](m2-v-static-stack-pinned-20261004.tar.gz.002.csv), [m2-v-static-stack-pinned-20261004.tar.gz.003.csv](m2-v-static-stack-pinned-20261004.tar.gz.003.csv), [m2-v-static-stack-pinned-20261004.tar.gz.004.csv](m2-v-static-stack-pinned-20261004.tar.gz.004.csv), [m2-v-static-stack-pinned-20261004.tar.gz.005.csv](m2-v-static-stack-pinned-20261004.tar.gz.005.csv), [m2-v-static-stack-pinned-20261004.tar.gz.006.csv](m2-v-static-stack-pinned-20261004.tar.gz.006.csv), [m2-v-static-stack-pinned-20261004.tar.gz.007.csv](m2-v-static-stack-pinned-20261004.tar.gz.007.csv).

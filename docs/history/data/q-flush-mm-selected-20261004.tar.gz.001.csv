@@ -45,8 +45,9 @@ q-flush-mm-selected-20261004/run/inventory/bindings.tsv,0,json,schema_known,true
 q-flush-mm-selected-20261004/run/inventory/bindings.tsv,0,json,schema_source,named header
 q-flush-mm-selected-20261004/run/inventory/bindings.tsv,0,json,outcomes.length,0
 q-flush-mm-selected-20261004/run/inventory/bindings.tsv,0,json,small_rows.length,0
+q-flush-mm-selected-20261004/run/work/2522/codegen.log,1,repeated_observation,occurrences,2
+q-flush-mm-selected-20261004/run/work/2522/codegen.log,1,repeated_observation,last_source_line,2
 q-flush-mm-selected-20261004/run/work/2522/codegen.log,1,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
-q-flush-mm-selected-20261004/run/work/2522/codegen.log,2,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
 q-flush-mm-selected-20261004/run/work/2522/codegen.log,3,observation,text,LLVM ERROR: unimplemented opcode: 191
 q-flush-mm-selected-20261004/run/work/2522/codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/q-flush-mm-selected-20261004/run/work/2522/optimized.bc -o /workspaces/repository/results/q-flush-mm-selected-20261004/run/objects/2522.o
 q-flush-mm-selected-20261004/run/work/2522/codegen.log,6,field,mtriple,bpf
@@ -73,16 +74,18 @@ q-flush-mm-selected-20261004/run/work/2522/forms.tsv,0,json,counts.call_kind.cal
 q-flush-mm-selected-20261004/run/work/2522/forms.tsv,0,json,counts.call_kind.callbr,6
 q-flush-mm-selected-20261004/run/work/2522/forms.tsv,0,json,outcomes.length,0
 q-flush-mm-selected-20261004/run/work/2522/forms.tsv,0,json,small_rows.length,46
+q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,1,repeated_observation,occurrences,3
+q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,1,repeated_observation,last_source_line,3
+q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,4,repeated_observation,occurrences,2
+q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,4,repeated_observation,last_source_line,8
 q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,1,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
-q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,2,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
-q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,3,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
 q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,4,observation,text,<inline asm>:1:2: error: invalid register/token name
-q-flush-mm-selected-20261004/run/work/2522/codegen-unoptimized.log,8,observation,text,<inline asm>:1:2: error: invalid register/token name
+q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,1,repeated_observation,occurrences,3
+q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,1,repeated_observation,last_source_line,3
+q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,4,repeated_observation,occurrences,2
+q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,4,repeated_observation,last_source_line,8
 q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,1,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
-q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,2,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
-q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,3,observation,text,error: couldn't allocate input reg for constraint '{ax}' at line 8662767
 q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,4,observation,text,<inline asm>:1:2: error: invalid register/token name
-q-flush-mm-selected-20261004/run/work/2522/codegen-cttz.log,8,observation,text,<inline asm>:1:2: error: invalid register/token name
 q-flush-mm-selected-20261004/run/stream/functions.tsv,0,json,rows,20895
 q-flush-mm-selected-20261004/run/stream/functions.tsv,0,json,columns.length,14
 q-flush-mm-selected-20261004/run/stream/functions.tsv,0,json,columns[0],id
@@ -181,7 +184,10 @@ q-flush-mm-selected-20261004/run/coverage.tsv,0,json,header_recognized,true
 q-flush-mm-selected-20261004/run/coverage.tsv,0,json,schema_known,true
 q-flush-mm-selected-20261004/run/coverage.tsv,0,json,schema_source,named header
 q-flush-mm-selected-20261004/run/coverage.tsv,0,json,counts.first_failure.unmapped_inline_asm,1
-q-flush-mm-selected-20261004/run/coverage.tsv,0,json,outcomes.length,0
+q-flush-mm-selected-20261004/run/coverage.tsv,0,json,outcomes.length,1
+q-flush-mm-selected-20261004/run/coverage.tsv,0,json,outcomes[0].id,2522
+q-flush-mm-selected-20261004/run/coverage.tsv,0,json,outcomes[0].function,flush_tlb_mm_range
+q-flush-mm-selected-20261004/run/coverage.tsv,0,json,outcomes[0].first_failure,unmapped_inline_asm
 q-flush-mm-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.count,1
 q-flush-mm-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.min,6.0
 q-flush-mm-selected-20261004/run/coverage.tsv,0,json,numeric.internal_calls.max,6.0
@@ -9958,6 +9964,3 @@ q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[744][7],cal
 q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[744][8],2
 q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[744][9],0
 q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[744][10],0
-q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[744][11],unmapped
-q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[745].length,12
-q-flush-mm-selected-20261004/run/machine-table.tsv,0,json,small_rows[745][0],746

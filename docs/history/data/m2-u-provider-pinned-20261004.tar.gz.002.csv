@@ -6770,12 +6770,12 @@ m2-u-provider-pinned-20261004/candidate-cd66/preflight.tsv,0,json,outcomes.lengt
 m2-u-provider-pinned-20261004/candidate-cd66/preflight.tsv,0,json,small_rows.length,0
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,rows,9
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,columns.length,2
-m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,columns[0],column_1
-m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,columns[1],column_2
+m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,columns[0],operation
+m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,columns[1],btf_id
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,malformed_rows,0
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,header_recognized,false
-m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,schema_known,false
-m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,schema_source,unknown
+m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,schema_known,true
+m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,outcomes.length,0
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,small_rows.length,9
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -6806,6 +6806,88 @@ m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,small_row
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,small_rows[8][0],cmp_mask
 m2-u-provider-pinned-20261004/candidate-cd66/koperation-ids.tsv,0,json,small_rows[8][1],29729
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/qemu-exit-code.txt,1,observation,text,0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,220,repeated_observation,occurrences,10
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,220,repeated_observation,last_source_line,7853
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,221,repeated_observation,occurrences,18
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,221,repeated_observation,last_source_line,26394
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,265,repeated_observation,occurrences,82
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,265,repeated_observation,last_source_line,31047
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,266,repeated_observation,occurrences,82
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,266,repeated_observation,last_source_line,31048
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,269,repeated_observation,occurrences,5
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,269,repeated_observation,last_source_line,29628
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,270,repeated_observation,occurrences,5
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,270,repeated_observation,last_source_line,29629
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,362,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,362,repeated_observation,last_source_line,5531
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,365,repeated_observation,occurrences,64
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,365,repeated_observation,last_source_line,30994
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,366,repeated_observation,occurrences,5
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,366,repeated_observation,last_source_line,30102
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,448,repeated_observation,occurrences,59
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,448,repeated_observation,last_source_line,30746
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,449,repeated_observation,occurrences,59
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,449,repeated_observation,last_source_line,30747
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1042,repeated_observation,occurrences,59
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1042,repeated_observation,last_source_line,30995
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1064,repeated_observation,occurrences,4
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1064,repeated_observation,last_source_line,3327
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1356,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1356,repeated_observation,last_source_line,22867
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1523,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1523,repeated_observation,last_source_line,10085
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2117,repeated_observation,occurrences,8
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2117,repeated_observation,last_source_line,31388
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2119,repeated_observation,occurrences,18
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2119,repeated_observation,last_source_line,31390
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2429,repeated_observation,occurrences,7
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2429,repeated_observation,last_source_line,29566
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2522,repeated_observation,occurrences,8
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2522,repeated_observation,last_source_line,26393
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2850,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2850,repeated_observation,last_source_line,20008
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3301,repeated_observation,occurrences,9
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3301,repeated_observation,last_source_line,30347
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3302,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3302,repeated_observation,last_source_line,25050
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3611,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3611,repeated_observation,last_source_line,12033
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3612,repeated_observation,occurrences,4
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3612,repeated_observation,last_source_line,18629
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3687,repeated_observation,occurrences,5
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3687,repeated_observation,last_source_line,18279
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4114,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4114,repeated_observation,last_source_line,7852
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4619,repeated_observation,occurrences,4
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4619,repeated_observation,last_source_line,25868
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4620,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4620,repeated_observation,last_source_line,18506
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5361,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5361,repeated_observation,last_source_line,5861
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5362,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5362,repeated_observation,last_source_line,7816
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5862,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5862,repeated_observation,last_source_line,13451
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7258,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7258,repeated_observation,last_source_line,24374
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8266,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8266,repeated_observation,last_source_line,25869
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8925,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8925,repeated_observation,last_source_line,30348
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9043,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9043,repeated_observation,last_source_line,18696
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9636,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9636,repeated_observation,last_source_line,19718
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9755,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9755,repeated_observation,last_source_line,24995
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18077,repeated_observation,occurrences,3
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18077,repeated_observation,last_source_line,28669
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19005,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19005,repeated_observation,last_source_line,22866
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25119,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25119,repeated_observation,last_source_line,25188
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30687,repeated_observation,occurrences,2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30687,repeated_observation,last_source_line,30990
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
@@ -6824,590 +6906,551 @@ m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,365,observation,
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,365,field,fd,-2
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,366,observation,text,LOAD_RESULT -22
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,435,observation,text,"libbpf: object '754__unit__clos': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,443,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,444,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,448,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,449,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,450,observation,text,libbpf: failed to load object '/objects/754__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1037,observation,text,calling kernel function get_signal is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1038,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1041,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1041,field,fd,-2
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1042,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1064,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1065,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1066,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1087,observation,text,libbpf: failed to find BTF for extern '__ebpfos_packed_ksys_mmap_pgoff': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1088,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1089,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1143,observation,text,"libbpf: object '1298__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1148,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1149,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1153,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1154,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1155,observation,text,libbpf: failed to load object '/objects/1298__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1355,observation,text,calling kernel function enable_cpuid is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1356,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1359,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1359,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1360,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1407,observation,text,"libbpf: object '1316__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1410,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1411,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1416,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1417,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1418,observation,text,libbpf: failed to load object '/objects/1316__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1522,observation,text,calling kernel function get_random_u16 is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1523,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1526,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1526,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1527,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1597,observation,text,"libbpf: object '1319__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1605,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1606,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1611,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1612,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1613,observation,text,libbpf: failed to load object '/objects/1319__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1975,observation,text,calling kernel function do_arch_prctl_64 is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1976,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1979,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1979,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,1980,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2030,observation,text,"libbpf: object '1347__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2034,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2035,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2114,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2117,observation,text,PROGRAM f_probe_entry PASS fd=6
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2117,field,fd,6
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2119,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2168,observation,text,"libbpf: object '1354__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2169,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2170,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2426,observation,text,processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2429,observation,text,PROGRAM f_probe_entry PASS fd=7
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2429,field,fd,7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2431,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2466,observation,text,libbpf: failed to find BTF for extern '__SCT__tp_func_x86_fpu_regs_deactivated': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2467,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2468,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2522,observation,text,OPEN_FAIL -4005
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2523,observation,text,LOAD_RESULT 1
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2586,observation,text,OPEN_FAIL -4005
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2587,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2636,observation,text,"libbpf: object '1443__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2640,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2641,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2645,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2646,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2647,observation,text,libbpf: failed to load object '/objects/1443__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2849,observation,text,calling kernel function set_task_blockstep is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2850,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2853,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2853,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2854,observation,text,LOAD_RESULT -13
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2883,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2884,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2885,observation,text,LOAD_RESULT 1
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2914,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2915,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2916,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2960,observation,text,"libbpf: object '2080__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2963,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,2964,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3020,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3023,observation,text,PROGRAM f_probe_entry PASS fd=7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3023,field,fd,7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3025,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3062,observation,text,"libbpf: object '2081__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3065,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3066,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3100,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3103,observation,text,PROGRAM f_probe_entry PASS fd=6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3103,field,fd,6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3105,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3155,observation,text,"libbpf: object '2139__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3160,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3161,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3165,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3166,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3167,observation,text,libbpf: failed to load object '/objects/2139__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3301,observation,text,R1 invalid mem access 'scalar'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3302,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3305,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3305,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3306,observation,text,LOAD_RESULT -13
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3327,observation,text,libbpf: failed to find BTF for extern '__SCT__apic_call_eoi': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3328,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3329,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3377,observation,text,"libbpf: object '2297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3380,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3381,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3385,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3386,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3387,observation,text,libbpf: failed to load object '/objects/2297__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3611,observation,text,R6 invalid mem access 'scalar'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3612,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3615,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3615,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3616,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3653,observation,text,"libbpf: object '2422__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3656,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3657,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3687,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3690,observation,text,PROGRAM f_probe_entry PASS fd=6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3690,field,fd,6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3692,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3759,observation,text,"libbpf: object '2470__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3764,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3765,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3772,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3773,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,3774,observation,text,libbpf: failed to load object '/objects/2470__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4084,observation,text,R1 type=scalar expected=fp
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4084,field,type,scalar
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4084,field,expected,fp
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4085,observation,text,"arg#0 arg#1 memory, len pair leads to invalid memory access"
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4086,observation,text,processed 21 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4089,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4089,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4090,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4114,observation,text,libbpf: failed to find BTF for extern 'init_top_pgt': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4115,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4116,observation,text,LOAD_RESULT 1
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4142,observation,text,libbpf: failed to find BTF for extern 'init_top_pgt': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4143,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4144,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4225,observation,text,"libbpf: object '2483__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4232,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4233,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4240,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4241,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4242,observation,text,libbpf: failed to load object '/objects/2483__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4619,observation,text,calling kernel function _raw_spin_lock is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4620,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4623,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4623,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4624,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4692,observation,text,"libbpf: object '2512__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4697,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4698,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4704,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4705,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4706,observation,text,libbpf: failed to load object '/objects/2512__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4963,observation,text,calling kernel function _raw_spin_lock_irqsave is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4964,observation,text,processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4967,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4967,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,4968,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5010,observation,text,"libbpf: object '2541__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5013,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5014,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5045,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5048,observation,text,PROGRAM f_probe_entry PASS fd=7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5048,field,fd,7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5050,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5099,observation,text,"libbpf: object '2721__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5103,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5104,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5108,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5109,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5110,observation,text,libbpf: failed to load object '/objects/2721__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5361,observation,text,calling kernel function try_release_thread_stack_to_cache is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5362,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5365,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5365,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5366,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5419,observation,text,"libbpf: object '2722__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5424,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5425,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5428,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5429,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5430,observation,text,libbpf: failed to load object '/objects/2722__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5531,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5534,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5534,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5535,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5588,observation,text,"libbpf: object '2723__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5592,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5593,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5597,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5598,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5599,observation,text,libbpf: failed to load object '/objects/2723__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5861,observation,text,calling kernel function try_release_thread_stack_to_cache is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5862,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5865,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5865,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5866,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5927,observation,text,"libbpf: object '2724__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5931,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5932,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5938,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5939,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5940,observation,text,libbpf: failed to load object '/objects/2724__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5942,observation,text,The function _printk with variable args is unsupported.
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5943,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5946,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5946,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5947,observation,text,LOAD_RESULT -22
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,5995,observation,text,"libbpf: object '2725__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6000,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6001,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6005,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6006,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6007,observation,text,libbpf: failed to load object '/objects/2725__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6098,observation,text,calling kernel function __get_file_rcu is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6099,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6102,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6102,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6103,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6200,observation,text,"libbpf: object '2732__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6210,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6211,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6217,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6218,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,6219,observation,text,libbpf: failed to load object '/objects/2732__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7057,observation,text,calling kernel function pgd_alloc is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7058,observation,text,processed 104 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7061,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7061,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7062,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7106,observation,text,"libbpf: object '2733__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7109,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7110,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7114,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7115,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7116,observation,text,libbpf: failed to load object '/objects/2733__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7257,observation,text,R6 invalid mem access 'scalar'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7258,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7261,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7261,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7262,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7316,observation,text,"libbpf: object '2735__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7321,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7322,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7326,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7327,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7328,observation,text,libbpf: failed to load object '/objects/2735__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7565,observation,text,calling kernel function _raw_spin_lock is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7566,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7569,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7569,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7570,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7619,observation,text,"libbpf: object '2740__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7622,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7623,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7628,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7629,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7630,observation,text,libbpf: failed to load object '/objects/2740__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7815,observation,text,calling kernel function kmem_cache_free is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7816,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7819,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7819,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7820,observation,text,LOAD_RESULT -13
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7852,observation,text,libbpf: failed to find BTF for extern 'init_top_pgt': -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7853,observation,text,OPEN_FAIL -2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7854,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7898,observation,text,"libbpf: object '2745__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7901,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7902,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7906,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7907,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,7908,observation,text,libbpf: failed to load object '/objects/2745__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8065,observation,text,calling kernel function dup_fd is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8066,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8069,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8069,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8070,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8114,observation,text,"libbpf: object '2746__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8117,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8118,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8122,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8123,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8124,observation,text,libbpf: failed to load object '/objects/2746__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8265,observation,text,calling kernel function copy_fs_struct is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8266,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8269,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8269,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8270,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8329,observation,text,"libbpf: object '2748__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8334,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8335,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8340,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8341,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8342,observation,text,libbpf: failed to load object '/objects/2748__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8924,observation,text,calling kernel function kmem_cache_alloc_noprof is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8925,observation,text,processed 23 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8928,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8928,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8929,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8971,observation,text,"libbpf: object '2752__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8972,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,8973,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9040,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9043,observation,text,PROGRAM f_probe_entry PASS fd=8
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9043,field,fd,8
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9045,observation,text,LOAD_RESULT 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9119,observation,text,OPEN_FAIL -4005
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9120,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9164,observation,text,"libbpf: object '2764__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9167,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9168,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9172,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9173,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9174,observation,text,libbpf: failed to load object '/objects/2764__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9495,observation,text,calling kernel function kernel_clone is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9496,observation,text,processed 55 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9499,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9499,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9500,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9534,observation,text,"libbpf: object '2770__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9535,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9536,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9636,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9639,observation,text,PROGRAM f_probe_entry PASS fd=6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9639,field,fd,6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9641,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9680,observation,text,"libbpf: object '2772__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9681,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9682,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9755,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9758,observation,text,PROGRAM f_probe_entry PASS fd=7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9758,field,fd,7
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9760,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9817,observation,text,"libbpf: object '2774__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9823,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9824,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9828,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9829,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,9830,observation,text,libbpf: failed to load object '/objects/2774__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10084,observation,text,calling kernel function unshare_fd is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10085,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10088,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10088,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10089,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10259,observation,text,"libbpf: object '2920__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10282,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10283,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10289,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10290,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,10291,observation,text,libbpf: failed to load object '/objects/2920__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12033,observation,text,R6 invalid mem access 'scalar'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12034,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12037,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12037,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12038,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12091,observation,text,"libbpf: object '2921__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12095,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12096,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12100,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12101,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12102,observation,text,libbpf: failed to load object '/objects/2921__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12380,observation,text,R1 invalid mem access 'scalar'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12381,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12384,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12384,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12385,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12429,observation,text,"libbpf: object '2923__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12432,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12433,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12437,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12438,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12439,observation,text,libbpf: failed to load object '/objects/2923__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12620,observation,text,calling kernel function call_rcu is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12621,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12624,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12624,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12625,observation,text,LOAD_RESULT -13
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12674,observation,text,OPEN_FAIL -4005
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12675,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12732,observation,text,"libbpf: object '2934__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12738,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12739,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12743,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12744,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,12745,observation,text,libbpf: failed to load object '/objects/2934__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13023,observation,text,calling kernel function do_exit is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13024,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13027,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13027,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13028,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13072,observation,text,"libbpf: object '2935__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13075,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13076,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13080,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13081,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13082,observation,text,libbpf: failed to load object '/objects/2935__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13221,observation,text,calling kernel function do_group_exit is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13222,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13225,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13225,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13226,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13266,observation,text,"libbpf: object '2936__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13267,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13268,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13451,observation,text,processed 38 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13454,observation,text,PROGRAM f_probe_entry PASS fd=6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13454,field,fd,6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13456,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13531,observation,text,"libbpf: object '2938__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13536,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13537,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13542,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13543,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,13544,observation,text,libbpf: failed to load object '/objects/2938__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14319,observation,text,calling kernel function _raw_read_lock is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14320,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14323,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14323,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14324,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14532,observation,text,"libbpf: object '2939__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14550,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14551,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14556,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14557,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,14558,observation,text,libbpf: failed to load object '/objects/2939__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17281,observation,text,R1 invalid mem access 'scalar'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17282,observation,text,processed 36 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17285,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17285,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17286,observation,text,LOAD_RESULT -13
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17349,observation,text,OPEN_FAIL -4005
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17350,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17401,observation,text,"libbpf: object '2945__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17405,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17406,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17410,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17411,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17412,observation,text,libbpf: failed to load object '/objects/2945__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17655,observation,text,calling kernel function pid_child_should_wake is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17656,observation,text,processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17659,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17659,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17660,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17712,observation,text,"libbpf: object '2946__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17717,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17718,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17722,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17723,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17724,observation,text,libbpf: failed to load object '/objects/2946__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17942,observation,text,calling kernel function get_task_pid is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17943,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17946,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17946,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17947,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17989,observation,text,"libbpf: object '2993__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17992,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17993,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17997,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17998,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,17999,observation,text,libbpf: failed to load object '/objects/2993__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18076,observation,text,calling kernel function handle_softirqs is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18077,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18080,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18080,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18081,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18122,observation,text,"libbpf: object '3001__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18125,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18126,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18156,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18159,observation,text,PROGRAM f_probe_entry PASS fd=6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18159,field,fd,6
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18161,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18211,observation,text,"libbpf: object '3003__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18215,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18216,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18219,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18220,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18221,observation,text,libbpf: failed to load object '/objects/3003__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18279,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18282,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18282,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18283,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18335,observation,text,"libbpf: object '3125__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18340,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18341,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18345,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18346,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18347,observation,text,libbpf: failed to load object '/objects/3125__unit__closure.o'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18505,observation,text,calling kernel function _raw_spin_lock is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18506,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18509,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18509,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18510,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18554,observation,text,"libbpf: object '3126__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18555,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18556,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18629,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18632,observation,text,PROGRAM f_probe_entry PASS fd=8
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18632,field,fd,8
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18634,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18668,observation,text,"libbpf: object '3139__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18669,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18670,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18693,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18696,observation,text,PROGRAM f_probe_entry PASS fd=8
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18696,field,fd,8
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18698,observation,text,LOAD_RESULT 0
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18752,observation,text,"libbpf: object '3159__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18757,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18758,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18762,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18763,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,18764,observation,text,libbpf: failed to load object '/objects/3159__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19005,observation,text,calling kernel function _raw_spin_lock_irq is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19006,observation,text,processed 27 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19009,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19009,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19010,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19061,observation,text,"libbpf: object '3160__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19065,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19066,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19070,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19071,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19072,observation,text,libbpf: failed to load object '/objects/3160__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19361,observation,text,calling kernel function retarget_shared_pending is not allowed
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19362,observation,text,processed 43 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19365,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19365,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19366,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19411,observation,text,"libbpf: object '3162__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19415,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19416,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19420,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19421,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19422,observation,text,libbpf: failed to load object '/objects/3162__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19539,observation,text,calling kernel function recalc_sigpending_tsk is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19540,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19543,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19543,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19544,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19581,observation,text,"libbpf: object '3163__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19584,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19585,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19588,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19589,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19590,observation,text,libbpf: failed to load object '/objects/3163__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19717,observation,text,R2 invalid mem access 'scalar'
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19718,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19721,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19721,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19722,observation,text,LOAD_RESULT -13
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19774,observation,text,"libbpf: object '3164__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19779,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19780,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19784,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19785,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,19786,observation,text,libbpf: failed to load object '/objects/3164__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20007,observation,text,calling kernel function try_to_wake_up is not allowed
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20008,observation,text,processed 25 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20011,observation,text,PROGRAM f_probe_entry FAIL fd=-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20011,field,fd,-2
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20012,observation,text,LOAD_RESULT -13
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20069,observation,text,OPEN_FAIL -4005
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20070,observation,text,LOAD_RESULT 1
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20118,observation,text,"libbpf: object '3171__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20121,observation,text,libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20122,observation,text,libbpf: Detection of kernel full range LDIMM64 support support failed: -EINVAL
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20126,observation,text,libbpf: prog 'f_probe_entry': BPF program load failed: -EACCES
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20127,observation,text,libbpf: prog 'f_probe_entry': failed to load: -EACCES
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20128,observation,text,libbpf: failed to load object '/objects/3171__unit__closure.o'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20429,observation,text,R9 invalid mem access 'scalar'
 m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20430,observation,text,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
-m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20433,observation,text,PROGRAM f_probe_entry FAIL fd=-2
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20486,observation,text,"libbpf: object '3172__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20498,observation,text,libbpf: failed to load object '/objects/3172__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20703,observation,text,math between map_value pointer and 8224014511697361600 is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20704,observation,text,processed 30 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20764,observation,text,"libbpf: object '3177__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,20776,observation,text,libbpf: failed to load object '/objects/3177__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21100,observation,text,calling kernel function do_dec_rlimit_put_ucounts is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21101,observation,text,processed 54 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21151,observation,text,"libbpf: object '3191__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21161,observation,text,libbpf: failed to load object '/objects/3191__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21406,observation,text,processed 31 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21469,observation,text,"libbpf: object '3192__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21480,observation,text,libbpf: failed to load object '/objects/3192__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21889,observation,text,calling kernel function __dequeue_signal is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21890,observation,text,processed 37 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21944,observation,text,"libbpf: object '3193__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,21954,observation,text,libbpf: failed to load object '/objects/3193__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,22614,observation,text,processed 96 insns (limit 1000000) max_states_per_insn 0 total_states 7 peak_states 7 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,22673,observation,text,"libbpf: object '3196__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,22686,observation,text,libbpf: failed to load object '/objects/3196__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,22924,observation,text,"libbpf: object '3204__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,22935,observation,text,libbpf: failed to load object '/objects/3204__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,23314,observation,text,"libbpf: object '3221__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,23331,observation,text,libbpf: failed to load object '/objects/3221__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,24000,observation,text,calling kernel function __wake_up_common_lock is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,24001,observation,text,processed 26 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,24165,observation,text,"libbpf: object '3233__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,24175,observation,text,libbpf: failed to load object '/objects/3233__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,24463,observation,text,"libbpf: object '3234__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,24480,observation,text,libbpf: failed to load object '/objects/3234__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25027,observation,text,"libbpf: object '3257__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25090,observation,text,"libbpf: object '3258__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25119,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25159,observation,text,"libbpf: object '3260__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25240,observation,text,"libbpf: object '3261__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25251,observation,text,libbpf: failed to load object '/objects/3261__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25434,observation,text,calling kernel function _copy_from_user is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25435,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25487,observation,text,"libbpf: object '3297__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25499,observation,text,libbpf: failed to load object '/objects/3297__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25603,observation,text,calling kernel function __task_pid_nr_ns is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25604,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25665,observation,text,"libbpf: object '3318__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25678,observation,text,libbpf: failed to load object '/objects/3318__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25924,observation,text,"libbpf: object '3389__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,25935,observation,text,libbpf: failed to load object '/objects/3389__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,26308,observation,text,calling kernel function pwq_tryinc_nr_active is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,26309,observation,text,processed 63 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,26456,observation,text,"libbpf: object '3392__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,26468,observation,text,libbpf: failed to load object '/objects/3392__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27187,observation,text,math between map_value pointer and register with unbounded min value is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27188,observation,text,processed 88 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27243,observation,text,"libbpf: object '3404__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27254,observation,text,libbpf: failed to load object '/objects/3404__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27446,observation,text,calling kernel function __radix_tree_lookup is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27447,observation,text,processed 34 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27563,observation,text,"libbpf: object '3405__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,27581,observation,text,libbpf: failed to load object '/objects/3405__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,28727,observation,text,"libbpf: object '3413__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,29563,observation,text,processed 169 insns (limit 1000000) max_states_per_insn 0 total_states 9 peak_states 9 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,29620,observation,text,"libbpf: object '3414__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,29630,observation,text,libbpf: failed to load object '/objects/3414__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30097,observation,text,math between fp pointer and 7046029254386353131 is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30098,observation,text,processed 53 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30138,observation,text,"libbpf: object '3418__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30145,observation,text,libbpf: failed to load object '/objects/3418__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30406,observation,text,"libbpf: object '3442__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30418,observation,text,libbpf: failed to load object '/objects/3442__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30687,observation,text,calling kernel function __queue_work is not allowed
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30688,observation,text,processed 52 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30738,observation,text,"libbpf: object '3487__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30748,observation,text,libbpf: failed to load object '/objects/3487__unit__closure.o'
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,30991,observation,text,processed 46 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,31043,observation,text,"libbpf: object '3502__unit__clo': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step..."
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,31385,observation,text,processed 58 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,31395,observation,text,Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000100
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/guest.log,31395,field,exitcode,0x00000100
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/kernel-head.txt,1,observation,text,73956b48b7c56940d4032fc2a2af2c8cc65ed42f
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,.length,100
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[0].unit,129
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[0].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[0].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[0].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/129.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[1].unit,747
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[1].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[1].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[1].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/747.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[2].unit,754
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[2].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[2].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[2].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/754.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[3].unit,927
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[3].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[3].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[3].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/927.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[4].unit,1070
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[4].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[4].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[4].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1070.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[5].unit,1298
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[5].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[5].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[5].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1298.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[6].unit,1316
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[6].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[6].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[6].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1316.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[7].unit,1319
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[7].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[7].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[7].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1319.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[8].unit,1347
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[8].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[8].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[8].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1347.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[9].unit,1354
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[9].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[9].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[9].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1354.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[10].unit,1359
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[10].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[10].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[10].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1359.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[11].unit,1363
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[11].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[11].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[11].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1363.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[12].unit,1365
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[12].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[12].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[12].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1365.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[13].unit,1443
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[13].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[13].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[13].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1443.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[14].unit,1905
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[14].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[14].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[14].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/1905.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[15].unit,2017
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[15].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[15].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[15].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2017.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[16].unit,2080
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[16].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[16].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[16].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2080.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[17].unit,2081
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[17].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[17].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[17].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2081.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[18].unit,2139
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[18].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[18].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[18].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2139.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[19].unit,2147
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[19].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[19].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[19].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2147.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[20].unit,2297
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[20].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[20].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[20].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2297.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[21].unit,2422
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[21].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[21].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[21].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2422.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[22].unit,2470
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[22].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[22].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[22].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2470.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[23].unit,2476
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[23].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[23].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[23].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2476.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[24].unit,2482
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[24].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[24].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[24].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2482.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[25].unit,2483
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[25].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[25].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[25].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2483.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[26].unit,2512
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[26].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[26].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[26].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2512.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[27].unit,2541
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[27].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[27].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[27].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2541.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[28].unit,2721
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[28].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[28].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[28].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2721.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[29].unit,2722
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[29].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[29].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[29].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2722.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[30].unit,2723
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[30].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[30].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[30].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2723.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[31].unit,2724
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[31].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[31].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[31].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2724.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[32].unit,2725
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[32].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[32].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[32].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2725.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[33].unit,2732
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[33].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[33].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[33].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2732.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[34].unit,2733
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[34].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[34].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[34].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2733.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[35].unit,2735
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[35].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[35].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[35].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2735.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[36].unit,2740
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[36].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[36].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[36].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2740.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[37].unit,2743
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[37].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[37].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[37].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2743.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[38].unit,2745
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[38].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[38].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[38].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2745.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[39].unit,2746
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[39].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[39].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[39].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2746.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[40].unit,2748
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[40].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[40].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[40].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2748.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[41].unit,2752
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[41].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[41].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[41].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2752.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[42].unit,2757
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[42].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[42].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[42].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2757.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[43].unit,2764
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[43].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[43].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[43].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2764.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[44].unit,2770
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[44].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[44].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[44].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2770.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[45].unit,2772
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[45].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[45].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[45].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2772.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[46].unit,2774
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[46].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[46].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[46].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2774.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[47].unit,2920
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[47].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[47].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[47].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2920.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[48].unit,2921
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[48].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[48].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[48].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2921.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[49].unit,2923
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[49].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[49].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[49].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2923.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[50].unit,2924
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[50].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[50].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[50].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2924.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[51].unit,2934
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[51].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[51].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[51].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2934.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[52].unit,2935
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[52].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[52].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[52].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2935.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[53].unit,2936
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[53].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[53].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[53].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2936.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[54].unit,2938
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[54].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[54].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[54].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2938.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[55].unit,2939
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[55].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[55].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[55].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2939.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[56].unit,2943
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[56].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[56].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[56].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2943.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[57].unit,2945
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[57].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[57].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[57].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2945.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[58].unit,2946
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[58].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[58].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[58].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2946.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[59].unit,2993
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[59].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[59].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[59].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/2993.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[60].unit,3001
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[60].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[60].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[60].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3001.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[61].unit,3003
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[61].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[61].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[61].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3003.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[62].unit,3125
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[62].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[62].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[62].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3125.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[63].unit,3126
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[63].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[63].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[63].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3126.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[64].unit,3139
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[64].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[64].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[64].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3139.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[65].unit,3159
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[65].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[65].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[65].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3159.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[66].unit,3160
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[66].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[66].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[66].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3160.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[67].unit,3162
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[67].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[67].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[67].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3162.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[68].unit,3163
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[68].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[68].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[68].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3163.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[69].unit,3164
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[69].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[69].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[69].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3164.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[70].unit,3170
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[70].function,unit
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[70].mode,closure
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[70].object,/workspaces/repository/results/m2-u-provider-pinned-20261004/candidate-cd66/objects/3170.o
+m2-u-provider-pinned-20261004/candidate-cd66/guests/0/cases.json,0,json,[71].unit,3171

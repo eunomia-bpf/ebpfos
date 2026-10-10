@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][4],cix+e21lbW9yeX0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
+q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][5],dm9pZCAoaTY0KQ==
+q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][6],1
 q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][7],call
 q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][8],13
 q-flush-kernel-selected-20261004/run/machine-table.tsv,0,json,small_rows[719][9],0
@@ -3303,3 +3306,16 @@ q-flush-kernel-selected-20261004/driver.log,2,observation,text,total=1 bpf=0 ver
 q-flush-kernel-selected-20261004/driver.log,2,field,total,1
 q-flush-kernel-selected-20261004/driver.log,2,field,bpf,0
 q-flush-kernel-selected-20261004/driver.log,2,field,verified,0
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,regular_files,77
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,member_bytes,13786591
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..cpp,12
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..so,11
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..log,36
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,8
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..bc,1
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..py,2
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..txt,3
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..ll,1
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions.[no suffix],2
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,extensions..json,1
+q-flush-kernel-selected-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,11

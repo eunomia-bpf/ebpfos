@@ -67,12 +67,12 @@ q-invlpg-scalar-canonical-20261004/inventory/bindings.tsv,0,json,outcomes.length
 q-invlpg-scalar-canonical-20261004/inventory/bindings.tsv,0,json,small_rows.length,0
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,rows,9
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,columns.length,2
-q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,columns[0],column_1
-q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,columns[1],column_2
+q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,columns[0],operation
+q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,columns[1],btf_id
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,malformed_rows,0
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,header_recognized,false
-q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,schema_known,false
-q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,schema_source,unknown
+q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,schema_known,true
+q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,outcomes.length,0
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,small_rows.length,9
 q-invlpg-scalar-canonical-20261004/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -7819,4 +7819,3 @@ q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv
 q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][5],
 q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][6],1
 q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][7],module
-q-invlpg-scalar-canonical-20261004/standard/ready-koperations/lowering-table.tsv,0,json,small_rows[487][8],1

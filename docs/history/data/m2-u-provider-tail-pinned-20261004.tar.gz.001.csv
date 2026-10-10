@@ -227,7 +227,10 @@ m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,header_r
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,schema_known,true
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,schema_source,named header
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,counts.first_failure.,1
-m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,outcomes.length,0
+m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,outcomes.length,1
+m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,outcomes[0].id,13561
+m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,outcomes[0].function,vfs_create_mount
+m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,outcomes[0].first_failure,
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,numeric.internal_calls.count,1
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,numeric.internal_calls.min,2.0
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/coverage.tsv,0,json,numeric.internal_calls.max,2.0
@@ -8323,6 +8326,3 @@ m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,sma
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,small_rows[616][9],1
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,small_rows[616][10],1
 m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,small_rows[616][11],module_export_metadata
-m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,small_rows[617].length,12
-m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,small_rows[617][0],618
-m2-u-provider-tail-pinned-20261004/vfs-create-mount/machine-table.tsv,0,json,small_rows[617][1],module_asm

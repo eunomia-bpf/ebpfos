@@ -1,10 +1,4 @@
 member,line_in_preview,record,key,value
-q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][4],PSptLD17QGNjc30sZXIsKm0sfnttZW1vcnl9LH57ZGlyZmxhZ30sfntmcHNyfSx+e2ZsYWdzfQ==
-q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][5],aTggKHB0ciwgaTY0LCBwdHIp
-q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][6],1
-q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][7],call
-q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][8],5
-q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][9],1
 q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][10],1
 q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[21][11],kop_atomic64_add
 q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[22].length,12
@@ -8481,3 +8475,9 @@ q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small
 q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[673][7],module
 q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[673][8],1
 q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[673][9],1
+q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[673][10],1
+q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[673][11],unmapped
+q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[674].length,12
+q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[674][0],675
+q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[674][1],module_asm
+q-feature-effect-canonical-20261004/tlb-debug-run/machine-table.tsv,0,json,small_rows[674][2],others

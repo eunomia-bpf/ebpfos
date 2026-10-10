@@ -16,17 +16,27 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
+- `m2-u-selector-pinned-20261004/full-load/guest-6/guest.log`: libbpf: object '12978__unit__cl': failed (-22) to create BPF token from '/sys/fs/bpf', skipping optional step...
+- `m2-u-selector-pinned-20261004/full-load/guest-6/guest.log`: libbpf: Error in probe_ldimm64_full_range_off(): Program unexpectedly failed with message: .
+- `m2-u-selector-pinned-20261004/full-load/guest-6/qemu-exit-code.txt`: 0
 - `m2-u-selector-pinned-20261004/full-load/guest-6/guest.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `m2-u-selector-pinned-20261004/full-load/guest-6/guest.log`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
-- `m2-u-selector-pinned-20261004/full-load/guest-6/qemu-exit-code.txt`: 0
-- `m2-u-selector-pinned-20261004/full-load/guest-2/guest.log`: libbpf: failed to load object '/objects/6452__unit__closure.o'
-- `m2-u-selector-pinned-20261004/full-load/guest-2/guest.log`: infinite loop detected at insn 14
 - `m2-u-selector-pinned-20261004/full-load/guest-2/guest.log`: processed 67 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+- `m2-u-selector-pinned-20261004.tar.gz:artifact-counts`: regular_files=66
+- `m2-u-selector-pinned-20261004.tar.gz:artifact-counts`: member_bytes=17206742
 
-The extract contains 14,671 observation/field/table rows from 10 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 10,913 observation/field/table rows from 11 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 66 regular files and read 55 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 66 regular files and read 56 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [m2-u-selector-pinned-20261004.tar.gz.001.csv](m2-u-selector-pinned-20261004.tar.gz.001.csv), [m2-u-selector-pinned-20261004.tar.gz.002.csv](m2-u-selector-pinned-20261004.tar.gz.002.csv).

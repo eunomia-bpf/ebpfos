@@ -1,5 +1,4 @@
 member,line_in_preview,record,key,value
-m3-slice-cut-mapfix-full-20261004/machine-table.tsv,0,json,small_rows[401][1],module_asm
 m3-slice-cut-mapfix-full-20261004/machine-table.tsv,0,json,small_rows[401][2],others
 m3-slice-cut-mapfix-full-20261004/machine-table.tsv,0,json,small_rows[401][3],LnNlY3Rpb24gIi5leHBvcnRfc3ltYm9sIiwiYSIgOyBfX2V4cG9ydF9zeW1ib2xfZ2VuZXJpY19maWxlX2xsc2VlazogOyAuYXNjaXogIiIgOyAuYXNjaWkgIiIgIlwwIiA7IC5iYWxpZ24gOCA7IC5xdWFkIGdlbmVyaWNfZmlsZV9sbHNlZWsgOyAucHJldmlvdXM=
 m3-slice-cut-mapfix-full-20261004/machine-table.tsv,0,json,small_rows[401][4],
@@ -7327,3 +7326,20 @@ m3-slice-cut-mapfix-full-20261004/inputs.json,0,json,lower_dynamic_memset,true
 m3-slice-cut-mapfix-full-20261004/inputs.json,0,json,memset_revision,04f2563d3cc93dd59b3afdd8acb49792ad5ca465
 m3-slice-cut-mapfix-full-20261004/inputs.json,0,json,checked_output_root_revision,f75228aa7360e6bc7959a22e170135eaf0f5df35
 m3-slice-cut-mapfix-full-20261004/inputs.json,0,json,global_data_probe,syscall
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,regular_files,352
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,member_bytes,15595129
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..cpp,12
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..so,12
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..log,281
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..tsv,14
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..txt,14
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..sha256,1
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..json,2
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..bc,1
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..py,2
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..h,1
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..o,10
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions..ll,1
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,extensions.[no suffix],1
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,12
+m3-slice-cut-mapfix-full-20261004.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,10
