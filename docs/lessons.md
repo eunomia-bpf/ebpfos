@@ -2,7 +2,7 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
-Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md) and [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) record prior scope and coverage. The [current continuation](history/2026-10-10-lessons-current-continuation.md) extends the full review through source `e9bd3a3d`, with current compiler/runtime findings first and short earlier-workload records afterward. Later lanes’ additions remain in this shared index.
+Add a new finding with its implementation commit; update the existing lesson when the same trap recurs. Rules remain in AGENTS.md, design.md or implementation.md; detailed idiom arguments remain in docs/idioms/. The [first history review](history/2026-10-10-lessons-review.md), [its continuation](history/2026-10-10-lessons-review-continuation.md), [ordered end-state review](history/2026-10-10-lessons-end-state-review.md) and [current continuation](history/2026-10-10-lessons-current-continuation.md) record prior scope and coverage. History ownership is [H1 through September](history/before-2026-10-problems.md), [H2 October 1–6](history/2026-10-01-to-06-problems.md), and [LS October 6–10](history/2026-10-06-to-now-problems.md), reviewed through source `d3f05b5f`. Current compiler/runtime findings were completed first; earlier unrelated workloads retain short individual records. Later lanes’ additions remain in this shared index. Edit single lines by hand; do not regenerate the index.
 
 ## Compilation and lifting
 
@@ -146,6 +146,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Reusing an address let an old waker reach a new object's waiter](lessons/px1-futex-address-reuse.md) — An empty retired wait queue did not drain an actor holding the same private futex address.
 - [Futex restart retained the deadline but returned to the old address](lessons/px1-futex-restart-address-deadline.md) — Kernel restart used saved original arguments after the queued registration had moved.
 - [Retrying a full futex timeout extended the original wait](lessons/futex-relative-timeout-replay.md) — A fresh relative duration discarded time already spent in the outstanding wait.
 - [SA_RESTART did not restart this handled futex interruption](lessons/futex-handled-signal-restart.md) — Transparent retry would change a measured EINTR outcome even with the right address and deadline.
@@ -221,11 +222,10 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [Moving a futex queue did not move the sleeping call's pointer](lessons/px1-futex-key-saved-pointer.md) — Requeue fixed the waking key while resumed code still read its original predicate address.
 
-- [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md).
+- [More recovery calls did not remove native timing history monotonically](lessons/px2-history-recovery-nonmonotonic.md) — Longer warmup changed short-batch paired signs rather than establishing history independence.
 
-- [Reusing an address let an old waker reach a new object's waiter](lessons/px1-futex-address-reuse.md).
 
-- [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md).
+- [Native history effects depended on the complete batch call structure](lessons/px2-direct-history-batch-context.md) — Making the measured call direct left surrounding control flow and addresses as timing variables.
 
 ## Measurement
 

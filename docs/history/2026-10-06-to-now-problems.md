@@ -1,0 +1,230 @@
+# October 6–10 problems and lessons
+
+This is LS's end-state-era review, through
+[d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74](https://github.com/eunomia-bpf/ebpfos/commit/d3f05b5f898a6dd308a0f7dd39a1e250f93e0f74).
+H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
+[October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
+H2 records the abandoned routes, while this review follows the end-state
+decision into compilation, static admission and runtime obligations. The
+[grouped lesson index](../lessons.md) includes all three eras. Each linked
+lesson contains its evidence and trade-offs; this collection introduces no
+additional product rule.
+
+## Review boundary and method
+
+The complete parent chronology through the boundary contains **4,799 commits**,
+including **1,741 dated October 6 or later** and **113 after** the preceding
+[review boundary e9bd3a3d](2026-10-10-lessons-current-continuation.md).
+The in-place Git corpus scan covered **809 history files**, including
+**417 Markdown records**, and **30 idiom files**, reading 70,538,731 bytes
+after expanding compressed text in memory. The detailed source inventories
+and earlier corrective-diff reviews remain in the
+[first review](2026-10-10-lessons-review.md),
+[continuation](2026-10-10-lessons-review-continuation.md),
+[ordered end-state review](2026-10-10-lessons-end-state-review.md) and
+[current continuation](2026-10-10-lessons-current-continuation.md).
+Stopped-lane source and results descriptions in `docs/history/` were included;
+moving their paths does not reactivate their architecture.
+
+Inspected all **44 changes to docs/design.md**, including its deleted prior
+contents at [1e9d979e](https://github.com/eunomia-bpf/ebpfos/commit/1e9d979e).
+Ten belong to this era; no design-file change occurs after e9bd3a3d through
+this boundary. The full chronology and corpus inventory guide the review;
+individual conclusions rely on the linked corrective commits, reports and
+recorded tests, not on file counts or keyword matches alone. Later concurrent
+source findings are outside this fixed review, even when their entries are
+already present in the shared index.
+
+| Date | Design change inspected | Implication and lesson |
+| --- | --- | --- |
+| 2026-10-06 | [4fc6ead1](https://github.com/eunomia-bpf/ebpfos/commit/4fc6ead1) | End state only; remove transitional consumers as well as their implementations: [removal](../lessons/transitional-removal.md). |
+| 2026-10-06 | [d26c6686](https://github.com/eunomia-bpf/ebpfos/commit/d26c6686), [342f8746](https://github.com/eunomia-bpf/ebpfos/commit/342f8746) | State the safety and switching obligations; moving their section does not establish them: [proof scope](../lessons/switching-proof-scope.md). |
+| 2026-10-06 | [b741552c](https://github.com/eunomia-bpf/ebpfos/commit/b741552c), [7a03732b](https://github.com/eunomia-bpf/ebpfos/commit/7a03732b) | Functional grouping gives way to function write sets and type layout users as safety units: [function/type units](../lessons/function-type-safety-units.md). |
+| 2026-10-07 | [2b4ae4d7](https://github.com/eunomia-bpf/ebpfos/commit/2b4ae4d7) | Kernel views widened the design before the core was admitted: [scope before core](../lessons/scope-before-core.md). |
+| 2026-10-07 | [3ccb12e3](https://github.com/eunomia-bpf/ebpfos/commit/3ccb12e3) | Static-call trampolines represent mutable bindings: [static calls](../lessons/static-call-bindings.md). |
+| 2026-10-07 | [3ef891ec](https://github.com/eunomia-bpf/ebpfos/commit/3ef891ec) | Indirect calls require closed verified target sets: [callx](../lessons/indirect-callx.md). |
+| 2026-10-07 | [ce08e6a5](https://github.com/eunomia-bpf/ebpfos/commit/ce08e6a5) | Replace pilot/document accumulation with one whole-image batch: [course correction](../lessons/whole-image-course-correction.md). |
+| 2026-10-09 | [6243b3af](https://github.com/eunomia-bpf/ebpfos/commit/6243b3af) | Reuse actual compiler and stock-load evidence offline: [cache validity](../lessons/offline-cache-validity.md). |
+
+## Compilation and lifting
+
+These records follow the per-function C++ compiler route. Their historical
+precursors—exact-text assembly, whole-closure compilation, Python/regex
+generators and two divergent pipelines—are separately documented in
+[H2](2026-10-01-to-06-problems.md). The current records preserve the next
+failure after each repair rather than declaring a compiled body complete.
+
+| Period | Problem and evidence-bearing lesson | Outcome or remaining obligation |
+| --- | --- | --- |
+| October 6–7 | [Non-text sections](../lessons/nontext-sections.md) | Section conventions and their source records remain compilation dependencies. |
+| October 7–10 | [Flags and atomicity](../lessons/machine-flags-and-atomicity.md) | Instruction decoding alone does not preserve flags, widths or atomic effects. |
+| October 7–10 | [Exception-table types](../lessons/exception-table-types.md) | Preserve the source recovery edge and output registers. |
+| October 9–10 | [Warnings versus terminal traps](../lessons/warning-versus-terminal-traps.md) | The same UD2 spelling has different behavior under callsite metadata. |
+| October 10 | [Linked instruction addresses](../lessons/linked-mc-pcs.md) | Cross-section branch targets need linked virtual addresses. |
+| October 10 | [Inactive exception records](../lessons/inert-exception-records.md) | Configured NOPs and direct internal branches do not retain a fault edge. |
+| October 10 | [Branch register facts](../lessons/mc-branch-register-facts.md) | A known direct CFG edge must not erase preserved facts. |
+| October 9–10 | [Unselected loop canonicalization](../lessons/unselected-loop-canonicalization.md) | LCSSA broke later field proofs even when no loop was selected for unrolling. |
+| October 9–10 | [Undefined integer call operands](../lessons/undefined-integer-call-operands.md) | A source undefined scalar still needs a defined physical BPF call argument. |
+| October 9–10 | [Constant table bounds](../lessons/immutable-table-bounds.md) | Quotient arithmetic and physical scalar packing differ from logical cell bounds. |
+| October 10 | [Nested modular addresses](../lessons/nested-table-modular-addresses.md) | Preserve the complete address, including row crossing and wraparound. |
+| October 10 | [Complete address chains](../lessons/constant-storage-address-chains.md) | Final GEP matching missed earlier rows and dense record fields; original decoder execution matched 4,096 KVM pairs. |
+| October 10 | [Public aggregate call binding](../lessons/public-aggregate-call-binding.md) | Bound calls can inline while exports retain their prototypes; independent aggregate exports remain unsupported. |
+| October 10 | [Extracted global definition](../lessons/extracted-global-definition.md) | Selecting the function alone left a real state definition external to libbpf. |
+| October 10 | [Overflow libcalls](../lessons/backend-overflow-libcalls.md) | Lower both product and overflow before backend expansion; original 1,701-slot verifier body not yet admitted. |
+| October 10 | [Selected table addresses](../lessons/selected-constant-table-addresses.md) | Optimized pointer-select table reads still lose verifier bounds; a scalar input builder only isolates arithmetic. |
+| October 10 | [Call-packet lifetimes](../lessons/scalar-argument-packet-lifetimes.md) | Sequential compiler-owned scalar copies can reuse stack after their calls; overlapping source objects cannot. |
+| October 10 | [Initialized array atomic spans](../lessons/initialized-array-atomic-span.md) | Exact initialized scalar arrays repaired three original stock admissions; source concurrency is not proved by sequential equality. |
+| October 10 | [Padding control layout](../lessons/padding-control-target-layout.md) | A fixture's custom padding ceased to apply after BPF DataLayout conversion. |
+| October 9–10 | [Source load width](../lessons/source-load-width-and-alignment.md) | Weak alignment split an eight-byte GS read; restore the actual source alignment. |
+| October 10 | [Source alignment versus BPF storage](../lessons/source-alignment-versus-verifier-storage.md) | Faithful unlocked x86 accesses can still be unsupported on stock BPF stack storage. |
+| October 9–10 | [Callable-storage derived pointers](../lessons/callable-storage-derived-pointers.md) | Derived addresses must retain code-storage effects. |
+| October 10 | [Numeric code-storage origin](../lessons/numeric-code-storage-origin.md) | Casts and arithmetic cannot erase an unresolved effect; no new binding target or admission is claimed. |
+| October 10 | [Native array-member bounds](../lessons/array-member-bounds-versus-allocation.md) | Whole-allocation inbounds can still reach an adjacent callback member. |
+| October 9–10 | [Loop-carried pointer types](../lessons/pointer-type-recovery-cycles.md) | Check every backedge against its anchor; inferred metadata does not grant memory authority. |
+
+## Verification model
+
+| Period | Problem and evidence-bearing lesson | Outcome or remaining obligation |
+| --- | --- | --- |
+| October 6–10 | [Typed-memory model](../lessons/typed-memory-model.md) | Narrow field and provenance rules leave the coherent object/value/lifetime contract open. |
+| October 9–10 | [Per-CPU instance arrays](../lessons/percpu-instance-arrays.md) | Retired because they changed Linux addresses; compilation gains did not justify a new representation. |
+| October 9–10 | [DATASEC producer type](../lessons/btf-datasec-pointer.md) | Extent description loaded; pointer-to-DATASEC prototype did not. |
+| October 9–10 | [Per-CPU section delta](../lessons/percpu-delta.md) | A scalar offset does not become a typed section base. |
+| October 9–10 | [Loaded pointer provenance](../lessons/loaded-pointer-is-scalar.md) | Reading address bytes through PTR_TO_MEM still yields a scalar. |
+| October 8–10 | [Current-CPU identity](../lessons/percpu-pointer-cpu-identity.md) | Object lifetime alone does not keep a migrating holder on the named CPU. |
+| October 8–10 | [Destination field versus value type](../lessons/px2-field-authority-value-type.md) | Candidate admitted scalar 7 into a pointer field; unsafe code never executed and patch was reversed. |
+| October 9–10 | [Optional program BTF](../lessons/px2-optional-program-btf.md) | Discarded BTF made a supposed global typed-contract control uninterpretable. |
+| October 10 | [Canonical global BTF ambiguity](../lessons/canonical-global-btf-ambiguity.md) | Five inlined current-task outputs matched, but canonical global task_struct resolution still failed. |
+| October 10 | [Typed helper versus instruction emission](../lessons/typed-helper-versus-instruction-emission.md) | Earlier admitted helper still called native code in JIT text; later single-GS control has narrower scope. |
+| October 8–10 | [Execution context](../lessons/execution-context.md) | A callable prototype does not establish sleep, IRQ, RCU or CPU protection. |
+| October 10 | [Inherited protection/local unlock](../lessons/inherited-protection-and-local-unlock.md) | Balanced controls passed, four negatives rejected; arbitrary entry/lifetime contracts remain untested. |
+| October 8–10 | [KOperation result contracts](../lessons/koperation-scalar-and-irq-token.md) | Scalars, pointer capabilities and saved IRQ tokens require different contracts. |
+| October 8–10 | [Fault semantics](../lessons/fault-semantics.md) | Accepted fault recovery is not necessarily native Linux recovery. |
+| October 10 | [Safe MSR fault status](../lessons/msr-safe-fault-status.md) | Recovery returns both zero value and −EIO; ordinary MOV register retention differs. |
+| October 10 | [Partial user-copy prefix](../lessons/user-copy-partial-prefix.md) | Normalized helper errors concealed seven expected differences in 48 native-carrier cases. |
+| October 10 | [User residency and sleeping](../lessons/user-memory-residency-and-sleeping.md) | Valid mappings can fault successfully while nofault reads fail. |
+| October 10 | [Acquire/release instruction selection](../lessons/llvm18-acquire-release-selection.md) | LLVM 18 could not select the unchanged atomic load/store; stronger locked scratch is a diagnostic alternative. |
+| October 10 | [x86 publication negative controls](../lessons/x86-message-publication-controls.md) | Same emitted instructions gave no ordering distinction; reversed controls exposed stale values. |
+
+## Components and switching
+
+These native KVM controls identify runtime obligations by changing data or
+registrations. They do not replace kernel code or prove the compiled switching
+runtime. The original models and closures in the
+[switching proof lesson](../lessons/switching-proof-scope.md) predate admitted
+subsystems. The [function/type lesson](../lessons/function-type-safety-units.md)
+also records residual component-authority wording in Design Safety; the
+inconsistency remains visible rather than silently reinterpreting evidence.
+
+| Period | Problem and evidence-bearing lesson | Outcome or remaining obligation |
+| --- | --- | --- |
+| October 6–10 | [Effect ledger retirement](../lessons/effect-ledger-retirement.md) | Unregistering does not drain queued, executing and rearming code references. |
+| October 8–10 | [Stop producers before consumers](../lessons/px1-effect-removal-order.md) | A timer can recreate work after cancellation. |
+| October 8–10 | [Existing sleepers](../lessons/px1-entry-gate-existing-sleepers.md) | Closing new entries does not finish old sleeping calls. |
+| October 8–10 | [Partial effects before sleep](../lessons/px1-entry-restart-partial-effects.md) | Replaying entry can duplicate already published pipe bytes. |
+| October 8–10 | [Interior pointers](../lessons/px1-migration-interior-pointers.md) | Copying retained fields does not rebind old allocation aliases. |
+| October 8–10 | [Unpublished migration storage](../lessons/px1-migration-rollback-storage.md) | Partial in-place writes can escape before failure. |
+| October 8–10 | [RCU publication versus retirement](../lessons/px1-rcu-publication-retirement.md) | A new binding and a completed old-reader grace period are different events. |
+| October 8–10 | [One callback-entry snapshot](../lessons/px1-callback-entry-snapshot.md) | Protected repeated loads can still mix versions. |
+| October 8–10 | [Queued callback layout](../lessons/px1-queued-callback-state.md) | Queued jobs retain old code and captured data after an RCU grace period. |
+| October 8–10 | [Rearming work generations](../lessons/px1-work-flush-generations.md) | Flush can finish one generation while a later generation survives. |
+| October 8–10 | [Rollback pending work](../lessons/px1-rollback-pending-work.md) | Re-enabling old work does not recreate a suppressed enqueue. |
+| October 9–10 | [Enqueues versus requests](../lessons/px1-work-enqueue-not-request.md) | False scheduling returns do not account for distinct source requests. |
+| October 10 | [Reopening empty check](../lessons/px1-work-reopen-empty-check.md) | A retained FIFO can remain stranded by an obsolete scheduling decision. |
+| October 10 | [Wait rebind wakeup gap](../lessons/px1-wait-rebind-wakeup-gap.md) | Readiness can survive while a sleeping task loses its notification. |
+| October 10 | [Exclusive wait order](../lessons/px1-exclusive-wait-order.md) | Reappending a retained waiter changed the next recipient. |
+| October 10 | [Exclusive wait flags](../lessons/px1-exclusive-wait-flags.md) | Default initialization changed the wake budget. |
+| October 10 | [Timer deadline](../lessons/px1-timer-deadline-state.md) | A fresh relative duration shifts an existing expiry. |
+| October 10 | [Overdue timer notification](../lessons/px1-overdue-timer-notification.md) | An elapsed deadline remains an outstanding event. |
+| October 10 | [Periodic expiry count](../lessons/px1-periodic-expiry-count.md) | Readiness does not encode the number of elapsed periods. |
+| October 10 | [Unread count during rollback](../lessons/px1-timer-disarm-unread-count.md) | Restoring schedule alone loses unread expiries cleared by disarm. |
+| October 10 | [epoll file identity](../lessons/px1-epoll-file-identity.md) | Reused descriptor numbers name a different file and registration. |
+| October 10 | [epoll alias lifetime](../lessons/px1-epoll-alias-watch-lifetime.md) | An old alias keeps the old watch alive while its registered number names a replacement. |
+| October 10 | [One-shot delivered state](../lessons/px1-epoll-oneshot-rearm.md) | Replaying original ADD/MOD arguments rearms a delivered watch. |
+| October 10 | [Implicit error/hangup interest](../lessons/epoll-implicit-error-interest.md) | Copying a disabled observed mask through ADD/MOD adds interest. |
+| October 10 | [Futex word versus registration](../lessons/futex-word-copy-registration.md) | Equal replacement bytes do not move the address-keyed waiter. |
+| October 10 | [Saved futex caller pointer](../lessons/px1-futex-key-saved-pointer.md) | Requeue moves the task, while its predicate still reads the old address. |
+| October 10 | [Futex restart address](../lessons/px1-futex-restart-address-deadline.md) | Automatic stop/continue restart preserves deadline but uses the saved original key. |
+| October 10 | [Futex relative-timeout replay](../lessons/futex-relative-timeout-replay.md) | Explicit full-duration retry extends total wait by the interruption interval. |
+| October 10 | [Handled-signal outcome](../lessons/futex-handled-signal-restart.md) | Retrying this SA_RESTART futex changes the recorded EINTR behavior even with correct address/deadline. |
+
+## Measurement
+
+| Period | Problem and evidence-bearing lesson | Outcome or remaining obligation |
+| --- | --- | --- |
+| October 7–10 | [Failure clusters crossed with idioms](../lessons/failure-cause-clustering.md) | Pattern matches and transitive dependencies overlap; they are not isolated gains. |
+| October 7–10 | [Binding dependency closure](../lessons/barrier-dependency-closure.md) | Following actual APIC/clock targets exposes barriers hidden by a renamed graph node. |
+| October 8–10 | [Named global attribution](../lessons/global-verification-attribution.md) | Loaded wrappers and real global subprogram verdicts need distinct attribution. |
+| October 9–10 | [Offline evidence reuse](../lessons/offline-cache-validity.md) | Actual objects, callees, image and protocol determine reuse; no private runtime cache. |
+| October 10 | [Partial stock cohort](../lessons/partial-stock-cohort-scope.md) | Selected 512 originals yielded 115 own successes, six gains/nine losses; the full delta remained pending. |
+| October 10 | [Absent loaded callee bodies](../lessons/missing-load-group-bodies.md) | Immediate callees were compiled in the inventory but absent from the open load groups. |
+| October 10 | [Driver budget before root](../lessons/verifier-driver-budget-before-root.md) | 8,193 driver jumps stopped before the 15-instruction named root; root verdict is unmeasured. |
+| October 10 | [Mandatory low-frequency causes](../lessons/cause-table-mandatory-blockers.md) | Compact ranking had omitted required blocker classes. |
+| October 10 | [Hot bodies without executable closure](../lessons/hot-functions-without-executable-closures.md) | Seven hot objects stopped before timing at unresolved real callees. |
+| October 10 | [Entry frequency versus CPU time](../lessons/trace-frequency-versus-cpu-time.md) | Call counts prioritize one workload without measuring its cost. |
+| October 10 | [JIT frame with zero BPF stack](../lessons/px2-jit-zero-stack-frames.md) | Emitted machine frames remain even when BPF local storage is zero. |
+| October 10 | [Call-live spills](../lessons/px2-call-live-value-spills.md) | Retained loop state and input addresses consume call-preserved registers. |
+| October 10 | [Visible callee boundary](../lessons/px2-visible-callee-call-boundary.md) | Stronger callee facts did not remove spills while the call remained. |
+| October 10 | [Cold outlining and proof work](../lessons/px2-cold-outlining-proof-work.md) | Zero worker frame did not reduce 596 explored states; timing depends on the recipe. |
+| October 10 | [Resident JIT timing spread](../lessons/px2-resident-jit-timing-spread.md) | Same JIT shapes had paired timing signs reverse between cohorts; placement causality remains unisolated. |
+| October 10 | [Exported native branch encoding](../lessons/px2-exported-loop-branch-encoding.md) | Report labels induced PLT32 relocations and near branches; local labels retained short branches. |
+| October 10 | [Fixed-code scratch addresses](../lessons/px2-native-scratch-access-boundaries.md) | Valid unaligned accesses across a 4 KiB interval had positive penalties; the hardware mechanism is unisolated. |
+| October 10 | [Locked scratch sharing](../lessons/locked-barrier-scratch-false-sharing.md) | Values stayed equal while shared/adjacent workers contended; no source ordering or per-CPU-storage proof. |
+| October 10 | [Native call history](../lessons/px2-native-call-history.md) | Fixed code/storage retained short-batch sensitivity to prior targets; TSC ticks are not hardware cycles. |
+| October 10 | [Early boot clock resolution](../lessons/early-boot-timing-resolution.md) | Zero early-clock intervals did not establish free loading or JIT. |
+
+## Infrastructure and process
+
+| Period | Problem and evidence-bearing lesson | Outcome or remaining obligation |
+| --- | --- | --- |
+| October 6–10 | [Canonical inputs in /tmp](../lessons/canonical-inputs-tmp.md) | Lost exact IR/traces blocked comparable reruns; persistent inputs are read in place. |
+| October 6–10 | [Changed vmlinux](../lessons/changed-vmlinux.md) | Changed ELF hash could not redefine the canonical denominator. |
+| October 6–10 | [Workspace group OOM](../lessons/workspace-group-oom.md) | Competing compiler memory could kill the whole Workspace. |
+| October 6–10 | [Dev-image dependency](../lessons/workspace-dev-image.md) | Cleanup removed an external bootstrap dependency. |
+| October 6–10 | [Shared disk pressure](../lessons/disk-pressure.md) | Duplicate inputs and raw small files filled the 125 GB disk. |
+| October 7–10 | [Duplicate whole-image batches](../lessons/duplicate-image-batches.md) | Parallel full rounds duplicated parsing, guests and memory. |
+| October 7–10 | [Zero-gain probes](../lessons/zero-gain-probes.md) | Other barriers prevented a plausible isolated repair from moving admissions. |
+| October 9–10 | [Regressions before more rules](../lessons/regressions-before-new-rules.md) | Preparation repairs required real completed stock loads before recovery credit. |
+| October 10 | [Configured BTF layout cohort](../lessons/configured-btf-layout-cohort.md) | A NET-enabled image did not describe the canonical NET-disabled source layouts. |
+| October 10 | [Raw BTF pointer width](../lessons/raw-btf-pointer-width-inference.md) | Integer spelling did not provide libbpf's architecture inference. |
+| October 10 | [Global map layout](../lessons/px2-global-map-layout.md) | Equal map size concealed different field offsets. |
+| October 10 | [Internal map section lookup](../lessons/internal-data-map-section-lookup.md) | Guessed generated map name failed after load; `.data` selected the storage. |
+| October 10 | [Native oracle stack alignment](../lessons/native-oracle-module-stack-alignment.md) | Kernel module stack flags were incompatible with the separate libc oracle. |
+| October 10 | [Strict C++ libbpf options](../lessons/libbpf-options-cxx-initialization.md) | Partial C-style initialization failed before KVM. |
+| October 10 | [Dominance control self-use](../lessons/dominance-self-use-control.md) | A value declared at the checked use was unavailable there and hid the intended omission. |
+| October 10 | [Shared index regeneration](../lessons/shared-document-rewrite-lost-entries.md) | This lane's stale helper erased concurrent lines; restore by hand and delete the writer. |
+| October 10 | [Archive relocation](../lessons/archive-relocation.md) | Moving stopped runners changed repository-root lookup. |
+| October 10 | [Shared checkout commits](../lessons/shared-checkout-commits.md) | Explicit paths and bounded retries preserved other lanes through index/ref races. |
+
+## Delivery and open questions
+
+This continuation adds **16 individual lesson files**, expands **13 current
+prototype/compiler records** to the requested full structure, and removes
+their distinct appended findings from broader older lessons. It also repairs
+missing index summaries and grouping by individual line edits, preserving
+H1/H2 entries. The scalar-packet file retains U's subsequent core replay:
+`event_trace_init_fields` reused eleven packets; `perf_event_ksymbol` still
+had simultaneously live source objects. Source lifetime and private packet
+lifetime remain different obligations.
+
+The last completed image result at this boundary is WK `212020`:
+**2,829 own-body / 2,602 closure-complete**, with a +20 delta, 21 gains and
+one unmeasured loss; no per-rule attribution. Evidence is the
+[frozen V report](https://github.com/eunomia-bpf/ebpfos/blob/779078b2/experiments/v-verifier/WHOLE-IMAGE.md)
+and [WK history](2026-10-10-wk-whole-kernel-rounds.md).
+New compilation, selected stock feedback, repaired fixtures and native
+switching controls do not replace that completed result. The full typed-memory
+contract, section-base producer, canonical typed global, unresolved selected
+table addresses, complete runtime switching and boot remain open within the
+limits recorded in their individual lessons.
+
+This lane ran documentation checks only. No compiler, stock-verifier, KVM or
+application experiment was rerun and no canonical IR, BTF or image was copied.
+Required sections, dates and evidence references are checked for the reviewed
+records (**263**, including the prior review and this report's linked lessons);
+the shared index is checked for duplicates, summaries and membership
+of every lesson at the source boundary. Local document links/anchors and cited
+parent commits/exact historical paths are checked. Compressed audit output:
+`results/lessons-era-review-20261010/checks.log.gz`. These checks validate the
+documents, not compiler semantics or a safety proof. Later concurrent source
+work belongs to the next continuation.
