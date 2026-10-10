@@ -11630,3 +11630,16 @@ remains obligations only; P10/VIEWS/model extensions are deferred under the
 | [Cursor-result record](data/v-cursor-offset-results-20261009.tar.gz.md) | Unmeasured; no Linux/WK credit | Saved final 4096-pair comparison has zero differences; initial rejection remains separate. |
 
 Cursor raw is retained until its actual 15:05 UTC cutoff. No uncovered aged record or eligible unheld raw remained at this check; other documented holds and active WK/tool inputs stay retained. CORE/STATUS remain joined to completed WK `110731`; active `132432` is pending. This step launched no compiler, verifier or guest and created no raw run.
+
+
+## Data support and partial WK feedback: 2026-10-10 15:10 UTC
+
+[INDEX](data/INDEX.md) records retirement of the cursor-result archive and six further October 8 V archives: fragment ABI, source names, unused pointer arguments, bounded writer indices, enclosing writers and writer observations. Both saved snapshots’ fixture tables now have named fields and saved writer/consumer evidence in adjacent schema CSVs. Original technical observations, negative checks, separate attempts and missing input identities remain preserved. Every analysis and companion extract was pushed before raw removal.
+
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| V source/schema recovery | Unmeasured; no Linux/WK credit | Each linked saved comparison retains its original root, identities and exclusions; no new run. |
+| [Cursor-result record](data/v-cursor-offset-results-20261009.tar.gz.md) | Unmeasured; no Linux/WK credit | Initial verifier rejection remains separate from the final saved zero-difference comparison. |
+| [WK ready-object feedback](wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) | +34 admissions, +33 closures; zero selected losses | Stock loading only; entries never executed. Partial cohort, no per-rule attribution. |
+
+[STATUS](../../experiments/m2-busybox-set/STATUS.md) and [CORE](../../experiments/m2-busybox-set/CORE.md) link the partial checkpoint after checking its published original verdicts and named changes. Their complete graph/headline stays on `110731`; full `132432` admission/closure is pending, and earlier overlapping checkpoints are not additional gains. Both reports remain within one page. No uncovered aged record or eligible unheld raw remained at this check; documented holds and active WK/tool inputs remain. This step creates no raw run.
