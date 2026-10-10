@@ -9,16 +9,17 @@ Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/his
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-This is the original diagnostic/reporting output named by the archive. Its selected counts, tool observations and failures are retained in the CSV; no guest success or differential result is inferred from an exit status or verifier processing line.
+Pre-bound host compiler diagnostics record changes=11 and recovery for `wide_writer`. The linked history identifies the unbounded-offset writer as an erroneous recovery later excluded; only its valid zero-offset host input was exercised. This archive establishes no KVM execution.
 
 ## Observations
 
 | Raw member | Recorded field | Value |
 |---|---|---|
-| Selected raw text | Execution/admission result | Not established |
+| Retained pre-fix pass logs | `PRIVATE_GLOBAL_FACTS changes` | 11 |
+| Same logs | Stock admission / KVM execution | Not established |
 
 
-[Key extract](v-private-global-write-bound-control-20261007.tar.gz.key.csv): 2 rows, 256 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](v-private-global-write-bound-control-20261007.tar.gz.key.csv): 23 rows, 2,383 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
@@ -26,5 +27,5 @@ Inspection streamed 5 regular members; 1 selected text observations. Images, IR/
 
 ## Retention
 
-Raw retained: 1 extraction limitations. No result observations recovered. Full limitation fields are in the CSV.
+Raw retained as evidence for the linked historical bug controls. Rereading recovers every pass-log line as named compiler facts or transformation counts, with original line numbers. These counters do not establish correctness or admission.
 

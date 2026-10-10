@@ -55,3 +55,5 @@ Audit every semantic outcome column against the extracted distributions, includi
 ## Related lessons
 
 [Headerless tables](headerless-result-tables.md), [register traces versus key data](verifier-register-traces-versus-key-data.md), [reader restart publication](reader-restart-unpublished-records.md), [historical measurement identity](measurement-identity-drift.md).
+
+Three retained October 7 `v-private-global-*` bug controls also exposed omitted log fields: their `PRIVATE_GLOBAL_FACTS changes=` counters and `private_global_fact function slot=… cells=…` records were not selected. Raw rereads recover all lines in [the escape analysis](../history/data/v-private-global-self-escape-20261007.tar.gz.md), [bound analysis](../history/data/v-private-global-write-bound-control-20261007.tar.gz.md) and [width analysis](../history/data/v-private-global-write-width-control-20261007.tar.gz.md), each with its adjacent CSV. Changes=4 or 11 count pre-fix compiler transformations, including erroneous recoveries; they do not count newly admitted functions or prove that the control executed. A selector must preserve a recorded diagnostic without assigning it an admission meaning.
