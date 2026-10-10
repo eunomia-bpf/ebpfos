@@ -1,0 +1,29 @@
+# A saved-verdict audit retained entire decoded archives
+
+An offline verifier audit can consume gigabytes even when its required unit is one complete verdict record. Decoding each archive twice and retaining all decoded triplets increases host memory without adding compiler work or new stock evidence.
+
+## What happened
+
+On 2026-10-10 [0f5025eba](https://github.com/eunomia-bpf/ebpfos/commit/0f5025eba635b6da2fa5e5cbf1ee5c1dc1461f21) published the [full saved-stock audit comparison and CSV](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md). Its input is completed `110731`, with 20,965 original and 328 auxiliary outcomes. Both host arms reproduce 13,896 compiled, 2,866 own-body admitted and 2,659 closure-complete, all 14,023 loads in nine archives and the six-round closure fixed point. All 42,069 actual raw members, containing 2,958,640,455 decoded payload bytes, match by name, size and bytes/hash. Retired load objects are absent, so this is saved-key/raw equality rather than a new object-body byte audit.
+
+Peak process RSS is 6,879,800 KiB for the previous reader and 4,655,080 KiB for the streaming reader, a 2.122-GiB reduction. Full instrumented clocks are 82.482899 and 83.064021 seconds. This one sequential pair runs amid other lanes' activity; warmup and host contention limit speed attribution. It establishes no speedup, changed-rule latency or admission gain. Raw `results/wk-20261010T132432Z/stream-audit-control/` retains sources, full member tables, failed and corrected comparison attempts and host tests. No compiler or new KVM call occurs. [Same analysis/CSV](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md).
+
+## Root cause
+
+The old [audit reader](../../experiments/wk-whole-kernel/audit.py) first decompressed each whole archive to check its gzip footer, then read it again and retained every decoded record. The corrected reader yields a triplet after all three members arrive, releases completed records and keeps only interleaved pending records. It drains the remaining gzip stream after tar end so a trailing damaged footer still fails. This diagnosis and full comparison are recorded in [the producer report](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md); complete-process RSS also includes graph/report memory, not just archive payloads.
+
+## Options and trade-offs
+
+Keeping an entire decoded archive simplifies later access but increases memory and repeated decoding. Streaming complete records reduces that storage at the cost of pending-record bookkeeping; incomplete killed-loader records still need the existing retry handling. Stopping at tar end alone could miss a bad gzip trailer, so the reader must finish the compressed stream. A faster diagnostic that drops members or changes named attribution would not preserve the measured evidence. These Python audit choices change no Linux semantics, BPF bodies, stock rules/budgets or runtime performance. They fit [Design P9 and Measurement](../design.md): reuse exact retained evidence and measure host costs separately from incremental compiler time.
+
+## Decision and rule location
+
+Streaming lives in [WK's offline audit](../../experiments/wk-whole-kernel/audit.py). The report retains 53 passing batch tests, including interleaved/incomplete triplets, concatenated gzip boundaries and corrupt/truncated footers. Those controls and full saved-run equality supply host evidence, not fresh KVM execution. [AGENTS.md](../../AGENTS.md) owns the existing raw-retention and honest-scope rule; no new verifier gate is added.
+
+## Notice it early
+
+Measure complete-process peak memory and archive decode passes, and inspect how long completed records remain live. Compare all named verdicts and members with the old reader. Retain failed instrumentation separately, and test damaged trailing data beyond tar's end marker.
+
+## Related lessons
+
+[Repeated archive compression](cached-log-recompression.md), [concatenated gzip reader](concatenated-gzip-tar-stream-reader.md), [file-object input names](tar-file-object-lost-input-name.md), [offline reuse](offline-cache-validity.md).
