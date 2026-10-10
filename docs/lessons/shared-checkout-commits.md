@@ -1,0 +1,27 @@
+# Concurrent Git operations needed explicit-path commits and retries
+
+A shared main checkout can have another lane’s paths staged or its push in flight. A plain commit after explicit staging can still include pre-existing staged work.
+
+## What happened
+
+On 2026-10-10 this lane first observed foreign staged archive paths and `.git/index.lock` while preparing its initial lessons. It waited and committed only its own explicit pathspec in [6e50a83f](https://github.com/eunomia-bpf/ebpfos/commit/6e50a83f). Later push attempts around [e6a07e02](https://github.com/eunomia-bpf/ebpfos/commit/e6a07e02) and [1bfa285e](https://github.com/eunomia-bpf/ebpfos/commit/1bfa285e) returned remote “cannot lock ref … expected …” races; normal push retry succeeded/was up to date. No foreign files were reset, stashed or committed by these steps.
+
+## Root cause
+
+The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
+
+## Options and trade-offs
+
+Serializing all lanes would reduce races but waste authorized parallel work. Branches/worktrees would isolate indexes but are expressly forbidden here. Explicit-path commits with lock/push retry preserve shared work at modest coordination effort and no Linux/verifier/runtime effect. A genuine divergent remote would require investigation rather than force push; that did not occur in the cited retries.
+
+## Decision and rule location
+
+[AGENTS.md Git workflow](../../AGENTS.md) owns main-only, explicit staging, lock waiting and commit/push requirements. This lesson adds no new rule.
+
+## Notice it early
+
+Recheck status and staged paths immediately before the commit. Retry actual locks; never remove another process’s lock or force a remote update.
+
+## Related lessons
+
+[transitional removal](transitional-removal.md), [duplicate image batches](duplicate-image-batches.md), [archive relocation](archive-relocation.md).
