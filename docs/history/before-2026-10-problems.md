@@ -33,6 +33,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-30:** [The observer opened a database still owned by the mounted writer](../lessons/sqlite-mounted-writer-observation.md) — Post-unmount database inspection repaired the final-state smoke.
 - **06-30:** [A default package cache was not writable by the experiment user](../lessons/default-cache-permissions.md) — Repaired with task-local cache; no workload verdict from setup failure.
 - **06-30:** [An adapter or fixture failure was not an application result](../lessons/workload-oracle-boundaries.md) — Fixed in the recorded scope.
+- **06-30:** [The runner umask changed the modes expected by the syscall oracle](../lessons/umask-versus-fixed-permission-oracle.md) — Matched umask repaired CLI suite; broader conformance negatives remain separate.
 - **07-01:** [A BTF forward declaration did not provide the needed kernel feature](../lessons/btf-forward-declaration-without-kernel-feature.md) — External memcg target unavailable on recorded kernel; not a current product dependency.
 - **07-01:** [The conformance harness expected a different FUSE mount source](../lessons/fuse-mount-source-name-mismatch.md) — Adapter reached tests; adapted filesystem conformance remained negative.
 - **07-01:** [A bare image name looked unavailable until its namespace was found](../lessons/image-tag-without-registry-namespace.md) — Correct namespace resolved public images; initial errors retained.
@@ -47,6 +48,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [Passing allow cases did not establish path denial](../lessons/allow-tests-with-failing-deny-tests.md) — Five external socket deny cases remained negative; full conformance withheld.
 - **07-01:** [A resource-control test failed its own unrestricted baseline](../lessons/resource-test-baseline-failure.md) — Baseline and throttle failures retained; root causes unassigned.
 - **07-01:** [A native compiler crashed while building the workload environment](../lessons/compiler-crash-before-workload.md) — External build remained negative; application oracle never ran.
+- **07-02:** [A zero container exit concealed a failed evaluator result](../lessons/evaluator-failure-not-propagated-to-process-exit.md) — C++ row correctly retained as negative despite zero launcher status.
+- **07-02:** [A published evaluation script contained a test-patch placeholder](../lessons/trajectory-placeholder-test-patch.md) — Declared smoke passed; original fail-to-pass oracle remained unavailable.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.

@@ -243,6 +243,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A published evaluation script contained a test-patch placeholder](lessons/trajectory-placeholder-test-patch.md) — Generated evaluation text can look complete while omitting the concrete test patch its correctness oracle needs.
+- [A zero container exit concealed a failed evaluator result](lessons/evaluator-failure-not-propagated-to-process-exit.md) — A wrapper or evaluation script can exit zero while its embedded test-result marker reports failure.
+- [The runner umask changed the modes expected by the syscall oracle](lessons/umask-versus-fixed-permission-oracle.md) — A permission test that assumes fixed mode bits can fail on correct file creation when the runner’s umask removes those bits.
 - [A resource-control test failed its own unrestricted baseline](lessons/resource-test-baseline-failure.md) — A resource-control experiment cannot attribute a failure to its proposed restriction when the baseline already fails to execute the intended payload.
 - [Passing allow cases did not establish path denial](lessons/allow-tests-with-failing-deny-tests.md) — A sandbox test subset can permit intended accesses correctly while also permitting accesses it must deny.
 - [Restoring a checkpoint also restored its raw-log descriptor](lessons/checkpoint-restored-log-descriptor.md) — A checkpoint test can restore a file descriptor that points at the evidence log itself, making the logging arrangement affect the observed test result.
