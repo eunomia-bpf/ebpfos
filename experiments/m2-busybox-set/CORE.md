@@ -4,7 +4,7 @@
 nodes: 1,928 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261010T073245Z/functions.tsv.gz` (21,322 prepared bodies).
+Input: `results/wk-20261010T073245Z/functions.tsv.gz` (21,320 prepared bodies).
 The reader also streams compressed WK batches without extraction.
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
@@ -36,7 +36,7 @@ in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-[Raw ranking](../../results/m2-core-wk-073245-20261010.tar.gz): full `ranked-functions.tsv` (22,128
+[Raw ranking](../../results/m2-core-wk-073245-20261010.tar.gz): full `ranked-functions.tsv` (22,126
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
 [Previous snapshot](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-before-completed-wk-073245-join).
 SCC bitsets agree with independent traversal of 31 actual image roots.
