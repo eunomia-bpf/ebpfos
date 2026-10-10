@@ -20,3 +20,8 @@ actual compiler cache operations,lower/codegen_reused,702,operations,result.json
 actual compiler cache operations,lower/idioms_reused,702,operations,result.json.gz
 actual compiler cache operations,lower/optimize_reused,702,operations,result.json.gz
 actual compiler cache operations,lower/types_reused,702,operations,result.json.gz
+after pushed analysis/CSV,generated_load_objects_removed,8604,objects,cleanup.json.gz
+after pushed analysis/CSV,compressed_object_bytes_removed,587179767,bytes,cleanup.json.gz
+after pushed analysis/CSV,borrowed_symlinks_removed,2,symlinks,cleanup.json.gz
+after pushed analysis/CSV,bundled_log_members,21420,members,cleanup.json.gz
+after pushed analysis/CSV,elapsed,21.49909474980086,seconds,cleanup.json.gz
