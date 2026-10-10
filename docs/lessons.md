@@ -27,6 +27,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [Checked multiplication acquired a wide libcall after IR lowering](lessons/backend-overflow-libcalls.md) — LLVM BPF expanded scalar overflow intrinsics after the pass for explicit wide operations had run.
 - [Bound public aggregate calls still needed ABI lowering](lessons/public-aggregate-call-binding.md) — Public visibility had excluded fixed definitions from faithful result inlining while their standalone export ABI remained unsupported.
 - [Unlifted x86 constraints reached LLVM BPF](lessons/assembly-backend-residue.md) — Register and condition-code errors were lifting failures, not verifier rejections.
 - [LLVM 18 BPF did not emit a plain fence](lessons/llvm-fence.md) — A memory-ordering operation cannot be discarded to get code generation.
@@ -190,11 +191,10 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 - [A timer alias kept its old epoll watch alive after replacement](lessons/px1-epoll-alias-watch-lifetime.md) — Retained aliases kept an old registration active after its descriptor number named a replacement file.
 
-- [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md).
+- [Moving a cold frame did not reduce this verifier's proof work](lessons/px2-cold-outlining-proof-work.md) — Outlining shrank the worker frame while retaining proof states and increasing total JIT text.
 
-- [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md).
+- [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 
-- [Rebinding a one-shot watch changed its delivered state](lessons/px1-epoll-oneshot-rearm.md).
 
 - [Exported loop labels changed the native branch encodings](lessons/px2-exported-loop-branch-encoding.md).
 
@@ -220,6 +220,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
 - [An early stock checkpoint was not a whole-image delta](lessons/partial-stock-cohort-scope.md) — Prioritized subset verdicts provided feedback while complete admission and closure metrics remained pending.
 - [A compiled callee was absent from its open load group](lessons/missing-load-group-bodies.md) — Inventory emission and loaded body availability differed, leaving the named caller unmeasured.
+- [The verifier driver exhausted its budget before a small root](lessons/verifier-driver-budget-before-root.md) — A generated entry’s jump-limit failure occurred before the named 15-instruction source body was checked.
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results.
