@@ -1,6 +1,11 @@
 # Callback rebinding changed which execution cancellation could find
 
-The [native KVM prototype](../../experiments/proto/work-callback-identity/README.md),
+Changing a callback address while its old body is running can change Linux's execution-identity lookup, even when both callbacks have the same prototype. A synchronous cancellation can then miss the old execution; type compatibility and whole-call version selection alone do not establish its lifetime.
+
+## What happened
+
+On 2026-10-10 [93d1df35](https://github.com/eunomia-bpf/ebpfos/commit/93d1df35) published
+the [native KVM prototype](../../experiments/proto/work-callback-identity/README.md),
 [analysis](../../experiments/proto/work-callback-identity/analysis.md) and adjacent
 [18-row CSV](../../experiments/proto/work-callback-identity/measurements.csv)
 cite retained compressed raw at `results/px1-work-callback-identity-20261010a/`.
@@ -21,12 +26,18 @@ unchanged function before rebinding and also avoided overlap. All 36 callback
 entries retained their tags. Correct drain took 10.417–11.403 ms including a
 deliberate 10 ms release hold; these are not latency bounds.
 
+## Root cause
+
 The [Linux implementation](../../kernel/kernel/workqueue.c) matches both work
 address and stored function against the worker's captured current function.
 Changing the function changes which old execution collision handling and
 item flushing can find. The [source non-reentrance contract](../../kernel/Documentation/core-api/workqueue.rst)
 explicitly requires an unchanged function. The negative control deliberately
 breaks that condition; it is not a kernel bug under the documented contract.
+
+## Options and trade-offs
+
+Direct rebinding is a small publication operation but produced overlap and a missed old body in all six controls. Keeping a stable outer entry preserved kernel-facing identity and captured one inner version per call here, at the cost of an extra dispatch; ordinary-call overhead was not measured. Draining with the old identity intact also worked, at the cost of waiting for the held body before publication. The measured 10 ms hold is imposed test delay, not an intrinsic switch cost. Both routes require compiler/runtime integration and lifetime accounting; neither is a landed product mechanism. Their unchanged native behavior supplies no stock-verifier acceptance evidence. These trade-offs are tied to the cited three-policy control and [Design P4/P5/P6](../design.md).
 
 Runtime replacement must preserve identity-sensitive source relationships or
 quiesce them before publication. A stable entry is only this experiment's
@@ -35,10 +46,18 @@ Linux's own update to a different callback may intentionally change identity;
 that source operation still needs its original semantics. Identity, whole-call
 version selection and lifetime protection are separate obligations.
 
+## Decision and rule location
+
+[Design Safety](../design.md) owns whole-call epochs, effect rebinding and retirement after quiescence; the [effect ledger catalog](../idioms/effect-ledger-catalog.md) records source registration relationships. The prototype supplies a bounded native counterexample, not a general lowering. The compiler must also preserve Linux updates that intentionally change callback identity, rather than enforce stable identity for every source operation.
+
+## Notice it early
+
+Hold the old callback behind a gate, change the callback while keeping the item and queue fixed, and observe new entry before releasing the old one. Compare item cancellation with final queue-wide flushing. Record both the callback stored in the item and the execution identity captured by the worker; the cited controls make those roles distinct.
+
 The busy API is advisory, counters/timestamps exclude function tails, and a
 watchdog remote-CPU timeout limits timing precision. Actual direct overlap was
 observed with the old gate closed; final queue flush supplied the join. Code
 reclamation, BTF migration and global registration discovery remain untested.
-This extends [running successors](px1-running-work-pending-successor.md) and
-[entry snapshots](px1-callback-entry-snapshot.md), under
-[design P4/P5/Safety](../design.md). The LS-owned index is unchanged.
+## Related lessons
+
+[Running successors](px1-running-work-pending-successor.md), [entry snapshots](px1-callback-entry-snapshot.md), [queue identity](px1-workqueue-identity.md), [item join scope](px1-workqueue-join-scope.md).

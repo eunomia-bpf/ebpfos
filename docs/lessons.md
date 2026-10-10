@@ -408,6 +408,8 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Object operation rebinding transfers code ownership as well as dispatch](lessons/px1-object-ops-reference.md) — Replacing the operations table transferred the code reference without acquiring its owning module reference.
 - [Publishing a binding is not retiring the old version](lessons/px1-rcu-publication-retirement.md) — publishing a new pointer and waiting until no old reader can execute are different events.
 - [RCU protection does not make repeated binding loads one version](lessons/px1-callback-entry-snapshot.md) — RCU protected both versions while repeated loads still selected a mixed callback.
+- [Callback rebinding changed which execution cancellation could find](lessons/px1-work-callback-identity.md) — Changing the callback while an old body ran permitted overlap and made item cancellation miss that execution.
+- [An unchanged work callback can overlap after its queue changes](lessons/px1-workqueue-identity.md) — Moving work between distinct pools hid old execution even with a stable callback identity.
 - [A timer-dependent release helper delayed an in-flight timer test](lessons/px1-timer-release-progress.md) — A switching test’s release mechanism depended on another timer wakeup.
 - [JIT return thunks belong to the emitted dependency closure](lessons/jit-return-thunk-closure.md) — Mitigation-selected return code introduced dependencies absent from the source BPF graph.
 - [Queued callbacks retain code and captured state layout](lessons/px1-queued-callback-state.md) — An RCU grace period completed while queued jobs still held old code and old-layout payloads.
