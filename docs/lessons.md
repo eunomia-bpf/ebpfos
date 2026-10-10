@@ -14,6 +14,8 @@ The [state and cache review](history/2026-10-10-lessons-state-and-cache-followup
 
 ## Compilation and lifting
 
+- [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
+- [Removing an absence action left whiteout semantics unexpressed](lessons/positioning-removed-required-absence-action.md) — Reducing an interface to emphasize its distinguishing feature can remove an operation required by the real workload.
 - [A configured inline alternative lost the native caller's register facts](lessons/inline-alternative-input-facts.md) — Binding proved physical register facts at the source site made them available independently of assembly-body lifting.
 
 - [BTF still required a result that the compiled function no longer returned](lessons/physical-void-result-btf.md) — Physical void-result metadata restored the actual callable ABI while retaining the logical source prototype.

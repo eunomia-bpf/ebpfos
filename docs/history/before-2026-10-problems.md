@@ -16,6 +16,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-13:** [Clang combined byte writes into a wider context store](../lessons/coalesced-context-stores.md) — Safe output widths repaired in the retired custom context ABI; stock target remains unchanged.
 - **06-13:** [Kernel command-line text was counted as a panic](../lessons/kernel-commandline-versus-failure-record.md) — Historical false panic matches repaired; full raw logs retained.
 - **06-13:** [The static-library target omitted changed source dependencies](../lessons/static-library-source-dependencies.md) — Actual libbpf source prerequisites added to the reusable archive.
+- **06-13:** [Removing an absence action left whiteout semantics unexpressed](../lessons/positioning-removed-required-absence-action.md) — HIDE restored for the recorded workspace slice; custom hook retired and full source semantics remain open.
 - **06-14:** [A workload build searched the parent repository](../lessons/parent-git-discovery-pollutes-build-trace.md) — Historical recipe repaired; comparable workload input remains required.
 - **06-14:** [Ordinary build cleanup included experiment results](../lessons/build-clean-included-results.md) — Historical cleanup repaired; raw-result preservation remains required.
 - **06-14:** [The nginx source check used a nonexistent configure path](../lessons/upstream-source-layout-assumption.md) — Historical source-layout check repaired.
@@ -293,6 +294,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [A predecessor-chain search missed alignment facts across joins](../lessons/unique-predecessor-walk-missed-dominating-facts.md) — CFG analysis repaired bounded alignment coverage; whole pointer admission remained open.
 - **09-08:** [Generated load wrappers hid the actual pointer storage slot](../lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — Exact wrapper analysis repaired; zero actual full-image materializations and unresolved lifetime retained.
 - **09-08:** [A separately merged adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Analysis boundary repaired; source-root pointer authority and compiled bootstrap remain open.
+- **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain open.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.
