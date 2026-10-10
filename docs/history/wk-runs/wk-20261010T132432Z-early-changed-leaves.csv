@@ -792,3 +792,12 @@ independent function readback,ntp_adjtimex,root_body_hash,92b5cacb8d6d276e0977c1
 independent function readback,ntp_adjtimex,subprograms,1,
 independent function readback,ntp_adjtimex,verdict_cache_key,cd1c06b7a83c03e276265a2644f71d0d91cfa246293f6cdca8c4078def4168b9,
 independent function readback,ntp_adjtimex,verifier_bytes,45661,
+post-publication cleanup,,borrowed_load_object_links,12,after analysis and CSV pushed in 239c70cd7; parent untouched
+post-publication cleanup,,private_build_ordinary_files,0,after analysis and CSV pushed in 239c70cd7; parent untouched
+post-publication cleanup,,frozen_binary_links,2,after analysis and CSV pushed in 239c70cd7; parent untouched
+post-publication cleanup,,private_scripts_logs,6,after analysis and CSV pushed in 239c70cd7; parent untouched
+post-publication cleanup,,private_script_log_bytes,29659,after analysis and CSV pushed in 239c70cd7; parent untouched
+post-publication cleanup,,analysis_csv_pushed,239c70cd7,compressed original raw evidence retained
+post-publication cleanup,,parent_payloads_untouched,True,compressed original raw evidence retained
+post-publication cleanup,,compressed_recipes_tables_audits_kvm_retained,True,compressed original raw evidence retained
+post-publication cleanup,,private_build_remaining_files,0,compressed original raw evidence retained
