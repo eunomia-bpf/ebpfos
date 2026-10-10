@@ -79,6 +79,14 @@ full gzip checksum validation passes. Its README and 71-row CSV record every
 case and the exact removed notice. No original decoded archive existed,
 no guest was rerun and no broader filtering rule was added.
 
+The [in-flight EDU reprogramming control](../../experiments/proto/device-inflight-reprogram/README.md)
+completed 48 cases / 112 joined transfers and exited zero before the exact
+`[   13.218655] reboot: Power down` insertion broke archive decoding.
+Raw `results/px3-device-inflight-reprogram-20261010-01/` retains the unchanged
+console/error and separate recovered archive; full gzip checksum validation
+passes. The README and 55-row CSV retain all cases and the exact notice.
+No original decoded archive existed and no guest was rerun.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
