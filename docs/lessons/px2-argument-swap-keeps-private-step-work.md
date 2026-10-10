@@ -4,6 +4,12 @@ Swapping the state pointer and sum argument changes generated code without
 necessarily changing stock verifier work or stack frames. Equal aggregate
 counters do not prove equal verifier paths or execution costs.
 
+## What happened
+
+On 2026-10-10 [89fa8d7d0](https://github.com/eunomia-bpf/ebpfos/commit/89fa8d7d06906a6454a6c06a9121e9fd66e371b9)
+published the paired controls below. The producer's thirteen CSVs retain
+admission, signatures, code, frames and final-result checks.
+
 The [argument-order prototype](../../experiments/proto/bpf-private-continuation-argument-order/README.md)
 pairs `(state,end,cursor,index,sum)` and `(sum,end,cursor,index,state)` at step
 sizes 1/4/16/40. Both read private volatile index followed by sum in the caller,
@@ -44,5 +50,45 @@ independent pointer authority, a compiler rule or WK gain.
 Cycles of the admitted argument orders versus native builds remain a separate
 measurement.
 
-Related: [fifth sum argument](px2-fifth-sum-argument-keeps-frame-and-admission.md),
+## Root cause
+
+Observed parameter allocation changes initial moves and spill sources, while
+the same private object, bounds and repeated validation remain. Matching
+counters establish no measured work saving; assigning their equality to one
+particular verifier path would be inference. Both rejected prefixes end at
+the budget before independent recurrence checking. A successful loader's
+retained errno 22 is incidental when its return is zero.
+[Actual counters and code](../../experiments/proto/bpf-private-continuation-argument-order/README.md).
+
+## Options and trade-offs
+
+The inferred compiler options are pointer-first, pointer-last, or an interface
+chosen from the actual caller's live values. These two orders preserve the
+fixture's reads/stores and five physical arguments; neither saves stock work
+or frames here. Pointer-last increases some JIT/native text. Selecting it by
+register position alone reduces design effort but supplies no performance
+evidence. Measuring generated code and admitted execution costs more effort
+and is required before selecting an optimization. Eliminating the private
+state or volatile reads would change the question and needs a source-effects
+proof. [Design P1/P3/P4 and Performance](../design.md) retain Linux semantics,
+ordinary verifier checks and measured cost. No arbitrary cap or budget increase
+repairs the forty-visit rejection.
+
+## Decision and rule location
+
+The [prototype](../../experiments/proto/bpf-private-continuation-argument-order/README.md)
+retains both physical interfaces. No product ABI preference follows; the
+existing [compilation/verification design](../design.md) owns the obligations.
+The later cycle comparison is a separate experiment.
+
+## Notice it early
+
+Inspect LLVM/BTF signatures, entry/step frames and actual loaded code. Compare
+all stock counters and retain the rejection prefix rather than extrapolating
+eventual work. Keep final snapshots separate from volatile-event histories
+and loader return separate from stale errno. [Thirteen key tables](../../experiments/proto/bpf-private-continuation-argument-order/README.md).
+
+## Related lessons
+
+[Fifth sum argument](px2-fifth-sum-argument-keeps-frame-and-admission.md),
 [live values and spills](px2-call-live-value-spills.md).
