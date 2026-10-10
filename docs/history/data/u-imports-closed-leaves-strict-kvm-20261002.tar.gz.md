@@ -1,7 +1,5 @@
 # u-imports-closed-leaves-strict-kvm-20261002.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/u-imports-closed-leaves-strict-kvm-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 21,999,616 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -25,18 +23,27 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: PROGRAM bad_file_open FAIL fd=-2
-- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: OPEN_FAIL -2
+- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: libbpf: prog 'bad_file_open': failed to load: -22
+- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: libbpf: failed to load object '/objects/u_ir_ref__fs_bad_inode_c_bad_file_ops__auto.o'
 - `u-imports-closed-leaves-strict-kvm-20261002/qemu-exit-code.txt`: 1
-- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: [    0.000000] Command line: console=ttyS0 init=/init panic=-1
-- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: [    0.029052] Kernel command line: console=ttyS0 init=/init panic=-1
-- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: LOAD_RESULT -22
-- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: LOAD_RESULT 0
+- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: [    1.472923] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD
+- `u-imports-closed-leaves-strict-kvm-20261002/guest.log`: [    1.884300] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+- `u-imports-closed-leaves-strict-kvm-20261002.tar.gz:artifact-counts`: regular_files=24
+- `u-imports-closed-leaves-strict-kvm-20261002.tar.gz:artifact-counts`: member_bytes=27496485
+- `u-imports-closed-leaves-strict-kvm-20261002.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=6
 
-The extract contains 10 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 32 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 24 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 24 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-CSV extracts: [u-imports-closed-leaves-strict-kvm-20261002.tar.gz.key-001.csv](u-imports-closed-leaves-strict-kvm-20261002.tar.gz.key-001.csv).
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [u-imports-closed-leaves-strict-kvm-20261002.tar.gz.001.csv](u-imports-closed-leaves-strict-kvm-20261002.tar.gz.001.csv).

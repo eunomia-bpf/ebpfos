@@ -1,7 +1,5 @@
 # p-wait-caller-20261002.tar.gz
 
-Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
-
 Recorded 2026-10-10 from `results/p-wait-caller-20261002.tar.gz`. Run date 2026-10-02 (name); lane P; stored allocation 176,128 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -30,66 +28,33 @@ From [tools/componentizer/plan/README.md](../../../tools/componentizer/plan/READ
 > whose screen still uses only the owning translation unit.
 > `unresolved_entry_slots` records targets with no unique matching definition.
 > `boundary-summary.tsv` presents local and combined before/after counts. Before
-> means shared-field sites plus private sites outside the entry closure plus
-> external calls. After means field sites cut by the solver plus private sites
-> outside the closure plus retained imports. Both are site counts, not runtime
-> call counts. The combined cut's `weighted_cut_cost` includes its optimizable
-> field, direct-call and import edges; fixed foreign private sites are counted
-> in crossings but do not change the cut objective.
-> `inlined_helper` counts local call sites retained inside the cut; it is
-> separate from the crossing total.
-> The replacement unit is a class or module; entry closures are verification
-> units; publication is one atomic package. Tables whose entry closures each
-> write one owned struct at at least four exact IR sites are merge candidates.
-> Actual verifier-limit splitting requires a real verifier log. `crossings` lists exact field sites and cut
-> calls; `imports` lists external call sites. Each has `classification`:
-> `handle_call`, `L1_service`, or `unmapped_import`. `inlined_helpers` lists local
-> call sites kept inside. Both the local plan and `combined_cut` define
-> `transaction_families` for every `handle_call` in their `crossings` and
-> `imports`; the sum of family `sites` equals the handle split. Field families
-> list observed fields and directions. Imported-function families use
-> `import_<callee>`, empty fields/directions, and list candidate providers.
-> The `handle_call` name is a proposed API name, not a typed runtime signature
-> or atomicity proof. Consumers Z, M1, and M2 must
-> resolve unmapped imports and validate transaction invariants before compiling
-> or admitting a compat component. Arena compat safety is isolation, not
-> verification.
-> Each exact field crossing in both cuts retains E2's `scope_candidate` and
-> `memory_ssa` label, including private-state sites outside the entry closure.
-> A scope candidate records an acquire/release dominance pattern; it does not
-> establish lock object identity, a held lock on every path, or pointer
-> lifetime. Imported calls have no field-site MemorySSA label.
-> Exact field crossings also carry E2's `mustlock` result as
-> `must_lock_candidate_paths`, `must_lock_unknown_kinds`, and
-> `must_lock_records`. Empty candidate lists mean no named path; the latter two
-> fields appear only for unresolved operands or a record count other than one.
-> The planner intersects multiple records with the same
-> source site and excludes `kind:unknown` f [context excerpt ends]
-
-From [docs/history/retired-experiments/p-planner/effect-classification/wait-caller-lock.md](../../../docs/history/retired-experiments/p-planner/effect-classification/wait-caller-lock.md):
-
-> Raw IR, saved command, compile log, LLVM fixtures, audit tables and source
-> details: `results/p-wait-caller-20261002/`.
+> m [context excerpt ends]
 
 Recorded command/input/tool observations:
 
-- `p-wait-caller-20261002/command.txt`: clang -Wp,-MMD,fs/.eventfd.o.d -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=x86_64-linux-gnu -fintegrated-as -Werror=unknown-warning-option -Werror=ignored-optimization-argument -Werror=option-ignored -Werror=unused-command-line-argument -fmacro-prefix-map=/workspaces/repository/kernel/= -Werror -fshort-wchar -funsigned-char -fno-common -fno-PIE -fno-strict-aliasing -std=gnu11 -fms-extensions -Wno-gnu -Wno-microsoft-anon-tag -mno-sse -mno-mmx -mno-sse2 -mno-3dnow -mno-avx -mno-sse4a -fcf-protection=branch -fno-jump-tables -m64 -falign-loops=1 -mno-80387 -mno-fp-ret-in-387 -mstack-alignment=8 -mskip-rax-setup -march=x86-64 -mtune=generic -mno-red-zone -mcmodel=kernel -mstack-protector-guard-reg=gs -mstack-protector-guard-symbol=__ref_stack_chk_guard -Wno-sign-compare -fno-asynchronous-unwind-tables -mretpoline-external-thunk -mindirect-branch-cs-prefix -mfunction-return=thunk-extern -fpatchable-function-entry=16,16 -fno-delete-null-pointer-checks -O2 -fstack-protector-strong -fomit-frame-pointer -ftrivial-auto-var-init=zero -fno-stack-clash-protection -falign-functions=16 -fstrict-flex-arrays=3 -fno-strict-overflow -fno-stack-check -fno-builtin-wcslen -Wall -Wextra -Wundef -Werror=implicit-function-declaration -Werror=implicit-int -Werror=return-type -Werro
+- `p-wait-caller-20261002/command.txt`: clang -Wp,-MMD,fs/.eventfd.o.d -nostdinc -I/workspaces/repository/kernel/arch/x86/include -I./arch/x86/include/generated -I/workspaces/repository/kernel/include -I./include -I/workspaces/repository/kernel/arch/x86/include/uapi -I./arch/x86/include/generated/uapi -I/workspaces/repository/kernel/include/uapi -I./include/generated/uapi -include /workspaces/repository/kernel/include/linux/compiler-version.h -include /workspaces/repository/kernel/include/linux/kconfig.h -include /workspaces/repository/kernel/include/linux/compiler_types.h -D__KERNEL__ --target=
 
 Observed results (source statements, including failed attempts):
 
+- `p-wait-caller-20261002/caller.tsv`: rows=2
 - `p-wait-caller-20261002/caller.tsv`: counts.status.held_on_all_reachable_paths=2
 - `p-wait-caller-20261002/caller.tsv`: outcomes[0].status=held_on_all_reachable_paths
-- `p-wait-caller-20261002/caller.tsv`: outcomes[1].status=held_on_all_reachable_paths
-- `p-wait-caller-20261002/fixture.tsv`: counts.status.held_on_all_reachable_paths=1
-- `p-wait-caller-20261002/fixture.tsv`: counts.status.unresolved=2
-- `p-wait-caller-20261002/fixture.tsv`: outcomes[0].status=held_on_all_reachable_paths
-- `p-wait-caller-20261002/fixture.tsv`: outcomes[1].status=unresolved
-- `p-wait-caller-20261002/fixture.tsv`: outcomes[2].status=unresolved
+- `p-wait-caller-20261002/evidence.txt`: LLVM IR: eventfd.ll, re-emitted from results/p-planner-20261001/build/fs/.eventfd.o.cmd with inventory plugins removed; opt-18 -passes=verify passed.
+- `p-wait-caller-20261002.tar.gz:artifact-counts`: regular_files=7
+- `p-wait-caller-20261002.tar.gz:artifact-counts`: member_bytes=1137243
 
-The extract contains 99 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 109 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 7 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Selected logs up to 2 MB were read in full; the CSV line column identifies their source lines. They preserve key observations rather than large raw logs.
+Inspection listed 7 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
-CSV extracts: [p-wait-caller-20261002.tar.gz.key-001.csv](p-wait-caller-20261002.tar.gz.key-001.csv).
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [p-wait-caller-20261002.tar.gz.001.csv](p-wait-caller-20261002.tar.gz.001.csv).
