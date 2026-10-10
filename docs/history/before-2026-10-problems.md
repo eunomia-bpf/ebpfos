@@ -190,7 +190,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-18:** [Unregistering callbacks did not retire every code reference](../lessons/effect-ledger-retirement.md) — Historical drains were scoped; complete compiled retirement remains **open**.
 - **08-18:** [A two-digit writer label violated the workload’s fixed record format](../lessons/fixed-width-workload-records.md) — Fixed in the recorded scope.
 - **08-18:** [An earlier root build left generated files unwritable](../lessons/generated-build-file-ownership.md) — Fixed in the recorded scope.
-- **08-18:** [Separate route updates exposed a mixed provider graph](../lessons/graph-publication-atomicity.md) — Historical graph publication repaired; compiled coherent replacement remains **open**.
+- **08-18:** [Separate route updates exposed a mixed provider graph](../lessons/graph-publication-atomicity.md) — Historical graph controls and later kernel dispatch distinguished from simulated epochs; compiled coherent replacement and drain remain **open**.
 - **08-20:** [A finite model was not a compiled switching proof](../lessons/switching-proof-scope.md) — Bounded claims corrected; general compiled switching proof remains **open**.
 - **08-21:** [A copied ABI constant drifted from its wire header](../lessons/duplicated-wire-abi-identity.md) — Fixed in the recorded scope.
 - **08-21:** [Simultaneous source and target maps exhausted the guest](../lessons/migration-peak-residency.md) — Fixed in the recorded scope.
