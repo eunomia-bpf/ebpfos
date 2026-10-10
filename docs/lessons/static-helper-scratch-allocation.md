@@ -8,6 +8,8 @@ On 2026-10-05 [a059462d](https://github.com/eunomia-bpf/ebpfos/commit/a059462d) 
 
 The distinct 2026-10-10 stack-reuse failure is recorded in [scalar argument packet lifetimes](scalar-argument-packet-lifetimes.md).
 
+The 2026-10-03 [I Steps 3–4](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) exposed 874 native dispatch branches each allocating a four-byte counter lookup key. The arena pass spilled the large frame before later optimization; `__hrtimer_run_queues` then failed `EBUSY`, processed zero instructions, because the added allocation introduced an exclusive-map conflict. Reusing one key-zero slot per function preserved all target comparisons/calls/counters: helper consumption was synchronous. The same frozen 999-root comparison recovered that admission and retained every control object/admission, finishing 272/96 versus 257/94; no composed gain. Raw: `results/i-indirect-20261003/{step3,step3-isolated-retry,step4}/`. Inference: per-site fixed temporaries remained simultaneously live to an earlier storage pass. Reuse is valid only with the evidenced synchronous consumption; nested or escaping uses need distinct storage/lifetime analysis.
+
 ## Root cause
 
 The report attributes the failure to non-entry alloca placement. Inference: successful opcode lifting hid a later backend storage restriction until a conditional source call exercised it.
