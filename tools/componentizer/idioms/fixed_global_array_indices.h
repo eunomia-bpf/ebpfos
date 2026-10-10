@@ -2,7 +2,10 @@
 #pragma once
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/SmallPtrSet.h"
+#include "llvm/Analysis/LoopInfo.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/ScalarEvolution.h"
+#include "llvm/Analysis/ScalarEvolutionExpressions.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/Support/KnownBits.h"
@@ -15,14 +18,18 @@ namespace ebpfos {
 // actual extent, leaving every defined access and its ordering unchanged.
 // Pointer escapes/further arithmetic and possibly wrapping GEPs do not supply
 // this access-domain argument. No memory or pointer contract is introduced.
-inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
+inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function,
+                                            llvm::ScalarEvolution &evolution) {
   using namespace llvm;
   if (!Triple(function.getParent()->getTargetTriple()).isBPF()) return 0;
   const auto &layout = function.getParent()->getDataLayout();
   SmallVector<GetElementPtrInst *, 8> geps;
   for (Instruction &instruction : instructions(function))
     if (auto *gep = dyn_cast<GetElementPtrInst>(&instruction)) geps.push_back(gep);
-  unsigned changed = 0;
+  // Query loop ranges before modifying any expression used by the analysis.
+  SmallVector<std::pair<GetElementPtrInst *, uint64_t>, 8> plans;
+  struct CountPlan { llvm::ICmpInst *comparison; unsigned side; uint64_t count; };
+  SmallVector<CountPlan, 4> countPlans;
   for (GetElementPtrInst *gep : geps) {
     auto *global = dyn_cast<GlobalVariable>(gep->getPointerOperand());
     auto *array = dyn_cast<ArrayType>(gep->getSourceElementType());
@@ -42,13 +49,13 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
     // displacement must stay wholly within one row of the actual allocation.
     bool fieldRead = gep->getNumIndices() > 2;
     Type *field = gep->getResultElementType();
+    APInt displacement(layout.getIndexSizeInBits(0), 0);
     if (fieldRead) {
       if (layout.getIndexSizeInBits(0) != 64 ||
           !field->isIntegerTy() || field->getIntegerBitWidth() < 8 ||
           field->getIntegerBitWidth() > 64 ||
           !isPowerOf2_32(field->getIntegerBitWidth())) continue;
       MapVector<Value *, APInt> terms;
-      APInt displacement(layout.getIndexSizeInBits(0), 0);
       if (!gep->collectOffset(layout, displacement.getBitWidth(), terms, displacement) ||
           terms.size() != 1 || terms.begin()->first != index ||
           terms.begin()->second != stride || displacement.isNegative() ||
@@ -81,10 +88,27 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
     // The signed index range, scaling and displacement must not wrap; an
     // inbounds GEP already requires that for a defined executed access.
     unsigned significant = width - ComputeNumSignBits(index, layout, 0, nullptr, gep) + 1;
-    if (!gep->isInBounds() && significant + Log2_64_Ceil(stride) >= pointerWidth) continue;
+    if (!gep->isInBounds() && significant + Log2_64_Ceil(stride) >= pointerWidth) {
+      // Loop induction often has a narrower signed range than KnownBits can
+      // express. Use LLVM's range, with checked scaling and displacement,
+      // solely to establish the same nonwrapping access-domain requirement.
+      ConstantRange range = evolution.getSignedRange(evolution.getSCEV(index));
+      bool overflow = false;
+      APInt scale(pointerWidth, stride);
+      if (scale.isNegative()) continue;
+      APInt low = range.getSignedMin().sextOrTrunc(pointerWidth).smul_ov(scale, overflow);
+      if (overflow) continue;
+      APInt high = range.getSignedMax().sextOrTrunc(pointerWidth).smul_ov(scale, overflow);
+      if (overflow) continue;
+      low = low.sadd_ov(displacement, overflow);
+      if (overflow) continue;
+      high = high.sadd_ov(displacement, overflow);
+      if (overflow) continue;
+    }
     SmallVector<Value *, 8> pending{gep};
     SmallPtrSet<Value *, 16> seen;
     bool accessed = false, supported = true;
+    SmallVector<LoadInst *, 4> directIntegerReads;
     while (!pending.empty() && supported) {
       Value *value = pending.pop_back_val();
       if (!seen.insert(value).second) continue;
@@ -95,7 +119,9 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
             (load->getType()->isIntegerTy() || load->getType()->isPointerTy()) &&
             (fieldRead ? load->getType() == field :
              layout.getTypeStoreSize(load->getType()) == stride)) {
-          accessed = true; continue;
+          accessed = true;
+          if (value == gep && load->getType()->isIntegerTy()) directIntegerReads.push_back(load);
+          continue;
         }
         if (fieldRead) { supported = false; break; }
         if (auto *store = dyn_cast<StoreInst>(user); store &&
@@ -115,13 +141,77 @@ inline unsigned boundFixedGlobalArrayIndices(llvm::Function &function) {
       }
     }
     if (!supported || !accessed) continue;
-    IRBuilder<> builder(gep); builder.SetCurrentDebugLocation(gep->getDebugLoc());
-    gep->setOperand(2, builder.CreateURem(index, ConstantInt::get(integer,
-        array->getNumElements()), "array.access.index"));
-    errs() << "FIXED_ARRAY_INDEX " << function.getName() << " global=" << global->getName()
-           << " elements=" << array->getNumElements() << '\n';
-    ++changed;
+    plans.emplace_back(gep, array->getNumElements());
+    // A zero-based unit-step loop that reads this row in its header before
+    // any branch cannot execute beyond the allocation on a defined path.
+    // Limit its existing scalar exit count to that extent. Early exits and
+    // all defined return values remain unchanged; no memory operation moves.
+    auto *counter = dyn_cast<PHINode>(index);
+    auto *recurrence = dyn_cast<SCEVAddRecExpr>(evolution.getSCEV(index));
+    if (directIntegerReads.empty() || !counter || !recurrence) continue;
+    const Loop *loop = recurrence->getLoop();
+    if (!llvm::any_of(directIntegerReads, [&](LoadInst *read) {
+          return isGuaranteedToExecuteForEveryIteration(read, loop);
+        })) continue;
+    BasicBlock *header = loop->getHeader(), *latch = loop->getLoopLatch();
+    BasicBlock *preheader = loop->getLoopPredecessor();
+    if (!latch || !preheader || gep->getParent() != header ||
+        counter->getParent() != header || counter->getNumIncomingValues() != 2) continue;
+    auto *initial = dyn_cast<ConstantInt>(counter->getIncomingValueForBlock(preheader));
+    auto *advance = dyn_cast<BinaryOperator>(counter->getIncomingValueForBlock(latch));
+    if (!initial || !initial->isZero() || !advance ||
+        advance->getOpcode() != Instruction::Add || advance->getOperand(0) != counter) continue;
+    auto *step = dyn_cast<ConstantInt>(advance->getOperand(1));
+    auto *branch = dyn_cast<BranchInst>(latch->getTerminator());
+    if (!step || !step->isOne() || !branch || !branch->isConditional()) continue;
+    auto *comparison = dyn_cast<ICmpInst>(branch->getCondition());
+    if (!comparison) continue;
+    unsigned side = comparison->getOperand(0) == advance ? 1 : 0;
+    auto predicate = comparison->getPredicate();
+    if (!comparison->isEquality() && predicate != (side == 1 ? ICmpInst::ICMP_UGE : ICmpInst::ICMP_ULE) &&
+        predicate != (side == 1 ? ICmpInst::ICMP_ULT : ICmpInst::ICMP_UGT)) continue;
+    unsigned exitSide = predicate == ICmpInst::ICMP_EQ ||
+        predicate == ICmpInst::ICMP_UGE || predicate == ICmpInst::ICMP_ULE ? 0 : 1;
+    if (loop->contains(branch->getSuccessor(exitSide)) ||
+        branch->getSuccessor(1 - exitSide) != header) continue;
+    Value *end = comparison->getOperand(side);
+    if (comparison->getOperand(1 - side) != advance || !loop->isLoopInvariant(end) ||
+        evolution.getUnsignedRange(evolution.getSCEV(end)).getUnsignedMax().ule(
+            APInt(width, array->getNumElements()))) continue;
+    auto existing = llvm::find_if(countPlans, [&](const CountPlan &plan) {
+      return plan.comparison == comparison;
+    });
+    if (existing == countPlans.end()) countPlans.push_back({comparison, side, array->getNumElements()});
+    else existing->count = std::min(existing->count, array->getNumElements());
   }
-  return changed;
+  for (auto [comparison, side, count] : countPlans) {
+    Value *end = comparison->getOperand(side);
+    IRBuilder<> builder(comparison); builder.SetCurrentDebugLocation(comparison->getDebugLoc());
+    auto *limit = ConstantInt::get(cast<IntegerType>(end->getType()), count);
+    Value *bounded = builder.CreateBinaryIntrinsic(Intrinsic::umin, end, limit,
+        nullptr, "array.loop.count");
+    // If an unguarded zero count entered the source do-loop, equality would
+    // never terminate before an early exit or an undefined row access. Keep
+    // that entire defined prefix instead of terminating after its first row.
+    if (comparison->isEquality())
+      bounded = builder.CreateSelect(builder.CreateICmpEQ(end, ConstantInt::get(end->getType(), 0)),
+          limit, bounded, "array.nonzero.count");
+    comparison->setOperand(side, bounded);
+    bool exitsWhenTrue = comparison->getPredicate() == ICmpInst::ICMP_EQ ||
+        comparison->getPredicate() == ICmpInst::ICMP_UGE || comparison->getPredicate() == ICmpInst::ICMP_ULE;
+    comparison->setPredicate(side == 1 ?
+        (exitsWhenTrue ? ICmpInst::ICMP_UGE : ICmpInst::ICMP_ULT) :
+        (exitsWhenTrue ? ICmpInst::ICMP_ULE : ICmpInst::ICMP_UGT));
+    errs() << "FIXED_ARRAY_LOOP_COUNT " << function.getName() << " elements=" << count << '\n';
+  }
+  for (auto [gep, count] : plans) {
+    Value *index = gep->getOperand(2);
+    IRBuilder<> builder(gep); builder.SetCurrentDebugLocation(gep->getDebugLoc());
+    gep->setOperand(2, builder.CreateURem(index, ConstantInt::get(cast<IntegerType>(index->getType()),
+        count), "array.access.index"));
+    errs() << "FIXED_ARRAY_INDEX " << function.getName() << " global="
+           << gep->getPointerOperand()->getName() << " elements=" << count << '\n';
+  }
+  return plans.size();
 }
 } // namespace ebpfos

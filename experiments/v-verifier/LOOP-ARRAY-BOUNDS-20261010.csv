@@ -1,0 +1,162 @@
+scope,metric,value
+WK 073245,function,find_irq_entry
+WK 073245,id,2187
+WK 073245,compiled,True
+WK 073245,admitted,False
+WK 073245,own_body_verdict,rejected
+WK 073245,verifier_class,offset_bounds
+WK 073245,verifier_message,value -154618822656 makes map_value pointer be out of bounds
+WK 073245,offset cluster,93
+WK 110731,actual prepared input id,2186
+canonical,original id,2183
+WK next containing run,newly admitted,pending
+stock/before,rc,-22
+stock/before,stage,load
+stock/before,load_instructions,38
+stock/before,global_functions,0
+stock/before,log bytes,4215
+stock/before,processed,5
+stock/before,named Linux body independently safe,False
+stock/before,Linux entry executions,0
+stock/after,rc,-22
+stock/after,stage,load
+stock/after,load_instructions,45
+stock/after,global_functions,0
+stock/after,log bytes,4701
+stock/after,processed,5
+stock/after,named Linux body independently safe,False
+stock/after,Linux entry executions,0
+production-stock/before,rc,-7
+production-stock/before,stage,load
+production-stock/before,load_instructions,67
+production-stock/before,global_functions,0
+production-stock/before,log bytes,4927431
+production-stock/before,processed,54092
+production-stock/before,named Linux body independently safe,False
+production-stock/before,Linux entry executions,0
+production-stock/before,jump diagnostic,The sequence of 8193 jumps is too complex.
+production-stock/after,rc,-28
+production-stock/after,stage,load
+production-stock/after,load_instructions,45
+production-stock/after,global_functions,0
+production-stock/after,log bytes,8388607
+production-stock/after,processed,32786
+production-stock/after,named Linux body independently safe,False
+production-stock/after,Linux entry executions,0
+production-stock/after,jump diagnostic,The sequence of 8193 jumps is too complex.
+loop-stock/before,rc,-7
+loop-stock/before,stage,load
+loop-stock/before,load_instructions,67
+loop-stock/before,global_functions,0
+loop-stock/before,log bytes,4927431
+loop-stock/before,processed,54092
+loop-stock/before,named Linux body independently safe,False
+loop-stock/before,Linux entry executions,0
+loop-stock/before,jump diagnostic,The sequence of 8193 jumps is too complex.
+loop-stock/loop,rc,-28
+loop-stock/loop,stage,load
+loop-stock/loop,load_instructions,40
+loop-stock/loop,global_functions,0
+loop-stock/loop,log bytes,8388607
+loop-stock/loop,processed,80500
+loop-stock/loop,named Linux body independently safe,True
+loop-stock/loop,Linux entry executions,0
+complete-stock/loop,rc,-28
+complete-stock/loop,stage,load
+complete-stock/loop,load_instructions,40
+complete-stock/loop,global_functions,0
+complete-stock/loop,log bytes,33554431
+complete-stock/loop,processed,80500
+complete-stock/loop,named Linux body independently safe,True
+complete-stock/loop,Linux entry executions,0
+relational-stock/relational,rc,-28
+relational-stock/relational,stage,load
+relational-stock/relational,load_instructions,38
+relational-stock/relational,global_functions,0
+relational-stock/relational,log bytes,8388607
+relational-stock/relational,processed,41514
+relational-stock/relational,named Linux body independently safe,True
+relational-stock/relational,Linux entry executions,0
+relational-complete-stock/relational,rc,0
+relational-complete-stock/relational,stage,load
+relational-complete-stock/relational,load_instructions,38
+relational-complete-stock/relational,global_functions,2
+relational-complete-stock/relational,log bytes,20790367
+relational-complete-stock/relational,processed,41514
+relational-complete-stock/relational,named Linux body independently safe,True
+relational-complete-stock/relational,Linux entry executions,0
+generic,native cases,4096
+generic,native completed,True
+generic,native kernel,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+generic,bpf cases,0
+generic,bpf completed,False
+generic,bpf kernel,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+generic-final,native cases,4096
+generic-final,native completed,True
+generic-final,native kernel,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+generic-final,bpf cases,0
+generic-final,bpf completed,False
+generic-final,bpf kernel,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+generic-unsigned,native cases,4096
+generic-unsigned,native completed,True
+generic-unsigned,native kernel,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+generic-unsigned,bpf cases,4096
+generic-unsigned,bpf completed,True
+generic-unsigned,bpf kernel,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+generic-unsigned,paired_cases,4096
+generic-unsigned,differences,0
+generic-unsigned,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+generic-unsigned,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+generic-unsigned,vcpus,4
+generic-unsigned,verifier_entry,__wk_btf_7265636f72645f66696e64
+generic-unsigned,distinct returns,18
+generic-unsigned,output words per case,6
+generic-unsigned,defined INT_MAX-count early-exit cases,2048
+generic-unsigned,independently safe exports,4
+generic-unsigned,processed,461
+generic-unsigned,translated instructions,92
+host published,positive_functions,16
+host published,bounded_geps,18
+host published,bounded_loop_counts,6
+host published,implicit_and_early_exit_counts_unchanged,True
+host published,excluded_functions,23
+host published,idempotent,True
+host published,native_no_change,True
+host published,wrapping_pointer_identity_controls,2
+host published,host_pairs,441
+host published,host_differences,0
+host existing offset controls,tests passed,1
+final Linux lowering,byte-identical scoped stages,6
+compiler,LLVM,18.1.3
+compiler,BPF ISA,v3
+stock,instruction limit,1000000
+stock,pending-path limit,8192
+scope,separate full-image batches,0
+scope,new pointer/write contracts,0
+scope,per-CPU changes,0
+artifact,derived/offsets-before.so SHA256,b69390a448db2d45c56a97b8d151507bd0b244d4f533d8fbb0869687dc82e1dc
+artifact,derived/offsets-after.so SHA256,85fd4bb94f66db92c10fc4c4d5fd3501b077d32cfb654dbcdf370646f89fbef2
+artifact,derived/offsets-loop.so SHA256,26b343728f14de25a59d0ffb40d91a5b573c4b4a32c7624bad92376acec5a097
+artifact,derived/offsets-relational.so SHA256,23a062feb77e37b11a5f000aa287f06e0089302bf0b420d86c6693095a5c6f36
+artifact,derived/offsets-final.so SHA256,feecaf77f481b51559104d7716367b6a9f6dacab9df188a402e3cd1e546f9881
+artifact,derived/offsets-unsigned.so SHA256,89da520a622b52f4aa3faa41de012641abc1def7c5214fc884165932215adf9f
+artifact,derived/frozen/types.so SHA256,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+artifact,derived/frozen/abi.so SHA256,841e6554b9da7785eb6d6c680fd06cbb672d6b0662c6c4dcc3ab9701595135d9
+artifact,derived/frozen/subprograms.so SHA256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+artifact,derived/frozen/units SHA256,88400065ac5bfdb4e26ff5a578cf4ff30031ce12337f655affeb842ed888db9b
+artifact,derived/frozen/driver SHA256,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f
+artifact,derived/frozen/loader SHA256,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+artifact,derived/loader-large SHA256,5da83b8bdd7784338ab25068e2029be26fd0b736603d4bf1fccd79a7f682dba1
+artifact,derived/production-before/load.o SHA256,8e60f46769d9ea9cb4635ea30e3720dca00c6b9393cf961682d85472ffe0147d
+artifact,derived/production-unsigned/load.o SHA256,a77b05cc968844b6ac8f1b54440815c6fdbd0995c85895f81f0ac56dc5317060
+artifact,derived/generic-unsigned/program.o SHA256,69ccb9640d450d01eeec62afcb80f8d322c5944e2bcd796baa185d368d89d9fa
+identity,canonical IR SHA256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+identity,canonical BTF SHA256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+diagnostic,wrong prepared ID,2187
+diagnostic,wrong ID extracted function,irq_is_level
+diagnostic,standalone original extraction prototype,UNKNOWN reference type; extra source argument
+diagnostic,generic failures before unsigned-latch support,native 4096; BPF 0; no paired comparison
+archive,path,results/v-loop-array-bounds-20261010.tar.gz
+archive,verified entries,533
+archive,bytes,84679162
+archive,SHA256,2afdff7e23b0e9d1b0aeeb39181a570988d6e57a8ff2a1c71ad862cfbaba82a9

@@ -38,6 +38,7 @@ target triple = "bpf"
 @records = internal global [17 x { i64, i32, i8, ptr }] zeroinitializer
 @nested = internal global [17 x { i32, [2 x i64] }] zeroinitializer
 @sink = internal global ptr null
+declare void @may_not_return()
 '''
     narrow = '%index = sext i32 %i to i64\n'
     gep = '%p = getelementptr [10 x i64], ptr @a, i64 0, i64 %index\n'
@@ -107,6 +108,71 @@ target triple = "bpf"
         ('nested_dynamic', 'i64', 'i32 %i, i64 %j', narrow + '%p = getelementptr [17 x { i32, [2 x i64] }], ptr @nested, i64 0, i64 %index, i32 1, i64 %j\n%value = load i64, ptr %p\nret i64 %value'),
     ):
         cases[name] = (result, args, body, 0)
+    loop = '''%end = sext i32 %count to i64
+%enter = icmp sgt i32 %count, 0
+br i1 %enter, label %preheader, label %done
+preheader:
+br label %loop
+loop:
+%index = phi i64 [0, %preheader], [%next, %loop]
+%sum = phi i64 [0, %preheader], [%total, %loop]
+ADDRESS
+READ
+%total = add i64 %sum, %value
+%next = add nuw nsw i64 %index, 1
+%finished = icmp eq i64 %next, %end
+br i1 %finished, label %done, label %loop
+done:
+%result = phi i64 [0, %0], [%total, %loop]
+ret i64 %result
+'''
+    cases['loop_cell'] = ('i64', 'i32 %count', loop.replace('ADDRESS', gep.strip()).replace(
+        'READ', '%value = load volatile i64, ptr %p'), 1)
+    cases['loop_record'] = ('i64', 'i32 %count', loop.replace('ADDRESS', field_gep.strip()).replace(
+        'READ', '%word = load volatile i32, ptr %p\n%value = zext i32 %word to i64'), 1)
+    cases['loop_guarded_direct'] = ('i64', 'i32 %count', cases['loop_cell'][2].replace(
+        'label %preheader', 'label %loop').replace('preheader:\nbr label %loop\n', '').replace(
+            '[0, %preheader]', '[0, %0]'), 1)
+    # A narrow trip count does not bound an independently supplied address
+    # index. Its full-width scale can still wrap into a valid allocation.
+    cases['loop_wrapping'] = ('i64', 'i32 %count, i64 %base', loop.replace(
+        'ADDRESS', '%address = add i64 %base, %index\n' + gep.replace(
+            'i64 %index', 'i64 %address').strip()).replace(
+                'READ', '%value = load volatile i64, ptr %p'), 0)
+    cases['loop_implicit_exit'] = ('i64', 'i32 %count', loop.replace(
+        'ADDRESS', 'call void @may_not_return()\n' + gep.strip()).replace(
+            'READ', '%value = load volatile i64, ptr %p'), 1)
+    early_loop = loop.replace('[%next, %loop]', '[%next, %access]').replace(
+        '[%total, %loop]', '[%total, %access]').replace(
+            'ADDRESS', '%stop = icmp eq i64 %index, 10\n'
+            'br i1 %stop, label %done, label %access\naccess:\n' + gep.strip()).replace(
+                'READ', '%value = load volatile i64, ptr %p').replace(
+                    '[%total, %access]\nret', '[%total, %access], [%sum, %loop]\nret')
+    cases['loop_exit_before_read'] = ('i64', 'i32 %count', early_loop, 1)
+    search = '''%end = sext i32 %count to i64
+br label %loop
+loop:
+%index = phi i64 [0, %0], [%next, %latch]
+ADDRESS
+%value = load volatile i64, ptr %p
+%matched = icmp eq i64 %value, %needle
+br i1 %matched, label %found, label %latch
+latch:
+%next = add nuw nsw i64 %index, 1
+%finished = icmp eq i64 %next, %end
+br i1 %finished, label %done, label %loop
+found:
+ret i64 %index
+done:
+ret i64 -1
+'''.replace('ADDRESS', gep.replace('getelementptr ', 'getelementptr inbounds ').strip())
+    cases['loop_zero_count'] = ('i64', 'i32 %count, i64 %needle', search, 1)
+    cases['loop_reversed_ne'] = ('i64', 'i32 %count, i64 %needle', search.replace(
+        'icmp eq i64 %next, %end', 'icmp ne i64 %end, %next').replace(
+            'br i1 %finished, label %done, label %loop',
+            'br i1 %finished, label %loop, label %done'), 1)
+    cases['loop_unsigned_zero'] = ('i64', 'i32 %count, i64 %needle', search.replace(
+        'icmp eq i64 %next, %end', 'icmp uge i64 %next, %end'), 1)
     cells = ', '.join('i64 ' + str(101 + i * 37) for i in range(10))
     prefix = prefix.replace('@a = internal global [10 x i64] zeroinitializer',
                             '@a = internal global [10 x i64] [' + cells + ']')
@@ -132,6 +198,9 @@ target triple = "bpf"
         body = lowered.split('@' + name + '(', 1)[1].split('\n}', 1)[0]
         actual = len(re.findall(r'= urem ', body))
         assert actual == expected, (name, actual, expected)
+        clamps = len(re.findall(r'call i64 @llvm.umin.i64', body))
+        assert clamps == int(name in ('loop_cell', 'loop_record', 'loop_guarded_direct', 'loop_zero_count',
+                                      'loop_reversed_ne', 'loop_unsigned_zero')), (name, clamps)
     command(['opt-18', '-load-pass-plugin=' + str(plugin), passes, '-S',
              work / 'lowered.ll', '-o', work / 'repeated.ll'], 'repeat')
     normalize = lambda text: '\n'.join(line for line in text.splitlines()
@@ -151,6 +220,8 @@ target triple = "bpf"
         # pass; the exclusion check above still uses an external allocation.
         text = text.replace('@external = external global [10 x i64]',
                             '@external = internal global [10 x i64] zeroinitializer')
+        text = text.replace('declare void @may_not_return()',
+                            'define void @may_not_return() { ret void }')
         text += '''\ndefine i1 @wrap_returns_cell_one() {
   %p = getelementptr [10 x i64], ptr @a, i64 0, i64 2305843009213693953
   %q = getelementptr [10 x i64], ptr @a, i64 0, i64 1
@@ -192,8 +263,43 @@ target triple = "bpf"
                                 'nested_field': index * 709 + 17}[name]
                     assert before == expected, (name, index, before, expected)
                 pairs += 1
+    for name, count in (('loop_cell', 10), ('loop_record', 17), ('loop_guarded_direct', 10), ('loop_wrapping', 10)):
+        for library in libraries:
+            function = getattr(library, name)
+            function.restype = ctypes.c_uint64
+            function.argtypes = [ctypes.c_int32] + ([ctypes.c_int64] if name == 'loop_wrapping' else [])
+        for n in range(count + 1):
+            for base in (0, 1 << 61, -(1 << 61)) if name == 'loop_wrapping' else (None,):
+                args = [n] if base is None else [n, base]
+                before, after = (getattr(library, name)(*args) for library in libraries)
+                expected = sum(9001 + i * 237 if name == 'loop_record' else
+                               101 + i * 37 for i in range(n))
+                assert before == after == expected, (name, args, before, after, expected)
+                pairs += 1
+    for library in libraries:
+        library.loop_exit_before_read.argtypes = [ctypes.c_int32]
+        library.loop_exit_before_read.restype = ctypes.c_uint64
+    for count in (0, 1, 5, 10, 11, 100, 0x7fffffff):
+        before, after = (library.loop_exit_before_read(count) for library in libraries)
+        assert before == after == sum(101 + i * 37 for i in range(min(count, 10)))
+        pairs += 1
+    for name in ('loop_zero_count', 'loop_reversed_ne', 'loop_unsigned_zero'):
+        for library in libraries:
+            function = getattr(library, name)
+            function.argtypes = [ctypes.c_int32, ctypes.c_uint64]
+            function.restype = ctypes.c_uint64
+        for count in (0, 1, 5, 10, 11, 100, 0x7fffffff):
+            for index in range(10):
+                before, after = (getattr(library, name)(count, 101 + index * 37)
+                                 for library in libraries)
+                found = index < count or (count <= 0 and (name != 'loop_unsigned_zero' or index == 0))
+                expected = index if found else (1 << 64) - 1
+                assert before == after == expected, (name, count, index, before, after)
+                pairs += 1
     summary = {'positive_functions': sum(case[3] > 0 for case in cases.values()),
                'bounded_geps': sum(case[3] for case in cases.values()),
+               'bounded_loop_counts': 6,
+               'implicit_and_early_exit_counts_unchanged': True,
                'excluded_functions': sum(case[3] == 0 for case in cases.values()),
                'idempotent': True, 'native_no_change': True,
                'wrapping_pointer_identity_controls': len(libraries),

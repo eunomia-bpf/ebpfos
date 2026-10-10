@@ -15,11 +15,23 @@ __attribute__((noinline)) void record_configure(u64 seed) {
 __attribute__((noinline)) u64 record_selected(int index) {
   return ((u64)records[index].count << 8) | records[index].flags;
 }
+__attribute__((noinline)) int record_find(int count, unsigned char flags) {
+  if (count <= 0) return -1;
+#pragma clang loop unroll(disable) vectorize(disable) interleave(disable)
+  for (u64 i = 0; i < (unsigned)count; ++i)
+    if (records[i].flags == flags) return (int)i;
+  return -1;
+}
 __attribute__((noinline)) u64 record_observe(void) { return configured; }
+// Also exercise source-defined early exits when count exceeds the allocation:
+// obtain the matching byte through the compiled reader's own export.
 __attribute__((section("syscall"), noinline)) int __v_scalar_driver(struct input *p) {
   record_configure(p->argument[0] ^ p->argument[2]);
-  p->result = record_selected((int)(p->argument[1] % 17));
-  p->argument[3] = record_selected((int)(p->argument[4] % 17));
+  unsigned selected = p->argument[1] % 17;
+  unsigned char flags = record_selected((int)selected);
+  int count = p->argument[0] & 1 ? 0x7fffffff : (int)(p->argument[2] % 18);
+  p->result = (unsigned)record_find(count, flags);
+  p->argument[3] = (unsigned)record_find((int)(p->argument[4] % 18), flags ^ 0x80);
   p->argument[4] = record_observe();
   return 0;
 }

@@ -42,6 +42,29 @@ no measured runtime cost. [2026-10-10 implementation](https://github.com/eunomia
 
 ## Decision and rule location
 
+The [loop-array extension and CSV](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.md)
+add LLVM ScalarEvolution's signed index range when KnownBits cannot establish
+nonwrapping scaling. All ranges are queried before changing the IR. Bounding
+the IRQ-table addresses alone still hit the stock 8,193-jump diagnostic.
+A zero-based, unit-step loop can also limit its existing exit count to an
+actual allocation when a complete integer load must execute in its header
+before any explicit or implicit exit. Equality exits become unsigned range
+tests; an entered equality loop with count zero retains its entire defined
+early-exit prefix by choosing the array extent. Existing ordered exits retain
+their zero-count behavior. Conditional entry blocks need the unique loop
+predecessor, rather than LLVM's more restrictive single-successor preheader.
+
+The same controls retain an early exit before the read and a potentially
+nonreturning call before it: neither supplies this count argument. Full-width
+wrapping indices remain excluded. Six loop-count controls and 441 host pairs
+pass, including zero counts and defined early exits with over-large counts.
+The actual prepared `find_irq_entry` independently verifies and loads in
+canonical stock KVM; the generic four-export control produces 4,096 equal
+pairs in separate native/BPF guests. These are distinct subjects; WK's
+containing whole-image delta remains pending. Initial extraction before
+whole-image argument projection, a mistaken prepared ID and unsigned-latch
+omissions remain in the cited archive rather than being counted as gains.
+
 The implementation lives in [fixed_global_array_indices.h](../../tools/componentizer/idioms/fixed_global_array_indices.h), invoked by the constant-pointer-offset pass. [Design Compilation and Verification](../design.md) owns faithful generic lowering; [implementation.md](../implementation.md) requires WK admission evidence before crediting progress. This scalar index rule does not resolve held pointer-provenance or write-authority contracts. [Published boundary](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
 
 ## Notice it early

@@ -73,6 +73,16 @@ The actual console identifies `Linux 7.1.8-g20f282c95f63-dirty`, GCC 13.3.0 and 
 
 ## Root cause
 
+The [loop-array rule's scoped Linux check/CSV](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.md)
+repeats the capacity distinction. Its final `find_irq_entry` prints the named
+independent success and 41,514 processed instructions, but an 8-MiB level-two
+buffer returns ENOSPC. The identical object loads with a 32-MiB diagnostic
+buffer and retains 20,790,367 bytes. An earlier equality-exit candidate also
+exhausted 32 MiB. Both failures remain separate from the successful final
+load in `results/v-loop-array-bounds-20261010.tar.gz`; no verifier budget or
+WK loader was changed. Compiler exit comparisons and diagnostic capacity
+have different effects and must not be conflated with runtime performance.
+
 The V [type ABI regression checks](../../experiments/v-verifier/REGRESSIONS-20261010.md)
 also found a rolling level-two buffer could lose an earlier named global
 success while a later callee filled it. A diagnostic-only loader used the
