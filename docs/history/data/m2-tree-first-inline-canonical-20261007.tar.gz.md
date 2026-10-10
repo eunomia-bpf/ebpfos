@@ -29,7 +29,10 @@ Historical summary counts are recorded statements, not current WK admission. Sou
 
 Inspection streamed 19 regular members; 14 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
 
+## Table review
+
+The linked CSV preserves the explicit `containing_function`, `inlined_source` and `instructions` header, named data cells and their original lines. The earlier unknown-schema note was a reader vocabulary limitation, not missing raw data.
+
 ## Retention
 
-Raw retained: 1 extraction limitations. m2-tree-first-inline-canonical-20261007/inlined-bodies.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+Schema hold resolved; eligible for raw retirement after this repaired analysis and extract are pushed.

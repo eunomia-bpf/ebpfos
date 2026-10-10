@@ -31,7 +31,10 @@ Historical summary counts are recorded statements, not current WK admission. Sou
 
 Inspection streamed 479 regular members; 278 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
 
+## Table review
+
+The CSV retains every positional contract-change cell. The saved build command names `bitfield-contracts.cpp`, but that producer source is absent from the retained archive. Column meanings remain unresolved; raw is retained. The saved audit checks the table and original host/KVM controls, not new source-function admission.
+
 ## Retention
 
-Raw retained: 1 extraction limitations. v-type-writer-spans-20261008/changed-contracts.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+Raw retained because the positional contract table lacks its saved producer source.

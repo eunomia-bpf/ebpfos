@@ -19,7 +19,6 @@ This is the original diagnostic/reporting output named by the archive. Its selec
 | `v-bitfield-candidates-20261007/bitfield-sites-ir.txt` | `diagnostic` | input_pass_values: |
 | `v-bitfield-candidates-20261007/bitfield-accesses.tsv` | `rows` | 2026 |
 | `v-bitfield-candidates-20261007/bitfield-accesses-ir.txt` | `diagnostic` | input_pass_values: |
-| `v-bitfield-candidates-20261007/configured-functions.tsv` | `rows` | 20965 |
 
 
 [Key extract](v-bitfield-candidates-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
@@ -28,7 +27,10 @@ Historical summary counts are recorded statements, not current WK admission. Sou
 
 Inspection streamed 11 regular members; 8 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
 
+## Table review
+
+[Configured function CSV](v-bitfield-candidates-20261007.tar.gz.configured-functions.csv) preserves the complete original selection in source order. The saved scan command and C++ consumer identify each line as a function name; this is a historical input selection, not admitted coverage or a new census.
+
 ## Retention
 
-Raw retained: 1 extraction limitations. v-bitfield-candidates-20261007/configured-functions.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+Schema hold resolved; eligible for raw retirement after this repaired analysis and extract are pushed.
