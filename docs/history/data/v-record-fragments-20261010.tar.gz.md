@@ -1,38 +1,15 @@
-# v-record-fragments-20261010.tar.gz
+# Integer record layout and register fragments
 
-Recorded 2026-10-10 from `results/v-record-fragments-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-record-fragments-20261010.tar.gz`; the earlier [directory snapshot](v-record-fragments-20261010.md) captured preparation only. C++ LLVM lowering preserves logical source descriptions while handling complete integer result/argument fragments and trailing allocation padding. Clang/LLVM 18.1.3 targets BPF v3. The saved source state identifies local candidate files and references canonical October 6 IR/BTF plus prepared WK input, rather than asserting every file equals the recorded baseline revision.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v record fragments 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [outcome extract](v-record-fragments-20261010.tar.gz.outcomes.csv) retains each attempt separately. The first generic KVM fixture rejects nested-stack-array pointer OR; an aggregate-emission attempt misses converted debug slices; an early negative generator asserts after Clang removes its expected entry store. Final host controls preserve native return ABI, idempotence, logical link type and complete integer register values while rejecting escaping, pointer/float, incomplete or mismatched descriptions. Host pairing and separate-unit linking remain diagnostics.
 
-Recorded command/input/tool observations:
+The completed generic-expressions fixture compares separately run native and BPF KVM output with no observed differences. Native uses canonical Linux, while BPF execution uses the existing #108 test-run-capable image. A separate canonical stock load accepts the generic object's exports. These distinct images/operations cannot be collapsed into canonical stock fixture execution. The original observation CSVs in the [index](INDEX.md) retain guest identities, diagnostics and per-case values.
 
-- `v-record-fragments-20261010/host-integer/after.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)
-- `v-record-fragments-20261010/host-integer/after.log`: !19 = !{!"Ubuntu clang version 18.1.3 (1ubuntu1)"}
-- `v-record-fragments-20261010/host-integer/before.log`: !2 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: "Ubuntu clang version 18.1.3 (1ubuntu1)", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, retainedTypes: !4, globals: !12, splitDebugInlining: false, nameTableKind: None)
+The real Linux bodies `arg_merge_offsets` and `__arg_track_join` move from aggregate-emission failure to objects, but scoped canonical admission remains absent: one rejects loop analysis and the other cannot open with its real callee missing from the single-body object. Those bodies do not execute. Their missing-callee outcome does not substitute for WK callee linking, and the containing whole-image admission delta remains pending in the owner [report](../../../experiments/v-verifier/INTEGER-RECORD-FRAGMENTS-20261010.md).
 
-Observed results (source statements, including failed attempts):
+Current assessment: bounded integer-record ABI and fixture evidence, preserving private allocation extent and precise debug fragments without adding a source-object memory contract. Nested stack-array lowering remains unresolved. Canonical stock admission, test-run fixture execution and Linux load-only failures retain separate scopes; no new whole-kernel admission or boot is inferred. Existing [debug-fragment lesson](../../lessons/debug-fragment-whole-variable.md) records the distinction between slices and whole-source descriptions.
 
-- `v-record-fragments-20261010/9101-before-llc.log`: error: kernel-src/kernel/bpf/liveness.c:780:1: in function __arg_track_join { i64, i16 } (i64, i16, i64, i16): aggregate returns are not supported
-- `v-record-fragments-20261010/9101-before-llc.log`: error: whole-image-load-test:1:0: in function __wk_load_test i32 (ptr): only small returns supported
-- `v-record-fragments-20261010/9101-before-types.log`: {"call_parameters":0,"container_relations":0,"field_accesses":3,"fixed_memory_equalities":0,"forward_enums":0,"global_storage_roots":0,"import_prototypes":0,"integer_pointer_values":0,"koperation_pointer_results":0,"loop_pointer_values":0,"pointer_exchanges":0,"pointer_values":7,"prototypes":0,"read_chain_loads":0,"same_object_pointer_differences":0,"unused_pointer_operands":0,"user_address_copies":0}
-- `v-record-fragments-20261010/host-value/summary.json`: typed_linker_refuses_erased_record_mismatch=true
-- `v-record-fragments-20261010/parameter-controls/9101-valid.log`: INTEGER_RESULT_ABI __arg_track_join bytes=16
-- `v-record-fragments-20261010/parameter-controls/9110-valid.log`: INTEGER_RESULT_ABI arg_merge_offsets bytes=16
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 698 regular files and read 315 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [v-record-fragments-20261010.tar.gz.001.csv](v-record-fragments-20261010.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
