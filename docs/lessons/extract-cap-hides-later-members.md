@@ -25,3 +25,5 @@ Compare regular-member inventory with members represented in a capped extract, i
 ## Related lessons
 
 [Repeated diagnostic growth](repeated-diagnostic-extract-growth.md), [bounded previews](bounded-log-previews.md), [missed host summaries](host-test-summary-extraction.md), [outcome columns](result-outcome-column-selection.md), [publication before deletion](raw-retention-before-data-publication.md).
+
+The retained [switching-operation dependency record](../history/data/m2-switching-operation-closures-20261007.tar.gz.md) supplied another cap case: its original extract stopped partway through a saved outcome snapshot. The adjacent structured CSV now retains scalar fields from all saved JSON members and the saved JSON report; large dependency/name lists retain lengths. Report membership counts match the operation records, with null complete-closure sizes and every recorded envelope open. This repairs historical reporting without extending the frozen switching obligations, changing the runtime/model or adding an execution result.

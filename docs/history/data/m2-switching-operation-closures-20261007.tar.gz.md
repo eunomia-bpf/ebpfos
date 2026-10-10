@@ -9,7 +9,7 @@ Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 
-Retained historical switching-operation dependency analysis. The bounded key extract reached its cap, so raw remains retained. This archival record extends neither the frozen obligation list nor the runtime/model implementation, and claims no KVM switch.
+Retained historical switching-operation dependency analysis. The original key extract reached its cap; the follow-up structured extract below resolves that omission. This archival record extends neither the frozen obligation list nor the runtime/model implementation, and claims no KVM switch.
 
 ## Observations
 
@@ -27,9 +27,14 @@ Retained historical switching-operation dependency analysis. The bounded key ext
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 15 regular members; 13 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Inspection streamed 15 regular members; 13 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. All saved JSON and the JSON report log were parsed in the follow-up below. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+
+## Structured-member review
+
+[Structured key data](m2-switching-operation-closures-20261007.tar.gz.structured.csv) retains scalar fields from every saved JSON member and the saved JSON report, including outcome-snapshot records beyond the earlier cap. Large dependency/name lists retain lengths rather than duplicated names; witnesses and small lists keep their recorded fields. The report summaries agree with the corresponding saved operation membership lists. Complete closure sizes remain null and the audit records every envelope as open.
+
+The configured/scoped and snapshot fields describe the historical artifacts only. Report output supplies no runtime switching, current WK admission, new source census or execution. Frozen obligations and runtime/model code are unchanged.
 
 ## Retention
 
-Raw retained: 1 extraction limitations. Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV.
-
+The extract-cap limitation is resolved. Raw can be retired after this updated analysis, key extract and structured key-data CSV are pushed.
