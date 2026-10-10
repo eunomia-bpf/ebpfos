@@ -19,6 +19,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The now-published [experiment analysis](../../../experiments/proto/multi-cpu-completion-order/README.md) and [measurements](../../../experiments/proto/multi-cpu-completion-order/measurements.csv) compare native completion flags, a collecting-CPU fence, writer fences and a shared atomic completion count. Collecting all flags and fencing the reader still exposed stale old-page words; writer fences and the shared locked count changed the observed result. Both pages remained allocated. The measurements also preserve the failed original transport decoding and its separately recovered output. This is bounded native KVM evidence, with no BPF admission, page reclamation or universal fence proof.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 13 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

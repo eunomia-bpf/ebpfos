@@ -25,3 +25,5 @@ and newly aged output. It did not reread old archives to improve extracts.
 Reporting code now links the extracts without repeating their row counts or
 storage sizes in the analysis prose. Shared freed storage remains in the
 inventory; historical evidence gaps remain in the [earlier review](REVIEW.md).
+
+The next continuation published the loop zero-precheck and remote completion records before returning to the oldest extraction hold. Its [corrected restricted-callback analysis](m3-restricted-next-20261001.tar.gz.md) uses the historical writer and consumer to interpret block-completion route inputs. That raw archive was retired only after the corrected analysis, extract and reader lesson were pushed. The retirement CSV also records newly eligible raw retired in the same pass.
