@@ -1,38 +1,13 @@
-# px3-xadd-register-write-order-20261010-01
+# XADD register aliases require sum-write priority
 
-Recorded 2026-10-10 from `results/px3-xadd-register-write-order-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xadd-register-write-order-20261010-01/`. A GCC 13.3.0 native module runs actual register XADD and an executed save/ADD/MOV expansion in a four-vCPU KVM guest, Linux 7.1.8-00269-gb809cfaaf37b-dirty #63, GNU ld 2.42 and QEMU 8.2.2. CPU-1 task and hard-timer cases cover boundary operands at 8/16/32/64 bits, independent registers, identical registers and both high/low byte directions.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xadd register write order 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+The [case extract](px3-xadd-register-write-order-20261010-01.cases.csv) joins matching CASE/STATE/TAIL coordinates and preserves full register snapshots, original operands, expected results, arithmetic flags, context and timings. A direct saved-input audit reproduces both executed forms. XADD reads original operands, writes the old destination to its source, then lets the destination sum win when both outputs alias. The tested expansion reverses those writes: identical-register cases can retain the old value despite equal addition flags. Independent registers and disjoint high/low byte fields agree. Narrow writes preserve unwritten bits except that 32-bit destinations clear their upper halves; an untouched independent register retains its full value.
 
-Recorded command/input/tool observations:
+The [setup and verdict extract](px3-xadd-register-write-order-20261010-01.verdict.csv) reports passing designed comparisons, including expected disagreement with the reversed-write control. Equal flags do not establish equal register results. Timings include clocks, dispatch, flag preparation and recording; outliers remain observations rather than instruction-cycle rankings.
 
-- `px3-xadd-register-write-order-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xadd-register-write-order-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Current assessment: an expansion needs original input snapshots and destination-sum priority for aliased outputs. This native control does not execute a compiler replacement, memory XADD, LOCK atomicity, stock BPF admission or a whole-image run. Its saved audit is diagnostic evidence for these operands and guest, not a general equivalence proof.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-- `px3-xadd-register-write-order-20261010-01/audit-summary.json.gz`: totals.failures=0
-- `px3-xadd-register-write-order-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.200679] PX3_XADD_RESULT cases=400 interrupts=200 value_differences=128 same_register_sum_wins=128 failures=0
-- `px3-xadd-register-write-order-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xadd-register-write-order-20261010-01/audit-summary.json.gz`: totals.cases=400
-- `px3-xadd-register-write-order-20261010-01/audit-summary.json.gz`: totals.interrupts=200
-- `px3-xadd-register-write-order-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.200677] PX3_XADD_TAIL context=1 width=64 form=1 mode=9 trial=1 value_difference=1 value_errors=0 flag_errors=0 elapsed0=50 elapsed1=40 wait_ns=533550 context_errors=0 timeout=0
-- `px3-xadd-register-write-order-20261010-01/guest-logs.tar.gz:kernel.log`: [    2.203400] busybox (73) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xadd-register-write-order-20261010-01.001.csv](px3-xadd-register-write-order-20261010-01.001.csv), [px3-xadd-register-write-order-20261010-01.002.csv](px3-xadd-register-write-order-20261010-01.002.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
