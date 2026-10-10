@@ -503,10 +503,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A corrupted entry-kind spill hid which invocation failed](lessons/entry-kind-spill-accounting.md) — Nested private-frame aliasing moved outer calls into the timer bucket and made a zero task-error counter misleading.
 - [One emitted static callee still incurred proof work at each call site](lessons/px2-repeated-loop-proof-work.md) — Equal static and global code sizes concealed sharply different repeated loop-analysis work.
 - [A passing matrix could omit planned cases](lessons/passing-matrix-with-missing-cases.md) — A runner can report that all emitted cases passed while never emitting important cases from the intended workload.
-- [A benchmark oracle contained an unnamed test placeholder](lessons/placeholder-test-name-oracle.md) — An expected-test list containing a placeholder cannot reliably name the behavior it intends to check.
-- [Reported task accuracy omitted an unfinished attempt](lessons/requested-versus-reported-task-denominator.md) — A harness summary can cover fewer tasks than the command requested.
-- [A published evaluation script contained a test-patch placeholder](lessons/trajectory-placeholder-test-patch.md) — Generated evaluation text can look complete while omitting the concrete test patch its correctness oracle needs.
-- [A zero container exit concealed a failed evaluator result](lessons/evaluator-failure-not-propagated-to-process-exit.md) — A wrapper or evaluation script can exit zero while its embedded test-result marker reports failure.
 - [Module-wide packet counts did not describe one function's stack](lessons/module-packet-count-versus-frame.md) — Fifteen sites across nine functions did not predict reusable storage or compilation of the selected root.
 - [Value-preserving barrier scratch can still cause cache-line contention](lessons/locked-barrier-scratch-false-sharing.md) — Shared and adjacent locked scratch words had much larger concurrent costs than separated words despite unchanged values.
 - [Short native batches retained effects of prior target history](lessons/px2-native-call-history.md) — Fixed code and storage still had short-batch timing differences after other call targets.
@@ -597,7 +593,6 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A regular-file mknod reached FUSE create rather than mknod](lessons/regular-file-create-callback.md) — The engagement check expected the userspace syscall name to identify the filesystem callback.
 - [A passing unchanged-mapping test missed DMTCP’s restart scan bug](lessons/dmtcp-restart-buffer-scan.md) — A pointer-sized scan bound concealed the changed restart environment from PathTranslator.
 - [Readdir policy invocations exceeded the names returned](lessons/readdir-candidate-retries.md) — A buffer-full candidate was observed before the actor rejected it and retried it.
-- [The oracle parser required a JUnit attribute pytest did not emit](lessons/optional-junit-file-attribute.md) — Exact expected test outcomes were rejected because their optional file field was absent.
 - [Root reads did not test ConfigMap’s permission behavior](lessons/configmap-consumer-credentials.md) — Mapped ownership and retained supplementary groups invalidated the initial permission oracle.
 - [An unused post-destroy lookup had disabled the baseline’s normal cache](lessons/sandboxfs-baseline-cache-ttl.md) — Immediate disappearance was outside the Bazel workload but forced sandboxfs metadata caching off.
 - [The FUSE baseline cached more than the focal policy objects](lessons/fuse-cache-scope-confound.md) — Alternating boots could not remove a systematic lower-filesystem and page-fault asymmetry.
