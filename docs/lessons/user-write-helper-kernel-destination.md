@@ -8,27 +8,13 @@ On 2026-10-10 [363b5e11](https://github.com/eunomia-bpf/ebpfos/commit/363b5e11) 
 
 The [prototype analysis](../../experiments/proto/nofault-store-prefix/README.md) and [key CSV](../../experiments/proto/nofault-store-prefix/measurements.csv) retain native/compiled snapshots, statuses, contexts and admission/size records. Raw: `results/px3-nofault-store-prefix-20261010-02/`, dirty Linux #63/GCC 13.3, Clang 18.1.3/BPF v3. Instrumented programs have 89 slots and 447/450 JIT bytes, without isolated store timing. Native store controls use a locally compiled Linux C body, not the unexported core copy function. This lane did not rerun the controls.
 
-The later [user-store context prototype](../../experiments/proto/user-store-interrupt-context/README.md)
-isolates the context restriction with actual user destinations. Separate
-four-vCPU native/BPF KVM guests execute 576 stores, including 192 hard timer
-entries. Native `copy_to_user_nofault` and one stock-admitted 22-instruction /
-128-byte helper component agree in 192 paired task observations, whether
-task IRQs are enabled or disabled. All 96 paired hard observations differ
-on status: native stores still succeed on resident RW memory or return
-EFAULT for NULL/eight-byte RO crossings; the helper always returns EPERM
-and writes nothing. Native hard calls write 768 bytes, compiled hard calls
-zero. Each entry retains the waiting user task and a present mm; measured
-IRQ/preemption/RCU/page-fault boundaries are unchanged.
-
-The new control uses the same #63 image and Clang 18.1.3/BPF v3, with QEMU
-8.2.2 KVM. Passing raw is `results/px3-user-store-interrupt-context-20261010-03/`;
-the README and its [CSV](../../experiments/proto/user-store-interrupt-context/measurements.csv)
-also analyze two earlier host build failures with no guest or admission.
-This separates disabled IRQ flags from actual interrupt context. Resident
-user addresses remove the kernel-address failure that could otherwise
-confound the comparison. The helper's pre-copy interrupt check explains
-EPERM even for a destination that native nofault copying writes successfully.
-No NMI, temporary-mm or arbitrary user-access lifetime claim follows.
+The later [b13cfa9f context control](https://github.com/eunomia-bpf/ebpfos/commit/b13cfa9fb5d77c500418af70f7e2238b1026f668)
+removes the kernel-address confound with resident user destinations. Its
+distinct trap now has [one file](interrupt-context-versus-disabled-irqs-user-copy.md):
+IRQ-disabled task stores agree, while real hard-interrupt stores retain
+different bytes/errors despite the same admitted component. [Analysis/CSV](../../experiments/proto/user-store-interrupt-context/README.md)
+retain all 576 calls and the two pre-guest failures; no NMI or arbitrary
+address-space lifetime contract follows.
 
 ## Root cause
 

@@ -279,6 +279,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [A read-only mapping did not make its shared bytes immutable](lessons/read-only-alias-not-immutable.md) — Writes through another mapping changed bytes observed through the read-only alias.
 - [A retained address followed changing mappings; stale translations stayed unobserved](lessons/nofault-mapping-transitions.md) — Mapping changes were observed, while zero stale unflushed accesses left invalidation necessity unmeasured.
 - [An admitted user-write helper could not perform a kernel store](lessons/user-write-helper-kernel-destination.md) — Task and interrupt calls refused kernel destinations despite helper program admission.
+- [Disabled task IRQs did not reproduce hard-interrupt user stores](lessons/interrupt-context-versus-disabled-irqs-user-copy.md) — A resident user destination and the same admitted component still had different copy effects in task and actual interrupt contexts.
 
 - [More grouping had diminishing proof-work returns and more total states](lessons/px2-loop-octets.md) — Eight-step grouping saved processed work while enlarging remainder code and increasing some state counts.
 - [A smaller grouped loop can require more stock verifier work](lessons/px2-loop-sixteen.md) — Sixteen-step grouping reversed the proof-work benefit for one static caller ordering.
