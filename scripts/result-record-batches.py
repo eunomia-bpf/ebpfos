@@ -75,7 +75,7 @@ def inspect_one(row):
     else:
         if preview.exists():
             try:
-                if json.loads(preview.read_text()).get("inspection_version", 1) >= 8:
+                if json.loads(preview.read_text()).get("inspection_version", 1) >= 9:
                     return
             except json.JSONDecodeError:
                 pass
@@ -132,7 +132,7 @@ def refresh(batch_size, jobs):
                and not row["raw_status"].startswith(("deleted", "missing"))
                and (ROOT / "results" / row["run"]).exists()
                and not (ROOT / "results" / row["run"]).is_symlink()
-               and "Reader inspection version: 8." not in (ROOT / row["analysis"]).read_text()]
+               and "Reader inspection version: 9." not in (ROOT / row["analysis"]).read_text()]
     for start in range(0, len(pending), batch_size):
         batch = pending[start:start+batch_size]
         with concurrent.futures.ProcessPoolExecutor(max_workers=jobs) as pool:
@@ -162,7 +162,7 @@ def cleanup(streamed_only=False):
             continue
         if row["raw_status"].startswith(("deleted", "missing")) or "further review" in row["raw_status"]:
             continue
-        if streamed_only and "Reader inspection version: 8." not in (ROOT / row["analysis"]).read_text():
+        if streamed_only and "Reader inspection version: 9." not in (ROOT / row["analysis"]).read_text():
             continue
         raw = ROOT / "results" / name
         if raw.is_symlink() or not raw.exists():

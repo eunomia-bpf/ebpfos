@@ -7,6 +7,7 @@ of analyses, and removal of raw data, remain separate operations.
 
 import argparse
 import collections
+import contextlib
 import csv
 import datetime as dt
 import gzip
@@ -43,7 +44,7 @@ def named_header(cells):
              "bytes", "time", "elapsed", "duration", "component", "path", "source", "operation", "seq",
              "cpu", "event", "number", "module", "site", "caller", "callee", "experiment", "metric",
              "item", "target", "table", "object", "import", "link_unit", "pattern", "semantic_class",
-             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test"}
+             "form_id", "form_sha256", "object_type", "type_version", "entry", "program", "test", "recipe_id"}
     if not cells or not all(cells) or len(set(cells)) != len(cells):
         return False
     identifiers = all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", h) for h in cells)
@@ -198,10 +199,12 @@ def inspect(names):
                 if any(part in {"build", "node_modules", ".git", "include", "src", "source", "pinned-source", "pyelftools"}
                        for part in Path(member_name).parts[:-1]):
                     return
-                if base.endswith((".csv", ".tsv")) and not compressed:
+                if base.endswith((".csv", ".tsv")):
                     # Read complete tables, retaining counts and outcome columns
                     # rather than large instruction/address inventories.
-                    with source() as stream:
+                    with contextlib.ExitStack() as stack:
+                        raw_stream = stack.enter_context(source())
+                        stream = stack.enter_context(gzip.GzipFile(fileobj=raw_stream)) if compressed else raw_stream
                         reader = csv.reader((line.decode("utf-8", errors="replace") for line in stream),
                                             delimiter="\t" if base.endswith(".tsv") else ",")
                         first = next(reader, [])
@@ -224,6 +227,16 @@ def inspect(names):
                             header = ["symbol", "native_address_hex"]
                             schema_known = True
                             schema_source = "072b381e:tools/componentizer/indirect/native_identity.cpp output loop (retired native route)"
+                        elif (not has_header and base == "native-addresses.tsv" and len(first) == 2
+                              and re.fullmatch(r"[0-9a-fA-F]+", first[1])):
+                            header = ["symbol", "native_address_hex"]
+                            schema_known = True
+                            schema_source = "072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)"
+                        elif (not has_header and base == "koperation-ids.tsv" and len(first) == 2
+                              and re.fullmatch(r"[0-9]+", first[1])):
+                            header = ["operation", "btf_id"]
+                            schema_known = True
+                            schema_source = "072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)"
                         if not has_header and first:
                             import itertools
                             reader = itertools.chain([first], reader)
@@ -300,7 +313,7 @@ def inspect(names):
                     observations.append((member_name, "log_key_counts", json.dumps(
                         [[first, last, count, line] for line, (first, last, count) in selected.items()])))
                     return
-                text_limit = 32_000_000 if base.endswith(".json") else 2_000_000
+                text_limit = 128_000_000 if base.endswith(".json") else 2_000_000
                 if size > text_limit and not compressed:
                     observations.append((member_name, "large_text_not_read", str(size)))
                     return
@@ -339,7 +352,7 @@ def inspect(names):
                 newest = path.stat().st_mtime
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 8, "members": members, "observations": observations,
+        output.write_text(json.dumps({"run": name, "inspection_version": 9, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
@@ -433,12 +446,12 @@ def analyze(names, refresh=False):
                                 flatten(v, key + ("." if key else "") + str(k))
                         elif isinstance(value, list):
                             values.append([member, 0, "json", key + ".length", str(len(value))])
-                            if key == "small_rows" and Path(member).name in {"forms.tsv", "whole-forms.tsv", "frontier-forms.tsv", "residual-forms.tsv"}:
+                            if key == "small_rows" and base in {"forms.tsv", "whole-forms.tsv", "frontier-forms.tsv", "residual-forms.tsv"}:
                                 # These cells are compiler input assembly
                                 # inventories, not verdicts or timings.
                                 return
                             outcome_list = bool(value and isinstance(value[0], dict) and
-                                                any(re.search(r"status|verdict|admit|mismatch|native_result|bpf_result", k, re.I) for k in value[0]))
+                                                any(re.search(r"status|verdict|admit|mismatch|native_result|bpf_result|first_failure", k, re.I) for k in value[0]))
                             if len(value) > 1000 and not outcome_list:
                                 # Large source/type/instruction collections are
                                 # input inventories; retain their size only.
