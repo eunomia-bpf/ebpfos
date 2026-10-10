@@ -1,0 +1,2 @@
+source,invocation,kernel_banner
+kvm/0.serial.gz,"{""argv"": [""qemu-system-x86_64"", ""-enable-kvm"", ""-cpu"", ""host"", ""-smp"", ""4"", ""-m"", ""4096"", ""-kernel"", ""/workspaces/canonical/20261006-2d3e88d9f/image.bzImage"", ""-initrd"", ""/workspaces/repository/.build/v-nested-tables-20261010/guest-0/initramfs.gz"", ""-append"", ""console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init"", ""-nographic"", ""-no-reboot""], ""rc"": 0}",unreported at loglevel 3

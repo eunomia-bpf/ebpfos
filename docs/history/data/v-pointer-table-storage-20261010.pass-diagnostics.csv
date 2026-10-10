@@ -1,0 +1,15 @@
+variant,source,diagnostic
+before,before-optimize.log,"{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+"
+after,after-optimize.log,"{""finite_global_reads"":0,""functions"":1,""integer_table_loads"":0,""pointer_table_loads"":1}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+"

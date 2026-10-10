@@ -1,0 +1,3 @@
+variant,rc,errno,stage,load_instructions,global_functions,diagnostics
+before,-13,13,load,33,0,"[""arg#0 reference type('UNKNOWN ') size cannot be determined: -22"", ""Validating __wk_btf_696e61745f6765745f786f705f617474726962757465() func#1..."", ""invalid access to map value, value_size=192 off=2040 size=8"", ""R3 max value is outside of the allowed memory range"", ""processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0""]"
+after,0,22,load,56,2,"[""arg#0 reference type('UNKNOWN ') size cannot be determined: -22"", ""Validating __wk_btf_696e61745f6765745f786f705f617474726962757465() func#1..."", ""processed 91 insns (limit 1000000) max_states_per_insn 2 total_states 8 peak_states 8 mark_read 0""]"
