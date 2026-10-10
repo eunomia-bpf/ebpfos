@@ -1627,26 +1627,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | v-type-contract-audit-2d3e88d-20261007.tar.gz | 50,667,520 | 2026-10-07 | V: v-type-contract-audit-2d3e88d-20261007 | [analysis](v-type-contract-audit-2d3e88d-20261007.tar.gz.md) | [CSV](v-type-contract-audit-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-union-canonical-admission-2d3e88d-20261007.tar.gz | 2,502,656 | 2026-10-07 | V: v-union-canonical-admission-2d3e88d-20261007 | [analysis](v-union-canonical-admission-2d3e88d-20261007.tar.gz.md) | [CSV](v-union-canonical-admission-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | v-union-closures-2d3e88d-20261007.tar.gz | 34,189,312 | 2026-10-07 | V: v-union-closures-2d3e88d-20261007 | [analysis](v-union-closures-2d3e88d-20261007.tar.gz.md) | [CSV](v-union-closures-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| v-union-retained-2d3e88d-20261007.tar.gz | 34,189,312 | 2026-10-07 | V: v-union-retained-2d3e88d-20261007 |  |  | retained archive |
-| v-user-machinedeps-20261007.tar.gz | 48,664,576 | 2026-10-07 | V: v-user-machinedeps-20261007 |  |  | retained archive |
-| v-user-memory-clamp-closure-20261007.tar.gz | 53,268,480 | 2026-10-07 | V: v-user-memory-clamp-closure-20261007 |  |  | retained archive |
-| v-user-memory-closure-20261007.tar.gz | 18,153,472 | 2026-10-07 | V: v-user-memory-closure-20261007 |  |  | retained archive |
-| v-user-memory-loops-closure-20261007.tar.gz | 31,703,040 | 2026-10-07 | V: v-user-memory-loops-closure-20261007 |  |  | retained archive |
-| v-user-pointer-clamp-tests-20261007.tar.gz | 12,288 | 2026-10-07 | V: v-user-pointer-clamp-tests-20261007 |  |  | retained archive |
-| v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz | 2,543,616 | 2026-10-07 | V: v-vma-notify-canonical-admission-2d3e88d-20261007 |  |  | retained archive |
-| v-vma-notify-typed-2d3e88d-20261007.tar.gz | 26,947,584 | 2026-10-07 | V: v-vma-notify-typed-2d3e88d-20261007 |  |  | retained archive |
-| v-vma-type-controls-2d3e88d-20261007.tar.gz | 241,664 | 2026-10-07 | V: v-vma-type-controls-2d3e88d-20261007 |  |  | retained archive |
-| v-whole-fences-20261007.tar.gz | 52,342,784 | 2026-10-07 | V: v-whole-fences-20261007 |  |  | retained archive |
-| v-wk-type-diagnosis-20261007.tar.gz | 427,442,176 | 2026-10-07 | V: v-wk-type-diagnosis-20261007 |  |  | retained archive |
-| wk-compact-dce-controls-20261007.tar.gz | 12,288 | 2026-10-07 | WK: wk-compact-dce-controls-20261007 |  |  | retained WK (excluded from cleanup) |
-| wk-standalone-controls-20261007.tar.gz | 32,768 | 2026-10-07 | WK: wk-standalone-controls-20261007 |  |  | retained WK (excluded from cleanup) |
-| p-asm-bits-all-20261008.tar.gz | 77,824 | 2026-10-08 | P: p-asm-bits-all-20261008 |  |  | retained archive |
-| p-asm-branch-df-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-branch-df-all-20261008 |  |  | retained archive |
-| p-asm-branches-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-branches-all-20261008 |  |  | retained archive |
-| p-asm-branches-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-branches-wk-20261008 |  |  | retained archive |
-| p-asm-cache-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-cache-all-20261008 |  |  | retained archive |
-| p-asm-call-abi-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-call-abi-all-20261008 |  |  | retained archive |
-| p-asm-call-abi-wk-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-asm-call-abi-wk-20261008 |  |  | retained archive |
+| v-union-retained-2d3e88d-20261007.tar.gz | 34,189,312 | 2026-10-07 | V: v-union-retained-2d3e88d-20261007 | [analysis](v-union-retained-2d3e88d-20261007.tar.gz.md) | [CSV](v-union-retained-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-user-machinedeps-20261007.tar.gz | 48,664,576 | 2026-10-07 | V: v-user-machinedeps-20261007 | [analysis](v-user-machinedeps-20261007.tar.gz.md) | [CSV](v-user-machinedeps-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-user-memory-clamp-closure-20261007.tar.gz | 53,268,480 | 2026-10-07 | V: v-user-memory-clamp-closure-20261007 | [analysis](v-user-memory-clamp-closure-20261007.tar.gz.md) | [CSV](v-user-memory-clamp-closure-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-user-memory-closure-20261007.tar.gz | 18,153,472 | 2026-10-07 | V: v-user-memory-closure-20261007 | [analysis](v-user-memory-closure-20261007.tar.gz.md) | [CSV](v-user-memory-closure-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-user-memory-loops-closure-20261007.tar.gz | 31,703,040 | 2026-10-07 | V: v-user-memory-loops-closure-20261007 | [analysis](v-user-memory-loops-closure-20261007.tar.gz.md) | [CSV](v-user-memory-loops-closure-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-user-pointer-clamp-tests-20261007.tar.gz | 12,288 | 2026-10-07 | V: v-user-pointer-clamp-tests-20261007 | [analysis](v-user-pointer-clamp-tests-20261007.tar.gz.md) | [CSV](v-user-pointer-clamp-tests-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz | 2,543,616 | 2026-10-07 | V: v-vma-notify-canonical-admission-2d3e88d-20261007 | [analysis](v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz.md) | [CSV](v-vma-notify-canonical-admission-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-vma-notify-typed-2d3e88d-20261007.tar.gz | 26,947,584 | 2026-10-07 | V: v-vma-notify-typed-2d3e88d-20261007 | [analysis](v-vma-notify-typed-2d3e88d-20261007.tar.gz.md) | [CSV](v-vma-notify-typed-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-vma-type-controls-2d3e88d-20261007.tar.gz | 241,664 | 2026-10-07 | V: v-vma-type-controls-2d3e88d-20261007 | [analysis](v-vma-type-controls-2d3e88d-20261007.tar.gz.md) | [CSV](v-vma-type-controls-2d3e88d-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-whole-fences-20261007.tar.gz | 52,342,784 | 2026-10-07 | V: v-whole-fences-20261007 | [analysis](v-whole-fences-20261007.tar.gz.md) | [CSV](v-whole-fences-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| v-wk-type-diagnosis-20261007.tar.gz | 427,442,176 | 2026-10-07 | V: v-wk-type-diagnosis-20261007 | [analysis](v-wk-type-diagnosis-20261007.tar.gz.md) | [CSV](v-wk-type-diagnosis-20261007.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| wk-compact-dce-controls-20261007.tar.gz | 12,288 | 2026-10-07 | WK: wk-compact-dce-controls-20261007 | [analysis](wk-compact-dce-controls-20261007.tar.gz.md) | [CSV](wk-compact-dce-controls-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| wk-standalone-controls-20261007.tar.gz | 32,768 | 2026-10-07 | WK: wk-standalone-controls-20261007 | [analysis](wk-standalone-controls-20261007.tar.gz.md) | [CSV](wk-standalone-controls-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-bits-all-20261008.tar.gz | 77,824 | 2026-10-08 | P: p-asm-bits-all-20261008 | [analysis](p-asm-bits-all-20261008.tar.gz.md) | [CSV](p-asm-bits-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-branch-df-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-branch-df-all-20261008 | [analysis](p-asm-branch-df-all-20261008.tar.gz.md) | [CSV](p-asm-branch-df-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-branches-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-branches-all-20261008 | [analysis](p-asm-branches-all-20261008.tar.gz.md) | [CSV](p-asm-branches-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-branches-wk-20261008.tar.gz | 233,472 | 2026-10-08 | P: p-asm-branches-wk-20261008 | [analysis](p-asm-branches-wk-20261008.tar.gz.md) | [CSV](p-asm-branches-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-cache-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-cache-all-20261008 | [analysis](p-asm-cache-all-20261008.tar.gz.md) | [CSV](p-asm-cache-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-call-abi-all-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-asm-call-abi-all-20261008 | [analysis](p-asm-call-abi-all-20261008.tar.gz.md) | [CSV](p-asm-call-abi-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-asm-call-abi-wk-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-asm-call-abi-wk-20261008 | [analysis](p-asm-call-abi-wk-20261008.tar.gz.md) | [CSV](p-asm-call-abi-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-asm-call-constraints-kvm-20261008.tar.gz | 167,936 | 2026-10-08 | P: p-asm-call-constraints-kvm-20261008 |  |  | retained archive |
 | p-asm-caller-admission-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-asm-caller-admission-20261008 |  |  | retained archive |
 | p-asm-caller-final-20261008.tar.gz | 77,824 | 2026-10-08 | P: p-asm-caller-final-20261008 |  |  | retained archive |
