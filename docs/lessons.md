@@ -811,6 +811,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Package member order did not establish the declared file](lessons/package-member-order-versus-declared-section.md) — Section lookup removed positional selection but left an inferred producer/loader prefix mismatch.
+- [A fixed boot reservation did not follow generated image size](lessons/fixed-boot-reservation-versus-generated-image.md) — Both QEMU paths now derive reservation capacity from actual image bytes; no overflow execution was recorded.
 - [A string parameter attribute used the enum-only LLVM query](lessons/llvm-string-parameter-attribute-query.md) — Two host builds failed on the attribute API before the separately recorded source-width admission and execution controls.
 
 - [A workload-label replacement changed a C++ library identifier](lessons/workload-label-replacement-changed-library-identifier.md) — An unrestricted label edit failed the host build before the separately recorded native KVM retry.
