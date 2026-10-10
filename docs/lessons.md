@@ -115,6 +115,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An invalidation reply did not establish pathname withdrawal](lessons/fuse-invalidation-visible-state.md) — Targeted FUSE notification errors coexisted with a still-visible stale cached entry.
 - [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
 
+- [Intact state and code did not restore pending work on abort](lessons/px1-rollback-pending-work.md) — Disabling suppressed the callback’s successor; preserving bytes and enabling alone left 63 steps unfinished.
+
 ## Measurement
 
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
