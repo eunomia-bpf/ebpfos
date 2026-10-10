@@ -1,0 +1,233 @@
+member,line_in_preview,record,key,value
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_BQL.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_BQL.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_CPU_RMAP.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_CPU_RMAP.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_DIMLIB.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_DIMLIB.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_DQL.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_DQL.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_ETHTOOL_NETLINK.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_ETHTOOL_NETLINK.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_GENERIC_NET_UTILS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_GENERIC_NET_UTILS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_INTEL_TCC.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_INTEL_TCC.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_IO_URING_BPF.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_IO_URING_BPF.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO.stock,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO.l1,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO_CLANG.stock,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO_CLANG.l1,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO_CLANG_FULL.stock,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO_CLANG_FULL.l1,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO_NONE.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_LTO_NONE.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_MAC80211_STA_HASH_MAX_SIZE.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_MAC80211_STA_HASH_MAX_SIZE.l1,0
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_MAX_SKB_FRAGS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_MAX_SKB_FRAGS.l1,17
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NETWORK_FILESYSTEMS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NETWORK_FILESYSTEMS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_EGRESS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_EGRESS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_FLOW_LIMIT.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_FLOW_LIMIT.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_INGRESS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_INGRESS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_RX_BUSY_POLL.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_RX_BUSY_POLL.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_SOCK_MSG.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_SOCK_MSG.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_XGRESS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NET_XGRESS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NLATTR.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_NLATTR.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_PAGE_POOL.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_PAGE_POOL.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_PAHOLE_VERSION.stock,131
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_PAHOLE_VERSION.l1,125
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_PCPU_DEV_REFCNT.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_PCPU_DEV_REFCNT.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_RFS_ACCEL.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_RFS_ACCEL.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_RPS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_RPS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_SOCK_RX_QUEUE_MAPPING.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_SOCK_RX_QUEUE_MAPPING.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_THERMAL_NETLINK.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_THERMAL_NETLINK.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_WIRELESS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_WIRELESS.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_X86_IOPL_IOPERM.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_X86_IOPL_IOPERM.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_X86_PKG_TEMP_THERMAL.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_X86_PKG_TEMP_THERMAL.l1,y
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_XPS.stock,not set
+p-configured-handoff-20261010/kernel-config-delta.json,0,json,CONFIG_XPS.l1,y
+p-configured-handoff-20261010/wk-stages.json,0,json,.length,5
+p-configured-handoff-20261010/wk-stages.json,0,json,[0].length,3
+p-configured-handoff-20261010/wk-stages.json,0,json,[0][0],idioms
+p-configured-handoff-20261010/wk-stages.json,0,json,[0][1].length,3
+p-configured-handoff-20261010/wk-stages.json,0,json,[0][1][0],sections
+p-configured-handoff-20261010/wk-stages.json,0,json,[0][1][1],clamp
+p-configured-handoff-20261010/wk-stages.json,0,json,[0][1][2],fences
+p-configured-handoff-20261010/wk-stages.json,0,json,[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+p-configured-handoff-20261010/wk-stages.json,0,json,[1].length,3
+p-configured-handoff-20261010/wk-stages.json,0,json,[1][0],assembly
+p-configured-handoff-20261010/wk-stages.json,0,json,[1][1].length,2
+p-configured-handoff-20261010/wk-stages.json,0,json,[1][1][0],kop-bindings
+p-configured-handoff-20261010/wk-stages.json,0,json,[1][1][1],assembly
+p-configured-handoff-20261010/wk-stages.json,0,json,[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+p-configured-handoff-20261010/wk-stages.json,0,json,[2].length,3
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][0],optimize
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1].length,14
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][0],assembly
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][1],memory
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][2],bounds
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][3],cttz
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][4],returns
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][5],induction
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][6],loop-counts
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][7],offsets
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][8],scaled
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][9],rounded
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][10],identities
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][11],roundtrips
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][12],tables
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][1][13],scalar-switches
+p-configured-handoff-20261010/wk-stages.json,0,json,[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+p-configured-handoff-20261010/wk-stages.json,0,json,[3].length,3
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][0],types
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1].length,6
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1][0],types
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1][1],abi
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1][2],arg-packets
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1][3],subprograms
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1][4],fences
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][1][5],wide-integers
+p-configured-handoff-20261010/wk-stages.json,0,json,[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+p-configured-handoff-20261010/wk-stages.json,0,json,[4].length,3
+p-configured-handoff-20261010/wk-stages.json,0,json,[4][0],assembly-requirements
+p-configured-handoff-20261010/wk-stages.json,0,json,[4][1].length,1
+p-configured-handoff-20261010/wk-stages.json,0,json,[4][1][0],assembly
+p-configured-handoff-20261010/wk-stages.json,0,json,[4][2],"p-x86-require-lowered,verify"
+p-configured-handoff-20261010/source-snapshot.json,0,json,parent,62a9dd830589a07aeae0f1dc13ccf1b4210ea06e
+p-configured-handoff-20261010/source-snapshot.json,0,json,kernel,070ca0e24090c5b801ef2430b8fe1a87b7a513c2
+p-configured-handoff-20261010/source-snapshot.json,0,json,product_rule,unchanged; configured BTF exposes existing descriptors
+p-configured-handoff-20261010/image-build-commands.json,0,json,.length,2
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0].length,7
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][0],make
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][1],-C
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][2],/workspaces/repository/kernel
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][3],O=/workspaces/repository/.build/p-canonical-kops-20261010
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][4],LLVM=-18
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][5],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+p-configured-handoff-20261010/image-build-commands.json,0,json,[0][6],olddefconfig
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1].length,8
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][0],make
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][1],-C
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][2],/workspaces/repository/kernel
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][3],O=/workspaces/repository/.build/p-canonical-kops-20261010
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][4],LLVM=-18
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][5],PAHOLE=/workspaces/repository/scripts/pahole-globals.sh
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][6],-j6
+p-configured-handoff-20261010/image-build-commands.json,0,json,[1][7],bzImage
+p-configured-handoff-20261010/build-commands.json,0,json,batch.length,16
+p-configured-handoff-20261010/build-commands.json,0,json,batch[0],clang++-18
+p-configured-handoff-20261010/build-commands.json,0,json,batch[1],tools/componentizer/plan/asm_file_batch.cpp
+p-configured-handoff-20261010/build-commands.json,0,json,batch[2],-I/usr/lib/llvm-18/include
+p-configured-handoff-20261010/build-commands.json,0,json,batch[3],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,batch[4],-fno-exceptions
+p-configured-handoff-20261010/build-commands.json,0,json,batch[5],-funwind-tables
+p-configured-handoff-20261010/build-commands.json,0,json,batch[6],-D_GNU_SOURCE
+p-configured-handoff-20261010/build-commands.json,0,json,batch[7],-D__STDC_CONSTANT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,batch[8],-D__STDC_FORMAT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,batch[9],-D__STDC_LIMIT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,batch[10],-L/usr/lib/llvm-18/lib
+p-configured-handoff-20261010/build-commands.json,0,json,batch[11],-lLLVM-18
+p-configured-handoff-20261010/build-commands.json,0,json,batch[12],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,batch[13],-O2
+p-configured-handoff-20261010/build-commands.json,0,json,batch[14],-o
+p-configured-handoff-20261010/build-commands.json,0,json,batch[15],.build/p-configured-handoff-20261010/batch
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so.length,25
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[0],clang++-18
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[1],tools/componentizer/idioms/koperation_bindings.cpp
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[2],tools/ownership/btf_model.cpp
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[3],-I/usr/lib/llvm-18/include
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[4],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[5],-fno-exceptions
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[6],-funwind-tables
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[7],-D_GNU_SOURCE
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[8],-D__STDC_CONSTANT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[9],-D__STDC_FORMAT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[10],-D__STDC_LIMIT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[11],-L/usr/lib/llvm-18/lib
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[12],-lLLVM-18
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[13],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[14],-O2
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[15],-shared
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[16],-fPIC
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[17],-Ikernel/tools/lib
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[18],-Ikernel/tools/include
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[19],-l:libbpf.so.1
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[20],-lelf
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[21],-lz
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[22],-lzstd
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[23],-o
+p-configured-handoff-20261010/build-commands.json,0,json,bindings.so[24],.build/p-configured-handoff-20261010/bindings.so
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so.length,18
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[0],clang++-18
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[1],tools/componentizer/plan/x86_ir_pass.cpp
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[2],-I/usr/lib/llvm-18/include
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[3],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[4],-fno-exceptions
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[5],-funwind-tables
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[6],-D_GNU_SOURCE
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[7],-D__STDC_CONSTANT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[8],-D__STDC_FORMAT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[9],-D__STDC_LIMIT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[10],-L/usr/lib/llvm-18/lib
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[11],-lLLVM-18
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[12],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[13],-O2
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[14],-shared
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[15],-fPIC
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[16],-o
+p-configured-handoff-20261010/build-commands.json,0,json,assembly.so[17],.build/p-configured-handoff-20261010/assembly.so
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so.length,19
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[0],clang++-18
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[1],tools/componentizer/plan/asm_file_batch.cpp
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[2],-I/usr/lib/llvm-18/include
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[3],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[4],-fno-exceptions
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[5],-funwind-tables
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[6],-D_GNU_SOURCE
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[7],-D__STDC_CONSTANT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[8],-D__STDC_FORMAT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[9],-D__STDC_LIMIT_MACROS
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[10],-L/usr/lib/llvm-18/lib
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[11],-lLLVM-18
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[12],-std=c++17
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[13],-O2
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[14],-shared
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[15],-fPIC
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[16],-DEBPFOS_ASM_BATCH_PLUGIN
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[17],-o
+p-configured-handoff-20261010/build-commands.json,0,json,asm-files.so[18],.build/p-configured-handoff-20261010/asm-files.so
+p-configured-handoff-20261010/catalog.json,0,json,functions.length,497
+p-configured-handoff-20261010/catalog.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+p-configured-handoff-20261010/catalog.json,0,json,source_archive,results/p-asm-attribution-20261007.tar.gz
+p-configured-handoff-20261010/catalog.json,0,json,source_member,p-asm-attribution-20261007/census-with-module.json
+p-configured-handoff-20261010:artifact-counts,0,json,regular_files,70
+p-configured-handoff-20261010:artifact-counts,0,json,member_bytes,7343205
+p-configured-handoff-20261010:artifact-counts,0,json,extensions..json,6
+p-configured-handoff-20261010:artifact-counts,0,json,extensions..config,1
+p-configured-handoff-20261010:artifact-counts,0,json,extensions..log,7
+p-configured-handoff-20261010:artifact-counts,0,json,extensions..o,29
+p-configured-handoff-20261010:artifact-counts,0,json,extensions.[no suffix],1
+p-configured-handoff-20261010:artifact-counts,0,json,extensions..h,22
+p-configured-handoff-20261010:artifact-counts,0,json,extensions..cpp,4
+p-configured-handoff-20261010:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,29
