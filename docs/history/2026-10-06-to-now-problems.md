@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [allocation-ranges, assembled-bodies and deferred-release follow-up](2026-10-10-lessons-ranges-and-release-followup.md) continues through source `1ec7a172`: five new traps, ten completed records and seven related updates. Fourteen surviving publication omissions are restored by hand, while a concurrently consolidated completion duplicate remains removed. Its adjacent CSV and compressed checks retain source, publication and execution boundaries.
+
 The [assembly-site, pointer-progress and packed-cache follow-up](2026-10-10-lessons-pointer-and-cache-followup.md) continues through source `8d054f2c`: three new traps, two completed records and four related updates. Eight existing-file index omissions are restored by hand, including six explicit later owner publications. Its adjacent CSV and compressed checks retain source, publication and execution boundaries.
 
 The [arithmetic-options, divide-error and result-transport follow-up](2026-10-10-lessons-overflow-and-transport-followup.md) continues through source `57660c42`: one new audit trap, three completed records and four related updates. Four existing-file index omissions are restored by hand. Its adjacent CSV and compressed checks retain inventory, publication and execution boundaries.
