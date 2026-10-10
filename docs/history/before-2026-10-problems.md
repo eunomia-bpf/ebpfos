@@ -150,6 +150,7 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [An HTTP response did not prove configuration reload](../lessons/service-response-without-reload-evidence.md) — Plan corrected; full service-rotation execution remains open.
 - **07-28:** [An unreadable error log was treated as containing no error](../lessons/unreadable-log-treated-as-no-error.md) — Tri-state log observation repaired before dependency execution.
 - **07-28:** [The worker I/O probe ran before nginx started](../lessons/worker-probe-before-worker-start.md) — Worker probe moved after actual process/readiness prerequisites.
+- **07-28:** [The negative load oracle expected the wrong verifier errno](../lessons/negative-verifier-test-wrong-errno.md) — Historical load errno oracle corrected; no universal stock errno claim.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
@@ -182,6 +183,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-30:** [A process-count threshold did not identify every MPI rank](../lessons/process-count-versus-rank-membership.md) — Historical role oracle repaired; guest rank placement remained separately required.
 - **07-30:** [MPI placement options contradicted each other](../lessons/conflicting-mpi-placement-options.md) — Host command repaired and rank bindings observed; no guest throughput result implied.
 - **07-30:** [Unrelated summary rows overwrote the selected operation rate](../lessons/nonmatching-summary-row-overwrote-match.md) — Historical parser repaired and host summaries parsed; no new performance result.
+- **07-30:** [One action vocabulary did not guarantee lookup/readdir agreement](../lessons/shared-actions-without-lookup-readdir-coherence.md) — Coherence claim assigned to actual policy/oracle; full source fidelity remains open.
+- **07-30:** [A language package changed the English PDF section labels](../lessons/language-package-changed-english-section-labels.md) — Unnecessary language package removed; rendering confirmed in the historical review.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.

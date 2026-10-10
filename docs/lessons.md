@@ -137,6 +137,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Verification model
 
+- [The negative load oracle expected the wrong verifier errno](lessons/negative-verifier-test-wrong-errno.md) — A rejected program does not necessarily return EPERM.
 - [SMAP can reject an access before exception-table lookup](lessons/smap-before-exception-fixup.md) — A native NULL access oopsed before fixup lookup, so address class and entry flags belong to the access contract.
 - [A zero branch weight did not make the continuation unreachable](lessons/zero-weight-not-unreachable.md) — Valid countdown inputs traversed a continuation with zero predicted weight, so frequency metadata cannot remove source paths.
 - [Paired recurrence steps reduced proof work but enlarged code](lessons/px2-loop-pairing.md) — Pairing a pure bounded recurrence reduced measured stock proof work while increasing BPF and JIT size.
@@ -213,6 +214,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Components and switching
 
+- [One action vocabulary did not guarantee lookup/readdir agreement](lessons/shared-actions-without-lookup-readdir-coherence.md) — A kernel can offer the same policy actions at lookup and directory iteration while a policy applies inconsistent rules at those two sites.
 - [A bounded owner-death walk made list order observable](lessons/px1-robust-futex-bounded-order.md) — Swapping boundary nodes preserved words and membership but changed cleanup and wake identities at Linux's traversal limit.
 - [Timer removal left readiness until obsolete notification dequeue](lessons/px1-posix-timer-pending-invalidation.md) — Deletion invalidated old timer events while pending readiness persisted until dequeue, with unrelated notifications retained.
 - [A cached FUSE open could finish after withdrawal acknowledgement](lessons/cached-open-revocation-linearization.md) — Checking a dynamic permission only in lookup misses opens through a cached inode.
@@ -503,6 +505,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 
 ## Infrastructure
 
+- [A language package changed the English PDF section labels](lessons/language-package-changed-english-section-labels.md) — A document package can alter generated headings even when all authored prose is English.
 - [The worker I/O probe ran before nginx started](lessons/worker-probe-before-worker-start.md) — A worker-specific probe cannot test the intended process before it has been spawned and discovered.
 - [Successful printing masked a failed report expression](lessons/command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.
 - [Cached FUSE backing descriptors exceeded inherited file limits](lessons/fuse-descriptor-cache-inherited-rlimits.md) — An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget.
