@@ -1,0 +1,351 @@
+member,line_in_preview,record,key,value
+e1-lease-20261001/persistent-fixed-page/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/persistent-fixed-page/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/persistent-fixed-page/guest.log,363,observation,text,"[    1.400225] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/persistent-fixed-page/guest.log,397,observation,text,"[    1.790661] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/persistent-fixed-page/guest.log,399,observation,text,[    1.795764] busybox (82) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/persistent-fixed-page/guest.log,400,observation,text,[    1.799692] busybox (85) used greatest stack depth: 13840 bytes left
+e1-lease-20261001/persistent-fixed-page/guest.log,403,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/persistent-fixed-page/guest.log,404,observation,text,[    1.808915] busybox (88) used greatest stack depth: 13352 bytes left
+e1-lease-20261001/persistent-fixed-page/guest.log,408,observation,text,libbpf: prog 'e1_pipe_component'[    1.836610] e1-load (89) used greatest stack depth: 13000 bytes left
+e1-lease-20261001/persistent-fixed-page/guest.log,409,observation,text,: BPF program load failed: -EBUSY
+e1-lease-20261001/persistent-fixed-page/guest.log,410,observation,text,libbpf: prog 'e1_pipe_component': failed to load: -EBUSY
+e1-lease-20261001/persistent-fixed-page/guest.log,411,observation,text,libbpf: failed to load object '/component.o'
+e1-lease-20261001/persistent-fixed-page/guest.log,414,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+e1-lease-20261001/persistent-fixed-page/guest.log,417,observation,text,PROGRAM e1_pipe_component FAIL fd=-2
+e1-lease-20261001/persistent-fixed-page/guest.log,417,field,fd,-2
+e1-lease-20261001/persistent-fixed-page/guest.log,418,observation,text,LOAD_RESULT -16
+e1-lease-20261001/persistent-fixed-page/kernel-head.txt,1,observation,text,80a2c5e38b73c851d9ce3928b053a88c89ef8c41
+e1-lease-20261001/persistent-fixed-page/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/persistent-fixed-page/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/persistent-fixed-page/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/persistent-fixed-page/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/diff-edge/guest.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-edge/guest.log,348,observation,text,"[    1.228419] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-edge/guest.log,350,observation,text,[    1.233514] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-edge/guest.log,351,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/diff-edge/guest.log,352,observation,text,E1_PROVIDER_LOAD_PASS insns=1279
+e1-lease-20261001/diff-edge/guest.log,352,field,insns,1279
+e1-lease-20261001/diff-edge/guest.log,353,observation,text,E1_SEAL_PASS admission=9
+e1-lease-20261001/diff-edge/guest.log,353,field,admission,9
+e1-lease-20261001/diff-edge/guest.log,354,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/persistent-reused-map/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/persistent-reused-map/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/persistent-reused-map/guest.log,361,observation,text,"[    1.221722] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/persistent-reused-map/guest.log,397,observation,text,"[    1.633748] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/persistent-reused-map/guest.log,399,observation,text,[    1.639088] busybox (83) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/persistent-reused-map/guest.log,402,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/persistent-reused-map/guest.log,407,observation,text,libbpf: prog 'e1_pipe_component': BPF program load failed: -ENOSPC
+e1-lease-20261001/persistent-reused-map/guest.log,408,observation,text,libbpf: prog 'e1_pipe_component': failed to load: -ENOSPC
+e1-lease-20261001/persistent-reused-map/guest.log,409,observation,text,libbpf: failed to load object '/component.o'
+e1-lease-20261001/persistent-reused-map/guest.log,46661,observation,text,"frame1: R6=arena R7=scalar(smin=0xfffffdb880000001,smax=0x8048eb70) R9=scalar(id=21050,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=arena fp-16=arena fp-24=arena fp-32=arena fp-40=arena fp-48=0 fp-56=0 fp-64=arena fp-72=[  115.625376] e1-load (90) used greatest stack depth: 12536 bytes left"
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,R6,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,R7,"scalar(smin=0xfffffdb880000001,smax=0x8048eb70)"
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,R9,"scalar(id=21050,smin=0,smax=umax=0xffffffff,var_off=(0x0;"
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,R10,fp0
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-8,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-16,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-24,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-32,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-40,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-48,0
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-56,0
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-64,arena
+e1-lease-20261001/persistent-reused-map/guest.log,46661,field,fp-72,[
+e1-lease-20261001/persistent-reused-map/guest.log,46717,observation,text,processed 260950 insns (limit 1000000) max_states_per_insn 65 total_states 17580 peak_states 1349 mark_read 0
+e1-lease-20261001/persistent-reused-map/guest.log,46720,observation,text,PROGRAM e1_pipe_component FAIL fd=-2
+e1-lease-20261001/persistent-reused-map/guest.log,46720,field,fd,-2
+e1-lease-20261001/persistent-reused-map/guest.log,46721,observation,text,LOAD_RESULT -28
+e1-lease-20261001/persistent-reused-map/kernel-head.txt,1,observation,text,7b2ad1908960c3b36c804fb937e9da89ad605a37
+e1-lease-20261001/persistent-reused-map/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/persistent-reused-map/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/persistent-reused-map/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/persistent-reused-map/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/execute-smoke/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/execute-smoke/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/execute-smoke/guest.log,366,observation,text,"[    1.377154] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/execute-smoke/guest.log,394,observation,text,"[    1.771457] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/execute-smoke/guest.log,396,observation,text,[    1.776736] busybox (82) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/execute-smoke/guest.log,399,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/execute-smoke/guest.log,400,observation,text,[    1.788389] busybox (88) used greatest stack depth: 13808 bytes left
+e1-lease-20261001/execute-smoke/guest.log,408,observation,text,PROGRAM e1_pipe_component PASS fd=5
+e1-lease-20261001/execute-smoke/guest.log,408,field,fd,5
+e1-lease-20261001/execute-smoke/guest.log,409,observation,text,LOAD_RESULT 0
+e1-lease-20261001/execute-smoke/guest.log,411,observation,text,[    1.829955] e1-load (89) used greatest stack depth: 12520 bytes left
+e1-lease-20261001/execute-smoke/guest.log,413,observation,text,E1_PROVIDER_LOAD_PASS insns=1036
+e1-lease-20261001/execute-smoke/guest.log,413,field,insns,1036
+e1-lease-20261001/execute-smoke/guest.log,414,observation,text,E1_SEAL_PASS admission=7
+e1-lease-20261001/execute-smoke/guest.log,414,field,admission,7
+e1-lease-20261001/execute-smoke/guest.log,415,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/execute-smoke/guest.log,418,observation,text,E1_EXECUTE_FAIL pipe bytes errno=11
+e1-lease-20261001/execute-smoke/guest.log,418,field,errno,11
+e1-lease-20261001/execute-smoke/kernel-head.txt,1,observation,text,e8e495f9d4a19c473a9b723ce4023429131df831
+e1-lease-20261001/execute-smoke/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/execute-smoke/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/execute-smoke/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/execute-smoke/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/diff-poll1/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-poll1/guest.log,349,observation,text,"[    1.245474] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-poll1/guest.log,351,observation,text,[    1.250818] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-poll1/guest.log,352,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/diff-poll1/guest.log,353,observation,text,E1_PROVIDER_LOAD_PASS insns=1268
+e1-lease-20261001/diff-poll1/guest.log,353,field,insns,1268
+e1-lease-20261001/diff-poll1/guest.log,354,observation,text,E1_SEAL_PASS admission=9
+e1-lease-20261001/diff-poll1/guest.log,354,field,admission,9
+e1-lease-20261001/diff-poll1/guest.log,355,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/smoke-extended/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/smoke-extended/guest.log,410,repeated_observation,occurrences,4
+e1-lease-20261001/smoke-extended/guest.log,410,repeated_observation,last_source_line,447
+e1-lease-20261001/smoke-extended/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/smoke-extended/guest.log,361,observation,text,"[    1.216357] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/smoke-extended/guest.log,394,observation,text,"[    1.619507] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/smoke-extended/guest.log,396,observation,text,[    1.624967] busybox (82) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/smoke-extended/guest.log,399,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/smoke-extended/guest.log,405,observation,text,processed 167 insns (limit 1000000) max_states_per_insn 0 total_states 10 peak_s[    1.664986] e1-load (89) used greatest stack depth: 12712 bytes left
+e1-lease-20261001/smoke-extended/guest.log,409,observation,text,PROGRAM e1_pipe_poll PASS fd=5
+e1-lease-20261001/smoke-extended/guest.log,409,field,fd,5
+e1-lease-20261001/smoke-extended/guest.log,410,observation,text,LOAD_RESULT 0
+e1-lease-20261001/smoke-extended/guest.log,418,observation,text,processed 307 insns (limit 1000000) max_states_per_insn 2 total_states 28 peak_states 34 mark_read 0
+e1-lease-20261001/smoke-extended/guest.log,421,observation,text,PROGRAM e1_pipe_release PASS fd=5
+e1-lease-20261001/smoke-extended/guest.log,421,field,fd,5
+e1-lease-20261001/smoke-extended/guest.log,430,observation,text,processed 1241 insns (limit 1000000) max_states_per_insn 4 total_states 108 peak_states 117 mark_read 0
+e1-lease-20261001/smoke-extended/guest.log,433,observation,text,PROGRAM e1_pipe_read PASS fd=5
+e1-lease-20261001/smoke-extended/guest.log,433,field,fd,5
+e1-lease-20261001/smoke-extended/guest.log,436,observation,text,[    1.742504] e1-load (92) used greatest stack depth: 12616 bytes left
+e1-lease-20261001/smoke-extended/guest.log,443,observation,text,processed 4506 insns (limit 1000000) max_states_per_insn 10 total_states 301 peak_states 269 mark_read 0
+e1-lease-20261001/smoke-extended/guest.log,446,observation,text,PROGRAM e1_pipe_write PASS fd=5
+e1-lease-20261001/smoke-extended/guest.log,446,field,fd,5
+e1-lease-20261001/smoke-extended/guest.log,450,observation,text,E1_PROVIDER_LOAD_PASS insns=1279
+e1-lease-20261001/smoke-extended/guest.log,450,field,insns,1279
+e1-lease-20261001/smoke-extended/guest.log,451,observation,text,E1_SEAL_PASS admission=7
+e1-lease-20261001/smoke-extended/guest.log,451,field,admission,7
+e1-lease-20261001/smoke-extended/guest.log,452,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/smoke-extended/guest.log,455,observation,text,E1_EXECUTE_PASS
+e1-lease-20261001/smoke-extended/kernel-head.txt,1,observation,text,30939ab4cd82dcceacc9a9bdebff6199967c4d8e
+e1-lease-20261001/smoke-extended/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/smoke-extended/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/smoke-extended/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/smoke-extended/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/diff-100-guest/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-100-guest/guest.log,349,observation,text,"[    1.160540] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-100-guest/guest.log,351,observation,text,[    1.165762] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-100-guest/guest.log,352,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/diff-100-guest/guest.log,354,observation,text,E1_PROVIDER_LOAD_PASS insns=1279
+e1-lease-20261001/diff-100-guest/guest.log,354,field,insns,1279
+e1-lease-20261001/diff-100-guest/guest.log,355,observation,text,E1_SEAL_PASS admission=9
+e1-lease-20261001/diff-100-guest/guest.log,355,field,admission,9
+e1-lease-20261001/diff-100-guest/guest.log,356,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/diff-100-guest/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/diff-100-guest/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/diff-100-guest/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/diff-100-guest/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/build.log,28,observation,text,CC      block/blk-timeout.o
+e1-lease-20261001/build.log,82,observation,text,CC      io_uring/timeout.o
+e1-lease-20261001/build.log,115,observation,text,CC      kernel/panic.o
+e1-lease-20261001/build.log,1526,observation,text,CC      net/9p/error.o
+e1-lease-20261001/build.log,1551,observation,text,CC      drivers/net/net_failover.o
+e1-lease-20261001/build.log,2033,observation,text,CC      arch/x86/boot/compressed/error.o
+e1-lease-20261001/build.log,2057,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)
+e1-lease-20261001/execute-count-fix/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/execute-count-fix/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/execute-count-fix/guest.log,362,observation,text,"[    1.426788] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/execute-count-fix/guest.log,394,observation,text,"[    1.823450] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/execute-count-fix/guest.log,396,observation,text,[    1.828839] busybox (83) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/execute-count-fix/guest.log,398,observation,text,Linux (none) 7.1.8-00136-g80a2c5e38b73-dirty #3 SMP PREEMPT_DYNA[    1.835239] busybox (87) used greatest stack depth: 13352 bytes left
+e1-lease-20261001/execute-count-fix/guest.log,400,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/execute-count-fix/guest.log,408,observation,text,PROGRAM e1_pipe_component PASS fd=5
+e1-lease-20261001/execute-count-fix/guest.log,408,field,fd,5
+e1-lease-20261001/execute-count-fix/guest.log,409,observation,text,LOAD_RESULT 0
+e1-lease-20261001/execute-count-fix/guest.log,410,observation,text,ARENA_MMAP_AFTER_LEASE DENIED er[    1.881375] e1-load (90) used greatest stack depth: 12520 bytes left
+e1-lease-20261001/execute-count-fix/guest.log,413,observation,text,E1_PROVIDER_LOAD_PASS insns=1044
+e1-lease-20261001/execute-count-fix/guest.log,413,field,insns,1044
+e1-lease-20261001/execute-count-fix/guest.log,414,observation,text,E1_SEAL_PASS admission=7
+e1-lease-20261001/execute-count-fix/guest.log,414,field,admission,7
+e1-lease-20261001/execute-count-fix/guest.log,415,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/execute-count-fix/guest.log,418,observation,text,E1_EXECUTE_PASS
+e1-lease-20261001/execute-count-fix/kernel-head.txt,1,observation,text,e8e495f9d4a19c473a9b723ce4023429131df831
+e1-lease-20261001/execute-count-fix/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/execute-count-fix/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/execute-count-fix/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/execute-count-fix/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/diff-short2/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-short2/guest.log,349,observation,text,"[    1.153531] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-short2/guest.log,351,observation,text,[    1.158559] busybox (68) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-short2/guest.log,352,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/diff-short2/guest.log,353,observation,text,E1_PROVIDER_LOAD_PASS insns=1044
+e1-lease-20261001/diff-short2/guest.log,353,field,insns,1044
+e1-lease-20261001/diff-short2/guest.log,354,observation,text,E1_SEAL_PASS admission=9
+e1-lease-20261001/diff-short2/guest.log,354,field,admission,9
+e1-lease-20261001/diff-short2/guest.log,355,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/diff-short2/guest.log,356,observation,text,DIVERGENCE line 2
+e1-lease-20261001/diff-edge-guest/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-edge-guest/guest.log,349,observation,text,"[    1.233647] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-edge-guest/guest.log,351,observation,text,[    1.238590] busybox (66) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-edge-guest/guest.log,352,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/diff-edge-guest/guest.log,354,observation,text,E1_PROVIDER_LOAD_PASS insns=1279
+e1-lease-20261001/diff-edge-guest/guest.log,354,field,insns,1279
+e1-lease-20261001/diff-edge-guest/guest.log,355,observation,text,E1_SEAL_PASS admission=9
+e1-lease-20261001/diff-edge-guest/guest.log,355,field,admission,9
+e1-lease-20261001/diff-edge-guest/guest.log,356,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/diff-edge-guest/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/diff-edge-guest/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/diff-edge-guest/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/diff-edge-guest/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/diff-short/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-short/guest.log,350,observation,text,"[    1.176255] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-short/guest.log,352,observation,text,[    1.181230] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-short/guest.log,353,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/build-final.log,58,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#2)
+e1-lease-20261001/persistent-final-load/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/persistent-final-load/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/persistent-final-load/guest.log,362,observation,text,"[    1.261197] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/persistent-final-load/guest.log,394,observation,text,"[    1.660740] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/persistent-final-load/guest.log,396,observation,text,[    1.666197] busybox (82) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/persistent-final-load/guest.log,399,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/persistent-final-load/guest.log,405,observation,text,verification[    1.711693] e1-load (89) used greatest stack depth: 12520 bytes left
+e1-lease-20261001/persistent-final-load/guest.log,407,observation,text,stack depth 0+64+0+72+0+40+0+0+0+0+0+0+0+104+40+0+0
+e1-lease-20261001/persistent-final-load/guest.log,408,observation,text,processed 5706 insns (limit 1000000) max_states_per_insn 10 total_states 396 peak_states 372 mark_read 0
+e1-lease-20261001/persistent-final-load/guest.log,411,observation,text,PROGRAM e1_pipe_component PASS fd=5
+e1-lease-20261001/persistent-final-load/guest.log,411,field,fd,5
+e1-lease-20261001/persistent-final-load/guest.log,412,observation,text,LOAD_RESULT 0
+e1-lease-20261001/persistent-final-load/kernel-head.txt,1,observation,text,a2e1167d2a23b02111317cedf6f683f2d83561f5
+e1-lease-20261001/persistent-final-load/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/persistent-final-load/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/persistent-final-load/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/persistent-final-load/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/kvm-test.make.log,167,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
+e1-lease-20261001/kvm-test.make.log,172,observation,text,PASS runtime-control raw=/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control.log
+e1-lease-20261001/kvm-test.make.log,172,field,raw,/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control.log
+e1-lease-20261001/kvm-test.make.log,173,observation,text,PASS component-call raw=/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log
+e1-lease-20261001/kvm-test.make.log,173,field,raw,/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log
+e1-lease-20261001/kvm-test.make.log,174,observation,text,PASS component-call-noop raw=/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log
+e1-lease-20261001/kvm-test.make.log,174,field,raw,/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log
+e1-lease-20261001/kvm-test.make.log,175,observation,text,PASS component-replace raw=/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log
+e1-lease-20261001/kvm-test.make.log,175,field,raw,/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log
+e1-lease-20261001/persistent/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/persistent/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/persistent/guest.log,362,observation,text,"[    1.246804] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/persistent/guest.log,397,observation,text,"[    1.644142] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/persistent/guest.log,399,observation,text,[    1.649851] busybox (82) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/persistent/guest.log,401,observation,text,Linux (none) 7.1[    1.655366] busybox (86) used greatest stack depth: 13840 bytes left
+e1-lease-20261001/persistent/guest.log,403,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/persistent/guest.log,407,observation,text,libbpf: prog 'e1[    1.686113] e1-load (89) used greatest stack depth: 13000 bytes left
+e1-lease-20261001/persistent/guest.log,408,observation,text,_pipe_component': BPF program load failed: -EBUSY
+e1-lease-20261001/persistent/guest.log,409,observation,text,libbpf: prog 'e1_pipe_component': failed to load: -EBUSY
+e1-lease-20261001/persistent/guest.log,410,observation,text,libbpf: failed to load object '/component.o'
+e1-lease-20261001/persistent/guest.log,413,observation,text,processed 0 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+e1-lease-20261001/persistent/guest.log,416,observation,text,PROGRAM e1_pipe_component FAIL fd=-2
+e1-lease-20261001/persistent/guest.log,416,field,fd,-2
+e1-lease-20261001/persistent/guest.log,417,observation,text,LOAD_RESULT -16
+e1-lease-20261001/persistent/kernel-head.txt,1,observation,text,80a2c5e38b73c851d9ce3928b053a88c89ef8c41
+e1-lease-20261001/persistent/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/persistent/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/persistent/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/persistent/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001/diff-100/guest.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/diff-100/guest.log,348,observation,text,"[    1.233246] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/diff-100/guest.log,350,observation,text,[    1.238237] busybox (68) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/diff-100/guest.log,351,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/diff-100/guest.log,352,observation,text,E1_PROVIDER_LOAD_PASS insns=1268
+e1-lease-20261001/diff-100/guest.log,352,field,insns,1268
+e1-lease-20261001/diff-100/guest.log,353,observation,text,E1_SEAL_PASS admission=9
+e1-lease-20261001/diff-100/guest.log,353,field,admission,9
+e1-lease-20261001/diff-100/guest.log,354,observation,text,E1_PUBLISH_PASS
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=161 noop_provider_insns=5
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,1,field,provider_insns,36
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,1,field,caller_insns,161
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,1,field,noop_provider_insns,5
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,10,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,353,observation,text,"[    1.220668] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,355,observation,text,[    1.226534] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,chain_edges,100
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,input,35
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,output,5685
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,input,100
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,output,15750
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,state,307
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,epoch,1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,provider_prog_id,1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,invalid_target,ENOENT
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,verifier,ADMITTED
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,jit,EXECUTED
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,package_admission,TRANSACTIONAL
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,356,field,epoch_publish,ATOMIC
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,358,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,358,field,guest_status,0
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call.log,358,field,qemu_status,1
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control.log,2,observation,text,COMPONENT_RUNTIME_CONTROL_KVM_PASS console=/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control.log,2,field,console,/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=161 noop_provider_insns=5
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,1,field,provider_insns,36
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,1,field,caller_insns,161
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,1,field,noop_provider_insns,5
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,11,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,354,observation,text,"[    1.244144] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,356,observation,text,[    1.249486] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,observation,text,COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,field,entered,1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,field,output_size,0
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,field,caller_status,-71
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,field,provider_prog_id,1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,field,verifier,ADMITTED
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,357,field,jit,EXECUTED
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,359,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,359,field,guest_status,0
+e1-lease-20261001/kvm-test-20261001T101643Z/component-call-noop.log,359,field,qemu_status,1
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,1,repeated_observation,occurrences,2
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,1,repeated_observation,last_source_line,2
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=141 noop_provider_insns=5
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,1,field,provider_insns,36
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,1,field,caller_insns,141
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,1,field,noop_provider_insns,5
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,4,observation,text,COMPONENT_REPLACE_KVM_PASS console=/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace.log,4,field,console,/workspaces/repository/results/e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,351,observation,text,"[    1.159191] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,353,observation,text,[    1.165645] busybox (68) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,observation,text,"COMPONENT_REPLACE_PASS handles=2 calls_a=1002 calls_b=1419 epochs=1,2 rollback=V3 mixed=0 lost=0"
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,handles,2
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,calls_a,1002
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,calls_b,1419
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,epochs,"1,2"
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,rollback,V3
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,mixed,0
+e1-lease-20261001/kvm-test-20261001T101643Z/component-replace/console.log,354,field,lost,0
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,8,observation,text,"Booting from ROM...[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,351,observation,text,"[    1.220221] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,353,observation,text,[    1.225430] busybox (67) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,354,observation,text,COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,354,field,calls,100000
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,354,field,mixed,0
+e1-lease-20261001/kvm-test-20261001T101643Z/runtime-control/console.log,354,field,rollback,1
+e1-lease-20261001/persistent-outlined/qemu-exit-code.txt,1,observation,text,1
+e1-lease-20261001/persistent-outlined/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00136-g80a2c5e38b73-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #3 SMP PREEMPT_DYNAMIC Thu Oct  1 10:17:15 UTC 2026"
+e1-lease-20261001/persistent-outlined/guest.log,361,observation,text,"[    1.450267] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+e1-lease-20261001/persistent-outlined/guest.log,394,observation,text,"[    1.857397] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+e1-lease-20261001/persistent-outlined/guest.log,396,observation,text,[    1.864267] busybox (81) used greatest stack depth: 13848 bytes left
+e1-lease-20261001/persistent-outlined/guest.log,399,observation,text,POLICY_ACTIVATE_PASS
+e1-lease-20261001/persistent-outlined/guest.log,407,observation,text,PROGRAM e1_pipe_component PASS fd=5
+e1-lease-20261001/persistent-outlined/guest.log,407,field,fd,5
+e1-lease-20261001/persistent-outlined/guest.log,408,observation,text,LOAD_RESULT[    1.929267] e1-load (88) used greatest stack depth: 12520 bytes left
+e1-lease-20261001/persistent-outlined/kernel-head.txt,1,observation,text,d54f045607e645d49a7a075668532aeea0177b2d
+e1-lease-20261001/persistent-outlined/clang-version.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+e1-lease-20261001/persistent-outlined/clang-version.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+e1-lease-20261001/persistent-outlined/clang-version.txt,3,observation,text,Thread model: posix
+e1-lease-20261001/persistent-outlined/clang-version.txt,4,observation,text,InstalledDir: /usr/bin
+e1-lease-20261001.tar.gz:artifact-counts,0,json,regular_files,501
+e1-lease-20261001.tar.gz:artifact-counts,0,json,member_bytes,226718648
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..log,64
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..c,47
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..txt,43
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..1,45
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..6,15
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions.[no suffix],110
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..o,50
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..2,15
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..bin,63
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..sha256,24
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..config,8
+e1-lease-20261001.tar.gz:artifact-counts,0,json,extensions..gz,17
+e1-lease-20261001.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,50
