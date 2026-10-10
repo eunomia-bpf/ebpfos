@@ -1,0 +1,7 @@
+name,role,elf_bytes,elf_slots,elf_instructions,elf_conditional_branches,elf_direct_calls,elf_call_targets,frame_bytes,static_stack_loads,static_stack_stores,jit_bytes,jit_conditional_branches,jit_direct_calls,jit_pushes,jit_pops,jit_leaves,native_bytes,native_conditional_branches,native_direct_calls,native_tail_transfers_to_recurrences,ir_switches,ir_conditional_branches
+o1_guard_inline_entry,global-entry,120,15,13,2,1,inline_record,0,0,0,,,,,,,56,2,1,0,0,2
+n1_guard_inline_entry,nonnull-entry,120,15,13,2,1,nonnull_record,0,0,0,98,2,1,2,1,1,56,2,1,0,0,2
+s1_guard_inline_entry,static-entry,104,13,12,2,1,.text,0,0,0,88,2,1,2,1,1,53,2,1,0,0,2
+inline_record,global-dispatch,224,28,28,7,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6,0,0,0,,,,,,,91,7,0,8,1,0
+nonnull_record,nonnull-dispatch,224,28,28,7,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6,0,0,0,136,7,8,1,0,1,91,7,0,8,1,0
+static_record,static-dispatch,232,29,28,7,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6,0,0,0,143,7,8,1,0,1,95,7,0,8,1,0

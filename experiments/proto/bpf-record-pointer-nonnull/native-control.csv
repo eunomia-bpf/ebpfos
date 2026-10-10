@@ -1,0 +1,4 @@
+shape,prior_shape,prior_raw,native_cases,equal_domain_results_and_unchanged_flags
+o1,o40,results/proto-bpf-loop-record-pointer-argument-20261010,32,1
+s1,s40,results/proto-bpf-loop-record-pointer-argument-20261010,32,1
+n1,o40,results/proto-bpf-loop-record-pointer-argument-20261010,32,1

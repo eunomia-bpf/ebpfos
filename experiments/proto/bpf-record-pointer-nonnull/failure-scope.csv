@@ -1,0 +1,2 @@
+entry,log_bytes,caller_global_assumption_messages,independent_dispatch_validation_messages,invalid_memory_messages
+o1_guard_inline,529,0,1,R3 invalid mem access 'mem_or_null'

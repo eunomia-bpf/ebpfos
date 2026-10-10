@@ -1,0 +1,4 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+o1_guard_inline,13,15,2,1,inline_record
+s1_guard_inline,12,13,2,1,.text
+n1_guard_inline,13,15,2,1,nonnull_record

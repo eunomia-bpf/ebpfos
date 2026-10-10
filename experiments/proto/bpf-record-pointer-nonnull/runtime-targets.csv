@@ -1,0 +1,5 @@
+cohort,distribution,visited_index,source_index,recurrence_count,target,seed,one_visit_bpf_checks,one_visit_native_checks
+zero,hot0,0,21,0,0,1,8,12
+zero,hot7,0,21,0,7,1,8,12
+groups,hot0,0,40,112,0,0,8,12
+groups,hot7,0,40,112,7,0,8,12

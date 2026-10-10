@@ -1,0 +1,15 @@
+name,bytes
+inline_rec0,0
+inline_rec1,0
+inline_rec2,0
+inline_rec3,0
+inline_rec4,0
+inline_rec5,0
+inline_rec6,0
+inline_rec7,0
+static_record,0
+inline_record,0
+nonnull_record,0
+o1_guard_inline_entry,0
+s1_guard_inline_entry,0
+n1_guard_inline_entry,0
