@@ -173,7 +173,8 @@ def build_all(build, run, jobs):
         if static: argv += ['-static']
         argv += [source]
         argv += ['-l:libbpf.so.1'] if plugin else [library]
-        argv += ['-lelf', '-lz', '-lzstd', '-o', build/name]
+        argv += ['-lzstd', '-lz'] if name == 'result-codec' else ['-lelf', '-lz', '-lzstd']
+        argv += ['-o', build/name]
         dependencies = []
         if CACHE is not None:
             dep_argv = [*argv[:-2], '-MM', '-MT', 'output']
@@ -188,6 +189,7 @@ def build_all(build, run, jobs):
         ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo mc mcparser x86', False, False),
         ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
         ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
+        ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),
         ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),
     ]
     # The existing linker includes the ownership BTF implementation separately.
@@ -516,6 +518,13 @@ def guest(build, run, indices, number, cpus):
     for name in ['bin', 'proc', 'dev', 'sys', 'objects', 'output']: (fs/name).mkdir(exist_ok=True)
     shutil.copyfile('/bin/busybox', fs/'bin/busybox'); (fs/'bin/busybox').chmod(0o755)
     shutil.copyfile(build/'loader', fs/'loader'); (fs/'loader').chmod(0o755)
+    codec = build/'result-codec'
+    # Older frozen compiler snapshots retain their gzip transport. This helper
+    # runs only after the loaders, so their objects/protocol remain unchanged.
+    compress = '/bin/busybox gzip -c'
+    if codec.is_file():
+        shutil.copyfile(codec, fs/'result-codec'); (fs/'result-codec').chmod(0o755)
+        compress = '/result-codec encode'
     for index in indices:
         (fs/'objects'/f'{index}.o').write_bytes(gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes()))
     (fs/'ids').write_text('\n'.join(map(str, indices))+'\n')
@@ -529,7 +538,7 @@ def guest(build, run, indices, number, cpus):
 echo WK_CPUS=$(/bin/busybox nproc)
 /bin/busybox xargs -P {cpus} -n 1 /one < /ids
 echo WK_RESULTS_BEGIN
-/bin/busybox tar -cf - -C /output . | /bin/busybox gzip -c | /bin/busybox base64
+/bin/busybox tar -cf - -C /output . | {compress} | /bin/busybox base64
 echo WK_RESULTS_END
 echo WK_COMPLETE
 # Let the host stop QEMU after receiving the full stream. Canonical poweroff
@@ -568,7 +577,7 @@ while :; do /bin/busybox sleep 1; done
     packed(run/'kvm'/f'{number}.serial.gz', (json.dumps({'argv':list(map(str,argv)), 'rc':rc})+'\n').encode()+text.encode())
     if 'WK_COMPLETE' not in text:
         shutil.rmtree(folder); raise GuestIncomplete(f'KVM batch {number} incomplete, rc={rc}; booted={booted}')
-    data = decode_results(text)
+    data = decode_results(text, codec)
     (run/'kvm'/f'{number}.tar.gz').write_bytes(data)
     results = {}
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
@@ -604,12 +613,21 @@ def completed_load_records(contents, indices):
     return results
 
 
-def decode_results(text):
+def decode_results(text, codec=None):
     encoded = text.split('WK_RESULTS_BEGIN', 1)[1].split('WK_RESULTS_END', 1)[0]
     # Recover the complete streams from the observed old-init poweroff race.
     # Preserve the original serial output separately; never edit load logs.
     encoded = encoded.replace('reboot: Power off not available: System halted instead', '')
     data = base64.b64decode(''.join(encoded.split()), validate=True)
+    if data.startswith(b'\x28\xb5\x2f\xfd'):
+        if codec is None:
+            raise ValueError('zstd result stream requires its frozen result-codec')
+        # Stream decompression/gzip encoding in the helper, rather than holding
+        # a large uncompressed verifier archive in Python memory. Raw readers
+        # keep their existing gzip-tar format and every original member byte.
+        data = subprocess.run([str(codec), 'decode'], input=data,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                              check=True).stdout
     # Tar iteration can stop at a corrupt apparent end marker without reaching
     # gzip's checksum. The old console race produced such truncated archives.
     with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:

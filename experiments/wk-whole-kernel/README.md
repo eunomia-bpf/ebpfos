@@ -46,6 +46,14 @@ recorded; unavailable body verdicts remain unmeasured. Allocation and incomplete
 transport outcomes are retried. The cache does not turn log saturation into a
 body rejection or a successful whole-program load.
 
+Completed records use a checksummed zstd level-1 stream over the existing
+serial console when the frozen build includes `result-codec`. It runs after
+all loader children join; host transcoding retains gzip-tar raw archives and
+identical loader members. Older snapshots retain gzip. The [real KVM control
+and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-result-compression.md)
+record six byte-identical transfers and one actual named-body integration;
+scoped transport improvement is separate from whole-rerun latency.
+
 Selected-unit extraction uses the lazy bitcode reader, materializing selected
 roots and referenced callee source contracts before cloning. Preparation and
 inventory stay eager, as do function-alias inputs before alias replacement.

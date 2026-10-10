@@ -1,0 +1,53 @@
+scope,metric,arm_or_member,mode,bytes_or_value,seconds,sha256_or_detail
+host compression,bytes,gzip,gzip,329834,0.17224826477468014,exact recovered tar bytes
+host compression,bytes,zstd,zstd,154694,0.0229010209441185,exact recovered tar bytes
+stock KVM transfer,bytes,0,gzip,329834,14.841416832059622,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65; all six loader records identical
+stock KVM transfer,bytes,1,zstd,154694,6.983148247003555,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65; all six loader records identical
+stock KVM transfer,bytes,2,gzip,329834,14.82810475397855,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65; all six loader records identical
+stock KVM transfer,bytes,3,zstd,154694,6.7608603201806545,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65; all six loader records identical
+stock KVM transfer,bytes,4,gzip,329834,14.871823772788048,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65; all six loader records identical
+stock KVM transfer,bytes,5,zstd,154694,6.888383952900767,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65; all six loader records identical
+saved loader member,bytes,9637.json,,82,,ebfff0c428eb2f2a3023248c40f3664166653edf9e12f6233ec4aa0f482ddd72
+saved loader member,bytes,9637.libbpf,,308,,c2f675e2c39d01cf873facf69ee7389e733cd7ce98e9f38b9856f2bf3de0f1af
+saved loader member,bytes,9637.verifier,,8388607,,fbc6134165fc0d6c7cd8c0cde2bc63d9a37334ee510686164d4b8c671d9aaf76
+saved loader member,bytes,9948.json,,82,,ecea8c5e09aac8df4dfa9cb0d0859f19b90a6a048d804d5a4d55ce5ab2067efa
+saved loader member,bytes,9948.libbpf,,308,,0bc10c84716bf343115b1c49ab5133bbbbef2b22ad71a679703b3568e46ed3db
+saved loader member,bytes,9948.verifier,,8388607,,feedc776d25e21c9beef21ca393f95ca3ad69f5d3942c7ac989aee1f00d30a5a
+control scope,payload_bytes,,,16783360,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+control scope,payload_sha256,,,988ca93b01b860257a165c6995875957ce20f4f4014bb193c2196237c3f60c65,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+control scope,image_sha256,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+control scope,codec_sha256,,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+control scope,guest_uname,,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+control scope,corruption_controls_passed,,,3,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+control scope,elapsed_seconds,,,71.24449932575226,,zero new BPF loads/entries; one guest with stock image and unchanged limits
+ordinary harness stock KVM control,scope,4400,to_ratio,"new result-codec through ordinary WK guest/load/parser with one actual closed leaf; stock KVM, entry never executed; separate from pending whole-image counts",,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,function,4400,to_ratio,to_ratio,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,id,4400,to_ratio,4400,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,compiled,4400,to_ratio,True,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,own_body_admitted,4400,to_ratio,True,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,own_body_verdict,4400,to_ratio,admitted,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,load_rc,4400,to_ratio,0,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,closure_complete,4400,to_ratio,True,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,closed_source_leaf,4400,to_ratio,True,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,object_sha256,4400,to_ratio,cc580e1741cd45691bbdf7a198e7f82da4a4c52b0083b1dc90449b9e14ce1487,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,object_bytes,4400,to_ratio,6088,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,loader_sha256,4400,to_ratio,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,codec_sha256,4400,to_ratio,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,image_sha256,4400,to_ratio,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,,one actual closed leaf; not part of full-run delta
+ordinary harness stock KVM control,elapsed_seconds,4400,to_ratio,7.269557958468795,,one actual closed leaf; not part of full-run delta
+independent saved-record audit,transfers,,,6,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,triplet_members,,,6,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,all_tar_and_member_bytes_identical,,,True,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,new_harness_stock_loads,,,1,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,original_compiled_body_preserved,,,True,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,named_body_admitted,,,True,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,closed_leaf_closure_complete,,,True,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,integration_stream_is_zstd,,,True,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,host_unittest_count,,,107,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,codec_roundtrip_payloads,,,3,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,codec_negative_checks,,,9,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,audit_new_kvm_loads,,,0,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,audit_compiler_invocations,,,0,,native codec decode/readback only; no new compiler/KVM runs
+independent saved-record audit,elapsed_seconds,,,0.7237313259392977,,native codec decode/readback only; no new compiler/KVM runs
+production recipe control,codec matches measured helper,,,True,,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+body symbol readback,original instructions,4400,to_ratio,8,,"actual original ELF FUNC size=64; llvm-readelf diagnostic, no compiler/KVM"
