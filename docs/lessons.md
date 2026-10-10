@@ -18,6 +18,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Compilation and lifting
 
+- [A reduced-content view changed the file contract](lessons/content-abstraction-versus-file-byte-contract.md) — Serving a shortened or transformed file to reduce application input is a new file-content contract.
 - [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
 - [Removing an absence action left whiteout semantics unexpressed](lessons/positioning-removed-required-absence-action.md) — Reducing an interface to emphasize its distinguishing feature can remove an operation required by the real workload.
 - [A configured inline alternative lost the native caller's register facts](lessons/inline-alternative-input-facts.md) — Binding proved physical register facts at the source site made them available independently of assembly-body lifting.
@@ -182,6 +183,7 @@ The [producer and store review](history/2026-10-10-lessons-producer-and-store-fo
 
 ## Verification model
 
+- [An untrusted task supplied its own authorization label](lessons/self-assigned-label-versus-trusted-authorization.md) — A policy cannot obtain a trusted authorization fact merely by accepting a label supplied by the task it is supposed to constrain.
 - [A complexity concern became an untested verifier impossibility claim](lessons/unexecuted-verifier-impossibility-claim.md) — Knowing that the stock BPF verifier has limits does not establish that a whole class of OS operations is impossible.
 - [A shared-kernel pathname view was considered a tenant boundary](lessons/shared-kernel-view-versus-tenant-isolation.md) — Giving a task a different pathname view does not isolate its kernel or mediate every way it can obtain an existing object.
 - [Shared thread defaults were mistaken for an impossible mount view](lessons/thread-mount-view-impossibility.md) — A default shared mount namespace does not establish that two threads can never obtain different mount views.

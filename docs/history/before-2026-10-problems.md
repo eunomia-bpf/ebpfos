@@ -124,6 +124,8 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-14:** [An unavailable comparison was treated as an overhead result](../lessons/missing-comparison-as-performance-evidence.md) — Historical interpretation corrected; matched end-state performance remains open.
 - **07-16:** [The pathname worker was mistaken for the submitting task](../lessons/async-worker-versus-submitting-task.md) — Retired proposal; general external async/request binding remains **open**.
 - **07-16:** [Global hook enablement affected cgroups without a policy](../lessons/global-hook-enable-versus-cgroup-scope.md) — Retired hook; historical bystander-cost magnitude remains **open**.
+- **07-16:** [A reduced-content view changed the file contract](../lessons/content-abstraction-versus-file-byte-contract.md) — Rejected proposal; no transparent content substitution adopted.
+- **07-16:** [An untrusted task supplied its own authorization label](../lessons/self-assigned-label-versus-trusted-authorization.md) — Candidate rejected on its threat-model premise; no forged-label experiment claimed.
 - **07-18:** [A failed review generator was treated as a weak design direction](../lessons/generation-failure-versus-research-evidence.md) — Weak-direction attribution withdrawn; exact historical generator failure remains **open**.
 - **07-18:** [A review judged an extension interface as a different research goal](../lessons/review-criteria-versus-declared-goal.md) — Assessment criteria corrected; execution debts retained and later architecture superseded.
 - **07-21:** [The completion check required an event the runner never emitted](../lessons/completion-event-name-drift.md) — Producer and completion names aligned; three scoped KVM runs completed.
