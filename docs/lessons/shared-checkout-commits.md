@@ -21,6 +21,8 @@ On 2026-10-10 at 08:46 UTC, M2’s `git pull --ff-only` reported “fetch update
 
 On 2026-10-10 [d532a557f](https://github.com/eunomia-bpf/ebpfos/commit/d532a557f) published M2's two tree-replay retirement entries together with a concurrent data-index refresh. Its diff also contains inventory timestamps, storage changes and new entries from other lanes. M2 verified the [first](../history/data/m2-tree-first-inline-replay-20261007.tar.gz.md) and [next](../history/data/m2-tree-next-inline-replay-20261007.tar.gz.md) analyses, extract pages and absent raw; that verification does not cover the refresh's other runs. The extra index changes remain preserved. A clean shared path at preflight and `commit --only` do not isolate later foreign hunks in that path; inspect the actual selected-file diff immediately before publication and attribute any concurrent capture honestly. No history rewrite or raw re-extraction followed.
 
+On 2026-10-10 LS's [e04638c33 index publication](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33) included ten concurrently staged SC files and two SC index lines along with its own two shared documentation paths. LS had selected its index hunks and rejected the SC hunk. Its subsequent staged-path assertion failed when the SC paths appeared, but the shell had no failure stop: the following plain `git commit` still ran, including the shared index. The whitespace check also failed on SC's CSV and did not stop that commit. The pushed diff is evidence of publication, not LS validation of the SC source, tests or report. LS preserved the foreign work and recorded the capture rather than rewriting main. [Review and recovery scope](../history/2026-10-10-lessons-scalar-and-ownership-followup.md).
+
 ## Root cause
 
 The [SC allocated-tail step](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
@@ -40,6 +42,8 @@ recorded rather than rewriting another lane's history. Explicit paths alone
 did not isolate the two edits within this shared file.
 
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
+
+The e04638c33 recurrence also exposes control flow: printing a failed assertion does not condition later shell commands. A preflight failure must end the dependent commit operation. An explicit commit path excludes foreign files but still takes the current contents of a selected shared file; hunk ownership and file selection are separate concerns. [Observed mixed commit](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33).
 
 On 2026-10-10, LS's [bf7d69f6c assembly/callback lesson batch](https://github.com/eunomia-bpf/ebpfos/commit/bf7d69f6c)
 also captured a concurrent index line for `native-record-padding-and-debug-slices.md`
@@ -67,6 +71,8 @@ The October 5 repair restored the implementation already exercised in the guest.
 ## Notice it early
 
 Recheck status and staged paths immediately before the commit. Retry actual locks; never remove another process’s lock or force a remote update.
+
+Check that a failing preflight actually prevents its dependent staging/commit calls. Use checked subprocess return codes or an explicit shell failure stop; a sequence of newline-separated commands continues after a failure unless told to stop. The earlier SC recovery and LS's e04638c33 capture are host publication failures, with no compiler/verifier/runtime effect.
 
 Inspect the staged diff inside shared files, including new headers and called functions, against the implementation actually tested. An explicit filename and a passing owned snapshot do not establish that every staged hunk was exercised. Preserve unrelated worktree hunks when selecting the verified change. [Observed staging failure](https://github.com/eunomia-bpf/ebpfos-linux/commit/f69c1b89772c6ea2167e45b739b81f1e073715f1).
 

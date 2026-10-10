@@ -20,9 +20,9 @@ check,removed_publication_lesson_files,0
 check,indexed_live,1240
 check,indexed_source,1235
 check,later_index_targets_excluded_from_link_scope,2
-check,document_links_anchors,14998
-check,commit_references,1758
-check,historical_git_paths,1168
+check,document_links_anchors,15003
+check,commit_references,1760
+check,historical_git_paths,1174
 check,historical_structure_paths,4
 check,historical_document_targets_unavailable_live,1
 check,historical_raw_paths_missing_not_asserted,2
@@ -33,4 +33,4 @@ check,updated_lane_files,2
 reading,changed_data_analyses,25
 reading,complete_paragraphs,218
 raw,gzip_files,9
-raw,compressed_bytes,889090
+raw,compressed_bytes,889094

@@ -117,3 +117,17 @@ check counts and availability are retained in the CSV and compressed checks.
 All nine retained raw gzip files decode; the adjacent 35-row, 1,301-byte CSV
 uses LF and is below 1 MB. These are documentation checks, with no new product
 rule, verifier change or execution claim.
+
+## Publication correction outside the source cutoff
+
+The [index publication e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
+also captured ten concurrently staged SC files and two SC index lines. The
+staged-path assertion detected those paths, but the shell continued after
+its failure and after a whitespace check failure. The following plain commit
+therefore included them. The [shared-checkout lesson](../lessons/shared-checkout-commits.md)
+records this recurrence separately from the two fixed-source related updates.
+LS's documentation checks do not validate the SC compiler changes or its
+execution claims. Foreign changes were preserved; no main history was reset,
+rewritten or force-pushed. Remaining publication steps stop on failed checks
+and explicitly restrict commit paths. A path restriction still requires
+reviewing all changes in each selected shared file.
