@@ -6545,3 +6545,5 @@ v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperatio
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1814].lowering_status,not_lowered
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1815].function,trace_event_raw_event_xdp_bulk_tx
 v-return-read-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1815].lowering_status,not_lowered
+v-return-read-20261009.tar.gz,0,retention,freed_allocated_bytes,38400000
+v-return-read-20261009.tar.gz,0,retention,deleted_after_pushed_commit,52d9a5e3b3da5f9a7fe0bd08d184468f1b253c0d

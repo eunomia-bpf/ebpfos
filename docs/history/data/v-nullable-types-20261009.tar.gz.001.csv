@@ -7259,3 +7259,5 @@ v-nullable-types-20261009/compiler-source-after/tools/componentizer/whole_kernel
 v-nullable-types-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[846].lowering_status,not_lowered
 v-nullable-types-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[847].function,perf_trace_sched_prepare_exec
 v-nullable-types-20261009/compiler-source-after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[847].lowering_status,not_lowered
+v-nullable-types-20261009.tar.gz,0,retention,freed_allocated_bytes,17518592
+v-nullable-types-20261009.tar.gz,0,retention,deleted_after_pushed_commit,52d9a5e3b3da5f9a7fe0bd08d184468f1b253c0d

@@ -6133,3 +6133,5 @@ v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperati
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1887].lowering_status,not_lowered
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1888].function,bpf_obj_get_info_by_fd
 v-read-cursors-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[1888].lowering_status,not_lowered
+v-read-cursors-20261009.tar.gz,0,retention,freed_allocated_bytes,13725696
+v-read-cursors-20261009.tar.gz,0,retention,deleted_after_pushed_commit,52d9a5e3b3da5f9a7fe0bd08d184468f1b253c0d
