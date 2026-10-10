@@ -41,3 +41,8 @@ host fixture,fixture-control.gz,0,SRet entry storage: 1 -> 36 bytes; source bodi
 host fixture,fixture-with-baseline.gz,0,SRet and ordinary pointer entries own 36 bytes; optional baseline preserves source bodies/ABI
 host fixture,fixture-regression.gz,0,SRet and ordinary pointer entries own 36 bytes; optional baseline preserves source bodies/ABI
 first fixed host build,exit,1,std::max deduction: int64_t is long; libbpf __s64 is long long; explicit int64_t conversion repairs it
+published generated cleanup,after_commit,"""33295a327""",analysis/extract already on origin/main at 33295a327
+published generated cleanup,generated_raw_artifacts_removed,"[{""bytes"": 5405, ""path"": ""results/wk-20261010T162136Z/early-compiled-gains-162136-4/driver-sizing-control/baseline-object.o.gz""}, {""bytes"": 5406, ""path"": ""results/wk-20261010T162136Z/early-compiled-gains-162136-4/driver-sizing-control/fixed-object.o.gz""}, {""bytes"": 70445, ""path"": ""results/wk-20261010T162136Z/early-compiled-gains-162136-4/driver-sizing-control/baseline-driver.bc.gz""}, {""bytes"": 70442, ""path"": ""results/wk-20261010T162136Z/early-compiled-gains-162136-4/driver-sizing-control/fixed-driver.bc.gz""}, {""bytes"": 5399, ""path"": ""results/wk-20261010T162136Z/early-compiled-gains-162136-4/driver-sizing-control/load-objects/19655.o.gz""}]",analysis/extract already on origin/main at 33295a327
+published generated cleanup,generated_work_bytes,62864378,analysis/extract already on origin/main at 33295a327
+published generated cleanup,generated_work_files,23,analysis/extract already on origin/main at 33295a327
+published generated cleanup,parent_inputs_removed,0,analysis/extract already on origin/main at 33295a327
