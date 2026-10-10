@@ -1,37 +1,15 @@
-# px3-xsavec-initial-bytes-20261010-02
+# Compacted save omits initial payload and keeps unwritten destination bytes
 
-Recorded 2026-10-10 from `results/px3-xsavec-initial-bytes-20261010-02`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px3-xsavec-initial-bytes-20261010-02/`. Native GCC 13.3/GNU ld 2.42 runs four-vCPU/512-MiB QEMU 8.2.2 KVM on existing Linux 7.1.8-b809cfaaf37b-dirty #63 and AMD EPYC 7R12, with XCR0 7 and enabled state span 832 bytes. [Commands](px3-xsavec-initial-bytes-20261010-02.commands.csv) retain the invocation. [Measurements](px3-xsavec-initial-bytes-20261010-02.measurements.csv) preserve initialized state, MXCSR-only changes, patterned XMM0/YMM0, masks 0/2/4/6/7, both destination fillers and repetitions, per-word/register/control observations, byte-change bitmaps and terminal result.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 xsavec initial bytes 20261010 02. The commands, tables and diagnostics below define the recoverable scope.
+A CPU-1 kernel thread owns the FPU with preemption disabled and masks interrupts around the save window. It prepares known state, performs XSAVE64 and XSAVEC64 into separate filler-filled pages, measures YMM0/MXCSR, restores its known-valid original state before ordinary C, and checks those observed registers again at the caller. Diagnostic filler-filled destination pages are never restored. Actual per-instruction RAX/RDX/address/flags and context checks remain in the measurements; these task-side observations grant no interrupt-side FPU authority.
 
-Recorded command/input/tool observations:
+[Audit groups](px3-xsavec-initial-bytes-20261010-02.audit-groups.csv) distinguish standard and compacted destination changes. With initialized components, standard selected saves write register payload while the compacted save can leave that payload at its old filler and mark it absent in XSTATE_BV. The compacted header still records compacted layout, including an empty requested mask. Standard saves preserve unselected header bits from the filler, so successful save output is not automatically a valid restore image. MXCSR-only changes and patterned low/high vector words retain distinct selected-state behavior. Bytes outside the recorded span and reserved header bytes retain their filler in these cases.
 
-- `px3-xsavec-initial-bytes-20261010-02/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-- `px3-xsavec-initial-bytes-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+[Audit](px3-xsavec-initial-bytes-20261010-02.audit.csv) preserves the bounded successful guest outcome. This data review checked every extracted scalar field and changed-byte bitmap against complete compressed guest records and retained byte samples, without rerunning guests or rewriting raw. Elapsed time includes preparation, both save instructions, state sampling/restoration and clock overhead; it supplies no isolated save latency or price comparison.
 
-Observed results (source statements, including failed attempts):
+Current assessment: compacted save is conditional payload writing plus format/header effects, not whole-image initialization. [The existing lesson](../../lessons/xsavec-save-does-not-initialize-whole-image.md) retains this trap; [zero-mask memory](../../lessons/xsave-zero-mask-still-needs-header-memory.md) separately retains alignment/fault obligations. This aligned, fully mapped native control establishes no unmapped fault order, general atomicity, all-register preservation, BPF lowering/admission, arbitrary interrupt/concurrency safety or WK gain. Producer assessment and source publication remain active, so raw retains that explicit reason.
 
-- `px3-xsavec-initial-bytes-20261010-02/audit.json.gz`: failures=0
-- `px3-xsavec-initial-bytes-20261010-02/guest-logs.tar.gz:kernel.log`: [    1.033019] PX3_SAVE_INIT_RESULT cases=320 save_instructions=640 failures=0
-- `px3-xsavec-initial-bytes-20261010-02/linux-summary.txt.gz`: PX3_EXIT=0
-- `px3-xsavec-initial-bytes-20261010-02/guest-logs.tar.gz:cpu.log`: bugs		: sysret_ss_attrs spectre_v1 spectre_v2 spec_store_bypass retbleed smt_rsb ibpb_no_ret spectre_v2_user
-- `px3-xsavec-initial-bytes-20261010-02/guest-logs.tar.gz:kernel.log`: [    0.947586] busybox (71) used greatest stack depth: 13840 bytes left
-- `px3-xsavec-initial-bytes-20261010-02/guest-logs.tar.gz:kernel.log`: [    1.039815] busybox (75) used greatest stack depth: 13536 bytes left
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 16 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px3-xsavec-initial-bytes-20261010-02.001.csv](px3-xsavec-initial-bytes-20261010-02.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
