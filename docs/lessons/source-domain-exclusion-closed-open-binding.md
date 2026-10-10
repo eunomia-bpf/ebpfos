@@ -4,9 +4,9 @@ A reduced unknown-write count can coexist with an unresolved semantic conflict
 in a target-set control. The saved candidate and test must agree on the
 source access domain before that reduction can receive admission credit.
 
-## Observed result
+## What happened
 
-The [October 9 indexed-field record](../history/data/sc-indexed-field-effects-20261009.tar.gz.md)
+The [2026-10-09 indexed-field record](../history/data/sc-indexed-field-effects-20261009.tar.gz.md)
 compares fixed baseline `ca619493` with strided scalar accesses to complete
 global allocations. Its final candidate removes 328 global unknown writes
 and adds 98, with no canonical target set or static binding closed. Guarded
@@ -20,18 +20,41 @@ candidate and applies no product code. No KVM differential or subsequent
 whole-image acceptance was run for it. The evidence does not decide whether
 the candidate or the existing control has the correct source-domain argument.
 
-## Cause, trade-off and current rule
+## Root cause
 
 The inferred disagreement is over which source accesses contribute unknown
 callback effects, rather than whether an analysis produced fewer unknowns.
 A declared allocation extent alone cannot settle every access/use chain.
+
+## Options and trade-offs
+
 Treating every excluded access as permission to close targets risks hiding
 an effect; retaining every effect blocks some potentially provable cases.
 Resolving this requires the actual source-domain argument and a control that
 exercises it. The archived alternative decisions and failed controls remain
-separate, with zero credited admissions.
+separate, with zero credited admissions. Complete source-use analysis takes
+more compiler effort and can conservatively retain unknown effects. It adds
+no runtime fallback or verifier permission; no runtime cost was measured.
+The [saved decisions](../history/data/sc-indexed-field-effects-20261009.tar.gz.md)
+also retain candidates that added more opaque effects than they removed.
+
+## Decision and rule location
 
 [Design P4 and function-pointer calls](../design.md) require faithful effects
 and complete target sets; [AGENTS.md](../../AGENTS.md) owns honest failed-test
 and execution reporting. This records a deferred host-analysis attempt,
 not a new verifier rule, runtime check or condemnation of later array rules.
+
+## Notice it early
+
+Run the original open-binding control as well as positive bounded cases.
+Inspect which exact source access was excluded and whether its address,
+width and subsequent uses justify doing so. Report removed and added unknown
+effects together; a net reduction cannot overrule the saved failing control.
+[Evidence](../history/data/sc-indexed-field-effects-20261009.tar.gz.md).
+
+## Related lessons
+
+[Array member bounds](array-member-bounds-versus-allocation.md), [fixed-array
+access domains](fixed-array-access-domain-before-refinement.md), [negative
+controls with dead arms](negative-control-used-a-proven-dead-arm.md).

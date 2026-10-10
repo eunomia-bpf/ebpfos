@@ -1,6 +1,14 @@
 # Cached verdict logs were decompressed and recompressed for every audit archive
 
+Saving a stock-verifier verdict does not require recompressing its unchanged
+raw triplet every time an audit archive is assembled. Repeating that host
+work retained a large decoded queue and obscured archive-writing costs.
+[Measured control](../history/wk-runs/wk-20261010T110731Z-packed-verdict-archive.md).
+
 ## What happened
+
+On 2026-10-10, [dcdd2ad3](https://github.com/eunomia-bpf/ebpfos/commit/dcdd2ad3d1abd1f347a4a2340908b37252963298)
+changed the audit archive writer after the control below.
 
 The WK cache attributed actual saved stock triplets, then kept their complete
 decompressed bytes until writing `kvm/cached.tar.gz`. The [192-record control
