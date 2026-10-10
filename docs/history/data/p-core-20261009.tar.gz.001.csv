@@ -3001,3 +3001,5 @@ p-core-20261009/quick-check.py,27,complete_saved_record,text,  (o/(str(index)+'-
 p-core-20261009/quick-check.py,28,complete_saved_record,text,"  record.pop('verifier_log');record.pop('libbpf_log');(o/(str(index)+'-load.json')).write_text(json.dumps(record,indent=2)+'\n');print('load',index,record,flush=True)"
 git diff --check,0,publication_diagnostic,failure,Trailing whitespace in preserved verifier lines and a space-only guest line before CSV quoting.
 CSV formatting repair,0,publication_diagnostic,parsed_fields_equal_after_quoting,true
+p-core-20261009.tar.gz,0,retention,freed_allocated_bytes,9916416
+p-core-20261009.tar.gz,0,retention,deleted_after_pushed_commit,ee4c54e37aeb035b3ea01b21ea7ad5e6d9dd86f4
