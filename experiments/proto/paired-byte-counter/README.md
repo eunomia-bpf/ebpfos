@@ -1,8 +1,5 @@
 # An 8-bit paired-loop counter loses stock admission
 
-**Question:** Does an 8-bit countdown add truncation instructions or proof
-work compared with a 32-bit counter for the same 0–31 range?
-
 **Setup:** Eight programs: unsigned 8/32-bit counter × ascending caller
 masks `[1,3,7,15,23,31,47,63]` or reversed masks × static/global linkage.
 Eight branches select mask, seed mixing and result addition before one
@@ -10,7 +7,7 @@ shared call with two 64-bit scalar arguments. The callee defines
 `count = n & 63`, runs `count >> 1` pairs of unsigned
 `x = x * 1664525 + 1013904223`, then one update if count is odd.
 Only the counter changes type; it starts at 0–31 and never decrements zero.
-Masks define toy semantics, not Linux limits. Noinline; unrolling disabled.
+Masks are toy semantics. Noinline; unrolling disabled.
 
 LLVM 18.1.3/O2/BPF v3, ordinary program BTF; unchanged stock Linux 7.1.8
 #10 in one-vCPU/4-GiB KVM. The C++ loader invokes getpid with a raw
@@ -52,19 +49,9 @@ do not keep the generated proof bounded;
 attempts, proof counts, timings and coverage. Unavailable translated/JIT
 sizes and named checks lost to log saturation are blank.
 [results/proto-paired-byte-counter-20261010/](../../../results/proto-paired-byte-counter-20261010/):
-~11.7 MiB compressed sources, commands, IR, objects/disassembly, both KVM
-serials/archives, initial log tails, complete retry logs, translated controls
-and comparisons. Expanded extractor: `extract.py-final.gz`. Originals
-retained until analysis/CSV push; compressed evidence retained thereafter.
-Canonical inputs read in place; no whole-image run.
+~11.7 MiB compressed inputs, objects, both KVM runs/logs, translated controls
+and comparisons; expanded extractor `extract.py-final.gz`. Evidence retained;
+canonical inputs read in place. No whole-image run.
 
-Reproduce from the repository root with a fresh output path:
-
-```sh
-python3 experiments/proto/paired-byte-counter/run.py --out results/proto-paired-byte-counter-NEW
-python3 experiments/proto/paired-byte-counter/retry-stats.py --out results/proto-paired-byte-counter-NEW
-python3 experiments/proto/paired-byte-counter/extract.py --out results/proto-paired-byte-counter-NEW --csv experiments/proto/paired-byte-counter/results.csv
-```
-
-**Next:** Does a byte counter counting upward to the same bound retain
-proof progress, or reproduce the masked-copy problem?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-paired-byte-counter-rounds.md).
+[Cleanup audit](../../../results/docs-cleanup-paired-byte-counter-20261010.tar.gz); [CSV](cleanup-paired-byte-counter.csv).

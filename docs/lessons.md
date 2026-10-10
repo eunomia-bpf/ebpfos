@@ -332,6 +332,8 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 
 
+- [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md).
+
 ## Measurement
 
 - [A transaction emitter could label a direct control as policy work](lessons/transaction-emitter-lost-control-stream-role.md) — A shared transaction helper can execute the correct operations but emit the wrong role when it assumes every call belongs to the policy-view stream.
