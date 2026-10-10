@@ -1,35 +1,29 @@
 # Address lowering erased an already complete record-copy interface
 
-WK's 2026-10-10 ready checkpoint lost `copy_irq_alloc_info`, previously
-admitted in `212020Z`. The source copies or clears a complete 72-byte record.
-Its read-only source also matched address-word copy lowering, which expanded
-the memcpy during preparation. That destroyed the transfer graph used by the
-existing record-representation ABI. Later lowering loaded a pointer from the
-source's first eight bytes and copied through that value. The verifier stopped
-at the destination byte store; the destination had become an untrusted BTF
-record rather than bounded writable memory.
+A read-only pointer argument can describe either an address-word read or a complete record transfer. Selecting the former too early can erase the copy that a later interface analysis needs, leaving the stock verifier with a pointer of the wrong kind. The compiler must preserve the source operation while choosing its argument representation. [Evidence](../../tests/record-copy-regression/README.md).
 
-The correction gives the existing complete-copy interface precedence in
-`idioms/address_value_arguments.h`, both before preparation mutates copies and
-before later address selection. It preserves the original memcpy, addresses,
-extent and NULL branch. It adds no write authority, pointer provenance or new
-contract. Dynamic/partial address reads still use their existing analysis;
-wide interfaces which cannot fit registers remain an ABI problem.
+## What happened
 
-Evidence: `results/u-copy-regression-20261010.tar.gz` retains the original
-canonical unit, frozen and corrected preparations, exact commands, stock KVM
-verifier logs and separate native outputs. The [control](../../tests/record-copy-regression/)
-checks the actual original body, not a rewritten copy routine. WK's next full
-run must measure its admission delta. This is a precedence failure between two
-valid analyses: compare source argument meaning after preparation, not just
-instruction counts (both failing and restored bodies had 30 instructions).
+On 2026-10-10 WK preparation lost `copy_irq_alloc_info`, admitted in the earlier `212020Z` batch. Linux copies or clears a complete 72-byte record. Address-word preparation expanded its memcpy before the existing record-transfer analysis ran. Later lowering loaded a pointer from the source's first eight bytes and copied through that value; the verifier rejected a destination byte store through an untrusted BTF record. Both rejected and restored bodies had 30 instructions. Commit `9d4e5e8a739449578d9b2b327e8dd9753792cd11` records the correction; `results/u-copy-regression-20261010.tar.gz` retains the original canonical unit, both preparations, commands and stock KVM logs. [Control](../../tests/record-copy-regression/README.md).
 
-The added NULL test caller initially omitted retained parameter metadata.
-LLVM emitted an unnamed global FUNC parameter; kernel BTF loading rejected
-it and libbpf retried without BTF. This was refused as a control success.
-Explicitly retaining the diagnostic `ctx` variable restores the named
-prototype; original Linux parameter descriptions are unchanged. Initial
-failures remain in the same raw archive.
+The restored original body passed stock admission and separate native-Linux comparison for 256 non-NULL and 256 NULL inputs, comparing all 72 bytes and native guards. This checks private record representations, not shared-object takeover or arbitrary pointer dereferences. The added NULL diagnostic caller initially produced an unnamed global BTF parameter; that failed load and libbpf fallback were retained, then the caller metadata was corrected. WK's next whole-image run must measure the admission delta. [Control and limits](../../tests/record-copy-regression/README.md).
 
-Current rules: [design P2–P4](../design.md#required-properties) and
-[regressions before new rules](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+## Root cause
+
+Two analyses were individually applicable, but their order mattered: address preparation destroyed the transfer graph before the complete-copy interface could claim it. Equal instruction counts hid the change in argument meaning. This cause follows the frozen/corrected preparation comparison in `9d4e5e8a`, rather than an inference from the verifier's final store alone. [Pass](../../tools/componentizer/idioms/address_value_arguments.h).
+
+## Options and trade-offs
+
+Giving complete record readers precedence preserves Linux's memcpy, addresses, extent and NULL branch, and retains the bounded writable-memory representation needed by the stock verifier. It costs an explicit interaction between existing analyses; it neither grants write authority nor makes a wide interface fit BPF registers. Applying address-word lowering first keeps that pass simpler but loses the copy interface. Adding a special replacement copy routine would require a new semantic argument and maintenance without repairing the ordering error. The selected ordering fits design P2–P4; dynamic and partial reads still need their own analysis. [Design](../design.md#required-properties), [pass](../../tools/componentizer/idioms/address_value_arguments.h).
+
+## Decision and rule location
+
+`recordRepresentationReader` now takes precedence both before preparation mutates copies and before later address selection in the [argument pass](../../tools/componentizer/idioms/address_value_arguments.h), committed in `9d4e5e8a`. The original-body regression lives in [tests/record-copy-regression](../../tests/record-copy-regression/README.md); the implementation's [batch work](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster) remains responsible for measuring regressions and gains.
+
+## Notice it early
+
+For an admitted body lost after preparation changes, compare argument meaning and transfer operations before comparing counts. Check that a complete copy survives until interface selection, and inspect the first pointer-producing instruction before the rejected store. Keep failed BTF probes as failures. These checks reproduce the observed ordering and diagnostic errors in `9d4e5e8a`. [Control](../../tests/record-copy-regression/README.md).
+
+## Related lessons
+
+[Regressions](regressions-before-new-rules.md), [loaded-pointer provenance](loaded-pointer-is-scalar.md), [unnamed BTF parameters](unnamed-btf-function-parameters.md).
