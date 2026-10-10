@@ -539,18 +539,19 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         header += 'Stock log level 1 discards earlier successful checks; missing named verdicts remain unmeasured.\n\n'
     if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):
         header += 'Legacy BTF source names can collide between distinct IR bodies; ambiguous saved verdicts are withheld. The active run uses distinct measurement names.\n\n'
-    header += '| Normalized cause | Functions | Owner | Largest M2 candidate set (breakdown only) | Three examples |\n|---|---:|---|---|---|\n'
-    for c in clusters[:20]:
+    header += '| Normalized cause | Functions | Owner |\n|---|---:|---|\n'
+    selected=clusters[:20]
+    # Keep the requested opcode row visible even when it falls below the
+    # page's first twenty causes. Selection never changes cause ranking.
+    opcode=next((c for c in clusters if c['cause']=='codegen: unimplemented opcode'),None)
+    if opcode is not None and opcode not in selected:
+        selected=selected[:19]+[opcode]
+    for c in selected:
         label = c['cause'].replace('|','/').replace('\n',' ')
         if label.startswith('assembly: '): label = 'inline assembly: '+label.removeprefix('assembly: ')
         elif label == 'no_diagnostic_store': label = 'verifier stopped at memory store without diagnostic'
         elif label == 'no_diagnostic': label = 'verifier stopped without diagnostic'
-        if 'x86 inline assembly' in label:
-            label += ' ('+', '.join(d['message']+': '+str(d['functions']) for d in c['diagnostic_breakdown'][:6])+')'
-        biggest = c['idiom_breakdown'][0]
-        names = [idiom_label(i) for i in biggest['idioms']]
-        idioms_text = ', '.join(names[:3]) + ('…' if len(names)>3 else '') or 'none'
-        header += f'| {label} | {c["functions"]} | {c["owner"]} | {idioms_text}: {biggest["functions"]} | '+', '.join('`'+n+'`' for n in c['examples'])+' |\n'
+        header += f'| {label} | {c["functions"]} | {c["owner"]} |\n'
     header += '\nBlocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): '+ '; '.join(
         '`'+d['callee']+'` '+str(d['functions'])+' ('+d['state']+', '+d['owner']+')' for d in dependencies[:5])+'.'
     if compiled_bindings:

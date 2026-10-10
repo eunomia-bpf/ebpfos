@@ -17,6 +17,16 @@ def timing_line(data):
         'Raw timing: `results/wk-cache/single-pass-timing.json.gz`.')
 
 
+def timed_status(status, data):
+    text=status.replace(' Single-pass loop-rule timing queued after initial cache population.','')
+    lines=text.splitlines()
+    for n,line in enumerate(lines):
+        if line.startswith(('Content-addressed rerun:', 'Initial compile-cache population:')):
+            lines[n]=line+' '+timing_line(data)
+            return '\n'.join(lines)+'\n'
+    return text+'\n'+timing_line(data)+'\n'
+
+
 def restore(build, snapshot, replacements):
     """Restore generated compiler artifacts; never copy canonical assets."""
     with gzip.open(snapshot/'identity.json.gz','rt') as f: identity=json.load(f)
@@ -67,8 +77,7 @@ def pending(args, runner=None):
     run.packed(measured/'single-pass-timing.json.gz',json.dumps(data).encode())
     if baseline.exists():run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
     run.packed(run.ROOT/'results/wk-cache/single-pass-timing.json.gz',json.dumps(data).encode())
-    text=baseline_status.replace(' Single-pass loop-rule timing queued after initial cache population.','')
-    text += '\n'+timing_line(data)+'\n'
+    text=timed_status(baseline_status,data)
     if len(text.split())>800 or len(text.splitlines())>40:
         raise RuntimeError('benchmark completed; one-page timing publication needs report compaction')
     if baseline.exists():run.packed(baseline/'STATUS.md.gz',text.encode())

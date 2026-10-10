@@ -219,5 +219,24 @@ class Caching(unittest.TestCase):
         self.assertTrue((measured/'single-pass-timing.json.gz').exists())
         self.assertFalse(marker.exists())
 
+    def test_timing_fits_existing_full_page_without_dropping_causes(self):
+        from single_pass_benchmark import timed_status
+        lines=['# Whole-image batch','', 'compiled / own-body admitted / closure-complete', '',
+               'Initial compile-cache population: actual baseline duration', '',
+               '| Normalized cause | Functions | Owner |', '|---|---:|---|']
+        lines.extend(f'| cause {n} | {100-n} | U |' for n in range(20))
+        lines.extend(['', 'Missing callees: real callee ranking', '', 'Full raw evidence remains linked'])
+        lines.extend(['']*(39-len(lines)))
+        lines.append('Rerun command. Single-pass loop-rule timing queued after initial cache population.')
+        status='\n'.join(lines)+'\n'
+        data=dict(plugin='loop-counts.so',elapsed_seconds=180,operations={},
+                  delta={'compiled':0,'admitted':0,'closure_complete':0})
+        updated=timed_status(status,data)
+        self.assertEqual(len(updated.splitlines()),40)
+        self.assertIn('3.00 minutes',updated)
+        self.assertNotIn('queued',updated)
+        for line in lines[6:28]:self.assertIn(line,updated)
+        self.assertIn('Missing callees: real callee ranking',updated)
+
 
 if __name__=='__main__':unittest.main()

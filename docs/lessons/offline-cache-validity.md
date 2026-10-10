@@ -17,6 +17,15 @@ preserves the in-flight compiler snapshot. Evidence:
 `experiments/wk-whole-kernel/test_cache.py`. The control is Python orchestration
 only; it does not establish KVM admission or whole-image timing.
 
+A saved-full-report layout control found that appending timing to the expanded
+cause table made 804 words and 42 lines, exceeding the publication helper's
+one-page limit. Timing now shares the existing cache paragraph; examples and
+idiom/diagnostic breakdowns remain in the compressed summary, while the page
+retains cause ranks and named blockers. The control, including its explicitly
+synthetic timing inputs, is
+`results/wk-20261010T001808Z/report-layout-control.json.gz`. It anticipates a
+publication failure; it does not claim the still-running replay completed.
+
 ## Root cause
 
 Inference: recipe labels or previous idiom matches would miss changed applicability or real dependency bodies. This is a reuse design risk addressed by the recorded cache, not a claim that every wrong-key scenario occurred.
