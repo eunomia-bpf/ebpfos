@@ -1,0 +1,406 @@
+member,line_in_preview,record,key,value
+v-pointer-table-storage-20261010/commands.json,0,json,.length,15
+v-pointer-table-storage-20261010/commands.json,0,json,[0].label,build-tables
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv.length,19
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[0],clang++-18
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[1],-O2
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[2],-I/usr/lib/llvm-18/include
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[3],-std=c++17
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[4],-fno-exceptions
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[5],-funwind-tables
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[6],-D_GNU_SOURCE
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[7],-D__STDC_CONSTANT_MACROS
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[8],-D__STDC_FORMAT_MACROS
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[9],-D__STDC_LIMIT_MACROS
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[10],-L/usr/lib/llvm-18/lib
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[11],-lLLVM-18
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[12],-std=c++17
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[13],-shared
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[14],-fPIC
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[15],"-Wl,-z,defs"
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[16],/workspaces/repository/tools/componentizer/idioms/constant_table_loads.cpp
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[17],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[0].argv[18],/workspaces/repository/.build/v-nested-tables-20261010/tables.so
+v-pointer-table-storage-20261010/commands.json,0,json,[0].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[1].label,before-idioms
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv.length,8
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/source/20936.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[6],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-nested-tables-20261010/before/idioms.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[1].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[2].label,before-assembly
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv.length,7
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/before/idioms.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[5],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/before/assembly.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[2].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[3].label,before-optimize
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv.length,19
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[13],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/tables.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[16],/workspaces/repository/.build/v-nested-tables-20261010/before/assembly.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[17],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[3].argv[18],/workspaces/repository/.build/v-nested-tables-20261010/before/optimize.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[3].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[4].label,before-types
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv.length,11
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/types.so
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[8],/workspaces/repository/.build/v-nested-tables-20261010/before/optimize.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[9],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[4].argv[10],/workspaces/repository/.build/v-nested-tables-20261010/before/types.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[4].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[5].label,before-assembly-requirements
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv.length,6
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv[2],"-passes=p-x86-require-lowered,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv[3],/workspaces/repository/.build/v-nested-tables-20261010/before/types.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv[4],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/before/assembly-requirements.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[5].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[6].label,before-driver
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv.length,9
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/driver
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[1],--input
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[2],/workspaces/repository/.build/v-nested-tables-20261010/before/assembly-requirements.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[3],--entry
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[4],inat_get_xop_attribute
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[5],--btf
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[7],--out
+v-pointer-table-storage-20261010/commands.json,0,json,[6].argv[8],/workspaces/repository/.build/v-nested-tables-20261010/before/driver.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[6].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[7].label,before-codegen
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv.length,7
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[0],llc-18
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[1],-mtriple=bpf
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[2],-mcpu=v3
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[3],-filetype=obj
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/before/driver.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[5],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[7].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/before/program.o
+v-pointer-table-storage-20261010/commands.json,0,json,[7].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[8].label,after-idioms
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv.length,8
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/sections.so
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/clamp.so
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[4],"-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/source/20936.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[6],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[8].argv[7],/workspaces/repository/.build/v-nested-tables-20261010/after/idioms.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[8].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[9].label,after-assembly
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv.length,7
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/kop-bindings.so
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[3],"-passes=ebpfos-koperation-bindings,p-x86-lower,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/after/idioms.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[5],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[9].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/after/assembly.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[9].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[10].label,after-optimize
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv.length,19
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/memory.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/bounds.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/cttz.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/returns.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/induction.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[7],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/loop-counts.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[8],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/offsets.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[9],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scaled.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[10],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/rounded.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[11],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/identities.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[12],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/roundtrips.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[13],-load-pass-plugin=/workspaces/repository/.build/v-nested-tables-20261010/tables.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[14],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/scalar-switches.so
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[15],"-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[16],/workspaces/repository/.build/v-nested-tables-20261010/after/assembly.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[17],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[10].argv[18],/workspaces/repository/.build/v-nested-tables-20261010/after/optimize.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[10].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[11].label,after-types
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv.length,11
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/types.so
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[2],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/abi.so
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[3],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/arg-packets.so
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[4],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[5],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/fences.so
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[6],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/wide-integers.so
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[7],"-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[8],/workspaces/repository/.build/v-nested-tables-20261010/after/optimize.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[9],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[11].argv[10],/workspaces/repository/.build/v-nested-tables-20261010/after/types.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[11].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[12].label,after-assembly-requirements
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv.length,6
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv[0],opt-18
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv[1],-load-pass-plugin=/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/assembly.so
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv[2],"-passes=p-x86-require-lowered,verify"
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv[3],/workspaces/repository/.build/v-nested-tables-20261010/after/types.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv[4],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[12].argv[5],/workspaces/repository/.build/v-nested-tables-20261010/after/assembly-requirements.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[12].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[13].label,after-driver
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv.length,9
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/driver
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[1],--input
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[2],/workspaces/repository/.build/v-nested-tables-20261010/after/assembly-requirements.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[3],--entry
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[4],inat_get_xop_attribute
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[5],--btf
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[7],--out
+v-pointer-table-storage-20261010/commands.json,0,json,[13].argv[8],/workspaces/repository/.build/v-nested-tables-20261010/after/driver.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[13].rc,0
+v-pointer-table-storage-20261010/commands.json,0,json,[14].label,after-codegen
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv.length,7
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[0],llc-18
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[1],-mtriple=bpf
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[2],-mcpu=v3
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[3],-filetype=obj
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[4],/workspaces/repository/.build/v-nested-tables-20261010/after/driver.bc
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[5],-o
+v-pointer-table-storage-20261010/commands.json,0,json,[14].argv[6],/workspaces/repository/.build/v-nested-tables-20261010/after/program.o
+v-pointer-table-storage-20261010/commands.json,0,json,[14].rc,0
+v-pointer-table-storage-20261010/identity.json,0,json,source_key,f546addfb2415b33f0bb52a6242a17b3a493e1516248a7b4722fdc06e5d16ce1
+v-pointer-table-storage-20261010/identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-pointer-table-storage-20261010/identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-pointer-table-storage-20261010/identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-pointer-table-storage-20261010/identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-pointer-table-storage-20261010/identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.tables.so,04dfde2148a23e005f5d14f2bc6a31c6a4631ded417ebea134ea38f34525fc17
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.types.so,eb91076ed1281152ca4cd5887bcbb5c0455baa97f6992785f23bba8c21809230
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.kop-bindings.so,43728616bcf14224736aae3f2416b2c0958fc911eff3115c5914f633a5ec0f7c
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.linker,ffabe1d2a17100565608a817710747afaa97bbef8ca5d234f367526cb0da8c86
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.asm-files.so,eebb7812996baf5e09d315082574bd5295e37e8cb861dfe3173565e9abeb341b
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.bindings.so,5caaffbc49d242b7bb37586d8237b69e6deac45ecf6c468415f9fe8072a030ef
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.arg-packets.so,8e331149e5835d5cde7c1c5a95e2fced2f97cb3991dfc4f15165a8ea83d91d43
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.subprograms.so,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.offsets.so,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.abi.so,f7db67d355ca6370aa62e161dcc10c9be4aeda07a6aca15b31321c657d43d081
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.units,b577df71a173b53a0edf6d3a71ac1eca6521deeeacca4927350479726a117b74
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.driver,846bde61bf0d71b405c78526610470f21ec8cc621ede04823be8c65eccba653f
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.assembly.so,3c0e8e8e973660bd2549cd3073d1c6c049ec6181201a3b011927da811bf5bf13
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-pointer-table-storage-20261010/identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-pointer-table-storage-20261010/identity.json,0,json,kernel_build,null
+v-pointer-table-storage-20261010/identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-pointer-table-storage-20261010/identity.json,0,json,git,482b7191594bdb3e92f65ae72b1784434c1a2be8
+v-pointer-table-storage-20261010/identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-pointer-table-storage-20261010/identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-pointer-table-storage-20261010/identity.json,0,json,compiler_snapshot,null
+v-pointer-table-storage-20261010/identity.json,0,json,stock_baseline,null
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages.length,5
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0].length,3
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0][0],idioms
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0][1].length,3
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0][1][0],sections
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0][1][1],clamp
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0][1][2],fences
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[1].length,3
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[1][0],assembly
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[1][1].length,2
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[1][1][1],assembly
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2].length,3
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][0],optimize
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1].length,14
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][0],assembly
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][1],memory
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][2],bounds
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][3],cttz
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][4],returns
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][5],induction
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][7],offsets
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][8],scaled
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][9],rounded
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][10],identities
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][12],tables
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][1][13],scalar-switches
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3].length,3
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][0],types
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1].length,6
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1][0],types
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1][1],abi
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1][4],fences
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[4].length,3
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[4][1].length,1
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[4][1][0],assembly
+v-pointer-table-storage-20261010/identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
+v-pointer-table-storage-20261010/after-types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,call_parameters,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,container_relations,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,field_accesses,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,fixed_memory_equalities,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,forward_enums,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,global_storage_roots,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,import_prototypes,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,integer_pointer_values,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,koperation_pointer_results,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,loop_pointer_values,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,pointer_exchanges,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,pointer_values,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,prototypes,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,read_chain_loads,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,same_object_pointer_differences,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,unused_pointer_operands,0
+v-pointer-table-storage-20261010/after-types.log,2,json_log_field,user_address_copies,0
+v-pointer-table-storage-20261010/before-types.log,2,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":1,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,call_parameters,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,container_relations,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,field_accesses,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,fixed_memory_equalities,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,forward_enums,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,global_storage_roots,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,import_prototypes,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,integer_pointer_values,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,koperation_pointer_results,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,loop_pointer_values,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,pointer_exchanges,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,pointer_values,1
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,prototypes,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,read_chain_loads,1
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,same_object_pointer_differences,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,unused_pointer_operands,0
+v-pointer-table-storage-20261010/before-types.log,2,json_log_field,user_address_copies,0
+v-pointer-table-storage-20261010/stock.json,0,json,1.rc,-13
+v-pointer-table-storage-20261010/stock.json,0,json,1.errno,13
+v-pointer-table-storage-20261010/stock.json,0,json,1.stage,load
+v-pointer-table-storage-20261010/stock.json,0,json,1.load_instructions,33
+v-pointer-table-storage-20261010/stock.json,0,json,1.global_functions,0
+v-pointer-table-storage-20261010/stock.json,0,json,1.verifier_log,"invalid access to map value, value_size=192 off=2040 size=8
+processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"
+v-pointer-table-storage-20261010/stock.json,0,json,1.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/1.o'
+"
+v-pointer-table-storage-20261010/stock.json,0,json,2.rc,0
+v-pointer-table-storage-20261010/stock.json,0,json,2.errno,22
+v-pointer-table-storage-20261010/stock.json,0,json,2.stage,load
+v-pointer-table-storage-20261010/stock.json,0,json,2.load_instructions,56
+v-pointer-table-storage-20261010/stock.json,0,json,2.global_functions,2
+v-pointer-table-storage-20261010/stock.json,0,json,2.verifier_log,processed 91 insns (limit 1000000) max_states_per_insn 2 total_states 8 peak_states 8 mark_read 0
+v-pointer-table-storage-20261010/stock.json,0,json,2.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data.rel.ro for section(6) .data.rel.ro
+libbpf: elf: skipping unrecognized data section(26) .eh_frame
+libbpf: elf: skipping relo section(27) .rel.eh_frame for section(26) .eh_frame
+"
+v-pointer-table-storage-20261010:artifact-counts,0,json,regular_files,39
+v-pointer-table-storage-20261010:artifact-counts,0,json,member_bytes,216423
+v-pointer-table-storage-20261010:artifact-counts,0,json,extensions..gz,20
+v-pointer-table-storage-20261010:artifact-counts,0,json,extensions..json,3
+v-pointer-table-storage-20261010:artifact-counts,0,json,extensions..log,15
+v-pointer-table-storage-20261010:artifact-counts,0,json,extensions..py,1
