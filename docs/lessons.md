@@ -117,6 +117,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [A registry counter error could bypass required dispatch](lessons/negative-filter-counter-fail-open.md) — A zero counter can enable a fast-path rejection only when it faithfully means no applicable registry entries.
+- [Sequence publication needed a non-sleeping writer on PREEMPT_RT](lessons/rcu-sequence-writer-preemption.md) — An RCU reader that retries a sequence can fail to make progress if the publication writer can be preempted in the wrong context.
+- [Redirect treated a positive VFS hash return as failure](lessons/vfs-hash-negative-error-convention.md) — A filesystem callback’s nonzero return is not necessarily an error.
 - [Moving a loop mask across the call did not remove caller-context work](lessons/px2-loop-mask-call-placement.md) — Equivalent arithmetic placement changed arguments and instruction widths while leaving the static proof-work gap.
 - [Hiding backing names in readdir did not deny direct access](lessons/directory-hiding-versus-access-control.md) — A directory listing can omit a file while direct lookup still opens it.
 - [The suffix rule redirected its own backing name](lessons/redirect-rule-also-selected-backing.md) — A broad pathname transformation can apply to its own target names.

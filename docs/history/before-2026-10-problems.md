@@ -117,6 +117,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-27:** [A regular-file mknod reached FUSE create rather than mknod](../lessons/regular-file-create-callback.md) — Fixed in the recorded scope.
 - **07-27:** [Disabled hook state still enlarged ordinary lookup code](../lessons/inactive-hook-inlined-stack-footprint.md) — Historical inactive code shape repaired; current compiled-kernel performance remains open.
 - **07-27:** [Most lookup cost remained before the BPF decision](../lessons/negative-dispatch-cost-before-bpf.md) — Historical negative filtering improved in directional KVM diagnostics; general costs unproved.
+- **07-27:** [Redirect treated a positive VFS hash return as failure](../lessons/vfs-hash-negative-error-convention.md) — Source return convention repaired in the retired redirect implementation.
+- **07-27:** [Sequence publication needed a non-sleeping writer on PREEMPT_RT](../lessons/rcu-sequence-writer-preemption.md) — Review hazard repaired; PREEMPT_RT stress execution not established.
+- **07-27:** [A registry counter error could bypass required dispatch](../lessons/negative-filter-counter-fail-open.md) — Conservative counter handling repaired; exceptional arithmetic execution remains unestablished.
 - **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
 - **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
 - **07-28:** [The guest PATH selected a wrapper instead of the tested executable](../lessons/runtime-path-resolved-wrapper.md) — Fixed in the recorded scope.
