@@ -10,7 +10,9 @@ The [September 9 freelist record](https://github.com/eunomia-bpf/ebpfos/blob/ead
 
 ## Root cause
 
-Inference from the repair subjects: cold state construction omitted allocator/constructor ordering and overlapping storage obligations.
+The generator wrote `kmem_cache.offset = 0`, so the real set_freepointer helper used the start of each object for its link even when constructor-established payload occupied that storage. The [actual repair](https://github.com/eunomia-bpf/ebpfos/commit/ead8d0fc9f5e59ac7826d4bdf5b9a7c347df55d9) separated object bytes, word-rounded inuse and aligned stride, placing constructor caches' freepointer after inuse and ordinary caches' freepointer in the middle word. All pool/sheaf/folio offsets then used the corrected stride. This was the supported cold, non-debug profile, not evidence for every SLUB configuration.
+
+The [whole source-helper consumer](https://github.com/eunomia-bpf/ebpfos/blob/ead8d0fc9f5e59ac7826d4bdf5b9a7c347df55d9/results/slab-constructor-freelist-20260909/source_freelist.py) explicitly refused KASAN/freelist-hardening configurations, used narrow host declarations with the DWARF offset and compiled source encode/decode/get/set helpers. It compared payload before/after each write/read, but did not execute calculate_sizes, the allocation path or a concurrent free. The three missing constructors were a separate initialization omission, covered by [the source-constructor lesson](cold-state-pattern-missed-source-constructors.md).
 
 ## Options and trade-offs
 

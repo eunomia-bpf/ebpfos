@@ -101,6 +101,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [A loop cut did not establish transport of its live resources](lessons/continuation-live-resource-transport.md) — A continuation boundary must preserve every live reference, mapping, early exit and ordered effect.
 - [Direct service lookup missed continuation work behind opaque calls](lessons/opaque-calls-continuation-scope.md) — A scan for two direct checkpoint services missed effects behind opaque wrappers; unknown callees retained their scopes.
 - [Freelist storage overwrote a constructed slab payload](lessons/slab-constructor-freelist-storage.md) — Allocator bookkeeping and the object constructor can write the same storage.
+- [A cold-state pattern left three source constructors uninitialized](lessons/cold-state-pattern-missed-source-constructors.md) — Source-derived finite writes repaired initial bytes; host comparisons did not execute the eBPF allocator.
 - [Rebasing a frozen initializer could overwrite live state](lessons/frozen-initializer-runtime-state.md) — A rebuilt code or data layout invalidates embedded initializer addresses.
 - [A timed loop guard could skip Linux work](lessons/timed-loop-truncation.md) — Termination within a time slice does not establish completion of a Linux traversal.
 - [An unresolved call placeholder executed as a self-call](lessons/unresolved-call-placeholder.md) — Deferred relocation records described missing bindings; a placeholder later executed as a self-call and a constant-return repair was withdrawn.
