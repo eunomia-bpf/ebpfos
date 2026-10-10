@@ -15,6 +15,7 @@ namespace asm_lifter {
 struct AssemblyBatchResult {
   json::Array functions;
   unsigned nativeInlineRegisterSites=0;
+  json::Object nativeInlineRegisterOwners;
   SmallVector<Function *,16> definitions;
   SmallVector<Function *,8> auxiliaries;
   SmallVector<std::string,16> reboundCallers;
@@ -171,7 +172,8 @@ struct AssemblyCallIndex {
 // native caller's proved high halves on that source site, independently of
 // whether the named assembly body itself can be lifted or rebound.
 inline unsigned bindNativeInlineRegisters(AssemblyCallIndex &index,
-    NativeCallerRegisters &facts,const std::map<std::string,ObjectSymbol> &symbols) {
+    NativeCallerRegisters &facts,const std::map<std::string,ObjectSymbol> &symbols,
+    json::Object &owners) {
   unsigned sites=0;
   for (auto &[call,targets]:index.abiCalls) {
     if (targets.size()!=1) continue;
@@ -195,6 +197,10 @@ inline unsigned bindNativeInlineRegisters(AssemblyCallIndex &index,
     call->setMetadata("ebpfos.asm.zero-high-banks",banks.empty()?nullptr:
         MDNode::get(call->getContext(),banks));
     sites+=!banks.empty();
+    if (!banks.empty()) {
+      auto owner=call->getFunction()->getName();
+      owners[owner]=owners.getInteger(owner).value_or(0)+1;
+    }
   }
   return sites;
 }
@@ -351,11 +357,12 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
     if (!binding.function && binding.failure.empty()) binding.failure="no observed caller ABI";
   }
   unsigned nativeInlineRegisterSites=0;
+  json::Object nativeInlineRegisterOwners;
   if (image && nativeSymbols) {
     NativeCallerRegisters facts(*image,*nativeSymbols,&features);
     NativeCEntryRegisters incoming(module,facts,*image,*nativeSymbols);
     facts.incomingFacts([&](StringRef name) {return incoming.incoming(name);});
-    nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,*nativeSymbols);
+    nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,*nativeSymbols,nativeInlineRegisterOwners);
     for (auto &[name,binding]:bindings) {
       if (!binding.function || !binding.function->isDeclaration() || !binding.failure.empty()) continue;
       auto target=nativeSymbols->find(name);if (target==nativeSymbols->end()) continue;
@@ -417,6 +424,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
   std::set<const object::ObjectFile *> indexedOriginalTails;
   AssemblyBatchResult result;
   result.nativeInlineRegisterSites=nativeInlineRegisterSites;
+  result.nativeInlineRegisterOwners=std::move(nativeInlineRegisterOwners);
   std::set<std::string> reboundOwners;
   std::map<std::string,size_t> reportSlots;
   auto record=[&](const std::string &name,json::Object outcome) {

@@ -39,7 +39,8 @@ Expected<AssemblyBatchResult> run(Module &module,StringRef catalogPath,StringRef
           if (auto name=row->getString("function")) selection.insert(name->str());
       AssemblyCallIndex index(module,selection,*features);
       NativeCallerRegisters facts(*image,symbols,&*features);
-      result.nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,symbols);
+      result.nativeInlineRegisterOwners.clear();
+      result.nativeInlineRegisterSites=bindNativeInlineRegisters(index,facts,symbols,result.nativeInlineRegisterOwners);
     }
     return result;
   }
@@ -67,6 +68,7 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
       {"selected",int64_t(result.functions.size())},{"lifted",lifted},{"caller_variants",variants},
       {"assembly_aliases",aliases},{"unavailable",unavailable},
       {"existing_ir_bodies",existing},{"native_inline_register_sites",result.nativeInlineRegisterSites},
+      {"native_inline_register_owners",std::move(result.nativeInlineRegisterOwners)},
       {"admission_measured",false},{"definitions",std::move(definitions)},
       {"auxiliary_definitions",std::move(auxiliaries)},
       {"rebound_callers",std::move(callers)},{"failure_clusters",std::move(failures)},

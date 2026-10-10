@@ -370,6 +370,14 @@ unknown: jmp whole
 '''
             (work/'features.tsv').write_text('7 0\n')
             for prefix,success in [('movl %edx,%edx',True),
+                                   ('bswapl %edx',True),('imull $7,%edx,%edx',True),
+                                   ('notl %edx',True),('negl %edx',True),
+                                   ('incl %edx',True),('decl %edx',True),
+                                   ('stc; adcl $-1,%edx',True),('stc; sbbl $-1,%edx',True),
+                                   ('bswapq %rdx',False),('imulq $7,%rdx,%rdx',False),
+                                   ('notw %dx',False),('negw %dx',False),
+                                   ('incw %dx',False),('decw %dx',False),
+                                   ('stc; adcw $-1,%dx',False),('stc; sbbw $-1,%dx',False),
                                    ('movabsq $0x100000000,%rdx',False),
                                    ('movw %dx,%dx',False),('nop',False),
                                    ('movl %edx,%edx; call whole; movabsq $0x100000000,%rdx',False)]:

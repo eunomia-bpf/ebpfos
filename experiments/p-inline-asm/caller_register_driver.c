@@ -21,16 +21,31 @@ struct answer closure_answer SEC(".bss.answer");
  ".pushsection .altinstructions,\"a\"\n" \
  ".long 1b-.,4b-.,297\n.byte 2b-1b,5b-4b\n.popsection\n"
 #endif
+#ifdef NATIVE_INTEGER_DEFINITIONS
+#define INTEGER_DEFINITIONS(value) do { \
+ (value)=~(value); \
+ asm volatile("" : "+a"(value)); \
+ (value)=0U-(value); \
+ asm volatile("" : "+a"(value)); \
+ asm volatile("bswapl %0; imull %0,%0; incl %0; decl %0; " \
+              "stc; adcl $-1,%0; stc; sbbl $-1,%0" : "+a"(value) : : "cc"); \
+} while (0)
+#else
+#define INTEGER_DEFINITIONS(value) do {} while (0)
+#endif
 /* Default: the span ends before the CALL. The inline-alternative control
  * instead replaces the CALL with the leaf's identical arithmetic. */
 SEC("syscall") __attribute__((noinline)) int write_closure_driver(const struct request *request) {
  unsigned seed=request->seed&511;
  unsigned value=seed==0?0:seed==1?~0U:seed<34?1U<<(seed-2):seed*0x9e3779b9U;
  unsigned long result;
- if (request->function)
+ if (request->function) {
+  INTEGER_DEFINITIONS(value);
   asm volatile(CALLER_TEMPLATE("caller_leaf2","rorq $17,%%rax; xorq $-23,%%rax"):"=a"(result):"a"(value):"memory","cc");
- else
+ } else {
+  INTEGER_DEFINITIONS(value);
   asm volatile(CALLER_TEMPLATE("caller_leaf1","addq $17,%%rax"):"=a"(result):"a"(value):"memory","cc");
+ }
  closure_answer.values[0]=result;
  closure_answer.values[1]=value;
  closure_answer.values[2]=seed;

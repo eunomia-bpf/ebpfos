@@ -1,0 +1,34 @@
+metric,function_or_family,before,after,evidence,note
+selected,,120,120,baseline.json; candidate.json,all 120 MC only; no separate whole-image code generation/load
+lifted,,34,34,baseline.json; candidate.json,all 120 MC only; no separate whole-image code generation/load
+assembly_aliases,,47,47,baseline.json; candidate.json,all 120 MC only; no separate whole-image code generation/load
+unavailable,,39,39,baseline.json; candidate.json,all 120 MC only; no separate whole-image code generation/load
+caller_variants,,1,1,baseline.json; candidate.json,all 120 MC only; no separate whole-image code generation/load
+native_inline_register_sites,,75,79,baseline.json; candidate.json,all 120 MC only; no separate whole-image code generation/load
+native_inline_register_sites,get_tsc_mode,0,1,baseline.json; candidate.json,
+native_inline_register_sites,__x64_sys_prctl,0,3,baseline.json; candidate.json,
+scoped_compiled,get_tsc_mode,baseline,0,scoped-results.json,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in get_tsc_mode
+own_body_verdict,get_tsc_mode,baseline,not_checked,scoped-results.json,earlier U-owned segmented MOV64 barrier; no original-body load or execution
+scoped_compiled,__x64_sys_prctl,baseline,0,scoped-results.json,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __x64_sys_prctl
+own_body_verdict,__x64_sys_prctl,baseline,not_checked,scoped-results.json,earlier U-owned segmented MOV64 barrier; no original-body load or execution
+scoped_compiled,get_tsc_mode,candidate,0,scoped-results.json,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in get_tsc_mode
+own_body_verdict,get_tsc_mode,candidate,not_checked,scoped-results.json,earlier U-owned segmented MOV64 barrier; no original-body load or execution
+scoped_compiled,__x64_sys_prctl,candidate,0,scoped-results.json,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __x64_sys_prctl
+own_body_verdict,__x64_sys_prctl,candidate,not_checked,scoped-results.json,earlier U-owned segmented MOV64 barrier; no original-body load or execution
+family_lifted_masked,,2,2,family-baseline.json; differential-complete/assembly-report.json,masked control has a later MOV32 EAX; corrected control has no later EAX definition
+family_lifted_isolated,,0,2,family-isolated-baseline.json; differential-isolated/assembly-report.json,masked control has a later MOV32 EAX; corrected control has no later EAX definition
+KVM_pairs,,0,1024,differential-isolated/summary.json,native and BPF execute separately; existing L1 286c34d8b; LLVM 18.1.3
+KVM_differences,,0,0,differential-isolated/summary.json,
+family_stock_admission,,0,1,differential-isolated/admission-verifier.log,49 processed instructions; stock verifier limits unchanged
+host_methods,,0,13,host-tests.log,8 new positive opcode families and 8 partial/wide negative cases; existing mixed-call/escape/ABI controls
+original_admissions,,0,0,scoped-results.json,WK next full run supplies attribution
+P_owned_WK_regressions,,0,0,../../results/wk-20261010T035509Z/function-delta.json.gz,"completed losses U/V; sha256 stack, two pre-body budget stops, inat map-bounds closure loss"
+overlay_byte_identical,,1,1,baseline.bc; candidate.bc,binding change is caller metadata; no lost assembly definitions
+native_family_instructions,ADC,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,SBB,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,INC,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,DEC,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,NEG,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,NOT,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,IMUL,0,2,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly
+native_family_instructions,BSWAP,0,1,native-isolated-instructions.json,C-generated NOT/NEG; other tested definitions in source inline assembly

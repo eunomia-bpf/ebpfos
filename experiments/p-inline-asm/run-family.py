@@ -28,6 +28,7 @@ parser.add_argument('--xadd-descriptor',action='store_true',help='XADD family: o
 parser.add_argument('--bit-descriptor',action='store_true',help='LOCK BTS/BTR64 family: omit source alignment facts and check signed bit-string addressing with existing recipes')
 parser.add_argument('--local-bit-carry',action='store_true',help='local-bits family: bind the unlocked carry descriptor and test CF and inverted CF')
 parser.add_argument('--inline-call-alternatives',action='store_true',help='caller-registers: configured inline arithmetic replaces the original calls and keeps native-proved upper bits')
+parser.add_argument('--native-integer-definitions',action='store_true',help='caller-registers: prove upper halves after unconditional 32-bit integer writes')
 parser.add_argument('--local-bit-toggle',action='store_true',help='local-bits carry family: also test unlocked BTC and its separate image binding')
 parser.add_argument('--exchange-descriptor',action='store_true',help='XCHG family: omit helper alignment facts and check rejection of actually misaligned words')
 parser.add_argument('--late-memory',action='store_true',help='retry MC memory rules after the normal optimizer')
@@ -122,6 +123,9 @@ def file_control(name,define,rejection_fragment):
 try:
     source=HERE/('c_caller_register_driver.c' if args.family=='c-caller-registers' else 'port_io_driver.c' if args.family=='port-io' else 'random_driver.c' if args.family=='random' else 'memory_logical_driver.c' if args.family=='memory-logical' else 'fault_prefetch_driver.c' if args.family=='fault-prefetch' else 'fault_movzx_driver.c' if args.family=='fault-movzx' else 'constant_call_driver.c' if args.family=='constant-calls' else 'caller_register_driver.c' if args.family=='caller-registers' else 'cfg_driver.c' if args.family=='configured-cfg' else 'shared_fixup_driver.c' if args.family=='shared-fixups' else 'local_bit_driver.c' if args.family=='local-bits' else 'addsub_driver.c' if args.family=='locked-addsub' else 'incdec_driver.c' if args.family=='locked-incdec' else 'locked_compare_driver.c' if args.family=='locked-compare' else 'xadd_driver.c' if args.family=='xadd' else 'following_paths_driver.c' if args.family=='following-paths' else 'pointer_cmp_driver.c' if args.family=='pointer-compare' else 'cmov_driver.c' if args.family=='conditional-moves' else 'merged_exchange_driver.c' if args.family=='merged-exchanges' else 'exchange_driver.c' if args.family=='memory-exchange' else 'late_arithmetic_driver.c' if args.family=='late-arithmetic' else 'private_bits_driver.c' if args.family=='private-bit-updates' else 'indexed_gs_driver.c' if args.family=='indexed-gs' else 'module_writes_driver.c' if args.family=='module-writes' else 'logical_driver.c' if args.family=='locked-logical' else 'narrow_array_driver.c' if args.family=='narrow-arrays' else 'narrow_bits_driver.c' if args.family=='narrow-bits' else 'move_choices_driver.c' if args.family=='memory-choices' else 'sha256_driver.c' if args.family=='sha256' else 'memory_compare_driver.c' if args.family=='memory-compare' else 'vector_driver.c' if args.family=='avx2' else 'frame_driver.c' if args.family=='indexed-frames' else 'cache_driver.c' if args.family=='cache' else 'fence_driver.c' if args.family=='fences' else 'string_driver.c' if args.family=='strings' else 'memory_driver.c' if args.family=='memory-writes' else 'branch_driver.c' if args.family=='branches' else 'query_driver.c' if args.family=='machine-queries' else 'call_driver.c' if args.family=='calls' else 'carry_driver.c' if args.family=='carry' else 'locked_bits_driver.c' if args.family=='locked-bits' else 'atomic_driver.c' if args.family in ('atomics','local-arithmetic','local-exchanges') else 'bits_driver.c' if args.family in ('bit-tests','population') else 'family_driver.c')
     defines=['-DPOPULATION_DRIVER'] if args.family=='population' else ['-DLOCAL_ARITHMETIC_DRIVER'] if args.family=='local-arithmetic' else ['-DLOCAL_EXCHANGE_DRIVER'] if args.family=='local-exchanges' else []
+    if args.native_integer_definitions:
+        if args.family!='caller-registers':raise ValueError('--native-integer-definitions requires caller-registers')
+        defines.append('-DNATIVE_INTEGER_DEFINITIONS')
     if args.inline_call_alternatives:
         if args.family!='caller-registers':raise ValueError('--inline-call-alternatives requires caller-registers')
         defines+=['-DINLINE_CALL_ALTERNATIVES']
@@ -344,6 +348,12 @@ try:
             'calls':['JMP_4','CALL64pcrel32','PUSH64r','POP64r','INC64m','DEC64m','MOV64rm']}[args.family],
         canonical_stock_load=not bool(args.admission_kernel_build),stock_load=True,
         admission_btf=str(admission_btf),admission_image=str(admission_image),execution_image=str(args.test_image.resolve())),indent=2)+'\n')
+    if args.native_integer_definitions:
+        summary=json.loads((out/'summary.json').read_text())
+        summary['native_integer_definitions']=True
+        summary['instructions']+=['BSWAP32r','IMUL32rr','NOT32r','NEG32r','INC32r','DEC32r','ADC32ri8','SBB32ri8']
+        summary['observables']='32-bit integer definitions carried through physical RAX into full-register assembly reads; live zero, UINT32_MAX, every input bit and arithmetic wrap'
+        (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     if args.family=='c-caller-registers':
         summary=json.loads((out/'summary.json').read_text())
         summary['observables']='ordinary C i32 arguments consumed as full RDX by assembly leaves, native 32-bit definitions propagated through tail-forwarding C wrappers, live values including UINT32_MAX and every individual bit'

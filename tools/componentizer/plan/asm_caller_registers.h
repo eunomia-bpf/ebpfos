@@ -192,7 +192,10 @@ class NativeCallerRegisters {
           auto reg=machineRegister(decoder.registers->getName(number));if (!reg) return;
           if (reg->bits==32) {
             state&=~bit(reg->index);
-            for (StringRef family:{"MOV32","MOVZX32","MOVSX32","LEA32","XOR32","AND32","OR32","ADD32","SUB32"})
+            // These integer instructions write the entire 32-bit destination,
+            // clearing its upper half even when the low result is unchanged.
+            for (StringRef family:{"MOV32","MOVZX32","MOVSX32","LEA32","XOR32","AND32","OR32","ADD32","SUB32",
+                                  "ADC32","SBB32","INC32","DEC32","NEG32","NOT32","IMUL32","BSWAP32"})
               if (opcode.starts_with(family)) state|=bit(reg->index);
             return;
           }
