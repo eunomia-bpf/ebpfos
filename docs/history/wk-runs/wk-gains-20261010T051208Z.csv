@@ -1,0 +1,27 @@
+scope,metric,value,unit,raw_source
+selected follow-up checkpoint,remaining_compilation_gains,4,functions,checkpoint-summary.json.gz
+selected follow-up checkpoint,prepared_selected,2,functions,checkpoint-summary.json.gz
+selected follow-up checkpoint,own_body_admitted,0,functions,checkpoint-summary.json.gz
+selected follow-up checkpoint,complete_triplets,2,loads,checkpoint-summary.json.gz
+selected follow-up checkpoint,elapsed,6.256800350733101,seconds,checkpoint-summary.json.gz
+selected follow-up checkpoint,new_kvm_loads,2,loads,checkpoint-summary.json.gz
+selected follow-up checkpoint,reused_loads,0,loads,checkpoint-summary.json.gz
+own-body verdict,event_trace_init_fields,dependency not compiled,verdict,per-function.jsonl.gz
+own-body not checked,event_trace_init_fields,1265,missing dependencies,per-function.jsonl.gz
+unresolved compiled extern,__trace_define_field,event_trace_init_fields,blocked load,checkpoint-audit.json.gz
+own-body verdict,adjust_scalar_min_max_vals,dependency not compiled,verdict,per-function.jsonl.gz
+own-body not checked,adjust_scalar_min_max_vals,1267,missing dependencies,per-function.jsonl.gz
+unresolved compiled extern,scalar32_min_max_sub,adjust_scalar_min_max_vals,blocked load,checkpoint-audit.json.gz
+normalized cause,dependency not compiled,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___d_drop,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___migrate_enable,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___perf_sw_event,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___ratelimit,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___slab_alloc,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___task_rq_lock,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__alloc_frozen_pages_noprof,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__alloc_pages_slowpath,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__bpf_trace_sys_enter,2,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__bpf_trace_sys_exit,2,functions,checkpoint-summary.json.gz
+not ready at selection,bpf_ebpfos_x86_rdseed64,unmeasured,verdict,selection.json.gz
+not ready at selection,show_stat,unmeasured,verdict,selection.json.gz
