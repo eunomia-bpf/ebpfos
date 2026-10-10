@@ -8,19 +8,7 @@ On 2026-10-10, [1dc0f483](https://github.com/eunomia-bpf/ebpfos/commit/1dc0f4836
 
 Sixteen new host controls cover read/write direction, literal instruction decoding, neighboring stores and changed address registers. Existing product controls lower ten sites and LLVM verification passes. LLVM 18.1.3 reads canonical IR/BTF in place; no discovery pass, whole-image compilation/verifier batch or KVM differential was run. Other writers keep APIC/clock target sets open, and no immediate admission gain is predicted. Raw `results/sc-cpu-read-effects-20261010.tar.gz` retains paired flow rows, sources, controls and patch. [Actual analysis and scope](../../experiments/sc-static-calls/cpu-read-effects.md).
 
-The [descriptor-store follow-up and CSV](../../experiments/sc-static-calls/descriptor-write-effects.md)
-retain the reversed SIDT/SGDT operations as complete 10-byte writes. Four
-unclassified writers now resolve to data-only storage; 67 other source
-summaries remain identical. Seven MC controls and four source-span cases keep
-short objects, overruns and callback overlays unresolved. Raw:
-`results/sc-descriptor-write-effects-20261010.tar.gz` (`flow-*.jsonl`,
-`object-controls.log`, `checks.json`). This supplies no target-set closure or
-admission credit. The source-span control requires LLVM 18's
-`Attribute::get(context, Attribute::ElementType, type)` for its indirect asm
-operand; the attempted `getWithElementType` method does not exist.
-`object-control-build-first.log` retains that failed host preparation; the
-corrected build and controls pass. An initially misresolved LLVM include in
-the baseline snapshot is also retained, separately from the paired comparison.
+The later report has a separate lesson for [descriptor destination spans](descriptor-store-complete-destination-span.md), retaining actual writes rather than treating reversed SIDT/SGDT operations as addressless. Its host preparation failures have their own [ElementType construction](llvm-elementtype-attribute-construction.md) and [mixed auto declaration](mixed-auto-declarator-types.md) records. The recurring snapshot-include failure remains within the [compiler stage environment lesson](scoped-compiler-stage-environment.md).
 
 ## Root cause
 
@@ -42,4 +30,4 @@ Name which state an effect describes: registers, CPU state or addressable source
 
 ## Related lessons
 
-[Scalar port effects](scalar-port-callback-effects.md), [future descriptor reads](descriptor-operand-versus-later-cpu-reads.md), [LLVM memory domains](inaccessible-effects-versus-source-writes.md), [assembly write census](assembly-write-destination-census.md).
+[Scalar port effects](scalar-port-callback-effects.md), [future descriptor reads](descriptor-operand-versus-later-cpu-reads.md), [descriptor writes](descriptor-store-complete-destination-span.md), [LLVM memory domains](inaccessible-effects-versus-source-writes.md), [assembly write census](assembly-write-destination-census.md).

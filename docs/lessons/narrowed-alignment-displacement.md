@@ -28,4 +28,4 @@ Trace which operand supplies the GEP base and which supplies the index, preservi
 
 ## Related lessons
 
-[Loaded numeric offsets](loaded-offset-versus-pointer-value.md), [wrapper-induced opacity](compiler-wrapper-induced-pointer-analysis-opacity.md), [IR function identity](ir-function-order-reporting.md), [partial stock scope](partial-stock-cohort-scope.md).
+[Loaded numeric offsets](loaded-offset-versus-pointer-value.md), [integer-field address observations](integer-field-address-bits-versus-pointer-authority.md), [wrapper-induced opacity](compiler-wrapper-induced-pointer-analysis-opacity.md), [IR function identity](ir-function-order-reporting.md), [partial stock scope](partial-stock-cohort-scope.md).

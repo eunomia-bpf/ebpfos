@@ -26,4 +26,4 @@ Test pointer-to-integer round trips, arithmetic cancellation, narrowing/widening
 
 ## Related lessons
 
-[Derived callable storage](callable-storage-derived-pointers.md), [array-member bounds](array-member-bounds-versus-allocation.md), [pointer round-trip origin](pointer-roundtrip-origin.md), [declaration dominance control](dominance-self-use-control.md).
+[Derived callable storage](callable-storage-derived-pointers.md), [integer-field observations without pointer authority](integer-field-address-bits-versus-pointer-authority.md), [array-member bounds](array-member-bounds-versus-allocation.md), [pointer round-trip origin](pointer-roundtrip-origin.md), [declaration dominance control](dominance-self-use-control.md).
