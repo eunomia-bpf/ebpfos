@@ -1,44 +1,13 @@
-# proto-bpf-private-continuation-window-order-20261010
+# Reversing timing windows does not select a general argument order
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-window-order-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-window-order-20261010/`. LLVM 18.1.3/BPF v3 and a C++ libbpf harness run canonical Linux 7.1.8 #10 in one-vCPU/4-GiB KVM, with stock budgets unchanged. Six pointer-first/last private-step forms at one/four/sixteen visits are loaded once and kept resident across rotating forward/reversed timing schedules. Both schedules share each form's actual loaded code/address. Private state, cursor returns, caller reads, dispatch and recurrences stay paired.
 
-The existing committed document records experiment context and inputs:
+The [admission/work](proto-bpf-private-continuation-window-order-20261010.admission.csv) and [oracle checks](proto-bpf-private-continuation-window-order-20261010.checks.csv) retain admitted forms and matching final snapshots. Complete timing samples remain in [part one](proto-bpf-private-continuation-window-order-20261010.samples-1.csv), [part two](proto-bpf-private-continuation-window-order-20261010.samples-2.csv) and [part three](proto-bpf-private-continuation-window-order-20261010.samples-3.csv), with separate [control windows](proto-bpf-private-continuation-window-order-20261010.baselines.csv). Hardware perf cycles include user/kernel and exclude hypervisor; TSC ticks stay separate. There is no multiplexing, while intermediate repeated invocations remain unobserved and clocksource output is empty.
 
-From [experiments/proto/bpf-private-continuation-window-order/README.md](../../../experiments/proto/bpf-private-continuation-window-order/README.md):
+The [argument-order contrasts](proto-bpf-private-continuation-window-order-20261010.paired-cycles.csv), [within-trial contrast changes](proto-bpf-private-continuation-window-order-20261010.paired-order-change.csv) and [per-form order differences](proto-bpf-private-continuation-window-order-20261010.order-cycles.csv) retain schedule-dependent variation. Selected larger-step BPF signs survive reversal inside this guest but differ from the preceding guest. Middle-half overlaps are descriptive sample distributions, not confidence intervals or proof of no order effect. The [native gaps](proto-bpf-private-continuation-window-order-20261010.native-gap.csv) retain cheap positive gaps and mixed heavy-work results, with different entry/control paths.
 
-> **Raw:** `results/proto-bpf-private-continuation-window-order-20261010/`.
-> This analysis and 21 adjacent CSVs (623,178 bytes total) cover one successful
-> KVM run and host build/code diagnostics. Compressed source snapshots, stock
-> logs, CPU information, all timing windows,
-> BPF/native/JIT code and archived scratch cover this one scoped run. Archived
-> duplicate scratch is retired only after this analysis and CSVs are pushed;
-> compressed raw is retained.
+Current assessment: the [producer report](../../../experiments/proto/bpf-private-continuation-window-order/README.md) and [window-reversal lesson](../../lessons/px2-window-reversal-does-not-select-argument-order.md) support no general argument-order choice. Shared within-run code removes between-schedule reload differences but does not control host scheduling, warming or preceding windows. This establishes no isolated register/call cost, Linux effect history, replacement guarantee, product rule or WK gain.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `proto-bpf-private-continuation-window-order-20261010/results.json.gz`: record.admitted=7
-- `proto-bpf-private-continuation-window-order-20261010/results.json.gz`: verification.first1[0].total_states=2766
-- `proto-bpf-private-continuation-window-order-20261010/results.json.gz`: verification.last1[0].total_states=2766
-- `proto-bpf-private-continuation-window-order-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-window-order-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-window-order-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=59.0
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 162 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-window-order-20261010.001.csv](proto-bpf-private-continuation-window-order-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
