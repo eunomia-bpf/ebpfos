@@ -1,0 +1,13 @@
+entry,dispatch,style,target,inferred_dispatch_conditions,inferred_taken_conditions
+tree_inline_entry,tree,inline,0,3,0
+tree_inline_entry,tree,inline,7,3,3
+tree_shared_entry,tree,shared,0,3,0
+tree_shared_entry,tree,shared,7,3,3
+guard_inline_entry,guard,inline,0,3,0
+guard_inline_entry,guard,inline,7,3,3
+guard_shared_entry,guard,shared,0,3,0
+guard_shared_entry,guard,shared,7,3,3
+hint_inline_entry,hint,inline,0,1,1
+hint_inline_entry,hint,inline,7,4,1
+hint_shared_entry,hint,shared,0,1,1
+hint_shared_entry,hint,shared,7,4,1
