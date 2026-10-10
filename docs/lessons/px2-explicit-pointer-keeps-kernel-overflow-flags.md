@@ -6,18 +6,19 @@ representation removes the spills in this bounded control.
 
 ## What happened
 
-The [kernel-command-pointer prototype](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/README.md)
+On 2026-10-10, [588ae06e](https://github.com/eunomia-bpf/ebpfos/commit/588ae06eda7b5864c53bd66114f569aa0ab79b94)
+published the [kernel-command-pointer prototype](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/README.md). It
 compares a signed long unmasked ordinal with a volatile byte pointer at bounds
 31/32/33, keeping odd-first paired countdown visits and the kernel overflow
 option for all BPF and separate native entries. Shared recurrence bodies stay
 fixed. Clang 18.1.3/LLVM 18 BPF v3 runs in one actual KVM guest reporting Linux
 7.1.8 #10, with stock verifier, JIT and budgets unchanged.
 
-All six loads admit. The pointer saves two BPF slots, five JIT bytes and eight
+All six [loads](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/admission.csv) admit. The pointer saves two BPF slots, five JIT bytes and eight
 processed instructions at bound 31, with identical state counters there. At
 32/33 it saves 2,259 processed instructions while total states rise by 184,
 peaks fall by 17 and maximum states per instruction rise by two. Successful
-logs have statistics only, no pruning explanation. Both retain sixteen-byte
+logs have 178-byte statistics only, no pruning explanation. Both retain sixteen-byte
 frames, two static stack loads/stores and 657-byte native entries. All 3,168 BPF
 and 3,168 native checks match an independent oracle, untimed.
 
@@ -44,20 +45,38 @@ plain under the selected flag; fixed-address inbounds constant operands remain.
 
 ## Options and trade-offs
 
-The explicit form saves a small amount of BPF/JIT text and processed work,
-without saving frames or native text. More total states coexist with less work
-at 32/33. A general integer-to-pointer rewrite would still need actual Linux
-range, wrap, lifetime and effect reasoning. Bounds 34/35/36 provide a next small
-limit comparison; this fixture guard is no bound on Linux work.
+Keeping the wide ordinal retains an integer source representation and already
+emits pointer progress, with slightly more BPF/JIT text. Explicit progress saves
+two slots/five JIT bytes and the recorded processed work, without saving frames
+or native text. More total states coexist with less work at 32/33; these counters
+are not execution latency. A compiler-wide integer-to-pointer rewrite would need
+actual Linux range, wrap, lifetime and effect reasoning, at greater analysis
+effort than this source fixture. Its positions 0–32 and final progress at most
+33 stay within a 256-byte array, and BPF/native keep the kernel overflow flag.
+Removing that flag or changing real source bounds is a different contract.
+Preserving source behavior and the stock budget fits [Design P2/P3/P4/P9](../design.md);
+the bounded observations alone justify no general rule. Bounds 34/35/36 are a
+proposed next control at this source revision, not a measured result here.
 
 ## Decision and rule location
 
 This remains a prototype observation. [Design](../design.md) owns faithful
 source semantics and stock admission; [AGENTS.md](../../AGENTS.md) owns execution
 evidence. Final snapshots do not prove intermediate writes, faults or concurrency.
-Related: [wide ordinals with the kernel flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md).
 
 ## Notice it early
 
 Inspect the pointer bias and actual command loads, alongside initialization,
 spills, text sizes and all work/state counters under the real compiler options.
+
+The report's above-bound return paths are not executed by the differential
+control. Its independent 4,096-case oracle, valid-input comparisons and final
+map snapshots have that scope; no intermediate-write, fault or concurrency
+proof follows from final values.
+
+## Related lessons
+
+[Wide ordinals with the kernel flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md),
+[command pointers retaining spills](px2-paired-command-pointer-keeps-spills.md),
+[annotation-count scope](px2-inbounds-count-omitted-constant-expressions.md),
+[proof work versus state counters](px2-loop-exit-proof-work-versus-states.md).

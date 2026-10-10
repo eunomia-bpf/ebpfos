@@ -6,7 +6,8 @@ was wrong. The instruction count itself was correct.
 
 ## What happened
 
-During the [kernel-command-pointer prototype](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/README.md),
+On 2026-10-10, [588ae06e](https://github.com/eunomia-bpf/ebpfos/commit/588ae06eda7b5864c53bd66114f569aa0ab79b94)
+recorded this correction during the [kernel-command-pointer prototype](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/README.md):
 inspection found `getelementptr inbounds (...)` operands embedded in loads,
 stores, PHIs and debug calls, even though the count of `= getelementptr inbounds`
 instructions was zero. [The annotation CSV](../../experiments/proto/bpf-loop-paired-kernel-command-pointer/annotation-scope.csv)
@@ -37,10 +38,16 @@ plain instructions in this fixture.
 ## Options and trade-offs
 
 Keeping the instruction count and adding separate operand/debug counts makes
-the observed scope explicit without a new compiler analysis. Textual occurrence
-counts depend on this saved LLVM output and do not count unique IR expressions.
+the observed scope explicit with little report effort and no compiler change.
+Textual occurrence counts depend on this saved LLVM output and do not count
+unique IR expressions. A C++ LLVM traversal could classify instructions and
+constant operands structurally, with more implementation work and a separately
+defined treatment of repeated/debug uses. Dropping annotations to match the
+report would change the compiler subject and could alter Linux semantics.
 LLVM can retain annotations on fixed addresses while removing them from variable
-progress, so a single total does not explain pointer induction or verification cost.
+progress, so a single total does not explain pointer induction or verification
+cost. Neither census approach changes stock acceptance or supplies a performance
+result. Keeping the evidence scope faithful fits [Design P2/P4/P9](../design.md).
 
 ## Decision and rule location
 
@@ -52,3 +59,10 @@ and reports. [AGENTS.md](../../AGENTS.md) owns honest evidence scope;
 
 Inspect constant operands and debug uses when making an absence claim about
 IR. State whether a count describes instructions, operand uses or unique values.
+
+## Related lessons
+
+[Explicit pointer progress](px2-explicit-pointer-keeps-kernel-overflow-flags.md),
+[wide ordinals under the kernel flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md),
+[source census versus authority](source-census-authority.md),
+[disassembly label stripping](px2-disassembly-label-removal-ate-branch-operands.md).
