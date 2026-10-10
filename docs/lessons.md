@@ -65,6 +65,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Compiling the script handler did not register it for exec](lessons/compiled-script-handler-was-not-registered.md) — Script registration added in source; actual compiled script launch remains **open**.
 - [A descriptor store needed its complete destination span](lessons/descriptor-store-complete-destination-span.md) — Exact ten-byte writes permit data-only attribution while short, crossing and callback-overlaid destinations stay unresolved.
 - [LLVM's overflow result is a scoped enum](lessons/llvm-overflow-result-is-a-scoped-enum.md) — Qualified API syntax repaired a failed allocation-range build.
+- [Flexible-tail layout does not establish allocation capacity](lessons/allocated-flexible-tail-write-span.md) — Checked allocation and acyclic path facts recover a callback-bearing write span without changing IR or granting admission credit.
+- [A retired assembly object need not make its linked body unavailable](lessons/retired-assembly-object-image-recovery.md) — Exact linked-image extents recover missing census objects through the existing MC decoder while retaining ABI and context requirements.
 - [BTF union members start at zero](lessons/btf-union-members-start-at-zero.md) — A nested struct retains the callback offset after libbpf rejects a nonzero union member.
 - [A negative control used a proven-dead select arm](lessons/negative-control-used-a-proven-dead-arm.md) — An independent input keeps the oversized length feasible; the proven-small path is checked separately.
 - [A control used an unavailable ElementType constructor](lessons/llvm-elementtype-attribute-construction.md) — The LLVM 18 typed-attribute API repaired a failed host control without removing its assembly operand contract.
@@ -1019,6 +1021,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Git-quoted filenames omitted whole historical documents](lessons/git-quoted-paths-omitted-unicode-documents.md) — Git’s quoted path display hid eight Chinese-named reviews until literal filename coverage was checked.
 - [A reader restart left record references ahead of their files](lessons/reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
 - [An inventory rewrite exposed an incomplete CSV row](lessons/inventory-page-rewrite-exposed-partial-row.md) — Atomic page replacement preserves complete reader input and the prior bytes when publication fails.
+- [Retention text replaced the data-index CSV links](lessons/data-index-retention-cell.md) — A trailing Markdown pipe made a negative cell index select the extract links; the repaired row restores all pushed companions.
 - [A numbered failure reason was filtered as an instruction trace](lessons/numbered-failure-text-filter.md) — Instruction-syntax filtering recovered omitted missing-map reasons from retained raw before cleanup.
 - [Compact archival dropped metadata needed to reproduce the report](lessons/compact-archive-lost-report-metadata.md) — Retaining actual report inputs kept live and archived checkpoint extracts equal.
 
