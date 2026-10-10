@@ -244,7 +244,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-19:** [Inlining broke a shape assertion while preserving its safety discriminator](../lessons/optimization-shape-versus-semantic-negative-control.md) — Semantic discriminator remained intact; final historical assertion repair remains **open** in the retained evidence.
 - **09-19:** [A reduced reproducer omitted the provenance relation machinery](../lessons/minimal-fixture-omitted-provenance-relations.md) — Reduced fixture retained as a non-runnable shape reference; full fixture required.
 - **09-20:** [Spills preserved a register class but lost its caller-frame identity](../lessons/caller-frame-origin-through-spills.md) — Bytecode analysis retired; faithful caller/effect preservation remains **open**.
-- **09-20:** [A missing producer write looked like a pointer-verifier failure](../lessons/dropped-out-parameter-effects.md) — Producer diagnosis corrected; faithful full producer closure remains **open**.
+- **09-20:** [A missing producer write looked like a pointer-verifier failure](../lessons/dropped-out-parameter-effects.md) — Producer diagnosis corrected; write prerequisites and real pointer callees retained in the old packer; faithful full producer closure remains **open**.
 - **09-20:** [Operator precedence made a register guard reject every normal opcode](../lessons/generated-guard-precedence.md) — Fixed in the recorded scope.
 - **09-20:** [Placed code and fault lookup records outlived their retirement check](../lessons/jit-placement-concurrent-lifetime.md) — Fixed in the recorded scope.
 - **09-20:** [Moving JIT bytes missed the tail-call dependencies](../lessons/jit-tailcall-dependency-closure.md) — Fixed in the recorded scope.
@@ -272,6 +272,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-23:** [Widening an unsigned value lost the intended 32-bit sign](../lessons/signed-width-after-widening.md) — Fixed in the recorded scope.
 - **09-23:** [An unresolved call placeholder executed as a self-call](../lessons/unresolved-call-placeholder.md) — Fixed in the recorded scope.
 - **09-23:** [A QMP transport exception masked the guest's reported outcome](../lessons/qmp-transport-failure-masked-guest-outcome.md) — Read/write error reporting repaired; underlying VM/connection-loss diagnosis remains **open** historically.
+- **09-24:** [Address arithmetic equality did not create pointer authority](../lessons/pointer-roundtrip-origin.md) — Provider alignment casts removed; source ordering, dynamic memory bounds and full stock admission remain **open**.
 - **09-24:** [Dropping malformed records turned missing calls into a success claim](../lessons/malformed-records-erased-obligations.md) — Invalid records retained as failures rather than dropped obligations.
 - **09-24:** [LLVM inbounds did not establish an array index bound](../lessons/array-member-bounds-versus-allocation.md) — Historical mask narrowed after one-past/larger-allocation counterexamples; general effective-address/allocation proof remains **open**.
 - **09-24:** [Isolated test snapshots omitted runtime dependencies](../lessons/test-snapshot-runtime-fixtures.md) — Standalone module dependencies supplied; later snapshot omissions recur without changing compiler/verifier semantics.
