@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [frame bounds and segment-state follow-up](2026-10-10-lessons-frames-and-segment-state-followup.md) continues through source `2288f209d`: one separate assembly-frame lesson, seven completed lessons and two related updates. Seven hand-edited index additions include three later publications read only for indexing. Its adjacent CSV and retained compressed checks preserve caller/phase correlations, native hidden-state and transferred-target effects, cycle limitations and compilation-only counts.
+
 The [private progress and future-methods follow-up](2026-10-10-lessons-progress-and-future-methods-followup.md) continues through source `4763ec117`: eight completed lessons and two related updates, with recurrences retained in existing files. Six manual index additions include three later publications read only for indexing. Its adjacent CSV and retained compressed checks preserve source/publication boundaries, contextual verifier work, native future methods, machine-state effects and prior-plugin attribution limits.
 
 The [binding identities and measured replay follow-up](2026-10-10-lessons-bindings-and-replay-followup.md) continues through source `9606dcfe6`: one separate function-value trap, eight completed lessons, two related updates and one duplicate consolidation. Nine manual index additions include five later publications read only for indexing. Its adjacent CSV and retained compressed checks preserve source/publication boundaries and the completed prior-plugin comparison's gain, loss and timing limits.

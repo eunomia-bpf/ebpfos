@@ -2,6 +2,8 @@
 
 One file per trap or learned fact. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
+The [frame bounds and segment-state review](history/2026-10-10-lessons-frames-and-segment-state-followup.md) extends fixed source coverage through `2288f209d`: one separate assembly-frame lesson, seven completed lessons and two related updates. Seven index lines are added by hand, including three later publications read only for indexing. Its adjacent CSV and compressed checks distinguish caller/phase bounds, native hidden-state and stored-target effects, cycle observations and compilation-only gains.
+
 The [private progress and future-methods review](history/2026-10-10-lessons-progress-and-future-methods-followup.md) extends fixed source coverage through `4763ec117`: eight completed lessons and two related updates, with existing recurrences kept in their own files. Six index lines are added by hand; three later publications are included only for indexing. Its adjacent CSV and compressed checks distinguish private interface costs, native machine/object effects, candidate graph growth and intentional prior-plugin losses.
 
 The [binding identities and measured replay review](history/2026-10-10-lessons-bindings-and-replay-followup.md) extends fixed source coverage through `9606dcfe6`: one separate function-value trap, eight completed lessons, two related updates and one duplicate consolidation. Nine index additions are made by hand; five later publications are included only for indexing. Its adjacent CSV and compressed checks retain source boundaries, native observation limits and the completed prior-plugin comparison's admission gain alongside its closure loss.
@@ -102,6 +104,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [MULX uses original inputs and keeps the high half in a shared destination](lessons/mulx-input-snapshot-and-high-destination.md) — Native overlapping-register controls require input snapshots, high-half priority, preserved flags and width-specific writes.
 - [FS-base width and canonicality do not grant pointer authority](lessons/fsbase-width-and-canonicality-do-not-grant-pointer-authority.md) — Native narrow writes truncate bases, canonical unmapped writes succeed and failed wide writes retain state without granting a typed dereference.
 - [Equal FS selectors do not establish equal full segment state](lessons/fs-selector-equality-does-not-preserve-hidden-base.md) — Native selector reloads changed hidden bases despite equal visible selectors, and selector-before-base restoration preserved the measured full state.
+- [Selector-load recovery type changes the full FS base](lessons/fs-selector-fault-recovery-changes-hidden-base.md) — Identical faulting selector instructions retained or cleared hidden bases according to their Linux exception-table recovery type.
+- [RDPID and RDTSCP labels need the OS CPU initialization contract](lessons/tsc-aux-label-needs-cpu-initialization-contract.md) — Native label changes kept the actual CPU fixed, so the hardware opcode alone supplied no bounded CPU index.
 - [BZHI uses an eight-bit index and reports out-of-width indices through CF](lessons/bzhi-index-does-not-wrap-at-register-width.md) — Native shifted-mask controls differ outside the low-byte count domain and can lose defined carry even when final values agree.
 - [Parallel bit round trips are projections](lessons/parallel-bit-roundtrips-are-projections.md) — PEXT/PDEP compositions retain selected bits rather than invert arbitrary inputs, while preserving prior arithmetic flags.
 - [BEXTR clips extraction instead of wrapping its start, and clears carry](lessons/bextr-start-clipping-and-cleared-carry.md) — Native extraction controls require byte-sized start/length semantics, clipped values and independently preserved defined flags.
@@ -630,6 +634,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Rebinding a pipe buffer does not rebind an earlier duplicate](lessons/px1-tee-operations-rebind.md) — Updating one stored operations pointer after tee left the other buffer invoking old methods after a grace period in the quiescent native control.
 - [Copies of copied pipe buffers outlive first-generation cleanup](lessons/px1-tee-descendant-retirement.md) — A second-generation duplicate retained future old methods after both predecessors drained and closed, while all-holder and before-copy controls selected new methods.
 - [A pipe-buffer move changes binding ownership without get or release](lessons/px1-splice-operations-transfer.md) — Native whole-buffer splice moved stored methods without reference callbacks, and destination old-method calls survived source cleanup and grace.
+- [A pipe merge flag permits append without exclusive page ownership](lessons/px1-moved-pipe-page-append.md) — Native whole-buffer moves retained append permission even with a live page alias, while each buffer kept its own byte range.
 - [Primary page permissions did not cover direct-map aliases](lessons/primary-page-permissions-versus-direct-map-aliases.md) — Alternate views need the same backing and permissions; August checks cover selected aliases, not every possible mapping.
 - [Component identity was mistaken for entry-method identity](lessons/component-identity-collapsed-entry-methods.md) — Historical set/edge reader permits distinct methods in one component; duplicate methods still refuse; compiled typed-entry linking remains open.
 - [Checking a call table once depended on unchanged bindings](lessons/cached-call-target-checks-versus-immutable-bindings.md) — Reverted private-executor cache tested renewed admission, while unchanged-epoch binding lifetime and the withdrawal diagnostic were unestablished.
@@ -850,6 +855,8 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
+- [Argument-order cycles vary despite equal verifier work](lessons/px2-argument-order-cycles-vary-with-work.md) — Equal stock counters and frames accompanied cycle differences whose signs changed with work and step size.
+- [Reversing timing windows did not select an argument order](lessons/px2-window-reversal-does-not-select-argument-order.md) — Fixed-code window reversal retained some signs that opposed the preceding guest, without isolating a cause or selecting a universal layout.
 - [Native continuation cost depends on work and loop organization](lessons/px2-native-continuation-size-and-cost.md) — Direct-call steps amortized state work differently across workloads, and fewer entries did not always reduce cycles.
 - [Unmapped user pages were counted as physically reclaimed](lessons/unmapped-user-pages-versus-physical-reclamation.md) — August retirement counted poisoning and failed old-address probes; it did not measure final physical-page release.
 - [Shared range checking changed the provider oracle’s diagnostic](lessons/shared-verifier-check-renamed-provider-diagnostic.md) — The provider negative fixture checked both errno and rejection text; the shared range check emitted the other program mode’s label.
@@ -1109,6 +1116,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Infrastructure
 
+- [Inline MSR reads add their own exception records](lessons/inline-msr-reads-add-exception-records.md) — A two-record host expectation omitted inline RDMSR recovery entries and failed after a successful guest, requiring an audit repair rather than another run.
 - [A PTE value's integer type must match its print format](lessons/pte-value-print-format-type.md) — Equal-width integer types failed the format check before KVM, and casting the printed value repaired the diagnostic without changing PTE operations.
 - [Kernel CPU capacity was required to equal the test topology](lessons/kernel-cpu-capacity-versus-test-topology.md) — The compiler guest runner replaced an exact four-CPU build limit with capacity of at least four, retaining its actual four-CPU boot observation.
 - [A sequential tar reader stopped at concatenated gzip members](lessons/concatenated-gzip-tar-stream-reader.md) — Separate gzip decoding and sequential tar interpretation recovered complete cached verdicts after the first audit reader failed.
