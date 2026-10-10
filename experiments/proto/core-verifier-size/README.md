@@ -30,6 +30,8 @@ Open: CPU storage, call target/ABI and callee resolution. A block split would mo
 
 The later [call-chain stack control](../call-chain-stack/README.md) qualifies the historical estimate: stock private stacks can permit a chain above 512 total bytes; combined limits depend on entry type and tail-call presence.
 
-Raw: [results/proto-core-verifier-size-20261010-matched/](../../../results/proto-core-verifier-size-20261010-matched) (rows, boundaries, compiler logs and KVM load evidence). The earlier [results/proto-core-verifier-size-20261010/](../../../results/proto-core-verifier-size-20261010) is an invalid selection attempt. Full cost qualifications and reproduction commands remain in history.
+Raw: [results/proto-core-verifier-size-20261010-matched/](../../../results/proto-core-verifier-size-20261010-matched.tar.gz) (rows, boundaries, compiler logs and KVM load evidence). The earlier [results/proto-core-verifier-size-20261010/](../../../results/proto-core-verifier-size-20261010.tar.gz) is an invalid selection attempt. Full cost qualifications and reproduction commands remain in history.
 
 [Full technical record and rounds](../../../docs/history/2026-10-10-proto-core-verifier-size-rounds.md#readme).
+
+[Evidence-link repair audit](../../../results/docs-cleanup-core-evidence-links-20261010.tar.gz).
