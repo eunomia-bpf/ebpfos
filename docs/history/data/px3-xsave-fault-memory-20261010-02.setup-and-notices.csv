@@ -1,0 +1,3 @@
+record,invocation,online_cpus,dirty_modes,layouts,slots,trials,supported,enabled,supported_mask,xcr0,enabled_size,avx_offset,avx_size,page_size,page_base,guard_unmapped,setup_errors,notices,guest_warnings,task_pc_counts,hard_pc_counts,faulting_modified_cases
+setup,1,4,2,4,5,8,1,1,7,7,832,576,256,4096,18446626517233717248,1,0,,,,,
+notices,,,,,,,,,,,,,,,,,,"[""clocksource: Watchdog remote CPU 1 read timed out""]","[""[    2.168222] clocksource: Watchdog remote CPU 1 read timed out""]","{""513"": 320}","{""66049"": 190, ""66050"": 130}",0

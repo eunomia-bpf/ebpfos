@@ -1,0 +1,7 @@
+argv
+"[""git"", ""-C"", ""/workspaces/repository/kernel"", ""archive"", ""b809cfaaf37b"", ""Makefile"", ""Kbuild"", ""include"", ""arch/x86"", ""scripts"", ""mm/vmalloc.c""]"
+"[""make"", ""-s"", ""-C"", ""/workspaces/repository/results/px3-xsave-fault-memory-20261010-02/build-vchkaw1c/source"", ""O=/workspaces/repository/results/px3-xsave-fault-memory-20261010-02/build-vchkaw1c/prepared"", ""M=/workspaces/repository/results/px3-xsave-fault-memory-20261010-02/build-vchkaw1c/module"", ""-j2"", ""modules""]"
+"[""objdump"", ""-dr"", ""/workspaces/repository/results/px3-xsave-fault-memory-20261010-02/build-vchkaw1c/module/probe.o""]"
+"[""gcc"", ""--version""]"
+"[""uname"", ""-a""]"
+"[""qemu-system-x86_64"", ""--version""]"
