@@ -31,3 +31,7 @@ The September generator adopted indexing, scoped body reuse, necessary-shape fil
 ## Notice it early
 
 When compile time grows with component or query count, inspect per-pass call counts and the number of collection elements visited, body copies and recomputations. Compare analysis answers with a simple uncached implementation on repeated entries, duplicate calls and changing callee summaries; check the actual scope of immutable inputs and the dependencies of cached conclusions. These are proposed diagnostics, not experiments run here. Use elapsed time and memory to decide whether an index or cache matters, and distinguish compiler cost from verifier state count and guest performance. [Observed implementation patterns](https://github.com/eunomia-bpf/ebpfos/commit/14f1a0b0), [dependency revision repair](https://github.com/eunomia-bpf/ebpfos/commit/8f9ee0d0).
+
+## Related lessons
+
+[Repeated recursive source-closure walks](repeated-recursive-source-closure-walks.md) records October orchestration graph reuse and measured host timings; the September repairs here concern compiler-query scans and have no timing comparison. [Offline cache validity](offline-cache-validity.md) covers reuse across completed inputs, rather than the scoped immutable-body cache here.
