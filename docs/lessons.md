@@ -355,7 +355,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A raw-tracepoint wrapper adds its own RCU scope](lessons/raw-tracepoint-rcu-entry-depth.md) — Native caller nesting differed from compiled entry nesting because the actual stock wrapper added protection.
 - [Ending a local RCU scope revokes a saved pointer's qualifier](lessons/rcu-pointer-qualifier-after-unlock.md) — A saved parent remained readable but failed task-storage's stronger contract, while reloading could change source observations.
 - [RCU protection does not freeze a parent field](lessons/rcu-protection-does-not-freeze-parent.md) — Concurrent replacement left a saved old parent live while a new field load selected a different object inside the same protected read.
-- [Selected-target traversal skipped completed symlink cleanup](lessons/selected-target-skipped-symlink-stack-cleanup.md) — A new early-return path in pathname lookup must release the traversal state held by the normal path.
+- [Selected-target traversal skipped completed symlink cleanup](lessons/selected-target-skipped-symlink-stack-cleanup.md) — Selected-target completion must release prior symlink state; read/unmount tests do not directly count link-stack cleanup.
 - [Invalid target errors depended on pathname walk mode](lessons/zero-target-error-walk-mode.md) — Validation placed after a pathname fast-path branch can give one malformed request different errors depending on cache and RCU state.
 - [A fixed denylist did not establish a declared-input sandbox](lessons/denylist-versus-declared-input-sandbox.md) — Hiding one known private file does not establish that a build action can access only its declared inputs.
 - [A registry counter error could bypass required dispatch](lessons/negative-filter-counter-fail-open.md) — A zero counter can enable a fast-path rejection only when it faithfully means no applicable registry entries.
@@ -832,7 +832,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Background packets contaminated a deterministic network oracle](lessons/network-background-counters.md) — Device counters included ARP and IPv6 frames outside the submitted trace.
 - [Call-shape and noisy timings did not establish product speed](lessons/performance-attribution.md) — Clock selection, baseline compilation and workload windows affected comparisons.
 - [Disabled timing probes still executed branch conditions](lessons/disabled-probe-branches.md) — Disabled static keys did not become NOPs in the configured image.
-- [Four CPU workers did not necessarily execute concurrently](lessons/concurrent-worker-overlap.md) — Independently launched pinned processes lacked a common execution interval.
+- [Four CPU workers did not necessarily execute concurrently](lessons/concurrent-worker-overlap.md) — Launch coordination and replacement loops need actual overlap evidence; the July kernel fixture could pass after its updates.
 - [Dividing a wrapped checksum lost the function’s return bits](lessons/wrapped-checksum-return-oracle.md) — A modular sum could not recover an arbitrary full-width return by division.
 - [Resident copies of one BPF object reversed the timing comparison](lessons/px2-resident-jit-timing-spread.md) — Narrow timing spreads within each unchanged code copy missed a larger variation between loaded copies.
 - [Experiment caches had to retain the actual stock evidence](lessons/offline-cache-validity.md) — Unchanged source labels were insufficient for safe verdict reuse.
