@@ -35,6 +35,6 @@ remain in LLVM IR. Their presence grants no machine-operation exemption.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-inline-source-round-20261007.tar.gz](../../results/m2-inline-source-round-20261007.tar.gz), `results/m2-inline-source-round-20261007`, `results/m2-inline-source-round-20261007/u-recorded/native-kvm.log`, `results/m2-inline-source-round-20261007/u-recorded/bpf-kvm.log`.
+Recorded raw evidence: [Saved inline-source analysis and CSV](../../docs/history/data/m2-inline-source-round-20261007.tar.gz.md), `results/m2-inline-source-round-20261007`, `results/m2-inline-source-round-20261007/u-recorded/native-kvm.log`, `results/m2-inline-source-round-20261007/u-recorded/bpf-kvm.log`.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#inline-root-closures).
