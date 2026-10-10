@@ -668,6 +668,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 - [Four guests launched with no staged BPF objects](lessons/empty-guest-object-staging.md) — Check actual staged inputs before interpreting guest diagnostics as loads.
 - [A concurrent probe shared progress and lost observations](lessons/probe-counter-concurrency.md) — Per-CPU progress and atomic test accounting repaired bounded loop fixtures.
 - [Lifecycle probe hold window](lessons/lifecycle-probe-hold-window.md) — Observe closure and retirement before explicitly releasing the held call.
+- [A compound lifecycle assertion hid its failed condition](lessons/compound-lifecycle-assertion-diagnostics.md) — Missing constituent observations left the failed held-call/drain condition unknown despite a passing retry.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
 - [An adapter or fixture failure was not an application result](lessons/workload-oracle-boundaries.md) — Earlier workload repairs showed why complete semantic observations matter.
 - [A request exceeded the driver's rate-limited budget](lessons/io-size-versus-rate-limit.md) — Smaller requests tested queue wake without truncating source I/O.
