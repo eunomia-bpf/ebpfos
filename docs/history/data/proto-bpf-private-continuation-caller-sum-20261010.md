@@ -1,34 +1,13 @@
-# proto-bpf-private-continuation-caller-sum-20261010
+# Passing private sum as argument five preserves small-step admission
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-caller-sum-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-caller-sum-20261010/`. Clang/LLVM 18.1.3 compiles C at BPF v3 with optimization/debug information and `-fno-jump-tables -fno-strict-overflow`. A C++ libbpf harness runs one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT; stock verifier/JIT/budgets stay unchanged. Paired private steps pass state, captured end, cursor and caller-read index; the new form additionally passes eight-byte sum as argument five instead of reading it in the step.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation caller sum 20261010. The commands, tables and diagnostics below define the recoverable scope.
+Both preserve index-before-sum volatile reads once per call, including zero count, state/result stores, final publication, cursor-only return, early stop, static dispatcher and global recurrences. The [load verdicts/work](proto-bpf-private-continuation-caller-sum-20261010.admission.csv) show admission for both one/four/sixteen-visit forms and work-limit rejection for both forty-visit forms. Caller sum preserves one-visit work and slightly increases larger successful checks, without reducing total/peak states. Failed prefixes estimate no eventual completed work.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [final comparisons](proto-bpf-private-continuation-caller-sum-20261010.checks.csv) match the single-visit oracle for native and admitted BPF across retained count, recurrence and command cohorts; rejected BPF never executes. The [scope](proto-bpf-private-continuation-caller-sum-20261010.run-scope.csv) retains guest/harness completion. The [producer report](../../../experiments/proto/bpf-private-continuation-caller-sum/README.md) preserves four/five physical arguments and unchanged individual frames despite changed register and code placement.
 
-Observed results (source statements, including failed attempts):
+Current assessment: removing the remaining step read preserves this private fixture's admissions without reducing frames or checker work. Existing [caller-index obligations](../../lessons/px2-caller-index-preserves-cursor-return-admission.md) apply; no isolated mechanism or read/call cost follows. There are no timings or intermediate histories, general Linux lowering, fault/concurrency/lock/IRQ/RCU guarantee, public pointer authority, product rule or WK gain.
 
-- `proto-bpf-private-continuation-caller-sum-20261010/checks.txt.gz`: libbpf: prog 'step40_entry': BPF program load failed: -E2BIG
-- `proto-bpf-private-continuation-caller-sum-20261010/checks.txt.gz`: libbpf: prog 'step40_entry': failed to load: -E2BIG
-- `proto-bpf-private-continuation-caller-sum-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
-- `proto-bpf-private-continuation-caller-sum-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-caller-sum-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-caller-sum-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=68.0
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 272 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 10.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-caller-sum-20261010.001.csv](proto-bpf-private-continuation-caller-sum-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
