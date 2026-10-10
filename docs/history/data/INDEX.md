@@ -1687,26 +1687,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-df-memory-all-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-df-memory-all-20261008 | [analysis](p-df-memory-all-20261008.tar.gz.md) | [CSV](p-df-memory-all-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-df-memory-calls-kvm-20261008.tar.gz | 212,992 | 2026-10-08 | P: p-df-memory-calls-kvm-20261008 | [analysis](p-df-memory-calls-kvm-20261008.tar.gz.md) | [CSV](p-df-memory-calls-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-df-memory-file-wk-20261008.tar.gz | 561,152 | 2026-10-08 | P: p-df-memory-file-wk-20261008 | [analysis](p-df-memory-file-wk-20261008.tar.gz.md) | [CSV](p-df-memory-file-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| p-indexed-frames-20261008.tar.gz | 806,912 | 2026-10-08 | P: p-indexed-frames-20261008 |  |  | retained archive |
-| p-indexed-frames-comparison-final-kvm-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-indexed-frames-comparison-final-kvm-20261008 |  |  | retained archive |
-| p-indexed-frames-wk-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-indexed-frames-wk-20261008 |  |  | retained archive |
-| p-indirect-outputs-20261008.tar.gz | 3,596,288 | 2026-10-08 | P: p-indirect-outputs-20261008 |  |  | retained archive |
-| p-indirect-outputs-byte-aligned-kvm-20261008.tar.gz | 163,840 | 2026-10-08 | P: p-indirect-outputs-byte-aligned-kvm-20261008 |  |  | retained archive |
-| p-inline-atomic-kvm-20261008.tar.gz | 110,592 | 2026-10-08 | P: p-inline-atomic-kvm-20261008 |  |  | retained archive |
-| p-inline-batch-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-batch-20261008 |  |  | retained archive |
-| p-inline-bit-test-kvm-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-inline-bit-test-kvm-20261008 |  |  | retained archive |
-| p-inline-bits-20261008.tar.gz | 20,480 | 2026-10-08 | P: p-inline-bits-20261008 |  |  | retained archive |
-| p-inline-branch-df-final-kvm-20261008.tar.gz | 122,880 | 2026-10-08 | P: p-inline-branch-df-final-kvm-20261008 |  |  | retained archive |
-| p-inline-branches-20261008.tar.gz | 1,511,424 | 2026-10-08 | P: p-inline-branches-20261008 |  |  | retained archive |
-| p-inline-branches-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-branches-kvm-20261008 |  |  | retained archive |
-| p-inline-calls-20261008.tar.gz | 122,880 | 2026-10-08 | P: p-inline-calls-20261008 |  |  | retained archive |
-| p-inline-carry-20261008.tar.gz | 1,044,480 | 2026-10-08 | P: p-inline-carry-20261008 |  |  | retained archive |
-| p-inline-carry-kvm-20261008.tar.gz | 139,264 | 2026-10-08 | P: p-inline-carry-kvm-20261008 |  |  | retained archive |
-| p-inline-carry-widths-kvm-20261008.tar.gz | 110,592 | 2026-10-08 | P: p-inline-carry-widths-kvm-20261008 |  |  | retained archive |
-| p-inline-core-20261008.tar.gz | 1,671,168 | 2026-10-08 | P: p-inline-core-20261008 |  |  | retained archive |
-| p-inline-family-final-20261008.tar.gz | 118,784 | 2026-10-08 | P: p-inline-family-final-20261008 |  |  | retained archive |
-| p-inline-lfence-20261008.tar.gz | 8,675,328 | 2026-10-08 | P: p-inline-lfence-20261008 |  |  | retained archive |
-| p-inline-lfence-frozen-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-lfence-frozen-kvm-20261008 |  |  | retained archive |
+| p-indexed-frames-20261008.tar.gz | 806,912 | 2026-10-08 | P: p-indexed-frames-20261008 | [analysis](p-indexed-frames-20261008.tar.gz.md) | [CSV](p-indexed-frames-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-indexed-frames-comparison-final-kvm-20261008.tar.gz | 196,608 | 2026-10-08 | P: p-indexed-frames-comparison-final-kvm-20261008 | [analysis](p-indexed-frames-comparison-final-kvm-20261008.tar.gz.md) | [CSV](p-indexed-frames-comparison-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-indexed-frames-wk-20261008.tar.gz | 565,248 | 2026-10-08 | P: p-indexed-frames-wk-20261008 | [analysis](p-indexed-frames-wk-20261008.tar.gz.md) | [CSV](p-indexed-frames-wk-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-indirect-outputs-20261008.tar.gz | 3,596,288 | 2026-10-08 | P: p-indirect-outputs-20261008 | [analysis](p-indirect-outputs-20261008.tar.gz.md) | [CSV](p-indirect-outputs-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-indirect-outputs-byte-aligned-kvm-20261008.tar.gz | 163,840 | 2026-10-08 | P: p-indirect-outputs-byte-aligned-kvm-20261008 | [analysis](p-indirect-outputs-byte-aligned-kvm-20261008.tar.gz.md) | [CSV](p-indirect-outputs-byte-aligned-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-atomic-kvm-20261008.tar.gz | 110,592 | 2026-10-08 | P: p-inline-atomic-kvm-20261008 | [analysis](p-inline-atomic-kvm-20261008.tar.gz.md) | [CSV](p-inline-atomic-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-batch-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-batch-20261008 | [analysis](p-inline-batch-20261008.tar.gz.md) | [CSV](p-inline-batch-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-bit-test-kvm-20261008.tar.gz | 98,304 | 2026-10-08 | P: p-inline-bit-test-kvm-20261008 | [analysis](p-inline-bit-test-kvm-20261008.tar.gz.md) | [CSV](p-inline-bit-test-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-bits-20261008.tar.gz | 20,480 | 2026-10-08 | P: p-inline-bits-20261008 | [analysis](p-inline-bits-20261008.tar.gz.md) | [CSV](p-inline-bits-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-branch-df-final-kvm-20261008.tar.gz | 122,880 | 2026-10-08 | P: p-inline-branch-df-final-kvm-20261008 | [analysis](p-inline-branch-df-final-kvm-20261008.tar.gz.md) | [CSV](p-inline-branch-df-final-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-branches-20261008.tar.gz | 1,511,424 | 2026-10-08 | P: p-inline-branches-20261008 | [analysis](p-inline-branches-20261008.tar.gz.md) | [CSV](p-inline-branches-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-branches-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-branches-kvm-20261008 | [analysis](p-inline-branches-kvm-20261008.tar.gz.md) | [CSV](p-inline-branches-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-calls-20261008.tar.gz | 122,880 | 2026-10-08 | P: p-inline-calls-20261008 | [analysis](p-inline-calls-20261008.tar.gz.md) | [CSV](p-inline-calls-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-carry-20261008.tar.gz | 1,044,480 | 2026-10-08 | P: p-inline-carry-20261008 | [analysis](p-inline-carry-20261008.tar.gz.md) | [CSV](p-inline-carry-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-carry-kvm-20261008.tar.gz | 139,264 | 2026-10-08 | P: p-inline-carry-kvm-20261008 | [analysis](p-inline-carry-kvm-20261008.tar.gz.md) | [CSV](p-inline-carry-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-carry-widths-kvm-20261008.tar.gz | 110,592 | 2026-10-08 | P: p-inline-carry-widths-kvm-20261008 | [analysis](p-inline-carry-widths-kvm-20261008.tar.gz.md) | [CSV](p-inline-carry-widths-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-core-20261008.tar.gz | 1,671,168 | 2026-10-08 | P: p-inline-core-20261008 | [analysis](p-inline-core-20261008.tar.gz.md) | [CSV](p-inline-core-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-family-final-20261008.tar.gz | 118,784 | 2026-10-08 | P: p-inline-family-final-20261008 | [analysis](p-inline-family-final-20261008.tar.gz.md) | [CSV](p-inline-family-final-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| p-inline-lfence-20261008.tar.gz | 8,675,328 | 2026-10-08 | P: p-inline-lfence-20261008 | [analysis](p-inline-lfence-20261008.tar.gz.md) | [CSV](p-inline-lfence-20261008.tar.gz.key.csv) | retained; M2 reviewed; extraction limitations |
+| p-inline-lfence-frozen-kvm-20261008.tar.gz | 65,536 | 2026-10-08 | P: p-inline-lfence-frozen-kvm-20261008 | [analysis](p-inline-lfence-frozen-kvm-20261008.tar.gz.md) | [CSV](p-inline-lfence-frozen-kvm-20261008.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | p-inline-loads-20261008.tar.gz | 1,671,168 | 2026-10-08 | P: p-inline-loads-20261008 |  |  | retained archive |
 | p-inline-locked-bits-20261008.tar.gz | 761,856 | 2026-10-08 | P: p-inline-locked-bits-20261008 |  |  | retained archive |
 | p-inline-locked-bits-kvm-20261008.tar.gz | 131,072 | 2026-10-08 | P: p-inline-locked-bits-kvm-20261008 |  |  | retained archive |
