@@ -19,3 +19,4 @@ sha256,compiler/abi-after.so,recorded,199912,5e2c4218dcfe2ac4ab5d1dac7244d58ab28
 sha256,compiler/units-new,recorded,591496,228c0abe5e569c637bcf1ad7dcdfb21608c110bf2332bd4d0cd8c0ab03d7e41e,compiler/units-new
 sha256,executed/fixed.bc,recorded,7232,c1a7683307b804dd6ac52163bfe6e27a24a531c1a2dd02300d3c80946bdd7f71,executed/fixed.bc
 sha256,executed/program.o,recorded,9648,dbf0e9c6153da98b94c0d7f568e516d3de1c0435dcc95a632404bb0356589fed,executed/program.o
+archive,results/v-fragment-abi-20261010.tar.gz,manifest_verified,1328,5733646 bytes; sha256=e6d701b93d60ed1dd3fc18b932cc4e8b17fe88ef4a58d24ed7a364f3b9c70a2b,manifest.json
