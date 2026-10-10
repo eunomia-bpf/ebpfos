@@ -5,6 +5,12 @@ raw triplet every time an audit archive is assembled. Repeating that host
 work retained a large decoded queue and obscured archive-writing costs.
 [Measured control](../history/wk-runs/wk-20261010T110731Z-packed-verdict-archive.md).
 
+The same repeated host work occurred when [restoring terminal outputs](#terminal-cache-recompressed-unchanged-outputs).
+Reuse already compressed bytes only after the existing content validation;
+measure packing, restoration, storage and downstream reading separately.
+Both controls below retain their failures, full comparisons and distinct
+costs. Neither supplies a new stock verdict or whole-run speedup.
+
 ## What happened
 
 On 2026-10-10, [dcdd2ad3](https://github.com/eunomia-bpf/ebpfos/commit/dcdd2ad3d1abd1f347a4a2340908b37252963298)

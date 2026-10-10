@@ -4,6 +4,11 @@ Case inputs and observed snapshots shared a flat naming scheme, producing
 duplicate keys with different meanings. A strict reader refused them; another
 reader overwrote the input, despite retaining unique final CSV headers.
 
+Read this as one reporting trap: preserve ordered raw fields until the actual
+source schema assigns each occurrence its meaning. The pipe input/snapshot
+collision below and the [two fault counters](#duplicate-case-output-label)
+are recurrences; both original records, failures and trade-offs are retained.
+
 ## What happened
 
 On 2026-10-10 [81edbafc](https://github.com/eunomia-bpf/ebpfos/commit/81edbafce69de7bb09b1d7f15fd296c1cc198a4c)

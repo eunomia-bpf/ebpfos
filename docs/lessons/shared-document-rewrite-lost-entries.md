@@ -2,6 +2,12 @@
 
 A complete rewrite of a shared document can erase another lane's committed entries even when Git reports no merge conflict. The lesson files survive, but the index stops representing the repository's work.
 
+Hand editing also [duplicated already indexed targets](#manual-index-duplicate-insertion).
+These are two failure modes of maintaining the same shared catalog: read the
+live document, search the exact target and change its single entry. Keep
+missing-target and duplicate-occurrence checks distinct. Both original
+records below retain their evidence and design choices.
+
 ## What happened
 
 On 2026-10-10 this lessons lane regenerated `docs/lessons.md` from a scratch catalog. [275a028c](https://github.com/eunomia-bpf/ebpfos/commit/275a028c) removed the four historical entries just added by [7d987697](https://github.com/eunomia-bpf/ebpfos/commit/7d987697): callback closure, substituted addresses, verified/executed program divergence and concurrent JIT retirement. The subsequent working-tree audit found those files unindexed, along with the unread-timer lesson. Concurrent arena/BTF additions also appeared twice. [a357a0b2](https://github.com/eunomia-bpf/ebpfos/commit/a357a0b2) restored the missing entries and removed duplicate lines. The operator then required individual index edits and removal of the helper; the scratch index writer was deleted. No lesson source file was lost.
