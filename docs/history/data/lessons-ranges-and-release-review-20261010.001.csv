@@ -1,0 +1,234 @@
+member,line_in_preview,record,key,value
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.source,1ec7a172e542d7325e023645486e2df327e7af6a
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.base,8d054f2cd1d15e62bc0475c1d5de4cf692aeea93
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,79
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7107
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4049
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12730
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3402
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6188650193
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,109
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,records.length,12762
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,chronology.length,7107
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,79
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],7c14160c0100a201730b9297ae963014be0a3562 2026-10-10 proto: measure REP store faults and retained progress
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],e1914f78f2c05e5921ead01ae43f8801b28b9bdc 2026-10-10 docs: checkpoint September CPU report BTF and scan evidence
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],6f0d9d9ccc8de67a27f39f9bbadedc0e54dd8202 2026-10-10 docs(data): resolve assembly example tabs and preserve lifter round outcomes
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],b536239ef1478006a22bc51b19d6bce53e854ec7 2026-10-10 docs(data): record cleanup of 4 published raw entries
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],d027b7c55b03aba2aa3da7446c6c6dedd7f9da1d 2026-10-10 wk: retire published packed-restore diagnostic outputs
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],9d942b06df8a223461e0ae63165de6c8d7c44bed 2026-10-10 PX1: measure third fault retry and deferred original file release
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],7b9ed35ac03b2b4c3a9bdc96bd5669da5d5be5c6 2026-10-10 data: publish inventory CSV pages atomically after an incomplete-row failure
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],023b40a00634323a79504b4bb8c17dd8254dbf72 2026-10-10 docs(data): resolve composed operation IDs and preserve calls fallback and failed admission
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],5c7adcb7b73674a9600128cd628ba7732f086f07 2026-10-10 docs(history): audit BusyBox and indirect-dispatch recovery records
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],14bd644b6418d633828385b03410edc0bf27dbbf 2026-10-10 docs: condense saved register-state publication metadata
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],3bd68b6f988fcd5c665212dcd3d0eafe511bfe63 2026-10-10 docs: record retirement of pushed ADD SUB host raw
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],f11b3ffc4921ec09267d5651c6a883f2073eb07e 2026-10-10 docs: index ADD SUB host raw retirement
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],ce22d751cc5919525239b8bea4de902abc841edf 2026-10-10 docs: record retirement of pushed register-state publication metadata
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],b5281317ef624d6fa2f3ba62d19f22b39d278245 2026-10-10 docs: index register-state publication metadata retirement
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],159cbff3034868b6db045421b1a2422ce14a7d07 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],cfcac6d62ea0cd04c2d8faf737ffd4aaecce8315 2026-10-10 docs: refresh short M2 status after aged data retirement and reader repair
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],34be31021112da49b057b4d8b74bd9cdbbbb3cf0 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],71934426d0ffa7ce76e3ac6f5237a28aace48b9e 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],c456c6582d2121a5e88a3bee892b03a71092878d 2026-10-10 docs: record complete combined-CR3 source contract
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],3f4a4393c6bfa0b49d8d5fa7db00909685e327e1 2026-10-10 proto: measure paired loop work boundary at 36 visits
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],efb358490d35533503ed0c4c85520a4065af84a0 2026-10-10 docs(history): retain the October BTF function-layout rejection
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],36e9dae69028c8374283672f8fe1e09d49dc3e5b 2026-10-10 docs: distinguish artifact errors and final package paths
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],4861592ef5214ae74e1adec8b2c0b9a3c62bfc09 2026-10-10 docs(data): document new review preparation loop and native copy outcomes
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],eb86f0285d94288c809470a0c0c29566f121dd3a 2026-10-10 docs: complete pointer-progress and annotation-count lessons
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],8f294fe035079a57a1e3a5fd234c6de777c9b279 2026-10-10 proto: measure REP copy fault side and coupled progress
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],b33074fd56b67e4e861a987be22926f90c3e6d56 2026-10-10 docs(data): record published archive retirements and close result review
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],449fc319a5083884991debfe2f6a330d360c8978 2026-10-10 docs: bound state-read and refusal-test evidence
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],72eb93d934c7d59c7187b148762870e3d09604c0 2026-10-10 docs: separate unchanged-output cache recompression cost
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],"2bc4f6440f02d801402294069be6f22c474ce465 2026-10-10 docs(history): retain zero-gain, fallback and assembly-table limits"
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],f406f4627b7517355043e985f62d134e0faaef7a 2026-10-10 docs: retain the zero-adapter layout correction
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],4de324a39c62d078c8fb0eb2407703f5f9b50539 2026-10-10 docs: distinguish coherent plugin replay and GEP count scope
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],09c841e853535e6f75ac87a42f6e636c82e383db 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],4c4d89d0e6905418d498757868f817cf2a08e870 2026-10-10 docs(data): retain unfinished three visit group preparation for outcome review
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],66aa49cf6f6510816d360fb0d863fc73ae5001ec 2026-10-10 docs: checkpoint September artifact and observation audit
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],995c9fffdeb659336b5bda1ec9ca94fdca3b851d 2026-10-10 docs(history): audit recovered October layout and composition trials
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],ceae8c713317480fc8c6492ba93a5451e78989a6 2026-10-10 docs(data): condense LOCK BTS/BTR saved comparisons
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],20b93637359cc4ab4636a27d6372d47bae5a3316 2026-10-10 docs(data): condense unlocked BTS/BTR saved comparisons
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],0124220c66fd791a5dfb5a6f9e804095382db93c 2026-10-10 docs(data): resolve section feature vectors and preserve complete stage outcomes
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],ba54e38c8a983cbe03c9893d2fbaae212e24daca 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],22dd839497e63410f3b22de8a1f40505b521f018 2026-10-10 wk: publish early stock recovery and full-inventory blockers
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],50d63f24db223f47df76aa74d5d25fe5fc5737f0 2026-10-10 proto: measure three-visit loop count relation loss
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],6360984a08ba223e40c3868da917d2aa11b7eb9a 2026-10-10 docs(data): resolve native ABI address inputs and preserve BTF fallback failures
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],0880cb42c938a89890f115dfc1ee738b0c984783 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],183783571308d107afdd2c40b5ec3eeb882f66a1 2026-10-10 wk: retire published early-stock control build
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],75a6a58fd2b94b2d9b5cded6b7d3729f84b20378 2026-10-10 Bound mandatory fixed-array loops with source-proven scalar ranges
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],96c39b02ba47f9dcdab5bca22d47574cbbd1d982 2026-10-10 wk: normalize stock checkpoint CSV line endings
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],46879115f65baae1d27a7b5933ec47b13324014e 2026-10-10 docs(history): preserve exception-handler meaning in the section rounds
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],c91b4263e688d759c83eb35f76a42f45fbf7f16e 2026-10-10 docs(data): retire aged LOCK bit guest raw after publication
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],efc6267c64eb823d73f82edcf1e246010a70eae0 2026-10-10 proto: measure work created by deferred final file release
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],80b2c8ee8cb3e4e5a0d2255d58bd736aa3055b33 2026-10-10 docs(data): resolve requested exports and preserve indirect fixture failures
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],6105adddaea53365735b48c951fccb1a1f329730 2026-10-10 docs: refresh M2 data retirement queue at 12:52 UTC
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],1910e3ae4bed8b1bf039bd0103089630232548fe 2026-10-10 docs(data): record LOCK bit guest retirement in index
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],593214ab638716743256690db0c69d5311b5d36b 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],c8d4cad0e34fcaf0c5c66454a68ddf7a6302308b 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],42cd5682f8bffda26a3c8c218463101b1d442a93 2026-10-10 docs: record index-check publication boundary trap
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],abe00a32d27c6676fed195f48c2c980735be4853 2026-10-10 docs: distinguish component methods and observable map bindings
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],8da2daa65131750685fc22d7ab08de039a4cdb84 2026-10-10 docs(history): retain configured feature and section-order limits
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],b8ae0ba22e51688e28bc39753ff2f986a5c04020 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],85e9e5b066e039c35ed1baede6b3aef34fcaa0bd 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],2cb6da677449c811c110a60cd5332dd44acba8c4 2026-10-10 Recover retired assembly objects from linked image extents
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],ea2e31e823cd48df30612af78b06ca36f15f4a0a 2026-10-10 proto: measure repeated comparison fault flags and operand choice
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],693a7ca8ac84e4fe19c38082bcaccc258d495e13 2026-10-10 docs(m2): join WK early stock named recovery without changing headline
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],f9743aa7705b80d182f3e7dbec36c679d9c7d6a1 2026-10-10 docs: publish pointer and cache review with compact evidence
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],a2014c3dfdf0cec401816a64be35b6b44fb11cfd 2026-10-10 docs: bound signed-width and first-launch interrupt evidence
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],ad12f11badf2eb21cec49d3de222a9aeb62f6f23 2026-10-10 proto: measure four-visit grouping work exhaustion
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],5c5360bb0ec6dfbc64ce8e42944422ede12f733c 2026-10-10 componentizer: scope allocated flexible-tail callback writes
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[66],d9142849fc5e45abd1467965d58b2abc04b5801f 2026-10-10 docs(data): preserve completed arrivals and separate native failures from stock loads
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[67],c15650d905baee2924328a7a002512554447c417 2026-10-10 docs: separate arena address agreement from Linux address semantics
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[68],7cb1c40686139ddcb658c9a5cc3211376f9f1708 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[69],25a4132dcab7bb0b83c245fbffb9a400e5d86a62 2026-10-10 docs: index source-site pointer and cache lessons by hand
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[70],5a36aa66856cd91312ed82c2089b673a4b21c88b 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[71],a52be32049cd4234c1cdd799545660065128a107 2026-10-10 docs: record source-site pointer and cache review scope
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[72],77c9aec5f28142de3c9fc754af0fa7cfc1876d2b 2026-10-10 docs: reflect WK scoped stock results in M2 lane entry
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[73],43e278dc47e051e8a2593022fdec0ee4f05f3e39 2026-10-10 docs(history): retain callback bodies and actual BTF verification modes
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[74],b54e85fde734deef0f0220c09fbdba4d161cc748 2026-10-10 docs(data): record closing assembly and field archives and four visit rejections
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[75],94f63c51735498d0f7a4cd9064566b7e2608871b 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[76],770c4dac2d468071dadca017e7d9e5a707a42753 2026-10-10 docs: checkpoint September method and address evidence
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[77],f0605fbb73ca15509d86c3e304a66582c96a3fae 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-ranges-and-release-review-20261010/source-inventory.json.gz,0,json,delta_chronology[78],1ec7a172e542d7325e023645486e2df327e7af6a 2026-10-10 docs(history): audit section and indirect-call recovery evidence
+lessons-ranges-and-release-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-ranges-and-release-review-20261010:artifact-counts,0,json,member_bytes,770062
+lessons-ranges-and-release-review-20261010:artifact-counts,0,json,extensions..gz,1
