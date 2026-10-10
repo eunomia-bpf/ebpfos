@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-212020-20261010.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-001808-20261010.tar.gz'
 
 
 def admitted_functions(rows):
@@ -137,6 +137,9 @@ def read_run(run, comparison_only=False):
     records = {}
     comparison_fields = ('function', 'admitted', 'own_body_verdict',
                          'global_root_verified', 'rc', 'closure_complete')
+    report_fields = (*comparison_fields, 'compiled', 'compiler_stage',
+                     'compiler_cause', 'verification', 'verifier_class',
+                     'shared_state_external')
     def read_member(name, compressed):
         with gzip.GzipFile(fileobj=compressed) as data, io.TextIOWrapper(data) as stream:
             if name == 'summary.json.gz':
@@ -148,8 +151,10 @@ def read_run(run, comparison_only=False):
                 for line in stream:
                     if not line.strip(): continue
                     row = json.loads(line)
-                    if comparison_only:
-                        row = {key: row[key] for key in comparison_fields if key in row}
+                    # Large dependency lists remain in WK's raw evidence; the
+                    # report needs only verdicts and classifications per body.
+                    fields = comparison_fields if comparison_only else report_fields
+                    row = {key: row[key] for key in fields if key in row}
                     rows.append(row)
                 records[name] = rows
     for name, stream in iter_run_members(run, filenames): read_member(name, stream)

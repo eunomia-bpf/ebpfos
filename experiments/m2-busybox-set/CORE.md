@@ -1,10 +1,10 @@
 # Common core — 2026-10-10
 
-**WK's last completed (`212020`) preparation graph has a minimal lock-dependent set of 2,052
-nodes: 1,929 image functions and 123 other nodes. Every member is reached by
+**WK's last completed (`001808`) preparation graph has a minimal lock-dependent set of 2,051
+nodes: 1,928 image functions and 123 other nodes. Every member is reached by
 14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
 
-Input: `results/wk-20261009T212020Z/functions.tsv.gz` (21,320 prepared bodies).
+Input: `results/wk-20261010T001808Z/functions.tsv.gz` (21,322 prepared bodies).
 The reader also streams compressed WK batches without extraction.
 Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
 Saved image membership supplies 21,462 roots, including bodies absent from WK.
@@ -25,26 +25,26 @@ No new census or IR/BTF/image copy. Admission is reported separately in STATUS.
 | `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 14,345 each |
 
 The last four families share a 1,501-function dependency cycle. Closing its
-recorded dependencies requires the whole 2,052-node set. Its 1,929 image members
+recorded dependencies requires the whole 2,051-node set. Its 1,928 image members
 are exactly the image functions with majority (>50%) reach. A highly reached
 leaf alone is insufficient to admit callers with other rejected dependencies.
 
-**Open obligations:** 343 core bodies have unresolved indirect sites and 1,202
+**Open obligations:** 335 core bodies have unresolved indirect sites and 1,202
 have recorded assembly sites (overlapping). Of the core nodes, 103 lack bodies
 in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
 `__switch_to_asm`; no historical binding targets are injected. Assembly-site
 presence is not a lowering failure. Missing targets can enlarge the closure.
 These counts are neither BusyBox call frequency nor predicted admission gains.
 
-[Raw ranking](../../results/m2-core-wk-212020-20261010.tar.gz): full `ranked-functions.tsv` (22,126
+[Raw ranking](../../results/m2-core-wk-001808-20261010.tar.gz): full `ranked-functions.tsv` (22,128
 names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
-[Previous snapshot](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-before-the-wk-212020-join).
+[Previous snapshot](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-001808-join).
 SCC bitsets agree with independent traversal of 31 actual image roots.
-The prior graph had 2,081 image core members. This graph changes 310 functions’
-edge sets; 152 image members leave the core. Reach counts and the dependency
-cycle remain unchanged. This membership change is not an admission gain.
+The prior completed graph had 1,929 image core members. 349 functions change recorded edge sets; 1 image member leaves and 0 enter. Reach counts and the dependency cycle remain unchanged. This is not an admission gain.
 Graph ranking does not establish admission or source equivalence.
 
 | Rule | Functions newly admitted | Differential test |
 | --- | ---: | --- |
 | Completed WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |
+
+[Committed core CSV](CORE-001808.csv) contains all 2,051 members and their reach/obstruction counts.
