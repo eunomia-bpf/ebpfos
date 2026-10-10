@@ -7,9 +7,23 @@ U owns routing.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Completed WK named checks of MC file bodies | **19/19 lifted bodies compiled; 8 admitted, five more than WK `110731`:** `__fentry__`, `__sw_hweight32/64`, `ftrace_stub`, `ftrace_stub_graph`. Eleven bodies are unmeasured at prototypes/imports | Existing representative tests retained below; no new execution or per-rule attribution |
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[WK assembly CSV](wk-assembly-132432.csv) joins all 120 selected names to
+completed `results/wk-20261010T132432Z/{assembly-report.json,auxiliary-functions.jsonl,per-function.jsonl}.gz`
+and compares named verdicts with `results/wk-20261010T110731Z/`.
+These assembly admissions are auxiliary globals, outside the 20,965 original
+IR-body denominator; the whole-image delta is not attributed to this lane.
+Canonical stock KVM/LLVM 18.1.3, unchanged limits; no original body executed.
+Active `results/wk-20261010T152947Z/assembly-report.json.gz` has picked up
+restored source objects: **29 definitions/47 aliases/44 unavailable**; its
+compiler/admission results remain pending. No lane-local batch was run.
+The retained SHA RORX MIR has a **536-byte native allocation before spills**,
+plus three 32-byte shuffle arrays. Further spill-only trials cannot repair
+that representation; SHA-NI's separate frame-range proof remains open.
 
 [Shuffle-pressure CSV](shuffle-pressure-20261010.csv) cites
 [`results/p-shuffle-pressure-20261010.tar.gz`](../../results/p-shuffle-pressure-20261010.tar.gz)
