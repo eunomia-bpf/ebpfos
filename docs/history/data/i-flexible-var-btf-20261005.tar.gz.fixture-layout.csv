@@ -1,0 +1,4 @@
+source,source_line,name,type,type_size,allocation_size,section
+i-flexible-var-btf-20261005/fixture-layout.tsv,2,qualified,5,8,16,.rodata
+i-flexible-var-btf-20261005/fixture-layout.tsv,3,extended,1,8,24,.data
+i-flexible-var-btf-20261005/fixture-layout.tsv,4,ordinary,6,16,16,.data

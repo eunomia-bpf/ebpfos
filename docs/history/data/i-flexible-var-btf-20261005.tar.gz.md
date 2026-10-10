@@ -1,55 +1,15 @@
-# i-flexible-var-btf-20261005.tar.gz
+# Flexible-array prefix type and allocated tail storage
 
-Recorded 2026-10-10 from `results/i-flexible-var-btf-20261005.tar.gz`. Run date 2026-10-05 (name); lane I; stored allocation 172,032 bytes.
+Recorded from `results/i-flexible-var-btf-20261005.tar.gz`. Historical lane I uses patched pahole v1.31 and Clang/LLVM 18.1.3 to encode initialized flexible-array globals from canonical Linux `6dffecb30` debug ELF, then loads detached BTF in four-vCPU KVM on Linux #18. The [metadata observations](i-flexible-var-btf-20261005.tar.gz.metadata.csv) and [guest identity](i-flexible-var-btf-20261005.tar.gz.guest-scope.csv) retain successful stock BTF_LOAD without attaching or executing compiled providers.
 
-The existing committed analysis describes the experiment and its inputs:
+The encoder retains the genuine struct prefix and records the actual ELF allocation in DATASEC, requiring an exact allocated object and a valid final zero-length array. The [fixture layouts](i-flexible-var-btf-20261005.tar.gz.fixture-layout.csv), [new allocations](i-flexible-var-btf-20261005.tar.gz.added-allocations.csv) and [kernel inventory](i-flexible-var-btf-20261005.tar.gz.kernel-layout.csv) preserve that distinction for `init_mm`, `init_struct_pid` and `bpf_empty_prog_array`. The [storage-extent lesson](../../lessons/btf-storage-extent.md) describes why nominal prefix size alone cannot describe those allocations.
 
-From [docs/history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md](../../../docs/history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md):
+The [old import control](i-flexible-var-btf-20261005.tar.gz.import-control.csv) rejects a valid extended fixture with `native_global_btf_storage_mismatch: extended`. The later [host controls](i-flexible-var-btf-20261005.tar.gz.host-controls.csv) retain successful encoding and import regressions; the shorter mismatching allocation stays unsupported according to the producer report. Host codegen remains separate from the BTF-only guest.
 
-> Raw commands, identities, exact allocation inventories, regression logs and
-> stock guest console are archived in
-> **`results/i-flexible-var-btf-20261005.tar.gz`**. The experimental encoder,
-> detached BTF and completed guest are retired; only the production encoder,
-> small plugin cache and host fixtures remain. The original 44 missing-native-
-> address compiler failures remain cleared (`native_identity_summary` for the
-> active R image: 5,232 resolved / 69 renamed / zero unavailable).
+The supposed headerless `r-native-inventory.tsv` is actually one `BTF_INVENTORY` key/value marker emitted by [global-var-btf.c](../../../experiments/i-indirect/global-var-btf.c). Its named fields are now in the metadata extract. The matching [R layout](i-flexible-var-btf-20261005.tar.gz.r-native-layout.csv) describes the separately built in-progress native image. Its extra variables are neither new I guest admissions nor composition outcomes, and the saved R compiler predates this import repair.
 
-Recorded command/input/tool observations:
+Current assessment: the [producer report](../toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md#initialized-flexible-array-storage) accurately separates real allocation extent, source type and provider execution. Later fresh-image rounds in that document retain lookup improvements followed by verifier failures, rather than an isolated running gain from this metadata step. Native-global imports and coexistence are retired; real flexible-tail bounds remain an independent compiler obligation under today's typed memory model. No current WK gain or whole-kernel execution follows.
 
-- `i-flexible-var-btf-20261005/commands.txt`: scripts/build-pahole-globals.sh
-- `i-flexible-var-btf-20261005/commands.txt`: clang -Wall -Wextra -Werror -I kernel/tools/lib experiments/i-indirect/global-var-btf.c -L .build/libbpf-syscall-probe/build -lbpf -Wl,-rpath,/workspaces/repository/.build/libbpf-syscall-probe/build -o .build/i-native-btf/global-var-btf
-- `i-flexible-var-btf-20261005/commands.txt`: python3 experiments/i-indirect/test_flexible_var_btf.py --pahole .build/pahole-globals/build/pahole --probe .build/i-native-btf/global-var-btf --work .build/i-native-btf/flexible-test --globals-plugin .build/i-native-btf/route-plugin/route_globals.so
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `i-flexible-var-btf-20261005/import-control.log`: LLVM ERROR: native_global_btf_storage_mismatch: extended
-- `i-flexible-var-btf-20261005/kernel-encoder.log`: Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
-- `i-flexible-var-btf-20261005/fixture-layout.tsv`: rows=3
-- `i-flexible-var-btf-20261005/import-control.log`: 0.	Program arguments: opt -load-pass-plugin=.build/r-6dff-route/compiler/route_globals.so -passes=ebpfos-native-globals,verify /workspaces/repository/.build/i-native-btf/flexible-test/source.bc -o /workspaces/repository/.build/i-native-btf/flexible-test/control.bc
-- `i-flexible-var-btf-20261005/r-native-layout.tsv`: rows=9454
-- `i-flexible-var-btf-20261005.tar.gz:artifact-counts`: regular_files=30
-- `i-flexible-var-btf-20261005.tar.gz:artifact-counts`: member_bytes=919532
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 30 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- i-flexible-var-btf-20261005/r-native-inventory.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [i-flexible-var-btf-20261005.tar.gz.001.csv](i-flexible-var-btf-20261005.tar.gz.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

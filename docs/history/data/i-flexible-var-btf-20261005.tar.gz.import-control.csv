@@ -1,0 +1,2 @@
+source,stage,diagnostic,outcome
+i-flexible-var-btf-20261005/import-control.log,old native-global import pass,LLVM ERROR: native_global_btf_storage_mismatch: extended,fixture rejected before BPF code generation

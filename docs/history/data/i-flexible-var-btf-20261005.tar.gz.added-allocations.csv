@@ -1,0 +1,4 @@
+source,name,type,type_size,allocation_size,section
+i-flexible-var-btf-20261005/added-variables.json,init_struct_pid,507,128,144,.data
+i-flexible-var-btf-20261005/added-variables.json,init_mm,11281,1216,1224,.data
+i-flexible-var-btf-20261005/added-variables.json,bpf_empty_prog_array,754,16,40,.bss

@@ -1,0 +1,9 @@
+source,tests,seconds,verdict,diagnostic
+i-flexible-var-btf-20261005/flexible-host-test.log,1,0.102,OK,BTF_INVENTORY types=15 variables=3 sections=2 overlaps=0
+i-flexible-var-btf-20261005/production-flexible-test.log,2,0.584,OK,"native_globals imports=2 storage_types_recovered=0
+.BTF_INVENTORY types=15 variables=3 sections=2 overlaps=0"
+i-flexible-var-btf-20261005/production-scalar-tests.log,4,0.384,OK,
+i-flexible-var-btf-20261005/production-static-tests.log,2,0.111,OK,
+i-flexible-var-btf-20261005/route-global-regression.log,1,0.274,OK,
+i-flexible-var-btf-20261005/scalar-host-tests.log,4,0.327,OK,
+i-flexible-var-btf-20261005/static-host-tests.log,2,0.099,OK,

@@ -1,0 +1,11 @@
+source,source_line,record,types,variables,sections,overlaps,status
+i-flexible-var-btf-20261005/flexible-host-test.log,1,BTF_INVENTORY,15,3,2,0,
+i-flexible-var-btf-20261005/kernel-inventory.log,1,BTF_INVENTORY,59190,9454,10,0,
+i-flexible-var-btf-20261005/kvm/console.log,194,BTF_INVENTORY,59190,9454,10,0,
+i-flexible-var-btf-20261005/kvm/console.log,195,BTF_STOCK_LOAD,,,,,0
+i-flexible-var-btf-20261005/kvm/stock-btf.log,1,BTF_INVENTORY,59190,9454,10,0,
+i-flexible-var-btf-20261005/kvm/stock-btf.log,2,BTF_STOCK_LOAD,,,,,0
+i-flexible-var-btf-20261005/kvm-driver.log,1,BTF_INVENTORY,59190,9454,10,0,
+i-flexible-var-btf-20261005/kvm-driver.log,2,BTF_STOCK_LOAD,,,,,0
+i-flexible-var-btf-20261005/production-flexible-test.log,2,BTF_INVENTORY,15,3,2,0,
+i-flexible-var-btf-20261005/r-native-inventory.tsv,1,BTF_INVENTORY,61910,9460,10,0,
