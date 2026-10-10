@@ -297,6 +297,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain open.
 - **09-08:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
 - **09-08:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
+- **09-08:** [Memory bytes did not retain pointer provenance](../lessons/loaded-pointer-is-scalar.md) — Stored-pointer diagnostics retained; general pointer-chain authority and lifetime remain open.
+- **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain open.
+- **09-08:** [A feature probe depended on an unavailable program type](../lessons/feature-probe-configuration-mismatch.md) — Configured diagnostic dependency recorded; separate-image execution supplies no canonical closure credit.
 - **09-09:** [Freelist storage overwrote a constructed slab payload](../lessons/slab-constructor-freelist-storage.md) — Historical payload repair recorded; complete compiled allocator bootstrap remains **open**.
 - **09-09:** [Flat allocator pools placed objects across slab page boundaries](../lessons/slab-slot-geometry-versus-flat-pool.md) — Frozen geometry repaired; complete compiled allocator/bootstrap remains open.
 - **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; exported dynamic table authority remained open.

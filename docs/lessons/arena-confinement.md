@@ -8,6 +8,8 @@ The [successor retrospective](../history/successor-retrospective.md) records cas
 
 On 2026-09-19 [f5b05884](https://github.com/eunomia-bpf/ebpfos/commit/f5b05884) corrected the bounded-memset comment claiming its final-byte arena store proved the dynamic span. That verifier path did not perform a buffer-extent check. The actual length bound was the explicit unsigned R3 comparison mirrored in emitted machine code. Removing the compare as redundant would have removed the only bound. [5bd7f588](https://github.com/eunomia-bpf/ebpfos/commit/5bd7f588) also withdrew arena_bytes/8 as a distinct-node traversal proof. These are different missing object facts under the same confinement-versus-safety trap; no arena cast establishes native bounds or lifetime.
 
+The [September 8 stored-pointer result](https://github.com/eunomia-bpf/ebpfos/blob/a6af0532/results/arena-pointer-storage-20260908-v2/review.md) directly compared three cases in one four-vCPU KVM guest: ordinary array-map pointer dereference rejected, arena dereference without a cast rejected, and the upstream address-space cast admitted/executed with 71 JIT bytes, return 42 and pointed-to word 41→42. The record explicitly states that arena loads still return scalars and casting supplies containment rather than per-object lifetime/authority. This is an actual stock mechanism control, not a compiler-produced BusyBox artifact or permission to blindly cast current_task. Its explicit instructions and separate NET-enabled image remain part of its bounded diagnostic scope.
+
 ## Root cause
 
 Inference: pointer arithmetic acceptance was substituted for typed object bounds and native behavior. The observed unpopulated-page behavior is scoped to the probe, not every arena fault case.
