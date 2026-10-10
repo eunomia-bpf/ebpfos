@@ -553,6 +553,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Final release can create work that outlives that release](lessons/px1-deferred-release-work.md) — Release-created work retained a reference after the release finished and its callback address survived draining.
 - [A producer's queue flush does not join work it creates elsewhere](lessons/px1-release-work-descendant.md) — Joining a parent work item or its queue left a separately queued child pending or sleeping.
 - [Removing a notifier link is not callback quiescence](lessons/px1-notifier-sleeping-unregister.md) — An unlinked SRCU callback could still update state until unregister joined it.
+- [Robust notifier compensation does not imply complete rollback](lessons/px1-notifier-robust-rollback.md) — The failing callback and failed compensators retained state even while the outer API reported the original forward error.
 - [A successful completion wait consumes its token](lessons/px1-completion-token-second-wait.md) — A second wait timed out after an earlier successful wait had consumed the caller's one-shot completion.
 - [A second fault retry can use a new mapping while its callback keeps the old owner](lessons/px1-mapping-copy-second-rebind.md) — Native retry completed a mixed-owner prefix after two sleeps while each entered callback retained its original file.
 - [Native retry keeps a byte address rather than a conceptual field](lessons/retry-byte-address-versus-field-migration.md) — Different-layout replacement mappings changed the bytes read at the saved address without adjusting it to the old field's new offset.
@@ -983,6 +984,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Assembly examples added tabs to an unquoted table](lessons/unescaped-tabs-in-assembly-tables.md) — Reading the writer's fixed leading fields preserved trailing assembly text instead of dropping extra cells.
 - [Two observed fields used the same output label](lessons/duplicate-case-output-label.md) — Source-schema recovery preserved both fault counts before dictionary construction could overwrite one.
 - [An unused no_llseek initializer blocked a native control build](lessons/removed-no-llseek-fixture.md) — Removing an unused obsolete file-operation initializer repaired a host build without changing the release experiment.
+- [A fixture helper collided with Linux's process-entry declaration](lessons/fixture-helper-collided-with-linux-entry.md) — Renaming a private helper repaired a real-header build failure before any notifier guest execution.
 
 - [Renaming a generated package left its manifest pointing at staging files](lessons/published-manifest-retained-staging-paths.md) — Historical CLI consumer caught stale staged request paths; final-package path resolution remains a build obligation, not an admission result.
 - [A package mismatch inherited an unrelated system-call error](lessons/artifact-mismatch-inherited-stale-errno.md) — Historical loader separates failed fstat from wrong type/size; error attribution remains relevant to compiled-runtime diagnostics.
