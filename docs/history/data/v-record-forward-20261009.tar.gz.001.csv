@@ -6920,3 +6920,5 @@ v-record-forward-20261009/build-evidence/tools/componentizer/whole_kernel/kopera
 v-record-forward-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[744].function,__kthread_parkme
 v-record-forward-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[744].lowering_status,not_lowered
 v-record-forward-20261009/build-evidence/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/intrinsic-opcodes.tsv,0,json,outcomes[745].function,kthread_fetch_affinity
+v-record-forward-20261009.tar.gz,0,retention,freed_allocated_bytes,15593472
+v-record-forward-20261009.tar.gz,0,retention,deleted_after_pushed_commit,2213c7f87ac3ffddb5b92688742c04f2313ba791
