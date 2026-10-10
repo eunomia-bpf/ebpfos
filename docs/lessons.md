@@ -1465,5 +1465,3 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Native asm-goto flag outputs need a working oracle](lessons/asm-goto-native-flag-output.md) — The saved initial native flag-output mismatch remains distinct from the later explicit SETC comparison.
 - [A matching native comparison can use an invalid source alias](lessons/native-word-array-alias-oracle.md) — Matching saved byte-region attempts retain their native word-array aliasing limitation; they do not establish the later corrected fixture's execution.
 - [Standalone jump threading needs analysis-manager proxies](lessons/jump-threading-needs-analysis-proxies.md) — Registering cross-manager proxies removed a diagnostic alias-analysis crash; the repaired trial still supplied no frame proof.
-
-- [XSAVEOPT can retain overwritten bytes from a restored image](lessons/xsaveopt-restored-payload-can-retain-overwrites.md) — Native restore/save history left diagnostic payload overwrites intact despite selected live registers, while explicit register writes changed later destination updates.
