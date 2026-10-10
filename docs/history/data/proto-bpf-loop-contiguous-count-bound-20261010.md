@@ -40,6 +40,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The KVM fixture guards the requested visits with adjacent upper bounds while a separate unit-step counter tracks a branching circular cursor. The [CSV](proto-bpf-loop-contiguous-count-bound-20261010.001.csv) retains parameters, stock admission failures and verifier statistics. All guarded entries hit the unchanged processed-instruction limit; they do not execute as BPF. Their statistics are stopped verification work, not completed costs. The additional source guard also changes control flow relative to the mask fixture, so the comparison does not isolate bound size. No Linux or whole-kernel admission gain follows.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 80 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

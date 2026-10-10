@@ -20,6 +20,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The native KVM control delivers hard timer interrupts both outside and inside a task-owned kernel FPU scope. The [CSV](px3-interrupt-fpu-ownership-20261010-01.001.csv) preserves ownership/permission observations, handler actions and XMM contents. The handler can enter its FPU scope when allowed, skips an interrupted owner under the guard, and deliberately overwrites that owner’s live XMM words when bypassing the guard. The expected corruption is a negative control, not a failed fixture assertion. IRQ masking and preemption observations alone do not describe FPU ownership. No compiled eBPF or complete nested-entry protocol is established.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 14 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

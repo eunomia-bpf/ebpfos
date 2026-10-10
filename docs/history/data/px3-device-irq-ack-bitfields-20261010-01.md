@@ -20,6 +20,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The native EDU control raises target and unrelated pending causes, then compares a selective acknowledgment write with ordinary read/modify/write and zero-write sequences. The [CSV](px3-device-irq-ack-bitfields-20261010-01.001.csv) preserves write masks, pending causes, cleanup status and timing. The direct mask acknowledges only its target; the negative sequences clear the wrong causes or leave the target pending, as their fixture assertions expect. Status and acknowledgment readback are distinct observations. No DMA or handler delivery occurs in this control, and no compiled eBPF or general device-register contract is established.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

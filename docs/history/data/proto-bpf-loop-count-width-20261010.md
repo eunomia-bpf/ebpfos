@@ -19,6 +19,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The KVM fixture pairs narrow and wide captured counts for the same guarded branching walk. The [CSV](proto-bpf-loop-count-width-20261010.001.csv) retains stock verdicts, verifier work, fixture parameters and admitted/native checks. Wide-count bounds 31 and 32 admit and match the fixture oracle; the narrow variants and wide bound 33 hit the unchanged instruction limit. Widening changes the optimized guard and register facts as well as source width. This is a recorded fixture result, without a general Linux work cap, timing result or whole-kernel admission gain.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 140 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

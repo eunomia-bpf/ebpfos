@@ -20,6 +20,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The native KVM EDU control overwrites a live coherent source before or after DMA completes, then copies the device buffer back to observe which payload was read. The [CSV](px3-device-dma-source-lifetime-20261010-01.001.csv) retains commands, original/replacement words, guards and timings. Early overwrites change the returned payload even after MFENCE and readbacks; overwrites after source-transfer completion retain the original payload. Command acceptance therefore did not snapshot the source in this device control. The recorded CPU clock-watchdog notice limits timing interpretation. Buffers stay allocated; no physical-device latency, compiled eBPF behavior or reclamation guarantee follows.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 13 regular files and read 9 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.

@@ -19,6 +19,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+This native guest control compares a retained source-prefix translation with one discarded during a sleeping next-page copy fault. The [CSV](px1-mapping-copy-prefix-refault-20261010a.001.csv) and following pages retain fault history, copy progress, mapping state and owner release. These are recorded native retry observations for the fixture, including its resource checks, rather than execution of a compiled replacement or proof for arbitrary concurrent mappings.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
