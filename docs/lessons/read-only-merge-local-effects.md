@@ -22,6 +22,18 @@ the native source bodies are unchanged. Raw
 failed/corrected builds. This supplies an effect classification only;
 WK admission and KVM differential testing remain pending.
 
+The [indexed-storage continuation](../../experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md)
+recovers another 204 of the same 604 scoped writes. Constant offsets alone
+rejected complete private byte buffers with bounded variable addresses.
+Carry the source range at address formation and check the complete allocation
+against every access width; a mask or loop endpoint alone is insufficient.
+Thirteen compiler controls retain negative offsets, wide accesses, invalid
+initial values, captures and code storage. Source bodies remain unchanged;
+the raw `results/sc-private-indexed-effects-20261010.tar.gz` contains paired
+queries and controls, including the initially unnamed control failure.
+This classification leaves APIC/clock target sets open and supplies no
+generated pointer authority or execution result.
+
 The analysis treated a merged address as an escaping local object without distinguishing read-only observation of its local alternative. The correction carries a fixed local offset through approved uses while marking merged addresses as observers. It does not attach a local storage fact to any foreign alternative. This explains the recorded row delta; concluding exclusive object ownership from it would remain inference. [Analysis](../../tools/componentizer/static_calls/indirect_calls.h).
 
 ## Options and trade-offs

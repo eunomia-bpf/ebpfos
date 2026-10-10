@@ -263,3 +263,11 @@ views cover its complete span; full zero clears contribute NULL to all
 covered native callback fields. Private actual inputs, intermediate merges
 and the original per-CPU pointer's views remain constraints. An overrun,
 missing declaration or erased source keeps the write globally unresolved.
+
+Private fixed allocations retain their data-only effect classification through
+variable GEPs when the source integer range holds at address formation and every
+use, including its access width, stays within the complete allocation. Unit
+increment loops also use unsigned strict endpoint guards when all initial values
+are below the endpoint. Captures, code bits, negative offsets, inclusive overruns
+and unknown ranges remain unresolved. These facts classify source effects;
+they neither alter Linux instructions nor supply generated pointer authority.

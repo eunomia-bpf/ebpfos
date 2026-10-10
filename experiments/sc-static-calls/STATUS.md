@@ -2,6 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Retain bounded variable addresses within complete private allocations when classifying source writes | Pending WK; [204 false unknown writes removed in 604 scoped stores](PRIVATE-INDEXED-EFFECTS-20261010.md), APIC/clock remain open | Thirteen indexed-storage and fifteen private-writer compiler controls, plus existing suites, pass; KVM pending |
 | Follow bounded scalar writes through private helpers without treating local scratch as global callback storage | Pending WK; [324 false unknown writes removed in scoped source checks](PRIVATE-WRITER-EFFECTS-20261010.md), leading sets remain open | Fifteen compiler boundary controls and existing suites pass; KVM pending |
 | Pair tracepoint registration reads through source descriptors and callback objects, including erased pointer slots | Pending WK; [289 initialized pairs at each of four scoped calls](REGISTRATION-PAIRS-20261010.md), unknown inputs/writers remain | Eleven existing compiler variants pass; KVM pending |
 | Retain candidate dependencies of static-call function values in used initializers and instruction operands | Pending WK; [1,313 retained edges in three selected core/APIC bodies](BINDING-DEPENDENCIES-20261010.md), sets remain open | C++ dependency and existing extraction controls pass; KVM pending |

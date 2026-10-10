@@ -137,8 +137,8 @@ struct IndirectAnalysis {
         result=result.intersectWith(sourceRange(cast->getOperand(0),use,depth+1).castOp(opcode,value->getType()->getIntegerBitWidth()));
     } else if(auto *phi=dyn_cast<PHINode>(value);phi && phi->getNumIncomingValues()==2) {
       // A unit increment returned to this header only while it differs
-      // from a constant endpoint is bounded when every initial value is
-      // below that endpoint. This is an integer invariant, not a wrapped
+      // from, or stays below, a constant endpoint is bounded when every
+      // initial value is below that endpoint. This is an integer invariant, not a wrapped
       // index clamp, and supplies no generated pointer or loop authority.
       for(unsigned index=0;index<2;++index) {
         auto *step=dyn_cast<BinaryOperator>(phi->getIncomingValue(index));
@@ -169,8 +169,9 @@ struct IndirectAnalysis {
         if(counter(right)){std::swap(left,right);predicate=ICmpInst::getSwappedPredicate(predicate);}
         auto *end=dyn_cast<ConstantInt>(right);
         if(!counter(left) || !end || end->isZero() ||
-           (predicate!=ICmpInst::ICMP_EQ && predicate!=ICmpInst::ICMP_NE))continue;
-        unsigned continuing=predicate==ICmpInst::ICMP_EQ ? 1 : 0;
+           (predicate!=ICmpInst::ICMP_EQ && predicate!=ICmpInst::ICMP_NE &&
+            predicate!=ICmpInst::ICMP_ULT && predicate!=ICmpInst::ICMP_UGE))continue;
+        unsigned continuing=(predicate==ICmpInst::ICMP_EQ || predicate==ICmpInst::ICMP_UGE) ? 1 : 0;
         if(branch->getSuccessor(continuing)!=phi->getParent() ||
            branch->getSuccessor(1-continuing)==phi->getParent())continue;
         auto bound=ConstantRange(APInt(end->getBitWidth(),0),end->getValue());
@@ -1623,16 +1624,17 @@ struct IndirectAnalysis {
     // does not capture this object when every derived use is a bounded,
     // noncapturing observer. Retain the offset of the local alternatives
     // only; this gives no data classification to the foreign alternatives.
-    std::map<Value *,int64_t> offsets{{local,0}};
+    using OffsetRange=std::pair<int64_t,int64_t>;
+    std::map<Value *,OffsetRange> offsets{{local,{0,0}}};
     std::set<Value *> observers;
     auto span=[&](Value *address,uint64_t width,Instruction *use) {
       auto found=offsets.find(address);if(found==offsets.end())return false;
-      auto offset=found->second;
-      return offset>=0 && uint64_t(offset)<=extent && width<=extent-uint64_t(offset) &&
+      auto [first,last]=found->second;
+      return first>=0 && last>=first && uint64_t(last)<=extent && width<=extent-uint64_t(last) &&
         !residence(address,use).first;
     };
     std::set<Value *> pending{local},seen;
-    auto retain=[&](Value *child,int64_t offset,bool observer) {
+    auto retain=[&](Value *child,OffsetRange offset,bool observer) {
       auto [it,inserted]=offsets.emplace(child,offset);
       if(!inserted && it->second!=offset){known=false;return;}
       bool changed=observer && observers.insert(child).second;
@@ -1643,11 +1645,28 @@ struct IndirectAnalysis {
       if(seen.size()>512){known=false;break;}
       for(auto *user:pointer->users()) {
         if(auto *gep=dyn_cast<GEPOperator>(user)) {
-          APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);int64_t offset;
-          if(gep->getPointerOperand()!=pointer || delta.getBitWidth()!=64 ||
-             !gep->accumulateConstantOffset(a.m.getDataLayout(),delta) ||
-             __builtin_add_overflow(offsets.at(pointer),delta.getSExtValue(),&offset))known=false;
-          else retain(gep,offset,observers.count(pointer));
+          MapVector<Value *,APInt> indices;APInt constant(64,0);
+          auto [first,last]=offsets.at(pointer);
+          bool valid=gep->getPointerOperand()==pointer && !gep->getPointerAddressSpace() &&
+            a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType())==64 &&
+            gep->collectOffset(a.m.getDataLayout(),64,indices,constant) &&
+            !__builtin_add_overflow(first,constant.getSExtValue(),&first) &&
+            !__builtin_add_overflow(last,constant.getSExtValue(),&last);
+          // The SSA index's source range must hold where this derived
+          // address is formed. Check every later use against the complete
+          // allocation; a bounded index alone cannot exclude an overrun.
+          for(auto &[index,scale]:indices)if(valid) {
+            if(!index->getType()->isIntegerTy() || index->getType()->getIntegerBitWidth()>64) {valid=false;break;}
+            auto range=integerRange(index,true,dyn_cast<Instruction>(gep));
+            int64_t low,high;
+            if(range.isEmptySet() ||
+               __builtin_mul_overflow(range.getSignedMin().getSExtValue(),scale.getSExtValue(),&low) ||
+               __builtin_mul_overflow(range.getSignedMax().getSExtValue(),scale.getSExtValue(),&high)) {valid=false;break;}
+            if(low>high)std::swap(low,high);
+            valid=!__builtin_add_overflow(first,low,&first) && !__builtin_add_overflow(last,high,&last);
+          }
+          if(!valid)known=false;
+          else retain(gep,{first,last},observers.count(pointer));
         } else if(a.mergeValue(user)) {
           bool data=!mayHaveErasedStorageOrigin(user);
           if(unsigned type=a.objectType(user))data &= !containsCodeStorage(type);
@@ -1690,7 +1709,7 @@ struct IndirectAnalysis {
             bool readonly=call->doesNotCapture(index) &&
               (call->onlyReadsMemory() || call->onlyReadsMemory(index));
             bool writer=!observers.count(pointer) &&
-              boundedLocalWriter(call,index,extent,offsets.at(pointer));
+              boundedLocalWriter(call,index,extent,offsets.at(pointer).second);
             known &= (readonly || writer) && span(pointer,0,call);
             if(auto *callee=function(call->getCalledOperand());callee && index<callee->arg_size()) {
               auto *formal=callee->getArg(index);
