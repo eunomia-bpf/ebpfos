@@ -1,0 +1,14 @@
+operation_or_preparation_rule,count,evidence
+atomic32,1,canonical BTF C++ lookup
+atomic64,1,canonical BTF C++ lookup
+local_and8,0,canonical BTF C++ lookup
+local_and16,0,canonical BTF C++ lookup
+local_and32,0,canonical BTF C++ lookup
+local_and64,0,canonical BTF C++ lookup
+local_or8,0,canonical BTF C++ lookup
+local_or16,0,canonical BTF C++ lookup
+local_or32,0,canonical BTF C++ lookup
+local_or64,0,canonical BTF C++ lookup
+U_GS_LOCAL_ARITHMETIC,0,saved WK 035509 assembly-files.gz
+U_LOCAL_BITS,0,saved WK 035509 assembly-files.gz
+U_FRAME_ADDRESSES,0,saved WK 035509 assembly-files.gz

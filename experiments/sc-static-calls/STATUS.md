@@ -19,6 +19,7 @@
 | Review completed WK `035509` call barriers | 0 named SC barriers removed; no per-rule admission credit | Existing WK stock KVM admission; no entry execution or new differential test |
 | Trace compiled callback imports through source initializers | 0; [diagnostic repair](CODE-ADDRESS-IMPORTS.md) | Existing C++ audit completes 34 scoped roots; 12 baseline rows unchanged; no KVM execution |
 | Retain unavailable native write footprints | 0; [candidate withheld](native-write-footprint.md): scheduler source domains do not match the tail prototype | Scoped C++ host check; no KVM execution |
+| Consume complete fixed-word operation footprints | 0; [candidate withheld](operation-effects.md): no established current WK gain; operand annotations do not cover separate status writes | Ten C++ BTF lookups and saved preparation log; no KVM |
 
 The source type walk now follows fixed-array record elements and the first
 record in a flexible tail. The canonical tracepoint registration writer gains

@@ -272,6 +272,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [EFAULT at syscall entry can leave user bytes written](lessons/syscall-user-store-failure-effects.md) — Matching nofault helper effects did not establish direct pointer authority, faulting-copy equivalence or completed-byte counts.
 - [Unavailable callee effects kept otherwise known callback bindings open](lessons/unavailable-callee-effects-keep-bindings-open.md) — Missing writing bodies remained explicit effects even when other callback stores and pass ordering were known.
 - [A native tail prototype did not cover every caller storage domain](lessons/native-tail-effects-source-domains.md) — Complete instruction writes could not close effects while the native tail selected only one of the actual caller's source identities.
+- [An operand footprint was not a complete call effect](lessons/operand-footprint-not-call-effects.md) — A faulting operation's memory annotation omitted its separate status destination; the complete-effect candidate was withheld without an established WK gain.
 
 - [Private subprogram frames survive bounded task-to-NMI overlap](lessons/private-stack-subprogram-nmi.md) — Distinct private frames preserved caller and callee words in the scoped control while same-program entry still suppressed nested work.
 
