@@ -5,7 +5,8 @@
 
 * `ebpfos-static-call-discovery` writes structured JSON to
   `EBPFOS_STATIC_CALL_OUT`, preserving the module.
-* `ebpfos-static-call-lower` replaces trampoline calls with direct calls to a
+* `ebpfos-static-call-lower` replaces trampoline calls and function values
+  (including aggregate initializers and updater operands) with a
   function-typed bound entry. It emits `ebpfos.binding` function/call metadata,
   `ebpfos.bindings` module metadata and the constant IR registry
   `__ebpfos_binding_table` in `.ebpfos.bindings`. Each registry row contains
@@ -16,7 +17,11 @@
 * `ebpfos-static-call-bind` consumes a JSON object at
   `EBPFOS_STATIC_CALL_SELECTION` mapping source key names to selected function
   names. It resolves the calls and registry's selected target before codegen,
-  refusing incomplete sets, absent bodies and targets outside the set.
+  refusing incomplete sets, absent bodies and targets outside the set. An
+  address-bearing entry gets a compiled direct-call body, preserving the
+  binding's identity when two bindings select the same target. A subsequent
+  compiler publication updates both that body and previously selected direct
+  calls, retaining the entry's BTF contract and candidate dependencies.
 
 M2's existing idiom census reads the binding metadata as candidate callee edges
 and an unresolved indirect edge when incomplete. Product `whole_kernel/split`

@@ -19,6 +19,10 @@ def main():
     fixture = Path(__file__).with_name('fixture.c')
     def run(argv, **kwargs):
         subprocess.run(list(map(str, argv)), check=True, **kwargs)
+    def body(text, name):
+        definition=next(line for line in text.splitlines()
+                        if line.startswith('define ') and '@'+name+'(' in line)
+        return text.split(definition,1)[1].split('\n}',1)[0]
     run(['clang', '-O1', '-g', '-emit-llvm', '-c', fixture, '-o', out/'fixture.bc'])
     run(['clang', '-target', 'bpf', '-O1', '-g', '-c', fixture, '-o', out/'fixture.o'])
     env = {**os.environ, 'EBPFOS_STATIC_CALL_BTF': str(out/'fixture.o'),
@@ -38,6 +42,14 @@ def main():
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-static-call-lower,verify', out/'fixture.bc',
          '-o', out/'lowered.bc'], env=env)
+    run(['llvm-dis', out/'lowered.bc', '-o', out/'lowered.ll'])
+    lowered=(out/'lowered.ll').read_text()
+    assert '@sample_reference = ' in lowered and 'ptr @__ebpfos_bound_sample' in lowered
+    # Definitions and exclusion metadata retain the source symbol spelling;
+    # executable calls, returned values and updater arguments use the entry.
+    reference=body(lowered,'reference')
+    assert 'ret ptr @__ebpfos_bound_sample' in reference
+    assert 'ptr @__SCT__sample' not in lowered
     if args.census:
         (out/'cohort').write_text('caller\nopen_caller\n')
         (out/'symbols').write_text('')
@@ -74,10 +86,50 @@ def main():
             extracted = graph(unit)
             assert all(not extracted[f]['declaration'] for f in ('caller', 'target_add', 'target_xor'))
         print('M2 graph retains both dependencies and an open target edge; product closure extraction: pass')
-    (out/'selection.json').write_text(json.dumps({'__SCK__sample': 'target_xor'}))
+    (out/'selection.json').write_text(json.dumps({'__SCK__sample': 'target_xor', '__SCK__same': 'target_xor'}))
     run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
          '-passes=ebpfos-static-call-bind,verify', out/'lowered.bc',
          '-o', out/'bound.bc'], env={**env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'selection.json')})
+    run(['llvm-dis', out/'bound.bc', '-o', out/'bound.ll'])
+    bound=(out/'bound.ll').read_text()
+    entry=body(bound,'__ebpfos_bound_sample')
+    assert 'call i64 @target_xor(' in entry
+    assert 'ret ptr @__ebpfos_bound_sample' in bound
+    assert 'call i64 @target_xor(' in body(bound,'__ebpfos_bound_same')
+    assert 'ptr @__ebpfos_bound_same' in bound
+    assert 'ptr @__SCT__same' not in bound
+    # An indirect analysis after lowering recovers the entry's source BTF
+    # contract, rather than looking for a generated FUNC in native BTF.
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-indirect-discovery,verify', out/'lowered.bc',
+         '-disable-output'], env={**env, 'EBPFOS_INDIRECT_OUT': str(out/'reference-fields.json')})
+    fields=json.loads((out/'reference-fields.json').read_text())['fields']
+    field=next(row for row in fields if row['name']=='struct binding_reference.call')
+    assert {row['function'] for row in field['targets']} == {
+        '__ebpfos_bound_sample','__ebpfos_bound_same'}
+    assert all(row['btf_compatible'] for row in field['targets'])
+    # Rebinding keeps the address-bearing entry and changes its direct body.
+    (out/'selection.json').write_text(json.dumps({'__SCK__sample': 'target_add'}))
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-static-call-bind,verify', out/'bound.bc',
+         '-o', out/'rebound.bc'], env={**env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'selection.json')})
+    run(['llvm-dis', out/'rebound.bc', '-o', out/'rebound.ll'])
+    rebound=(out/'rebound.ll').read_text()
+    entry=body(rebound,'__ebpfos_bound_sample')
+    assert 'call i64 @target_add(' in entry and 'call i64 @target_xor(' not in entry
+    assert 'ret ptr @__ebpfos_bound_sample' in rebound
+    caller=body(rebound,'caller')
+    assert 'call i64 @target_add(' in caller and 'call i64 @target_xor(' not in caller
+    assert '!ebpfos.binding ' in next(line for line in rebound.splitlines()
+                                    if line.startswith('define ') and '@__ebpfos_bound_sample(' in line)
+    (out/'selection.json').write_text(json.dumps({'__SCK__sample': 'target_xor'}))
+    run(['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
+         '-passes=ebpfos-static-call-bind,verify', out/'rebound.bc',
+         '-o', out/'republished.bc'], env={**env, 'EBPFOS_STATIC_CALL_SELECTION': str(out/'selection.json')})
+    run(['llvm-dis', out/'republished.bc', '-o', out/'republished.ll'])
+    republished=(out/'republished.ll').read_text()
+    assert 'call i64 @target_xor(' in body(republished,'__ebpfos_bound_sample')
+    assert 'call i64 @target_xor(' in body(republished,'caller')
     if args.census:
         published = graph(out/'bound.bc')
         assert published['caller']['callees'] == ['target_add', 'target_xor']

@@ -319,6 +319,8 @@ struct Analysis {
   }
   unsigned prototype(Function *f) {
     auto cached=prototypes.find(f);if(cached!=prototypes.end())return cached->second;
+    if(auto *record=ebpfos::binding(*f))
+      return prototypes[f]=mdconst::extract<ConstantInt>(record->getOperand(1))->getZExtValue();
     // A specialization's parameter map indexes its original source contract,
     // even after its physical debug signature loses the bound inputs.
     if(auto origin=f->getFnAttribute("ebpfos.specialization.source");origin.isStringAttribute())
@@ -1919,12 +1921,17 @@ struct Lower:PassInfoMixin<Lower> {
     auto *record=StructType::create(c,{ptr,ptr,ptr,ptr,Type::getInt32Ty(c),Type::getInt32Ty(c),ptr,Type::getInt32Ty(c)},"ebpfos.binding.entry");
     SmallVector<Constant *> table;
     unsigned lowered=0,blocked=0;json::Array bindingRows;
+    SmallVector<std::pair<Function *,Function *>> references;
     for(auto &[key,b]:a.bindings) {
       if(b.tramp)excluded->addOperand(MDNode::get(c,MDString::get(c,b.tramp->getName())));
       if(!abiPrototype(a,b)){blocked+=b.calls.size();continue;}
       auto *entry=Function::Create(b.tramp->getFunctionType(),GlobalValue::ExternalLinkage,
         "__ebpfos_bound_"+key->getName().drop_front(7),m);
       entry->setCallingConv(b.tramp->getCallingConv());
+      SmallVector<AttributeSet> parameters;
+      for(unsigned i=0;i<b.tramp->arg_size();++i)
+        parameters.push_back(b.tramp->getAttributes().getParamAttrs(i));
+      entry->setAttributes(AttributeList::get(c,{},b.tramp->getAttributes().getRetAttrs(),parameters));
       entry->addFnAttr("ebpfos.btf.prototype",std::to_string(b.proto));
       bool complete=b.unknown.empty();SmallVector<Metadata *> targets;SmallVector<Constant *> pointers;
       for(auto *f:b.targets){targets.push_back(ValueAsMetadata::get(f));pointers.push_back(f);complete &= samePrototype(a,b,f);}
@@ -1948,9 +1955,13 @@ struct Lower:PassInfoMixin<Lower> {
         if(call->getFunctionType()!=entry->getFunctionType() || call->getCallingConv()!=entry->getCallingConv())report_fatal_error("static-call site differs from binding prototype");
         call->setCalledFunction(entry);call->setMetadata("ebpfos.binding",description);++lowered;
       }
+      references.emplace_back(b.tramp,entry);
     }
     auto *type=ArrayType::get(record,table.size());auto *global=new GlobalVariable(m,type,true,GlobalValue::ExternalLinkage,
       ConstantArray::get(type,table),"__ebpfos_binding_table");global->setSection(".ebpfos.bindings");appendToCompilerUsed(m,{global});
+    // Rewrite after all rows exist: an initializer/candidate can itself
+    // contain a binding reference, and must follow the same replacement.
+    for(auto [trampoline,entry]:references)ebpfos::replaceBindingReferences(*trampoline,*entry);
     if(const char *report=std::getenv("EBPFOS_STATIC_BINDINGS_OUT")) {
       json::Array storage;
       for(auto &g:m.globals())if(!a.variable(&g)) {
@@ -1982,13 +1993,17 @@ struct Bind:PassInfoMixin<Bind> {
       if(!target)continue;
       if(!ebpfos::bindingComplete(*md))report_fatal_error("cannot publish an unresolved static-call target set");
       Function *callee=nullptr;for(auto *candidate:ebpfos::bindingTargets(*md))if(candidate->getName()==*target)callee=candidate;
-      if(!callee || callee->isDeclaration() || callee->getFunctionType()!=f.getFunctionType())report_fatal_error("binding selection is not a defined permitted target");
+      if(!callee || callee->isDeclaration() || callee->getFunctionType()!=f.getFunctionType() ||
+         callee->getCallingConv()!=f.getCallingConv())report_fatal_error("binding selection is not a defined permitted target");
       chosen.emplace_back(&f,callee);
     }
     for(auto &[entry,target]:chosen) {
       for(auto &f:m)for(auto &i:instructions(f))if(auto *call=dyn_cast<CallBase>(&i))
-        if(function(call->getCalledOperand())==entry)call->setCalledFunction(target);
+        if(function(call->getCalledOperand())==entry ||
+           call->getMetadata("ebpfos.binding")==ebpfos::binding(*entry))
+          call->setCalledFunction(target);
       entry->addFnAttr("ebpfos.binding.selected",target->getName());
+      ebpfos::defineBindingEntry(*entry,*target);
       if(auto *table=m.getGlobalVariable("__ebpfos_binding_table")) {
         auto *array=cast<ConstantArray>(table->getInitializer());SmallVector<Constant *> rows;
         for(auto &row:array->operands()) {
