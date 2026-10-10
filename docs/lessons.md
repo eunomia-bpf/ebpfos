@@ -317,6 +317,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
+- [A typed stack field did not prove a resumable task frame](lessons/task-switch-suspended-frame-proof.md) — Native handover preserved suspended locals/registers, while stock frame reassignment and scalar saved-SP dereference rejected.
 - [Argument packing changed the parameters named by alloc_size](lessons/allocator-size-attribute-after-packing.md) — Physical parameter remapping preserved valid size hints while factors moved into storage required removing the hint.
 - [A source integer record was already one machine argument](lessons/scalarized-integer-record-arguments.md) — Exact scalar transport needed both the existing record bits and the logical source layout retained through extraction and linking.
 - [A single-member record shortcut lost the annotation exclusions](lessons/record-shortcut-lost-annotation-exclusions.md) — Wrapper and recursive classifiers needed matching source-contract exclusions while preserving physical bits and logical linking types.

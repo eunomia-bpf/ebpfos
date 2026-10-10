@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Existing lessons first; 28 Must read entries retained; index edited by hand | [Checked stores/core cuts review and key CSV](history/2026-10-10-lessons-checked-stores-and-core-cuts-followup.md) continues through source `e155f9f0`: 32 full parent bodies, 11 changed data analyses, 16 primary bodies and the landed kernel patch. Five existing lessons have six sections and preserve original prose. Lifetime/authority controls, real-core loop failures and interrupted host preparation keep their distinct scopes. No new lesson, results directory, compiler/guest run or raw deletion. [Callback/wait predecessor](history/2026-10-10-lessons-callbacks-and-wait-boundaries-followup.md), [source-facts predecessor](history/2026-10-10-lessons-source-facts-and-save-effects-followup.md), [consolidation/CSV](history/2026-10-10-lessons-reading-and-consolidation.md) and H1/H2/LS reviews retain earlier coverage. |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; one hundred and fourteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; one hundred and fifteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | STOP — pre-October era complete; one duplicate pair merged; no further lesson additions | [370 linked problems](history/before-2026-10-problems.md): 367 detailed lessons and three summaries, 222 historical/current open entries; all 99 original summary mappings and one duplicate mapping retained. [Final reading/completion record](history/before-2026-10-reading.md#final-consolidation-and-lane-completion): 1,203 parent/103 project-kernel bodies, 940 whole-document paths; 1,709 parent/101 kernel objects checked. Explicit-path cleanup pushed; external H1 STOP follows publication. Faithful stock closure and compiled BusyBox remain open. No new results or execution claims. |
 | H2 | assistant (assistant model) | Finished at coordinator stop: October 1–6 collection; two near-duplicate pairs merged; no further lessons | [323 linked problem files covering all 421 dated entries](history/2026-10-01-to-06-problems.md), ordered by first evidence, with 244 open obligations marked; [whole-document coverage and finalization](history/2026-10-01-to-06-reading.md) retains 3,852 era Markdown revisions, 2,031 parent/252 kernel commit bodies and 287 recovery revisions through 89d4549b; titles, sections, dates, links, unique catalog entries and cited Git evidence checked; explicit-path steps pushed; lane STOP follows final publication; no new results, compiler/guest execution or raw deletion |
 | DA | assistant (assistant model) | Raw retirement first; new runs recorded oldest first; published standalone reports retired; newly aged raw checked; improving older extracts comes last | [Data index](history/data/INDEX.md), [retirement analysis and CSV](history/data/RETIREMENT.md), [historical evidence limits](history/data/REVIEW.md); remaining older raw has documented extraction or input holds; active WK and canonical inputs untouched |
@@ -78,7 +78,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-One hundred and fourteen controls measured and published individually on 2026-10-10. Native code
+One hundred and fifteen controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -200,11 +200,17 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [XSAVEOPT identical copies and addresses](../experiments/proto/xsaveopt-address-copies/README.md) | 384 native task pairs / 768 studied saves, zero state/register/flag/context failures. Both 4 KiB pages match before saving. Standard same-address history retains overwritten payload in 96 cases; different-address history refreshes it in 96, both directions. All 192 compacted cases refresh selected values; all 192 destination-switch pairs retain equal measured state/headers and 832-byte before images. Original state restores pass. Pre-probe watchdog and 23,260 ns whole-window outlier retained; existing lesson extended, no BPF/boot claim. |
 | [XSAVEOPT through virtual aliases](../experiments/proto/xsaveopt-virtual-aliases/README.md) | 384 native task pairs / 768 studied saves, zero state/register/flag/context failures. Direct/vmap addresses resolve to PFN 8936; all 4 KiB compare equal before/after. Standard same-address saves retain overwritten payload in 96 cases; switching virtual addresses refreshes it in 96, both directions. All 192 compacted cases refresh selected values; matched before images/state remain equal. Original state restores pass. Pre-probe watchdog retained; existing lesson extended, no remapping or BPF/boot claim. |
 | [XSAVEOPT after page replacement](../experiments/proto/xsaveopt-page-replacement/README.md) | 384 native task pairs / 768 studied saves, zero state/mapping/register/flag/context failures. A fixed vmap address switches between frames 8895/8892 with PTE writes and MFENCE/INVLPG; markers confirm selection. All 48 standard replacement cases without reload retain overwritten payload, as do 48 same-page controls; 96 standard equal-reload and 192 compacted cases refresh selected words. Original state/PTE and unselected-page checks pass. Initial rejected logging-format build retained; existing lesson extended, no BPF/boot claim. |
+| [Task stack/register handover](../experiments/proto/task-switch-handover/README.md) | Two native suspended tasks: 2,048 checked handovers preserve six registers, locals/interior pointers and previous-task returns; 880,000 timed handovers give 28.361/28.490 virtual TSC ticks direct/split, no resolved added cost. Stock local-frame and saved-SP scalar reads admit; R10 reassignment and scalar-SP dereference reject. C++ typed preparation is native, no stock switch admission. Initial IR-command failure retained; new suspended-frame lesson. Coordinator stops the XSAVE/XRSTOR series. |
 
-Next prototype questions: a smaller bootstrap initialization closure than the
-measured Linux prefix; prerequisites for registering pointer-taking and sleepable calls earlier
-in bootstrap; compiled saved-parent use during concurrent replacement; completion-publication
-ordering of streaming stores before device doorbells; XSAVEOPT reuse after an intervening restore at another address;
-private-stack behavior under NMI-to-NMI nesting; acquire/release controls on a
-weaker memory model. These are still open and should remain small controls, with the raw
-limitations stated.
+Next coordinator prototypes, one each: page-table updates (`set_pte` and TLB
+flush) as typed accesses plus KOperations under the approved typed-store rule;
+NMI context and the operations a compiled function may perform there; per-CPU
+base as a typed KOperation result under U's landed rule. The stack/register
+handover control above is the first in this series. Remaining XSAVE/XRSTOR
+questions are left unrun at the coordinator's request.
+
+Earlier questions are deferred: a smaller bootstrap initialization closure than
+the measured Linux prefix; earlier pointer-taking/sleepable registration;
+compiled saved-parent use during replacement; streaming-store publication before
+device doorbells; private-stack NMI nesting; acquire/release on a weaker memory
+model. Keep every control small and state its raw limitations.
