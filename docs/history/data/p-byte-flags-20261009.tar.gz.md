@@ -31,7 +31,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-byte-flags-20261009/compiler-source/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-byte-flags-20261009/compiler-source/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review

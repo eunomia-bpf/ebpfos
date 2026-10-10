@@ -31,7 +31,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - sc-core-load-producers-20261009/single-block.jsonl: 2245141 bytes of text not read
 - sc-core-load-producers-20261009/verified-producers.jsonl: 2246233 bytes of text not read

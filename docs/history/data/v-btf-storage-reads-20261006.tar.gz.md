@@ -53,7 +53,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - v-btf-storage-reads-20261006/comparison.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

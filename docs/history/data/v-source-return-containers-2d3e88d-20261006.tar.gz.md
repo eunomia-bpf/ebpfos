@@ -20,7 +20,8 @@ Recorded command/input/tool observations:
 
 - `v-source-return-containers-2d3e88d-20261006/control-load/guest-wire.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Tue Oct  6 22:51:36 UTC 2026
 - `v-source-return-containers-2d3e88d-20261006/control-load/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Tue Oct  6 22:51:36 UTC 2026
-- `v-source-return-containers-2d3e88d-20261006/typed-load/guest-wire.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Tue Oct  6 22:51:36 UTC 2026
+- `v-source-return-containers-2d3e88d-20261006/typed-load/guest-wire.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56754d4f54-nzt58) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Tue Oct  6 22:51:36 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
@@ -49,7 +50,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - v-source-return-containers-2d3e88d-20261006/outcomes.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - v-source-return-containers-2d3e88d-20261006/artifacts/source-cuts/context-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review

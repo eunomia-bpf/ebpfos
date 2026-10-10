@@ -35,7 +35,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - sc-paired-source-updates-20261009/baseline-compiler/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - sc-paired-source-updates-20261009/baseline-compiler/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review

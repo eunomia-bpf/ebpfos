@@ -36,7 +36,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - sc-hub-key-uses-20261009/baseline-caller-ranges.json: JSON parsing failed; preserved diagnostic lines only
 - sc-hub-key-uses-20261009/caller-ranges.json: JSON parsing failed; preserved diagnostic lines only

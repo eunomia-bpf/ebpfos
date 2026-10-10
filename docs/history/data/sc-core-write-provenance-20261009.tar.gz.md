@@ -37,7 +37,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - sc-core-write-provenance-20261009/inspected.json: JSON parsing failed; preserved diagnostic lines only
 
