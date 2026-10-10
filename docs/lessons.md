@@ -354,6 +354,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [Two-rank workloads timed out even at minimal scale](lessons/distributed-workload-progress-not-established.md) — A single-process generator pass does not establish distributed workload progress.
+- [TableFS still crashed after its build and mount repairs](lessons/tablefs-metadata-runtime-crash.md) — Successful compilation and a mounted hello-file check did not establish the old filesystem’s metadata workload correctness.
+- [The benchmark required a privileged global cache drop](lessons/benchmark-global-cache-drop.md) — A benchmark can block before measurement because it writes the kernel’s global cache-drop control.
 - [A Make dry-run executed recursive recipes](lessons/recursive-make-dry-run.md) — GNU Make’s dry-run mode can execute recipe lines containing recursive Make invocations.
 - [A source wildcard compiled generated module files](lessons/generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
 - [A booted guest was not ready to run the workload](lessons/guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
