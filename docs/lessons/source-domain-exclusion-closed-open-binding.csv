@@ -1,0 +1,14 @@
+member,line_in_preview,record,key,value
+sc-indexed-field-effects-20261009/decision.json,0,json,decision,deferred; no product code applied
+sc-indexed-field-effects-20261009/decision.json,0,json,baseline,ca619493
+sc-indexed-field-effects-20261009/decision.json,0,json,rule,Strided scalar accesses to complete global allocations
+sc-indexed-field-effects-20261009/decision.json,0,json,unassigned_before,23718
+sc-indexed-field-effects-20261009/decision.json,0,json,unassigned_candidate,23488
+sc-indexed-field-effects-20261009/decision.json,0,json,removed,328
+sc-indexed-field-effects-20261009/decision.json,0,json,added,98
+sc-indexed-field-effects-20261009/decision.json,0,json,closed_field_sets,0
+sc-indexed-field-effects-20261009/decision.json,0,json,closed_static_bindings,0
+sc-indexed-field-effects-20261009/decision.json,0,json,credited_admissions,0
+sc-indexed-field-effects-20261009/decision.json,0,json,checks_exit.indirect_calls-suite,1
+sc-indexed-field-effects-20261009/decision.json,0,json,failed_control,bounded_overrun_write: existing indirect-call suite expects an open binding; candidate closes it by excluding out-of-allocation accesses. This semantic conflict is unresolved.
+sc-indexed-field-effects-20261009/decision.json,0,json,execution,No KVM differential or subsequent whole-image acceptance for this candidate.
