@@ -14084,3 +14084,12 @@ audit,,triplets,,,,9765,
 audit,,whole_load_successes,,,,2208,
 archive,,0.tar.gz,,,,95,members=285
 archive,,cached.tar.gz,,,,9670,members=29010
+cleanup,,borrowed_load_object_links,,,,9765,after 883d2b1d8 pushed; parent untouched
+cleanup,,private_build_ordinary_files,,,,0,after 883d2b1d8 pushed; parent untouched
+cleanup,,frozen_binary_links,,,,2,after 883d2b1d8 pushed; parent untouched
+cleanup,,private_scripts_logs,,,,8,after 883d2b1d8 pushed; parent untouched
+cleanup,,private_script_log_bytes,,,,38496,after 883d2b1d8 pushed; parent untouched
+cleanup,,analysis_csv_pushed,,,,883d2b1d8,compressed original raw evidence retained
+cleanup,,parent_payloads_untouched,,,,True,compressed original raw evidence retained
+cleanup,,compressed_recipes_tables_audits_kvm_retained,,,,True,compressed original raw evidence retained
+cleanup,,private_build_remaining_files,,,,0,compressed original raw evidence retained
