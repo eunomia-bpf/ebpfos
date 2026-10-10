@@ -268,6 +268,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [An installed tool lacked the required checkpoint feature](lessons/tool-presence-without-required-feature.md) — Finding a program and accepting its help-command exit status do not prove that the requested subcommand or runtime feature exists.
 - [A workspace bind mount concealed missing image inputs](lessons/container-bind-mount-hidden-inputs.md) — A container that succeeds with the source checkout mounted can still lack the files required to run as its built image.
 - [A copied ABI constant drifted from its wire header](lessons/duplicated-wire-abi-identity.md) — Package generation and the kernel can use the same named contract while embedding different bytes.
 - [New result fields broke formatting and literal-order consumers](lessons/generated-result-format.md) — A generated report can fail even after the tested operation succeeds if its format arguments or consumers’ literal field sequences are out of sync.
