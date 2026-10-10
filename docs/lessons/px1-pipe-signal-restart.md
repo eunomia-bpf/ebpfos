@@ -1,6 +1,10 @@
 # Signal restart re-enters a method; it does not preserve the abandoned wait frame
 
-[This native KVM prototype](../../experiments/proto/pipe-signal-restart/README.md)
+Signal interruption can end an entered wait and either expose EINTR or cause a fresh method entry. Replacing every interrupted wait with an unconditional retry changes Linux's user-visible policy; retaining the abandoned frame as a permanently live old call also misstates the lifetime being replaced.
+
+## What happened
+
+On 2026-10-10 [32a674d6](https://github.com/eunomia-bpf/ebpfos/commit/32a674d6), [the native KVM prototype](../../experiments/proto/pipe-signal-restart/README.md)
 interrupted inherited ring/linear readers after their creator changed its
 creation selector. In all 24 cases the old wait returned kernel `-ERESTARTSYS`.
 Without `SA_RESTART`, all 12 reads exposed EINTR and left no registered waiter
@@ -9,6 +13,10 @@ the read method again and installed one new waiter without exposing EINTR.
 Both outcomes retained the inherited object's original file operations, layout
 and wait queue, delivered matching payloads and then EOF. All 48 objects were
 freed and native module unload succeeded.
+
+The [analysis](../../experiments/proto/pipe-signal-restart/analysis.md) and [24-row CSV](../../experiments/proto/pipe-signal-restart/measurements.csv) identify four-vCPU/512-MB KVM Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC/G++ 13.3.0 and QEMU 8.2.2. Raw: `results/px1-pipe-signal-restart-20261010a/`. Repeated module totals are not per-case counts; a zero userspace-EINTR time in restarted cases means no such observation, not zero-time interruption.
+
+## Root cause
 
 Linux's wait path removes an interrupted waiter before propagating the internal
 restart error. The x86 signal path either converts that error to EINTR or arranges
@@ -23,6 +31,18 @@ from Linux's unwinding. Object/file lifetime remains separate: an unchanged
 inherited fd still selects its old object's operations on the new entry even
 when the task's creation selector has changed.
 
+## Options and trade-offs
+
+Always retrying simplifies runtime progress and suppresses the twelve measured user-visible EINTR outcomes. Pinning the abandoned frame avoids a version decision but retains a call Linux actually unwound. Re-entering according to the real signal/restart policy preserves both observed outcomes and requires entry/version selection distinct from object/file lifetime. Keeping the inherited fd unchanged selects its original operations again here; fd rebinding or partial I/O would need different controls. Compiled runtime integration adds effect/restart analysis; stock acceptance and ordinary-call/switch costs are unmeasured. The signal/gate/proc-sampling intervals include scheduling and cannot compare pure restart overhead. These choices fit [Design P4/P5 Safety](../design.md), without runtime checks as an admission path.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns defined wait restart points and whole-call epochs. The [native wait implementation](../../kernel/kernel/sched/wait.c) and [signal path](../../kernel/arch/x86/kernel/signal.c) supply the source behavior; this bounded control introduces no compiled replacement protocol. Object layout and code references must survive their actual separate lifetimes.
+
+## Notice it early
+
+Hold explicit retry until after the old waiter is inspected, and count method entries, internal errors and registered waiters separately. Check `SA_RESTART` and no-restart controls with the same inherited object. Do not infer an old live frame from a task that sleeps again, or compiled quiescence from body counters.
+
 Task names are a native diagnostic selector, not a kernel-view runtime. No
 signal handler rebound the fd, no partial I/O was committed before interruption,
 and no actual code replacement, compiled eBPF or migration was tested. The
@@ -32,3 +52,7 @@ outliers and unchanged compressed output remain available.
 [Analysis and retained raw path](../../experiments/proto/pipe-signal-restart/analysis.md)
 and [24-row CSV](../../experiments/proto/pipe-signal-restart/measurements.csv)
 provide the evidence. Lane LS maintains the lesson index.
+
+## Related lessons
+
+[Sleeping inherited objects](px1-sleeping-pipe-views.md), [futex restart mapping state](px1-futex-restart-mapping-state.md), [relative timeout replay](futex-relative-timeout-replay.md), [callback entry snapshots](px1-callback-entry-snapshot.md).
