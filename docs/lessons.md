@@ -50,6 +50,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Compilation and lifting
 
+- [Repeated pointer casts enlarged the verifier's work](lessons/repeated-pointer-casts-increase-proof-work.md) — A pre-insertion scan emitted a cast per dereference; conservative reuse reduced recorded size/states but still hit the budget and established no faithful closure.
 - [Lowered atomic calls left stale provider obligations](lessons/stale-provider-obligations-after-llvm-lowering.md) — Only LLVM’s no-remaining-use result removed the old dependency; a mixed unsupported call kept it required.
 - [Function-unit IDs belong to their input module](lessons/function-unit-ids-follow-the-input-module.md) — A prepared-image ID selected a different original SHA body; the input's named inventory corrected the scoped check.
 - [A GEP index was treated as a byte displacement](lessons/gep-index-is-not-byte-displacement.md) — Pointer relation discovery copied an element index into byte-offset metadata without checking its scale.
