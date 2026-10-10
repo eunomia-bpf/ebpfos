@@ -98,5 +98,5 @@ quartiles from confidence intervals and final snapshots from full histories.
 ## Related lessons
 
 [Retained-load timing phases](px2-retained-load-ranking-across-phases.md),
-[window reversal](px2-window-reversal-does-not-select-argument-order.md),
+[window reversal](px2-resident-jit-timing-spread.md#px2-window-reversal-does-not-select-argument-order),
 [performance attribution](performance-attribution.md).

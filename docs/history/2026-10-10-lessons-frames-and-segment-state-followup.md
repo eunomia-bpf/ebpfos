@@ -100,7 +100,7 @@ Publication membership is frozen separately at
 Seven index additions are individual hand edits: the new assembly-frame file
 and six missing lines. Three later bodies were read only for indexing:
 [moved-page append](../lessons/px1-moved-pipe-page-append.md),
-[window-order reversal](../lessons/px2-window-reversal-does-not-select-argument-order.md)
+[window-order reversal](../lessons/px2-resident-jit-timing-spread.md#px2-window-reversal-does-not-select-argument-order)
 and [TSC_AUX initialization](../lessons/tsc-aux-label-needs-cpu-initialization-contract.md).
 Their producer runs remain outside this source audit. Concurrent later files
 stay outside this publication membership check; no index generator is used.

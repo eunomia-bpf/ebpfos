@@ -900,7 +900,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 ## Measurement
 
 - [Differential request words were mislabeled as call arguments](lessons/differential-request-words-versus-call-arguments.md) — An extract shifted names across transport words and omitted caller masks, misdescribing the domain of a matching four-argument comparison.
-- [Reversing timing windows did not select an argument order](lessons/px2-window-reversal-does-not-select-argument-order.md) — Fixed-code window reversal retained some signs that opposed the preceding guest, without isolating a cause or selecting a universal layout.
 - [Repeated loads changed the argument-order cost](lessons/px2-repeated-loads-change-argument-cost.md) — Equal ELF bytes, stock counters and JIT sizes accompanied different placed code and argument rankings across resident loads.
 - [Shared data did not remove load-dependent argument costs](lessons/px2-shared-data-does-not-remove-load-variation.md) — A shared map kept repeated recurrence code identical while argument rankings still varied, without isolating one CPU cause.
 - [Retained BPF loads can preserve rankings across timing phases](lessons/px2-retained-load-ranking-across-phases.md) — Rankings persisted in two sweeps of retained programs while loaded copies still disagreed and temporal controls supplied no universal argument order.

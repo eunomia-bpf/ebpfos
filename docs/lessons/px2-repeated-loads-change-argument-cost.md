@@ -98,6 +98,6 @@ timing extracts](../../experiments/proto/bpf-private-continuation-repeated-loads
 
 ## Related lessons
 
-[Window reversal](px2-window-reversal-does-not-select-argument-order.md),
+[Window reversal](px2-resident-jit-timing-spread.md#px2-window-reversal-does-not-select-argument-order),
 [argument cycles](px2-resident-jit-timing-spread.md#px2-argument-order-cycles-vary-with-work),
 [performance attribution](performance-attribution.md).
