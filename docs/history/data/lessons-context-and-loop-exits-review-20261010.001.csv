@@ -1,0 +1,234 @@
+member,line_in_preview,record,key,value
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.source,fd3f3ebf631e390b5d285d59c030a7ad5035c92b
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.base,27bc0e186dc81e692ddec2a5ae613d04780a5d5a
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,79
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6409
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3351
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12202
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3236
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6032196939
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,546
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,records.length,12234
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,chronology.length,6409
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,79
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],7e2fd499f15b906cd54adcf82536c8c4bbfa19ca 2026-10-10 docs: bound continuation origin repairs by their actual transfer rules
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],28f6ce7f0e70fc1711d0e6874e1b882239820b12 2026-10-10 docs: retain September serial-token interference and suppression limits
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],465ba6b3449623b578f5b9a3f6e0e30c93beb6a7 2026-10-10 U: retire published typed-store retry raw and completed builds
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],823c6e290f3a09ff0a609863493de602a20c005e 2026-10-10 docs(data): condense merged-alignment records before retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],328155066146a5a7085a5af464dab60e10f49fde 2026-10-10 docs(data): recover historical pipe-limit fields and preserve evidence link
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],49c9e8f7da7e9c2772c8599c1c68a2787268de0d 2026-10-10 docs: separate variadic argument storage from pointer-result proof
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],adc15b6b918331e4f44b1912a35a72684946bdb8 2026-10-10 docs(data): retire recovered historical pipe-limit raw
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],31983e82eb13aa20a76f7eba149a9df4b88b89b0 2026-10-10 docs: separate emitted content from role and program instance identity
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],58db213e69f02fca4213984d523fa074121bb99a 2026-10-10 docs(data): index historical pipe-limit recovery and retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],2302ce36aa798c27f33d0eac482308a216224cd0 2026-10-10 docs: separate native-tail source-domain effect coverage
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],3aa653bebe397be5a4dd11f52dac249c696b65ea 2026-10-10 docs: record the adapter partition repair and its subsequent correction
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],ed07da2efa28a48da6ded34980a880365317b6dd 2026-10-10 docs(data): recover historical RCU JSON fields and preserve evidence link
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],c856daa6f7ae2dcb8fb46b24cb259c517f2d30d9 2026-10-10 docs: retain varargs repeat and emitted-root diagnostic limits
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],851072db026a18ccac98b5bd07b1ba5fb6f90964 2026-10-10 docs(data): retire recovered historical RCU raw
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],4413906e2f236e27ed756655b3a79e60f7eb7a94 2026-10-10 proto: measure cancellation waiting for running callback effects
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],21cbc02cb71da7bee70e2496a56129201d9dba91 2026-10-10 docs(data): index historical RCU recovery and retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],544154bc4a6cc4f74cb50f9fdfb38dff7d9ccbac 2026-10-10 docs: retain read-side nullability retry and unresolved publication lifetime
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],563552b413eab6f89104820df3e53ae3fb704a59 2026-10-10 docs: record September 22 source and problem-review coverage
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],bceca54f125f1eaf097c39e14cdcbfb28174dc5f 2026-10-10 docs(data): retire published merged-alignment raw
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],6dbf45b2c39f3bc25c5bd76e7123e8c086a11a6f 2026-10-10 wk: read selected image bodies lazily during source linking
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],cb5a02b1872bb001eafc5bd48b7b5084840cc6a4 2026-10-10 docs(data): index merged-alignment retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],aee37ea079848d3567f8da7c3b848d9a0eeeb5e5 2026-10-10 docs: separate absent fixture prerequisites from verifier rejections
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],ef1b416fc8b62fba0cf7998b0121a9088a325632 2026-10-10 wk: retire published lazy-reader comparison units
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],6230c1b8083a827a55f51b8ab16904ad61060cac 2026-10-10 proto: measure per-CPU pinning versus task and IRQ exclusion
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],8259320093549862c64f00f34540062d935ca4ae 2026-10-10 docs: complete async invocation and streaming-store completion lessons
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],f3b2b699c0a87d59189af71d752031fd5ae39cb3 2026-10-10 docs(data): recover historical user-memory and shift JSON fields
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],3e8a55cb5667422a062c8882ca423feb623847f3 2026-10-10 docs(data): retire recovered user-memory and shift raw
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],b3729c59b43a7dfa2c9532531278157dc6c93af9 2026-10-10 docs(data): index user-memory and shift recovery and retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],a8a07efeabc8867816f891222acdc39977a5d151 2026-10-10 docs: complete partial-mapping rollback and queued-work lessons
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],ab9363bdb1cac30c0df2d6776cb404652283dd34 2026-10-10 docs: record user-memory and shift data retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],9690f48aa1a6373d931ae0c7240e81c78e46f5b5 2026-10-10 docs: separate arena mappings and role labels from their remaining contracts
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],4ded629ee9f59d0643986d76df906917a673df43 2026-10-10 docs: separate runtime-bound proof work from batch measurement arithmetic
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],cd5b6b627b6e91cf36c4d7c05d3b88531113b1d7 2026-10-10 docs: retain discarded-call closure and shared fall-through repairs
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],be7894c18b902f56f3be100f9dd8cefe00f885ad 2026-10-10 docs: scope successor fault publication and observed workload verdicts
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],547e54a5e46226f37253ac72b6f813a8c2249d75 2026-10-10 docs(data): recover address-layout JSON and full outcome table
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],5a404e4ef4c05a4ce08f87ee8600b9f2f6244805 2026-10-10 docs(data): retire recovered address-layout raw
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],5b2e398735eadeac3d1cb4dd1fceea47cfa95223 2026-10-10 docs(data): index address-layout recovery and retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],d4ad41352ae693f9a57c2233f68ccd84e17f1e8a 2026-10-10 docs: retain package naming mismatch and image-sized boot reservation
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],42486cbed7fcdc188baa59f4d28ee21fc741de76 2026-10-10 asm: lift INS and OUTS with compiled repetition
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],8882d09099634ae873efd08acb13139242662ece 2026-10-10 docs(data): condense previous core report before retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],1910951f7b535bcb1df577f1d8a1b0c1fa20822a 2026-10-10 proto: compare bounded loop exits and stock proof counters
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],da19cf7d7373f6b4d24f5e2fa34326a00201016e 2026-10-10 docs: retain workload output isolation and missing executable dependencies
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],7d324c0d28e296cff49c4ef9219cd4fdf28ff46a 2026-10-10 proto: distinguish bottom-half masking from softirq entry
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],e4c636c426ff8ceb03c867229250c4bb31651948 2026-10-10 docs: retain the optional-unit diagnostic schema repair
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],f8c6cb51edbdae3baf2e2838597583a457f4a3ef 2026-10-10 docs(data): retire published previous core report raw
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],cd1c41d24c8a94be5208f1084bfa28710c4600d2 2026-10-10 docs(data): index previous core report retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],08176d66e07c52d901ba3623e2ac1f99503a1b30 2026-10-10 PX1: measure sleeping file faults delaying VMA teardown
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],5b24f96f81ece8ffb4d278b3f83bfd04effbd2f2 2026-10-10 docs: checkpoint the complete September 23 history audit
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],028a072c4d7b98b1f579f00a7fdf47f4f1fa325d 2026-10-10 docs: record the scoped compiler stage environment prerequisite
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],2ef57894cc3cce7f0156b9cc805667269244321e 2026-10-10 compiler: retain fixed global array access bounds
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],88897b65271b399d9753dd9ae938d27f536045c5 2026-10-10 data: retain array-bound archive counts and corrected source size
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],d4170afa94e9185368cb7a13c3682d49b02ce3c1 2026-10-10 docs(data): inventory final retained entries and outside-lane removals
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],9db1200a6e2c2ab35680e9d80500e70d928c7d05 2026-10-10 docs: publish publication source-domain and ownership review with CSV
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],2504d4979e7147e64752b6b9f22f405cbd05c779 2026-10-10 docs(data): condense published CMOV records before retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],7ebd031eed329ba9433e64b1e3c22662f839306a 2026-10-10 docs(data): record 20 retained runs through 2026-10-10
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],f2c479aa3bd689e31038e2ade1703460bb2a8632 2026-10-10 docs(data): retire published CMOV raw after age cutoff
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],755b67a6d7ce08d050972574a3279473aaf29b69 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],f193789ea71b256407fc0beb6f3696b6c3e115e6 2026-10-10 wk: restore finished load preparations without intermediate IR
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],3c63aa0bd260eef6b55a09e6f8547cf050737c94 2026-10-10 docs(data): index CMOV raw retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],dab56276675df32c8401c8ab92b84fc679ff21a3 2026-10-10 docs: preserve live lesson membership and publish the review index
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],32ba4bb6f730e3e3194f5ef3a6ad19785cb770db 2026-10-10 docs(data): distinguish extraction limits from current raw availability
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],121fb2efdc5e9c3fb85cf5f4ff7e937ca2858fc9 2026-10-10 docs(data): distinguish extraction limits from current raw availability
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],7c49a80bc0e26ece2b598dcef104a97e9ba48bc5 2026-10-10 docs(data): distinguish extraction limits from current raw availability
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],6506002ae875988aa63c2fb9ae42f694b40575a7 2026-10-10 docs(data): distinguish extraction limits from current raw availability
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],7a27453e34a4cf1022ac28cdec470428ebd065bd 2026-10-10 docs(data): distinguish extraction limits from current raw availability
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],ae3ad16ce50a07061f255c4996050fd39dd4c416 2026-10-10 docs: update current-era review register and lane scope
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[66],b447e4b2449d4c0833c4e336d406130d88154c67 2026-10-10 wk: retire published terminal-preparation control objects
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[67],"3fddfa36d9e398920d92567bc833a252f9ca0aab 2026-10-10 docs(data): publish final coverage, storage totals and evidence limits"
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[68],e79c8e2e1916678d8435b5e9176db92b48b17726 2026-10-10 docs(data): recover saved assembly JSON and cohort outcomes
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[69],68ef1bb4bbc8f48113b2e5894fc451a2cf868c24 2026-10-10 docs(data): retire assembly raw after publishing recovered fields
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[70],0883f12f1264e90a3f5bdd2ea06c951a0981ab7c 2026-10-10 docs(data): index recovered assembly extract and raw retirement
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[71],4ac0b7bbe373447e99d2923329c96eb8492ccec7 2026-10-10 proto: measure equality versus inequality loop exits in stock KVM
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[72],d95938177a94c813d2956080a83469204729be0f 2026-10-10 SC: name the clock dependency compilation prerequisite
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[73],4c220df421bebd2bcab6e4cd8d843992974f1c44 2026-10-10 docs(data): recover saved inline-owner fields and cohort outcomes
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[74],bd7493bf7b1406f620ef3c0972c16cc3611cf53a 2026-10-10 docs: record wrong-image binding and forgotten loop-join conflicts
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[75],3d7b078382e869d7591c29d81a4313a2bfec280e 2026-10-10 docs(data): retire inline-owner raw and keep report links working
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[76],1aeccc3c24eaad92ba0871fb85c297c7fe9ac94e 2026-10-10 docs(data): record 4 retained runs through 2026-10-10
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[77],56d92477420638b909df9f5d7d87c72897a392f4 2026-10-10 docs(data): record cleanup of 8 published raw entries
+lessons-context-and-loop-exits-review-20261010/source-inventory.json.gz,0,json,delta_chronology[78],fd3f3ebf631e390b5d285d59c030a7ad5035c92b 2026-10-10 docs(data): reconcile inline-owner retirement in shared index
+lessons-context-and-loop-exits-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-context-and-loop-exits-review-20261010:artifact-counts,0,json,member_bytes,721155
+lessons-context-and-loop-exits-review-20261010:artifact-counts,0,json,extensions..gz,1
