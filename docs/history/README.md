@@ -44,6 +44,7 @@ Current results stay under `experiments/`. Complete technical content and round 
 | Futex word migration prototype | [Record](2026-10-10-proto-futex-word-migration-rounds.md) |
 | Native scratch placement prototype | [Record](2026-10-10-proto-native-scratch-placement-rounds.md) |
 | Barrier scratch contention prototype | [Record](2026-10-10-proto-barrier-scratch-contention-rounds.md) |
+| Futex signal restart prototype | [Record](2026-10-10-proto-futex-signal-restart-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
