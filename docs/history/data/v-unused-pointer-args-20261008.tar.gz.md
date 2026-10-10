@@ -1,37 +1,40 @@
-# v-unused-pointer-args-20261008.tar.gz
+# Unused excess pointer arguments become scalar zeros: historical evidence
 
-Reviewed 2026-10-10 from `results/v-unused-pointer-args-20261008.tar.gz`; named run date 2026-10-08. No new execution.
+Raw: `results/v-unused-pointer-args-20261008.tar.gz`. Original key data: [v-unused-pointer-args-20261008.tar.gz.key.csv](v-unused-pointer-args-20261008.tar.gz.key.csv).
+[Source/schema extract](v-unused-pointer-args-20261008.tar.gz.schema.csv) preserves both snapshots' four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Unused excess pointer arguments become scalar zeros | Unmeasured; no Linux-function/WK credit | Saved KVM `six_with_unused`: final and compiler-matched verified attempts each 4096 paired cases, zero differences. |
 
-Retained v unused pointer args 20261008 experiment output.
-Original experiment context: [2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md).
+## Current result and open problems
 
-Recorded invocation/tool observation (`v-pointer-results-20261008/differential/bpf-scalar-packets.log`):
+Historical members use prefix `v-pointer-results-20261008`; original coordinates remain in CSV. Separate host cohorts retain logical/callback ABI, pointer/record linker refusals, unused-argument mismatch checks and original call-operand effects. Packet controls preserve unsupported/native shapes and tail width/extension refusals; projection controls retain private clones, public source signatures and escaped/indirect collision exclusions. Whole-image description changes are metadata diagnostics. The notes identify the final compiler-matched object; Linux source-export/CORE execution and rule-attributed WK gains remain unmeasured, with no separate full-image load loop.
 
-0.	Program arguments: opt-18 -load-pass-plugin /workspaces/repository/.build/v-pointer-results-20261008/packets.so -passes=ebpfos-scalar-arg-packets,verify /workspaces/repository/.build/v-pointer-results-20261008/differential/register-abi.bc -o /workspaces/repository/.build/v-pointer-results-20261008/differential/packets.bc
+Saved guest comparisons use LLVM 18.1.3 and historical image SHA-256
+`7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`;
+plugin and source identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
 
-Host type/effect controls explicitly decline stock admission claims. The CSV retains each original control cohort, counts, exclusions and preservation checks separately. Byte or metadata agreement does not establish guest execution or admission of source exports.
+## Table meaning
 
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `v-pointer-results-20261008/host/summary.json` | `positive_cases` | 4 |
-| `v-pointer-results-20261008/host/summary.json` | `excluded_cases` | 11 |
-| `v-pointer-results-20261008/host/summary.json` | `linker_refuses_pointer_record_mismatch` | True |
-| `v-pointer-results-20261008/host-revised/summary.json` | `positive_cases` | 6 |
-| `v-pointer-results-20261008/host-revised/summary.json` | `excluded_cases` | 11 |
-| `v-pointer-results-20261008/host-revised/summary.json` | `linker_refuses_pointer_record_mismatch` | True |
-
-
-[Key extract](v-unused-pointer-args-20261008.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 2,367 regular members; 776 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
 
 ## Retention
 
-Raw retained: 8 extraction limitations. v-pointer-results-20261008/snapshots/after/tools/componentizer/migrate/rules.tsv: column meanings unknown; row count includes the first positional record. v-pointer-results-20261008/snapshots/after/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: column meanings unknown; row count includes the first positional record. v-pointer-results-20261008/snapshots/after/tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/btf-bindings.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
-
+All eight table-schema holds are resolved. Raw remains until this analysis
+and every companion CSV are pushed. Earlier positional observations remain
+alongside the named recovery.
