@@ -9781,3 +9781,5 @@ p-pointer-cmp-20261009/baseline-mc.json,0,json,opcodes[59].function_names[574],n
 p-pointer-cmp-20261009/baseline-mc.json,0,json,opcodes[59].function_names[575],native_stop_other_cpus
 p-pointer-cmp-20261009/baseline-mc.json,0,json,opcodes[59].function_names[576],nbcon_allow_unsafe_takeover
 p-pointer-cmp-20261009/baseline-mc.json,0,json,opcodes[59].function_names[577],nbcon_context_can_proceed
+p-pointer-cmp-20261009.tar.gz,0,retention,freed_allocated_bytes,2609152
+p-pointer-cmp-20261009.tar.gz,0,retention,deleted_after_pushed_commit,46a181eb0c65a71137a6d3329940be1d0d962029
