@@ -40,6 +40,6 @@ positional extract. Keep overlapping reachability separate from first failures.
 
 [Headerless tables](headerless-result-tables.md),
 [result outcome columns](result-outcome-column-selection.md),
-[duplicate output labels](duplicate-case-output-label.md).
+[duplicate output labels](case-input-snapshot-name-collision.md#duplicate-case-output-label).
 
 The [October 4 assembly-lifter archive](../history/data/p-asm-lifter-20261004.tar.gz.md) repeats this writer contract across GS-unary, GS-OR, dead-LEA and GS-XADD residue captures. Saved `residue-mc.py`/`residue.py` print the same three leading fields and leave tabs inside the final example. Its named supplement preserves all trailing text and keeps the different source graphs separate; it resolves the reader hold without changing overlapping reach into exclusive failures or admissions.

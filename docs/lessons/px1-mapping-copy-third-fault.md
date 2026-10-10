@@ -74,5 +74,5 @@ are different facts on this path. Endpoint markers are not code quiescence.
 
 [Final fput can leave release pending](final-fput-release-pending.md),
 [release-created work](px1-deferred-release-work.md),
-[duplicate output labels](duplicate-case-output-label.md),
+[duplicate output labels](case-input-snapshot-name-collision.md#duplicate-case-output-label),
 [copy prefix effects](kernel-nofault-copy-prefix.md).
