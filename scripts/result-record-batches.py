@@ -144,6 +144,12 @@ def cleanup(streamed_only=False):
     published = git(["rev-parse", "origin/main"])
     changes = 0
     freed = 0
+    removed = {}
+    def save_removed(message):
+        latest = records.read_inventory()
+        records.write([removed.get(row["run"], row) for row in latest])
+        publish(inventory_paths(), message)
+        removed.clear()
     for row in rows:
         name = row["run"]
         if row["lane"] == "WK" or name.startswith(".wk") or not row["analysis"] or not row["extract"]:
@@ -184,14 +190,13 @@ def cleanup(streamed_only=False):
         raw.unlink()
         row["freed_bytes"] = row["allocated_bytes"]
         row["raw_status"] = "deleted after analysis/extract push " + published[:8]
+        removed[name] = row
         freed += int(row["allocated_bytes"])
         changes += 1
         if changes % 20 == 0:
-            records.write(rows)
-            publish(inventory_paths(), "docs(data): record cleanup of 20 published raw archives")
+            save_removed("docs(data): record cleanup of 20 published raw archives")
     if changes % 20:
-        records.write(rows)
-        publish(inventory_paths(), f"docs(data): record cleanup of {changes % 20} published raw archives")
+        save_removed(f"docs(data): record cleanup of {changes % 20} published raw archives")
     print("Freed", freed, "allocated bytes from", changes, "archives", flush=True)
 
 
