@@ -96,9 +96,10 @@ guest stops at controller exit 3 and executes no writers. Earlier required
 wrong-value, authority, expired-scope/reference and global-argument negatives
 still reject, but they did not cover this edge.
 
-**Operator decision required before landing:** extend the generic model to
-retain/check nullable destination facts, or explicitly scope destination
-validity to preserved Linux source invariants. The approved ordinary-lifetime
+**Chosen (coordinator, 2026-10-10; operator: do not stop to wait):** extend the
+generic model to retain and check nullable destination facts (field nullability
+from all writers in the image, construction phase for exclusively owned objects),
+rather than scoping destination validity to Linux source invariants. The approved ordinary-lifetime
 assumption alone is not evidence that arbitrary admitted bytecode can safely
 write through an ordinary walked pointer. No alternate representation,
 read-trust waiver or narrow binding is adopted. [Follow-up CSV and exact
