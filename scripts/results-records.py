@@ -153,13 +153,8 @@ def write(rows):
     for path in DATA.glob("inventory-[0-9][0-9][0-9].csv"):
         if path not in page_paths:
             path.unlink()
-    freed = sum(int(row["freed_bytes"]) for row in rows)
-    retained = sum(int(row["allocated_bytes"]) for row in rows
-                   if not row["raw_status"].startswith(("deleted", "missing")))
     lines = ["# Retained result records", "",
-             f"Inventory updated {utc(dt.datetime.now(dt.timezone.utc).timestamp())}. {len(rows)} entries.", "",
-             f"Recorded raw storage: {retained:,} allocated bytes ({retained / 2**30:.3f} GiB). "
-             f"Freed by this lane: {freed:,} allocated bytes ({freed / 2**30:.3f} GiB).", "",
+             f"Inventory updated {utc(dt.datetime.now(dt.timezone.utc).timestamp())}.", "",
              "One row per top-level results/ entry, oldest named run first. Dates come from names; "
              "mtime is used only when a name has no date. Archive mtime can be the compression date. "
              "Sizes use allocated bytes without following links; live sizes can change. "
@@ -619,8 +614,8 @@ def analyze(names, refresh=False):
         if shown:
             lines += ["Observed results (source statements, including failed attempts):", ""]
             lines += [f"- `{m}`: {s.replace(chr(10), ' ')[:640]}" for m, s in shown] + [""]
-            lines += [f"The extract contains {len(values):,} observation/field/table rows from "
-                      f"{len(structured)} parsed structured files. These observations establish the recorded "
+            lines += ["The linked CSV extracts retain observations, fields and table summaries. "
+                      "These observations establish the recorded "
                       "outputs for the named inputs; counts of log lines are not counts of independent experiments. "
                       "Success tokens and process exits keep their original meaning and do not replace the workload oracle.", ""]
         else:
