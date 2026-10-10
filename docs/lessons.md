@@ -152,6 +152,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Readdir policy invocations exceeded the names returned](lessons/readdir-candidate-retries.md) — A buffer-full candidate was observed before the actor rejected it and retried it.
 - [The oracle parser required a JUnit attribute pytest did not emit](lessons/optional-junit-file-attribute.md) — Exact expected test outcomes were rejected because their optional file field was absent.
 - [Root reads did not test ConfigMap’s permission behavior](lessons/configmap-consumer-credentials.md) — Mapped ownership and retained supplementary groups invalidated the initial permission oracle.
+- [A missing preload library did not identify the plugin doing translation](lessons/dmtcp-internal-plugin-activation.md) — DMTCP’s internal PathTranslator worked while an obsolete launcher option tried to preload absent code.
 
 
 ## Infrastructure
@@ -188,6 +189,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Skipping a test suite did not make its unreadable fixtures disposable](lessons/spindle-write-only-fixtures.md) — Spindle’s serial workload still needed regular-file existence to distinguish EINVAL from ENOENT.
 - [The collector looked for direct boot observations at nested depth](lessons/readdir-observation-depth.md) — All guest cells completed but a mistaken optional argument blocked publication.
 - [BTF did not imply an fexit attachment site existed](lessons/tracing-btf-without-ftrace-site.md) — The retirement probe loaded but could not install a trampoline in the configured kernel.
+- [DMTCP private state could not use the host-shared result filesystem](lessons/dmtcp-shared-result-mapping.md) — MAP_SHARED failed before checkpoint when runtime backing files lived beside retained logs.
+- [A remaining process-group member did not establish a live Spindle process](lessons/process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
 
 
 ## Process

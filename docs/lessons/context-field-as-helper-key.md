@@ -4,7 +4,7 @@ A readable context field does not imply its address is an allowed pointer argume
 
 ## What happened
 
-On 2026-07-28 [4372726a](https://github.com/eunomia-bpf/ebpfos/commit/4372726a) records stock load rejecting `bpf_map_lookup_elem(..., &ctx->cgroup_id)` with `dereference of modified ctx ptr R2 off=16 disallowed`. Physical nginx controls passed, but service execution never began. Raw: `results/experiments/service-config-rotation-preflight/20260728T-service-config-rotation-v2-preflight-v1/`.
+On 2026-07-28 [4372726a](https://github.com/eunomia-bpf/ebpfos/commit/4372726a) records a modified-kernel KVM policy load rejecting `bpf_map_lookup_elem(..., &ctx->cgroup_id)` with `dereference of modified ctx ptr R2 off=16 disallowed`. Physical nginx controls passed, but service execution never began. Raw: `results/experiments/service-config-rotation-preflight/20260728T-service-config-rotation-v2-preflight-v1/`.
 
 ## Root cause
 
