@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 image=${1:?usage: run-kvm.sh PATH-TO-bzImage PINNED-SOURCE-COMMIT}
 source_commit=${2:?pinned source commit required for provenance}
 config=${3:-$root/results/e2-ir-20261001/pinned-build/.config}

@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(git -C "$(dirname -- "$0")" rev-parse --show-toplevel)
 image=${1:?usage: run-kvm-sync.sh BZIMAGE CONFIG}
 config=${2:?kernel .config required}
 run="$root/results/e2-sync-kvm-$(date -u +%Y%m%dT%H%M%SZ)"

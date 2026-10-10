@@ -135,7 +135,7 @@ The archive and its build are under `results/e2-ir-20261001/`. Its real
 `CONFIG_KPROBES=y`, and `CONFIG_KPROBE_EVENTS=y`. The build used `LLVM=1`,
 `-j6`, `nice -n 10`, and
 `KCFLAGS=-fpass-plugin=/workspaces/repository/results/e2-ir-20261001/ownership.so`.
-The plugin is [`ir_pass.cpp`](../../tools/ownership/ir_pass.cpp), registered at
+The plugin is [`ir_pass.cpp`](../../../../tools/ownership/ir_pass.cpp), registered at
 the LLVM new pass manager pipeline start. It reads typed GEPs and Clang TBAA
 offsets, AA alias results, MemorySSA memory-use/def classes, DWARF field
 names, `file_operations`/`pipe_buf_operations` initializers, explicit field
@@ -238,10 +238,10 @@ archive of parent gitlink `b19450ad770d57c7da489c62ff2adb014d4801b2`.
 The real config has `CONFIG_TMPFS=y`, `CONFIG_UNIX=y`, and debug info. Build
 used Clang/LLVM 18.1.3, `nice -n 10`, and `-j6`. Raw IR, config, and logs are
 in `results/e2-scale-20261001/`. Each object has a crossing TSV and an ops
-table TSV in [`scale/`](scale/); [`summary.tsv`](scale/summary.tsv) is the
+table TSV in [`scale/`](scale); [`summary.tsv`](scale/summary.tsv) is the
 machine-readable summary. The original [`contract.yaml`](contract.yaml)
 retains its `e2-draft-1` format for lane Z, documented in
-[`tools/ownership/README.md`](../../tools/ownership/README.md).
+[`tools/ownership/README.md`](../../../../tools/ownership/README.md).
 
 | Object | Owned private struct(s) | Exact crossings | Families | Candidate scoped share | Ops slots resolved / unresolved / table missing |
 |---|---|---:|---:|---:|---:|
