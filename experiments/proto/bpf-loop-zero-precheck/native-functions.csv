@@ -1,0 +1,11 @@
+name,address,bytes,direct_calls,conditional_branches
+eq_guard_inline_entry,4223248,246,8,10
+ge_guard_inline_entry,4222992,246,8,10
+inline_rec0,4219536,425,0,7
+inline_rec1,4219968,425,0,7
+inline_rec2,4220400,425,0,7
+inline_rec3,4220832,425,0,7
+inline_rec4,4221264,425,0,7
+inline_rec5,4221696,425,0,7
+inline_rec6,4222128,425,0,7
+inline_rec7,4222560,425,0,7
