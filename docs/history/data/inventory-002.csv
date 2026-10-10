@@ -1,4 +1,7 @@
 run,bytes,allocated_bytes,date,date_source,lane,analysis,extract,raw_status,references,mtime_utc,freed_bytes,newest_raw_utc
+docs-cleanup-futex-partial-requeue-rollback-20261010.tar.gz,5112,8192,2026-10-10,name,DOCS,,,retained archive,experiments/proto/futex-partial-requeue-rollback/README.md,2026-10-10T02:59:40.601323+00:00,0,
+docs-cleanup-futex-requeue-bitset-20261010.tar.gz,4880,8192,2026-10-10,name,DOCS,,,retained archive,experiments/proto/futex-requeue-bitset/README.md,2026-10-10T02:50:30.945467+00:00,0,
+docs-cleanup-futex-signal-restart-20261010.tar.gz,3594,4096,2026-10-10,name,DOCS,,,retained archive,experiments/proto/futex-signal-restart/README.md,2026-10-10T02:21:38.889982+00:00,0,
 docs-cleanup-futex-unmap-restart-20261010.tar.gz,4247,8192,2026-10-10,name,DOCS,,,retained archive,experiments/proto/futex-unmap-restart/README.md,2026-10-10T02:47:56.700240+00:00,0,
 docs-cleanup-futex-unmapped-waiter-20261010.tar.gz,3056,4096,2026-10-10,name,DOCS,,,retained archive,experiments/proto/futex-unmapped-waiter/README.md,2026-10-10T02:31:02.283205+00:00,0,
 docs-cleanup-futex-word-migration-20261010.tar.gz,3236,4096,2026-10-10,name,DOCS,,,retained archive,experiments/proto/futex-word-migration/README.md,2026-10-10T02:04:53.987200+00:00,0,
