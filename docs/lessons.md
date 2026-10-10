@@ -309,6 +309,7 @@ The [delay and permission review](history/2026-10-10-lessons-delay-and-permissio
 - [A pending delayed item was absent from the queue flush](lessons/px1-delayed-work-timer-stage.md) — The timer stage retained callback and queue references before workqueue submission.
 - [A false disable still acquired a hold](lessons/px1-delayed-work-disable-depth.md) — Pending-state Booleans did not replace balanced nested disable holds or separate producer retirement.
 - [A false delay modification could schedule or suppress work](lessons/px1-mod-delayed-work-return-contract.md) — Prior-pending return values differed from actual enqueue effects on idle and disabled items.
+- [A sleeping work body could also have a pending successor](lessons/px1-running-work-pending-successor.md) — Active execution and coalesced future work retained separate old-code holders under Linux's conditional non-reentrance contract.
 
 - [Disarming a timer left its running callback able to rearm](lessons/px1-timer-rearm-after-disarm.md) — Draining or serializing the active producer closed a rearm interval that a stop flag alone left open.
 - [Kernel timer deletion drained a callback but left rearm valid](lessons/px1-kernel-timer-drain-and-shutdown.md) — Current callback draining and future arm suppression required distinct Linux API semantics.
