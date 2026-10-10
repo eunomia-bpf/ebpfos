@@ -1,42 +1,26 @@
-# sc-ambiguous-storage-effects-20261009.tar.gz
+# Ambiguous native declarations: compiler effects
 
-Recorded 2026-10-10 from `results/sc-ambiguous-storage-effects-20261009.tar.gz`. Run date 2026-10-09 (name); lane SC; stored allocation 20,852,736 bytes.
+Raw: `results/sc-ambiguous-storage-effects-20261009.tar.gz`. Key data: [sc-ambiguous-storage-effects-20261009.tar.gz.001.csv](sc-ambiguous-storage-effects-20261009.tar.gz.001.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.002.csv](sc-ambiguous-storage-effects-20261009.tar.gz.002.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.003.csv](sc-ambiguous-storage-effects-20261009.tar.gz.003.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.004.csv](sc-ambiguous-storage-effects-20261009.tar.gz.004.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.005.csv](sc-ambiguous-storage-effects-20261009.tar.gz.005.csv).
+The prior analysis's technical details remain in CSV. This condensation uses
+published extracts and runs no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc ambiguous storage effects 20261009. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| All matching native SSA declarations constrain memory effects | 0 credited; WK admission pending | KVM differential pending; saved guarded/merged builds and both compiler suites pass. |
 
-Recorded command/input/tool observations:
+## Current result and open problems
 
-- `sc-ambiguous-storage-effects-20261009/static_calls-suite/__SCK__open-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-ambiguous-storage-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-ambiguous-storage-effects-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-ambiguous-storage-effects-20261009/static_calls-suite/__SCK__sample-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-ambiguous-storage-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-ambiguous-storage-effects-20261009/static_calls-suite/lowered.bc -disable-output
-- `sc-ambiguous-storage-effects-20261009/static_calls-suite/field-selection-rejection.log`: 0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-ambiguous-storage-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-ambiguous-storage-effects-20261009/static_calls-suite/fields-lowered.bc -disable-output
+The CSV records removed and added unattributed effects against baseline `b2526d1e`, their reasons, writers and CORE names. Added effects remain retained; none is silently discarded to improve the headline. Native-view effects resolve while fields, call targets, callback arguments, static bindings, other unattributed writes and canonical compiler inputs remain unchanged. The same new control refuses under the baseline. Known field sets remain open; there is no admitted dispatch or source closure. These are host compiler diagnostics, with no guest execution inferred.
 
-Observed results (source statements, including failed attempts):
+Commands, diagnostic failures and recorded identities remain in the extracts.
+Missing identity fields remain unknown. Source inventories and artifact/ELF
+classifications are build diagnostics. Selected identical log repetitions
+retain occurrence counts and first/last source coordinates without their
+full ordering. No saved success token establishes whole-image execution,
+BusyBox, arbitrary interleavings or a semantic proof.
 
-- `sc-ambiguous-storage-effects-20261009/baseline-compiler/indirect_calls/README.md`: Unknown writes/values are rejected by completeness analysis before this
-- `sc-ambiguous-storage-effects-20261009/first-indirect_calls-suite.log`: subprocess.CalledProcessError: Command '['/workspaces/repository/results/sc-ambiguous-storage-effects-20261009/indirect_calls-suite/object-types', '/workspaces/repository/results/sc-ambiguous-storage-effects-20261009/indirect_calls-suite/fixture.bc', '/workspaces/repository/results/sc-ambiguous-storage-effects-20261009/indirect_calls-suite/fixture.o']' returned non-zero exit status 1.
-- `sc-ambiguous-storage-effects-20261009/added.json`: [0].reason=unmapped_code_residence
-- `sc-ambiguous-storage-effects-20261009/added.json`: [1].reason=unmapped_code_residence
-- `sc-ambiguous-storage-effects-20261009/added.json`: [2].reason=unmapped_code_residence
-- `sc-ambiguous-storage-effects-20261009.tar.gz:artifact-counts`: member_bytes=318925921
-- `sc-ambiguous-storage-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=6
-- `sc-ambiguous-storage-effects-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=27
+## Retention
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 648 regular files and read 160 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-ambiguous-storage-effects-20261009.tar.gz.001.csv](sc-ambiguous-storage-effects-20261009.tar.gz.001.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.002.csv](sc-ambiguous-storage-effects-20261009.tar.gz.002.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.003.csv](sc-ambiguous-storage-effects-20261009.tar.gz.003.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.004.csv](sc-ambiguous-storage-effects-20261009.tar.gz.004.csv), [sc-ambiguous-storage-effects-20261009.tar.gz.005.csv](sc-ambiguous-storage-effects-20261009.tar.gz.005.csv).
+Raw remains until this analysis and all companion CSVs are pushed and its
+actual archive/member timestamps are older than a day. Its existing
+[INDEX](INDEX.md) entry records the original path and retention status.
