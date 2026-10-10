@@ -1,0 +1,27 @@
+# A linker address was mistaken for allocated storage
+
+Linux uses linker symbols to identify boundaries and numeric addresses without defining a C object of that size. Importing such a symbol as typed allocated storage demands a BTF VAR that does not exist; treating its numeric address as a readable pointer would grant authority the stock verifier never supplied. [I Steps 42–44](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
+
+## What happened
+
+The completed 2026-10-05 round's two remaining missing-VAR failures were `alloc_vfsmnt`'s `__end_rodata` and `free_percpu`'s `__per_cpu_start`. The matching image already had **9,523 VARs /ten DATASECs /zero overlaps**; these boundary symbols were not missing variable definitions. [I Step 42](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
+
+[15d54c1c](https://github.com/eunomia-bpf/ebpfos/commit/15d54c1c), 2026-10-06, distinguished external unsized arrays backed by global, zero-sized `STT_NOTYPE` symbols in allocated sections of an executable image, with matching addresses and no BTF VAR. It bound those numeric values as scalars and retained all original loads/stores. A focused four-vCPU KVM fixture loaded and executed the address comparison; the stock verifier rejected a raw byte load with **R1 invalid mem access 'scalar'**, -13. Raw: `results/i-native-address-symbols-20261006.tar.gz`. [I Step 43](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
+
+The paired 990-root round cleared both missing-VAR failures, then hit kernel-function permission and unknown argument-type failures. All **21 admitted objects** stayed byte-identical; no admission was added. Its **764 compiled /21 admitted /21 bound /19 exercised** included an incidental pre-pass `alloc_pid` compilation change and one previously exercised function with zero workload calls; neither was attributed to the rule. Raw: `results/i-boundary-unified-20261006.tar.gz` and `i-boundary-unified-objects-20261006.tar.gz`. [I Step 44](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
+
+## Root cause
+
+The binding pass conflated an ELF address definition with C storage ownership and extent. Detached BTF cannot describe an absent object or establish the executable's symbol address. The fixture demonstrates the further distinction between a scalar address value and verifier-recognized memory authority. [Archived global binding design](../history/toolchain-before-end-state/function_route/README.md), [I Step 43](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md)
+
+## Options and trade-offs
+
+Keeping every symbol as a typed import avoids guessing but falsely blocks boundary-address observations. Fabricating a VAR or size invents storage and does not establish safe dereference. Exact ELF classification permits faithful numeric operations cheaply, while real objects retain their type/extent obligations; it depends on the actual configured image and preserves verifier rejection of scalar dereferences. Supporting actual boundary-relative memory requires a real typed allocation/view protocol and substantially more compiler and substrate work. These distinctions follow the [archived implementation](../history/toolchain-before-end-state/function_route/README.md) and today's [typed-memory design](../design.md).
+
+## Decision and rule location
+
+The historical native binding is retired. Today's [design](../design.md) compiles Linux separately from the native oracle and requires genuine typed object bounds. The surviving rule is to distinguish linker address arithmetic from storage and authority; closing a symbol-resolution failure earns no stock admission or execution credit. General typed boundary-relative access remains open. [Implementation plan](../implementation.md)
+
+## Notice it early
+
+Inspect ELF kind, binding, section and size alongside actual BTF; include zero-sized `STT_OBJECT`, undefined and relocatable-object controls. Pair a successful address-value comparison with a stock-rejected raw load, and retain downstream failures when resolution improves. Those controls are recorded in [15d54c1c](https://github.com/eunomia-bpf/ebpfos/commit/15d54c1c) and [I Steps 43–44](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md).

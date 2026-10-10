@@ -29,6 +29,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Per-message fixes did not generalize Linux idioms](lessons/idiom-census-before-patches.md) — Generic designs must distinguish candidate patterns from actual failure causes.
 - [A select condition was mistaken for the selected value's origin](lessons/value-flow-versus-control-dependence.md) — Census ancestry confused select conditions and GEP indexes with value transfer.
 - [Static-call trampolines are mutable bindings](lessons/static-call-bindings.md) — Decoding an initial trampoline target did not close Linux’s runtime target set.
+- [Callback catalogs grew with unrelated metadata](lessons/callback-catalog-scope.md) — Extraction needed complete per-site reachable graphs rather than every adapter catalog.
 - [One LLVM module did not contain every possible callback](lessons/module-local-callback-closure.md) — A linked two-module counterexample disproved signature-wide dispatch over one module’s candidates.
 - [LLVM callx was not stock-verifier input](lessons/indirect-callx.md) — Function-pointer calls require a closed, typed dispatch before BPF code generation.
 - [Native call ABIs exceeded BPF registers and return forms](lessons/bpf-call-abi.md) — Wide arguments and aggregate returns needed generic compiler lowering.
@@ -43,6 +44,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Linking entries collided on compiler-private storage names](lessons/compiler-private-storage-identity.md) — Private result maps needed distinct identity while shared source globals stayed shared.
 - [Exception-table types had different recovery semantics](lessons/exception-table-types.md) — User-copy, padded-word and MSR fixups could not share one generic recovery rule.
 - [LLVM MC silently ignored explicit .reloc](lessons/explicit-relocations.md) — Bare instruction encoding omitted source relocation meaning.
+- [A relocation outside a function changed its opcode](lessons/relocation-overlap-instruction.md) — Relocation write intervals could cross a decoded function boundary.
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
@@ -167,6 +169,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Moving JIT bytes missed the tail-call dependencies](lessons/jit-tailcall-dependency-closure.md) — Unrecorded program-array and counter addresses caused a placement panic.
 - [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Root publication and bounded continuation left hardware and compiler dependencies open.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
+- [Linker addresses were mistaken for allocated storage](lessons/linker-address-versus-storage.md) — Scalar address binding cleared resolution without granting memory authority.
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Private membership was mistaken for an exported implementation](lessons/component-export-ownership.md) — A private body copy created a false competing callable provider.
 - [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Explicit member and export lists omitted retained helper bodies and their real callees.
