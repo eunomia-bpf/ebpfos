@@ -12,3 +12,5 @@ CSV extracts: [px3-rotate-carry-count-20261010-01.001.csv](px3-rotate-carry-coun
 
 Reader inspection version: 9.
 Table format revision: 2.
+
+The subsequently [pushed experiment analysis](../../../experiments/proto/rotate-carry-count/README.md), [measurement CSV](../../../experiments/proto/rotate-carry-count/measurements.csv) and [carry-ring lesson](../../lessons/carry-rotate-mask-versus-ring-steps.md) retain independent whole-ring recomputation and the unusual hard-timer context count whose entry path was not traced. That observed count is preserved without assigning an unmeasured cause.
