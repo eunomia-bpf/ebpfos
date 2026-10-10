@@ -1,0 +1,23 @@
+# A copied ABI constant drifted from its wire header
+
+Package generation and the kernel can use the same named contract while embedding different bytes. A copied constant can reject a valid package before the underlying operation runs.
+
+## What happened
+
+The 2026-08-21 [adapter-seal result](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-adapter-seal-result.md) records an EKEYREJECTED bootstrap: admission.c retained the old native contract digest after its public constant changed. Kernel `083ea5e` and parent [9243557a](https://github.com/eunomia-bpf/ebpfos/commit/9243557a) repaired parity. Raw `results/split-adapter-seal-preflight-20260821a/` and subsequent preflights preserve the failed path. This is evidence of a duplicated definition, not justification for restoring the retired signature machinery.
+
+## Root cause
+
+The same contract bytes were maintained independently in the kernel implementation and wire definition; the report identifies the stale copy.
+
+## Options and trade-offs
+
+Synchronizing copies is a small repair but leaves recurring drift risk. Deriving each consumer from one actual declaration reduces maintenance and preserves the true interface. Additional hashes or signature gates impose build/runtime effort and can repeat obsolete policy without proving Linux behavior. Today’s C++ compiler should retain real ABI types and stock admission; performance was not measured by this repair.
+
+## Decision and rule location
+
+The old admission path was repaired and retired. [AGENTS.md Rule hygiene and Execution evidence](../../AGENTS.md) keeps one rule owner and disallows redundant identity gates; [design P2/P3](../design.md) owns actual typed exports.
+
+## Notice it early
+
+Change the authoritative ABI definition and build its real consumers. Inspect transmitted bytes and the first raw error instead of assuming a matching label implies matching fields.

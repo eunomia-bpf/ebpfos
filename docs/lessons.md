@@ -87,6 +87,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [A verifier extension called widening with incompatible frame depths](lessons/verifier-extension-frame-invariant.md) — Changing one verifier convergence rule can invalidate invariants assumed by its internal analysis helpers.
 - [A read-only-after-init value still lacked a verifier range](lessons/ro-after-init-use-contract.md) — An object’s post-initialization immutability does not tell the verifier its value, and substituting a constant does not automatically make all of its address uses legal.
 - [L1/L2/L3 compatibility layers changed the proof goal](lessons/compatibility-layering.md) — Arena-isolated compatibility components preserved an intermediate architecture rather than typed static safety.
@@ -255,6 +256,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A copied ABI constant drifted from its wire header](lessons/duplicated-wire-abi-identity.md) — Package generation and the kernel can use the same named contract while embedding different bytes.
 - [New result fields broke formatting and literal-order consumers](lessons/generated-result-format.md) — A generated report can fail even after the tested operation succeeds if its format arguments or consumers’ literal field sequences are out of sync.
 - [Simultaneous source and target maps exhausted the guest](lessons/migration-peak-residency.md) — A replacement’s peak memory includes the live source, privately prepared targets and temporary conversion state.
 - [A two-digit writer label violated the workload’s fixed record format](lessons/fixed-width-workload-records.md) — A failing correctness oracle can originate in invalid new fixture data before the new mechanism is exercised.
@@ -319,6 +321,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Process
 
+- [Existing component interfaces were mistaken for the research gap](lessons/novelty-from-interface-or-execution-format.md) — A typed component interface or a change of execution format does not establish a new live operating-system replacement result.
 - [Project prompts stopped already-authorized implementation](lessons/artificial-authorization-stops.md) — A prompt or skill can impose coordinator-only roles, repeated preflights or blanket dirty-tree stops after the operator has authorized useful work.
 - [Supervisor activity and retry timing did not track real work](lessons/automation-activity-and-retry.md) — A supervisor can launch competing work from stale process evidence or postpone an authorized continuation because its retry clock starts at the wrong event.
 - [Archiving a document removed a live orchestration input](lessons/cleanup-external-document-consumers.md) — Document cleanup can break a tool that still expects a canonical path.
