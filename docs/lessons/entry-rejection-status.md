@@ -21,3 +21,7 @@ The observed status bug was fixed in the transitional runtime, later retired und
 ## Notice it early
 
 Test invalid entries whose valid source result can be zero or void. Observe result, first fault, active scopes and a fresh call after nested rejection; never infer successful execution from the placeholder alone.
+
+## Related lessons
+
+[Fault semantics](fault-semantics.md), [safe MSR fault status](msr-safe-fault-status.md), [execution context](execution-context.md).

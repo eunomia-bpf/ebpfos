@@ -21,3 +21,7 @@ Byte or same-name field copies are cheap and preserve representation only. Expli
 ## Notice it early
 
 Use an equal-layout replacement that deliberately changes field meaning, retain pending data across the switch, and observe subsequent operations. A successful copy and load are insufficient observations.
+
+## Related lessons
+
+[Stale pointee layouts](stale-pointee-layouts.md), [switching proof scope](switching-proof-scope.md), [rollback pending work](px1-rollback-pending-work.md).
