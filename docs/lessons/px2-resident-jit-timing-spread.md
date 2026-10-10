@@ -19,6 +19,9 @@ in this file with their complete evidence and trade-offs:
 - [Repeated loads with one shared map](#px2-shared-data-does-not-remove-load-variation).
 - [Two phases without reloading](#px2-retained-load-ranking-across-phases).
 - [Reversed group order](#px2-group-reversal-does-not-select-argument-order).
+- [Alternating group precedence](#px2-alternating-group-precedence-keeps-copy-variation).
+- [More recurrence work](#px2-more-recurrence-work-obscures-step-argument-ranking).
+- [Longer warmup](#px2-longer-warmup-widens-heavy-bpf-contrasts).
 
 ## What happened
 
