@@ -1,0 +1,269 @@
+member,line_in_preview,record,key,value
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,24
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/lessons-fragments-and-effects-review-20261010.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,7
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/lessons-reentry-and-rollback-review-20261010.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,7
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/m2-core-wk-121314-20261009.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/proto-bpf-record-loop-continuation-20261010.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,10
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/px1-rollback-consumed-pipe-20261010a.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,6
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/px1-rollback-consumed-pipe-20261010b.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/px1-rollback-shared-pipe-drain-20261010a.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,7
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/px3-cmpxchg-register-aliases-20261010-01.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,6
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/px3-lahf-sahf-overflow-roundtrip-20261010-01.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,7
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/px3-xadd-register-write-order-20261010-01.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/sc-alternative-control-effects-20261009.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/sc-ambiguous-write-domains-20261009-archive-audit.json.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/sc-ambiguous-write-domains-20261009-commit.json.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/sc-ambiguous-write-domains-20261009.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,10
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/sc-assembly-write-domains-20261009.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/sc-bit-string-effects-20261009.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/sc-enclosing-source-effects-20261009.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/sc-merge-dispatch-20261010.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/sc-merge-dispatch-20261010.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,7
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/u-register-feedback-20261004.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/v-cut-typed-20261004.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/v-sret-results-20261010.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].paragraphs,6
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/v-type-proof-20261004.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].paragraphs,8
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/v-type-writer-spans-20261008.tar.gz.md
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].paragraphs,9
+lessons-continuation-and-results-review-20261010/changed-analysis-scope.json.gz,0,json,reading,All listed complete prose is split into sequential reading chunks; actual reading recorded in analysis.
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.source,a727222b54cee7511d80c118c236cfe5a3ce8037
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.base,fcf7e2104c2e37a6f2a39f622c22934152f74343
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,63
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7676
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4618
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13381
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3522
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6334676058
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,128
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,records.length,13413
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,chronology.length,7676
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,63
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],74a2c70927185ef0e6a614db0e3748208fdc3ec0 2026-10-10 docs(data): record provider archive and newly aged retirements
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],d197b3462cfa87d061cec6be5caae3aae60b655e 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],5e4959edb6c014901c6bc461bd68d1be2df8d5b8 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],ddb57dcc30cf0754cab2b6297e2554dcd65f1470 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],23178d775110eac31b598547dcc42f4cfd16762b 2026-10-10 docs: clarify August typed-chain evidence and lifetime limits
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],a3d56a0bcc15619518f62ae90cd6b3db059a96b6 2026-10-10 docs: retain successor bridge retirement and setup evidence boundaries
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],bbb84ff324b5d82f1db4ef6d46b2cba1679ff0ee 2026-10-10 docs: connect August PHI rebuilding with saved-user lifetime repair
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],6145592d8aeb2456ab28a471ae4d1aabc2208344 2026-10-10 proto: measure xadd output priority with register aliases
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],7e0e3c47853dcf8fc9913a6fc04ff2f0758265a5 2026-10-10 docs: record inherited bridge problems in October 1–6 chronology
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],a75d7ecbd4b3971c7088d25c23919fbfa42c645f 2026-10-10 docs: checkpoint August chain and PHI source audit
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],8515e9ba3f7298cb66a4e12eed0c2084058c035d 2026-10-10 docs(data): preserve measured outcomes for lessons-reentry-and-rollback-review-20261010
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],b133a076f83e6b8e4a18757b96135e903f0ce862 2026-10-10 docs(data): retain reentry and rollback review preparation
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],3c9ce3a452dcf6f36906024a03f52f79b240a439 2026-10-10 docs(data): preserve measured outcomes for px1-rollback-consumed-pipe-20261010a
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],b90c7516e3a26cb796523bb1fe3394ea3b0e65fe 2026-10-10 docs(data): preserve measured outcomes for px1-rollback-consumed-pipe-20261010b
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],de3464f407fa7b453448f9f3edb68f6bed1b0b99 2026-10-10 docs(data): preserve measured outcomes for px3-xadd-register-write-order-20261010-01
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],4dfccf01c6a873f7623387c4d732ec75427e7fda 2026-10-10 docs(data): preserve measured outcomes for sc-merge-dispatch-20261010.tar.gz
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],3e17285c43adeac37146914b373c6ff8c0242700 2026-10-10 docs(data): resolve completed callback dispatch table review
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],ea13c97518cb2a1501a87943e7313b1690e30df5 2026-10-10 docs(data): link completed source review and dispatch archive
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],8df30cf7578c3f618d21cf152936be7179041ce8 2026-10-10 docs: complete conditional register writes and consolidate duplicate evidence
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],0c510b16c3ab8a9e19bdccdf7acb1579a08214a9 2026-10-10 docs: separate metadata iteration and intrinsic call-count traps
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],f1be0837585c57524ea44c3965d317ce396894d9 2026-10-10 docs(data): condense saved CORE join and native write-domain records
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],ba50dd026616e76c2a1b70fc56e15e03da17c9d8 2026-10-10 docs: checkpoint October 1–6 publication review without new era claims
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],f1eba94ca33369bc8131f07bd10d7a1720fd9e3d 2026-10-10 docs: complete native continuation and consumed-output rollback trade-offs
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],f9e807aadf3d609598f19140a0a1c4f0fc242eab 2026-10-10 docs(data): preserve writer-span table uncertainty and bounded results
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],f0fc0059ca763c3c17998fb658371915f7be785f 2026-10-10 docs(data): index writer-span positional review and raw hold
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],5bdc28224f74515ce3cf1efa54dc8e19c9648097 2026-10-10 docs: separate concatenated-gzip readback from cache compression costs
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],ab3b5d826689a32e41ee9f21026418feb309b440 2026-10-10 docs: record stale provider obligations after atomic lowering
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],83acfe3942574a7fec835aa9023d8dafa495d3d8 2026-10-10 docs: complete macro boundary and extract schema failure lessons
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],23b75dd7f93001e388a7b72373367d1f8abd3043 2026-10-10 proto: measure rollback drains with two pipe producers
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],27d52f734bb0284f622741e012794e4ca474b08a 2026-10-10 docs: scope atomic result-layout support and its execution evidence
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],4e24939f95eccc16c71c5a6d2740b64056ea61a2 2026-10-10 docs: advance October 1–6 reading checkpoint through later publications
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],0f5025eba635b6da2fa5e5cbf1ee5c1dc1461f21 2026-10-10 WK: stream saved stock evidence without retaining entire archives
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],359fd39d7e114c548126516c03e0d35bd5e1d551 2026-10-10 docs(data): retire aged CORE join and native write-domain raw
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],e735645e6eab27c031b780bff886036b0a0f5fe5 2026-10-10 docs(data): record CORE and SC raw retirement in the shared index
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],69ee0c35f1d7357758c1b54fae6dc14c5cca8423 2026-10-10 WK: retire private audit control files after evidence publication
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],4874de044d9fef8702a358776ddbf731a7609f0d 2026-10-10 proto: measure partial flags round trips and overflow consumers
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],7dfc970af8b4e125e374c6ec31f181ed98e8f0ba 2026-10-10 docs(data): resolve October 4 evidence for u-register-feedback-20261004.tar.gz
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],7c8d77204a9255a1950eeaf407602bd1e541b048 2026-10-10 docs: checkpoint September atomic source and dependency audit
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],bf1e78e80c02fa3b41a40ddd2402a95fc63a8b97 2026-10-10 docs(data): record cleanup of 4 published raw entries
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],294cd3598b82e7d4495a223699a93077f85a7be9 2026-10-10 docs(data): resolve October 4 evidence for v-cut-typed-20261004.tar.gz
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],c5f0a6ac032b4a009cdb5399b302380e77bc8321 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],bbcbe5761de2b5c7107327045fc039c1d2bde1ab 2026-10-10 docs(data): resolve October 4 evidence for v-type-proof-20261004.tar.gz
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],97f74fec95117a478428fcbe0506e77123beda4a 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],e7aae3284f4b387214fceb46ca9b177f6c8d0f39 2026-10-10 docs(data): recover alternative-control effects from retained JSON
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],c771a35bf6fcabade73b25a77ad35edd8840f178 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],57f357c0428ac9b5719c4757f8c3bd94996275a8 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],87729c971aca511b3100f4037da5da19337ae489 2026-10-10 docs(data): index recovered SC evidence and align metadata retirement
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],4253b45b9dd00692c69cc99af6f45ce9a825baca 2026-10-10 docs: publish continuation and external rollback history review with key CSV
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],fce8ab11660a56b01dbf0fac0f4120ebd45f2535 2026-10-10 Lower native integer sret storage to the BPF call ABI
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],7300f8411a1fcef05fc04c3cc3293df56d6c458e 2026-10-10 docs(data): retire recovered alternative-control raw after publication
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],4e1ace7ea3c573920e6504dc3397cb77e73beb94 2026-10-10 docs(data): record alternative-control archive retirement
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],f8bb7918feb7f775c1cd0a2070e42ab71be0296d 2026-10-10 docs: connect inherited atomic layout and dependency limits to retirement
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],e2f0c0bd54a7e58ba0f8b03a36742aaca91cc0f1 2026-10-10 docs: index continuation and rollback lessons with manual line edits
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],209af5c5648d702f4738fb29e91b2b5a0bcbdfa1 2026-10-10 docs: add atomic retirement problems to October 1–6 collection
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],7d782f0ef28f4141ed835ee7b50aab2d9574e09e 2026-10-10 proto: verify saved record-loop state across bounded BPF entries
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],539dbc63637732c920e10c157f9ea30f1e2f694d 2026-10-10 docs: record published continuation and rollback lesson review scope
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],21fe6416093bb449716562cf5aa6b1fc8d87e15c 2026-10-10 docs(data): preserve measured outcomes for proto-bpf-record-loop-continuation-20261010
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],320d720badb993b8c4a56870502b0a1c4174c644 2026-10-10 docs(data): recover saved SC assembly and source effect records
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],954ac2c55f7643edc893dac23e33f6493400a7a6 2026-10-10 docs(data): preserve measured outcomes for px1-rollback-shared-pipe-drain-20261010a
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],756df9bc95d10e3f1c6b59cb3e2e1db1d48b4290 2026-10-10 docs(data): preserve measured outcomes for px3-lahf-sahf-overflow-roundtrip-20261010-01
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],70db37c997edd0642bfdf30ffa7e344fde0f714a 2026-10-10 docs(data): index recovered SC assembly and source effect extracts
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],eed23dc5f126e50ba0f494b2c83cca561d5b22d5 2026-10-10 docs(data): retire recovered SC assembly and source raw after push
+lessons-continuation-and-results-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],a727222b54cee7511d80c118c236cfe5a3ce8037 2026-10-10 docs(data): reconcile completed reviews and archived scalar-return preparation
+lessons-continuation-and-results-review-20261010/full-delta-bodies.txt.gz,119,observation,text,docs: scope atomic result-layout support and its execution evidence
+lessons-continuation-and-results-review-20261010:artifact-counts,0,json,regular_files,4
+lessons-continuation-and-results-review-20261010:artifact-counts,0,json,member_bytes,835447
+lessons-continuation-and-results-review-20261010:artifact-counts,0,json,extensions..gz,4
