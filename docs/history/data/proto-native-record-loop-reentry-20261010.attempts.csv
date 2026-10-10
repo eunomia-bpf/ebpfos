@@ -1,0 +1,3 @@
+source,attempt,raw,qemu_rc,reached_userspace,benchmark_complete,initialization_error,executable_rebuilt
+results.json.gz,1,first-kvm-serial.txt.gz,0,0,0,Requested init /init failed (error -13),0
+results.json.gz,2,kvm-serial.txt.gz,0,1,1,,0

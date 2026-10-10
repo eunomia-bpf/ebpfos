@@ -1,0 +1,2 @@
+source,kvm_runs,native_checks,boundary_checks,timing_samples,repetitions,trials,continuation_bytes,quanta,timed_counts,counter,guest,bpf_loads,whole_image_batches,completed_measurement_runs
+results.json.gz,2,20480,704016,5040,128,21,24,0;1;4;16;40,44;128;255,PERF_COUNT_HW_CPU_CYCLES user-only; pinned guest CPU 0,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,0,0,1
