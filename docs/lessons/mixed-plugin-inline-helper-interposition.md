@@ -74,4 +74,4 @@ no verifier or new memory contract was introduced.
 
 ## Related lessons
 
-[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](partial-source-snapshot-mixed-headers.md), [materializer lookup](materializer-method-hid-body-helper.md), [combined CR3 site](combined-cr3-source-site-contract.md).
+[Integer-field value transport](integer-field-address-bits-versus-pointer-authority.md), [prototype helper shadowing](px2-prototype-helper-import-shadowing.md), [frozen compiler inputs](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [materializer lookup](materializer-method-hid-body-helper.md), [combined CR3 site](combined-cr3-source-site-contract.md).

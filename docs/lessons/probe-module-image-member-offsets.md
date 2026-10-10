@@ -75,5 +75,5 @@ layout. [Observed offset comparison](../../experiments/proto/private-stack-subpr
 ## Related lessons
 
 [Private subprogram frames](private-stack-subprogram-nmi.md),
-[mixed source headers](partial-source-snapshot-mixed-headers.md),
+[mixed source headers](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers),
 [measurement identity](measurement-identity-drift.md).

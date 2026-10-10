@@ -99,4 +99,4 @@ the real image identity. Avoid treating initcall order as a proven dependency.
 [inherited protection versus local release](inherited-protection-and-local-unlock.md),
 [instruction format](native-bpf-instruction-array.md).
 
-[Failed producer retention](failed-producer-object-retention.md), [mixed compiler snapshot headers](partial-source-snapshot-mixed-headers.md), [configured feature probes](feature-probe-configuration-mismatch.md).
+[Failed producer retention](failed-producer-object-retention.md), [mixed compiler snapshot headers](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [configured feature probes](feature-probe-configuration-mismatch.md).

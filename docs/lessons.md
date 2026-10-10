@@ -1358,8 +1358,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
 - [A shared cleanup removed another lane’s route source](lessons/shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
-- [A frozen compiler build omitted headers and flattened their paths](lessons/frozen-compiler-header-layout.md) — Cold builds and poisoned reused directories exposed missing dependencies and include precedence.
-- [A partial compiler snapshot mixed two copies of its headers](lessons/partial-source-snapshot-mixed-headers.md) — Capturing the enclosing compiler tree repaired relative includes that mixed archived and live definitions.
+- [Incomplete compiler snapshots broke header dependencies](lessons/frozen-compiler-header-layout.md) — Missing, flattened or live-tree headers broke frozen comparisons; capture the selected relative dependency graph and retain preparation failures separately from admission.
 - [A retained encoder loaded an older shared library](lessons/frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
 - [A patch command skipped the ignored private source tree](lessons/patch-ignored-source-snapshot.md) — Successful invocation did not modify the encoder or kernel fixture source.
 - [The persistent vmlinux no longer matched the saved image](lessons/changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.

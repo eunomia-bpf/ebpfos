@@ -26,4 +26,4 @@ Force a failing load after successful compilation and inspect the retained IR, o
 
 ## Related lessons
 
-[BTF registration](bootstrap-btf-call-registration.md), [mixed snapshot headers](partial-source-snapshot-mixed-headers.md), [failed compiler-stage attribution](first-emitted-failure-attribution.md), [publication before deletion](raw-retention-before-data-publication.md).
+[BTF registration](bootstrap-btf-call-registration.md), [mixed snapshot headers](frozen-compiler-header-layout.md#partial-source-snapshot-mixed-headers), [failed compiler-stage attribution](first-emitted-failure-attribution.md), [publication before deletion](raw-retention-before-data-publication.md).
