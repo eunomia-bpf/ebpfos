@@ -1,5 +1,11 @@
 # Reversing a permission change need not undo a mapping split
 
+Counting only original mmap calls misses owners created by VMA splitting. Restoring the old permissions can leave those additional file references and original callbacks alive, so neither permission equality nor one partial unmap authorizes retiring the mapping's methods. [Source explanation and cases](../../experiments/proto/mapping-split-owners/analysis.md).
+
+## What happened
+
+On 2026-10-10 [ec559d54](https://github.com/eunomia-bpf/ebpfos/commit/ec559d5488e59497c3489753c831ae9bd49a8d98) published 48 native C-module/static C++17-client cases, using four-vCPU/512-MiB KVM, QEMU 8.2.2, GCC/G++ 13.3.0, GNU ld 2.42 and dirty native Linux `7.1.8 #63`. No compiler transformation, BPF load or component switch is tested. [Full identities](../../experiments/proto/mapping-split-owners/analysis.md).
+
 The [native KVM prototype](../../experiments/proto/mapping-split-owners/README.md)
 maps one reader's three pages and closes its descriptor. Changing the middle
 page to `PROT_NONE` adds two VMA holders; restoring `PROT_READ` leaves all
@@ -7,6 +13,8 @@ three. Every tested unmap order reduces holders through two, one and zero.
 Original fault and close methods remain valid on surviving portions; only
 the last unmap permits reader-file release. All 48 cases pass, with all 144
 mapping opens/closes balanced and all 144 pages freed.
+
+## Root cause
 
 The trap is counting mapping effects by original mmap calls or treating
 permission restoration as the inverse of all effects of mprotect.
@@ -17,6 +25,12 @@ merging when it has a close hook. These retained original close operations
 therefore prevent the restored parts from coalescing. Permissions match again,
 but the additional owners survive.
 
+## Options and trade-offs
+
+Recording only mmap and whole-range unmap is inexpensive but loses Linux's split/open/close effects. Following each actual VMA, retained file and method through split and partial removal costs source analysis and runtime bookkeeping while preserving page offsets and final release. Forcing merge to make permission restoration an inverse would change the close-hook contract shown here. Whole-object draining can avoid live migration complexity but stops surviving users; replacing methods in place instead needs compatible fault/page/close state and type-epoch quiescence. This native test prices none of those switching choices and establishes no verifier admission for their compiled code. These choices must satisfy [Design Safety and object-selected views](../design.md), not replace the source's ownership discipline with a permission predicate.
+
+## Decision and rule location
+
 An effect ledger must follow each VMA's retained file and methods through
 splitting and partial removal. In the 24 untouched controls, two surviving
 pages invoke original fault methods only after the descriptor and first part
@@ -25,6 +39,12 @@ preserve their translations with no new fault. Both states still require
 all three close callbacks before the reader's final release. Native control
 and writer files independently pin module code; callback-counter visibility
 is not a frame-quiescence proof.
+
+The obligation lives in [Design Safety](../design.md): effect removal and code/data retirement follow actual owners and in-flight calls. [AGENTS.md](../../AGENTS.md) owns semantic fidelity and honest evidence. The fixture observes source behavior; it does not implement the end-state ledger or prove arbitrary VMA lifetime.
+
+## Notice it early
+
+Compare VMA counts and original open/close/fault callbacks after splitting, restoration and every partial unmap, testing all removal orders. Keep untouched and prefaulted pages distinct and check each surviving page's ordinal and original view. The [48-case extract](../../experiments/proto/mapping-split-owners/measurements.csv) catches persistent splits without mistaking callback counters for returned frames.
 
 The [analysis](../../experiments/proto/mapping-split-owners/analysis.md) and
 [48-row CSV](../../experiments/proto/mapping-split-owners/measurements.csv)
@@ -36,3 +56,7 @@ joins only their exact recorded fragments in its parsing view, leaving raw
 unchanged. The times include scheduling and syscalls, with no guaranteed bounds.
 This native control executes no eBPF or replacement and does not generalize
 its merge behavior to mappings without close hooks.
+
+## Related lessons
+
+[Mapped readers](px1-scm-rights-cycle-mapped-reader.md), [inherited mappings](px1-scm-rights-cycle-inherited-mapping.md), [exec outcomes](px1-scm-rights-cycle-mapping-exec.md), [effect-removal order](px1-effect-removal-order.md), [performance attribution](performance-attribution.md).
