@@ -79,6 +79,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An iterator exhaustion edge left loop exit PHIs incomplete](lessons/checkpoint-exit-phi.md) — Added cleanup predecessors needed the source's last-iteration values.
 - [Bounded lowering truncated valid Linux I/O](lessons/loop-caps-short-io.md) — Source quantum limits needed faithful continuation rather than shorter results.
 - [Correct source types disappeared during LLVM transformations](lessons/debug-type-recovery.md) — Metadata repair needed to preserve compile units, scopes and actual optimized ABIs.
+- [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
 - [Wrapped offsets were parsed in the wrong integer domain](lessons/unsigned-layout-offset-parsing.md) — Unsigned bit representations needed explicit extent classification.
@@ -157,6 +158,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A zero-delta atomic read selected a rejected arena instruction](lessons/arena-atomic-read-selection.md) — Constant and runtime operands selected different atomic opcodes and contracts.
 - [Pointer-return functions could not be BTF-global](lessons/pointer-return-globals.md) — Static caller-context checks remained necessary for real pointer returns.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
+- [A successful nofault read still issued its fallback read](lessons/nofault-reader-effect-order.md) — Unconditional helper calls changed the tested read-effect sequence.
 - [A read-only cast could erase a source null check](lessons/readonly-cast-source-nullness.md) — A non-null verifier result must not replace the raw pointer’s other observations.
 - [A compiled exception path lacked the guest’s unwind support](lessons/bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
@@ -369,6 +371,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A coverage field rename silently removed valid results](lessons/report-schema-silent-skips.md) — Unsupported report schemas were mistaken for empty coverage.
 - [A partial run overwrote the complete result table](lessons/partial-run-overwrites-complete-report.md) — Historical pass tables concealed loss of the current report's later-stage outcomes.
 - [A report check ran before regeneration](lessons/checking-reports-before-generation.md) — Dependency order and meaningful values mattered beyond byte-identical stale output.
+- [Missing candidate slices looked like a zero-candidate result](lessons/missing-candidate-slice-directory.md) — A chained pass looked beside its new report instead of using the original input.
 - [A report comparison used the staging index as its baseline](lessons/git-diff-reference-plane.md) — Staging hid committed drift or produced a false mismatch.
 - [A source check required a generated library archive](lessons/source-check-build-artifacts.md) — A clean pre-build checkout exposed an archive mistaken for committed source.
 - [The wrong symbol table made source bodies collapse to fault returns](lessons/runtime-symbol-table-body-collapse.md) — Inflated admission totals were excluded after an unchanged control reproduced the collapse.
