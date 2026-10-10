@@ -1,0 +1,892 @@
+member,line_in_preview,record,key,value
+lessons-packet-and-private-review-20261010/delta-commit-bodies.txt.gz,71,observation,text,docs: complete shared-output rollback and result sampling trade-offs
+lessons-packet-and-private-review-20261010/delta-commit-bodies.txt.gz,247,observation,text,docs: add saved-state and result-contract index entries by hand
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths.length,24
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].path,docs/history/data/i-embedded-var-btf-20261005.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].text,"# Embedded global-variable BTF and unchanged-object control
+
+Recorded from `results/i-embedded-var-btf-20261005.tar.gz`. Historical lane I uses the full-LTO native variable-debug pass and patched pahole v1.31 to build matching Linux `6dffecb30` metadata, then boots the image with M2's native trace/inventory tools. Clang/LLVM and LLD are 18.1.3; saved commands enable four-vCPU KVM. Canonical image, IR and BTF remain referenced in place under `20261005-6dff-i-globals`. The [measured scope](i-embedded-var-btf-20261005.tar.gz.measured-scope.csv) separates metadata replay, native tracing, unchanged-object loads and copied earlier R execution.
+
+The [metadata extract](i-embedded-var-btf-20261005.tar.gz.metadata.csv) preserves successful detached stock BTF loading and distinct native/resolved/embedded inventories. The bad private-image control has overlapping DATASEC placements, including duplicate `init_uts_ns`; its failure is consistent with the [skipped-patch lesson](../../lessons/patch-ignored-source-snapshot.md), rather than evidence against the linked scalar metadata pass. Native replay reports equal text and symbols. A valid BTF storage inventory does not establish admitted provider access.
+
+The [paired stock tables](i-embedded-var-btf-20261005.tar.gz.stock-loads.csv) and [changed diagnostics](i-embedded-var-btf-20261005.tar.gz.control-delta.csv) show that unchanged old objects pass previously missing `jiffies`/`phys_base` lookup and then reject on read-only access, operation permission or a later store. The admitted set stays unchanged. No binding or source-matching execution occurs in this control; embedded operation IDs belong to the old image. The [guest observations](i-embedded-var-btf-20261005.tar.gz.guest-scope.csv) retain the failed #16, corrected #18 and separate earlier R #1 guest identities.
+
+The copied c775 R results remain historical [per-function outcomes](i-embedded-var-btf-20261005.tar.gz.compiled-outcomes.csv), [composition outcomes](i-embedded-var-btf-20261005.tar.gz.composed-outcomes.csv) and [provider calls](i-embedded-var-btf-20261005.tar.gz.provider-calls.csv). Uncalled providers and the signal provider's native fallback are excluded from clean running. Its [variable-name coverage](i-embedded-var-btf-20261005.tar.gz.variable-coverage.csv) describes names available in the new BTF, not a newly executed R cohort. The new native [trace cohort](i-embedded-var-btf-20261005.tar.gz.trace-cohort.csv) is another input set, not compiled execution.
+
+The [named symbol extract](i-embedded-var-btf-20261005.tar.gz.native-symbols-01.csv) begins the complete paginated symbol/address table; all pages are linked in the index. The headerless input is symbol then hexadecimal native address, as recorded by the pin manifest and copied from `--native-addresses` by [repin-cohort.py](../../../experiments/m2-busybox-set/repin-cohort.py). These image-local addresses describe the old native image and confer no current pointer authority. The [headerless-table lesson](../../lessons/headerless-result-tables.md) applies.
+
+Current assessment: the compiler/encoder repair clears lookup barriers without increasing paired admission or running coverage. The [producer report](../toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md#booted-image-and-m2r-input-handoff) remains accurate within that scope. Later fresh-image trials in the same report resolve additional storage cases but do not turn this unchanged-object diagnostic into composition. Native imports and coexistence are retired by today's architecture; this run establishes no current WK gain or eBPF kernel boot.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[0].paragraphs,9
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].path,docs/history/data/i-entry-bridge-20261005.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].text,"# Compiler-native scalar call slots and focused PELT execution
+
+Recorded from `results/i-entry-bridge-20261005.tar.gz`. The historical C++ entry/slot plugins use matching canonical `20261004-f696333e3` IR, BTF and native ABI records to build stable scalar call slots during ordinary Clang Kbuild. The [complete cohort metadata](i-entry-bridge-20261005.tar.gz.cohort-metadata.csv) expands every JSONL object into named function records, resolving the reader's oversized-observation hold. Its entry and scalar-slot records remain distinct; metadata production is not admission.
+
+The [measured scope](i-entry-bridge-20261005.tar.gz.measured-scope.csv) and [scalar-slot outcomes](i-entry-bridge-20261005.tar.gz.scalar-slot-outcomes.csv) show many pointer arguments excluded by that scalar interface, followed by entry, code-generation and lowering failures. Earlier [metadata attempts](i-entry-bridge-20261005.tar.gz.scalar-slot-metadata-attempt-outcomes.csv) and [before-BTF outcomes](i-entry-bridge-20261005.tar.gz.scalar-slot-before-btf-outcomes.csv) retain the same stage totals; null admission/execution fields are unmeasured. The [combined dispatch outcomes](i-entry-bridge-20261005.tar.gz.combined-outcomes.csv) clear many link failures and expose later codegen failures. No full-cohort guest execution is retained for those compile trials.
+
+A separate focused fixture selects original Linux `__accumulate_pelt_segments`, reuses its scalar-cohort BPF object and emits a native bridge with Clang/LLVM 18.1.3. Four-vCPU KVM runs the compiler-produced tuple probe/oracle in unbound, bound and closed-slot states; it also runs BusyBox without tuple probes during the counted ordinary-call window. The [guest verdicts](i-entry-bridge-20261005.tar.gz.guest-verdicts.csv) retain successful differential comparison, ordinary compiled calls, no window fallback and restored native fallback after closing the slot. The [verifier work](i-entry-bridge-20261005.tar.gz.verifier-work.csv) preserves the unchanged processed-instruction limit. Saved [guest identities](i-entry-bridge-20261005.tar.gz.guest-scope.csv) separate #43 and #44 failures from completed Linux #45.
+
+The [attempt extract](i-entry-bridge-20261005.tar.gz.attempts.csv) preserves mismatched snapshot headers, a missing generated import include, a same-file copy error, invalid unnamed function-parameter BTF ignored as optional by libbpf, admitted-program sealing failure and EFAULT during program-map lookup. Program admission in these failed attempts does not mean composition succeeded. The final loader uses actual program map IDs and a fresh map-only query, as explained by the [unused-map lesson](../../lessons/unused-elf-maps-versus-program-resources.md) and existing [info-query lesson](../../lessons/jit-info-buffer-query.md).
+
+Current assessment: the [producer analysis](../toolchain-before-end-state/retired-takeover/experiments/i-indirect/slot/README.md) demonstrates one historical compiler-produced call slot with bounded differential and ordinary-call execution. It establishes neither the scalar cohort's execution nor whole-source closure. The modified native coexistence runtime, native fallback, publication descriptor and admission seal are retired; no current stock closure admission, eBPF BusyBox boot or WK gain follows.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[1].paragraphs,8
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].path,docs/history/data/i-flexible-var-btf-20261005.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].text,"# Flexible-array prefix type and allocated tail storage
+
+Recorded from `results/i-flexible-var-btf-20261005.tar.gz`. Historical lane I uses patched pahole v1.31 and Clang/LLVM 18.1.3 to encode initialized flexible-array globals from canonical Linux `6dffecb30` debug ELF, then loads detached BTF in four-vCPU KVM on Linux #18. The [metadata observations](i-flexible-var-btf-20261005.tar.gz.metadata.csv) and [guest identity](i-flexible-var-btf-20261005.tar.gz.guest-scope.csv) retain successful stock BTF_LOAD without attaching or executing compiled providers.
+
+The encoder retains the genuine struct prefix and records the actual ELF allocation in DATASEC, requiring an exact allocated object and a valid final zero-length array. The [fixture layouts](i-flexible-var-btf-20261005.tar.gz.fixture-layout.csv), [new allocations](i-flexible-var-btf-20261005.tar.gz.added-allocations.csv) and [kernel inventory](i-flexible-var-btf-20261005.tar.gz.kernel-layout.csv) preserve that distinction for `init_mm`, `init_struct_pid` and `bpf_empty_prog_array`. The [storage-extent lesson](../../lessons/btf-storage-extent.md) describes why nominal prefix size alone cannot describe those allocations.
+
+The [old import control](i-flexible-var-btf-20261005.tar.gz.import-control.csv) rejects a valid extended fixture with `native_global_btf_storage_mismatch: extended`. The later [host controls](i-flexible-var-btf-20261005.tar.gz.host-controls.csv) retain successful encoding and import regressions; the shorter mismatching allocation stays unsupported according to the producer report. Host codegen remains separate from the BTF-only guest.
+
+The supposed headerless `r-native-inventory.tsv` is actually one `BTF_INVENTORY` key/value marker emitted by [global-var-btf.c](../../../experiments/i-indirect/global-var-btf.c). Its named fields are now in the metadata extract. The matching [R layout](i-flexible-var-btf-20261005.tar.gz.r-native-layout.csv) describes the separately built in-progress native image. Its extra variables are neither new I guest admissions nor composition outcomes, and the saved R compiler predates this import repair.
+
+Current assessment: the [producer report](../toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md#initialized-flexible-array-storage) accurately separates real allocation extent, source type and provider execution. Later fresh-image rounds in that document retain lookup improvements followed by verifier failures, rather than an isolated running gain from this metadata step. Native-global imports and coexistence are retired; real flexible-tail bounds remain an independent compiler obligation under today's typed memory model. No current WK gain or whole-kernel execution follows.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[2].paragraphs,8
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].path,docs/history/data/lessons-continuation-and-results-review-20261010.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].text,"# Continuation and results review source collection
+
+Recorded from `results/lessons-continuation-and-results-review-20261010/`. LS collected committed history, idioms, design changes and changed data analyses between `fcf7e2104` and `a727222b5`. The compressed source inventory, scope, selected patch and complete delta bodies are reading inputs; the [review scope](lessons-continuation-and-results-review-20261010.review-scope.csv) records that collection and the [changed analyses](lessons-continuation-and-results-review-20261010.changed-analysis.csv) identifies its prose selection.
+
+Current assessment: this is preparation for a source review, with no completed reading assessment retained in this run. The scope's planned sequential reading is not evidence that reading finished. It contains no compiler or KVM execution and establishes no new admission, replacement or WK result. Raw remains held pending the LS producer's committed assessment.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[3].paragraphs,5
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].path,docs/history/data/p-shuffle-pressure-20261010.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].text,"# p-shuffle-pressure-20261010.tar.gz
+
+Recorded 2026-10-10 from `results/p-shuffle-pressure-20261010.tar.gz`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/p-asm-files/BATCH.md](../../../experiments/p-asm-files/BATCH.md):
+
+> Shuffle-pressure CSV cites
+> `results/p-shuffle-pressure-20261010.tar.gz`
+> (expanded `results/p-shuffle-pressure-20261010/`). LLVM 18.1.3, frozen WK
+> `110731` backend; only SHA RORX receives backend checks. Four retained all-120
+> MC reports preserve image definitions; the outlined trial adds one private
+> IR helper. No stock load, differential execution or whole-image compile run.
+> Constant propagation queries masks with arguments and architectural unknowns
+> overdefined; it does not rewrite native branches. Raw retains failed builds,
+> the erased-builder-anchor crash and corrected candidates. Latest WK `132432`
+> has no admission losses. Raw also retains the CSV whitespace failure and
+> LF repair (515 parsed records unchanged). Its core hubs still fail at protected MOV64/type 20
+> (`sized_strscpy`, missing configured instruction binding), GS MOV64
+> (`copy_from_kernel_nofault`, U), and GS MOV32 (`_prb_read_valid`, U).
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `p-shuffle-pressure-20261010/diagnostics/schedule.log`: error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+- `p-shuffle-pressure-20261010/diagnostics/optimized.log`: error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size.
+- `p-shuffle-pressure-20261010/diagnostics/candidate-all.json`: failure_clusters.REP MOVSB exception recovery requires its image descriptor=1
+- `p-shuffle-pressure-20261010/csv-publication-check.log`: +core_hub,WK132432,sized_strscpy,assembly-requirements,0,error: unlowered x86 assembly: exception opcode=MOV64rm type=20 data=20 fixup=.text:3; recovery register state requires binding in sized_strscpy at line 1289962,results/wk-20261010T132432Z/per-function.jsonl.gz
+- `p-shuffle-pressure-20261010/csv-publication-check.log`: +trial_failure,IRBuilder anchor,,segmentation_fault,1,Builder insertion point retained erased first result load; fresh builder per live result fixes it,diagnostics/erased-anchor-crash.log
+- `p-shuffle-pressure-20261010/csv-publication-check.log`: +trial_failure,SmallVector capacity,,compile_failure,1,LLVM 18 rejects default inline capacity for a 648-byte record; explicit zero capacity builds,diagnostics/constant-build.log
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 873 regular files and read 44 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [p-shuffle-pressure-20261010.tar.gz.001.csv](p-shuffle-pressure-20261010.tar.gz.001.csv), [p-shuffle-pressure-20261010.tar.gz.002.csv](p-shuffle-pressure-20261010.tar.gz.002.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[4].paragraphs,17
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].path,docs/history/data/proto-bpf-private-record-continuation-20261010.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].text,"# proto-bpf-private-record-continuation-20261010
+
+Recorded 2026-10-10 from `results/proto-bpf-private-record-continuation-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [experiments/proto/bpf-private-record-continuation/README.md](../../../experiments/proto/bpf-private-record-continuation/README.md):
+
+> **Raw:** `results/proto-bpf-private-record-continuation-20261010/`. This analysis
+> and 12 adjacent CSVs (13,977 bytes total) cover one successful KVM run and its
+> host build/code diagnostics. Complete stock logs, KVM output, source snapshots,
+> BPF/native/JIT code and byte-exact archived scratch remain compressed. Harness
+> stdout is unbuffered so load warnings do not split check records. Only archived
+> scratch retires after this analysis and extracts are pushed; raw stays.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `proto-bpf-private-record-continuation-20261010/checks.txt.gz`: libbpf: prog 'full16_entry': BPF program load failed: -E2BIG
+- `proto-bpf-private-record-continuation-20261010/checks.txt.gz`: libbpf: prog 'full16_entry': failed to load: -E2BIG
+- `proto-bpf-private-record-continuation-20261010/checks.txt.gz`: libbpf: failed to load object '/objects/0.o'
+- `proto-bpf-private-record-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
+- `proto-bpf-private-record-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
+- `proto-bpf-private-record-continuation-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=34.0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 135 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [proto-bpf-private-record-continuation-20261010.001.csv](proto-bpf-private-record-continuation-20261010.001.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[5].paragraphs,17
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].path,docs/history/data/px1-rollback-packet-pipe-drain-20261010a.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].text,"# Packet-pipe rollback removes bytes a short read never returns
+
+Recorded from `results/px1-rollback-packet-pipe-drain-20261010a/`. A native C module and C++ client built with GCC/G++ 13.3.0 run in four-vCPU KVM on Linux 7.1.8-00269-gb809cfaaf37b-dirty #63; GNU ld 2.42 and QEMU 8.2.2 are retained. This is a native pipe experiment, with no eBPF admission or compiler change. The [owner analysis](../../../experiments/proto/rollback-packet-pipe-drain/analysis.md) describes the executed fixture.
+
+Fresh nonblocking ordinary and packet (`O_DIRECT`) pipes receive module-owned uppercase bytes and another process's lowercase bytes. Socket handshakes fix writer order; both writers finish before rollback, and the receiver starts afterward. Full writes fit the pipe. The fixture injects EIO and restores local generation, counter, status and result fields. It compares draining everything, reading once with capacity equal to the module's write, and a separately executed matched failure before that write.
+
+The [case and verdict extract](px1-rollback-packet-pipe-drain-20261010a.cases.csv) preserves payloads, controls, buffer occupancy, flags, restored state and timing. Full draining removes the other writer's bytes too. A count-limited read can consume the wrong producer's packet; a short packet read removes its uncopied tail, and a positive short return can leave the module's packet queued. A received length matching the control can still contain the wrong bytes. Restoring local fields does not restore the pipe's observed history.
+
+The inherited `discarded_bytes` field measures copied drain bytes. `removed_bytes` measures the independent queue-occupancy difference; `unreported_bytes` is their difference. Those quantities must remain separate. Ordinary writes merge into a buffer, while packet writes retain separate buffers. The extract repairs only the specifically observed input-device, watchdog and terminal-result insertions in its parsing view; retained fragments identify every repair and raw remains unchanged. See the [serial-record lesson](../../lessons/interleaved-serial-records.md) and [packet-pipe lesson](../../lessons/px1-packet-pipe-read-removes-more-than-return.md).
+
+Current assessment: all designed comparisons complete, including deliberate history mismatches. Rollback timings include instrumentation and exclude snapshots, ioctl, process joins and receiver reads; they are no general replacement bound or strategy ranking. No concurrent receiver, partial write, mode transition, code publication, migration or reclamation is tested. This native fixture supplies no Linux transaction guarantee or WK gain.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[6].paragraphs,8
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].path,docs/history/data/px1-sleeping-pipe-packet-mode-20261010a.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].text,"# px1-sleeping-pipe-packet-mode-20261010a
+
+Recorded 2026-10-10 from `results/px1-sleeping-pipe-packet-mode-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 sleeping pipe packet mode 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `px1-sleeping-pipe-packet-mode-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px1-sleeping-pipe-packet-mode-20261010a/summary.txt`: PX1_ROW index=0 initial=0 final=0 progress=0 tail_bytes=1 hold_ms=3 repeat=0 total_write=1 write_result=1 initial_mode=0 changed_mode=0 parked_state=1 parked_on_cpu=0 parked_waiters=1 before_slots=1 before_bytes=4096 before_flags=16 changed_slots=1 changed_bytes=4096 changed_flags=16 after_slots=1 after_bytes=1 after_flags=16 empty_waiters=1 errors=0 write_begin_ns=2661651979 parked_ns=2661941009 changed_ns=2665502189 write_end_ns=2665574629 write_ns=3922650 switch_begin_ns=2665499969 switch_end_ns=2665501069 switch_ns=1100 read_begin_ns=2665502659 read_end_ns=2665524369 page_bytes=4096 page_errors=0 tail_first=65 remaining_read=-1
+- `px1-sleeping-pipe-packet-mode-20261010a/summary.txt`: PX1_ROW index=1 initial=0 final=0 progress=0 tail_bytes=1 hold_ms=3 repeat=1 total_write=1 write_result=1 initial_mode=0 changed_mode=0 parked_state=1 parked_on_cpu=0 parked_waiters=1 before_slots=1 before_bytes=4096 before_flags=16 changed_slots=1 changed_bytes=4096 changed_flags=16 after_slots=1 after_bytes=1 after_flags=16 empty_waiters=1 errors=0 write_begin_ns=2697777969 parked_ns=2697897709 changed_ns=2703125739 write_end_ns=2703299579 write_ns=5521610 switch_begin_ns=2703123699 switch_end_ns=2703124719 switch_ns=1020 read_begin_ns=2703126209 read_end_ns=2703144799 page_bytes=4096 page_errors=0 tail_first=65 remaining_read=-1
+- `px1-sleeping-pipe-packet-mode-20261010a/summary.txt`: PX1_ROW index=2 initial=0 final=0 progress=0 tail_bytes=1 hold_ms=20 repeat=0 total_write=1 write_result=1 initial_mode=0 changed_mode=0 parked_state=1 parked_on_cpu=0 parked_waiters=1 before_slots=1 before_bytes=4096 before_flags=16 changed_slots=1 changed_bytes=4096 changed_flags=16 after_slots=1 after_bytes=1 after_flags=16 empty_waiters=1 errors=0 write_begin_ns=2748431269 parked_ns=2748527909 changed_ns=2770223459 write_end_ns=2770299599 write_ns=21868330 switch_begin_ns=2770220009 switch_end_ns=2770221489 switch_ns=1480 read_begin_ns=2770224129 read_end_ns=2770249199 page_bytes=4096 page_errors=0 tail_first=65 remaining_read=-
+- `px1-sleeping-pipe-packet-mode-20261010a/summary.txt.gz`: PX1_CLIENT cases=64 mixed_writes=16 tail_missing=96 status=pass
+- `px1-sleeping-pipe-packet-mode-20261010a/summary.txt.gz`: [    6.963735] PX1_RESULT cases=64 status=pass
+- `px1-sleeping-pipe-packet-mode-20261010a/summary.txt.gz`: PX1_EXIT=0
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 7 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px1-sleeping-pipe-packet-mode-20261010a.001.csv](px1-sleeping-pipe-packet-mode-20261010a.001.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[7].paragraphs,16
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].path,docs/history/data/px3-movbe-fault-conversion-20261010-01.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].text,"# px3-movbe-fault-conversion-20261010-01
+
+Recorded 2026-10-10 from `results/px3-movbe-fault-conversion-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+Experiment context and CSV data: [experiments/proto/movbe-fault-conversion/README.md](../../../experiments/proto/movbe-fault-conversion/README.md).
+
+Recorded command/input/tool observations:
+
+- `px3-movbe-fault-conversion-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-movbe-fault-conversion-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px3-movbe-fault-conversion-20261010-01/audit-summary.json.gz`: totals.failures=0
+- `px3-movbe-fault-conversion-20261010-01/probe-disassembly.log.gz`: 2d4: R_X86_64_PLT32	__stack_chk_fail-0x4
+- `px3-movbe-fault-conversion-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-movbe-fault-conversion-20261010-01/audit-summary.json.gz`: totals.cases=288
+- `px3-movbe-fault-conversion-20261010-01/audit-summary.json.gz`: totals.interrupts=144
+- `px3-movbe-fault-conversion-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.623006] PX3_MOVBE_TAIL context=1 width=8 source_slot=2 pattern=3 flag_slot=1 kind=2 value_errors=0 flag_errors=0 fault_errors=0 elapsed_ns=1250 wait_ns=534840 context_errors=0 timeout=0
+- `px3-movbe-fault-conversion-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.623008] PX3_MOVBE_RESULT cases=288 interrupts=144 faults=192 successes=96 unsafe_differences=40 failures=0
+- `px3-movbe-fault-conversion-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.665921] busybox (76) used greatest stack depth: 13800 bytes left
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px3-movbe-fault-conversion-20261010-01.001.csv](px3-movbe-fault-conversion-20261010-01.001.csv), [px3-movbe-fault-conversion-20261010-01.002.csv](px3-movbe-fault-conversion-20261010-01.002.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[8].paragraphs,17
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].path,docs/history/data/px3-word-byte-swap-carry-20261010-01.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].text,"# px3-word-byte-swap-carry-20261010-01
+
+Recorded 2026-10-10 from `results/px3-word-byte-swap-carry-20261010-01`. Run date 2026-10-10 (name); lane PX3. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px3 word byte swap carry 20261010 01. The commands, tables and diagnostics below define the recoverable scope.
+
+Recorded command/input/tool observations:
+
+- `px3-word-byte-swap-carry-20261010-01/linux-console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+
+Observed results (source statements, including failed attempts):
+
+- `px3-word-byte-swap-carry-20261010-01/audit-summary.json.gz`: totals.failures=0
+- `px3-word-byte-swap-carry-20261010-01/probe-disassembly.log.gz`: 2de: R_X86_64_PLT32	__stack_chk_fail-0x4
+- `px3-word-byte-swap-carry-20261010-01/linux-summary.txt.gz`: PX3_EXIT=0
+- `px3-word-byte-swap-carry-20261010-01/audit-summary.json.gz`: totals.cases=288
+- `px3-word-byte-swap-carry-20261010-01/audit-summary.json.gz`: totals.interrupts=144
+- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    4.664582] PX3_WORDSWAP_TAIL context=1 width=2 source_slot=2 pattern=7 flag_slot=1 kind=2 value_errors=0 flag_errors=0 fault_errors=0 consumer_errors=0 expected_carry=1 elapsed_ns=930 wait_ns=531590 context_errors=0 timeout=0
+- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    4.664585] PX3_WORDSWAP_RESULT cases=288 interrupts=144 faults=192 successes=96 carry_differences=16 failures=0
+- `px3-word-byte-swap-carry-20261010-01/guest-logs.tar.gz:kernel.log`: [    4.716556] busybox (74) used greatest stack depth: 13800 bytes left
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+CSV extracts: [px3-word-byte-swap-carry-20261010-01.001.csv](px3-word-byte-swap-carry-20261010-01.001.csv), [px3-word-byte-swap-carry-20261010-01.002.csv](px3-word-byte-swap-carry-20261010-01.002.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[9].paragraphs,16
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].path,docs/history/data/sc-code-dependencies-20261010.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].text,"# sc-code-dependencies-20261010
+
+Recorded 2026-10-10 from `results/sc-code-dependencies-20261010`. Run date 2026-10-10 (name); lane SC. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc code dependencies 20261010. The commands, tables and diagnostics below define the recoverable scope.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+Observed results (source statements, including failed attempts):
+
+- `sc-code-dependencies-20261010/batch-build.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+- `sc-code-dependencies-20261010/batch-build-complete-libs.log`: tools/componentizer/whole_kernel/../idioms/../btf_image.h:4:10: fatal error: 'bpf/btf.h' file not found
+- `sc-code-dependencies-20261010/batch-build.log`: 1 error generated.
+- `sc-code-dependencies-20261010/lazy-units.log`: prepared contracts PASS
+- `sc-code-dependencies-20261010/controls.log`: initializer cycles, aliases, function values, declarations, retention/debug exclusions: pass
+- `sc-code-dependencies-20261010/unit-context.log`: PASS: observed unused-kind miss, stable unit bytes, retained changed metadata, identical full IR and BPF ELF
+
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 18 regular files and read 18 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- sc-code-dependencies-20261010/roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
+
+CSV extracts: [sc-code-dependencies-20261010.001.csv](sc-code-dependencies-20261010.001.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[10].paragraphs,17
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].path,docs/history/data/sc-code-transport-fields-20261009-archive-audit.json.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].text,"# Code-transport archive audit
+
+Raw: `results/sc-code-transport-fields-20261009-archive-audit.json`. [Key CSV](sc-code-transport-fields-20261009-archive-audit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved archive/source comparison | None; metadata only | No differential execution. |
+
+## Current result and open problems
+
+The CSV preserves the saved archive inventory, owned-source identities and compiler checks. This is bookkeeping for the [compiler record](sc-code-transport-fields-20261009.tar.gz.md); it establishes no stock admission or guest execution.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `4dd39fe3`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[11].paragraphs,8
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].path,docs/history/data/sc-code-transport-fields-20261009-commit.json.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].text,"# Code-transport publication record
+
+Raw: `results/sc-code-transport-fields-20261009-commit.json`. [Key CSV](sc-code-transport-fields-20261009-commit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved source publication | None; metadata only | No differential execution. |
+
+## Current result and open problems
+
+The CSV preserves the source commit, archive path, reported push status and verified owned-path comparisons. These are historical publication observations, with no admission or execution result. The [compiler record](sc-code-transport-fields-20261009.tar.gz.md) owns the substantive result.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `4dd39fe3`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[12].paragraphs,8
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].path,docs/history/data/sc-code-transport-fields-20261009.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].text,"# Native code transport: retained alternatives
+
+Raw: `results/sc-code-transport-fields-20261009.tar.gz`. [Key CSV](sc-code-transport-fields-20261009.tar.gz.001.csv); [all companion CSVs](INDEX.md) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Exact code transport retains every native slot alternative | 0 credited; saved full WK admission pending | Same final compiler control passes after the rule and fails before it; saved KVM differential pending. |
+
+## Current result and open problems
+
+The CSV preserves final effect accounting against SC baseline `90154cc3`. Exact code-slot transport retains every native alternative. Existing fields, nominal targets, prototypes, callback arguments, assembly body calls, static bindings, object effects and source identities remain retained. One existing copy source and seven call summaries gain an unresolved-field-write effect; ambiguous fields select no target or prototype. Producer sets expand and no field closes. Effect refinements establish no new admission.
+
+Saved guarded and merged builds and static/indirect compiler suites pass. The identical final C++ control compiles under the baseline and fails the new native code-slot assertion; the candidate passes. Canonical IR/BTF and fixed dependency inputs remain stable. The earlier assembly ELF was read from the existing archive into memory; its comparison with the changed canonical ELF remains recorded.
+
+Saved WK 121314 and fixed CORE priority membership are historical references. The earlier [write-domain record](sc-ambiguous-write-domains-20261009.tar.gz.md) now preserves priority observations in committed CSVs; its raw was retired. No new CORE site, selected target, closed source set, KVM execution or stock admission is inferred. Full WK attribution and separate native/BPF differential remained pending in this saved record.
+
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `4dd39fe3`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[13].paragraphs,10
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].path,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].text,"# sc merged storage effects 20261009
+
+Raw: `results/sc-merged-storage-effects-20261009.tar.gz`. [Recovered key CSV](sc-merged-storage-effects-20261009.tar.gz.001.csv) and its [companion pages](INDEX.md) preserve the saved evidence. [Earlier key selection](sc-merged-storage-effects-20261009.tar.gz.key.csv) retains the original capped observations with historical limits labelled. This review reads retained raw only; no compiler, verifier or guest is launched.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve every incoming native storage span and callback overlay through pointer merges, including intermediate merged declarations and bounded offsets; scope unknown values to all overlapping call... | 0 credited; saved WK acceptance pending | Host compiler controls recorded; saved KVM differential pending. |
+
+## Current result and open problems
+
+The recovered pages record saved discovery fields, source and callback effects, unresolved-call distributions, compiler controls and failures. Large dependency/witness lists retain labelled collection lengths and per-field aggregates; sums over saved rows may overlap and do not measure distinct-function coverage. The earlier key extract remains as historical selection; its prior reader limits are labelled historical and are resolved by this raw reread. All current pages pass the reader's JSON/table/log inspection with no extraction limitations.
+
+The saved summary credits no newly admitted functions or closed call sets. Effect changes describe more precise accounting, not admission. Its WK and CORE references identify the original snapshot, not today's completed join. Static field/call reports remain unchanged where the saved checks say so. Compiler-control success is host evidence; a process exit or verifier processing line establishes no KVM differential. Full WK acceptance and KVM differential remain pending in this historical record.
+
+The original technical report and its recorded diagnostics remain in the recovered CSV. Original identities, null and false fields remain explicit; missing identities stay unknown. Selected repeated log lines retain occurrence counts and first/last source coordinates without their full ordering.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `4c41c02a`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[14].paragraphs,9
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].path,docs/history/data/sc-native-source-contracts-20261009.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].text,"# sc native source contracts 20261009
+
+Raw: `results/sc-native-source-contracts-20261009.tar.gz`. [Recovered key CSV](sc-native-source-contracts-20261009.tar.gz.001.csv) and its [companion pages](INDEX.md) preserve the saved evidence. [Earlier key selection](sc-native-source-contracts-20261009.tar.gz.key.csv) retains the original capped observations with historical limits labelled. This review reads retained raw only; no compiler, verifier or guest is launched.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Exclude data effects of a complete record allocation only across every matching native source declaration, keeping nominal field identity ambiguous | 0 credited; saved WK acceptance pending | Host compiler controls recorded; saved KVM differential pending. |
+
+## Current result and open problems
+
+The recovered pages record saved discovery fields, source and callback effects, unresolved-call distributions, compiler controls and failures. Large dependency/witness lists retain labelled collection lengths and per-field aggregates; sums over saved rows may overlap and do not measure distinct-function coverage. The earlier key extract remains as historical selection; its prior reader limits are labelled historical and are resolved by this raw reread. All current pages pass the reader's JSON/table/log inspection with no extraction limitations.
+
+The saved summary credits no newly admitted functions or closed call sets. Effect changes describe more precise accounting, not admission. Its WK and CORE references identify the original snapshot, not today's completed join. Static field/call reports remain unchanged where the saved checks say so. Compiler-control success is host evidence; a process exit or verifier processing line establishes no KVM differential. Full WK acceptance and KVM differential remain pending in this historical record.
+
+The original technical report and its recorded diagnostics remain in the recovered CSV. Original identities, null and false fields remain explicit; missing identities stay unknown. Selected repeated log lines retain occurrence counts and first/last source coordinates without their full ordering.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `4c41c02a`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[15].paragraphs,9
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].path,docs/history/data/sc-source-domains-20261009.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].text,"# sc source domains 20261009
+
+Raw: `results/sc-source-domains-20261009.tar.gz`. [Recovered key CSV](sc-source-domains-20261009.tar.gz.001.csv) and its [companion pages](INDEX.md) preserve the saved evidence. [Earlier key selection](sc-source-domains-20261009.tar.gz.key.csv) retains the original capped observations with historical limits labelled. This review reads retained raw only; no compiler, verifier or guest is launched.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Retain the actual native first-member container at offset zero; combine source views only through native record embedding | 0 credited; saved WK acceptance pending | Host compiler controls recorded; saved KVM differential pending. |
+
+## Current result and open problems
+
+The recovered pages record saved discovery fields, source and callback effects, unresolved-call distributions, compiler controls and failures. Large dependency/witness lists retain labelled collection lengths and per-field aggregates; sums over saved rows may overlap and do not measure distinct-function coverage. The earlier key extract remains as historical selection; its prior reader limits are labelled historical and are resolved by this raw reread. All current pages pass the reader's JSON/table/log inspection with no extraction limitations.
+
+The saved summary credits no newly admitted functions or closed call sets. Effect changes describe more precise accounting, not admission. Its WK and CORE references identify the original snapshot, not today's completed join. Static field/call reports remain unchanged where the saved checks say so. Compiler-control success is host evidence; a process exit or verifier processing line establishes no KVM differential. Full WK acceptance and KVM differential remain pending in this historical record.
+
+The original technical report and its recorded diagnostics remain in the recovered CSV. Original identities, null and false fields remain explicit; missing identities stay unknown. Selected repeated log lines retain occurrence counts and first/last source coordinates without their full ordering.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `4c41c02a`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[16].paragraphs,9
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].path,docs/history/data/u-register-feedback-20261004.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].text,"# Cumulative registration feedback with frozen loader objects
+
+Recorded from `results/u-register-feedback-20261004.tar.gz`. The historical U trial compares prior and cumulative native kfunc priority sets on pinned Linux source `f696333e3`, using the same LTO configuration, frozen Clang/LLVM 18.1.3 cut objects and loader in four-vCPU KVM batches. The [guest observations](u-register-feedback-20261004.tar.gz.guest-batches.csv) retain distinct control #1 and candidate #2 Linux 7.1.8 images, both Clang/LLD 18.1.3 builds. Their generated include is the reported source difference; required operation IDs match.
+
+The [registration extract](u-register-feedback-20261004.tar.gz.registrations.csv) and [per-function coverage](u-register-feedback-20261004.tar.gz.coverage.csv) retain the actual paired sets and unchanged admitted set. The [first failures](u-register-feedback-20261004.tar.gz.first-failures.csv) and [diagnostic differences](u-register-feedback-20261004.tar.gz.diagnostic-delta.csv) show `proc_root_lookup` and `proc_pid_lookup` moving past `name_to_int` permission to the verifier's `struct qstr` scalar-field argument restriction. Those are later failures, not admissions. The [summary](u-register-feedback-20261004.tar.gz.summary.csv) separates the frozen source cohort's earlier verdicts from the new paired image loads; it is not a one-variable regression comparison against that older cohort.
+
+The [raw load returns](u-register-feedback-20261004.tar.gz.load-outcomes.csv) agree with both paired admitted sets and preserve intact physical return records. A watchdog message splits `14216`'s failed case token; the [serial fragments](u-register-feedback-20261004.tar.gz.serial-fragments.csv) retain both exact halves and the observed insertion. Removing only that message in a parsing view yields the complete failed return, without supplying missing values; it remains separate from intact physical records. The [serial lesson](../../lessons/interleaved-serial-records.md) applies. Guest workload end markers precede the ioperm/init shutdown panic, which remains visible in the batch extract and supplies no eBPF kernel boot. Successful loads at synthetic entries do not mean the source bodies executed. The separate composed route was not rerun.
+
+The [object-staging extract](u-register-feedback-20261004.tar.gz.object-staging.csv) retains every selected loader path. An [earlier interrupted copy](u-register-feedback-20261004.tar.gz.interruption.csv) lost a producer-owned object; the subsequent loader stages even objects needing no map normalization before starting guests. The [artifact ownership lesson](../../lessons/experiment-scratch-ownership.md) distinguishes the retained failure from its completed recovery.
+
+The [operation-ID extract](u-register-feedback-20261004.tar.gz.operation-ids.csv) names headerless operation/decimal image-local BTF-function-ID pairs using historical [image lookup](https://github.com/eunomia-bpf/ebpfos/blob/3a5f4a470/tools/componentizer/plan/koperation_image_ids.sh). These IDs are descriptive inputs, not field authority, lifetime or current-image acceptance. The [schema lesson](../../lessons/headerless-result-tables.md) applies.
+
+Current assessment: cumulative registration changed a diagnostic frontier without improving admission or composition. The [historical producer report](https://github.com/eunomia-bpf/ebpfos/blob/d3a324743/experiments/u-imports/REGISTRATION-FEEDBACK.md) remains the paired-run analysis; the later [global-data feature probe](../../../experiments/u-imports/GLOBAL-DATA-PROBE.md) is a separate experiment using this candidate as its baseline. Native imports, syscall-hook registration and coexistence are retired by today's design, so these historical loads establish no current WK gain.
+
+Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[17].paragraphs,9
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].path,docs/history/data/v-offset-next-20261010.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].text,"# Offset extraction preparation
+
+Recorded from `results/v-offset-next-20261010/`. The [preparation extract](v-offset-next-20261010.preparation.csv) retains literal extraction observations and peak-memory output from `extract.log`. The run currently retains no invocation, named function table, compiler identity, stock load or terminal KVM result, so the bare numerical observations are not assigned invented function names.
+
+Current assessment: active V preparation only. An extraction line establishes neither a successfully compiled body nor admission or equivalent execution. Raw remains held for the producing lane's completed evidence; no WK gain follows.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[18].paragraphs,5
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].path,docs/history/data/v-sret-results-20261010.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].text,"# Structure-return extraction preparation
+
+Recorded from `results/v-sret-results-20261010/`. This initial snapshot retains only an extraction log. The [preparation extract](v-sret-results-20261010.preparation.csv) preserves its observations; it establishes no stock admission or equivalent returned-record storage.
+
+The producer subsequently archived the expanded directory as `results/v-sret-results-20261010.tar.gz`. Its [completed analysis](v-sret-results-20261010.tar.gz.md) and [outcomes](v-sret-results-20261010.tar.gz.outcomes.csv) separately record actual stock admission and native/BPF comparisons. The preparation directory disappeared outside DA and receives no DA freed-space credit. Current assessment: the preparation remains distinct from those later executed outcomes.
+
+Storage, date and raw status are in the [index](INDEX.md). No compiler or guest was run for this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[19].paragraphs,5
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].path,docs/history/data/v-sret-results-20261010.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].text,"# Integer structure-return ABI, stock admission and returned-record comparison
+
+Recorded from `results/v-sret-results-20261010.tar.gz`. Clang/LLVM 18.1.3 selects original Linux `build_open_how` and `rtc_ktime_to_tm` bodies from canonical `20261006-2d3e88d9f` IR. LLVM BPF rejects their native aggregate-return convention even when the IR function returns void through an `sret` output parameter. The generic integer-record rule removes that native ABI attribute consistently from declarations and definitions, retains explicit output writes and call operands, and supplies compiler-owned output extent and parameter metadata. It preserves the logical C result type.
+
+The [attempt extract](v-sret-results-20261010.tar.gz.attempts.csv) retains the initial code-generation failures, LLVM debug-array iterator build failure and malformed no-debug fixture. The [iterator lesson](../../lessons/llvm-debug-arrays-need-iterator-copy.md) and [fixture lesson](../../lessons/debug-removal-invalidated-ir-fixture.md) describe their repairs. Successful host controls remain [separate](v-sret-results-20261010.tar.gz.host-controls.csv): native ABI and idempotence, shifted parameter indices, matching linkage and incompatible/unsupported shapes. These host tests are diagnostics, not guest admission.
+
+The [outcomes](v-sret-results-20261010.tar.gz.outcomes.csv) retain stock admission of `build_open_how` on canonical Linux #10 with unchanged verifier and budgets. The recorded nonzero errno accompanies a successful loader return and is not a failed load. Native/BPF differential runs use four-vCPU KVM on canonical native #10 and separate BPF #108; the [guest observations](v-sret-results-20261010.tar.gz.guest-scope.csv) preserve those identities. After lowering, both selected bodies emit code, but no stock admission or execution of `rtc_ktime_to_tm` is retained.
+
+The narrower and wider differential samples remain distinct in the outcome extract. Both compare returned record bytes without observed differences; the wider sample exercises nonzero mode and path records absent from the initial narrow sample. The constant wrapper return word describes observed extent, not the record contents. This recurrence is documented in the [input-sampling lesson](../../lessons/multivariate-input-sampling.md).
+
+Current assessment: this is bounded evidence that the integer-record output convention can compile and admit this original Linux body while retaining its sampled returned record. It is neither exhaustive equivalence nor admission of pointer-containing aggregates, a whole-kernel boot or a measured WK gain. The [producer report](../../../experiments/v-verifier/INTEGER-SRET-ABI-20261010.md) and [BPF call-ABI lesson](../../lessons/bpf-call-abi.md) describe the supported rule. The earlier [preparation record](v-sret-results-20261010.md) is a separate snapshot.
+
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[20].paragraphs,8
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].path,docs/history/data/v-type-writer-spans-20261008.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].text,"# Type writer spans: retained evidence
+
+Raw: `results/v-type-writer-spans-20261008.tar.gz`. [Key CSV](v-type-writer-spans-20261008.tar.gz.001.csv) preserves saved commands, diagnostics and observations; [table review](v-type-writer-spans-20261008.tar.gz.table-review.csv) preserves the complete unnamed table, source lookup, saved comparisons and prior technical report. This review launches no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Recognize source bitfield writer spans while preserving nullable storage and source ABI | Original CORE admission unmeasured | Initial and compatible `v_bitfield_outputs` saved guest comparisons each pair 4,096 cases with zero differences. |
+
+## Current result and open problems
+
+Saved LLVM 18.1.3 checks retain source ABI, executable bytes and NULL semantics, exclude pointer-overlapping, const and tagged layouts, and preserve idempotence. Early diagnostics did not test one-body extraction; later compatible/product/regression checks did. The early missing `P_X86_TABLE` failure and incomplete `llvm::Module` build diagnostic remain in the extracts.
+
+Saved whole-image LLVM verification is a historical host diagnostic. Original `ptrace_fill_bp_fields` retains source ABI and executable bytes and reaches BPF codegen; its admission and execution remain unmeasured. Unchanged parameter-tag totals do not measure contract strength. Stock limits remain unchanged. The two saved comparisons are distinct cohorts and establish only their bounded inputs, including conditional writes, unchanged high fields, wrapping middle fields and large inputs.
+
+The unnamed `changed-contracts.tsv` remains unresolved. Its saved build argv names `.build/v-type-writer-spans-20261008/bitfield-contracts.cpp`, but that source is absent from the archive and the current named build directory. Numeric or type-like cells cannot supply column authority. The table review retains every cell by position and explicitly preserves this limitation.
+
+## Retention
+
+The published [INDEX](INDEX.md) records raw removed after push `7dfc970a` by concurrent cleanup. The schema remains unresolved. The table review preserves every positional cell and the build argv; no raw reread or recovery of the missing producer can now be promised. Saved comparison/check data remains available in both CSVs.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[21].paragraphs,9
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].path,docs/history/data/v-wk-type-regressions-20261009.tar.gz.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].text,"# Saved WK type-regression compiler repairs: historical evidence
+
+Raw: `results/v-wk-type-regressions-20261009.tar.gz`. Original key data: [v-wk-type-regressions-20261009.tar.gz.001.csv](v-wk-type-regressions-20261009.tar.gz.001.csv), [v-wk-type-regressions-20261009.tar.gz.002.csv](v-wk-type-regressions-20261009.tar.gz.002.csv), [v-wk-type-regressions-20261009.tar.gz.003.csv](v-wk-type-regressions-20261009.tar.gz.003.csv).
+[Source/schema extract](v-wk-type-regressions-20261009.tar.gz.schema.csv) preserves all four original tables,
+actual saved writers/consumers, small saved JSON and the previous analysis's
+technical observations. This review ran no compiler, verifier or guest.
+
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved WK type-regression compiler repairs | Unmeasured; no Linux-function/WK credit | Named and final 64-bit atomic-output guest comparisons each pair 4,096 cases with zero differences; cohorts retained separately. |
+
+## Current result and open problems
+
+Compiler base `46c9f111` plus the recorded repairs and execution image #108 remain historical inputs. Four compiler comparisons, focused checks, separate native/eBPF boots and both baseline rejections are preserved. Existing writer tests fail identically before/after on `hidden_pointer` and `partial_union`; those failures remain diagnostic limitations. Original Linux-function admission deltas are not attributed from bounded fixture results or today's whole-image gain.
+
+Source/compiler identities, commands and failed attempts remain in CSV.
+Host replay, source inventories and artifact/ELF classifications are build
+diagnostics, with no boot/BusyBox or concurrency proof. Original large lists
+retain their selected counts/distributions; repeated log lines retain
+occurrence/first-last information rather than full repetition order.
+
+## Table meaning
+
+The ownership declarations and decimal expected IDs match historical
+`e3a8a9736` and `1f8543dc9`: owned pointer/count declarations and `zero owner
+field` are distinct directives; IDs belong to the historical fixture image.
+The other two tables already have explicit distinct named headers. Their
+saved C++ writer and image-ID consumer confirm recipe/opcode/encoding,
+operation, descriptor, service and ABI fields. Recipe proof/hash labels
+record historical catalog data; they establish no new proof, admission or
+current-image identity. Exact fixture-table comparison also matches
+`1f8543dc9`. The removed migration route is not restored.
+
+## Retention
+
+Raw removed after this analysis and its CSV were pushed (commit `96c01ce8`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[22].paragraphs,10
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].path,docs/history/data/wk-20261010T152947Z.md
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].text,"# wk-20261010T152947Z
+
+Recorded 2026-10-10 from `results/wk-20261010T152947Z`. Run date 2026-10-10T15:29:47Z (name); lane WK. Storage and raw availability are recorded in the [inventory](INDEX.md).
+
+The existing committed document records experiment context and inputs:
+
+From [docs/history/wk-runs/wk-20261010T152947Z-start.md](../../../docs/history/wk-runs/wk-20261010T152947Z-start.md):
+
+> Raw: `results/wk-20261010T152947Z/`. Invocation and actual input/artifact extract. This records the active watcher's handoff after the audited canonical `132432` batch; it makes no completed-replay, new-KVM-verdict or changed-rule latency claim. Completed baseline: **13,932 compiled / 2,904 own-body admitted / 2,696 closure-complete** out of 20,965 originals, with 344 auxiliaries in its inventory.
+
+Recorded command/input/tool observations:
+
+- Inspection scope: `WK raw excluded from inspection and cleanup; use its committed lane report`.
+
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+
+Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+
+Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
+
+Key-data format revision: 2.
+
+Reader inspection version: 1.
+
+Extraction limitations (current raw availability is recorded in the inventory):
+
+- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
+
+CSV extracts: [wk-20261010T152947Z.001.csv](wk-20261010T152947Z.001.csv).
+"
+lessons-packet-and-private-review-20261010/changed-analysis-scope.json.gz,0,json,paths[23].paragraphs,15
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.source,03b7c8ff521fbe8e8f3faa9808b8a4728e6e8fbd
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.base,a727222b54cee7511d80c118c236cfe5a3ce8037
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,66
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,7742
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,4684
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.history_files,13474
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3537
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6362156903
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,125
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,records.length,13506
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,chronology.length,7742
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,66
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],4f3a8e9b2d15ac72fc70255b6a782ce64fa36811 2026-10-10 docs: distinguish stable loader bytes from coherent file acquisition
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],4f6da1758a45de6cbca47987ed8782ed17c32364 2026-10-10 docs(data): recover merged storage and native source effect records
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],a28747917646a889d5bfa3e567d054d1864ce8fd 2026-10-10 docs(data): record registration and typed-entry archive retirements
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],4c41c02a546bd42682539c7cbe55ba3a455d27ef 2026-10-10 docs(data): index recovered merged and native source extracts
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],b01fee5bece327a6cd8a259a178f896f808cb737 2026-10-10 docs: separate migrated build-cache and generated-file ownership failures
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],b5994b4dffa7f80d867383f9de4e677061e737e4 2026-10-10 docs(data): retire recovered merged and native source raw after push
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],cb4f7f1f9fc0328c7faa5a19343ed74d6d4d7f13 2026-10-10 WK: publish whole-image compilation and stock admission results
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],915f8bd84d1eabb8a4efa9c0c735cda8ec1093e6 2026-10-10 WK: publish measured analysis and CSV before retention
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],7e023e6f15fd7a6ac8e07ed096e8d65c43da11f9 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],e43f8a5e8c7c18e0376dd51a2a53b3268181b7a2 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],f2bd4947a0280582ca33c30c552ce8e107f5835e 2026-10-10 proto: measure unreported packet loss during rollback drains
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],c8e2e39af38526b4c521af898b0156e70efb91c2 2026-10-10 docs: checkpoint August loader and build-infrastructure audit
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],39f18f188d7152f6a8c460458a45a539a4e43c90 2026-10-10 docs(data): record merged and native source archive retirement
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],4caed91a6bddfeea331f8ae9bfe7ae48f27d344b 2026-10-10 docs: separate native sret and debug iterator requirements
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],59e43409bb6b2d52522ceaf3ece53ad4a55cf94b 2026-10-10 docs(m2): record published data recovery and raw retirement handoff
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],189b50809f9bcb8cb7efc1dc32cbd66bfbbc845b 2026-10-10 docs: complete saved-state bounds and register-effect lessons
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],85328e32dc65f33a1fb417102ba77d45956d09d2 2026-10-10 docs: merge October 4 missing-object evidence into artifact ownership lesson
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],426ae33853ca1564de171f9604813a705d02cfdd 2026-10-10 docs: complete shared-output rollback and result sampling trade-offs
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],c2dc96b969ab4b0c2b7417c6e42088dc15d943db 2026-10-10 Report withheld MC shuffle lowering and scoped stack failures
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],42970a8e90bb06e15fd31721bb8a15cf2672c138 2026-10-10 proto: measure byte conversion after faulting loads
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],c183d63bb16a53360ae8e867b694be20297afde4 2026-10-10 docs: preserve narrow atomic flags and scope sequential guest evidence
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],3c98a0ea8e4815000169f638b62b934edfd1e7cf 2026-10-10 Normalize MC shuffle evidence CSV line endings
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],2a80ed517196b874e2bcd647f5773a3c74d9e6f1 2026-10-10 docs: retain typed-load failures and empty-object controls from October 4
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],77ab5240af9b46478b844f999f08bd2f6b9e919d 2026-10-10 docs(data): distinguish retired writer-span raw from unresolved schema
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],4a3e3c0528613e0bf26ebfa5864f863fba45ed3c 2026-10-10 docs: separate archive audit memory and input-name traps
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],d818a51da3db8262a5402db512c76a08d41333eb 2026-10-10 docs: retain October 4 serial reconstruction and native-registration limits
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],88b2261f379c417c9e12cf00b6c1f37c70673220 2026-10-10 WK: publish full named delta and frozen incremental replay handoff
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],a88344ae4fa039b516c887cadfee3ed25e990129 2026-10-10 docs: distinguish constructor payload size from slab link and stride
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],683a304a5265fce31abdc293b5bdd47ab56f0bb2 2026-10-10 docs(data): preserve measured outcomes for lessons-continuation-and-results-review-20261010
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],8c01c01e7fd72ab605e2b5ce1cc3f8fff3acb358 2026-10-10 docs(data): preserve measured outcomes for px1-rollback-packet-pipe-drain-20261010a
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],d48642b044f661fe2bb19e29912d2cc6e895f17f 2026-10-10 docs(data): preserve measured outcomes for v-offset-next-20261010
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],509faa4fa38438498d0879d7b5e75e74d0c2b534 2026-10-10 docs(data): preserve measured outcomes for v-sret-results-20261010.tar.gz
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],4d072f70d6b2f48eb0d9eb9908ef94e356fe7fc7 2026-10-10 U: retain effect regression verdicts from completed WK round
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],93c58ef5dc844bd211a0e134e3678b3ebb118609 2026-10-10 WK: record post-publication named-delta control cleanup
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],bc47913d93d4c71dc20a0bd33fc93230bba84dd3 2026-10-10 docs: checkpoint narrow atomic and constructor-storage history audit
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],8bcabc2089cacc9586ec31826e7f9a264b59b704 2026-10-10 docs(m2): join completed WK 132432 per-function outcomes and CORE
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],969557a6debdb102c222a7b651042ad6e3f36b2e 2026-10-10 docs: clarify recovered diagnostic scope and derived-object staging fidelity
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],e858b05f6855fa1dd9a354886a2cfe3760d2ceb7 2026-10-10 proto: measure private stack continuation through stock BPF calls
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],a488209c52506d09882d39b62b35b226548cc389 2026-10-10 docs(data): resolve aged V regression table formats from saved source
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],951d928b2f827211b4850d17fade4d310258de1d 2026-10-10 docs: update October 1–6 collection after registration and typing recovery review
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],96c01ce8a133ad4b690dd3ece416deee7d2e2110 2026-10-10 docs(data): index aged V regression source-schema extract
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],8e0fb5e1340dce162d5c6edb6e9cdc6fe6c517a1 2026-10-10 docs(data): retire aged V regression raw after schema publication
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],cbc85f47f7b17414230455ab72be37a269284626 2026-10-10 docs(data): record aged V regression raw retirement
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],7424f8686528ef878fac5b7c4852b5798cd2f566 2026-10-10 docs: separate arena probe input origin from entry return refusal
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],1b79ee579a4d76078b2bec86e03b5f22efce0e63 2026-10-10 docs(data): resolve October 5 evidence for i-embedded-var-btf-20261005.tar.gz
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],b63568cf8f26299436826b8ae03c9d0188cc5d83 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],6dba498bd1fe6d13373f563973ed554058c6db7d 2026-10-10 docs(data): resolve October 5 evidence for i-entry-bridge-20261005.tar.gz
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],e09d33b4086f5a6cbe08488e6067575de72d730e 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],92526a573633e74c2dd7d181beacc62f9ba703d7 2026-10-10 docs(data): resolve October 5 evidence for i-flexible-var-btf-20261005.tar.gz
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],103f0b3d48b1e276459ea1f37cd6ac1fb16ad9bf 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],6d881e9909980ee3de05d703bfe3ce36804c09f4 2026-10-10 docs: distinguish full-word echo evidence from test-run return width
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],5bd6aaf03e25ed6424b4413a905983cd17e3da5a 2026-10-10 docs(data): condense newly aged code-transport effect records
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],11948cfffce96c7d76ebb006b5fe37a604ebfb34 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],5320db813fd9cd45081ba5385518067dbb132f48 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],8c68f3dbb979b67786595b31b623bafac8f3926f 2026-10-10 proto: measure word byte swaps and carry consumers
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],98d3800412f7caffe736013cd4346f0ae755cda3 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],4dd39fe3e02d044e5fa39623d0ddfae31308b529 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],b89d4e32bcc933909be9243bd8b1eb7ecda140fb 2026-10-10 proto: measure packet mode across a sleeping pipe write
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],b2745a5ddacfb6062f3c5606909fc081f2fa0558 2026-10-10 docs: record saved-continuation and source-results review
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],450bec6ea6ddcb376d071c69031ad3793f014b2d 2026-10-10 docs(data): retire newly aged code-transport raw after publication
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],5513293c75aeb0e453f9638e4f420d0d5f6f3c19 2026-10-10 docs: checkpoint September arena-echo probe evidence audit
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],0c81592c4ee35422fff413659e53db56586efac2 2026-10-10 docs: add saved-state and result-contract index entries by hand
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],c63b7923aafb53cad17e2690c5cb4e142d8f709b 2026-10-10 docs(data): record newly aged code-transport raw retirement
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],ee393b414b71f36a70fc040b1a43fab2a82dc307 2026-10-10 docs: connect inherited slab and constructor defects to October 1 retirement
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],7d85de846ae043b97a6ce170b292f420be58beec 2026-10-10 docs: publish current lessons review scope and checks
+lessons-packet-and-private-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],03b7c8ff521fbe8e8f3faa9808b8a4728e6e8fbd 2026-10-10 docs(m2): record completed WK join and published data retirement handoff
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,7,observation,text,"The native-route and closure-round period, before the all-eBPF end state. Each line links the problem's evidence, root cause, options and current rule. Dates identify retained era evidence, including inherited problems explicitly retired then; within a day, untimed records are grouped rather than assigned invented timestamps. **Fixed** means the recorded defect was repaired in its stated scope; **retired** means the mechanism was removed; **open** identifies a remaining obligation. Present-day status is an inference from [design.md](../design.md) and [implementation.md](../implementation.md), not a new execution result. Historical native-route successes supply no current closure-complete credit."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,15,observation,text,- **10-04–05:** [A source inventory was passed where the baseline needed the ready-lowering table](../lessons/runtime-symbol-table-body-collapse.md) — Incomplete attempt excluded and actual-table census completed; this attempt supplies no body-collapse or admission claim.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,18,observation,text,"+- **10-04:** [A watchdog notice split a failed load-return token](../lessons/interleaved-serial-records.md) — Exact recovered parsing view fixed; raw fragments and failure retained, with no new admission or clock-repair claim."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,29,observation,text,"The complete newly published [provider-obligation lesson](https://github.com/eunomia-bpf/ebpfos/blob/ab3b5d826689a32e41ee9f21026418feb309b440/docs/lessons/stale-provider-obligations-after-llvm-lowering.md) and updated [atomic-result lesson](https://github.com/eunomia-bpf/ebpfos/blob/27d52f734bb0284f622741e012794e4ca474b08a/docs/lessons/atomic-result-aggregate-layout.md) were read. This continuation read the whole [156-line initial C++ atomic implementation](https://github.com/eunomia-bpf/ebpfos/blob/53612f7806ebf3a384ed5bd8acf76e45e8765132/tools/component-gen/atomic_pointer_lowering.inc), [33-line operation IR](https://github.com/eunomia-bpf/ebpfos/blob/53612f7806ebf3a384ed5bd8acf76e45e8765132/tests/atomic-source-lowering/operation.ll), [host fixture at the accounting repair](https://github.com/eunomia-bpf/ebpfos/blob/1f31fab795c68556e8243f521c17b0550d73368f/tests/atomic-source-lowering/test_atomic_source.py), [complete retained review](https://github.com/eunomia-bpf/ebpfos/blob/1f31fab795c68556e8243f521c17b0550d73368f/results/llvm-source-atomic-execution-20260908-v72/review.md), [image output](https://github.com/eunomia-bpf/ebpfos/blob/1f31fab795c68556e8243f521c17b0550d73368f/results/llvm-source-atomic-execution-20260908-v72/image.log) and full September 8 implementation/repair commit bodies. No guest or host fixture was executed here. The earlier fixture's returned result and memory checks are retained as reported evidence; this continuation did not independently reread its guest source, serial log or native reference run."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,31,observation,text,"The [October 1 removal](https://github.com/eunomia-bpf/ebpfos/commit/6c54c86127220040998dd9c4a6e83c1cac71313b) deletes the inspected atomic implementation, source-atomic fixtures and successor image packer. Two inherited entries now link the source-inferred stale-provider accounting defect and reviewed result-layout defect to that retirement. Supported ordinary-layout execution remains distinct from unsupported packed/type/layout calls, from full-image readiness flags at zero and from current stock admission. Existing lessons retain each problem's cause, trade-offs, current rule and early detection; both were already indexed once in matching groups, so no duplicate file or index line was added. The chronology now has **402 dated entries linking 314 lesson files**, with general source-layout and closure-complete obligations open. Required sections, ordered dates, links, unique index entries, actual Git evidence and immutable source scope were checked. Small explicit-path commits preserve other lanes' work. No compiler or guest ran, no results directory was created, no canonical IR/BTF/image was copied and no raw was deleted; no new execution CSV is required."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,37,observation,text,"+Physical U returns have 891 control and 890 intact candidate rows, each with 208 legacy successes including one empty-program success. The exact watchdog insertion reconstructs candidate 14216's failed return separately; eighteen completed guest-batch records retain 891 cases per arm and QEMU exit zero. [Returns](data/u-register-feedback-20261004.tar.gz.load-outcomes.csv), [fragments](data/u-register-feedback-20261004.tar.gz.serial-fragments.csv), [batches](data/u-register-feedback-20261004.tar.gz.guest-batches.csv). Changing native priority moves two name_to_int failures to the struct-qstr argument restriction, with no admission gain or composed rerun. [Paired diagnostic differences](data/u-register-feedback-20261004.tar.gz.diagnostic-delta.csv). Existing [serial](../lessons/interleaved-serial-records.md), [native import](../lessons/native-imports.md) and [source-presence](../lessons/source-less-admissions.md) lessons retain these evidence limits and their trade-offs."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,39,observation,text,"+The [V cut returns](data/v-cut-typed-20261004.tar.gz.load-outcomes.csv) retain 215 failures across five load arms, while the [V proof returns](data/v-type-proof-20261004.tar.gz.load-outcomes.csv) keep both failed per-CPU pilot loads separate from the isolated real anon-vma program PASS and empty alloc-vfsmnt loader success. The [data/BTF rows](data/v-type-proof-20261004.tar.gz.data-btf.csv) distinguish the imported per-CPU VAR from the mutable containing global without a VAR; the [existing pointer-load lesson](../lessons/loaded-pointer-is-scalar.md) retains the actual scalar-load boundary. Inherited aggregate outcomes and differing settings do not become new complete controlled comparisons. The existing [failure-attribution lesson](../lessons/first-emitted-failure-attribution.md) also records the reported UART diagnostic/aggregate-class difference without claiming inspection of its original serial bytes or a parser repair. Post-workload shutdown panics remain in the recovered analyses, without a source-execution or eBPF-boot claim. Today's general typed publication and complete compiled closure remain open under [design.md](../design.md)."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,52,observation,text,- **08-15:** [Existing component interfaces were mistaken for the research gap](../lessons/novelty-from-interface-or-execution-format.md) — Claim boundary corrected; surveys supplied no completed compiler/runtime result.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,57,observation,text,"- **08-18:** [The model's write-return state differed from the guest](../lessons/model-write-return-versus-guest-acknowledgement.md) — Return-event correspondence historically **open**; narrow append/read result retained, retired runtime supplies no compiled proof."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,60,observation,text,+- **08-18:** [Generated dependency files retained the old workspace path](../lessons/dependency-files-old-workspace.md) — Old-path cache repaired after a separate output-directory refusal; neither failed committed invocation ran QEMU.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,72,observation,text,"-- **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain **open**."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,74,observation,text,- **09-08:** [A feature probe depended on an unavailable program type](../lessons/feature-probe-configuration-mismatch.md) — Configured diagnostic dependency recorded; separate-image execution supplies no canonical closure credit.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,85,observation,text,"- **09-09:** [A struct-only storage analysis missed pointer-array slots](../lessons/nested-pointer-array-analysis-gap.md) — Nested slot traversal repaired; live-load controls passed on host, but actual-image materialization stayed zero and exported dynamic table authority remains **open**."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,87,observation,text,- **09-18:** [Host BPF setup failed before verifier admission](../lessons/host-bpf-capabilities-versus-guest-verdict.md) — Host capability/configuration limit kept diagnostic distinct from guest admission; September 30 KVM follow-up still unexecuted in that report; arena route retired.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,89,observation,text,- **09-19:** [An i32 return type did not authorize a new errno path](../lessons/return-width-is-not-error-contract.md) — Invented errno fallback removed; arena route retired; faithful full error/cleanup closure remains **open**.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,91,observation,text,"+- **09-19:** [An arena probe cast a map immediate instead of its mapped address](../lessons/arena-probe-address-origin.md) — Address construction repaired in two sequential one-page controls; original invalid raw not independently recovered, general typed lifetime remains **open**."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,101,observation,text,-- **09-19:** [A 32-bit test-run result could not carry a 64-bit sentinel](../lessons/test-run-return-width.md) — The u32 return channel could not observe a u64 sentinel; September scalar driver narrows expected values but leaves the full result domain open.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,102,observation,text,+- **09-19:** [A 32-bit test-run result could not carry a 64-bit sentinel](../lessons/test-run-return-width.md) — Echo has full memory plus low-word outputs from one load; separate address/return repairs enabled PASS. The scalar driver's full result domain remains **open**.
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,111,observation,text,"The stale expected-provider failure is inferred from the source comparison, with no original failing image log claimed. The concrete repair removes a provider only after LLVM reports no uses, and the mixed operand-mismatch fixture keeps its unresolved operation required. Packing logs still mark execution/publication readiness zero; the preceding 197-byte atomic fixture supplies no new full-image run. The result-layout code accepts an ordinary unpacked pair at offsets 0/8 and refuses packed or changed layouts; refusal is part of the repair, rather than general layout support. Host ctypes executes transformed IR against expected values, while the historical KVM consumer executes a finite sequential ARRAY-map program on modified Linux. Neither is relabelled as a separate native-assembly differential, contention proof or current closure-complete admission. Current faithful C++ compilation, complete transformed dependencies, typed storage and unchanged stock limits own the remaining work."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,113,observation,text,"Validation at [4e24939f95ec](https://github.com/eunomia-bpf/ebpfos/commit/4e24939f95ec) passed for **369 chronological targets (366 detailed lessons and three summaries)**, **1,504 parent-repository and 82 kernel Git objects**, sorted dates, one grouped-index entry per target, all five lesson sections, resolving local/consolidation links, chronology counts, all 99 exact original mappings, 940 document paths and 1,203 parent-era memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This documentation follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Each small content batch committed and pushed explicit owned paths/hunks while preserving concurrent work."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,119,observation,text,"+Two disjoint full-body log selections were read completely: **63 bodies** from `git log --reverse --format='%H%n%cI%n%B' --since=2026-08-01T00:00:00Z --until=2026-08-10T00:00:00Z -- kernel docs scripts tests .devcontainer` and **22 bodies** from the same format with `--since=2026-08-15T00:00:00Z --until=2026-08-20T00:00:00Z -- cmd tests scripts`. The early selection mostly concerns external workload tests already absorbed into the summaries; it supplies no new detailed workload lesson. Whole [loader source](https://github.com/eunomia-bpf/ebpfos/blob/5226f327f512f210c6fa0e37e20a0f1d4a09097b/cmd/ebpfos-elf.c), its complete repair patch, and whole [contemporary design](https://github.com/eunomia-bpf/ebpfos/blob/5226f327f512f210c6fa0e37e20a0f1d4a09097b/docs/design.md) were read. Whole [split-reader repair report](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/split-reader-repair-result.md) and [combined-graph report](https://github.com/eunomia-bpf/ebpfos/blob/e40a3a1/docs/tmp/provider-split-20260818/runtime-graph-result.md) were read. Matching lessons, including the already detailed deferred-BPF-destruction lesson, were read whole; AGENTS was reread, while current index/chronology/TODO locators were scoped. The reports' parent gitlinks match their cited kernel revisions. This follow-up does not claim fresh whole readings of the large historical kernel sources, every intervening design/TODO or raw streams on Will. Original era coverage remains **940 whole-document paths, 1,203 full parent bodies and 103 project-kernel bodies**."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,119,field,format,'%H%n%cI%n%B'
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,119,field,since,2026-08-01T00:00:00Z
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,119,field,until,2026-08-10T00:00:00Z
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,119,field,since,2026-08-15T00:00:00Z
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,119,field,until,2026-08-20T00:00:00Z
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,123,observation,text,"+Validation at [b5994b4dffa7](https://github.com/eunomia-bpf/ebpfos/commit/b5994b4dffa7) passed for **369 chronological targets**, **1,507 parent-repository and 83 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 original mappings, all 940 reading paths, and membership of all 1,203 parent-era commits. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This documentation cross-check creates no results directory or execution dataset, executes no compiler/host/KVM control, deletes no raw, copies no canonical IR/BTF/image and changes no product code. Explicit owned paths/hunks were committed and pushed in small batches while preserving concurrent work."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,131,observation,text,"+For the slab repair, the complete changed generator/fixture patch at [ead8d0fc](https://github.com/eunomia-bpf/ebpfos/commit/ead8d0fc9f5e59ac7826d4bdf5b9a7c347df55d9), whole geometry fixture, [source-helper checker](https://github.com/eunomia-bpf/ebpfos/blob/ead8d0fc9f5e59ac7826d4bdf5b9a7c347df55d9/results/slab-constructor-freelist-20260909/source_freelist.py), whole report, command/test records and source-execution JSON were read. The pinned kernel's complete `calculate_sizes`, four freepointer helpers and `freeptr_outside_object` were read in [mm/slub.c](https://github.com/eunomia-bpf/ebpfos-linux/blob/b9f21ad136a09594ec22f255f2c35e7c81fd9ba2/mm/slub.c); this was scoped function reading, not a fresh whole reading of that large file. The parent gitlink agrees with the host-result kernel revision. Whole designs at b15b57c6 and ead8d0fc were read; both have blob `3c6eb82ed08ec94f007d77a5bdf0ae78b354e5a9`. The complete 7cbe943c compiler patch and existing range-ceiling lesson were reviewed without adding duplicate content. Matching machine-effects, pointer-array, constructor-storage and range lessons were read whole. AGENTS/current design were reread, while index/chronology locators were scoped. Original era coverage remains **940 whole-document paths, 1,203 full parent bodies and 103 project-kernel bodies**."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,133,observation,text,"+The atomic extension ties zero/sign observations to the wrapped i32 result of the same RMW, separates sign from overflow even when a changed descriptor has a recomputed digest, and distinguishes expected-value host execution from a separate native-assembly differential. Its guest used one sequential test run on a modified Linux image: four online vCPUs are not four concurrent atomic callers. Processed verifier instructions and JIT bytes are also distinct measurements. The slab extension compares object_size, inuse, link offset and stride with the configured Linux branches and records the historical formula's limited profile. Its synthetic page-threshold example is explicitly an unexecuted consequence of the formula; the 144 retained round trips executed host helpers only, and the original /tmp negative stream was not independently recovered. Complete stock admission, allocator lifetime, SMP behavior and compiled bootstrap remain open."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,135,observation,text,"+Validation at [d48642b044f6](https://github.com/eunomia-bpf/ebpfos/commit/d48642b044f6) passed for **369 chronological targets**, **1,518 parent-repository and 84 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths, and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This documentation follow-up created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only owned paths/hunks, preserving concurrent work."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,143,observation,text,"+The retained bytecode/logs separate three obligations. The cast's input is the explicit mapped base after overwriting the earlier map register. P1 transports the same load through full-width memory and low-width retval, with a cleared destination; those are two observation channels, not independent computations or a native Linux differential. The intermediate P2 program contains its intended store but rejects at EXIT for unreadable r0, so it never executes. The final probe defines that diagnostic return and records both full sent words plus exit zero. Both guest images have the same image/configuration hashes and serial release `7.1.8+` with the historical native runtime. Four online CPUs do not establish concurrency for the two one-shot sequential programs. The original invalid run is named in the commit body and has no tracked era path-log entry; its raw stream was not independently recovered. The final PASS cannot be attributed solely to width correction, and it supplies no current typed-pointer, lifetime or closure-complete stock admission."
+lessons-packet-and-private-review-20261010/era-owner-idiom-patch.txt.gz,145,observation,text,"+Validation at [5bd6aaf03e25](https://github.com/eunomia-bpf/ebpfos/commit/5bd6aaf03e25) passed for **369 chronological targets**, **1,523 parent-repository and 84 kernel Git objects**, sorted dates, one grouped-index entry and all five sections per target, resolving local/consolidation links, all 99 exact original mappings, all 940 reading paths and all 1,203 parent-era commit memberships. Both existing CSVs remain below 1 MB. Concurrent dirty Markdown was checked at its committed version. This cross-check created no results directory or execution dataset, ran no compiler/host/KVM control, deleted no raw, copied no canonical IR/BTF/image and changed no product code. Small batches staged and pushed only owned paths/hunks, preserving concurrent work."
+lessons-packet-and-private-review-20261010:artifact-counts,0,json,regular_files,4
+lessons-packet-and-private-review-20261010:artifact-counts,0,json,member_bytes,857003
+lessons-packet-and-private-review-20261010:artifact-counts,0,json,extensions..gz,4
