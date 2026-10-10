@@ -21,3 +21,7 @@ The entry-inline/ABI scope repairs kept source descriptions with their cloned ow
 ## Notice it early
 
 Test direct and lexical-block retained scopes, labels and type nodes through actual debug/BTF emission after cloning and inlining. Distinguish a metadata-free diagnostic from a loadable typed output. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+
+## Outlined predicate scope ownership
+
+On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).

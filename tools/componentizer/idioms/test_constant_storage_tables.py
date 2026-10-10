@@ -30,6 +30,21 @@ target triple = "bpf"
     rows = ', '.join('[7 x i16] [' + ', '.join(f'i16 {v}' for v in values[i:i+7]) + ']'
                      for i in range(0, 35, 7))
     ir += f'@rows = internal constant [5 x [7 x i16]] [{rows}]\n'
+    flags = [(i * 13 + 7) & 255 for i in range(256)]
+    ir += '@flags = internal constant [256 x i8] [' + ', '.join(f'i8 {v}' for v in flags) + ']\n'
+    ir += '''define i8 @unsized_view(i64 %i) {
+ %p = getelementptr [0 x i8], ptr @flags, i64 0, i64 %i
+ %v = load i8, ptr %p
+ ret i8 %v
+}
+define zeroext i1 @masked_predicate(i64 %i) {
+ %p = getelementptr [0 x i8], ptr @flags, i64 0, i64 %i
+ %v = load i8, ptr %p
+ %mask = and i8 %v, 68
+ %answer = icmp ne i8 %mask, 0
+ ret i1 %answer
+}
+'''
     for name, args, address in [
         ('chain', 'i64 %row, i64 %col', ' %r = getelementptr [5 x [7 x i16]], ptr @rows, i64 0, i64 %row\n %p = getelementptr i16, ptr %r, i64 %col'),
         ('narrow', 'i16 %row, i32 %col', ' %r = getelementptr [5 x [7 x i16]], ptr @rows, i64 0, i16 %row\n %p = getelementptr i16, ptr %r, i32 %col'),
@@ -93,8 +108,12 @@ define i32 @keep_unaligned_constant(i64 %i) {
     run('assemble', ['llvm-as-18', a.out / 'source.ll', '-o', a.out / 'source.bc'])
     lower = ['opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-constant-table-loads,verify']
     counts = json.loads(run('lower', [*lower, a.out / 'source.bc', '-o', a.out / 'fixed.bc']))
-    assert counts == dict(pointer_table_loads=0, integer_table_loads=9, finite_global_reads=0, functions=9), counts
+    assert counts == dict(pointer_table_loads=0, integer_table_loads=11, finite_global_reads=0, functions=11), counts
     after = run('fixed-ir', ['llvm-dis-18', a.out / 'fixed.bc', '-o', '-'])
+    for name in ['unsized_view', 'masked_predicate']:
+        body = after.split('@' + name + '(', 1)[1].split('\n}', 1)[0]
+        assert 'load ' not in body and 'table.word.mask' in body
+        assert 'icmp ' not in body and 'select ' not in body
     for name in ['chain', 'narrow', 'negative', 'previous', 'record', 'field']:
         assert 'load ' not in after.split('@' + name + '(', 1)[1].split('\n}', 1)[0], name
     for name in ['padded', 'mixed', 'capacity']:
@@ -113,6 +132,13 @@ define i32 @keep_unaligned_constant(i64 %i) {
         run(name + '-library', ['clang-18', '-shared', a.out / (name + '.o'), '-o', a.out / (name + '.so')])
         libs.append(ctypes.CDLL(str((a.out / (name + '.so')).resolve())))
     cases = 0
+    for i, value in enumerate(flags):
+        for lib in libs:
+            lib.unsized_view.argtypes, lib.unsized_view.restype = [ctypes.c_uint64], ctypes.c_uint8
+            lib.masked_predicate.argtypes, lib.masked_predicate.restype = [ctypes.c_uint64], ctypes.c_bool
+            assert lib.unsized_view(i) == value
+            assert lib.masked_predicate(i) == bool(value & 68)
+        cases += 2
     for name in ['chain', 'negative', 'previous', 'narrow']:
         for row in [-3, -1, 0, 1, 5, 9] + ([1 << 63, -(1 << 63)] if name != 'narrow' else []):
             for cell, value in enumerate(values):
@@ -138,7 +164,7 @@ define i32 @keep_unaligned_constant(i64 %i) {
     run('native-after', [*lower, a.out / 'native.bc', '-o', a.out / 'native-after.bc'])
     assert (a.out / 'native.bc').read_bytes() == (a.out / 'native-after.bc').read_bytes()
     summary = dict(host_pairs=cases, folded_loads=counts['integer_table_loads'], exclusions=5, modular_addresses=True,
-                   scalar_limit_words=32, native_unchanged=True, idempotent=True, stock_admission_claim=False)
+                   scalar_limit_words=32, predicate_projection=True, scalar_word_masks=True, native_unchanged=True, idempotent=True, stock_admission_claim=False)
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))
 

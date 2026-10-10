@@ -32,6 +32,67 @@ int __v_scalar_driver(struct input *p) {
       ((u64)(unsigned short)value.precision << 16) | ((u64)value.base << 8) | value.flags;
   return 0;
 }
+#elif defined(IMMUTABLE_RECORD_SENTINEL_CONTROL)
+struct sentinel_record { unsigned char id[16]; u64 value; unsigned code, flags; };
+static const struct sentinel_record sentinel_records[257] = {
+  [0 ... 254] = {"ENTRY", 13, 7, 0},
+  [255] = {"LAST", 97, 11, 0},
+  [256] = {{0}, 0, 0, 0}
+};
+extern const unsigned char sentinel_classes[];
+static volatile u64 sentinel_effect;
+__attribute__((noinline))
+u64 v_sentinel_walk(u64 wanted, u64 salt) {
+  const struct sentinel_record *p = sentinel_records;
+  u64 row = 0, sum = salt;
+  do {
+    sentinel_effect = (sentinel_effect + p->value) ^ ((u64)p->code << 1);
+    if (sentinel_classes[(unsigned char)(salt + row)] & 68) sum ^= p->value;
+    else sum += p->code;
+    if (row == wanted) return sum ^ (row << 48);
+    ++row;
+    ++p;
+  } while (p->id[0]);
+  return sum ^ (row << 48) ^ 0x8000000000000000ULL;
+}
+const unsigned char sentinel_classes[256] = {
+  [0 ... 63] = 2, [64 ... 127] = 68, [128 ... 191] = 65, [192 ... 255] = 0
+};
+// Build the query through a compiled scalar export, then match immutable
+// records with a real nested predicate and early exits.
+__attribute__((noinline))
+u64 v_record_key(u64 selector) {
+  static const unsigned keys[4] = {0x52544e45, 0x5453414c, 0x21444142, 0x72746e65};
+  return keys[selector & 3];
+}
+__attribute__((noinline))
+u64 v_record_match(u64 wanted, u64 salt) {
+  u64 key = v_record_key(wanted), row = 0;
+  unsigned code = wanted & 4 ? 11 : 7;
+  const struct sentinel_record *p = sentinel_records;
+  do {
+    if (p->code == code) {
+      unsigned byte;
+#pragma clang loop unroll(disable)
+      for (byte = 0; byte < 4; ++byte) {
+        unsigned char c = key >> (byte * 8);
+        if ((sentinel_classes[c] & 68) && p->id[byte] != c) break;
+      }
+      if (byte == 4) return salt ^ (row << 48) ^ p->value;
+    }
+    ++p;
+    ++row;
+  } while (p->id[0]);
+  return salt ^ (row << 48) ^ 0x8000000000000000ULL;
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  sentinel_effect = p->argument[2];
+  p->argument[4] = v_sentinel_walk(p->argument[0], p->argument[1]);
+  p->result = v_record_match(p->argument[0], p->argument[1]);
+  p->argument[3] = sentinel_effect;
+  return 0;
+}
 #elif defined(REWRITTEN_READ_CALL_CONTROL)
 struct read_words { u64 first, second; };
 __attribute__((noinline, used))

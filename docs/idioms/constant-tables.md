@@ -18,8 +18,9 @@ Planned indices follow LLVM value replacement when another table folds first.
 
 Integer loads may also use a chain of GEPs into a row or record. The compiler
 collects each GEP's byte offset at the index width, adds them modulo that width,
-and converts the complete aligned offset into a cell index. The root GEP must
-describe the actual global's LLVM type. Arrays and records can be flattened
+and converts the complete aligned offset into a cell index. An unsized source
+array view may address a complete linked definition: offsets use the view's
+actual arithmetic, while storage checks use the real global. Arrays and records can be flattened
 only when every leaf has the exact loaded integer type, every field begins
 at the next cell and the allocation has no intervening or trailing padding.
 All constant and variable byte offsets must be multiples of the cell stride.
@@ -34,12 +35,27 @@ and row-stride proof are shared with the mutable-field rule below. This exposes
 the field's actual values to scalar bounds analysis without interpreting other
 fields or supplying pointer authority. Pointer fields remain outside this rule.
 
+A sole zero/nonzero test, optionally after a constant bit mask, selects the
+initializer's exact Boolean predicate before packing. Power-of-two word counts
+use scalar bit masks for the word mux. No input bound or pointer fact is inferred.
+
+For an immutable record walk starting at row zero, a mandatory latch read of
+the next row's byte sentinel may become a scalar row test against the first
+concrete zero byte in the actual initializer (up to 4,096 rows). Missing,
+mutable, volatile or unknown sentinels, middle starts and non-unit strides are
+excluded. The cursor stays a GEP from that same global and scalar recurrence.
+A nested read-only exit predicate may be outlined with LLVM CodeExtractor into
+an ordinary independently verified global: at most 512 source instructions
+and five scalar/pointer inputs; regions needing stores or output slots stay
+inline. Its physical prototype and complete debug scopes are preserved, and
+pointer reads use the existing read-address ABI. Source exits and updates remain.
+
 Each valid source element returns its exact integer value. GEP index arithmetic
 is normalized modulo the pointer/index width, including wrapped valid addresses.
 Out-of-object loads are undefined; their replacement adds no valid source behavior
 requirement. Source allocation, not a cast's array spelling, determines the table.
 Volatile/atomic reads, mutable or interposable storage, undefined initializers,
-unsupported storage widths and mismatched GEP/load types remain unchanged.
+unsupported storage widths and mismatched actual storage/load types remain unchanged.
 This grants no pointer or write contract. WK measures admissions; the
 [type-rule table](../../experiments/v-verifier/WHOLE-IMAGE.md) records focused checks and differential execution.
 

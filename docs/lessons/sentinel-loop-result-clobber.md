@@ -21,3 +21,7 @@ An arbitrary iteration cap is cheap but changes lookup behavior. A counted senti
 ## Notice it early
 
 Test hits at the first and final records, exhaustion, interior nulls and the returned value; inspect the emitted body rather than a hand-written model alone.
+
+## Current LLVM repair
+
+The 2026-10-10 ACPI regression now uses a source-level rule: require a complete immutable array, row-zero origin, unit stride and the mandatory next-row byte test; find the first real zero in its initializer; keep the cursor tied to the same scalar row. Interior terminators stop at their original position, and a missing terminator supplies no bound. LLVM CodeExtractor outlines a nested read-only exit predicate with its original exits and no output slots; stores remain in the caller. This restores focused independent admission of `acpi_pnp_match`, while later `strlen` still rejects the complete load. The generic constructor/matcher/effect control matches 4,096 separate native/eBPF KVM pairs. Whole-image credit awaits WK. [Report and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md); raw `results/v-acpi-regression-20261010.tar.gz`. The old bytecode mechanism above remains retired.

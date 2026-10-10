@@ -27,3 +27,7 @@ Test row and cell addresses formed in separate instructions, negative/wrapped of
 ## Related lessons
 
 [nested table modular addresses](nested-table-modular-addresses.md), [exact immutable fields](immutable-record-field-selection.md), [array member bounds versus allocation](array-member-bounds-versus-allocation.md), [target triple before specific pass](target-triple-before-specific-pass.md).
+
+## Unsized views and repeated flag predicates
+
+The 2026-10-10 ACPI regression used `_ctype` through a `[0 x i8]` GEP even though the linked global supplied all 256 bytes. Requiring the GEP spelling to equal the allocation type missed those reads. Recovering its actual modular byte offset permits the existing dense-storage checks to apply. Projecting sole masked zero/nonzero uses packs exact Boolean values into four words; scalar word masks remove the repeated word-selection branches. A compact intermediate body still exceeded the stock 8,193-jump sequence limit, and mask selection alone then reached the instruction limit. Those are compiler/verifier observations, not admission gains. The final nested-predicate repair and 1,802 host comparisons are recorded in [the short report and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md), raw `results/v-acpi-regression-20261010.tar.gz`.

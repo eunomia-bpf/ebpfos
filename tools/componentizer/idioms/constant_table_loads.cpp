@@ -82,7 +82,6 @@ std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
   APInt constant(64, 0);
   MapVector<Value *, APInt> variables;
   Value *base = load.getPointerOperand();
-  Type *rootType = nullptr;
   unsigned depth = 0;
   while (auto *gep = dyn_cast<GEPOperator>(base)) {
     if (++depth > 32 || gep->getPointerAddressSpace()) return std::nullopt;
@@ -95,12 +94,14 @@ std::optional<Table> storageTable(LoadInst &load, const DataLayout &layout) {
       found->second += scale;
     }
     base = gep->getPointerOperand();
-    rootType = gep->getSourceElementType();
   }
   auto *global = dyn_cast<GlobalVariable>(base);
   if (!depth || !global || !global->isConstant() || !global->hasDefinitiveInitializer() ||
-      global->isThreadLocal() || global->getAddressSpace() ||
-      rootType != global->getValueType()) return std::nullopt;
+      global->isThreadLocal() || global->getAddressSpace()) return std::nullopt;
+  // A source declaration may spell an unsized [0 x T] view while the linked
+  // GlobalVariable has the complete allocation. collectOffset above preserves
+  // that view's exact modular byte arithmetic; flatten below checks the real
+  // initialized storage, including every field offset and any padding.
   Table result{nullptr, stride, {}, {}, {}, false};
   unsigned cells = isPowerOf2_64(scalar->getIntegerBitWidth()) ?
       64 / scalar->getIntegerBitWidth() : 1;
@@ -244,7 +245,14 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
     auto &functionAnalyses=analyses.getResult<FunctionAnalysisManagerModuleProxy>(module).getManager();
     for (Function &function : module) {
       if(function.isDeclaration())continue;
-      unsigned records=ebpfos::lowerConstantRecordTables(function,functionAnalyses);
+      unsigned records=ebpfos::lowerConstantRecordSentinels(function,functionAnalyses);
+      if(records)functionAnalyses.invalidate(function,PreservedAnalyses::none());
+      unsigned predicates=0;
+      while(unsigned count=ebpfos::outlineConstantRecordPredicates(function,functionAnalyses)) {
+        predicates+=count;
+        functionAnalyses.invalidate(function,PreservedAnalyses::none());
+      }
+      records+=ebpfos::lowerConstantRecordTables(function,functionAnalyses);
       if(records)functionAnalyses.invalidate(function,PreservedAnalyses::none());
       integers+=records;
       SmallVector<std::pair<LoadInst *, Table>, 8> loads;
@@ -258,9 +266,37 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           }
       unsigned finite = ebpfos::lowerFiniteGlobalLoads(function);
       finiteReads += finite;
-      bool changed = records!=0 || finite!=0;
+      bool changed = records!=0 || predicates!=0 || finite!=0;
       for (auto &[load, sourceValue] : loads) {
         Table *source = &sourceValue;
+        // Character classes and flag tables often observe only whether a
+        // constant mask is zero. Project that exact predicate before packing:
+        // 256 byte values become four scalar bit words, with the same address
+        // arithmetic and no inferred fact about the incoming address.
+        ICmpInst *predicate=nullptr;
+        Type *resultType=load->getType();
+        if(load->getType()->isIntegerTy() && load->hasOneUse()) {
+          Value *tested=load;ConstantInt *mask=nullptr;
+          if(auto *operation=dyn_cast<BinaryOperator>(*load->user_begin());
+              operation && operation->getOpcode()==Instruction::And && operation->hasOneUse()) {
+            mask=dyn_cast<ConstantInt>(operation->getOperand(operation->getOperand(0)==load ? 1 : 0));
+            if(mask)tested=operation;
+          }
+          if(tested->hasOneUse()) {
+            auto *compare=dyn_cast<ICmpInst>(*tested->user_begin());
+            auto *zero=compare ? dyn_cast<ConstantInt>(compare->getOperand(
+                compare->getOperand(0)==tested ? 1 : 0)) : nullptr;
+            if(compare && compare->isEquality() && zero && zero->isZero()) {
+              predicate=compare;resultType=compare->getType();
+              for(Constant *&value:source->values) {
+                APInt bits=cast<ConstantInt>(value)->getValue();
+                if(mask)bits &= mask->getValue();
+                bool answer=compare->getPredicate()==CmpInst::ICMP_EQ ? bits.isZero() : !bits.isZero();
+                value=ConstantInt::get(resultType,answer);
+              }
+            }
+          }
+        }
         IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());
         Value *index = builder.getInt64(source->offset);
         for (auto [term, scale] : source->terms)
@@ -285,7 +321,7 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
         Value *result = fallback;
         if (load->getType()->isIntegerTy()) {
           if (source->values.size() > 32) {
-            unsigned bits = load->getType()->getIntegerBitWidth(), cells = 64 / bits;
+            unsigned bits = resultType->getIntegerBitWidth(), cells = 64 / bits;
             SmallVector<Constant *, 32> words;
             for (unsigned begin = 0; begin < source->values.size(); begin += cells) {
               APInt packed(64, 0);
@@ -298,14 +334,32 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
             }
             Value *wordIndex = builder.CreateLShr(index, Log2_64(cells), "table.word.index");
             Value *word = words.front();
-            for (unsigned i = 1; i < words.size(); ++i)
-              word = builder.CreateSelect(builder.CreateICmpEQ(wordIndex, builder.getInt64(i)),
-                  words[i], word, "table.word");
+            if (isPowerOf2_64(words.size())) {
+              // A dense power-of-two word table needs only the low selector
+              // bits for every defined source address. Express a scalar mux
+              // with bit masks, avoiding a conditional jump for each word.
+              // Values outside the initialized allocation remain undefined.
+              SmallVector<Value *,32> level(words.begin(),words.end());
+              for(unsigned bit=0;level.size()>1;++bit) {
+                Value *laneBit=builder.CreateAnd(builder.CreateLShr(wordIndex,bit),builder.getInt64(1));
+                Value *mask=builder.CreateNeg(laneBit,"table.word.mask");
+                SmallVector<Value *,32> next;
+                for(unsigned i=0;i<level.size();i+=2)
+                  next.push_back(builder.CreateXor(level[i],builder.CreateAnd(
+                      builder.CreateXor(level[i],level[i+1]),mask),"table.word.mux"));
+                level=std::move(next);
+              }
+              word=level.front();
+            } else {
+              for (unsigned i = 1; i < words.size(); ++i)
+                word = builder.CreateSelect(builder.CreateICmpEQ(wordIndex, builder.getInt64(i)),
+                    words[i], word, "table.word");
+            }
             Value *lane = builder.CreateAnd(index, builder.getInt64(cells - 1));
             Value *shift = builder.CreateShl(lane, Log2_64(bits));
             // The masked lane keeps the shift below 64. Packing uses logical
             // integer values, independent of the source target's byte order.
-            result = builder.CreateTrunc(builder.CreateLShr(word, shift), load->getType(),
+            result = builder.CreateTrunc(builder.CreateLShr(word, shift), resultType,
                 "table.cell");
           } else {
             for (unsigned i = 0; i < source->values.size(); ++i) {
@@ -346,9 +400,17 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           builder.SetInsertPoint(next); builder.CreateBr(after);
           phi->addIncoming(cast<Constant>(result), next); result = phi; ++pointers;
         }
-        auto *oldAddress = dyn_cast<Instruction>(load->getPointerOperand());
-        load->replaceAllUsesWith(result); load->eraseFromParent(); changed = true;
-        if (oldAddress) RecursivelyDeleteTriviallyDeadInstructions(oldAddress);
+        WeakTrackingVH oldAddress=dyn_cast<Instruction>(load->getPointerOperand());
+        if(predicate) {
+          predicate->replaceAllUsesWith(result);
+          RecursivelyDeleteTriviallyDeadInstructions(predicate);
+          errs()<<"constant_table_predicate "<<function.getName()<<'\n';
+        } else {
+          load->replaceAllUsesWith(result);load->eraseFromParent();
+        }
+        changed=true;
+        if(auto *address=dyn_cast_or_null<Instruction>(oldAddress))
+          RecursivelyDeleteTriviallyDeadInstructions(address);
       }
       functions += changed;
     }

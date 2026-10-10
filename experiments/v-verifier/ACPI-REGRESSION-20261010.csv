@@ -1,0 +1,31 @@
+rule,scope,verdict,count,evidence,note
+immutable sentinel + nested read predicate,acpi_pnp_match independent global,admitted,1,final-stock-verifier.log,232 object instruction slots; named global body admitted; complete load later rejects
+final linked source,later strlen/complete stock load,instruction_limit,1000001,final-stats-stock-verifier.log,E2BIG; stock instruction and jump limits unchanged; stats-only log has no named verdict
+source recurrence,WK prepared unit 16325,compiler_verified,1,wk-table-command.json;wk-table.log,Actual wk-20261010T035509Z source unit; same sentinel and nested predicate rules fire; no separate unit load loop
+final generic rule,v_record_match + v_sentinel_walk / six output words,zero_differences,4096,differential-complete/comparison.json;differential-complete/stock-verifier.log,"24 distinct entry returns; 60242 processed; seven independent globals safe, including constructor and outlined predicate; separate native/BPF KVM"
+source sentinel and outlining,host comparisons,equal,969,record-test-final/summary.json,"First/interior/final terminator; missing/volatile/mutable/reverse/skipped/middle excluded; write/output-slot predicates not outlined; positive/negative queries; native unchanged, idempotent"
+allocation view / flag predicates / scalar word masks,host comparisons,equal,1802,storage-test-final/summary.json,"All 256 byte/predicate cells plus existing modular/chained addresses; 11 folded reads; limits/native unchanged, idempotent"
+earlier sentinel/flag control,differential,zero_differences,4096,differential/comparison.json;differential/stock-verifier.log,2053 distinct returns; earlier revisions; not extra WK credit
+earlier sentinel/flag control,differential-mux,zero_differences,4096,differential-mux/comparison.json;differential-mux/stock-verifier.log,2053 distinct returns; earlier revisions; not extra WK credit
+sentinel only,earlier focused Linux diagnostic,verbose_log_full,151,stock-verifier.log,Object instruction slots; log ENOSPC; no independent root success in saved prefix
+sentinel + unsized view,earlier focused Linux diagnostic,verbose_log_full,517,view-stock-verifier.log,Object instruction slots; log ENOSPC; no independent root success in saved prefix
+predicate bit packing,earlier focused Linux diagnostic,verbose_log_full,185,predicate-stock-verifier.log,Object instruction slots; log ENOSPC; no independent root success in saved prefix
+predicate bit packing,stats-only reload,jump_limit,8193,stats-verifier.log,72824 processed; E2BIG; superseded
+scalar word mux,stats-only Linux reload,instruction_limit,1000001,mux-stats-verifier.log,198 slots; superseded
+scalar query outlining (discarded),stats-only Linux reload,instruction_limit,1000001,query-stats-verifier.log,222 slots; candidate not committed
+nested predicate outlining,earlier focused Linux diagnostic,independent_root_admitted,1,outline-stock-verifier.log,Later strlen verbose log full; superseded by final same result
+raw i1 FFI control,host diagnostic,missing_zeroext_attribute,256,i1-ffi-diagnostic.json;storage-test/source.ll,Low bits correct; ctypes bool interprets full AL; corrected C-compatible zeroext control passed
+bare IR outlined debug prototype,host diagnostic,missing_debug_version,1,record-test-outlining/fixed-object.log,Added Debug Info Version when generating a new prototype; final host metadata retained
+outlined debug scope,compiler diagnostic,scope_rebase_required,1,outline-retry-0.log,Initial scope-only replacement rejected by LLVM verify; existing rebaseDebugSubprogram now retains locations/variables/loop metadata
+diagnostic tool setup,compiler diagnostic,retry_required,1,mux-2.log;build-outline.log,Missing EBPFOS_TYPE_BTF and private CodeExtractor alias errors retained; corrected invocations/builds pass
+whole image,WK next full run,pending,,experiments/wk-whole-kernel/STATUS.md,No whole-image round or load loop launched by V; active 035509 preparation predates 3c3b569c
+earlier host control,existing-record-test,passed,64,existing-record-test/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,record-test,passed,192,record-test/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,record-test-mux,passed,192,record-test-mux/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,record-test-query,passed,192,record-test-query/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,record-test-complete,passed,192,record-test-complete/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,record-test-outlining,passed,963,record-test-outlining/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,storage-test-fixed-abi,passed,1802,storage-test-fixed-abi/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,storage-test-mux,passed,1802,storage-test-mux/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+earlier host control,storage-test-complete,passed,1802,storage-test-complete/summary.json,"Superseded by final exclusions/effect/storage checks; host-only, no WK credit"
+final debug-version correction,executed generic C control,unchanged_bitcode,1,final-control-recheck.json,The final pass emits exactly the bitcode used by the recorded KVM run; correction covers bare IR only
