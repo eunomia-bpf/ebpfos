@@ -1,29 +1,17 @@
-# sc-ambiguous-write-domains-20261009-commit.json
+# Native write-domain publication record
 
-Recorded 2026-10-10 from `results/sc-ambiguous-write-domains-20261009-commit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-ambiguous-write-domains-20261009-commit.json`. [Key CSV](sc-ambiguous-write-domains-20261009-commit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc ambiguous write domains 20261009 commit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved source publication | None; metadata only | No differential execution. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The CSV preserves the source commit, archive path, reported push status and verified owned-path comparisons. These are historical publication observations; they supply no stock admission or execution. The [compiler record](sc-ambiguous-write-domains-20261009.tar.gz.md) owns the substantive result.
 
-- `sc-ambiguous-write-domains-20261009-commit.json`: owned_paths_match_verified_archive.experiments/sc-static-calls/STATUS.md=true
-- `sc-ambiguous-write-domains-20261009-commit.json:artifact-counts`: regular_files=1
-- `sc-ambiguous-write-domains-20261009-commit.json:artifact-counts`: member_bytes=641
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
 
-The extract contains 13 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-ambiguous-write-domains-20261009-commit.json.001.csv](sc-ambiguous-write-domains-20261009-commit.json.001.csv).
+Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.

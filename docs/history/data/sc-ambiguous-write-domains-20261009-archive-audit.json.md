@@ -1,33 +1,17 @@
-# sc-ambiguous-write-domains-20261009-archive-audit.json
+# Native write-domain archive audit
 
-Recorded 2026-10-10 from `results/sc-ambiguous-write-domains-20261009-archive-audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-ambiguous-write-domains-20261009-archive-audit.json`. [Key CSV](sc-ambiguous-write-domains-20261009-archive-audit.json.001.csv) preserves saved commands, identities, verdicts and prior technical observations. This review uses saved evidence; it launches no compiler, verifier or guest.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc ambiguous write domains 20261009 archive audit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Saved archive/source comparison | None; metadata only | No differential execution. |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The CSV preserves the archive inventory, owned-source identities and compiler checks, including the same final controls failing before the rule. This is bookkeeping for the [compiler record](sc-ambiguous-write-domains-20261009.tar.gz.md); artifact classifications and source comparisons establish no admission or guest execution.
 
-- `sc-ambiguous-write-domains-20261009-archive-audit.json`: compiler_checks.same_new_controls_fail_before_rule=true
-- `sc-ambiguous-write-domains-20261009-archive-audit.json`: member_bytes=569673931
-- `sc-ambiguous-write-domains-20261009-archive-audit.json`: compiler_checks.guarded-build_pass=true
-- `sc-ambiguous-write-domains-20261009-archive-audit.json`: compiler_checks.guarded-run_pass=true
-- `sc-ambiguous-write-domains-20261009-archive-audit.json`: owned_files.experiments/sc-static-calls/STATUS.md=5a72f51c8648747e8076ac41475e17c28538a90cf66677a50a82e3711700c56e
-- `sc-ambiguous-write-domains-20261009-archive-audit.json:artifact-counts`: regular_files=1
-- `sc-ambiguous-write-domains-20261009-archive-audit.json:artifact-counts`: member_bytes=2281
+Missing identities remain unknown. Extracted log repetitions retain occurrence counts and source coordinates, with no claim to preserve their full ordering. Historical raw paths identify the original record.
 
-The extract contains 46 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Retention
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-ambiguous-write-domains-20261009-archive-audit.json.001.csv](sc-ambiguous-write-domains-20261009-archive-audit.json.001.csv).
+Raw remains until this short analysis and every companion CSV are pushed and actual file/member timestamps are older than a day. The [INDEX](INDEX.md) records retention.
