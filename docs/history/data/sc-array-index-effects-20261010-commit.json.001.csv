@@ -6,3 +6,6 @@ sc-array-index-effects-20261010-commit.json,0,json,archive.size,4774323
 sc-array-index-effects-20261010-commit.json,0,json,archive.sha256,ee3f1685cfd15029fb922eb4283eb2234702d3ed073af462e9765643afeca299
 sc-array-index-effects-20261010-commit.json,0,json,archive.verified_files,511
 sc-array-index-effects-20261010-commit.json,0,json,expanded_removed,true
+sc-array-index-effects-20261010-commit.json:artifact-counts,0,json,regular_files,1
+sc-array-index-effects-20261010-commit.json:artifact-counts,0,json,member_bytes,319
+sc-array-index-effects-20261010-commit.json:artifact-counts,0,json,extensions..json,1

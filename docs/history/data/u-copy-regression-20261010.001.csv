@@ -25,3 +25,6 @@ u-copy-regression-20261010/summary.json,0,json,host_address_excluded_cases,34
 u-copy-regression-20261010/summary.json,0,json,existing_scalar_packet_suite_passed,true
 u-copy-regression-20261010/summary.json,0,json,initial_BTF_failures_retained,true
 u-copy-regression-20261010/summary.json,0,json,canonical_assets_copied,false
+u-copy-regression-20261010:artifact-counts,0,json,regular_files,1
+u-copy-regression-20261010:artifact-counts,0,json,member_bytes,1470
+u-copy-regression-20261010:artifact-counts,0,json,extensions..json,1

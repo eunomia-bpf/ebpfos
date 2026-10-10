@@ -5,3 +5,6 @@ sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,archive_sha256,30c4ad
 sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,compiler_checks,all pass
 sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,image_acceptance,pending WK
 sc-indexed-code-erasure-20261010.tar.gz.commit.json,0,json,KVM_differential,not executed
+sc-indexed-code-erasure-20261010.tar.gz.commit.json:artifact-counts,0,json,regular_files,1
+sc-indexed-code-erasure-20261010.tar.gz.commit.json:artifact-counts,0,json,member_bytes,272
+sc-indexed-code-erasure-20261010.tar.gz.commit.json:artifact-counts,0,json,extensions..json,1

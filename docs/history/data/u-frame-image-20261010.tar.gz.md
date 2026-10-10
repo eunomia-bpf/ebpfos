@@ -28,18 +28,26 @@ Observed results (source statements, including failed attempts):
 - `u-frame-image-20261010/build.log`: 500 | sta  t585i | c# d_e_failnwea yDsE_FiInNlEi_nLeO CcKl_aGsUsA_R#D#__1n_aCmOeN#D#(_Xt. .c.l)a sCsO_N#C#A_TnEaNmAeT#E#(_DcEoFnIsNtEr_uLcOtCoKr_(G_UtAyRpDe_ 1*_lC)O N\D
 - `u-frame-image-20261010/control-build.log`: 1 error generated.
 - `u-frame-image-20261010/before.json`: kernel_status=
-- `u-frame-image-20261010/__kmalloc_cache_noprof/types.log`: pointer_result_abi __kmalloc_cache_noprof
-- `u-frame-image-20261010/__kmalloc_cache_noprof/types.log`: pointer_result_abi slab_alloc_node
-- `u-frame-image-20261010/after.json`: kernel_status=
+- `u-frame-image-20261010.tar.gz:artifact-counts`: regular_files=38
+- `u-frame-image-20261010.tar.gz:artifact-counts`: member_bytes=106715614
+- `u-frame-image-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=3
 
-The extract contains 889 observation/field/table rows from 7 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 38 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 38 regular files and read 31 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [u-frame-image-20261010.tar.gz.001.csv](u-frame-image-20261010.tar.gz.001.csv).

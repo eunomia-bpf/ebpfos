@@ -132,3 +132,6 @@ sc-core-container-effects-20261010.tar.gz.audit.json,0,json,members.priority/pro
 sc-core-container-effects-20261010.tar.gz.audit.json,0,json,members.priority/projection-check.log.size,1113
 sc-core-container-effects-20261010.tar.gz.audit.json,0,json,members.priority/projection-check.log.sha256,6318bba0519314d8eafcc4ecbae9283936158cdfcdc66e0a9fcb49bda0b1e52f
 sc-core-container-effects-20261010.tar.gz.audit.json,0,json,expanded_removed,true
+sc-core-container-effects-20261010.tar.gz.audit.json:artifact-counts,0,json,regular_files,1
+sc-core-container-effects-20261010.tar.gz.audit.json:artifact-counts,0,json,member_bytes,10469
+sc-core-container-effects-20261010.tar.gz.audit.json:artifact-counts,0,json,extensions..json,1

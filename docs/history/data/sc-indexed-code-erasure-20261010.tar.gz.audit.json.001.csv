@@ -1005,3 +1005,6 @@ sc-indexed-code-erasure-20261010.tar.gz.audit.json,0,json,canonical_references./
 sc-indexed-code-erasure-20261010.tar.gz.audit.json,0,json,canonical_references./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.size,2573062
 sc-indexed-code-erasure-20261010.tar.gz.audit.json,0,json,canonical_references./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf.sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
 sc-indexed-code-erasure-20261010.tar.gz.audit.json,0,json,verified,true
+sc-indexed-code-erasure-20261010.tar.gz.audit.json:artifact-counts,0,json,regular_files,1
+sc-indexed-code-erasure-20261010.tar.gz.audit.json:artifact-counts,0,json,member_bytes,81980
+sc-indexed-code-erasure-20261010.tar.gz.audit.json:artifact-counts,0,json,extensions..json,1

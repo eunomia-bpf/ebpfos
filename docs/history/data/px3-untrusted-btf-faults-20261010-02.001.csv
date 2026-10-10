@@ -540,3 +540,7 @@ px3-untrusted-btf-faults-20261010-02/summary.json,0,json,records[36].errors,0
 px3-untrusted-btf-faults-20261010-02/summary.json,0,json,records[37].calls,1280
 px3-untrusted-btf-faults-20261010-02/summary.json,0,json,records[37].failures,0
 px3-untrusted-btf-faults-20261010-02/summary.json,0,json,scope,two stock raw-tracepoint programs; native mapped and guard-page fixture
+px3-untrusted-btf-faults-20261010-02:artifact-counts,0,json,regular_files,15
+px3-untrusted-btf-faults-20261010-02:artifact-counts,0,json,member_bytes,55955
+px3-untrusted-btf-faults-20261010-02:artifact-counts,0,json,extensions..json,3
+px3-untrusted-btf-faults-20261010-02:artifact-counts,0,json,extensions..gz,12

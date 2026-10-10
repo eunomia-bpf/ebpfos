@@ -22,24 +22,32 @@ Observed results (source statements, including failed attempts):
 - `sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log`: Indexed addresses retain code transport through GEP/select/freeze/PHI; unmarked native storage stays data; pointer types unchanged: pass
 - `sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log`: Integer-derived addresses retain code transport through arithmetic, merges and width changes; clean spans stay data without pointer recovery: pass
 - `sc-hub-key-domains-20261010/baseline-new-test-invalid-fragment.log`: Native SysV varargs descriptor extents retain callback overlays, reads and overruns; unsupported source ABIs remain open; intrinsics/attributes preserved: pass
-- `sc-hub-key-domains-20261010/files.json`: snapshot/tools/componentizer/static_calls/pass.cpp=fee4885b93f6feaa0b6609dd4b0fc058b075d03996287937117ec70b69c1ae78
-- `sc-hub-key-domains-20261010/files.json`: candidate/tools/componentizer/static_calls/pass.cpp=419e0b76d9e2558cd564f14a7c4323bf0b0d877ace17b5ab443a34e14b1e1f49
-- `sc-hub-key-domains-20261010/summary.json`: newly_admitted_claimed=0
+- `sc-hub-key-domains-20261010.tar.gz:artifact-counts`: regular_files=235
+- `sc-hub-key-domains-20261010.tar.gz:artifact-counts`: member_bytes=6806968
+- `sc-hub-key-domains-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
 
-The extract contains 695 observation/field/table rows from 24 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 235 regular files and read 72 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 235 regular files and read 73 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
 
 Extraction limitations; raw is retained for further review:
 
 - sc-hub-key-domains-20261010/candidate-keys.jsonl: oversized observation omitted
 - sc-hub-key-domains-20261010/details.jsonl: oversized observation omitted
 - sc-hub-key-domains-20261010/keys.jsonl: oversized observation omitted
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-hub-key-domains-20261010.tar.gz.001.csv](sc-hub-key-domains-20261010.tar.gz.001.csv).

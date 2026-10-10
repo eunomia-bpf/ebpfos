@@ -4,3 +4,6 @@ sc-array-member-effects-20261010.tar.gz.commit.json,0,json,pushed,true
 sc-array-member-effects-20261010.tar.gz.commit.json,0,json,remote_main_observed,cc5b472f1089154216feeef7ad2feda272a75ab5
 sc-array-member-effects-20261010.tar.gz.commit.json,0,json,archive,results/sc-array-member-effects-20261010.tar.gz
 sc-array-member-effects-20261010.tar.gz.commit.json,0,json,sha256,52e5e6fbb57a0fe1326a936d55cf9f0e073f7966bd3722264bacd0a1ec4f3b52
+sc-array-member-effects-20261010.tar.gz.commit.json:artifact-counts,0,json,regular_files,1
+sc-array-member-effects-20261010.tar.gz.commit.json:artifact-counts,0,json,member_bytes,291
+sc-array-member-effects-20261010.tar.gz.commit.json:artifact-counts,0,json,extensions..json,1

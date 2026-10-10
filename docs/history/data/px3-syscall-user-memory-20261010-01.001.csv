@@ -98,3 +98,7 @@ px3-syscall-user-memory-20261010-01/commands.json,0,json,[9][13],-o
 px3-syscall-user-memory-20261010-01/commands.json,0,json,[9][14],/workspaces/repository/results/px3-syscall-user-memory-20261010-01/build-8lp3vuq8/control
 px3-syscall-user-memory-20261010-01/build.log.gz,80,observation,text,"/workspaces/repository/experiments/proto/syscall-user-memory/control.cpp:21:2: error: missing field 'object_name' initializer [-Werror,-Wmissing-field-initializers]"
 px3-syscall-user-memory-20261010-01/build.log.gz,86,observation,text,1 error generated.
+px3-syscall-user-memory-20261010-01:artifact-counts,0,json,regular_files,2
+px3-syscall-user-memory-20261010-01:artifact-counts,0,json,member_bytes,4873
+px3-syscall-user-memory-20261010-01:artifact-counts,0,json,extensions..json,1
+px3-syscall-user-memory-20261010-01:artifact-counts,0,json,extensions..gz,1

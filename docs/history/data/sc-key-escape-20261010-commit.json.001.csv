@@ -5,3 +5,6 @@ sc-key-escape-20261010-commit.json,0,json,archive,results/sc-key-escape-20261010
 sc-key-escape-20261010-commit.json,0,json,bytes,1853762
 sc-key-escape-20261010-commit.json,0,json,sha256,036e779ef024dab5625ada2324c41e254aec6a0e68bb5747e78a3b376de30b25
 sc-key-escape-20261010-commit.json,0,json,files_audited,544
+sc-key-escape-20261010-commit.json:artifact-counts,0,json,regular_files,1
+sc-key-escape-20261010-commit.json:artifact-counts,0,json,member_bytes,255
+sc-key-escape-20261010-commit.json:artifact-counts,0,json,extensions..json,1

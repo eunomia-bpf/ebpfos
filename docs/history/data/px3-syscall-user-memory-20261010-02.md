@@ -28,18 +28,26 @@ Observed results (source statements, including failed attempts):
 - `px3-syscall-user-memory-20261010-02/linux-console.log.gz`: [    0.523293] busybox (77) used greatest stack depth: 13800 bytes left
 - `px3-syscall-user-memory-20261010-02/linux-console.log.gz`: PX3_USER_ADMISSION name=faulting accepted=1 error=0
 - `px3-syscall-user-memory-20261010-02/linux-console.log.gz`: PX3_USER_ADMISSION name=nofault accepted=1 error=0
-- `px3-syscall-user-memory-20261010-02/linux-summary.txt`: PX3_USER_DONE cases=48 expected_prefix_differences=7 failures=0
-- `px3-syscall-user-memory-20261010-02/linux-summary.txt`: PX3_EXIT=0
 - `px3-syscall-user-memory-20261010-02/summary.json`: failures=0
+- `px3-syscall-user-memory-20261010-02:artifact-counts`: regular_files=7
+- `px3-syscall-user-memory-20261010-02:artifact-counts`: member_bytes=16418
 
-The extract contains 527 observation/field/table rows from 3 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 7 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 7 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [px3-syscall-user-memory-20261010-02.001.csv](px3-syscall-user-memory-20261010-02.001.csv).

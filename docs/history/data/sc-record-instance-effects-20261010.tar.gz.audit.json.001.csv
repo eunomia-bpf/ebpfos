@@ -554,3 +554,6 @@ sc-record-instance-effects-20261010.tar.gz.audit.json,0,json,symlinks.sc-record-
 sc-record-instance-effects-20261010.tar.gz.audit.json,0,json,symlinks.sc-record-instance-effects-20261010/final/kernel,/workspaces/repository/kernel
 sc-record-instance-effects-20261010.tar.gz.audit.json,0,json,canonical_assets_copied,false
 sc-record-instance-effects-20261010.tar.gz.audit.json,0,json,expanded_removed_after_member_audit,true
+sc-record-instance-effects-20261010.tar.gz.audit.json:artifact-counts,0,json,regular_files,1
+sc-record-instance-effects-20261010.tar.gz.audit.json:artifact-counts,0,json,member_bytes,86717
+sc-record-instance-effects-20261010.tar.gz.audit.json:artifact-counts,0,json,extensions..json,1

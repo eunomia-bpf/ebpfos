@@ -6,3 +6,6 @@ sc-integer-address-erasure-20261010-commit.json,0,json,archive.size,4354145
 sc-integer-address-erasure-20261010-commit.json,0,json,archive.sha256,151a1e58e668316e50382435b6045c696ea9a618eae9f97d2f26c574788f2c33
 sc-integer-address-erasure-20261010-commit.json,0,json,archive.verified_files,493
 sc-integer-address-erasure-20261010-commit.json,0,json,expanded_removed,true
+sc-integer-address-erasure-20261010-commit.json:artifact-counts,0,json,regular_files,1
+sc-integer-address-erasure-20261010-commit.json:artifact-counts,0,json,member_bytes,323
+sc-integer-address-erasure-20261010-commit.json:artifact-counts,0,json,extensions..json,1

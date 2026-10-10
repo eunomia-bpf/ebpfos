@@ -16,18 +16,26 @@ Observed results (source statements, including failed attempts):
 - `sc-record-instance-effects-20261010/indirect-controls-final/argument_taken_fixture-bindings.json`: callback_refusals[0].reason=callback_prototype_mismatch
 - `sc-record-instance-effects-20261010/dependencies.txt`: pass.o: tools/componentizer/static_calls/pass.cpp \
 - `sc-record-instance-effects-20261010/dependencies.txt`: /usr/lib/llvm-18/include/llvm/Support/Error.h \
-- `sc-record-instance-effects-20261010/summary.log`: "newly_admitted": "pending WK",
-- `sc-record-instance-effects-20261010/summary.log`: "differential_test": "not executed",
-- `sc-record-instance-effects-20261010/summary.log`: "whole_image_run": "WK only; none launched by SC"
+- `sc-record-instance-effects-20261010.tar.gz:artifact-counts`: member_bytes=15916539
+- `sc-record-instance-effects-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1
+- `sc-record-instance-effects-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=34
 
-The extract contains 42,635 observation/field/table rows from 122 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 547 regular files and read 144 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 547 regular files and read 145 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-record-instance-effects-20261010.tar.gz.001.csv](sc-record-instance-effects-20261010.tar.gz.001.csv), [sc-record-instance-effects-20261010.tar.gz.002.csv](sc-record-instance-effects-20261010.tar.gz.002.csv), [sc-record-instance-effects-20261010.tar.gz.003.csv](sc-record-instance-effects-20261010.tar.gz.003.csv), [sc-record-instance-effects-20261010.tar.gz.004.csv](sc-record-instance-effects-20261010.tar.gz.004.csv), [sc-record-instance-effects-20261010.tar.gz.005.csv](sc-record-instance-effects-20261010.tar.gz.005.csv), [sc-record-instance-effects-20261010.tar.gz.006.csv](sc-record-instance-effects-20261010.tar.gz.006.csv), [sc-record-instance-effects-20261010.tar.gz.007.csv](sc-record-instance-effects-20261010.tar.gz.007.csv).

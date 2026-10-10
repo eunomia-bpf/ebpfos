@@ -536,3 +536,23 @@ sc-record-instance-effects-20261010/summary.log,151,observation,text,"""previous
 sc-record-instance-effects-20261010/summary.log,152,observation,text,"""newly_admitted"": ""pending WK"","
 sc-record-instance-effects-20261010/summary.log,153,observation,text,"""differential_test"": ""not executed"","
 sc-record-instance-effects-20261010/summary.log,154,observation,text,"""whole_image_run"": ""WK only; none launched by SC"""
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,regular_files,547
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,member_bytes,15916539
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..h,68
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..c,46
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..ll,70
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..py,5
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,10
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..sh,2
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..log,19
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..jsonl,2
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..sha256,1
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..json,122
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..so,1
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..bc,145
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..o,34
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,extensions..btf,14
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+sc-record-instance-effects-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,34

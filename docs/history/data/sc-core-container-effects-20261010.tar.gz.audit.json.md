@@ -12,15 +12,25 @@ Observed results (source statements, including failed attempts):
 - `sc-core-container-effects-20261010.tar.gz.audit.json`: members.STATUS.md.sha256=3396c87190f5e58d9f087b6a5e15010a2139893a548e06da21307513de2e2b07
 - `sc-core-container-effects-20261010.tar.gz.audit.json`: members.baseline/tools/componentizer/static_calls/pass.cpp.size=115515
 - `sc-core-container-effects-20261010.tar.gz.audit.json`: members.baseline/tools/componentizer/static_calls/pass.cpp.sha256=fee4885b93f6feaa0b6609dd4b0fc058b075d03996287937117ec70b69c1ae78
+- `sc-core-container-effects-20261010.tar.gz.audit.json:artifact-counts`: regular_files=1
+- `sc-core-container-effects-20261010.tar.gz.audit.json:artifact-counts`: member_bytes=10469
 
-The extract contains 133 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 1 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-core-container-effects-20261010.tar.gz.audit.json.001.csv](sc-core-container-effects-20261010.tar.gz.audit.json.001.csv).

@@ -314,3 +314,13 @@ u-current-task-control-20261010/summary.json,0,json,bpf[4].set,0
 u-current-task-control-20261010/summary.json,0,json,admitted,true
 u-current-task-control-20261010/summary.json,0,json,matches,false
 u-current-task-control-20261010/summary.json,0,json,wk_gain,null
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,regular_files,36
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,member_bytes,106647373
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..serial,6
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..verifier,4
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..json,9
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..disassembly,1
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..jit,2
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..log,13
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,extensions..o,1
+u-current-task-control-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

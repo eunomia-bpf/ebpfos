@@ -8,3 +8,6 @@ sc-hub-source-20261010-commit.json,0,json,own_paths[1],tools/componentizer/stati
 sc-hub-source-20261010-commit.json,0,json,own_paths[2],experiments/sc-static-calls/STATUS.md
 sc-hub-source-20261010-commit.json,0,json,own_paths[3],experiments/sc-static-calls/PRIORITY.md
 sc-hub-source-20261010-commit.json,0,json,own_paths[4],docs/lessons/union-embedding-type-walk.md
+sc-hub-source-20261010-commit.json:artifact-counts,0,json,regular_files,1
+sc-hub-source-20261010-commit.json:artifact-counts,0,json,member_bytes,404
+sc-hub-source-20261010-commit.json:artifact-counts,0,json,extensions..json,1

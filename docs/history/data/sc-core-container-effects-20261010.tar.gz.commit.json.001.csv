@@ -8,3 +8,6 @@ sc-core-container-effects-20261010.tar.gz.commit.json,0,json,paths[1],experiment
 sc-core-container-effects-20261010.tar.gz.commit.json,0,json,product_changed,false
 sc-core-container-effects-20261010.tar.gz.commit.json,0,json,rank_membership_checks,68370
 sc-core-container-effects-20261010.tar.gz.commit.json,0,json,compiler_source_queries,"six core writers; no code generation, verifier load or differential execution"
+sc-core-container-effects-20261010.tar.gz.commit.json:artifact-counts,0,json,regular_files,1
+sc-core-container-effects-20261010.tar.gz.commit.json:artifact-counts,0,json,member_bytes,386
+sc-core-container-effects-20261010.tar.gz.commit.json:artifact-counts,0,json,extensions..json,1

@@ -2393,3 +2393,23 @@ sc-integer-address-erasure-20261010/summary.json,0,json,differential_test,Not ex
 sc-integer-address-erasure-20261010/summary.json,0,json,leading_open_sets.length,2
 sc-integer-address-erasure-20261010/summary.json,0,json,leading_open_sets[0],__SCK__apic_call_read
 sc-integer-address-erasure-20261010/summary.json,0,json,leading_open_sets[1],struct clocksource.read
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,regular_files,494
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,member_bytes,15133561
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..jsonl,2
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..log,15
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,13
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..h,67
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..md,4
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..bc,122
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..json,112
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..o,33
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..ll,52
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..btf,12
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..txt,2
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..c,46
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..py,5
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..sh,2
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,extensions..so,1
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,33
+sc-integer-address-erasure-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

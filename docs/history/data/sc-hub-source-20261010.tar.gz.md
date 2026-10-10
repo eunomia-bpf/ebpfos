@@ -25,18 +25,26 @@ Observed results (source statements, including failed attempts):
 - `sc-hub-source-20261010/files.json`: baseline/tools/componentizer/static_calls/pass.cpp.bytes=115515
 - `sc-hub-source-20261010/files.json`: baseline/tools/componentizer/static_calls/pass.cpp.sha256=fee4885b93f6feaa0b6609dd4b0fc058b075d03996287937117ec70b69c1ae78
 - `sc-hub-source-20261010/files.json`: candidate/tools/componentizer/static_calls/pass.cpp.bytes=116561
-- `sc-hub-source-20261010/wk-status.md`: | linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 63 | V |
-- `sc-hub-source-20261010/wk-status.md`: U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T001808Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
-- `sc-hub-source-20261010/wk-status.md`: Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
+- `sc-hub-source-20261010.tar.gz:artifact-counts`: regular_files=186
+- `sc-hub-source-20261010.tar.gz:artifact-counts`: member_bytes=2421771
+- `sc-hub-source-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
 
-The extract contains 653 observation/field/table rows from 21 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
-Inspection listed 186 regular files and read 34 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 186 regular files and read 35 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Key-data format revision: 2.
+
+Reader inspection version: 9.
+
+Table format revision: 2.
+
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
 
 CSV extracts: [sc-hub-source-20261010.tar.gz.001.csv](sc-hub-source-20261010.tar.gz.001.csv).

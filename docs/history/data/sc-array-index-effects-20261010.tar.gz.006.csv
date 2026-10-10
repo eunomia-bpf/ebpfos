@@ -1359,3 +1359,23 @@ sc-array-index-effects-20261010/final-unit.log,63,observation,text,"Exact curren
 sc-array-index-effects-20261010/final-unit.log,64,observation,text,"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass"
 sc-array-index-effects-20261010/known-pointer-width.json,0,json,btf_pointer_size,8
 sc-array-index-effects-20261010/known-pointer-width.json,0,json,host_pointer_size,8
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,regular_files,512
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,member_bytes,16307813
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..jsonl,2
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..log,24
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..btf,14
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..py,6
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,15
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..h,67
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..md,5
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..bc,122
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..json,114
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..o,33
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..ll,52
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..txt,1
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..c,46
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..sh,2
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,extensions..so,1
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,33
+sc-array-index-effects-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1

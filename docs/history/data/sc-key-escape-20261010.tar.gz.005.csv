@@ -6891,3 +6891,18 @@ sc-key-escape-20261010/uses.json,0,json,uses[8].global,apic_read.__UNIQUE_ID_add
 sc-key-escape-20261010/uses.json,0,json,uses[8].ir,"@apic_read.__UNIQUE_ID_addressable___SCK__apic_call_read_342 = internal global ptr @__SCK__apic_call_read, section "".discard.addressable"", align 8, !dbg !354007"
 sc-key-escape-20261010/uses.json,0,json,uses[9].function,update_static_calls
 sc-key-escape-20261010/uses.json,0,json,uses[9].ir,"  tail call void @__static_call_update(ptr noundef nonnull @__SCK__apic_call_read, ptr noundef nonnull @__SCT__apic_call_read, ptr noundef %11) #293, !dbg !2839152"
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,regular_files,545
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,member_bytes,9833093
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..h,67
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..c,69
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..ll,53
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..py,7
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,15
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..sh,2
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..json,128
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..log,23
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..jsonl,4
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..bc,123
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..o,34
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,extensions..btf,20
+sc-key-escape-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,34

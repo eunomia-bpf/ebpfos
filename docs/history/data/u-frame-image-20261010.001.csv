@@ -48,3 +48,6 @@ u-frame-image-20261010/summary.json,0,json,raw_archive,results/u-frame-image-202
 u-frame-image-20261010/summary.json,0,json,qemu,"QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
 Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
 "
+u-frame-image-20261010:artifact-counts,0,json,regular_files,1
+u-frame-image-20261010:artifact-counts,0,json,member_bytes,2402
+u-frame-image-20261010:artifact-counts,0,json,extensions..json,1

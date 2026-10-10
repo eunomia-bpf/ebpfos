@@ -3,3 +3,6 @@ sc-hub-verdicts-20261010.commit.json,0,json,commit,5dc91a3a30e4e3a8c3718b7b89826
 sc-hub-verdicts-20261010.commit.json,0,json,pushed,true
 sc-hub-verdicts-20261010.commit.json,0,json,archive_sha256,e6ce0962b14f019def77e74991a4562ca819549a556ffcfdad8f2dee5117f942
 sc-hub-verdicts-20261010.commit.json,0,json,expanded_raw_removed,true
+sc-hub-verdicts-20261010.commit.json:artifact-counts,0,json,regular_files,1
+sc-hub-verdicts-20261010.commit.json:artifact-counts,0,json,member_bytes,197
+sc-hub-verdicts-20261010.commit.json:artifact-counts,0,json,extensions..json,1

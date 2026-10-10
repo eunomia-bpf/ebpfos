@@ -12,3 +12,6 @@ sc-hub-verdicts-20261010.audit.json,0,json,files.summary.json,9cb55d71f94c5c611b
 sc-hub-verdicts-20261010.audit.json,0,json,files.verdicts.json,b3b0f8934f88c40edfba5064334eb8eb5073f2baf8885307eb588cdd11c5213c
 sc-hub-verdicts-20261010.audit.json,0,json,sha256,e6ce0962b14f019def77e74991a4562ca819549a556ffcfdad8f2dee5117f942
 sc-hub-verdicts-20261010.audit.json,0,json,size,7484
+sc-hub-verdicts-20261010.audit.json:artifact-counts,0,json,regular_files,1
+sc-hub-verdicts-20261010.audit.json:artifact-counts,0,json,member_bytes,1007
+sc-hub-verdicts-20261010.audit.json:artifact-counts,0,json,extensions..json,1

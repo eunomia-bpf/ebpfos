@@ -230,3 +230,8 @@ sc-hub-verdicts-20261010/verdicts.json,0,json,[8].compiler_stage,assembly-requir
 sc-hub-verdicts-20261010/verdicts.json,0,json,[8].function,acpi_pm_read
 sc-hub-verdicts-20261010/verdicts.json,0,json,[8].own_body_admitted,false
 sc-hub-verdicts-20261010/verdicts.json,0,json,[8].own_body_verdict,not_compiled
+sc-hub-verdicts-20261010.tar.gz:artifact-counts,0,json,regular_files,9
+sc-hub-verdicts-20261010.tar.gz:artifact-counts,0,json,member_bytes,21129
+sc-hub-verdicts-20261010.tar.gz:artifact-counts,0,json,extensions..md,3
+sc-hub-verdicts-20261010.tar.gz:artifact-counts,0,json,extensions..json,5
+sc-hub-verdicts-20261010.tar.gz:artifact-counts,0,json,extensions..py,1
