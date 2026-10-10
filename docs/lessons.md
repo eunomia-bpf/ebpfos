@@ -182,6 +182,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A prefix of the final file could still be a stale read](lessons/final-prefix-stale-read.md) — A read can return an old but otherwise valid prefix of the eventual file.
+- [Tracer arrival order did not define syscall real-time order](lessons/tracer-arrival-versus-real-time.md) — The order in which a tracer receives stopped-process events is not necessarily the application’s invocation/response order across CPUs.
+- [Several writers shared one serialized open file description](lessons/shared-ofd-false-concurrency.md) — Multiple processes or vCPUs do not establish concurrent provider execution when all writers share an open file description whose position lock serializes the path.
 - [Regex parsers disagreed about the same LLVM traversal census](lessons/regex-ir-census.md) — Counting an LLVM pattern that spans PHIs and latch loads requires the real control-flow and value graph.
 - [Dropping malformed records turned missing calls into a success claim](lessons/malformed-records-erased-obligations.md) — An invalid metadata record must not disappear from the denominator of an execution claim.
 - [Instruction numbers belonged to different transformed artifacts](lessons/instruction-coordinate-domains.md) — A verifier log index, packed instruction number and LLVM ordinal need not identify the same instruction.
