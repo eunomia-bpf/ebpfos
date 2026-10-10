@@ -32,6 +32,8 @@ Same-section helper duplication satisfies the retired loader's local displacemen
 
 ## Decision and rule location
 
+The September 6 manifest change is retained as diagnostic accounting, not a completed call binding. The current [design.md](../design.md) requires compatible compiled targets and stock admission of the actual loaded program; the historical successor execution route remains retired. Its later real failure and attempted iterator repairs stay open at their recorded scope. [Earlier declaration repair](https://github.com/eunomia-bpf/ebpfos/commit/8403a9fd605959b8294dc37a9f15f62e802fd0dc), [retirement](https://github.com/eunomia-bpf/ebpfos/commit/6c54c861).
+
 [Design P2–P4](../design.md) requires complete compiled dependencies and [AGENTS.md](../../AGENTS.md) forbids synthetic execution engines and structure hiding. This frontier remained short of BusyBox execution.
 
 The October 1 removal retired the deferred successor execution machinery; [Design Loading and linking, Compilation and Verification](../design.md) now requires actual compatible compiled callees and closed target sets. Missing bindings remain compilation/preparation failures. The historical real-JIT binding proposal is not authority to restore a private executor or code cache, prohibited by [AGENTS.md](../../AGENTS.md). [Removal evidence](https://github.com/eunomia-bpf/ebpfos/commit/6c54c861).
@@ -39,8 +41,6 @@ The October 1 removal retired the deferred successor execution machinery; [Desig
 The September 25 helper binding was a historical next step, not completion of BusyBox or the current component runtime. [Design Loading and linking and Verification](../design.md) requires actual compiled callees, compatible source/result contracts and stock admission of the loaded program; [AGENTS.md](../../AGENTS.md#safety-invariant) keeps the verifier unchanged. The unresolved-call defect's attempted repair is recorded here, while whole iterator semantics and closure-complete execution remain open.
 
 ## Notice it early
-
-The September 6 manifest change is retained as diagnostic accounting, not a completed call binding. The current [design.md](../design.md) requires compatible compiled targets and stock admission of the actual loaded program; the historical successor execution route remains retired. Its later real failure and attempted iterator repairs stay open at their recorded scope. [Earlier declaration repair](https://github.com/eunomia-bpf/ebpfos/commit/8403a9fd605959b8294dc37a9f15f62e802fd0dc), [retirement](https://github.com/eunomia-bpf/ebpfos/commit/6c54c861).
 
 Follow every relocation to its actual loaded target and behavior. Reject unresolved executable sites during preparation; test callee state and cleanup as well as return-value use.
 

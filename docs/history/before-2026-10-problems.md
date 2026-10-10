@@ -180,7 +180,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-15:** [Several writers shared one serialized open file description](../lessons/shared-ofd-false-concurrency.md) — Fixed in the recorded scope.
 - **08-15:** [Tracing and ops-table hooks were not a general replacement runtime](../lessons/substitution-hooks.md) — Native hook route retired; compiled replacement remains **open**.
 - **08-15:** [Catch-up reported success without replaying work](../lessons/catchup-success-without-progress.md) — No-progress contract repaired in the historical streaming provider. Compiled-runtime migration remains **open**.
-- **08-16:** [Supervisor activity and retry timing did not track real work](../lessons/automation-activity-and-retry.md) — Fixed in the recorded scope.
+- **08-16:** [Supervisor activity and retry timing did not track real work](../lessons/automation-activity-and-retry.md) — Stale-process and September threshold/attempt-clock defects repaired in recorded scope; broad supervisor reliability unmeasured.
 - **08-16:** [Overlapping session snapshots were treated as divergent tasks](../lessons/append-only-session-merge-collisions.md) — Identical/prefix versions accepted with originals retained; no lost-task or current image-availability claim.
 - **08-17:** [An oracle required initial values after the protocol had advanced](../lessons/protocol-oracle-phase-state.md) — Fixed in the recorded scope.
 - **08-18:** [Read calls advanced the call sequence without changing file state](../lessons/call-sequence-state-frontier.md) — Fixed in the recorded scope.
