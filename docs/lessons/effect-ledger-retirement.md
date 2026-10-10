@@ -20,6 +20,19 @@ Keeping non-executable identity metadata preserves the historical route's lineag
 
 Only rebinding entries has low cost but can leave retired code live. Per-call version accounting tracks some work with hot-path overhead and is outside the chosen end state. Whole-call epochs, complete effect ownership and quiescence preserve direct calls at the cost of discovery, drain and independent handover work. Exact inverse/effect multiplicity keeps Linux behavior; stock verification alone does not prove that discovery.
 
+The native callback-chain control makes the drain choices concrete. Waiting
+only for task death or a reader grace period has less work but leaves a queued
+root executable. One callback barrier drains its covered callbacks, yet does
+not prohibit a covered callback from producing a successor. Repeating barriers
+drains this known finite chain with additional wait cost; it supplies no
+termination argument for a timer/work/RCU rearm cycle. Closing external and
+internal producers before draining their owned effects is more compiler and
+runtime work, but matches Linux's callback semantics and
+[Design Safety](../design.md#safety) without adding a counter to ordinary calls.
+These alternatives explain the bounded native result; none was measured as a
+compiled runtime or a stock-verifier gain.
+[2026-10-10 source and measurements](../../experiments/proto/exit-rcu-descendants/analysis.md).
+
 ## Decision and rule location
 
 [Design Safety effect ledger and quiescence](../design.md) owns retirement; [switching obligations](../idioms/component-switching.md) states contexts and liveness requirements.
@@ -27,6 +40,15 @@ Only rebinding entries has low cost but can leave retired code live. Per-call ve
 ## Notice it early
 
 Inventory queued work, active frames and every rearm path. Distinguish readiness notifications from conserved source operations. Track acquisition counts separately from execution counts and enumerate retained bindings, map aliases and leases even when old entry counts are zero. [whole August 18 retirement plan](https://github.com/eunomia-bpf/ebpfos/blob/c2a699540/docs/tmp/provider-split-20260818/split-lineage-retirement-plan.md).
+
+Notice producer closure before treating a barrier as retirement: construct a
+callback that queues another callback and inspect invocation timestamps after
+the first barrier returns. Also distinguish a completion marker before the C
+return from a completed callback frame. The recorded 36-case chain does both,
+with an extra final barrier and resident code; these observations expose the
+obligation but do not prove general drain liveness.
+[Published in a554703c, 2026-10-10](https://github.com/eunomia-bpf/ebpfos/commit/a554703cc2537ca1b2fb656feb131436ade5ada2),
+[full analysis and CSV](../../experiments/proto/exit-rcu-descendants/analysis.md).
 
 ## Related lessons
 

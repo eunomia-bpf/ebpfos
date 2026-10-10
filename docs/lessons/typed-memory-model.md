@@ -52,6 +52,19 @@ On 2026-10-10 [84d7786f](https://github.com/eunomia-bpf/ebpfos/commit/84d7786fcd
 
 ## Root cause
 
+At fixed source `a554703c`, the 2026-10-10
+[list/tree phase record](../history/data/proto-list-tree-writer-phases-20261010.md)
+adds a native KVM counterexample to a blanket field invariant. A single-vCPU,
+4-GiB canonical Linux #10 guest observes temporary NULL `next` links during
+`list_sort`, poisoned links after `list_del`, reset hlist links and nullable
+tree children with masked integer parent encodings. The C++ census separates
+direct stores, atomics, initializers and expanded bulk writes; its phase labels
+are inferred from source names, not proved state transitions. Opaque writes
+and unresolved identities leave the universal writer argument open. This is
+native fixture evidence about Linux states, not stock admission or concurrent
+kernel coverage. [Phase cases](../history/data/proto-list-tree-writer-phases-20261010.native-phases.csv),
+[writer coverage](../history/data/proto-list-tree-writer-phases-20261010.coverage.csv).
+
 The later [2fd4a2c8 control](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) executes the decisive matrix after the earlier `83dbaf1f` boundary. It rejects the specified scalar/type/authority/expired-reference negatives, but admits NULL into stock-never-NULL `task_struct.group_leader` at seven processed instructions. That wrong-value program is never executed; the diagnostic patch is removed and rollout stops. Valid loaded-pointer insertion and the real independently checked LRU writer still reject on unmodeled persistent publication. The 64/64 matching read outputs are neither a writer nor topology result. The distinct [read-side-facts lesson](typed-store-read-facts.md) owns this further trap; [analysis and three extracts](../../experiments/u-imports/typed-pointer-stores-20261010.md) preserve actual image #34, LLVM 18.1.3, four-vCPU identities and failures.
 
 Inference: local pattern coverage was growing around the same provenance and write-authority mismatch. The contracts’ scoped successes do not establish a general shared-memory model.
@@ -78,6 +91,20 @@ or a runtime speedup. Kernel value/lifetime checks and pre-load field binding
 implement the approved [design verification rule](../design.md#verification);
 the private execution-fixture patch remains under tests, outside the product.
 [Landing and counterexample extracts](../../experiments/u-imports/typed-store-landing-20261010.md).
+
+A blanket non-null field declaration avoids analysis but contradicts the
+measured sorting/deletion phases. A conservative nullable fact preserves those
+Linux writes and leaves destination uses dependent on actual source checks;
+it can therefore keep valid but insufficiently proved routines rejected.
+Phase-specific construction/publication facts could recover more admissions,
+at the cost of proving each transition and every store, including bulk and
+opaque effects. An unchecked phase label or field annotation would replace
+that proof with an assumption. These are inferred design alternatives;
+neither admission gains nor runtime overhead were measured in this native
+control. The approved rule's checked field facts remain in
+[the memory model](../idioms/memory-model.md), with unchanged budgets and no
+inserted source checks justified by this evidence.
+[Native phase assessment](../history/data/proto-list-tree-writer-phases-20261010.md).
 
 ## Decision and rule location
 
@@ -113,6 +140,14 @@ including a parent walk. Keep accepted read controls, accepted writers and
 actual effect comparisons separate; missing bindings remain unmeasured.
 These are discriminating cases from the [landed control](../../experiments/u-imports/typed-store-landing-20261010.md),
 not a general Linux lifetime proof.
+
+Before promoting a field to non-null, inspect initialization, transient
+algorithm states, unlinking and reconstruction as well as the normal linked
+state. Keep layout candidates, inferred phase names and observed nonzero
+values separate from universal type/lifetime facts. The recorded control's
+temporary NULL and poison states are early counterexamples to the shortcut;
+the census's unresolved writers explain why a positive sample cannot close
+the proof. [Native cases and coverage](../history/data/proto-list-tree-writer-phases-20261010.md).
 
 ## Related lessons
 
