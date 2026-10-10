@@ -12,8 +12,11 @@ The saved initial and final arithmetic controls record canonical stock load and 
 
 The source comparison removes indirect-register-output failures while leaving the native-assembly owner set unchanged. It does not establish Linux admissions: the prior WK rows compile some affected functions and reject timekeeping functions for unresolved indirect target sets. Linked scalar-call ABI, exception recovery and other remaining assembly obligations are open. Neither historical control establishes current whole-image gains or boot/BusyBox.
 
-## Table meaning and retention
+## Table meaning
 
 The four saved tables exactly match historical `e3a8a9736` ownership directives and `1f8543dc9` fixture data. Owned pointer/count declarations differ from `zero owner field`; decimal expected IDs belong to that fixture image. Distinct catalog headers are confirmed by the archived C++ writer and image-ID consumer. Their proof labels establish no new permission, proof or admission. The removed migration route is not restored.
 
-All table-schema notes are resolved. The old extractor's 900 KB threshold differs from the repository's 1 MB limit; every linked CSV satisfies the repository limit. Large lists retain selected counts/distributions rather than full ordering. Actual identities are retained where saved, with no invented missing identity. No current tool consumer was found. Raw remains until analysis and every extract are pushed/indexed and its age is checked. No compiler, verifier, whole-image batch or KVM ran here; no canonical IR/BTF/image was copied.
+All table-schema notes are resolved. The old extractor's 900 KB threshold differs from the repository's 1 MB limit; every linked CSV satisfies the repository limit. Large lists retain selected counts/distributions rather than full ordering. Actual identities are retained where saved, with no invented missing identity. No current tool consumer was found. No compiler, verifier, whole-image batch or KVM ran here; no canonical IR/BTF/image was copied.
+## Retention
+
+Raw removed after this analysis and every linked CSV were pushed (commit `6f134720`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
