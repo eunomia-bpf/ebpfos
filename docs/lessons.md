@@ -240,6 +240,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A resource-control test failed its own unrestricted baseline](lessons/resource-test-baseline-failure.md) — A resource-control experiment cannot attribute a failure to its proposed restriction when the baseline already fails to execute the intended payload.
+- [Passing allow cases did not establish path denial](lessons/allow-tests-with-failing-deny-tests.md) — A sandbox test subset can permit intended accesses correctly while also permitting accesses it must deny.
 - [Restoring a checkpoint also restored its raw-log descriptor](lessons/checkpoint-restored-log-descriptor.md) — A checkpoint test can restore a file descriptor that points at the evidence log itself, making the logging arrangement affect the observed test result.
 - [A Search-capable server did not make grep use its index](lessons/feature-present-but-unexercised-backend.md) — A workload can produce correct output on a server that offers a feature while calling a different implementation path.
 - [Module-wide packet counts did not describe one function's stack](lessons/module-packet-count-versus-frame.md) — Fifteen sites across nine functions did not predict reusable storage or compilation of the selected root.
@@ -330,6 +332,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [A native compiler crashed while building the workload environment](lessons/compiler-crash-before-workload.md) — An internal compiler error during environment setup prevents the workload and its oracle from executing.
 - [A fixed header count rejected the compiler's complete catalog](lessons/catalog-header-count-assumption.md) — An obsolete eleven-header assertion failed while the C++ emitter produced twenty-two checked descriptions.
 - [CTest knew test names before their executables existed](lessons/ctest-registration-versus-built-tests.md) — CTest registration can describe tests that were never built or were invoked from the wrong build directory.
 - [A retained artifact path exceeded the UNIX socket name budget](lessons/unix-socket-path-budget.md) — A build or result path valid as a filesystem pathname can exceed the smaller pathname budget for an AF_UNIX socket.

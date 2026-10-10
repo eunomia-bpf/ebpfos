@@ -43,6 +43,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-01:** [Restoring a checkpoint also restored its raw-log descriptor](../lessons/checkpoint-restored-log-descriptor.md) — External log capture repaired one false failure; remaining negatives retained.
 - **07-01:** [A retained artifact path exceeded the UNIX socket name budget](../lessons/unix-socket-path-budget.md) — Short path repaired allow tests; deny failures remained.
 - **07-01:** [CTest knew test names before their executables existed](../lessons/ctest-registration-versus-built-tests.md) — Correct build and directory produced ten executed tests.
+- **07-01:** [Passing allow cases did not establish path denial](../lessons/allow-tests-with-failing-deny-tests.md) — Five external socket deny cases remained negative; full conformance withheld.
+- **07-01:** [A resource-control test failed its own unrestricted baseline](../lessons/resource-test-baseline-failure.md) — Baseline and throttle failures retained; root causes unassigned.
+- **07-01:** [A native compiler crashed while building the workload environment](../lessons/compiler-crash-before-workload.md) — External build remained negative; application oracle never ran.
 - **07-25:** [Archiving a document removed a live orchestration input](../lessons/cleanup-external-document-consumers.md) — Fixed in the recorded scope.
 - **07-27:** [Coarse CPU ticks and pending releases mismeasured daemon work](../lessons/daemon-resource-window.md) — Fixed in the recorded scope.
 - **07-27:** [Parsing the guest Makefile eagerly queried source Git](../lessons/eager-make-guest-identity.md) — Fixed in the recorded scope.
