@@ -1,0 +1,5 @@
+source,bounded_private_writer_variants,dispatch_lowered,fields,indexed_private_storage_variants,mode,nominal_authority_unchanged,overrun_refused,prototype_refused,raw_observer_refused,targets,unknown_input_refused,selected_bodies,equal,sha256
+control-final.json,15,True,2,13,control,True,True,False,False,3,True,,,
+observer-final.json,15,False,2,13,observer,True,True,False,True,3,True,,,
+mismatch-final.json,15,False,2,13,mismatch,True,True,True,False,1,True,,,
+ir-equality.json,,,,,,,,,,,,3,True,c58072538a311a36a70b0713000ae952bef28f7956d427c2abadb4334029cf8f
