@@ -1,0 +1,1327 @@
+member,line_in_preview,record,key,value
+v-scalar-storage-20261010/host-final/commands.json,0,json,.length,1
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].label,lower
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv.length,7
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[0],opt-18
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[1],-load-pass-plugin=.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[3],-S
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[4],results/v-scalar-storage-20261010/host-final/source.ll
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[5],-o
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].argv[6],results/v-scalar-storage-20261010/host-final/lowered.ll
+v-scalar-storage-20261010/host-final/commands.json,0,json,[0].rc,0
+v-scalar-storage-20261010/host-new/commands.json,0,json,.length,1
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].label,lower
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv.length,7
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[0],opt-18
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[1],-load-pass-plugin=.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[3],-S
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[4],results/v-scalar-storage-20261010/host-new/source.ll
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[5],-o
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].argv[6],results/v-scalar-storage-20261010/host-new/lowered.ll
+v-scalar-storage-20261010/host-new/commands.json,0,json,[0].rc,1
+v-scalar-storage-20261010/host-new/lower.log,1,observation,text,opt-18: results/v-scalar-storage-20261010/host-new/source.ll:102:12: error: invalid cast opcode for cast from 'i64' to 'i64'
+v-scalar-storage-20261010/host-existing/commands.json,0,json,.length,5
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv.length,7
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[0],opt-18
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[3],-S
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[4],results/v-scalar-storage-20261010/host-existing/controls.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[5],-o
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].argv[6],results/v-scalar-storage-20261010/host-existing/lowered.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[0].rc,0
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv.length,7
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[0],opt-18
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[3],-S
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[4],results/v-scalar-storage-20261010/host-existing/lowered.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[5],-o
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].argv[6],results/v-scalar-storage-20261010/host-existing/repeated.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[1].rc,0
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv.length,7
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[0],opt-18
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[1],-load-pass-plugin=/workspaces/repository/.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[3],-S
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[4],results/v-scalar-storage-20261010/host-existing/native.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[5],-o
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].argv[6],results/v-scalar-storage-20261010/host-existing/native-after.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[2].rc,0
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv.length,7
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[0],clang-18
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[1],-shared
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[2],-fPIC
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[3],-O2
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[4],results/v-scalar-storage-20261010/host-existing/before.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[5],-o
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].argv[6],results/v-scalar-storage-20261010/host-existing/before.so
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[3].rc,0
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv.length,7
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[0],clang-18
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[1],-shared
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[2],-fPIC
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[3],-O2
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[4],results/v-scalar-storage-20261010/host-existing/after.ll
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[5],-o
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].argv[6],results/v-scalar-storage-20261010/host-existing/after.so
+v-scalar-storage-20261010/host-existing/commands.json,0,json,[4].rc,0
+v-scalar-storage-20261010/host-existing/summary.json,0,json,positive_functions,23
+v-scalar-storage-20261010/host-existing/summary.json,0,json,bounded_geps,25
+v-scalar-storage-20261010/host-existing/summary.json,0,json,bounded_loop_counts,6
+v-scalar-storage-20261010/host-existing/summary.json,0,json,implicit_and_early_exit_counts_unchanged,true
+v-scalar-storage-20261010/host-existing/summary.json,0,json,excluded_functions,34
+v-scalar-storage-20261010/host-existing/summary.json,0,json,idempotent,true
+v-scalar-storage-20261010/host-existing/summary.json,0,json,native_no_change,true
+v-scalar-storage-20261010/host-existing/summary.json,0,json,wrapping_pointer_identity_controls,2
+v-scalar-storage-20261010/host-existing/summary.json,0,json,host_pairs,654
+v-scalar-storage-20261010/host-existing/summary.json,0,json,host_differences,0
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.rc,-13
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.errno,13
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.stage,load
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.load_instructions,17
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.global_functions,0
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.verifier_log,"invalid access to map value, value_size=12 off=536870904 size=8
+processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-storage-20261010/stock-loads.json,0,json,2793.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/2793.o'
+"
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.rc,-13
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.errno,13
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.stage,load
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.load_instructions,17
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.global_functions,0
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.verifier_log,"invalid access to map value, value_size=12 off=536870904 size=8
+processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-storage-20261010/stock-loads.json,0,json,4878.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/4878.o'
+"
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.rc,-13
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.errno,13
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.stage,load
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.load_instructions,22
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.global_functions,0
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.verifier_log,"invalid access to map value, value_size=12 off=536870904 size=8
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-storage-20261010/stock-loads.json,0,json,20243.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/20243.o'
+"
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.rc,0
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.errno,22
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.stage,load
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.load_instructions,12
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.global_functions,2
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.verifier_log,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+v-scalar-storage-20261010/stock-loads.json,0,json,102793.libbpf_log,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+"
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.rc,-13
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.errno,13
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.stage,load
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.load_instructions,17
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.global_functions,0
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.verifier_log,"invalid access to map value, value_size=12 off=536870904 size=8
+processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-scalar-storage-20261010/stock-loads.json,0,json,104878.libbpf_log,"libbpf: elf: skipping unrecognized data section(23) .eh_frame
+libbpf: elf: skipping relo section(24) .rel.eh_frame for section(23) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/104878.o'
+"
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.rc,0
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.errno,22
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.stage,load
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.load_instructions,19
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.global_functions,2
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.verifier_log,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-scalar-storage-20261010/stock-loads.json,0,json,120243.libbpf_log,"libbpf: elf: skipping relo section(7) .rel.data for section(6) .data
+libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+"
+v-scalar-storage-20261010/differential/bpf-kvm.log,13,observation,text,ADMITTED btf=13 functions=2 globals=2 instructions=18
+v-scalar-storage-20261010/differential/bpf-kvm.log,13,field,btf,13
+v-scalar-storage-20261010/differential/bpf-kvm.log,13,field,functions,2
+v-scalar-storage-20261010/differential/bpf-kvm.log,13,field,globals,2
+v-scalar-storage-20261010/differential/bpf-kvm.log,13,field,instructions,18
+v-scalar-storage-20261010/differential/commands.json,0,json,.length,8
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].label,native-source
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv.length,9
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/driver
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[1],--native
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[2],--scalar-global-word=tainted_mask=1
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[3],--input
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[4],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[5],--entry
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[6],test_taint
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[7],--out
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/native.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[0].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].label,bpf-source
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv.length,8
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/driver
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[1],--scalar-global-word=tainted_mask=1
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[2],--input
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[3],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/bpf-source.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[4],--entry
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[5],test_taint
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[6],--out
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].argv[7],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/bpf.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[1].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].label,bpf-export-linkage
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv.length,8
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[0],opt-18
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[1],-mtriple=bpf
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[2],-load-pass-plugin
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[3],/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[5],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/bpf.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[6],-o
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/fixed.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[2].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].label,bpf-object
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv.length,7
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[0],llc-18
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[3],-filetype=obj
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/fixed.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[5],-o
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/program.o
+v-scalar-storage-20261010/differential/commands.json,0,json,[3].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].label,native-runner
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv.length,8
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[0],clang-18
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[1],-O2
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[2],-static
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[3],-DNATIVE_ORACLE
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[5],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/native.bc
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[6],-o
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].argv[7],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/native
+v-scalar-storage-20261010/differential/commands.json,0,json,[4].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].label,bpf-runner
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv.length,14
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[0],clang-18
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[1],-O2
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[2],-static
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[4],-I
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/kernel/tools/lib
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[6],-I
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/kernel/tools/include
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[9],-lelf
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[10],-lz
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[11],-lzstd
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[12],-o
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].argv[13],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/bpf
+v-scalar-storage-20261010/differential/commands.json,0,json,[5].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].label,native-kvm
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv.length,16
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[0],qemu-system-x86_64
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[1],-enable-kvm
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[2],-cpu
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[3],host
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[4],-smp
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[5],4
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[6],-m
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[7],1024
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[8],-kernel
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[10],-initrd
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[11],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/native-initramfs.gz
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[12],-append
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[14],-nographic
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].argv[15],-no-reboot
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[6].stopped_after_marker,true
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].label,bpf-kvm
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv.length,16
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[1],-enable-kvm
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[2],-cpu
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[3],host
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[4],-smp
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[5],4
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[6],-m
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[7],1024
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[8],-kernel
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[10],-initrd
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-scalar-storage-20261010/differential-final/bpf-initramfs.gz
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[12],-append
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[14],-nographic
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].argv[15],-no-reboot
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].returncode,0
+v-scalar-storage-20261010/differential/commands.json,0,json,[7].stopped_after_marker,true
+v-scalar-storage-20261010/differential/comparison.json,0,json,entry,test_taint
+v-scalar-storage-20261010/differential/comparison.json,0,json,paired_cases,8192
+v-scalar-storage-20261010/differential/comparison.json,0,json,differences,0
+v-scalar-storage-20261010/differential/comparison.json,0,json,writer_address_input_mask,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,scalar_input_limit,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-scalar-storage-20261010/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-scalar-storage-20261010/differential/comparison.json,0,json,observation_start,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,observation_selector,false
+v-scalar-storage-20261010/differential/comparison.json,0,json,writer_view,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,verifier_entry,__wk_btf_746573745f7461696e74
+v-scalar-storage-20261010/differential/comparison.json,0,json,distinct_results.length,2
+v-scalar-storage-20261010/differential/comparison.json,0,json,distinct_results[0],0000000000000000
+v-scalar-storage-20261010/differential/comparison.json,0,json,distinct_results[1],0000000000000001
+v-scalar-storage-20261010/differential/comparison.json,0,json,first_argument_range.length,2
+v-scalar-storage-20261010/differential/comparison.json,0,json,first_argument_range[0],0
+v-scalar-storage-20261010/differential/comparison.json,0,json,first_argument_range[1],63
+v-scalar-storage-20261010/differential/comparison.json,0,json,vcpus,4
+v-scalar-storage-20261010/differential/comparison.json,0,json,input_seed_stride,1
+v-scalar-storage-20261010/differential/comparison.json,0,json,scalar_global_words.length,1
+v-scalar-storage-20261010/differential/comparison.json,0,json,scalar_global_words[0],tainted_mask=1
+v-scalar-storage-20261010/differential/comparison.json,0,json,linker_map,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,linker_map_sha256,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-scalar-storage-20261010/differential/comparison.json,0,json,native_control_bitcode,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-scalar-storage-20261010/differential/comparison.json,0,json,bpf_unit,/workspaces/repository/results/v-scalar-storage-20261010/test-taint.bc.gz
+v-scalar-storage-20261010/differential/comparison.json,0,json,bpf_control_bitcode,null
+v-scalar-storage-20261010/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-scalar-storage-20261010/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-scalar-storage-20261010/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-storage-20261010/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-scalar-storage-20261010/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-scalar-storage-20261010/differential/comparison.json,0,json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-scalar-storage-20261010/differential/stock-verifier.log,86,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-scalar-storage-20261010/before/20243/logs/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/types.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/assembly-requirements.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/assembly-requirements.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/20243/logs/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-scalar-storage-20261010/before/20243/logs/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/assembly.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/assembly.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/kop-bindings.so"","
+v-scalar-storage-20261010/before/20243/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/20243/logs/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/optimize.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/memory.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/bounds.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/cttz.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/returns.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/induction.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/loop-counts.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/offsets.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/scaled.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/rounded.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/identities.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/roundtrips.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/tables.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/scalar-switches.so"","
+v-scalar-storage-20261010/before/20243/logs/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/types.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/types.so"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/abi.so"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/arg-packets.so"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/wide-integers.so"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":1,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,call_parameters,1
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,container_relations,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,field_accesses,1
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,forward_enums,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,global_storage_roots,2
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,import_prototypes,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,integer_pointer_values,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,koperation_pointer_results,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,loop_pointer_values,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,pointer_exchanges,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,pointer_values,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,prototypes,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,read_chain_loads,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,unused_pointer_operands,0
+v-scalar-storage-20261010/before/20243/logs/types.gz,6,json_log_field,user_address_copies,0
+v-scalar-storage-20261010/before/20243/logs/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/program.o""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/codegen.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/codegen.gz,1,field,mtriple,"bpf"","
+v-scalar-storage-20261010/before/20243/logs/codegen.gz,1,field,mcpu,"v3"","
+v-scalar-storage-20261010/before/20243/logs/codegen.gz,1,field,filetype,"obj"","
+v-scalar-storage-20261010/before/20243/logs/driver.txt,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-scalar-storage-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/results/v-scalar-storage-20261010/source/20243.bc"", ""--entry"", ""cpuidle_governor_latency_req"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/driver.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/driver.txt,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/driver.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/20243/idioms.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/20243/logs/idioms.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/20243/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/sections.so"","
+v-scalar-storage-20261010/before/20243/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/clamp.so"","
+v-scalar-storage-20261010/before/20243/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"","
+v-scalar-storage-20261010/before/20243/logs/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-scalar-storage-20261010/before/2793/logs/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/types.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/assembly-requirements.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/assembly-requirements.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/2793/logs/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-scalar-storage-20261010/before/2793/logs/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/assembly.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/assembly.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/kop-bindings.so"","
+v-scalar-storage-20261010/before/2793/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/2793/logs/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/optimize.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/memory.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/bounds.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/cttz.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/returns.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/induction.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/loop-counts.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/offsets.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/scaled.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/rounded.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/identities.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/roundtrips.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/tables.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/scalar-switches.so"","
+v-scalar-storage-20261010/before/2793/logs/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/types.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/types.so"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/abi.so"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/arg-packets.so"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/wide-integers.so"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,call_parameters,1
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,container_relations,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,field_accesses,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,forward_enums,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,global_storage_roots,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,import_prototypes,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,integer_pointer_values,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,koperation_pointer_results,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,loop_pointer_values,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,pointer_exchanges,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,pointer_values,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,prototypes,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,read_chain_loads,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,unused_pointer_operands,0
+v-scalar-storage-20261010/before/2793/logs/types.gz,6,json_log_field,user_address_copies,0
+v-scalar-storage-20261010/before/2793/logs/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/program.o""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/codegen.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/codegen.gz,1,field,mtriple,"bpf"","
+v-scalar-storage-20261010/before/2793/logs/codegen.gz,1,field,mcpu,"v3"","
+v-scalar-storage-20261010/before/2793/logs/codegen.gz,1,field,filetype,"obj"","
+v-scalar-storage-20261010/before/2793/logs/driver.txt,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-scalar-storage-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/results/v-scalar-storage-20261010/source/2793.bc"", ""--entry"", ""test_taint"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/driver.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/driver.txt,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/driver.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/2793/idioms.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/2793/logs/idioms.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/2793/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/sections.so"","
+v-scalar-storage-20261010/before/2793/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/clamp.so"","
+v-scalar-storage-20261010/before/2793/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"","
+v-scalar-storage-20261010/before/2793/logs/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-scalar-storage-20261010/before/4878/logs/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/types.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/assembly-requirements.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/assembly-requirements.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/4878/logs/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-scalar-storage-20261010/before/4878/logs/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/assembly.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/assembly.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/kop-bindings.so"","
+v-scalar-storage-20261010/before/4878/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/4878/logs/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/optimize.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/assembly.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/memory.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/bounds.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/cttz.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/returns.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/induction.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/loop-counts.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/offsets.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/scaled.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/rounded.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/identities.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/roundtrips.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/tables.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/scalar-switches.so"","
+v-scalar-storage-20261010/before/4878/logs/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/types.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/types.so"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/abi.so"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/arg-packets.so"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/wide-integers.so"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,call_parameters,1
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,container_relations,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,field_accesses,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,forward_enums,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,global_storage_roots,1
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,import_prototypes,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,integer_pointer_values,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,koperation_pointer_results,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,loop_pointer_values,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,pointer_exchanges,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,pointer_values,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,prototypes,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,read_chain_loads,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,unused_pointer_operands,0
+v-scalar-storage-20261010/before/4878/logs/types.gz,6,json_log_field,user_address_copies,0
+v-scalar-storage-20261010/before/4878/logs/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/program.o""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/codegen.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/codegen.gz,1,field,mtriple,"bpf"","
+v-scalar-storage-20261010/before/4878/logs/codegen.gz,1,field,mcpu,"v3"","
+v-scalar-storage-20261010/before/4878/logs/codegen.gz,1,field,filetype,"obj"","
+v-scalar-storage-20261010/before/4878/logs/driver.txt,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-scalar-storage-20261010/compiler/driver"", ""--input"", ""/workspaces/repository/results/v-scalar-storage-20261010/source/4878.bc"", ""--entry"", ""dirty_sched_domain_sysctl"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/driver.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/driver.txt,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/driver.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/before/4878/idioms.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/before/4878/logs/idioms.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/before/4878/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/sections.so"","
+v-scalar-storage-20261010/before/4878/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/clamp.so"","
+v-scalar-storage-20261010/before/4878/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler/fences.so"","
+v-scalar-storage-20261010/before/4878/logs/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-scalar-storage-20261010/after/20243/logs/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/types.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/assembly-requirements.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/assembly-requirements.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/20243/logs/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-scalar-storage-20261010/after/20243/logs/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/assembly.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/assembly.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/kop-bindings.so"","
+v-scalar-storage-20261010/after/20243/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/20243/logs/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/optimize.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/memory.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/bounds.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/cttz.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/returns.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/induction.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/loop-counts.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/offsets.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scaled.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/rounded.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/identities.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/roundtrips.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/tables.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scalar-switches.so"","
+v-scalar-storage-20261010/after/20243/logs/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/types.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/types.so"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/abi.so"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/arg-packets.so"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/subprograms.so"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/wide-integers.so"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":2,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,call_parameters,1
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,container_relations,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,field_accesses,2
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,forward_enums,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,global_storage_roots,2
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,import_prototypes,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,integer_pointer_values,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,koperation_pointer_results,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,loop_pointer_values,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,pointer_exchanges,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,pointer_values,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,prototypes,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,read_chain_loads,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,unused_pointer_operands,0
+v-scalar-storage-20261010/after/20243/logs/types.gz,6,json_log_field,user_address_copies,0
+v-scalar-storage-20261010/after/20243/logs/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/program.o""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/codegen.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/codegen.gz,1,field,mtriple,"bpf"","
+v-scalar-storage-20261010/after/20243/logs/codegen.gz,1,field,mcpu,"v3"","
+v-scalar-storage-20261010/after/20243/logs/codegen.gz,1,field,filetype,"obj"","
+v-scalar-storage-20261010/after/20243/logs/driver.txt,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/driver"", ""--input"", ""/workspaces/repository/results/v-scalar-storage-20261010/source/20243.bc"", ""--entry"", ""cpuidle_governor_latency_req"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/driver.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/driver.txt,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/driver.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/20243/idioms.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/20243/logs/idioms.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/20243/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/sections.so"","
+v-scalar-storage-20261010/after/20243/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/clamp.so"","
+v-scalar-storage-20261010/after/20243/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"","
+v-scalar-storage-20261010/after/20243/logs/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-scalar-storage-20261010/after/2793/logs/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/types.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/assembly-requirements.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/assembly-requirements.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/2793/logs/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-scalar-storage-20261010/after/2793/logs/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/assembly.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/assembly.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/kop-bindings.so"","
+v-scalar-storage-20261010/after/2793/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/2793/logs/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/optimize.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/memory.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/bounds.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/cttz.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/returns.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/induction.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/loop-counts.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/offsets.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scaled.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/rounded.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/identities.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/roundtrips.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/tables.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scalar-switches.so"","
+v-scalar-storage-20261010/after/2793/logs/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/types.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/types.so"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/abi.so"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/arg-packets.so"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/subprograms.so"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/wide-integers.so"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,call_parameters,1
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,container_relations,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,field_accesses,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,forward_enums,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,global_storage_roots,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,import_prototypes,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,integer_pointer_values,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,koperation_pointer_results,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,loop_pointer_values,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,pointer_exchanges,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,pointer_values,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,prototypes,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,read_chain_loads,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,unused_pointer_operands,0
+v-scalar-storage-20261010/after/2793/logs/types.gz,6,json_log_field,user_address_copies,0
+v-scalar-storage-20261010/after/2793/logs/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/program.o""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/codegen.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/codegen.gz,1,field,mtriple,"bpf"","
+v-scalar-storage-20261010/after/2793/logs/codegen.gz,1,field,mcpu,"v3"","
+v-scalar-storage-20261010/after/2793/logs/codegen.gz,1,field,filetype,"obj"","
+v-scalar-storage-20261010/after/2793/logs/driver.txt,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/driver"", ""--input"", ""/workspaces/repository/results/v-scalar-storage-20261010/source/2793.bc"", ""--entry"", ""test_taint"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/driver.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/driver.txt,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/driver.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/2793/idioms.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/2793/logs/idioms.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/2793/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/sections.so"","
+v-scalar-storage-20261010/after/2793/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/clamp.so"","
+v-scalar-storage-20261010/after/2793/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"","
+v-scalar-storage-20261010/after/2793/logs/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-scalar-storage-20261010/after/4878/logs/assembly-requirements.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/types.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/assembly-requirements.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/assembly-requirements.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/assembly-requirements.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/4878/logs/assembly-requirements.gz,1,field,passes,"p-x86-require-lowered,verify"","
+v-scalar-storage-20261010/after/4878/logs/assembly.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/assembly.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/assembly.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/kop-bindings.so"","
+v-scalar-storage-20261010/after/4878/logs/assembly.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/4878/logs/assembly.gz,1,field,passes,"ebpfos-koperation-bindings,p-x86-lower,verify"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/optimize.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/assembly.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/memory.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/bounds.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/cttz.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/returns.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/induction.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/loop-counts.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/offsets.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scaled.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/rounded.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/identities.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/roundtrips.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/tables.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/scalar-switches.so"","
+v-scalar-storage-20261010/after/4878/logs/optimize.gz,1,field,passes,"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/types.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/types.so"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/abi.so"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/arg-packets.so"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/subprograms.so"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/wide-integers.so"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,1,field,passes,"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"","
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,observation,text,"{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":1,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,call_parameters,1
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,container_relations,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,field_accesses,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,fixed_memory_equalities,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,forward_enums,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,global_storage_roots,1
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,import_prototypes,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,integer_pointer_values,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,koperation_pointer_results,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,loop_pointer_values,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,pointer_exchanges,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,pointer_values,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,prototypes,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,read_chain_loads,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,same_object_pointer_differences,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,unused_pointer_operands,0
+v-scalar-storage-20261010/after/4878/logs/types.gz,6,json_log_field,user_address_copies,0
+v-scalar-storage-20261010/after/4878/logs/codegen.gz,1,observation,text,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/program.o""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/codegen.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/codegen.gz,1,field,mtriple,"bpf"","
+v-scalar-storage-20261010/after/4878/logs/codegen.gz,1,field,mcpu,"v3"","
+v-scalar-storage-20261010/after/4878/logs/codegen.gz,1,field,filetype,"obj"","
+v-scalar-storage-20261010/after/4878/logs/driver.txt,1,observation,text,"{""argv"": [""/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/driver"", ""--input"", ""/workspaces/repository/results/v-scalar-storage-20261010/source/4878.bc"", ""--entry"", ""dirty_sched_domain_sysctl"", ""--btf"", ""/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf"", ""--out"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/driver.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/driver.txt,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/idioms.gz,1,observation,text,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/driver.bc"", ""-o"", ""/workspaces/repository/results/v-scalar-storage-20261010/after/4878/idioms.bc""], ""rc"": 0}"
+v-scalar-storage-20261010/after/4878/logs/idioms.gz,1,json_log_field,rc,0
+v-scalar-storage-20261010/after/4878/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/sections.so"","
+v-scalar-storage-20261010/after/4878/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/clamp.so"","
+v-scalar-storage-20261010/after/4878/logs/idioms.gz,1,field,load-pass-plugin,"/workspaces/repository/results/v-scalar-storage-20261010/compiler-after/fences.so"","
+v-scalar-storage-20261010/after/4878/logs/idioms.gz,1,field,passes,"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"","
+v-scalar-storage-20261010/build.log,2,observation,text,tools/componentizer/idioms/fixed_global_array_indices.h:107:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-scalar-storage-20261010/build.log,5,observation,text,tools/componentizer/idioms/fixed_global_array_indices.h:111:7: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,.length,8
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].label,build-driver
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv.length,15
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[0],clang++-18
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[1],-I/usr/lib/llvm-18/include
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[2],-std=c++17
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[3],-fno-exceptions
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[4],-funwind-tables
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[5],-D_GNU_SOURCE
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[6],-D__STDC_CONSTANT_MACROS
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[7],-D__STDC_FORMAT_MACROS
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[8],-D__STDC_LIMIT_MACROS
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[9],-O2
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[10],/workspaces/repository/tools/componentizer/whole_kernel/scalar_test_driver.cpp
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[11],-L/usr/lib/llvm-18/lib
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[12],-lLLVM-18
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[13],-o
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].argv[14],/workspaces/repository/.build/v-scalar-storage-20261010/differential/driver
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[0].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].label,native-source
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv.length,9
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/v-scalar-storage-20261010/differential/driver
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[1],--native
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[2],--scalar-global-word=tainted_mask=1
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[3],--input
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[4],/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[5],--entry
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[6],test_taint
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[7],--out
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].argv[8],/workspaces/repository/.build/v-scalar-storage-20261010/differential/native.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[1].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].label,bpf-source
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv.length,8
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/v-scalar-storage-20261010/differential/driver
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[1],--scalar-global-word=tainted_mask=1
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[2],--input
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[3],/workspaces/repository/.build/v-scalar-storage-20261010/differential/bpf-source.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[4],--entry
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[5],test_taint
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[6],--out
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].argv[7],/workspaces/repository/.build/v-scalar-storage-20261010/differential/bpf.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[2].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].label,bpf-export-linkage
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv.length,8
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[0],opt-18
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[3],/workspaces/repository/results/v-scalar-storage-20261010/compiler/subprograms.so
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-scalar-storage-20261010/differential/bpf.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[6],-o
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-scalar-storage-20261010/differential/fixed.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[3].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].label,bpf-object
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv.length,7
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[0],llc-18
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[1],-mtriple=bpf
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[2],-mcpu=v3
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[3],-filetype=obj
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-scalar-storage-20261010/differential/fixed.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[5],-o
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-scalar-storage-20261010/differential/program.o
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[4].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].label,native-runner
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv.length,8
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[0],clang-18
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[1],-O2
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[2],-static
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[3],-DNATIVE_ORACLE
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-scalar-storage-20261010/differential/native.bc
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[6],-o
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-scalar-storage-20261010/differential/native
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[5].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].label,bpf-runner
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv.length,14
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[0],clang-18
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[1],-O2
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[2],-static
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[4],-I
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[5],/workspaces/repository/kernel/tools/lib
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[6],-I
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[7],/workspaces/repository/kernel/tools/include
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[9],-lelf
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[10],-lz
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[11],-lzstd
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[12],-o
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].argv[13],/workspaces/repository/.build/v-scalar-storage-20261010/differential/bpf
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[6].returncode,0
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].label,native-kvm
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv.length,16
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[0],qemu-system-x86_64
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[1],-enable-kvm
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[2],-cpu
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[3],host
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[4],-smp
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[5],4
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[6],-m
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[7],1024
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[8],-kernel
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[9],/workspaces/canonical/20261006-2d3e88d9f/stock-bzImage
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[10],-initrd
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[11],/workspaces/repository/.build/v-scalar-storage-20261010/differential/native-initramfs.gz
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[12],-append
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[14],-nographic
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].argv[15],-no-reboot
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].returncode,1
+v-scalar-storage-20261010/differential-wrong-image/commands.json,0,json,[7].stopped_after_marker,false
+v-scalar-storage-20261010/canonical.json,0,json,cohort,20261006-2d3e88d9f
+v-scalar-storage-20261010/canonical.json,0,json,functions,canonical-executed.tsv
+v-scalar-storage-20261010/canonical.json,0,json,count,1012
+v-scalar-storage-20261010/canonical.json,0,json,trace_events,107384
+v-scalar-storage-20261010/canonical.json,0,json,trace,/workspaces/canonical/20261006-2d3e88d9f/trace.txt
+v-scalar-storage-20261010/canonical.json,0,json,kernel_gitlink,2d3e88d9fb7725029ffa85e56a6374b204d77a57
+v-scalar-storage-20261010/canonical.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+v-scalar-storage-20261010/canonical.json,0,json,image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-storage-20261010/canonical.json,0,json,image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-scalar-storage-20261010/canonical.json,0,json,ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+v-scalar-storage-20261010/canonical.json,0,json,ir_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-scalar-storage-20261010/canonical.json,0,json,vmlinux,/workspaces/canonical/20261006-2d3e88d9f/vmlinux
+v-scalar-storage-20261010/canonical.json,0,json,vmlinux_sha256,c422a0f6e274487378442e809df3cb4e5798f1f3aa2ceddaa4edd4840e9b6b9b
+v-scalar-storage-20261010/canonical.json,0,json,system_map,/workspaces/canonical/20261006-2d3e88d9f/System.map
+v-scalar-storage-20261010/canonical.json,0,json,system_map_sha256,72c22af30a79bde3fdbe5adcba2e140ce53da1773ca22e341faeba104db98670
+v-scalar-storage-20261010/canonical.json,0,json,linker_map,/workspaces/canonical/20261006-2d3e88d9f/linker.map
+v-scalar-storage-20261010/canonical.json,0,json,linker_map_sha256,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+v-scalar-storage-20261010/canonical.json,0,json,btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-scalar-storage-20261010/canonical.json,0,json,btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-scalar-storage-20261010/canonical.json,0,json,config,/workspaces/canonical/20261006-2d3e88d9f/kernel.config
+v-scalar-storage-20261010/canonical.json,0,json,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+v-scalar-storage-20261010/canonical.json,0,json,feature_bits,/workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+v-scalar-storage-20261010/canonical.json,0,json,feature_bits_sha256,20b79cf6bd08608936f7fd1a2576f35acc4a799d3561bae2eb8de428e009d321
+v-scalar-storage-20261010/canonical.json,0,json,native_addresses,/workspaces/canonical/20261006-2d3e88d9f/native-symbols.tsv
+v-scalar-storage-20261010/canonical.json,0,json,native_addresses_sha256,eca3fccc9e8a6a8235cc174da7bcd363f6511cd1d067aa139390f30872c78d9c
+v-scalar-storage-20261010/canonical.json,0,json,koperation_ids,/workspaces/canonical/20261006-2d3e88d9f/koperation-ids.tsv
+v-scalar-storage-20261010/canonical.json,0,json,koperation_ids_sha256,8a6b7e33c71a6e873b32205fcb750ba97d868000a84f0a74d4f053892aa1422f
+v-scalar-storage-20261010/canonical.json,0,json,libbpf_static,/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-scalar-storage-20261010/canonical.json,0,json,libbpf_static_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+v-scalar-storage-20261010/canonical.json,0,json,compiler_rule_table,/workspaces/canonical/20261006-2d3e88d9f/p-source-table.tsv
+v-scalar-storage-20261010/canonical.json,0,json,compiler_rule_table_sha256,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-scalar-storage-20261010/canonical.json,0,json,libbpf_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+v-scalar-storage-20261010/build-command.json,0,json,argv.length,9
+v-scalar-storage-20261010/build-command.json,0,json,argv[0],clang++-18
+v-scalar-storage-20261010/build-command.json,0,json,argv[1],llvm-config-18 cxxflags
+v-scalar-storage-20261010/build-command.json,0,json,argv[2],-O2
+v-scalar-storage-20261010/build-command.json,0,json,argv[3],-fPIC
+v-scalar-storage-20261010/build-command.json,0,json,argv[4],-shared
+v-scalar-storage-20261010/build-command.json,0,json,argv[5],tools/componentizer/idioms/constant_pointer_offsets.cpp
+v-scalar-storage-20261010/build-command.json,0,json,argv[6],llvm-config-18 ldflags system-libs libs core analysis passes
+v-scalar-storage-20261010/build-command.json,0,json,argv[7],-o
+v-scalar-storage-20261010/build-command.json,0,json,argv[8],.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/build-command.json,0,json,plugin_sha256,9c07567a8caf7ba45cb19cdd005da90033ce7e64274de75ca1706c40f6ee32c0
+v-scalar-storage-20261010/key-rows.json,0,json,.length,21
+v-scalar-storage-20261010/key-rows.json,0,json,[0].section,stock_load
+v-scalar-storage-20261010/key-rows.json,0,json,[0].subject,test_taint
+v-scalar-storage-20261010/key-rows.json,0,json,[0].variant,before
+v-scalar-storage-20261010/key-rows.json,0,json,[0].rc,-13
+v-scalar-storage-20261010/key-rows.json,0,json,[0].value,17
+v-scalar-storage-20261010/key-rows.json,0,json,[0].detail,"processed=11;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/key-rows.json,0,json,[0].path,results/v-scalar-storage-20261010/before/2793/program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[1].section,stock_load
+v-scalar-storage-20261010/key-rows.json,0,json,[1].subject,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/key-rows.json,0,json,[1].variant,before
+v-scalar-storage-20261010/key-rows.json,0,json,[1].rc,-13
+v-scalar-storage-20261010/key-rows.json,0,json,[1].value,17
+v-scalar-storage-20261010/key-rows.json,0,json,[1].detail,"processed=22;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/key-rows.json,0,json,[1].path,results/v-scalar-storage-20261010/before/4878/program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[2].section,stock_load
+v-scalar-storage-20261010/key-rows.json,0,json,[2].subject,cpuidle_governor_latency_req
+v-scalar-storage-20261010/key-rows.json,0,json,[2].variant,before
+v-scalar-storage-20261010/key-rows.json,0,json,[2].rc,-13
+v-scalar-storage-20261010/key-rows.json,0,json,[2].value,22
+v-scalar-storage-20261010/key-rows.json,0,json,[2].detail,"processed=12;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/key-rows.json,0,json,[2].path,results/v-scalar-storage-20261010/before/20243/program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[3].section,stock_load
+v-scalar-storage-20261010/key-rows.json,0,json,[3].subject,test_taint
+v-scalar-storage-20261010/key-rows.json,0,json,[3].variant,after
+v-scalar-storage-20261010/key-rows.json,0,json,[3].rc,0
+v-scalar-storage-20261010/key-rows.json,0,json,[3].value,12
+v-scalar-storage-20261010/key-rows.json,0,json,[3].detail,processed=10;global_root_verified=True;independent global safe
+v-scalar-storage-20261010/key-rows.json,0,json,[3].path,results/v-scalar-storage-20261010/after/2793/program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[4].section,stock_load
+v-scalar-storage-20261010/key-rows.json,0,json,[4].subject,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/key-rows.json,0,json,[4].variant,after
+v-scalar-storage-20261010/key-rows.json,0,json,[4].rc,-13
+v-scalar-storage-20261010/key-rows.json,0,json,[4].value,17
+v-scalar-storage-20261010/key-rows.json,0,json,[4].detail,"processed=22;global_root_verified=False;invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/key-rows.json,0,json,[4].path,results/v-scalar-storage-20261010/after/4878/program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[5].section,stock_load
+v-scalar-storage-20261010/key-rows.json,0,json,[5].subject,cpuidle_governor_latency_req
+v-scalar-storage-20261010/key-rows.json,0,json,[5].variant,after
+v-scalar-storage-20261010/key-rows.json,0,json,[5].rc,0
+v-scalar-storage-20261010/key-rows.json,0,json,[5].value,19
+v-scalar-storage-20261010/key-rows.json,0,json,[5].detail,processed=16;global_root_verified=True;independent global safe
+v-scalar-storage-20261010/key-rows.json,0,json,[5].path,results/v-scalar-storage-20261010/after/20243/program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[6].section,differential
+v-scalar-storage-20261010/key-rows.json,0,json,[6].subject,test_taint
+v-scalar-storage-20261010/key-rows.json,0,json,[6].variant,separate_native_bpf
+v-scalar-storage-20261010/key-rows.json,0,json,[6].rc,0
+v-scalar-storage-20261010/key-rows.json,0,json,[6].value,8192
+v-scalar-storage-20261010/key-rows.json,0,json,[6].detail,differences=0;bits=64;word_patterns=121;every_bit_has_zero_and_one=True
+v-scalar-storage-20261010/key-rows.json,0,json,[6].path,results/v-scalar-storage-20261010/differential/comparison.json
+v-scalar-storage-20261010/key-rows.json,0,json,[7].section,host
+v-scalar-storage-20261010/key-rows.json,0,json,[7].subject,host-corrected
+v-scalar-storage-20261010/key-rows.json,0,json,[7].variant,after
+v-scalar-storage-20261010/key-rows.json,0,json,[7].rc,0
+v-scalar-storage-20261010/key-rows.json,0,json,[7].value,11
+v-scalar-storage-20261010/key-rows.json,0,json,[7].detail,"{""exclusions"": 12, ""native_unchanged"": true, ""pairs"": 11, ""repeat_stable"": true, ""supported"": 4}"
+v-scalar-storage-20261010/key-rows.json,0,json,[7].path,results/v-scalar-storage-20261010/host-corrected/summary.json
+v-scalar-storage-20261010/key-rows.json,0,json,[8].section,host
+v-scalar-storage-20261010/key-rows.json,0,json,[8].subject,host-existing
+v-scalar-storage-20261010/key-rows.json,0,json,[8].variant,after
+v-scalar-storage-20261010/key-rows.json,0,json,[8].rc,0
+v-scalar-storage-20261010/key-rows.json,0,json,[8].value,654
+v-scalar-storage-20261010/key-rows.json,0,json,[8].detail,"{""bounded_geps"": 25, ""bounded_loop_counts"": 6, ""excluded_functions"": 34, ""host_differences"": 0, ""host_pairs"": 654, ""idempotent"": true, ""implicit_and_early_exit_counts_unchanged"": true, ""native_no_change"": true, ""positive_functions"": 23, ""wrapping_pointer_identity_controls"": 2}"
+v-scalar-storage-20261010/key-rows.json,0,json,[8].path,results/v-scalar-storage-20261010/host-existing/summary.json
+v-scalar-storage-20261010/key-rows.json,0,json,[9].section,scope
+v-scalar-storage-20261010/key-rows.json,0,json,[9].subject,WK
+v-scalar-storage-20261010/key-rows.json,0,json,[9].variant,pending
+v-scalar-storage-20261010/key-rows.json,0,json,[9].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[9].value,
+v-scalar-storage-20261010/key-rows.json,0,json,[9].detail,latest completed 162136: zero losses; this rule absent from frozen offsets of active 181917; containing whole-image delta pending
+v-scalar-storage-20261010/key-rows.json,0,json,[9].path,results/wk-20261010T162136Z/per-function.jsonl.gz
+v-scalar-storage-20261010/key-rows.json,0,json,[10].section,attempt
+v-scalar-storage-20261010/key-rows.json,0,json,[10].subject,native_image_filename
+v-scalar-storage-20261010/key-rows.json,0,json,[10].variant,initial
+v-scalar-storage-20261010/key-rows.json,0,json,[10].rc,1
+v-scalar-storage-20261010/key-rows.json,0,json,[10].value,0
+v-scalar-storage-20261010/key-rows.json,0,json,[10].detail,nonexistent stock-bzImage; QEMU exited before Linux boot; corrected to canonical image.bzImage
+v-scalar-storage-20261010/key-rows.json,0,json,[10].path,results/v-scalar-storage-20261010/differential-wrong-image/native-kvm.log
+v-scalar-storage-20261010/key-rows.json,0,json,[11].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[11].subject,image
+v-scalar-storage-20261010/key-rows.json,0,json,[11].variant,differential
+v-scalar-storage-20261010/key-rows.json,0,json,[11].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[11].value,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-scalar-storage-20261010/key-rows.json,0,json,[11].detail,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-scalar-storage-20261010/key-rows.json,0,json,[11].path,results/v-scalar-storage-20261010/differential/comparison.json
+v-scalar-storage-20261010/key-rows.json,0,json,[12].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[12].subject,native_image
+v-scalar-storage-20261010/key-rows.json,0,json,[12].variant,differential
+v-scalar-storage-20261010/key-rows.json,0,json,[12].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[12].value,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-scalar-storage-20261010/key-rows.json,0,json,[12].detail,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-scalar-storage-20261010/key-rows.json,0,json,[12].path,results/v-scalar-storage-20261010/differential/comparison.json
+v-scalar-storage-20261010/key-rows.json,0,json,[13].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[13].subject,plugin
+v-scalar-storage-20261010/key-rows.json,0,json,[13].variant,differential
+v-scalar-storage-20261010/key-rows.json,0,json,[13].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[13].value,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf
+v-scalar-storage-20261010/key-rows.json,0,json,[13].detail,
+v-scalar-storage-20261010/key-rows.json,0,json,[13].path,results/v-scalar-storage-20261010/differential/comparison.json
+v-scalar-storage-20261010/key-rows.json,0,json,[14].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[14].subject,offsets.so
+v-scalar-storage-20261010/key-rows.json,0,json,[14].variant,compiler
+v-scalar-storage-20261010/key-rows.json,0,json,[14].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[14].value,31006ca3d2f8522555aeb665a9a47c5e59b1091a67851e2b639af9aff1c9617e
+v-scalar-storage-20261010/key-rows.json,0,json,[14].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[14].path,results/v-scalar-storage-20261010/compiler/offsets.so
+v-scalar-storage-20261010/key-rows.json,0,json,[15].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[15].subject,offsets.so
+v-scalar-storage-20261010/key-rows.json,0,json,[15].variant,compiler-after
+v-scalar-storage-20261010/key-rows.json,0,json,[15].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[15].value,9c07567a8caf7ba45cb19cdd005da90033ce7e64274de75ca1706c40f6ee32c0
+v-scalar-storage-20261010/key-rows.json,0,json,[15].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[15].path,results/v-scalar-storage-20261010/compiler-after/offsets.so
+v-scalar-storage-20261010/key-rows.json,0,json,[16].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[16].subject,fixed_global_array_indices.h
+v-scalar-storage-20261010/key-rows.json,0,json,[16].variant,source-snapshot
+v-scalar-storage-20261010/key-rows.json,0,json,[16].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[16].value,09afc53c267d5bc86cc205d83bb0fe5a9a3cce20730c5bd0072ea84c07fc308f
+v-scalar-storage-20261010/key-rows.json,0,json,[16].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[16].path,results/v-scalar-storage-20261010/source-snapshot/fixed_global_array_indices.h
+v-scalar-storage-20261010/key-rows.json,0,json,[17].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[17].subject,constant_pointer_offsets.cpp
+v-scalar-storage-20261010/key-rows.json,0,json,[17].variant,source-snapshot
+v-scalar-storage-20261010/key-rows.json,0,json,[17].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[17].value,0c32ec26084d8be494099ebb926d20e9564d4697b7aef067e4436a404642400f
+v-scalar-storage-20261010/key-rows.json,0,json,[17].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[17].path,results/v-scalar-storage-20261010/source-snapshot/constant_pointer_offsets.cpp
+v-scalar-storage-20261010/key-rows.json,0,json,[18].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[18].subject,test_scalar_storage_indices.py
+v-scalar-storage-20261010/key-rows.json,0,json,[18].variant,source-snapshot
+v-scalar-storage-20261010/key-rows.json,0,json,[18].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[18].value,5c942ccb8f4d25aa2d68f04603efc00b06b114c2d6960cf25ee53a12e34ab054
+v-scalar-storage-20261010/key-rows.json,0,json,[18].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[18].path,results/v-scalar-storage-20261010/source-snapshot/test_scalar_storage_indices.py
+v-scalar-storage-20261010/key-rows.json,0,json,[19].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[19].subject,native
+v-scalar-storage-20261010/key-rows.json,0,json,[19].variant,differential/artifacts
+v-scalar-storage-20261010/key-rows.json,0,json,[19].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[19].value,577b71e82b4efa954bb4ec1e24328442881a6b19706b5a8f1435956b35b9f20e
+v-scalar-storage-20261010/key-rows.json,0,json,[19].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[19].path,results/v-scalar-storage-20261010/differential/artifacts/native
+v-scalar-storage-20261010/key-rows.json,0,json,[20].section,identity
+v-scalar-storage-20261010/key-rows.json,0,json,[20].subject,program.o
+v-scalar-storage-20261010/key-rows.json,0,json,[20].variant,differential/artifacts
+v-scalar-storage-20261010/key-rows.json,0,json,[20].rc,
+v-scalar-storage-20261010/key-rows.json,0,json,[20].value,8d1612078e19605b2c1235675a739bd5d249067b63c9d4e0e1bb71824b8f14f4
+v-scalar-storage-20261010/key-rows.json,0,json,[20].detail,sha256
+v-scalar-storage-20261010/key-rows.json,0,json,[20].path,results/v-scalar-storage-20261010/differential/artifacts/program.o
+v-scalar-storage-20261010/native-body-check.json,0,json,same_source_instructions,true
+v-scalar-storage-20261010/native-body-check.json,0,json,entry,test_taint
+v-scalar-storage-20261010/native-body-check.json,0,json,diagnostic,strip debug and expand identical call attributes/srcloc numbered references; native branch receives no product passes
+v-scalar-storage-20261010/compile.json,0,json,.length,6
+v-scalar-storage-20261010/compile.json,0,json,[0].variant,before
+v-scalar-storage-20261010/compile.json,0,json,[0].id,2793
+v-scalar-storage-20261010/compile.json,0,json,[0].function,test_taint
+v-scalar-storage-20261010/compile.json,0,json,[0].stage,compiled
+v-scalar-storage-20261010/compile.json,0,json,[0].message,
+v-scalar-storage-20261010/compile.json,0,json,[0].object,/workspaces/repository/results/v-scalar-storage-20261010/before/2793/program.o
+v-scalar-storage-20261010/compile.json,0,json,[1].variant,before
+v-scalar-storage-20261010/compile.json,0,json,[1].id,4878
+v-scalar-storage-20261010/compile.json,0,json,[1].function,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/compile.json,0,json,[1].stage,compiled
+v-scalar-storage-20261010/compile.json,0,json,[1].message,
+v-scalar-storage-20261010/compile.json,0,json,[1].object,/workspaces/repository/results/v-scalar-storage-20261010/before/4878/program.o
+v-scalar-storage-20261010/compile.json,0,json,[2].variant,before
+v-scalar-storage-20261010/compile.json,0,json,[2].id,20243
+v-scalar-storage-20261010/compile.json,0,json,[2].function,cpuidle_governor_latency_req
+v-scalar-storage-20261010/compile.json,0,json,[2].stage,compiled
+v-scalar-storage-20261010/compile.json,0,json,[2].message,
+v-scalar-storage-20261010/compile.json,0,json,[2].object,/workspaces/repository/results/v-scalar-storage-20261010/before/20243/program.o
+v-scalar-storage-20261010/compile.json,0,json,[3].variant,after
+v-scalar-storage-20261010/compile.json,0,json,[3].id,2793
+v-scalar-storage-20261010/compile.json,0,json,[3].function,test_taint
+v-scalar-storage-20261010/compile.json,0,json,[3].stage,compiled
+v-scalar-storage-20261010/compile.json,0,json,[3].message,
+v-scalar-storage-20261010/compile.json,0,json,[3].object,/workspaces/repository/results/v-scalar-storage-20261010/after/2793/program.o
+v-scalar-storage-20261010/compile.json,0,json,[4].variant,after
+v-scalar-storage-20261010/compile.json,0,json,[4].id,4878
+v-scalar-storage-20261010/compile.json,0,json,[4].function,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/compile.json,0,json,[4].stage,compiled
+v-scalar-storage-20261010/compile.json,0,json,[4].message,
+v-scalar-storage-20261010/compile.json,0,json,[4].object,/workspaces/repository/results/v-scalar-storage-20261010/after/4878/program.o
+v-scalar-storage-20261010/compile.json,0,json,[5].variant,after
+v-scalar-storage-20261010/compile.json,0,json,[5].id,20243
+v-scalar-storage-20261010/compile.json,0,json,[5].function,cpuidle_governor_latency_req
+v-scalar-storage-20261010/compile.json,0,json,[5].stage,compiled
+v-scalar-storage-20261010/compile.json,0,json,[5].message,
+v-scalar-storage-20261010/compile.json,0,json,[5].object,/workspaces/repository/results/v-scalar-storage-20261010/after/20243/program.o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,.length,6
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].label,lower
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv.length,7
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[0],opt-18
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[1],-load-pass-plugin=.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[3],-S
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[4],results/v-scalar-storage-20261010/host-corrected/source.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[5],-o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].argv[6],results/v-scalar-storage-20261010/host-corrected/lowered.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[0].rc,0
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].label,repeat
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv.length,7
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[0],opt-18
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[1],-load-pass-plugin=.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[3],-S
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[4],results/v-scalar-storage-20261010/host-corrected/lowered.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[5],-o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].argv[6],results/v-scalar-storage-20261010/host-corrected/repeated.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[1].rc,0
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].label,native-before
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv.length,6
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv[0],opt-18
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv[1],-passes=verify
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv[2],-S
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv[3],results/v-scalar-storage-20261010/host-corrected/native.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv[4],-o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].argv[5],results/v-scalar-storage-20261010/host-corrected/native-before.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[2].rc,0
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].label,native-pass
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv.length,7
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[0],opt-18
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[1],-load-pass-plugin=.build/v-scalar-storage-20261010/offsets.so
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[2],"-passes=function(ebpfos-constant-pointer-offsets),verify"
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[3],-S
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[4],results/v-scalar-storage-20261010/host-corrected/native.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[5],-o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].argv[6],results/v-scalar-storage-20261010/host-corrected/native-after.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[3].rc,0
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].label,before
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv.length,7
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[0],clang-18
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[1],-O2
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[2],-shared
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[3],-fPIC
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[4],results/v-scalar-storage-20261010/host-corrected/before.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[5],-o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].argv[6],results/v-scalar-storage-20261010/host-corrected/before.so
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[4].rc,0
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].label,after
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv.length,7
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[0],clang-18
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[1],-O2
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[2],-shared
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[3],-fPIC
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[4],results/v-scalar-storage-20261010/host-corrected/after.ll
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[5],-o
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].argv[6],results/v-scalar-storage-20261010/host-corrected/after.so
+v-scalar-storage-20261010/host-corrected/commands.json,0,json,[5].rc,0
+v-scalar-storage-20261010/host-corrected/summary.json,0,json,pairs,11
+v-scalar-storage-20261010/host-corrected/summary.json,0,json,supported,4
+v-scalar-storage-20261010/host-corrected/summary.json,0,json,exclusions,12
+v-scalar-storage-20261010/host-corrected/summary.json,0,json,repeat_stable,true
+v-scalar-storage-20261010/host-corrected/summary.json,0,json,native_unchanged,true
+v-scalar-storage-20261010/wk-rows.json,0,json,.length,3
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].admitted,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].blocking_callees.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].blocking_dependencies.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].closure_complete,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].compiled,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].compiler_message,
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].compiler_stage,compiled
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].errno,13
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].failed_subprogram,test_taint
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].function,test_taint
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].global_functions,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].global_root_verified,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].id,2793
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].idiom_candidates.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].input_ir_hash,bb86803021cc74e51750a68bdae18eb0fcafec54c0f4bfcd50bbc69c98261e39
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].instructions,12
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].load_instructions,17
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].load_verification,verifier_failure
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].load_verifier_class,memory_bounds
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].load_verifier_instruction,12
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].load_verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_admitted,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.function,test_taint
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.instruction,12
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.load_id,2793
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.raw_function,__wk_btf_746573745f7461696e74
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.subprogram,1
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_evidence.verdict,rejected
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].own_body_verdict,rejected
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].preparation_cache_key,be18f20d5a891f353261eec50d80ee2e109bbad27dcc941e4a47a8455dfd4b76
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].preparation_cached,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].rc,-13
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].shared_state_external,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].stage,load
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].stock_verifier_attempted,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].unresolved_compiled_callees.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].unresolved_load_symbols.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verdict_cache_key,6c54309b36d1b96d7d2e43756a239b2af1a02b2a01e675d89ce70d41378a7181
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verdict_cache_origin.archive,recovered-15.tar.gz
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verdict_cache_origin.load_id,2789
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verdict_cache_origin.run,/workspaces/repository/results/wk-20261009T212020Z
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verdict_cached,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verification,verifier_failure
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verifier_class,memory_bounds
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verifier_instruction,12
+v-scalar-storage-20261010/wk-rows.json,0,json,[0].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].admitted,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].blocking_callees.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].blocking_dependencies.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].closure_complete,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].compiled,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].compiler_message,
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].compiler_stage,compiled
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].errno,13
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].failed_subprogram,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].function,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].global_functions,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].global_root_verified,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].id,4878
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].idiom_candidates.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].input_ir_hash,547b07899ee22b9a4e5ca208b6afeaf4e83b34327168e2d3e460002116461a67
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].instructions,11
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].load_instructions,17
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].load_verification,verifier_failure
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].load_verifier_class,memory_bounds
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].load_verifier_instruction,23
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].load_verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_admitted,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.function,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.instruction,23
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.load_id,4878
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.raw_function,__wk_btf_64697274795f73636865645f646f6d61696e5f73797363746c
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.subprogram,1
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_evidence.verdict,rejected
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].own_body_verdict,rejected
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].preparation_cache_key,1f6cd8efe77388236ade20c8607b6c16ab28e7d7643b1d85c7e06bd24eb3e1aa
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].preparation_cached,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].rc,-13
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].shared_state_external,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].stage,load
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].stock_verifier_attempted,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].unresolved_compiled_callees.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].unresolved_load_symbols.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verdict_cache_key,a78684f382c6fdf2998617b119a2de238c31c41fb84a6b4750adbb8f9d4a1505
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verdict_cache_origin.archive,recovered-26.tar.gz
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verdict_cache_origin.load_id,4873
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verdict_cache_origin.run,/workspaces/repository/results/wk-20261009T212020Z
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verdict_cached,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verification,verifier_failure
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verifier_class,memory_bounds
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verifier_instruction,23
+v-scalar-storage-20261010/wk-rows.json,0,json,[1].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].admitted,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].blocking_callees.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].blocking_dependencies.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].closure_complete,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].compiled,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].compiler_message,
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].compiler_stage,compiled
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].errno,13
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].failed_subprogram,cpuidle_governor_latency_req
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].function,cpuidle_governor_latency_req
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].global_functions,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].global_root_verified,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].id,20243
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].idiom_candidates.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].input_ir_hash,6b1602a48daba815aad802e1846cb3776f9d41a8626db185dc90d2546687c661
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].instructions,17
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].load_instructions,22
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].load_verification,verifier_failure
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].load_verifier_class,memory_bounds
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].load_verifier_instruction,14
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].load_verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_admitted,false
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.function,cpuidle_governor_latency_req
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.instruction,14
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.load_id,20243
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.raw_function,__wk_btf_63707569646c655f676f7665726e6f725f6c6174656e63795f726571
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.subprogram,1
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_evidence.verdict,rejected
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].own_body_verdict,rejected
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].preparation_cache_key,2e2fec17f26493d02493b5c050489db6cab8872f3b14f23aca89d79a4fd725a3
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].preparation_cached,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].rc,-13
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].shared_state_external,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].stage,load
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].stock_verifier_attempted,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].unresolved_compiled_callees.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].unresolved_load_symbols.length,0
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verdict_cache_key,d863160e5b33aa8fc6223eb244d42a6cf0eae2bd1c0e8eaffa425a3faf2c4eb3
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verdict_cache_origin.archive,recovered-7.tar.gz
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verdict_cache_origin.load_id,20235
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verdict_cache_origin.run,/workspaces/repository/results/wk-20261009T212020Z
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verdict_cached,true
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verification,verifier_failure
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verifier_class,memory_bounds
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verifier_instruction,14
+v-scalar-storage-20261010/wk-rows.json,0,json,[2].verifier_message,"invalid access to map value, value_size=12 off=536870904 size=8"
+v-scalar-storage-20261010/inputs.json,0,json,wk_run,20261010T162136Z
+v-scalar-storage-20261010/inputs.json,0,json,compiler_snapshot,20261010T181917Z
+v-scalar-storage-20261010/inputs.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+v-scalar-storage-20261010/inputs.json,0,json,functions.2793,test_taint
+v-scalar-storage-20261010/inputs.json,0,json,functions.4878,dirty_sched_domain_sysctl
+v-scalar-storage-20261010/inputs.json,0,json,functions.20243,cpuidle_governor_latency_req
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,regular_files,219
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,member_bytes,22464771
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..json,17
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..log,31
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..ll,18
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..so,28
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions.[no suffix],7
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..bc,43
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..o,7
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..txt,12
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..gz,45
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..py,6
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..cpp,2
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..h,1
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..c,1
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,extensions..diff,1
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,28
+v-scalar-storage-20261010.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,7

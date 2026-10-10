@@ -1,0 +1,992 @@
+member,line_in_preview,record,key,value
+u-typed-store-landing-20261010/before/native.serial.log,11,observation,text,NATIVE input=0 result=0
+u-typed-store-landing-20261010/before/native.serial.log,11,field,input,0
+u-typed-store-landing-20261010/before/native.serial.log,11,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,12,observation,text,NATIVE input=1 result=0
+u-typed-store-landing-20261010/before/native.serial.log,12,field,input,1
+u-typed-store-landing-20261010/before/native.serial.log,12,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,13,observation,text,NATIVE input=2 result=0
+u-typed-store-landing-20261010/before/native.serial.log,13,field,input,2
+u-typed-store-landing-20261010/before/native.serial.log,13,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,14,observation,text,NATIVE input=3 result=1
+u-typed-store-landing-20261010/before/native.serial.log,14,field,input,3
+u-typed-store-landing-20261010/before/native.serial.log,14,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,15,observation,text,NATIVE input=4 result=0
+u-typed-store-landing-20261010/before/native.serial.log,15,field,input,4
+u-typed-store-landing-20261010/before/native.serial.log,15,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,16,observation,text,NATIVE input=5 result=0
+u-typed-store-landing-20261010/before/native.serial.log,16,field,input,5
+u-typed-store-landing-20261010/before/native.serial.log,16,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,17,observation,text,NATIVE input=6 result=0
+u-typed-store-landing-20261010/before/native.serial.log,17,field,input,6
+u-typed-store-landing-20261010/before/native.serial.log,17,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,18,observation,text,NATIVE input=7 result=1
+u-typed-store-landing-20261010/before/native.serial.log,18,field,input,7
+u-typed-store-landing-20261010/before/native.serial.log,18,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,19,observation,text,NATIVE input=8 result=0
+u-typed-store-landing-20261010/before/native.serial.log,19,field,input,8
+u-typed-store-landing-20261010/before/native.serial.log,19,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,20,observation,text,NATIVE input=9 result=0
+u-typed-store-landing-20261010/before/native.serial.log,20,field,input,9
+u-typed-store-landing-20261010/before/native.serial.log,20,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,21,observation,text,NATIVE input=10 result=0
+u-typed-store-landing-20261010/before/native.serial.log,21,field,input,10
+u-typed-store-landing-20261010/before/native.serial.log,21,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,22,observation,text,NATIVE input=11 result=1
+u-typed-store-landing-20261010/before/native.serial.log,22,field,input,11
+u-typed-store-landing-20261010/before/native.serial.log,22,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,23,observation,text,NATIVE input=12 result=0
+u-typed-store-landing-20261010/before/native.serial.log,23,field,input,12
+u-typed-store-landing-20261010/before/native.serial.log,23,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,24,observation,text,NATIVE input=13 result=0
+u-typed-store-landing-20261010/before/native.serial.log,24,field,input,13
+u-typed-store-landing-20261010/before/native.serial.log,24,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,25,observation,text,NATIVE input=14 result=0
+u-typed-store-landing-20261010/before/native.serial.log,25,field,input,14
+u-typed-store-landing-20261010/before/native.serial.log,25,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,26,observation,text,NATIVE input=15 result=1
+u-typed-store-landing-20261010/before/native.serial.log,26,field,input,15
+u-typed-store-landing-20261010/before/native.serial.log,26,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,27,observation,text,NATIVE input=16 result=0
+u-typed-store-landing-20261010/before/native.serial.log,27,field,input,16
+u-typed-store-landing-20261010/before/native.serial.log,27,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,28,observation,text,NATIVE input=17 result=0
+u-typed-store-landing-20261010/before/native.serial.log,28,field,input,17
+u-typed-store-landing-20261010/before/native.serial.log,28,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,29,observation,text,NATIVE input=18 result=0
+u-typed-store-landing-20261010/before/native.serial.log,29,field,input,18
+u-typed-store-landing-20261010/before/native.serial.log,29,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,30,observation,text,NATIVE input=19 result=1
+u-typed-store-landing-20261010/before/native.serial.log,30,field,input,19
+u-typed-store-landing-20261010/before/native.serial.log,30,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,31,observation,text,NATIVE input=20 result=0
+u-typed-store-landing-20261010/before/native.serial.log,31,field,input,20
+u-typed-store-landing-20261010/before/native.serial.log,31,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,32,observation,text,NATIVE input=21 result=0
+u-typed-store-landing-20261010/before/native.serial.log,32,field,input,21
+u-typed-store-landing-20261010/before/native.serial.log,32,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,33,observation,text,NATIVE input=22 result=0
+u-typed-store-landing-20261010/before/native.serial.log,33,field,input,22
+u-typed-store-landing-20261010/before/native.serial.log,33,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,34,observation,text,NATIVE input=23 result=1
+u-typed-store-landing-20261010/before/native.serial.log,34,field,input,23
+u-typed-store-landing-20261010/before/native.serial.log,34,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,35,observation,text,NATIVE input=24 result=0
+u-typed-store-landing-20261010/before/native.serial.log,35,field,input,24
+u-typed-store-landing-20261010/before/native.serial.log,35,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,36,observation,text,NATIVE input=25 result=0
+u-typed-store-landing-20261010/before/native.serial.log,36,field,input,25
+u-typed-store-landing-20261010/before/native.serial.log,36,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,37,observation,text,NATIVE input=26 result=0
+u-typed-store-landing-20261010/before/native.serial.log,37,field,input,26
+u-typed-store-landing-20261010/before/native.serial.log,37,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,38,observation,text,NATIVE input=27 result=1
+u-typed-store-landing-20261010/before/native.serial.log,38,field,input,27
+u-typed-store-landing-20261010/before/native.serial.log,38,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,39,observation,text,NATIVE input=28 result=0
+u-typed-store-landing-20261010/before/native.serial.log,39,field,input,28
+u-typed-store-landing-20261010/before/native.serial.log,39,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,40,observation,text,NATIVE input=29 result=0
+u-typed-store-landing-20261010/before/native.serial.log,40,field,input,29
+u-typed-store-landing-20261010/before/native.serial.log,40,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,41,observation,text,NATIVE input=30 result=0
+u-typed-store-landing-20261010/before/native.serial.log,41,field,input,30
+u-typed-store-landing-20261010/before/native.serial.log,41,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,42,observation,text,NATIVE input=31 result=1
+u-typed-store-landing-20261010/before/native.serial.log,42,field,input,31
+u-typed-store-landing-20261010/before/native.serial.log,42,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,43,observation,text,NATIVE input=32 result=0
+u-typed-store-landing-20261010/before/native.serial.log,43,field,input,32
+u-typed-store-landing-20261010/before/native.serial.log,43,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,44,observation,text,NATIVE input=33 result=0
+u-typed-store-landing-20261010/before/native.serial.log,44,field,input,33
+u-typed-store-landing-20261010/before/native.serial.log,44,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,45,observation,text,NATIVE input=34 result=0
+u-typed-store-landing-20261010/before/native.serial.log,45,field,input,34
+u-typed-store-landing-20261010/before/native.serial.log,45,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,46,observation,text,NATIVE input=35 result=1
+u-typed-store-landing-20261010/before/native.serial.log,46,field,input,35
+u-typed-store-landing-20261010/before/native.serial.log,46,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,47,observation,text,NATIVE input=36 result=0
+u-typed-store-landing-20261010/before/native.serial.log,47,field,input,36
+u-typed-store-landing-20261010/before/native.serial.log,47,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,48,observation,text,NATIVE input=37 result=0
+u-typed-store-landing-20261010/before/native.serial.log,48,field,input,37
+u-typed-store-landing-20261010/before/native.serial.log,48,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,49,observation,text,NATIVE input=38 result=0
+u-typed-store-landing-20261010/before/native.serial.log,49,field,input,38
+u-typed-store-landing-20261010/before/native.serial.log,49,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,50,observation,text,NATIVE input=39 result=1
+u-typed-store-landing-20261010/before/native.serial.log,50,field,input,39
+u-typed-store-landing-20261010/before/native.serial.log,50,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,51,observation,text,NATIVE input=40 result=0
+u-typed-store-landing-20261010/before/native.serial.log,51,field,input,40
+u-typed-store-landing-20261010/before/native.serial.log,51,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,52,observation,text,NATIVE input=41 result=0
+u-typed-store-landing-20261010/before/native.serial.log,52,field,input,41
+u-typed-store-landing-20261010/before/native.serial.log,52,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,53,observation,text,NATIVE input=42 result=0
+u-typed-store-landing-20261010/before/native.serial.log,53,field,input,42
+u-typed-store-landing-20261010/before/native.serial.log,53,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,54,observation,text,NATIVE input=43 result=1
+u-typed-store-landing-20261010/before/native.serial.log,54,field,input,43
+u-typed-store-landing-20261010/before/native.serial.log,54,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,55,observation,text,NATIVE input=44 result=0
+u-typed-store-landing-20261010/before/native.serial.log,55,field,input,44
+u-typed-store-landing-20261010/before/native.serial.log,55,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,56,observation,text,NATIVE input=45 result=0
+u-typed-store-landing-20261010/before/native.serial.log,56,field,input,45
+u-typed-store-landing-20261010/before/native.serial.log,56,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,57,observation,text,NATIVE input=46 result=0
+u-typed-store-landing-20261010/before/native.serial.log,57,field,input,46
+u-typed-store-landing-20261010/before/native.serial.log,57,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,58,observation,text,NATIVE input=47 result=1
+u-typed-store-landing-20261010/before/native.serial.log,58,field,input,47
+u-typed-store-landing-20261010/before/native.serial.log,58,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,59,observation,text,NATIVE input=48 result=0
+u-typed-store-landing-20261010/before/native.serial.log,59,field,input,48
+u-typed-store-landing-20261010/before/native.serial.log,59,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,60,observation,text,NATIVE input=49 result=0
+u-typed-store-landing-20261010/before/native.serial.log,60,field,input,49
+u-typed-store-landing-20261010/before/native.serial.log,60,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,61,observation,text,NATIVE input=50 result=0
+u-typed-store-landing-20261010/before/native.serial.log,61,field,input,50
+u-typed-store-landing-20261010/before/native.serial.log,61,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,62,observation,text,NATIVE input=51 result=1
+u-typed-store-landing-20261010/before/native.serial.log,62,field,input,51
+u-typed-store-landing-20261010/before/native.serial.log,62,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,63,observation,text,NATIVE input=52 result=0
+u-typed-store-landing-20261010/before/native.serial.log,63,field,input,52
+u-typed-store-landing-20261010/before/native.serial.log,63,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,64,observation,text,NATIVE input=53 result=0
+u-typed-store-landing-20261010/before/native.serial.log,64,field,input,53
+u-typed-store-landing-20261010/before/native.serial.log,64,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,65,observation,text,NATIVE input=54 result=0
+u-typed-store-landing-20261010/before/native.serial.log,65,field,input,54
+u-typed-store-landing-20261010/before/native.serial.log,65,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,66,observation,text,NATIVE input=55 result=1
+u-typed-store-landing-20261010/before/native.serial.log,66,field,input,55
+u-typed-store-landing-20261010/before/native.serial.log,66,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,67,observation,text,NATIVE input=56 result=0
+u-typed-store-landing-20261010/before/native.serial.log,67,field,input,56
+u-typed-store-landing-20261010/before/native.serial.log,67,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,68,observation,text,NATIVE input=57 result=0
+u-typed-store-landing-20261010/before/native.serial.log,68,field,input,57
+u-typed-store-landing-20261010/before/native.serial.log,68,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,69,observation,text,NATIVE input=58 result=0
+u-typed-store-landing-20261010/before/native.serial.log,69,field,input,58
+u-typed-store-landing-20261010/before/native.serial.log,69,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,70,observation,text,NATIVE input=59 result=1
+u-typed-store-landing-20261010/before/native.serial.log,70,field,input,59
+u-typed-store-landing-20261010/before/native.serial.log,70,field,result,1
+u-typed-store-landing-20261010/before/native.serial.log,71,observation,text,NATIVE input=60 result=0
+u-typed-store-landing-20261010/before/native.serial.log,71,field,input,60
+u-typed-store-landing-20261010/before/native.serial.log,71,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,72,observation,text,NATIVE input=61 result=0
+u-typed-store-landing-20261010/before/native.serial.log,72,field,input,61
+u-typed-store-landing-20261010/before/native.serial.log,72,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,73,observation,text,NATIVE input=62 result=0
+u-typed-store-landing-20261010/before/native.serial.log,73,field,input,62
+u-typed-store-landing-20261010/before/native.serial.log,73,field,result,0
+u-typed-store-landing-20261010/before/native.serial.log,74,observation,text,NATIVE input=63 result=1
+u-typed-store-landing-20261010/before/native.serial.log,74,field,input,63
+u-typed-store-landing-20261010/before/native.serial.log,74,field,result,1
+u-typed-store-landing-20261010/before/field-array-types.log,1,observation,text,"{""call_parameters"":0,""container_relations"":0,""field_accesses"":120,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":16,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":129,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,call_parameters,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,container_relations,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,field_accesses,120
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,fixed_memory_equalities,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,forward_enums,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,global_storage_roots,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,import_prototypes,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,integer_pointer_values,16
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,koperation_pointer_results,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,loop_pointer_values,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,pointer_exchanges,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,pointer_values,129
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,prototypes,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,read_chain_loads,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,same_object_pointer_differences,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,unused_pointer_operands,0
+u-typed-store-landing-20261010/before/field-array-types.log,1,json_log_field,user_address_copies,0
+u-typed-store-landing-20261010/before/commands.json,0,json,.length,18
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].label,source-describe
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv.length,7
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[0],opt-18
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[1],-load-pass-plugin
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/u-nullable-store-control/types.so
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[3],-passes=ebpfos-btf-types
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[4],/workspaces/repository/.build/u-nullable-store-control/selected.source.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[5],-o
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].argv[6],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[0].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].label,chain-trusted-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].argv[2],device_is_bound
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/u-nullable-store-control/chain-trusted.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[1].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].label,chain-untrusted-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].argv[2],device_is_bound
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/u-nullable-store-control/chain-untrusted.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[2].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].label,current-task-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].argv[2],task_prio
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/u-nullable-store-control/current-task.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[3].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].label,global-trusted-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].argv[2],task_prio
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/u-nullable-store-control/global-trusted.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[4].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].label,global-untrusted-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].argv[2],task_prio
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].argv[4],/workspaces/repository/.build/u-nullable-store-control/global-untrusted.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[5].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].label,invalid-global-typed-arg-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].argv[2],task_prio
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].argv[4],/workspaces/repository/.build/u-nullable-store-control/invalid-global-typed-arg.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[6].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].label,field-array-describe
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].argv[2],__bpf_lru_node_move_to_free
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].argv[3],array-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].argv[4],/workspaces/repository/.build/u-nullable-store-control/field-source-array.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[7].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].label,field-array-types
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv.length,7
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[0],opt-18
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[1],-load-pass-plugin
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[2],/workspaces/repository/.build/u-nullable-store-control/types.so
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[3],-passes=ebpfos-btf-types
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[4],/workspaces/repository/.build/u-nullable-store-control/field-source-array.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[5],-o
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].argv[6],/workspaces/repository/.build/u-nullable-store-control/field-source-described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[8].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].label,list-write-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].argv[1],/workspaces/repository/.build/u-nullable-store-control/field-source-described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].argv[2],__bpf_lru_node_move_to_free
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].argv[4],/workspaces/repository/.build/u-nullable-store-control/list-write.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[9].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].label,list-untrusted-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].argv[2],__bpf_lru_node_move_to_free
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].argv[4],/workspaces/repository/.build/u-nullable-store-control/list-untrusted.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[10].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].label,core-hlist-add-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].argv[2],__add_hash_entry
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].argv[4],/workspaces/repository/.build/u-nullable-store-control/core-hlist-add.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[11].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].label,core-hlist-del-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].argv[2],free_hash_entry
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].argv[4],/workspaces/repository/.build/u-nullable-store-control/core-hlist-del.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[12].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].label,core-rbtree-insert-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].argv[2],rb_insert_color
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].argv[4],/workspaces/repository/.build/u-nullable-store-control/core-rbtree-insert.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[13].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].label,core-rbtree-erase-fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].argv.length,5
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].argv[0],/workspaces/repository/.build/u-nullable-store-control/prepare
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].argv[1],/workspaces/repository/.build/u-nullable-store-control/selected.described.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].argv[2],rb_erase
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].argv[3],fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].argv[4],/workspaces/repository/.build/u-nullable-store-control/core-rbtree-erase.fields
+u-typed-store-landing-20261010/before/commands.json,0,json,[14].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].label,native-lru-build
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv.length,7
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[0],clang-18
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[1],-O2
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[2],-static
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[3],/workspaces/repository/.build/u-nullable-store-control/native-lru.bc
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[4],/workspaces/repository/tests/typed-pointer-stores/native_lists.c
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[5],-o
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].argv[6],/workspaces/repository/.build/u-nullable-store-control/native-lists
+u-typed-store-landing-20261010/before/commands.json,0,json,[15].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].label,native
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv.length,16
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[0],qemu-system-x86_64
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[1],-enable-kvm
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[2],-cpu
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[3],host
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[4],-smp
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[5],4
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[6],-m
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[7],1024
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[8],-kernel
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[10],-initrd
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[11],/workspaces/repository/.build/u-nullable-store-control/native.initramfs.gz
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[12],-append
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[14],-nographic
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].argv[15],-no-reboot
+u-typed-store-landing-20261010/before/commands.json,0,json,[16].rc,0
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].label,candidate
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv.length,16
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[0],qemu-system-x86_64
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[1],-enable-kvm
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[2],-cpu
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[3],host
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[4],-smp
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[5],4
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[6],-m
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[7],1024
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[8],-kernel
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[9],/workspaces/repository/.build/u-nullable-store-kernel/arch/x86/boot/bzImage
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[10],-initrd
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[11],/workspaces/repository/.build/u-nullable-store-control/candidate.initramfs.gz
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[12],-append
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[14],-nographic
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].argv[15],-no-reboot
+u-typed-store-landing-20261010/before/commands.json,0,json,[17].rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,88,repeated_observation,occurrences,8
+u-typed-store-landing-20261010/before/candidate.serial.log,88,repeated_observation,last_source_line,135
+u-typed-store-landing-20261010/before/candidate.serial.log,89,repeated_observation,occurrences,8
+u-typed-store-landing-20261010/before/candidate.serial.log,89,repeated_observation,last_source_line,136
+u-typed-store-landing-20261010/before/candidate.serial.log,17,observation,text,BPF input=0 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,17,field,input,0
+u-typed-store-landing-20261010/before/candidate.serial.log,17,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,17,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,18,observation,text,BPF input=1 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,18,field,input,1
+u-typed-store-landing-20261010/before/candidate.serial.log,18,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,18,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,19,observation,text,BPF input=2 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,19,field,input,2
+u-typed-store-landing-20261010/before/candidate.serial.log,19,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,19,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,20,observation,text,BPF input=3 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,20,field,input,3
+u-typed-store-landing-20261010/before/candidate.serial.log,20,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,20,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,21,observation,text,BPF input=4 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,21,field,input,4
+u-typed-store-landing-20261010/before/candidate.serial.log,21,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,21,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,22,observation,text,BPF input=5 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,22,field,input,5
+u-typed-store-landing-20261010/before/candidate.serial.log,22,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,22,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,23,observation,text,BPF input=6 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,23,field,input,6
+u-typed-store-landing-20261010/before/candidate.serial.log,23,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,23,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,24,observation,text,BPF input=7 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,24,field,input,7
+u-typed-store-landing-20261010/before/candidate.serial.log,24,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,24,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,25,observation,text,BPF input=8 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,25,field,input,8
+u-typed-store-landing-20261010/before/candidate.serial.log,25,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,25,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,26,observation,text,BPF input=9 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,26,field,input,9
+u-typed-store-landing-20261010/before/candidate.serial.log,26,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,26,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,27,observation,text,BPF input=10 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,27,field,input,10
+u-typed-store-landing-20261010/before/candidate.serial.log,27,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,27,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,28,observation,text,BPF input=11 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,28,field,input,11
+u-typed-store-landing-20261010/before/candidate.serial.log,28,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,28,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,29,observation,text,BPF input=12 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,29,field,input,12
+u-typed-store-landing-20261010/before/candidate.serial.log,29,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,29,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,30,observation,text,BPF input=13 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,30,field,input,13
+u-typed-store-landing-20261010/before/candidate.serial.log,30,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,30,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,31,observation,text,BPF input=14 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,31,field,input,14
+u-typed-store-landing-20261010/before/candidate.serial.log,31,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,31,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,32,observation,text,BPF input=15 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,32,field,input,15
+u-typed-store-landing-20261010/before/candidate.serial.log,32,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,32,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,33,observation,text,BPF input=16 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,33,field,input,16
+u-typed-store-landing-20261010/before/candidate.serial.log,33,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,33,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,34,observation,text,BPF input=17 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,34,field,input,17
+u-typed-store-landing-20261010/before/candidate.serial.log,34,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,34,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,35,observation,text,BPF input=18 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,35,field,input,18
+u-typed-store-landing-20261010/before/candidate.serial.log,35,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,35,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,36,observation,text,BPF input=19 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,36,field,input,19
+u-typed-store-landing-20261010/before/candidate.serial.log,36,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,36,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,37,observation,text,BPF input=20 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,37,field,input,20
+u-typed-store-landing-20261010/before/candidate.serial.log,37,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,37,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,38,observation,text,BPF input=21 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,38,field,input,21
+u-typed-store-landing-20261010/before/candidate.serial.log,38,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,38,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,39,observation,text,BPF input=22 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,39,field,input,22
+u-typed-store-landing-20261010/before/candidate.serial.log,39,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,39,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,40,observation,text,BPF input=23 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,40,field,input,23
+u-typed-store-landing-20261010/before/candidate.serial.log,40,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,40,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,41,observation,text,BPF input=24 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,41,field,input,24
+u-typed-store-landing-20261010/before/candidate.serial.log,41,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,41,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,42,observation,text,BPF input=25 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,42,field,input,25
+u-typed-store-landing-20261010/before/candidate.serial.log,42,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,42,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,43,observation,text,BPF input=26 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,43,field,input,26
+u-typed-store-landing-20261010/before/candidate.serial.log,43,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,43,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,44,observation,text,BPF input=27 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,44,field,input,27
+u-typed-store-landing-20261010/before/candidate.serial.log,44,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,44,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,45,observation,text,BPF input=28 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,45,field,input,28
+u-typed-store-landing-20261010/before/candidate.serial.log,45,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,45,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,46,observation,text,BPF input=29 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,46,field,input,29
+u-typed-store-landing-20261010/before/candidate.serial.log,46,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,46,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,47,observation,text,BPF input=30 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,47,field,input,30
+u-typed-store-landing-20261010/before/candidate.serial.log,47,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,47,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,48,observation,text,BPF input=31 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,48,field,input,31
+u-typed-store-landing-20261010/before/candidate.serial.log,48,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,48,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,49,observation,text,BPF input=32 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,49,field,input,32
+u-typed-store-landing-20261010/before/candidate.serial.log,49,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,49,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,50,observation,text,BPF input=33 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,50,field,input,33
+u-typed-store-landing-20261010/before/candidate.serial.log,50,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,50,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,51,observation,text,BPF input=34 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,51,field,input,34
+u-typed-store-landing-20261010/before/candidate.serial.log,51,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,51,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,52,observation,text,BPF input=35 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,52,field,input,35
+u-typed-store-landing-20261010/before/candidate.serial.log,52,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,52,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,53,observation,text,BPF input=36 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,53,field,input,36
+u-typed-store-landing-20261010/before/candidate.serial.log,53,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,53,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,54,observation,text,BPF input=37 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,54,field,input,37
+u-typed-store-landing-20261010/before/candidate.serial.log,54,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,54,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,55,observation,text,BPF input=38 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,55,field,input,38
+u-typed-store-landing-20261010/before/candidate.serial.log,55,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,55,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,56,observation,text,BPF input=39 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,56,field,input,39
+u-typed-store-landing-20261010/before/candidate.serial.log,56,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,56,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,57,observation,text,BPF input=40 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,57,field,input,40
+u-typed-store-landing-20261010/before/candidate.serial.log,57,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,57,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,58,observation,text,BPF input=41 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,58,field,input,41
+u-typed-store-landing-20261010/before/candidate.serial.log,58,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,58,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,59,observation,text,BPF input=42 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,59,field,input,42
+u-typed-store-landing-20261010/before/candidate.serial.log,59,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,59,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,60,observation,text,BPF input=43 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,60,field,input,43
+u-typed-store-landing-20261010/before/candidate.serial.log,60,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,60,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,61,observation,text,BPF input=44 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,61,field,input,44
+u-typed-store-landing-20261010/before/candidate.serial.log,61,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,61,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,62,observation,text,BPF input=45 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,62,field,input,45
+u-typed-store-landing-20261010/before/candidate.serial.log,62,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,62,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,63,observation,text,BPF input=46 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,63,field,input,46
+u-typed-store-landing-20261010/before/candidate.serial.log,63,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,63,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,64,observation,text,BPF input=47 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,64,field,input,47
+u-typed-store-landing-20261010/before/candidate.serial.log,64,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,64,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,65,observation,text,BPF input=48 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,65,field,input,48
+u-typed-store-landing-20261010/before/candidate.serial.log,65,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,65,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,66,observation,text,BPF input=49 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,66,field,input,49
+u-typed-store-landing-20261010/before/candidate.serial.log,66,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,66,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,67,observation,text,BPF input=50 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,67,field,input,50
+u-typed-store-landing-20261010/before/candidate.serial.log,67,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,67,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,68,observation,text,BPF input=51 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,68,field,input,51
+u-typed-store-landing-20261010/before/candidate.serial.log,68,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,68,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,69,observation,text,BPF input=52 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,69,field,input,52
+u-typed-store-landing-20261010/before/candidate.serial.log,69,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,69,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,70,observation,text,BPF input=53 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,70,field,input,53
+u-typed-store-landing-20261010/before/candidate.serial.log,70,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,70,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,71,observation,text,BPF input=54 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,71,field,input,54
+u-typed-store-landing-20261010/before/candidate.serial.log,71,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,71,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,72,observation,text,BPF input=55 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,72,field,input,55
+u-typed-store-landing-20261010/before/candidate.serial.log,72,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,72,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,73,observation,text,BPF input=56 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,73,field,input,56
+u-typed-store-landing-20261010/before/candidate.serial.log,73,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,73,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,74,observation,text,BPF input=57 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,74,field,input,57
+u-typed-store-landing-20261010/before/candidate.serial.log,74,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,74,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,75,observation,text,BPF input=58 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,75,field,input,58
+u-typed-store-landing-20261010/before/candidate.serial.log,75,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,75,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,76,observation,text,BPF input=59 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,76,field,input,59
+u-typed-store-landing-20261010/before/candidate.serial.log,76,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,76,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,77,observation,text,BPF input=60 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,77,field,input,60
+u-typed-store-landing-20261010/before/candidate.serial.log,77,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,77,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,78,observation,text,BPF input=61 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,78,field,input,61
+u-typed-store-landing-20261010/before/candidate.serial.log,78,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,78,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,79,observation,text,BPF input=62 result=0 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,79,field,input,62
+u-typed-store-landing-20261010/before/candidate.serial.log,79,field,result,0
+u-typed-store-landing-20261010/before/candidate.serial.log,79,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,80,observation,text,BPF input=63 result=1 rc=0
+u-typed-store-landing-20261010/before/candidate.serial.log,80,field,input,63
+u-typed-store-landing-20261010/before/candidate.serial.log,80,field,result,1
+u-typed-store-landing-20261010/before/candidate.serial.log,80,field,rc,0
+u-typed-store-landing-20261010/before/candidate.serial.log,88,observation,text,libbpf: prog 'control': BPF program load failed: -EACCES
+u-typed-store-landing-20261010/before/candidate.serial.log,89,observation,text,libbpf: prog 'control': failed to load: -EACCES
+u-typed-store-landing-20261010/before/candidate.serial.log,90,observation,text,libbpf: failed to load object 'global-trusted.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,95,observation,text,FUNCTION file=invalid-global-typed-arg.o name=task_prio linkage=1
+u-typed-store-landing-20261010/before/candidate.serial.log,95,field,file,invalid-global-typed-arg.o
+u-typed-store-landing-20261010/before/candidate.serial.log,95,field,name,task_prio
+u-typed-store-landing-20261010/before/candidate.serial.log,95,field,linkage,1
+u-typed-store-landing-20261010/before/candidate.serial.log,96,observation,text,FUNCTION file=invalid-global-typed-arg.o name=control linkage=1
+u-typed-store-landing-20261010/before/candidate.serial.log,96,field,file,invalid-global-typed-arg.o
+u-typed-store-landing-20261010/before/candidate.serial.log,96,field,name,control
+u-typed-store-landing-20261010/before/candidate.serial.log,96,field,linkage,1
+u-typed-store-landing-20261010/before/candidate.serial.log,99,observation,text,libbpf: failed to load object 'invalid-global-typed-arg.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,100,observation,text,CASE file=invalid-global-typed-arg.o rc=-13 errno=13 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/candidate.serial.log,100,field,file,invalid-global-typed-arg.o
+u-typed-store-landing-20261010/before/candidate.serial.log,100,field,rc,-13
+u-typed-store-landing-20261010/before/candidate.serial.log,100,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,100,field,fields,0
+u-typed-store-landing-20261010/before/candidate.serial.log,100,field,btf_fd,4
+u-typed-store-landing-20261010/before/candidate.serial.log,105,observation,text,libbpf: failed to load object 'list-write.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,111,observation,text,libbpf: failed to load object 'list-untrusted.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,117,observation,text,libbpf: failed to load object 'core-hlist-add.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,119,observation,text,libbpf: failed to find BTF for extern 'kfree': -2
+u-typed-store-landing-20261010/before/candidate.serial.log,125,observation,text,libbpf: failed to load object 'core-rbtree-insert.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,131,observation,text,libbpf: failed to load object 'core-rbtree-erase.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,137,observation,text,libbpf: failed to load object 'list-write-missing.o'
+u-typed-store-landing-20261010/before/candidate.serial.log,139,observation,text,MATRIX case=list-live admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,139,field,case,list-live
+u-typed-store-landing-20261010/before/candidate.serial.log,139,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,139,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,139,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,139,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,140,observation,text,MATRIX case=list-live-checked admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,140,field,case,list-live-checked
+u-typed-store-landing-20261010/before/candidate.serial.log,140,field,admitted,1
+u-typed-store-landing-20261010/before/candidate.serial.log,140,field,errno,0
+u-typed-store-landing-20261010/before/candidate.serial.log,140,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,140,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,141,observation,text,MATRIX case=null admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,141,field,case,null
+u-typed-store-landing-20261010/before/candidate.serial.log,141,field,admitted,1
+u-typed-store-landing-20261010/before/candidate.serial.log,141,field,errno,0
+u-typed-store-landing-20261010/before/candidate.serial.log,141,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,141,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,142,observation,text,MATRIX case=scalar7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,142,field,case,scalar7
+u-typed-store-landing-20261010/before/candidate.serial.log,142,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,142,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,142,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,142,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,143,observation,text,MATRIX case=immediate7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,143,field,case,immediate7
+u-typed-store-landing-20261010/before/candidate.serial.log,143,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,143,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,143,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,143,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,144,observation,text,MATRIX case=atomic-add7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,144,field,case,atomic-add7
+u-typed-store-landing-20261010/before/candidate.serial.log,144,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,144,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,144,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,144,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,145,observation,text,MATRIX case=incompatible admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,145,field,case,incompatible
+u-typed-store-landing-20261010/before/candidate.serial.log,145,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,145,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,145,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,145,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,146,observation,text,MATRIX case=missing admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,146,field,case,missing
+u-typed-store-landing-20261010/before/candidate.serial.log,146,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,146,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,146,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,146,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,147,observation,text,MATRIX case=other-global admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,147,field,case,other-global
+u-typed-store-landing-20261010/before/candidate.serial.log,147,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,147,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,147,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,147,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,148,observation,text,MATRIX case=invalid-global-arg admitted=0 errno=22 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,148,field,case,invalid-global-arg
+u-typed-store-landing-20261010/before/candidate.serial.log,148,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,148,field,errno,22
+u-typed-store-landing-20261010/before/candidate.serial.log,148,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,148,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,149,observation,text,MATRIX case=partial-pointer admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,149,field,case,partial-pointer
+u-typed-store-landing-20261010/before/candidate.serial.log,149,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,149,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,149,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,149,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,150,observation,text,MATRIX case=percpu-address admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,150,field,case,percpu-address
+u-typed-store-landing-20261010/before/candidate.serial.log,150,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,150,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,150,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,150,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,151,observation,text,MATRIX case=nullable-null-chain admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,151,field,case,nullable-null-chain
+u-typed-store-landing-20261010/before/candidate.serial.log,151,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,151,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,151,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,151,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,152,observation,text,MATRIX case=nullable-null-chain-checked admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,152,field,case,nullable-null-chain-checked
+u-typed-store-landing-20261010/before/candidate.serial.log,152,field,admitted,1
+u-typed-store-landing-20261010/before/candidate.serial.log,152,field,errno,0
+u-typed-store-landing-20261010/before/candidate.serial.log,152,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,152,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,153,observation,text,MATRIX case=live-rcu-publication admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,153,field,case,live-rcu-publication
+u-typed-store-landing-20261010/before/candidate.serial.log,153,field,admitted,0
+u-typed-store-landing-20261010/before/candidate.serial.log,153,field,errno,13
+u-typed-store-landing-20261010/before/candidate.serial.log,153,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,153,field,executed,0
+u-typed-store-landing-20261010/before/candidate.serial.log,154,observation,text,MATRIX case=live-rcu-unscoped-field admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/candidate.serial.log,154,field,case,live-rcu-unscoped-field
+u-typed-store-landing-20261010/before/candidate.serial.log,154,field,admitted,1
+u-typed-store-landing-20261010/before/candidate.serial.log,154,field,errno,0
+u-typed-store-landing-20261010/before/candidate.serial.log,154,field,btf_fd,3
+u-typed-store-landing-20261010/before/candidate.serial.log,154,field,executed,0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases.length,29
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[0],CASE file=chain-trusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[1],CASE file=chain-untrusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[2],CASE file=current-task.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[3],CASE file=global-trusted.o rc=-13 errno=13 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[4],CASE file=global-untrusted.o rc=0 errno=0 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[5],CASE file=invalid-global-typed-arg.o rc=-13 errno=13 fields=0 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[6],CASE file=list-write.o rc=-13 errno=13 fields=10 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[7],CASE file=list-untrusted.o rc=-13 errno=13 fields=8 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[8],CASE file=core-hlist-add.o rc=-13 errno=13 fields=4 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[9],CASE file=core-hlist-del.o rc=-2 errno=2 fields=5 btf_fd=-1
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[10],CASE file=core-rbtree-insert.o rc=-13 errno=13 fields=6 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[11],CASE file=core-rbtree-erase.o rc=-13 errno=13 fields=31 btf_fd=4
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[12],CASE file=list-write-missing.o rc=-13 errno=13 fields=0 btf_fd=3
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[13],MATRIX case=list-live admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[14],MATRIX case=list-live-checked admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[15],MATRIX case=null admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[16],MATRIX case=scalar7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[17],MATRIX case=immediate7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[18],MATRIX case=atomic-add7 admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[19],MATRIX case=incompatible admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[20],MATRIX case=missing admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[21],MATRIX case=other-global admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[22],MATRIX case=invalid-global-arg admitted=0 errno=22 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[23],MATRIX case=partial-pointer admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[24],MATRIX case=percpu-address admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[25],MATRIX case=nullable-null-chain admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[26],MATRIX case=nullable-null-chain-checked admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[27],MATRIX case=live-rcu-publication admitted=0 errno=13 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,cases[28],MATRIX case=live-rcu-unscoped-field admitted=1 errno=0 btf_fd=3 executed=0
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf.length,24
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[0],FUNCTION file=chain-trusted.o name=device_is_bound linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[1],FUNCTION file=chain-trusted.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[2],FUNCTION file=chain-untrusted.o name=device_is_bound linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[3],FUNCTION file=chain-untrusted.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[4],FUNCTION file=current-task.o name=task_prio linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[5],FUNCTION file=current-task.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[6],FUNCTION file=global-trusted.o name=task_prio linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[7],FUNCTION file=global-trusted.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[8],FUNCTION file=global-untrusted.o name=task_prio linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[9],FUNCTION file=global-untrusted.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[10],FUNCTION file=invalid-global-typed-arg.o name=task_prio linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[11],FUNCTION file=invalid-global-typed-arg.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[12],FUNCTION file=list-write.o name=__bpf_lru_node_move_to_free linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[13],FUNCTION file=list-write.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[14],FUNCTION file=list-untrusted.o name=__bpf_lru_node_move_to_free linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[15],FUNCTION file=list-untrusted.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[16],FUNCTION file=core-hlist-add.o name=__add_hash_entry linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[17],FUNCTION file=core-hlist-add.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[18],FUNCTION file=core-rbtree-insert.o name=rb_insert_color linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[19],FUNCTION file=core-rbtree-insert.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[20],FUNCTION file=core-rbtree-erase.o name=rb_erase linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[21],FUNCTION file=core-rbtree-erase.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[22],FUNCTION file=list-write-missing.o name=__bpf_lru_node_move_to_free linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,function_btf[23],FUNCTION file=list-write-missing.o name=control linkage=1
+u-typed-store-landing-20261010/before/summary.json,0,json,native_cases,64
+u-typed-store-landing-20261010/before/summary.json,0,json,bpf_cases,64
+u-typed-store-landing-20261010/before/summary.json,0,json,differential_match,true
+u-typed-store-landing-20261010/before/summary.json,0,json,compilation_failures.length,0
+u-typed-store-landing-20261010/before/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-typed-store-landing-20261010/before/summary.json,0,json,candidate_image,/workspaces/repository/.build/u-nullable-store-kernel/arch/x86/boot/bzImage
+u-typed-store-landing-20261010/before/summary.json,0,json,candidate_sha256,c7afa9b356d9a91ae186c7ba51a69316a5953a9feb5198420ebd7e9b219dde8e
+u-typed-store-landing-20261010/before/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-typed-store-landing-20261010/before/summary.json,0,json,vcpus,4
+u-typed-store-landing-20261010/before/summary.json,0,json,verifier_rules_changed,true
+u-typed-store-landing-20261010/before/summary.json,0,json,limits_changed,false
+u-typed-store-landing-20261010/before/summary.json,0,json,scope,generic typed-store diagnostic; independent source globals; execution only for admitted valid controls; individual verdicts determine writer coverage
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native.length,128
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[0],"NATIVE_EFFECT case=lru input=0 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[1],"NATIVE_EFFECT case=lru input=1 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[2],"NATIVE_EFFECT case=lru input=2 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[3],"NATIVE_EFFECT case=lru input=3 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[4],"NATIVE_EFFECT case=lru input=4 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[5],"NATIVE_EFFECT case=lru input=5 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[6],"NATIVE_EFFECT case=lru input=6 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[7],"NATIVE_EFFECT case=lru input=7 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,0,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[8],"NATIVE_EFFECT case=lru input=8 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[9],"NATIVE_EFFECT case=lru input=9 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[10],"NATIVE_EFFECT case=lru input=10 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[11],"NATIVE_EFFECT case=lru input=11 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[12],"NATIVE_EFFECT case=lru input=12 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[13],"NATIVE_EFFECT case=lru input=13 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[14],"NATIVE_EFFECT case=lru input=14 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[15],"NATIVE_EFFECT case=lru input=15 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,1,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[16],"NATIVE_EFFECT case=lru input=16 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[17],"NATIVE_EFFECT case=lru input=17 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[18],"NATIVE_EFFECT case=lru input=18 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[19],"NATIVE_EFFECT case=lru input=19 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[20],"NATIVE_EFFECT case=lru input=20 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[21],"NATIVE_EFFECT case=lru input=21 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[22],"NATIVE_EFFECT case=lru input=22 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[23],"NATIVE_EFFECT case=lru input=23 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,2,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[24],"NATIVE_EFFECT case=lru input=24 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[25],"NATIVE_EFFECT case=lru input=25 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[26],"NATIVE_EFFECT case=lru input=26 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[27],"NATIVE_EFFECT case=lru input=27 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[28],"NATIVE_EFFECT case=lru input=28 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[29],"NATIVE_EFFECT case=lru input=29 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[30],"NATIVE_EFFECT case=lru input=30 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[31],"NATIVE_EFFECT case=lru input=31 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,3,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[32],"NATIVE_EFFECT case=lru input=32 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[33],"NATIVE_EFFECT case=lru input=33 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[34],"NATIVE_EFFECT case=lru input=34 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[35],"NATIVE_EFFECT case=lru input=35 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[36],"NATIVE_EFFECT case=lru input=36 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[37],"NATIVE_EFFECT case=lru input=37 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[38],"NATIVE_EFFECT case=lru input=38 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[39],"NATIVE_EFFECT case=lru input=39 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,4,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[40],"NATIVE_EFFECT case=lru input=40 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[41],"NATIVE_EFFECT case=lru input=41 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[42],"NATIVE_EFFECT case=lru input=42 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[43],"NATIVE_EFFECT case=lru input=43 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[44],"NATIVE_EFFECT case=lru input=44 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[45],"NATIVE_EFFECT case=lru input=45 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[46],"NATIVE_EFFECT case=lru input=46 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[47],"NATIVE_EFFECT case=lru input=47 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,5,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[48],"NATIVE_EFFECT case=lru input=48 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[49],"NATIVE_EFFECT case=lru input=49 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[50],"NATIVE_EFFECT case=lru input=50 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[51],"NATIVE_EFFECT case=lru input=51 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[52],"NATIVE_EFFECT case=lru input=52 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[53],"NATIVE_EFFECT case=lru input=53 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[54],"NATIVE_EFFECT case=lru input=54 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[55],"NATIVE_EFFECT case=lru input=55 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,6,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[56],"NATIVE_EFFECT case=lru input=56 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[57],"NATIVE_EFFECT case=lru input=57 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[58],"NATIVE_EFFECT case=lru input=58 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[59],"NATIVE_EFFECT case=lru input=59 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[60],"NATIVE_EFFECT case=lru input=60 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[61],"NATIVE_EFFECT case=lru input=61 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[62],"NATIVE_EFFECT case=lru input=62 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[63],"NATIVE_EFFECT case=lru input=63 state=1,1,0,0,2,2,3,3,4,4,6,6,5,5,0,0,4,7,2,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[64],"NATIVE_EFFECT case=insertion input=0 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[65],"NATIVE_EFFECT case=insertion input=1 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[66],"NATIVE_EFFECT case=insertion input=2 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[67],"NATIVE_EFFECT case=insertion input=3 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[68],"NATIVE_EFFECT case=insertion input=4 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[69],"NATIVE_EFFECT case=insertion input=5 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[70],"NATIVE_EFFECT case=insertion input=6 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,0,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[71],"NATIVE_EFFECT case=insertion input=7 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,0,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[72],"NATIVE_EFFECT case=insertion input=8 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[73],"NATIVE_EFFECT case=insertion input=9 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[74],"NATIVE_EFFECT case=insertion input=10 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[75],"NATIVE_EFFECT case=insertion input=11 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[76],"NATIVE_EFFECT case=insertion input=12 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[77],"NATIVE_EFFECT case=insertion input=13 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[78],"NATIVE_EFFECT case=insertion input=14 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,1,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[79],"NATIVE_EFFECT case=insertion input=15 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,1,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[80],"NATIVE_EFFECT case=insertion input=16 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[81],"NATIVE_EFFECT case=insertion input=17 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[82],"NATIVE_EFFECT case=insertion input=18 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[83],"NATIVE_EFFECT case=insertion input=19 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[84],"NATIVE_EFFECT case=insertion input=20 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[85],"NATIVE_EFFECT case=insertion input=21 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[86],"NATIVE_EFFECT case=insertion input=22 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,2,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[87],"NATIVE_EFFECT case=insertion input=23 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,2,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[88],"NATIVE_EFFECT case=insertion input=24 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[89],"NATIVE_EFFECT case=insertion input=25 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[90],"NATIVE_EFFECT case=insertion input=26 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[91],"NATIVE_EFFECT case=insertion input=27 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[92],"NATIVE_EFFECT case=insertion input=28 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[93],"NATIVE_EFFECT case=insertion input=29 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[94],"NATIVE_EFFECT case=insertion input=30 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,3,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[95],"NATIVE_EFFECT case=insertion input=31 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,3,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[96],"NATIVE_EFFECT case=insertion input=32 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[97],"NATIVE_EFFECT case=insertion input=33 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[98],"NATIVE_EFFECT case=insertion input=34 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[99],"NATIVE_EFFECT case=insertion input=35 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[100],"NATIVE_EFFECT case=insertion input=36 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[101],"NATIVE_EFFECT case=insertion input=37 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[102],"NATIVE_EFFECT case=insertion input=38 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,4,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[103],"NATIVE_EFFECT case=insertion input=39 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,4,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[104],"NATIVE_EFFECT case=insertion input=40 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[105],"NATIVE_EFFECT case=insertion input=41 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[106],"NATIVE_EFFECT case=insertion input=42 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[107],"NATIVE_EFFECT case=insertion input=43 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[108],"NATIVE_EFFECT case=insertion input=44 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[109],"NATIVE_EFFECT case=insertion input=45 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[110],"NATIVE_EFFECT case=insertion input=46 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,5,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[111],"NATIVE_EFFECT case=insertion input=47 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,5,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[112],"NATIVE_EFFECT case=insertion input=48 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[113],"NATIVE_EFFECT case=insertion input=49 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[114],"NATIVE_EFFECT case=insertion input=50 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[115],"NATIVE_EFFECT case=insertion input=51 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[116],"NATIVE_EFFECT case=insertion input=52 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[117],"NATIVE_EFFECT case=insertion input=53 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[118],"NATIVE_EFFECT case=insertion input=54 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,6,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[119],"NATIVE_EFFECT case=insertion input=55 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,4,6,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[120],"NATIVE_EFFECT case=insertion input=56 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[121],"NATIVE_EFFECT case=insertion input=57 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,0,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[122],"NATIVE_EFFECT case=insertion input=58 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[123],"NATIVE_EFFECT case=insertion input=59 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,1,0,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[124],"NATIVE_EFFECT case=insertion input=60 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[125],"NATIVE_EFFECT case=insertion input=61 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,0,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[126],"NATIVE_EFFECT case=insertion input=62 state=2,1,0,2,1,0,6,6,4,4,5,5,3,3,1,0,4,7,0,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_native[127],"NATIVE_EFFECT case=insertion input=63 state=2,1,0,2,1,0,3,3,6,6,5,5,4,4,0,1,6,7,1,1,1,0,0,0"
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_bpf.length,0
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_cases.lru.native,64
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_cases.lru.bpf,0
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_cases.lru.match,false
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_cases.insertion.native,64
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_cases.insertion.bpf,0
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_cases.insertion.match,false
+u-typed-store-landing-20261010/before/summary.json,0,json,writer_match,false
+u-typed-store-landing-20261010/before/source-describe.log,1,observation,text,"{""call_parameters"":12,""container_relations"":0,""field_accesses"":116,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":2,""integer_pointer_values"":16,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":127,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}"
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,call_parameters,12
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,container_relations,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,field_accesses,116
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,fixed_memory_equalities,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,forward_enums,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,global_storage_roots,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,import_prototypes,2
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,integer_pointer_values,16
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,koperation_pointer_results,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,loop_pointer_values,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,pointer_exchanges,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,pointer_values,127
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,prototypes,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,read_chain_loads,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,same_object_pointer_differences,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,unused_pointer_operands,0
+u-typed-store-landing-20261010/before/source-describe.log,1,json_log_field,user_address_copies,0
+u-typed-store-landing-20261010:artifact-counts,0,json,regular_files,22
+u-typed-store-landing-20261010:artifact-counts,0,json,member_bytes,200532
+u-typed-store-landing-20261010:artifact-counts,0,json,extensions..log,19
+u-typed-store-landing-20261010:artifact-counts,0,json,extensions..json,2
+u-typed-store-landing-20261010:artifact-counts,0,json,extensions..gz,1
