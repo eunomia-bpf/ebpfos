@@ -24,7 +24,7 @@ No invocation was recovered from selected text; file labels identify scope, with
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Images, IR/BTF and objects were not copied. The saved per-function table was read in full for outcome distributions in the structured extract; no other non-JSON text member exceeds the original inspection bound. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
+Images, IR/BTF and objects were not copied. The saved per-function and assembly-edge tables were read in full for the structured extract; no other non-JSON text member exceeds the original inspection bound. Line coordinates refer to the inspected text after ANSI removal and CR-to-newline normalization, not raw byte positions.
 
 ## Structured-member review
 
@@ -34,4 +34,4 @@ Saved barrier counts agree with the image denominator, qualified-name lists agre
 
 ## Retention
 
-The large-JSON skips are resolved. Raw can be retired after this analysis and all linked CSVs are pushed. Historical paths identify the original run.
+Raw removed after this analysis and all linked CSVs were pushed (commit `f7fe461f`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
