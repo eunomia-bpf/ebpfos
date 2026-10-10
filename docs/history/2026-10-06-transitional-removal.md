@@ -1704,7 +1704,7 @@ report is archived byte-for-byte in
 its current path is a historical pointer. The retained C++ extent diagnostic
 has an explicit `ConstantRange` include, fixing the observed LLVM18 build
 failure. Current host commands are in the
-[extent README](../../experiments/kfifo-ir-capacity/README.md). No kernel change.
+[extent README](retired-experiments/kfifo-ir-capacity/README.md). No kernel change.
 
 Verification: all twelve retained manual fixture variants produce identical
 LLVM bitcode before/after removal. The read-only extent analyzer builds on

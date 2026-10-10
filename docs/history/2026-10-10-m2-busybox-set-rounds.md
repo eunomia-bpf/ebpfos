@@ -6484,8 +6484,8 @@ including unsized declarations completed from exact positive ELF allocation.
 Native BTF **9,512 ->9,517 VARs /ten DATASECs /zero overlaps**; init_top_pgt
 has a complete 4,096-byte array. Full embedded BTF passes stock BTF_LOAD in
 four-vCPU/2-GiB KVM. No native implementation or verifier changes. Details:
-[encoder and evidence](../../experiments/i-indirect/GLOBAL-VAR-BTF.md),
-[measured step](../../experiments/i-indirect/STATUS.md#step-39--complete-assembly-array-globals-from-real-allocations).
+[encoder and evidence](retired-experiments/i-indirect/GLOBAL-VAR-BTF.md),
+[measured step](retired-experiments/i-indirect/STATUS.md#step-39--complete-assembly-array-globals-from-real-allocations).
 
 Exact old751-object stock compatibility control in four-vCPU/3-GiB KVM:
 **19 admitted /four resolve /727 verifier-load /one call relocation**,
