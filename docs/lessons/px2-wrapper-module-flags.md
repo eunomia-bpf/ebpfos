@@ -1,7 +1,35 @@
 # Kernel IR wrappers need matching LLVM module flags
 
+The recorded failure or scope limit shows why kernel IR wrappers need matching LLVM module flags.
+
+## What happened
+
+On 2026-10-10 the prototype/archive lane recorded the following evidence. These are its reported observations; this lessons lane did not rerun the experiment.
+
 A BPF wrapper compiled with ordinary Clang flags would not link to canonical
 kernel IR: `wchar_size` conflicted. `-fshort-wchar` matches that kernel build.
 Raw: `results/proto-code-quality-20261010/failed-wchar-link.gz` and `link.gz`.
 Trade-off: matching the source build's ABI flags keeps the diagnostic wrapper
 compatible; deleting conflicting module flags would conceal the mismatch.
+
+## Root cause
+
+The diagnostic wrapper module declared a different wchar ABI from the canonical kernel IR.
+
+## Options and trade-offs
+
+Matching the source build flags preserves linkage with small setup effort. Deleting module flags is easy but conceals an ABI disagreement; rebuilding source with different flags starts a different baseline. The repair changes no stock rules and provides no runtime speed result; it supports P4.
+
+## Decision and rule location
+
+The existing rule remains in [AGENTS.md](../../AGENTS.md) (honest evidence and prototype scope) and [design.md](../design.md) (the relevant compilation, context, switching or performance property). The implementation detail above fixes or limits this diagnostic; it adds no admission policy.
+
+Prototype work is listed in [implementation.md](../implementation.md); native/host controls do not establish compiled component execution.
+
+## Notice it early
+
+Compare module flags and calling conventions before linking wrapper IR.
+
+## Related lessons
+
+[bpf call abi](bpf-call-abi.md), [debug type recovery](debug-type-recovery.md).
