@@ -1,5 +1,11 @@
 # An exception return admitted another NMI onto a live IST stack
 
+NMI blocking is not a lifetime guarantee for the outer handler's stack across exception returns. A second NMI can choose the same IST storage while the first handler's locals and saved frame are still live, even with ordinary interrupts disabled.
+
+## What happened
+
+On 2026-10-10 [091fff3d](https://github.com/eunomia-bpf/ebpfos/commit/091fff3d) published this native two-level control. This lesson reviews the reported evidence rather than rerunning it.
+
 NMI blocking did not protect the complete lifetime of a native NMI handler
 that took and returned from another exception. The
 [exception-return prototype](../../experiments/proto/nmi-exception-return/README.md)
@@ -21,6 +27,8 @@ at the same address. All 32 trials overwrite all four outer words and change
 The nested body itself reports intact words. In the other 32 trials, moving
 IST1 to separate storage before the exception keeps all outer words and
 the saved frame unchanged, while still admitting the nested NMI.
+
+## Root cause
 
 This is the missing case from the
 [ordinary queued-NMI control](nmi-queued-ist-reuse.md): accepting a second
@@ -47,3 +55,19 @@ prototype README and its neighboring
 Native Clang 18.1.3, KVM API 12 on host Linux `6.8.0-124-generic` #124-Ubuntu;
 2 MiB supervisor RWX fixture mappings and one retained flat-ELF RWX warning.
 No Linux guest, BPF admission/JIT, custom JIT or whole-image run is claimed.
+
+## Options and trade-offs
+
+Reusing a fixed IST top is simple and corrupts live outer state in the measured exception-return path. Selecting separate storage before the exception preserves both invocations in this two-level fixture, at TSS/stack-management effort and machine-state work. It does not implement deeper nesting, restore the TSS pointer or complete the outer return. Avoiding all exceptions inside NMI would require source-level justification and cannot silently change Linux behavior. Waiting for a C++ depth counter to reach zero misses the saved entry frame's lifetime. Faithful entry/context and stack ownership fit [Design P4/P7/P8](../design.md); this native control changes no verifier and measures no runtime cost or compiled handler admission.
+
+## Decision and rule location
+
+[Design Execution and Bootstrap](../design.md) own faithful hardware entry and compiled context semantics. The prototype owns its explicit UD2 recovery, two stack tops and reporting halt; [AGENTS.md](../../AGENTS.md) owns bounded evidence. Ordinary queued-NMI non-nesting cannot be generalized across exception returns. No product gate or coexistence mechanism follows.
+
+## Notice it early
+
+Track actual NMI blocking/pending state, saved RIP/RSP, live locals and saved software/hardware frame words across exception return. Include a retained negative control with a fixed IST top. Stop before using a damaged outer frame, and report that stopped scope explicitly rather than crediting a successful outer return.
+
+## Related lessons
+
+[Queued IST reuse](nmi-queued-ist-reuse.md), [partial-entry root/stack](nmi-partial-entry-stack-and-root.md), [interrupted GS owner](nmi-interrupted-gs-owner.md), [private stack guard](private-stack-entry-guard.md), [execution context](execution-context.md).
