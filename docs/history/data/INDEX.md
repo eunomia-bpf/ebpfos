@@ -1447,26 +1447,26 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | u-byte-read-closures-20261007.tar.gz | 745,472 | 2026-10-07 | U: u-byte-read-closures-20261007 | [analysis](u-byte-read-closures-20261007.tar.gz.md) | [CSV](u-byte-read-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-component-arena-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-component-arena-removal-20261007 | [analysis](u-component-arena-removal-20261007.tar.gz.md) | [CSV](u-component-arena-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-context-diagnostic-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-context-diagnostic-20261007 | [analysis](u-context-diagnostic-20261007.tar.gz.md) | [CSV](u-context-diagnostic-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
-| u-coupled-bounds-20261007.tar.gz | 5,251,072 | 2026-10-07 | U: u-coupled-bounds-20261007 |  |  | retained archive |
-| u-cut-selector-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-cut-selector-removal-20261007 |  |  | retained archive |
-| u-descriptor-route-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-descriptor-route-removal-20261007 |  |  | retained archive |
-| u-difftest-removal-20261007.tar.gz | 1,028,096 | 2026-10-07 | U: u-difftest-removal-20261007 |  |  | retained archive |
-| u-dynptr-range-closures-20261007.tar.gz | 24,576 | 2026-10-07 | U: u-dynptr-range-closures-20261007 |  |  | retained archive |
-| u-endstate-storage-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-endstate-storage-20261007 |  |  | retained archive |
-| u-fentry-removal-20261007.tar.gz | 4,362,240 | 2026-10-07 | U: u-fentry-removal-20261007 |  |  | retained archive |
-| u-field-closures-20261007.tar.gz | 4,182,016 | 2026-10-07 | U: u-field-closures-20261007 |  |  | retained archive |
-| u-field-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-field-route-removal-20261007 |  |  | retained archive |
-| u-file-mode-closures-20261007.tar.gz | 32,768 | 2026-10-07 | U: u-file-mode-closures-20261007 |  |  | retained archive |
-| u-final-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-final-route-removal-20261007 |  |  | retained archive |
-| u-first-fault-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-first-fault-removal-20261007 |  |  | retained archive |
-| u-frozen-binding-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-frozen-binding-removal-20261007 |  |  | retained archive |
-| u-generator-recipe-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-generator-recipe-removal-20261007 |  |  | retained archive |
-| u-global-write-closures-20261007.tar.gz | 102,400 | 2026-10-07 | U: u-global-write-closures-20261007 |  |  | retained archive |
-| u-hchacha-closures-20261007.tar.gz | 5,337,088 | 2026-10-07 | U: u-hchacha-closures-20261007 |  |  | retained archive |
-| u-inode-count-closures-20261007.tar.gz | 20,480 | 2026-10-07 | U: u-inode-count-closures-20261007 |  |  | retained archive |
-| u-key-erasure-closures-20261007.tar.gz | 847,872 | 2026-10-07 | U: u-key-erasure-closures-20261007 |  |  | retained archive |
-| u-kfifo-arena-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-kfifo-arena-removal-20261007 |  |  | retained archive |
-| u-kfifo-compiler-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-kfifo-compiler-removal-20261007 |  |  | retained archive |
+| u-coupled-bounds-20261007.tar.gz | 5,251,072 | 2026-10-07 | U: u-coupled-bounds-20261007 | [analysis](u-coupled-bounds-20261007.tar.gz.md) | [CSV](u-coupled-bounds-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-cut-selector-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-cut-selector-removal-20261007 | [analysis](u-cut-selector-removal-20261007.tar.gz.md) | [CSV](u-cut-selector-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-descriptor-route-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-descriptor-route-removal-20261007 | [analysis](u-descriptor-route-removal-20261007.tar.gz.md) | [CSV](u-descriptor-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-difftest-removal-20261007.tar.gz | 1,028,096 | 2026-10-07 | U: u-difftest-removal-20261007 | [analysis](u-difftest-removal-20261007.tar.gz.md) | [CSV](u-difftest-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-dynptr-range-closures-20261007.tar.gz | 24,576 | 2026-10-07 | U: u-dynptr-range-closures-20261007 | [analysis](u-dynptr-range-closures-20261007.tar.gz.md) | [CSV](u-dynptr-range-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-endstate-storage-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-endstate-storage-20261007 | [analysis](u-endstate-storage-20261007.tar.gz.md) | [CSV](u-endstate-storage-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-fentry-removal-20261007.tar.gz | 4,362,240 | 2026-10-07 | U: u-fentry-removal-20261007 | [analysis](u-fentry-removal-20261007.tar.gz.md) | [CSV](u-fentry-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-field-closures-20261007.tar.gz | 4,182,016 | 2026-10-07 | U: u-field-closures-20261007 | [analysis](u-field-closures-20261007.tar.gz.md) | [CSV](u-field-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-field-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-field-route-removal-20261007 | [analysis](u-field-route-removal-20261007.tar.gz.md) | [CSV](u-field-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-file-mode-closures-20261007.tar.gz | 32,768 | 2026-10-07 | U: u-file-mode-closures-20261007 | [analysis](u-file-mode-closures-20261007.tar.gz.md) | [CSV](u-file-mode-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-final-route-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-final-route-removal-20261007 | [analysis](u-final-route-removal-20261007.tar.gz.md) | [CSV](u-final-route-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-first-fault-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-first-fault-removal-20261007 | [analysis](u-first-fault-removal-20261007.tar.gz.md) | [CSV](u-first-fault-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-frozen-binding-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-frozen-binding-removal-20261007 | [analysis](u-frozen-binding-removal-20261007.tar.gz.md) | [CSV](u-frozen-binding-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-generator-recipe-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-generator-recipe-removal-20261007 | [analysis](u-generator-recipe-removal-20261007.tar.gz.md) | [CSV](u-generator-recipe-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-global-write-closures-20261007.tar.gz | 102,400 | 2026-10-07 | U: u-global-write-closures-20261007 | [analysis](u-global-write-closures-20261007.tar.gz.md) | [CSV](u-global-write-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-hchacha-closures-20261007.tar.gz | 5,337,088 | 2026-10-07 | U: u-hchacha-closures-20261007 | [analysis](u-hchacha-closures-20261007.tar.gz.md) | [CSV](u-hchacha-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-inode-count-closures-20261007.tar.gz | 20,480 | 2026-10-07 | U: u-inode-count-closures-20261007 | [analysis](u-inode-count-closures-20261007.tar.gz.md) | [CSV](u-inode-count-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-key-erasure-closures-20261007.tar.gz | 847,872 | 2026-10-07 | U: u-key-erasure-closures-20261007 | [analysis](u-key-erasure-closures-20261007.tar.gz.md) | [CSV](u-key-erasure-closures-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-kfifo-arena-removal-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-kfifo-arena-removal-20261007 | [analysis](u-kfifo-arena-removal-20261007.tar.gz.md) | [CSV](u-kfifo-arena-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
+| u-kfifo-compiler-removal-20261007.tar.gz | 8,192 | 2026-10-07 | U: u-kfifo-compiler-removal-20261007 | [analysis](u-kfifo-compiler-removal-20261007.tar.gz.md) | [CSV](u-kfifo-compiler-removal-20261007.tar.gz.key.csv) | retained; M2 reviewed; removal review |
 | u-kfifo-final-host-tests-20261007.tar.gz | 4,096 | 2026-10-07 | U: u-kfifo-final-host-tests-20261007 |  |  | retained archive |
 | u-kfifo-linear-20261007.tar.gz | 262,144 | 2026-10-07 | U: u-kfifo-linear-20261007 |  |  | retained archive |
 | u-kfifo-record-20261007.tar.gz | 217,088 | 2026-10-07 | U: u-kfifo-record-20261007 |  |  | retained archive |
