@@ -1,36 +1,19 @@
-# sc-merged-storage-effects-20261009.tar.gz
+# sc merged storage effects 20261009
 
-Reviewed 2026-10-10 from `results/sc-merged-storage-effects-20261009.tar.gz`; named run date 2026-10-09. No new execution.
+Raw: `results/sc-merged-storage-effects-20261009.tar.gz`. [Recovered key CSV](sc-merged-storage-effects-20261009.tar.gz.001.csv) and its [companion pages](INDEX.md) preserve the saved evidence. [Earlier key selection](sc-merged-storage-effects-20261009.tar.gz.key.csv) retains the original capped observations with historical limits labelled. This review reads retained raw only; no compiler, verifier or guest is launched.
 
-## Scope
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve every incoming native storage span and callback overlay through pointer merges, including intermediate merged declarations and bounded offsets; scope unknown values to all overlapping call... | 0 credited; saved WK acceptance pending | Host compiler controls recorded; saved KVM differential pending. |
 
-Retained sc merged storage effects 20261009 experiment output.
+## Current result and open problems
 
-Recorded invocation/tool observation (`sc-merged-storage-effects-20261009/static_calls-tests/__SCK__open-rejection.log`):
+The recovered pages record saved discovery fields, source and callback effects, unresolved-call distributions, compiler controls and failures. Large dependency/witness lists retain labelled collection lengths and per-field aggregates; sums over saved rows may overlap and do not measure distinct-function coverage. The earlier key extract remains as historical selection; its prior reader limits are labelled historical and are resolved by this raw reread. All current pages pass the reader's JSON/table/log inspection with no extraction limitations.
 
-0.	Program arguments: opt -load-pass-plugin=/workspaces/repository/results/sc-immutable-call-effects-20261009/guarded.so -passes=ebpfos-static-call-bind,verify /workspaces/repository/results/sc-immutable-call-effects-20261009/static_calls-tests/lowered.bc -disable-output
+The saved summary credits no newly admitted functions or closed call sets. Effect changes describe more precise accounting, not admission. Its WK and CORE references identify the original snapshot, not today's completed join. Static field/call reports remain unchanged where the saved checks say so. Compiler-control success is host evidence; a process exit or verifier processing line establishes no KVM differential. Full WK acceptance and KVM differential remain pending in this historical record.
 
-Static effect/priority audit records 36 lowered and 3,514 unresolved indirect calls, 374 bindings, zero newly closed target sets and zero newly admitted functions. Its priority table uses 21,462 image roots and 2,142 frozen core roots; known-path memberships may overcount mixed open/closed sites and do not establish admission.
-
-## Observations
-
-| Raw member | Recorded field | Value |
-|---|---|---|
-| `sc-merged-storage-effects-20261009/summary.json` | `functions_newly_admitted` | 0 |
-| `sc-merged-storage-effects-20261009/summary.json` | `initial_control_failures` | Initial test reused a globally erased native data field, then used a store as its own dominating declaration. Corrected control storage and declaration point; logs retained. Product refusals preserved. |
-| `sc-merged-storage-effects-20261009/priority/summary.json` | `top\[0].site_count` | 28 |
-| `sc-merged-storage-effects-20261009/priority/summary.json` | `top\[0].caller_count` | 24 |
-| `sc-merged-storage-effects-20261009/priority/summary.json` | `top\[0].target_count` | 5 |
-| `sc-merged-storage-effects-20261009/priority/summary.json` | `top\[1].site_count` | 1 |
-
-
-[Key extract](sc-merged-storage-effects-20261009.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
-
-Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
-
-Inspection streamed 800 regular members; 174 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+The original technical report and its recorded diagnostics remain in the recovered CSV. Original identities, null and false fields remain explicit; missing identities stay unknown. Selected repeated log lines retain occurrence counts and first/last source coordinates without their full ordering.
 
 ## Retention
 
-Raw retained: 3 extraction limitations. sc-merged-storage-effects-20261009/before-discovery.json: 118432468 sc-merged-storage-effects-20261009/guarded-discovery.json: 119023316 Key extract exceeded 900,000 bytes; raw retained. Full limitation fields are in the CSV.
-
+The earlier reader-size and capped-extract holds are resolved. Raw can be retired after this short analysis and every companion CSV are pushed and indexed. Historical raw paths identify the original run.
