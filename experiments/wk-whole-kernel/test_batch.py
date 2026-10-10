@@ -734,6 +734,31 @@ processed 12 insns (limit 1000000)
         self.assertEqual(cluster['owner'],'V')
         self.assertTrue(cluster['cause'].startswith('return_abi: Global function <function>() return value not void or scalar.'))
 
+    def test_raw_checkpoint_clusters_recover_actual_idiom_breakdowns(self):
+        # The three-entry stock checkpoint failed after loading because raw
+        # compile rows had not yet received normal report annotations.
+        rows=[dict(function=name, compiled=True, admitted=False,
+                   verification='verifier_failure', verifier_class='return_abi',
+                   verifier_message=f'Global function {name}() return value not void or scalar. Only those are supported.')
+              for name in ['raw', 'annotated', 'unknown']]
+        rows[1]['idiom_candidates']=[]
+        before=json.loads(json.dumps(rows))
+        with patch.object(report,'idioms',return_value={'raw':('lock','per_cpu'),
+                                                     'annotated':('pointer',)}) as census:
+            cluster,=report.failure_clusters(rows)
+        census.assert_called_once_with()
+        self.assertEqual(rows,before)
+        self.assertEqual(cluster['functions'],3)
+        self.assertEqual(cluster['idiom_breakdown'],[
+            dict(idioms=[],functions=2),dict(idioms=['lock','per_cpu'],functions=1)])
+        # Already annotated reports and admitted-only rows need no archive.
+        rows[0]['idiom_candidates']=['lock','per_cpu']
+        rows[2]['idiom_candidates']=[]
+        with patch.object(report,'idioms',side_effect=AssertionError('unnecessary census read')):
+            self.assertEqual(report.failure_clusters(rows),[cluster])
+            self.assertEqual(report.failure_clusters([
+                dict(function='admitted',compiled=True,admitted=True)]),[])
+
     def test_auxiliary_callee_is_in_the_conjunction(self):
         graph = {'source':dict(id='0', function='source',callees='generated',indirect='0'),
                  'generated':dict(id='1',function='generated',callees='',indirect='0')}

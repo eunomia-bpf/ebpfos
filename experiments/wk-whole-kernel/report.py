@@ -404,14 +404,17 @@ def gradient_delta(rows, previous):
 
 
 def failure_clusters(rows, auxiliary=()):
-    """Rank causes; retain diagnostic and idiom breakdowns within each cause."""
+    """Rank causes, deriving missing breakdown labels from the source census."""
     groups = defaultdict(list)
     for row in rows:
         if not row['admitted']: groups[cause(row)].append(row)
+    candidates = idioms() if any('idiom_candidates' not in row
+        for members in groups.values() for row in members) else {}
     clusters = []
     callee_lanes = {r['function']:owner(r.get('compiler_cause',''),[]) for r in [*rows,*auxiliary] if not r['compiled']}
     for normalized, members in sorted(groups.items(), key=lambda pair:(-len(pair[1]),pair[0])):
-        breakdown = Counter(tuple(r['idiom_candidates']) for r in members)
+        breakdown = Counter(tuple(r['idiom_candidates'] if 'idiom_candidates' in r
+            else candidates.get(r['function'], ())) for r in members)
         diagnostics = Counter(r.get('compiler_diagnostic',r.get('verifier_message','')) for r in members)
         lane = owner(normalized,[])
         if normalized == 'dependency not compiled':
