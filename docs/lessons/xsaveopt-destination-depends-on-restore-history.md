@@ -281,3 +281,40 @@ comparison/copy and restoration are timed; the after comparison is not.
 No isolated alias cost, remapping, larger layout, altered-image restore,
 fault atomicity, interrupt-side ownership, stock admission or boot result
 was established. Conservative tracking may save unchanged state elsewhere.
+
+## Replacement page at a fixed virtual address
+
+The [page-replacement control](../../experiments/proto/xsaveopt-page-replacement/README.md),
+[analysis](../../experiments/proto/xsaveopt-page-replacement/analysis.md) and
+[CSV](../../experiments/proto/xsaveopt-page-replacement/measurements.csv) cite
+`results/px3-xsaveopt-page-replacement-20261010-01/` (rejected host logging
+format, corrected by a PTE cast) and `results/px3-xsaveopt-page-replacement-20261010-02/`
+(one AMD/KVM guest, 384 native task pairs / 768 studied saves, zero checks).
+Five independent pages and a writable vmap address let restore and optimized
+save use the same virtual address while the physical frame changes. PTE
+writes, MFENCE/INVLPG and distinct end-of-page markers establish selection
+of frame 8895 or 8892. Original PTE/register state are restored before C;
+no overwritten saved image is restored.
+
+All 48 standard-format replacement cases without a vector reload retain
+four scalar-overwritten payload words, as do 48 same-page controls. Equal-value
+reloads refresh selected words in all 96 standard cases; all 192 compacted
+cases refresh them. Headers retain XSTATE_BV=6 and original XCOMP_BV. All
+192 matched reload/no-reload pairs have equal measured YMM0/MXCSR and
+832-byte before images. The unselected physical page's first 832 bytes remain
+unchanged; PTE and marker checks pass in every case.
+
+A new physical page at the recorded virtual address is insufficient to force
+fresh optimized-save payload here. The earlier alias control changed virtual
+address with the physical page fixed; this one changes the page with the
+virtual address fixed. Preserve source save/restore history and its memory
+effects when representing this machine operation. Intel's recorded linear
+address and format conditions allow reuse; conservative tracking may write
+more on other implementations. This extends the same lesson.
+[Intel SDM volume 1, §§13.8.3–13.9](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-1-manual.pdf)
+
+Successful run: no guest warning/watchdog; whole-window 890/930/2,290 ns
+minimum/median/maximum, not an isolated remap/opcode cost. Initial failed
+build remains raw and in CSV. Private local PTE replacement does not establish
+remote shootdown, context-switch behavior, altered-image restore, fault
+atomicity, larger layouts, interrupt-side ownership, stock admission or boot.
