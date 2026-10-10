@@ -1,0 +1,15 @@
+source,line,text,scope
+before.cpp,7," auto module=getLazyIRFileModule(argv[1],diagnostics,context);if(!module)return 2;","planned query source, not an observed result"
+before.cpp,8," for(auto name:{""__sort_r"",""do_swap"",""allocate_trace_buffer"",""btf_parse_fields""})","planned query source, not an observed result"
+before.cpp,10," outs()<<""PHASE before\n"";","planned query source, not an observed result"
+before.cpp,11," Analysis source(*module,argv[2],false);","planned query source, not an observed result"
+before.cpp,12," for(auto name:{""__sort_r"",""do_swap"",""allocate_trace_buffer"",""btf_parse_fields""})if(auto *function=module->getFunction(name)) {","planned query source, not an observed result"
+before.cpp,15,"   outs()<<""LOCAL ""<<source.operand(local)<<"" type=""<<source.objectType(local)<<"" ""<<source.btf.name(source.btf.strip(source.objectType(local)))<<""\n"";","planned query source, not an observed result"
+before.cpp,17," outs()<<""PHASE after\n"";","planned query source, not an observed result"
+before.cpp,18," CallbackSpecialize specialization;specialization.run(*module,argv[2]);","planned query source, not an observed result"
+before.cpp,19," outs()<<""INLINED ""<<specialization.localRecordInlined<<"" CLONES ""<<specialization.clones.size()<<""\n"";","planned query source, not an observed result"
+before.cpp,20," for(auto &f:*module)if(f.hasFnAttribute(""ebpfos.generated"")){outs()<<""CLONE ""<<f.getName()<<""\n"";f.print(outs());}","planned query source, not an observed result"
+before.cpp,21," if(verifyModule(*module,&errs()))return 3;","planned query source, not an observed result"
+before.cpp,23," for(auto name:{""__sort_r"",""do_swap"",""allocate_trace_buffer"",""btf_parse_fields""})if(auto *function=module->getFunction(name)) {","planned query source, not an observed result"
+before.cpp,26,"   outs()<<""LOCAL ""<<afterSource.operand(local)<<"" type=""<<afterSource.objectType(local)<<"" ""<<afterSource.btf.name(afterSource.btf.strip(afterSource.objectType(local)))<<""\n"";","planned query source, not an observed result"
+before-build.log,,empty at this inspection,no compiler exit or terminal outcome inferred
