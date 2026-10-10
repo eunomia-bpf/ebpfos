@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T14:46:08.646128+00:00. 2940 entries.
+Inventory updated 2026-10-10T14:46:13.358535+00:00. 2940 entries.
 
 Recorded retained storage: 21,753,913,344 allocated bytes (20.260 GiB). Raw storage freed and recorded in this inventory: 62,959,235,072 allocated bytes (58.635 GiB).
 
@@ -2367,7 +2367,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-configured-cfg-20261010.tar.gz | 937,984 | 2026-10-10 | P: p-configured-cfg-20261010 | [p-configured-cfg-20261010.tar.gz.md](../../../docs/history/data/p-configured-cfg-20261010.tar.gz.md) | [p-configured-cfg-20261010.tar.gz.001.csv](../../../docs/history/data/p-configured-cfg-20261010.tar.gz.001.csv) | retained archive |
 | p-core-rmw-20261010.tar.gz | 5,763,072 | 2026-10-10 | P: p-core-rmw-20261010 | [p-core-rmw-20261010.tar.gz.md](../../../docs/history/data/p-core-rmw-20261010.tar.gz.md) | [p-core-rmw-20261010.tar.gz.001.csv](../../../docs/history/data/p-core-rmw-20261010.tar.gz.001.csv) | retained archive |
 | p-encoded-refusals-20261010 | 2,990,080 | 2026-10-10 | P: p-encoded-refusals-20261010 | [p-encoded-refusals-20261010.md](../../../docs/history/data/p-encoded-refusals-20261010.md) | [p-encoded-refusals-20261010.001.csv](../../../docs/history/data/p-encoded-refusals-20261010.001.csv) | missing since prior inventory (expanded run archived by producer; no DA deletion or freed credit) |
-| p-encoded-refusals-20261010.tar.gz | 9,666,560 | 2026-10-10 | P: p-encoded-refusals-20261010 | [p-encoded-refusals-20261010.tar.gz.md](../../../docs/history/data/p-encoded-refusals-20261010.tar.gz.md) | [p-encoded-refusals-20261010.tar.gz.001.csv](../../../docs/history/data/p-encoded-refusals-20261010.tar.gz.001.csv) | retained archive |
+| p-encoded-refusals-20261010.tar.gz | 9,666,560 | 2026-10-10 | P: p-encoded-refusals-20261010 | [p-encoded-refusals-20261010.tar.gz.md](../../../docs/history/data/p-encoded-refusals-20261010.tar.gz.md) | [p-encoded-refusals-20261010.tar.gz.001.csv](../../../docs/history/data/p-encoded-refusals-20261010.tar.gz.001.csv), [p-encoded-refusals-20261010.tar.gz.outcomes.csv](../../../docs/history/data/p-encoded-refusals-20261010.tar.gz.outcomes.csv), [p-encoded-refusals-20261010.tar.gz.scope.csv](../../../docs/history/data/p-encoded-refusals-20261010.tar.gz.scope.csv) | retained archive |
 | p-frame-context-20261010.tar.gz | 114,688 | 2026-10-10 | P: p-frame-context-20261010 | [p-frame-context-20261010.tar.gz.md](../../../docs/history/data/p-frame-context-20261010.tar.gz.md) | [p-frame-context-20261010.tar.gz.001.csv](../../../docs/history/data/p-frame-context-20261010.tar.gz.001.csv) | retained archive |
 | p-inert-ex-20261010.tar.gz | 1,363,968 | 2026-10-10 | P: p-inert-ex-20261010 | [p-inert-ex-20261010.tar.gz.md](../../../docs/history/data/p-inert-ex-20261010.tar.gz.md) | [p-inert-ex-20261010.tar.gz.001.csv](../../../docs/history/data/p-inert-ex-20261010.tar.gz.001.csv) | retained archive (further review retained) |
 | p-linked-constants-20261010 | 6,238,208 | 2026-10-10 | P: p-linked-constants-20261010 | [p-linked-constants-20261010.md](../../../docs/history/data/p-linked-constants-20261010.md) | [p-linked-constants-20261010.001.csv](../../../docs/history/data/p-linked-constants-20261010.001.csv) | missing since prior inventory (removed outside DA) |
