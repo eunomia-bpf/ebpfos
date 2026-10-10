@@ -1,56 +1,15 @@
-# u-busybox-main-20261002.tar.gz
+# Matching-image BusyBox machine imports, October 2
 
-Recorded 2026-10-10 from `results/u-busybox-main-20261002.tar.gz`. Run date 2026-10-02 (name); lane U; stored allocation 174,211,072 bytes.
+Raw: `results/u-busybox-main-20261002.tar.gz`. The [experiment report](../../../experiments/u-imports/BUSYBOX-MACHINE.md) describes a native BusyBox trace joined to the same linked Linux IR, then paired host compilation and stock-verifier load tests in real four-vCPU KVM guests. The saved kernel source is `a9cc95f5b75dc1f2012a6a587825635d74a7d7d5`, with Clang/LLVM 18.1.3 and guest Linux 7.1.8. The report records the matching image hash. Final paired inputs use control `d071be515afa6cc963bbc02dc9cded65837eb41a` and candidate `018205a929a0d0d2413f8ee9538f095b81454e91`; the candidate enables machine imports while other recorded input settings and the operation-ID table hash agree.
 
-The existing committed analysis describes the experiment and its inputs:
+The [per-function outcome CSV](u-busybox-main-20261002.tar.gz.outcomes.csv) preserves the complete final control/candidate coverage, with compilation, load, verifier status and first failure kept separate. The [diagnostic CSV](u-busybox-main-20261002.tar.gz.diagnostics.csv) shows input identities, outcome distributions and matching-image operation IDs. The admitted-name comparison has no losses: `fault_in_kernel_space` and `copy_from_kernel_nofault_allowed` become admitted; `__tlb_gather_mmu` compiles but fails external BTF resolution. The original report attributes those changes to the configured alternative register move. Ordered TSC lowering advances timekeeping compilation but does not clear the recorded unsupported wide multiply/shift backend failure. Saved guest completion markers indicate the load loop finished, not that these Linux bodies executed.
 
-From [experiments/u-imports/BUSYBOX-MACHINE.md](../../../experiments/u-imports/BUSYBOX-MACHINE.md):
+The extraction hold was the headerless `koperation-ids-matching.tsv`. The [historical writer](https://github.com/eunomia-bpf/ebpfos/blob/12f7f42c9/tools/componentizer/plan/koperation_image_ids.sh) emits operation name and decimal BTF function ID for the image's `bpf_ebpfos_kop_*` descriptor. These are image-local compiler inputs, not process status, portable IDs or execution counts. The supplemental CSV names every pair. Earlier [first](u-busybox-main-20261002.tar.gz.001.csv) and [second](u-busybox-main-20261002.tar.gz.002.csv) extracts retain other diagnostics and preliminary attempts; the final paired coverage supplies the comparison here. The frontier report's own baseline/preflight counters do not replace this final guest comparison.
 
-> Raw trace, exact joins, compiler rows, paired guest logs and input identities:
-> `results/u-busybox-main-20261002/`. Control and candidate source snapshots
-> are `d071be515afa6cc963bbc02dc9cded65837eb41a` and
-> `018205a929a0d0d2413f8ee9538f095b81454e91`; the latter changes only
-> the machine pass's BTF declaration metadata from the former, and the control
-> does not enable that pass. The final committed pass sources match these
-> snapshots. Both guest arms report four CPUs and `F_GUEST_END`.
-
-Recorded command/input/tool observations:
-
-- `u-busybox-main-20261002/ktime_get.codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj results/u-busybox-main-20261002/ktime_get.p.bc -o results/u-busybox-main-20261002/ktime_get.o
-- `u-busybox-main-20261002/candidate-btf/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Fri Oct  2 21:07:47 UTC 2026
-- `u-busybox-main-20261002/candidate-btf/guests/1/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Fri Oct  2 21:07:47 UTC 2026
-
-Observed results (source statements, including failed attempts):
-
-- `u-busybox-main-20261002/ktime_get.codegen.log`: LLVM ERROR: Not supported instr: <MCInst 26>
-- `u-busybox-main-20261002/candidate-btf/guests/0/guest.log`: libbpf: failed to find BTF for extern 'phys_base': -2
-- `u-busybox-main-20261002/whole-forms.tsv`: rows=52505
-- `u-busybox-main-20261002/whole-forms.tsv`: counts.kind.module_asm=15395
-- `u-busybox-main-20261002/whole-forms.tsv`: counts.kind.asm=32499
-- `u-busybox-main-20261002.tar.gz:artifact-counts`: member_bytes=1322053277
-- `u-busybox-main-20261002.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=406
-- `u-busybox-main-20261002.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=11
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 3,501 regular files and read 2,769 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
+The bounded historical gains remain observations for this input and guest. Transitional native imports and arena routes have been retired by [the current design](../../design.md); this does not establish today's admission, component execution, pointer ownership, closure completeness or an eBPF kernel boot. This review streamed selected archive text and checked the saved coverage without a compiler or guest run, or copying images, IR, BTF or objects. Storage and retirement are in the [inventory](INDEX.md).
 
 Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- u-busybox-main-20261002/koperation-ids-matching.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [u-busybox-main-20261002.tar.gz.001.csv](u-busybox-main-20261002.tar.gz.001.csv), [u-busybox-main-20261002.tar.gz.002.csv](u-busybox-main-20261002.tar.gz.002.csv).
+Key-data format revision: 2.
