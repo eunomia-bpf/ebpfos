@@ -183,6 +183,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **08-01:** [Recording teardown did not establish when it happened](../lessons/continuation-teardown-event-order.md) — Fixed in the recorded scope.
 - **08-01:** [Internal device numbers did not match the userspace map-key ABI](../lessons/device-number-abi-encoding.md) — Fixed in the recorded scope.
 - **08-01:** [The guest root did not provide a writable mountpoint parent](../lessons/guest-mountpoint-parent.md) — Fixed in the recorded scope.
+- **08-01:** [Portal thread membership changed across resource snapshots](../lessons/changing-thread-set-resource-delta.md) — Open historical accounting failure; closed preflight supplied no formal portal comparison.
+- **08-01:** [A variable-length directory record used the wrong header size](../lessons/variable-dirent-header-size.md) — Historical parser repaired in host smoke; no performance result for that repair.
+- **08-01:** [The first-after-update sample followed an earlier state probe](../lessons/first-after-acknowledgement-was-already-probed.md) — Historical observation order repaired; later paired run remained invalid for resources.
 - **08-02:** [A missing preload library did not identify the plugin doing translation](../lessons/dmtcp-internal-plugin-activation.md) — Fixed in the recorded scope.
 - **08-02:** [DMTCP private state could not use the host-shared result filesystem](../lessons/dmtcp-shared-result-mapping.md) — Fixed in the recorded scope.
 - **08-02:** [A remaining process-group member did not establish a live Spindle process](../lessons/process-group-zombie-completion.md) — Fixed in the recorded scope.
