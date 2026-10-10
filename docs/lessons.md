@@ -382,7 +382,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Caller bounds did not constrain an independently verified global loop](lessons/px2-global-loop-caller-bounds.md) — Masked caller inputs did not bound the stock global callee's independently checked scalar.
 - [A value-preserving stack atomic lost its verifier range](lessons/stack-atomic-range-loss.md) — Atomic OR-by-zero kept executed values but erased bounds needed by a later indexed access.
 - [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — Portal frames and finite boundary plans must be distinguished from the actual complete closure under the stock frame limit.
-- [A stack-local initializer stored a caller-frame pointer across a subprogram boundary](lessons/stack-self-reference-across-subprograms.md) — Caller-object initialization and temporary callee links require actual frame lifetime; the historical verifier extension is retired.
+- [A stack-local initializer stored a caller-frame pointer across a subprogram boundary](lessons/stack-self-reference-across-subprograms.md) — Caller-object links needed faithful frame/effect handling; initializer shape and size budgets supplied no complete memory proof, and the later verifier extension is retired.
 - [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 - [Inlined typed reads did not resolve a canonical global's BTF type](lessons/canonical-global-btf-ambiguity.md) — Single-GS production and inlined execution succeeded while the canonical callee’s typed argument remained ambiguous.
@@ -409,7 +409,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [BTF-global linkage lost the scalar bound supplied by a caller](lessons/btf-global-caller-range-loss.md) — The unchanged two-member diagnostic admitted through synthetic entries but rejected independent global checking of an unconstrained CPU argument.
 - [Admitted faulting reads could return zero](lessons/fault-semantics.md) — JIT exception recovery differed from native Linux fault behavior.
 - [A successful nofault read still issued its fallback read](lessons/nofault-reader-effect-order.md) — Unconditional helper calls changed the tested read-effect sequence.
-- [A read-only cast could erase a source null check](lessons/readonly-cast-source-nullness.md) — A non-null verifier result must not replace the raw pointer’s other observations.
+- [A read-only cast could erase a source null check](lessons/readonly-cast-source-nullness.md) — August return casts and the later field-load trial rewrote null observations; non-null verifier descriptions must stay separate from source values.
 - [A compiled exception path lacked the guest’s unwind support](lessons/bpf-exception-unwinder-support.md) — Noreturn terminal emission and configured bpf_throw support failed independently.
 - [Privileged admission tolerated uninitialized stack reads](lessons/privileged-stack-reads.md) — A privilege-dependent load verdict did not establish defined source behavior.
 - [A callable prototype did not establish its execution context](lessons/execution-context.md) — Sleeping, IRQ, RCU and per-CPU contracts had to come from real callers.
