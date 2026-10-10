@@ -42,3 +42,15 @@ outside the experiment's question.
 
 [Release-created work](px1-deferred-release-work.md),
 [module/toolchain compatibility](prototype-module-toolchain.md).
+
+## Later XADD fixture
+
+The [four-CPU XADD prototype](../../experiments/proto/xadd-memory-ticket-races/README.md)
+hit the same missing symbol with frozen `b809cfaaf37b` headers. Its first
+host build, `results/px3-xadd-memory-ticket-races-20261010-01/`, stopped at
+that initializer and never reached KVM. Removing the unused callback let
+`...20261010-02/` export the subsequent native ticket observations. Seeking
+was not exercised. The [adjacent CSV](../../experiments/proto/xadd-memory-ticket-races/measurements.csv)
+retains the original diagnostic and failed make command; compressed raw
+retains original source and the actual header archive. This repeats the
+fixture API fact and adds no compiler/verifier rule or seek execution claim.
