@@ -1,0 +1,56 @@
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <cstdio>
+#include <cstring>
+#include <string>
+int main(int argc, char **argv) {
+  if (argc != 2) return 2;
+  btf *types = btf__parse_elf(argv[1], nullptr);
+  if (libbpf_get_error(types)) return 3;
+  puts("name,linkage,arg_count,arg0_kind,arg0_bytes,return_kind,return_bytes,arg0_pointee_kind,arg0_pointee_name,arg0_pointee_bytes,arg0_pointee_const,arg0_pointee_volatile,arg0_decl_tags");
+  for (__u32 i = 1; i < btf__type_cnt(types); ++i) {
+    const auto *fn = btf__type_by_id(types, i);
+    if (!btf_is_func(fn)) continue;
+    const char *name = btf__name_by_offset(types, fn->name_off);
+    if (strcmp(name, "inline_record") && strcmp(name, "nonnull_record") && !strstr(name, "_record") &&
+        !strstr(name, "_entry") && !strstr(name, "_step") && strncmp(name, "inline_rec", 10)) continue;
+    const auto *proto = btf__type_by_id(types, fn->type);
+    if (!btf_is_func_proto(proto)) return 4;
+    const unsigned nargs = btf_vlen(proto);
+    const int arg = nargs ? btf__resolve_type(types, btf_params(proto)[0].type) : 0;
+    const int ret = proto->type ? btf__resolve_type(types, proto->type) : 0;
+    if ((nargs && arg <= 0) || ret < 0) return 5;
+    const auto *a = nargs ? btf__type_by_id(types, arg) : nullptr;
+    const auto *r = ret ? btf__type_by_id(types, ret) : nullptr;
+    unsigned pointee_kind = 0, is_const = 0, is_volatile = 0;
+    const char *pointee_name = a && btf_is_ptr(a) && !a->type ? "void" : "";
+    long long pointee_bytes = 0;
+    if (a && btf_is_ptr(a) && a->type) {
+      __u32 id = a->type;
+      const btf_type *pointed = btf__type_by_id(types, id);
+      while (pointed && btf_is_mod(pointed)) {
+        is_const |= btf_is_const(pointed); is_volatile |= btf_is_volatile(pointed);
+        id = pointed->type; pointed = btf__type_by_id(types, id);
+      }
+      const int resolved = btf__resolve_type(types, id);
+      if (resolved <= 0) return 6;
+      pointed = btf__type_by_id(types, resolved);
+      pointee_kind = btf_kind(pointed);
+      pointee_name = btf__name_by_offset(types, pointed->name_off);
+      pointee_bytes = btf__resolve_size(types, resolved);
+    }
+    std::string tags;
+    for (__u32 j = 1; j < btf__type_cnt(types); ++j) {
+      const auto *tag = btf__type_by_id(types, j);
+      if (btf_is_decl_tag(tag) && tag->type == i && btf_decl_tag(tag)->component_idx == 0) {
+        if (!tags.empty()) tags += ';';
+        tags += btf__name_by_offset(types, tag->name_off);
+      }
+    }
+    printf("%s,%u,%u,%u,%lld,%u,%lld,%u,%s,%lld,%u,%u,%s\n", name, btf_vlen(fn), nargs,
+           a ? btf_kind(a) : 0, a ? (long long)btf__resolve_size(types, arg) : 0,
+           r ? btf_kind(r) : 0, r ? (long long)btf__resolve_size(types, ret) : 0, pointee_kind, pointee_name,
+           pointee_bytes, is_const, is_volatile, tags.c_str());
+  }
+  btf__free(types);
+}
