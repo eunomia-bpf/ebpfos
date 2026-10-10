@@ -1,0 +1,5 @@
+dispatch,comparison,left_rc,right_rc,processed_delta,total_states_delta,peak_states_delta,max_states_per_insn_delta
+global-noinline,43_minus_40,0,0,0,0,0,0
+global-noinline,44_minus_43,0,0,642,22,8,0
+static-noinline,43_minus_40,0,0,0,0,0,0
+static-noinline,44_minus_43,-7,0,80297,3671,-71,-1

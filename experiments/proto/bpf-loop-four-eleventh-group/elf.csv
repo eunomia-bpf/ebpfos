@@ -1,0 +1,5 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+o43_guard_inline,119,123,13,7,inline_record;inline_record;inline_record;inline_record;inline_record;inline_record;inline_record
+s43_guard_inline,119,123,13,7,.text;.text;.text;.text;.text;.text;.text
+o44_guard_inline,119,123,13,7,inline_record;inline_record;inline_record;inline_record;inline_record;inline_record;inline_record
+s44_guard_inline,119,123,13,7,.text;.text;.text;.text;.text;.text;.text

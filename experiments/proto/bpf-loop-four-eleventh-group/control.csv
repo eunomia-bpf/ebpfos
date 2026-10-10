@@ -1,0 +1,5 @@
+entry,prior_entry,prior_raw,equal_unlinked_text,equal_relocations,differing_byte_offsets
+o43_guard_inline,o40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,0,1,76;84
+s43_guard_inline,s40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,0,1,76;84
+o44_guard_inline,o40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,0,1,76;84
+s44_guard_inline,s40_guard_inline,results/proto-bpf-loop-four-static-dispatch-20261010,0,1,76;84

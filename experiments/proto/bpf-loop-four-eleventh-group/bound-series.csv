@@ -1,0 +1,7 @@
+raw,entry,max_visits,record_dispatch,rc,processed,limit,max_states_per_insn,total_states,peak_states,mark_read,translated_slots,jit_bytes,entry_jit_bytes
+results/proto-bpf-loop-four-static-dispatch-20261010,s40_guard_inline,40,static-noinline,0,919704,1000000,68,41760,1732,0,747,4296,596
+results/proto-bpf-loop-four-static-dispatch-20261010,o40_guard_inline,40,global-noinline,0,7018,1000000,7,177,142,0,747,4296,596
+results/proto-bpf-loop-four-eleventh-group-20261010,o43_guard_inline,43,global-noinline,0,7018,1000000,7,177,142,0,747,4296,596
+results/proto-bpf-loop-four-eleventh-group-20261010,s43_guard_inline,43,static-noinline,0,919704,1000000,68,41760,1732,0,747,4296,596
+results/proto-bpf-loop-four-eleventh-group-20261010,o44_guard_inline,44,global-noinline,0,7660,1000000,7,199,150,0,747,4296,596
+results/proto-bpf-loop-four-eleventh-group-20261010,s44_guard_inline,44,static-noinline,-7,1000001,1000000,67,45431,1661,0,,,

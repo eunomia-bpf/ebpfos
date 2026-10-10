@@ -1,0 +1,5 @@
+left,right,left_bytes,right_bytes,equal_instruction_bytes,equal_relocations,equal_relocations_after_record_symbol_normalization,differing_byte_offsets
+s43_guard_inline-entry-disassembly,o43_guard_inline-entry-disassembly,984,984,1,0,1,
+s44_guard_inline-entry-disassembly,o44_guard_inline-entry-disassembly,984,984,1,0,1,
+s43-dispatch-disassembly,dispatch-disassembly,256,256,1,1,1,
+s44-dispatch-disassembly,dispatch-disassembly,256,256,1,1,1,
