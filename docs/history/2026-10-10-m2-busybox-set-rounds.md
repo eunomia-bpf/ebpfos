@@ -12077,3 +12077,26 @@ verifier or guest was invoked. No uncovered aged run or eligible unheld raw
 remains; the next cutoff is the already-prepared P fault-load record at
 16:44:21 UTC. CORE/STATUS retain canonical `132432` and separate completed
 prior-plugin comparison `155611`; current-source WK `162136` is active.
+
+## Fault-initialization record prepared — 2026-10-10 16:41 UTC
+
+| Rule | Functions newly admitted | Differential test / saved evidence |
+| --- | --- | --- |
+| Discard the extra initialization guard; retain the existing typed exception-load rule | 0 credited; interrupted configured-image attempt has no admission result | [Fault-init analysis/key CSV](data/p-fault-init-20261009.tar.gz.md): restored native/eBPF case outputs match; readable sources only, fault recovery untested |
+
+The short analysis and key CSV were pushed in `c1b4616f6`. The CSV retains
+the prior report, saved commands, stock policy, reverted diagnostic source and
+patch, distinct guest images and nested interruption records. `after` admission
+failure and `after-byte`'s unmet uninitialized-source rejection expectation
+remain separate from the restored comparison. The uninitialized programs were
+admitted as load-only controls and never executed; the existing
+[privileged-stack lesson](../lessons/privileged-stack-reads.md) already records
+the trap. This review compared saved case payloads and launched no compiler,
+verifier or guest.
+
+Raw remains until its actual 17:06:21 UTC cutoff. No uncovered aged run or
+eligible unheld raw remains at this check. The next cutoff is the already-pushed
+P fault-load record at 16:44:21 UTC, followed by read-view and sequence records
+at 16:50:33 and 16:54:27 UTC. Shared INDEX and implementation edits were dirty
+and left to their owners. CORE/STATUS retain canonical `132432` and separate
+completed prior-plugin comparison `155611`; current-source WK `162136` is active.
