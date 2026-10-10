@@ -1,0 +1,2 @@
+identity,scope
+"{""base_commit"": ""6a59ded16c68f4d62a516ac3ffcd9975fa22781d"", ""canonical"": ""/workspaces/canonical/20261006-2d3e88d9f"", ""selected_root"": ""acpi_ps_get_arg"", ""unit"": 16930, ""wk_frozen"": ""20261010T181917Z""}","{""after"": {""id"": 169301, ""slots"": 310}, ""before"": {""id"": 169300, ""slots"": 84}}"

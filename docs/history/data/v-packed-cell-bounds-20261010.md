@@ -1,25 +1,11 @@
-# v-packed-cell-bounds-20261010
+# Packed-cell bounds trial reaches a later verifier complexity rejection
 
-Recorded 2026-10-10 from `results/v-packed-cell-bounds-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-packed-cell-bounds-20261010/`. [Scope](v-packed-cell-bounds-20261010.scope.csv) identifies canonical acpi_ps_get_arg unit 16930, the WK 181917 frozen compiler context and the selected before/candidate objects. [Compiler stages](v-packed-cell-bounds-20261010.compiler-stages.csv) preserve preparation and code-generation diagnostics. DA reads only this V-owned scoped capture; it inspects no active WK payload or canonical IR/BTF/image bytes. The candidate is a trial, not a verified current product result.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v packed cell bounds 20261010. The commands, tables and diagnostics below define the recoverable scope.
+[Load verdicts](v-packed-cell-bounds-20261010.load-verdicts.csv) come from compressed KVM guest result JSON and verifier logs. The before object fails a byte read beyond its constant-table map: the loaded byte's broad range produces a scaled record address outside the allocation. The candidate advances to a loop/control-flow complexity refusal: the jump sequence is too complex, despite an unchanged instruction limit. Both objects reject; no independent body admission or execution follows. Candidate verifier output retains its suffix while the prefix is truncated, so no missing initial body verdict is reconstructed.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: this trial changes where verification stops but supplies no gain. Scoped preparation slots differ from loader instruction counts. The [bounds lesson](../../lessons/array-member-bounds-versus-allocation.md) explains why an array/layout candidate must retain its full effective-address argument. The compiler's exact transformation exclusions and semantic comparison await the producer's final assessment; raw has a documented review hold. No verifier budget is raised and no native/BPF differential or whole-image result is claimed.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 216 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-packed-cell-bounds-20261010.001.csv](v-packed-cell-bounds-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

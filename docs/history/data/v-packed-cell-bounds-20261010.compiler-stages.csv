@@ -1,0 +1,133 @@
+member,detail
+compile-logs/after/assembly-requirements.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/types.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/assembly-requirements.bc""], ""rc"": 0}
+"
+compile-logs/after/assembly.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/assembly.bc""], ""rc"": 0}
+KOperation bindings: 25 matching image descriptors
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+compile-logs/after/codegen.gz,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/program.o""], ""rc"": 0}
+"
+compile-logs/after/idioms.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/driver/driver.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/idioms.bc""], ""rc"": 0}
+user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+compile-logs/after/optimize.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/optimize.bc""], ""rc"": 0}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+constant_table_selected acpi_ps_get_arg
+constant_scalar_switches acpi_ps_get_arg muxes=2
+{""finite_global_reads"":0,""functions"":1,""integer_table_loads"":2,""pointer_table_loads"":0}
+"
+compile-logs/after/types.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/after/types.bc""], ""rc"": 0}
+bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi acpi_ps_get_arg
+ADDRESS_VALUE_ARGUMENTS acpi_ps_get_arg arguments=1 unused=0 read=1
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=1 calls=1 parameter_projections=0 address_values=2
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":2,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":3,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+compile-logs/before/assembly-requirements.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/types.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/assembly-requirements.bc""], ""rc"": 0}
+"
+compile-logs/before/assembly.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/assembly.bc""], ""rc"": 0}
+KOperation bindings: 25 matching image descriptors
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+compile-logs/before/codegen.gz,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/program.o""], ""rc"": 0}
+"
+compile-logs/before/idioms.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/driver/driver.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/idioms.bc""], ""rc"": 0}
+user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+compile-logs/before/optimize.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/optimize.bc""], ""rc"": 0}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+compile-logs/before/types.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/before/types.bc""], ""rc"": 0}
+bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi acpi_ps_get_arg
+ADDRESS_VALUE_ARGUMENTS acpi_ps_get_arg arguments=1 unused=0 read=1
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=1 calls=1 parameter_projections=0 address_values=2
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":2,""container_relations"":0,""field_accesses"":2,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":3,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":8,""prototypes"":0,""read_chain_loads"":3,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+compile-logs/opcode-after/assembly-requirements.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/types.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/assembly-requirements.bc""], ""rc"": 0}
+"
+compile-logs/opcode-after/assembly.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/assembly.bc""], ""rc"": 0}
+KOperation bindings: 25 matching image descriptors
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+compile-logs/opcode-after/codegen.gz,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/program.o""], ""rc"": 0}
+"
+compile-logs/opcode-after/idioms.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/sections.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/clamp.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-driver/driver.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/idioms.bc""], ""rc"": 0}
+user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+compile-logs/opcode-after/optimize.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/assembly.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/memory.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/bounds.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/cttz.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/returns.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/induction.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/offsets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/scaled.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/rounded.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/identities.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/tables.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/optimize.bc""], ""rc"": 0}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+constant_table_selected acpi_ps_get_opcode_name
+constant_scalar_switches acpi_ps_get_opcode_name muxes=2
+{""finite_global_reads"":0,""functions"":1,""integer_table_loads"":2,""pointer_table_loads"":0}
+"
+compile-logs/opcode-after/types.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/types.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/abi.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/fences.so"", ""-load-pass-plugin=/workspaces/repository/.build/v-btf-sizes-20261010/compiler-candidate/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-after/types.bc""], ""rc"": 0}
+bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi acpi_ps_get_opcode_name
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+global_argument_extension acpi_ps_get_opcode_name 0 16
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":3,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
+compile-logs/opcode-before/assembly-requirements.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/assembly.so"", ""-passes=p-x86-require-lowered,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/types.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/assembly-requirements.bc""], ""rc"": 0}
+"
+compile-logs/opcode-before/assembly.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/kop-bindings.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/assembly.so"", ""-passes=ebpfos-koperation-bindings,p-x86-lower,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/idioms.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/assembly.bc""], ""rc"": 0}
+KOperation bindings: 25 matching image descriptors
+U_GS_LOCAL_ARITHMETIC sites=0
+U_LOCAL_BITS sites=0
+U_FRAME_ADDRESSES sites=0
+P_X86_LOWER changed=0 unmapped=0
+"
+compile-logs/opcode-before/codegen.gz,"{""argv"": [""llc-18"", ""-mtriple=bpf"", ""-mcpu=v3"", ""-filetype=obj"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/assembly-requirements.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/program.o""], ""rc"": 0}
+"
+compile-logs/opcode-before/idioms.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/sections.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/clamp.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/fences.so"", ""-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-driver/driver.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/idioms.bc""], ""rc"": 0}
+user_pointer_clamps lowered=0
+hardware_full_fences lowered=0 decoded_templates=0 functions_scanned=2
+"
+compile-logs/opcode-before/optimize.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/assembly.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/memory.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/bounds.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/cttz.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/returns.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/induction.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/loop-counts.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/offsets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/scaled.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/rounded.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/identities.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/roundtrips.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/tables.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/scalar-switches.so"", ""-passes=ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/assembly.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/optimize.bc""], ""rc"": 0}
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+MEMORY_LOOPS dynamic_memcpy=0 dynamic_memset=0 dynamic_memmove=0 constant_memcpy=0 constant_memset=0
+CTTZ_LOWERING lowered=0 ctlz=0
+P_X86_MEMORY_LOWER changed=0
+{""finite_global_reads"":0,""functions"":0,""integer_table_loads"":0,""pointer_table_loads"":0}
+"
+compile-logs/opcode-before/types.gz,"{""argv"": [""opt-18"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/types.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/abi.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/arg-packets.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/subprograms.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/fences.so"", ""-load-pass-plugin=/workspaces/repository/results/v-packed-cell-bounds-20261010/compiler/wide-integers.so"", ""-passes=ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/optimize.bc"", ""-o"", ""/workspaces/repository/results/v-packed-cell-bounds-20261010/opcode-before/types.bc""], ""rc"": 0}
+bpf_full_fences lowered=0 functions=0 scratch_bytes=0
+pointer_result_abi acpi_ps_get_opcode_name
+ADDRESS_VALUE_ARGUMENTS __wk_load_test arguments=1 unused=1 read=0
+SCALAR_ARG_PACKETS functions=0 calls=0 parameter_projections=0 address_values=1
+global_argument_extension acpi_ps_get_opcode_name 0 16
+{""functions"":0,""wide_products"":0,""wide_shifts"":0}
+{""call_parameters"":1,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":3,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":1,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""unused_pointer_operands"":0,""user_address_copies"":0}
+"
