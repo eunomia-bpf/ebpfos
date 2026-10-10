@@ -707,7 +707,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Reusing a descriptor number did not preserve its epoll watch](lessons/px1-epoll-file-identity.md) — Replacing the watched file removed its registration even while the new timer retained unread readiness.
 - [Rebinding a one-shot watch changed its delivered state](lessons/px1-epoll-oneshot-rearm.md) — Original registration arguments rearmed unread progress that an untouched delivered watch kept quiet.
 - [Copying a disabled epoll mask added active hangup interest](lessons/epoll-implicit-error-interest.md) — ADD and MOD inserted error/hangup bits absent from the inspected disabled registration.
-- [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Three kernel oopses coexisted with a passing concurrent-placement probe.
+- [Placed code and fault lookup records outlived their retirement check](lessons/jit-placement-concurrent-lifetime.md) — Separate copy symbols and two reader-class waits repaired three oopses hidden by a passing sleepable probe; worker results were not checked.
 
 
 - [A timer alias kept its old epoll watch alive after replacement](lessons/px1-epoll-alias-watch-lifetime.md) — Retained aliases kept an old registration active after its descriptor number named a replacement file.
