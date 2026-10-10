@@ -19,6 +19,15 @@ WK subsequently executed 512 already prepared originals with the frozen canonica
 
 On 2026-09-20 [120d3fd1](https://github.com/eunomia-bpf/ebpfos/commit/120d3fd1) already identified ENOSPC from a fixed four-megabyte verifier log while loading a 142,473-instruction request. Log capacity is separate from program/state proof budgets. This historical diagnostic supports growing or reducing diagnostic output as needed; it does not justify raising verifier admission budgets or claiming the original Linux request was accepted.
 
+The later [private-stack entry prototype](../../experiments/proto/private-stack-entry/README.md)
+reproduced this at much smaller proof work: a 99-instruction entry finished
+1,181 processed instructions but returned `ENOSPC` with a 1-MiB level-2
+buffer. Run `results/px3-private-stack-entry-20261010-02/` retains the saturated
+failure. An 8-MiB diagnostic buffer admitted unchanged bytecode and retained
+1,065,384-byte logs for both loaded instances in run `-04`. Only buffer
+capacity changed; no instruction/state budget was raised. The earlier failure
+is not classified as a deterministic program rejection.
+
 ## Root cause
 
 The output buffer filled during verbose verification, independently of the instruction/state budgets.
