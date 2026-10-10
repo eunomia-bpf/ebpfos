@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def metadata(results, source):
     names = ['summary.json.gz', 'identity.json.gz', 'single-pass-timing.json.gz',
              'progress.json.gz', 'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
-             'evidence-control.json.gz', 'compiler-checkpoint.json.gz']
+             'evidence-control.json.gz', 'compiler-checkpoint.json.gz', 'kernel-comparison.json.gz']
     if source.is_dir():
         return {name:json.loads(gzip.decompress((source/name).read_bytes()))
                 for name in names if (source/name).exists()}
@@ -69,6 +69,7 @@ def render(name, data):
         return text,output.getvalue()
     summary = data['summary.json.gz']
     identity = data.get('identity.json.gz', {})
+    comparison = data.get('kernel-comparison.json.gz')
     scope = 'single-plugin comparison' if summary.get('benchmark') else 'whole-image batch'
     rows = []
     def row(section, metric, value, unit='functions', source='summary.json.gz'):
@@ -78,6 +79,20 @@ def render(name, data):
         if value is not None: row('original functions',metric,value)
     for metric,value in summary.get('auxiliary',{}).items():row('auxiliary functions',metric,value)
     for metric,value in summary.get('delta',{}).items():row('delta versus '+summary.get('previous','recorded prior'),metric,value)
+    if comparison:
+        for arm in ('stock','l1'):
+            for metric,value in comparison[arm+'_counts'].items():
+                row(arm+' kernel comparison',metric,value,source='kernel-comparison.json.gz')
+            row(arm+' kernel comparison','image_sha256',comparison[arm+'_image'],'image', 'kernel-comparison.json.gz')
+            row(arm+' kernel comparison','btf_sha256',comparison[arm+'_btf'],'BTF', 'kernel-comparison.json.gz')
+        for metric,change in comparison['changes'].items():
+            row('L1 minus stock',metric,change['net'],source='kernel-comparison.json.gz')
+            for direction in ('gained','lost'):
+                for function in change[direction]:
+                    row('L1 '+direction+' '+metric,function,1,source='kernel-comparison.json.gz')
+        for name,change in comparison.get('configuration_delta',{}).items():
+            row('kernel configuration difference',name,
+                change['stock']+' -> '+change['l1'],'config','kernel-comparison.json.gz')
     for cluster in summary.get('clusters',[])[:20]:row('normalized cause',cluster['cause'],cluster['functions'])
     for callee in summary.get('blocking_callees',[])[:10]:row('blocking callee (overlapping sets)',callee['callee'],callee['functions'])
     for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')
@@ -119,6 +134,17 @@ def render(name, data):
         text += f'Compiler: {llvm}. Recorded stock image SHA256: `{image}`; '
         text += f'kernel build override: `{identity.get("kernel_build")}`. '
         text += 'The raw identity and stock logs record the actual measurement inputs.\n\n'
+    if comparison:
+        text += (f'Paired stock arm: `{comparison["stock"]}`; L1 arm: `{comparison["l1"]}`. '
+                 'Both completed the saved-row/raw-log audit. The compiler artifacts and pass list are frozen, '
+                 'but each arm compiles fresh bindings and bodies against its matching descriptor BTF/image. '
+                 'Canonical source and load protocol are unchanged; numeric KOperation IDs are never replayed across images. '
+                 'The CSV records both counts, image/BTF identities and every named gained/lost original. '
+                 '`kernel-comparison-functions.jsonl.gz` retains all original verdicts, including unmeasured bodies and missing dependencies, '
+                 'in both arms; the two full per-function tables retain all per-subprogram evidence. '
+                 'This is an image/BTF delta, including other L1 changes, not an isolated typed-store-rule gain. '
+                 'The approved L1 rule adds checks; verifier limits remain unchanged. No entry execution, boot or BusyBox result is claimed.\n\n')
+        text += 'Recorded configuration differences: '+json.dumps(comparison.get('configuration_delta',{}),sort_keys=True)+'.\n\n'
     if summary.get('delta'):
         text += f'Delta versus `{summary.get("previous")}`: '+', '.join(
             f'{metric} {value:+d}' for metric,value in summary['delta'].items())+'. '
@@ -150,6 +176,8 @@ def publish(results, sources):
     for source in sources:
         source = Path(source);name=source.name.removesuffix('.tar.gz')
         text, table = render(name,metadata(results,source))
+        if len(table.encode()) > 1_000_000:
+            raise RuntimeError('WK evidence CSV exceeds 1 MB; retain raw until extract is reduced')
         directory=ROOT/'docs/history/wk-runs';directory.mkdir(parents=True,exist_ok=True)
         for suffix,body in [('md',text),('csv',table)]:
             path=directory/(name+'.'+suffix);path.write_text(body)

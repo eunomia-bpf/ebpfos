@@ -13,7 +13,8 @@ METADATA = ('summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jso
             'functions.tsv.gz', 'function-debug-names.tsv.gz', 'identity.json.gz',
             'function-delta.json.gz', 'whole-run-audit.json.gz', 'single-pass-timing.json.gz',
             'progress.json.gz', 'compiler-checkpoint.json.gz', 'evidence-control.json.gz',
-            'batch-failure.json.gz', 'single-pass-interrupted.json.gz')
+            'batch-failure.json.gz', 'single-pass-interrupted.json.gz',
+            'kernel-comparison.json.gz', 'kernel-comparison-functions.jsonl.gz')
 RUN_NAME = r'wk-\d{8}T\d{6}Z'
 
 

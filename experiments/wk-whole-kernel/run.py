@@ -795,7 +795,7 @@ def run_once(args):
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
     if snapshot:
         from single_pass_benchmark import restore
-        FROZEN_STAGES = restore(build,snapshot,args.plugin_replacements)
+        FROZEN_STAGES = restore(build,snapshot,getattr(args,'plugin_replacements',{}))
         from cache import key as cache_key
         key = cache_key(dict(compiler={p.name:digest(p) for p in build.iterdir() if p.is_file()},
                              context=CACHE.context,stages=FROZEN_STAGES))
@@ -810,11 +810,17 @@ def run_once(args):
     compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
     for p in build.iterdir():
         if p.is_file(): packed(run/'compiler'/(p.name+'.gz'), p.read_bytes())
+    configuration_delta = {}
+    if getattr(args,'compare_stock',None):
+        from kernel_comparison import configuration_delta as compare_configuration
+        configuration_delta = compare_configuration(CANONICAL/'kernel.config',KERNEL_BUILD/'.config')
     packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities, compiler=compiler,
         kernel_build=str(KERNEL_BUILD) if KERNEL_BUILD else None,
         llvm=subprocess.check_output(['llc-18', '--version'], text=True), git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
         measurement_protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections'),
         compiler_snapshot=str(snapshot) if snapshot else None,
+        stock_baseline=str(args.compare_stock) if getattr(args,'compare_stock',None) else None,
+        kernel_configuration_delta=configuration_delta,
         lowering_stages=stages(build,None,None))).encode())
     # Inventory before compiler-generated binding/dispatch helpers: denominator.
     rc, text = invoke([build/'units', '--input', CANONICAL/'linked-ir.bc', '--out', build/'original', '--inventory'], run/'inventory.gz')
@@ -883,6 +889,9 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     auxiliary = [r for r in rows.values() if r['function'] not in original_names]
     publish(run, final, inventory, args.limit, auxiliary)
     if not args.limit: audit_results(run)
+    if getattr(args,'compare_stock',None):
+        from kernel_comparison import publish as publish_comparison
+        publish_comparison(args.compare_stock.resolve(), run, sys.modules[__name__])
     if not args.limit and (args.watch or args.publish): publish_status(run)
     if not args.limit:
         from retention import prune
@@ -1051,6 +1060,7 @@ def main():
     global CACHE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
+    p.add_argument('--compare-stock', type=Path, help='freeze this audited stock run compiler and publish both-arm verdicts after fresh matching-L1 compilation; requires --kernel-build')
     p.add_argument('--jobs', type=int, default=os.cpu_count())
     p.add_argument('--load-jobs', type=int, help='concurrent whole-image linkers (default --jobs)')
     p.add_argument('--batch-size', type=int, default=128)
@@ -1062,6 +1072,11 @@ def main():
     args = p.parse_args()
     if args.jobs < 1 or args.batch_size < 1 or (args.load_jobs is not None and args.load_jobs < 1):
         p.error('positive jobs, load jobs and batch size required')
+    if args.compare_stock:
+        if not args.kernel_build or args.limit or args.resume or args.resume_verification:
+            p.error('--compare-stock requires a fresh complete --kernel-build run')
+        args.compare_stock = args.compare_stock.resolve()
+        args.compiler_snapshot = args.compare_stock
     os.chdir(ROOT)
     while True:
         # A whole-image preparation crash must not kill the compiler-change
@@ -1069,6 +1084,11 @@ def main():
         key = source_key()
         try:
             key = resume_verification(args) if args.resume_verification else resume_loads(args) if args.resume else run_once(args)
+            if args.compare_stock:
+                # The paired arm freezes one compiler. Subsequent L1 watch
+                # rounds must adopt compiler fixes rather than freeze forever.
+                args.compare_stock = None
+                args.compiler_snapshot = None
             if args.watch:
                 from single_pass_benchmark import pending
                 pending(args, sys.modules[__name__])

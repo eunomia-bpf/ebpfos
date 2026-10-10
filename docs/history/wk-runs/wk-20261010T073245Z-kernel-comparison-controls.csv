@@ -1,0 +1,8 @@
+scope,metric,value,unit,raw_source
+host-only comparison control,tests_passed,99,tests,kernel-comparison-host-controls/result.json.gz
+host-only comparison control,host_suite_reported_seconds,0.312,seconds,kernel-comparison-host-controls/result.json.gz
+host-only comparison control,control_elapsed_seconds,0.5384018495678902,seconds,kernel-comparison-host-controls/result.json.gz
+host-only comparison control,kernel_rule_landed,False,boolean,kernel-comparison-host-controls/result.json.gz
+host-only comparison control,l1_measurement_complete,False,boolean,kernel-comparison-host-controls/result.json.gz
+saved actual stock arms,refusal,comparison requires canonical stock and explicit L1 arms,diagnostic,kernel-comparison-host-controls/result.json.gz
+unfinished U control build configuration,CONFIG_PAHOLE_VERSION,131 -> 125,config,kernel-comparison-host-controls/result.json.gz

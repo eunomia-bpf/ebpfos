@@ -18,6 +18,8 @@ def verifier_image_label(run):
         with gzip.open(path, 'rt') as stream: identity = json.load(stream)
         if identity.get('kernel_build'):
             image = identity['input']['image.bzImage']
+            if identity.get('stock_baseline'):
+                return f'Canonical LLVM 18.1.3 IR; approved typed-store L1 verifier, image SHA256 `{image[:12]}` KVM, limits unchanged. '
             return f'Canonical LLVM 18.1.3 IR; stock verifier on L1 image SHA256 `{image[:12]}` KVM, limits unchanged. '
     return 'Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. '
 
@@ -472,7 +474,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     cache_identity={}
     if (run/'identity.json.gz').exists():
         with gzip.open(run/'identity.json.gz','rt') as stream: cache_identity=json.load(stream)
-    summary['benchmark'] = bool(cache_identity.get('compiler_snapshot'))
+    summary['benchmark'] = bool(cache_identity.get('compiler_snapshot') and not cache_identity.get('stock_baseline'))
     metrics = run/'cache-metrics.json.gz'
     if metrics.exists():
         with gzip.open(metrics,'rt') as stream: cached=json.load(stream)

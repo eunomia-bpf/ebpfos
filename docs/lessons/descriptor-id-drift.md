@@ -40,6 +40,15 @@ Reloading old bytes cheaply measures compatibility diagnostics but may test a di
 
 ## Decision and rule location
 
+WK's prepared stock/L1 workflow now freezes the compiler artifacts but
+recompiles each arm against its matching descriptor BTF/image. Both original
+verdicts and named gains/losses are retained; the image delta includes other
+L1 changes and is not isolated typed-store attribution. The [comparison
+host control/CSV](../history/wk-runs/wk-20261010T073245Z-kernel-comparison-controls.md)
+records 99 passing host tests and a refusal to label the actual two stock
+rounds as a stock/L1 pair. U's rule and decisive control were still unfinished
+at that observation; this is prepared orchestration, not new KVM admission.
+
 [AGENTS.md](../../AGENTS.md) requires actual identities; [design P4 and KOperations](../design.md) require the emitted operation’s semantics to match its proof.
 
 The reports excluded the +1 raw admission from source/compiler/composition gains and required fresh compilation with the executed image's descriptors before composition. [Design KOperations and Compilation](../design.md) owns operation semantics, while [AGENTS.md](../../AGENTS.md) owns honest identities and failures. This addresses the observed wrong binding without adding a redundant product gate. [whole initial ID-drift report at b719644d](https://github.com/eunomia-bpf/ebpfos/blob/b719644db6bb15959f9c35daadc353720899a771/experiments/m2-busybox-set/KOPERATION-ID-DRIFT.md), [whole c775 update at 3ad1d21c](https://github.com/eunomia-bpf/ebpfos/blob/3ad1d21cb26ab1eeac3e454e7db54c753944e885/experiments/m2-busybox-set/KOPERATION-ID-DRIFT.md).

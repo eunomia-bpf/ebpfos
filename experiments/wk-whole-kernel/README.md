@@ -67,6 +67,26 @@ snapshot and changes only the requested plugin.
 
 ## Open problems and evidence
 
+After U lands the approved generic typed-pointer-store rule and publishes its
+decisive control, select its completed L1 build with the same configuration and
+unchanged verifier limits. Keep one audited canonical stock arm and run:
+
+```sh
+python3 experiments/wk-whole-kernel/run.py --kernel-build L1_BUILD \
+  --compare-stock results/wk-STOCK_UTC --jobs 16 --load-jobs 6 --watch
+```
+
+The first L1 arm freezes the stock arm's generated compiler artifacts and pass
+list. It recompiles against L1 descriptor BTF and loads against that matching
+image; canonical objects with image-local numeric KOperation IDs are never
+replayed. The completed report shows stock/L1 counts and named gains/losses,
+with both original verdicts in `kernel-comparison-functions.jsonl.gz` and
+both-arm analysis/CSV beside the L1 run's history record. Subsequent watch
+rounds use current compiler changes on L1. This measures the image/BTF delta,
+including other L1 additions, rather than isolating the typed-store rule.
+The comparison is pending while U's kernel/control are unfinished; host
+report tests supply no L1 admission claim.
+
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
 Recorded raw evidence: `results/wk-`, `results/wk-subprogram-controls-20261008/`, `results/wk-section-controls-20261008/`, `results/wk-compact-dce-controls-20261007/`.
