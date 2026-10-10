@@ -1,6 +1,10 @@
 # Local rollback cannot retract output already consumed by another process
 
+Restoring a producer's local state after failure does not erase bytes already delivered to another process. A whole-request retry can therefore report success with correct fields while repeating externally observed output.
+
 ## What happened
+
+The experiment was published in [f1ea32595](https://github.com/eunomia-bpf/ebpfos/commit/f1ea325957d1d46d892cd8c44ab72a4720bff822).
 
 On 2026-10-10 the [native KVM prototype](../../experiments/proto/rollback-consumed-pipe/README.md)
 ran 72 pipe cases. Its [analysis](../../experiments/proto/rollback-consumed-pipe/analysis.md)
@@ -36,6 +40,8 @@ different failure point or postponing an ordinary Linux write can change
 source behavior, so it is not a general compiler or runtime solution.
 Keeping completed progress avoids replay but is a different recovery
 contract from restoring the exact pre-request state.
+
+Maintaining progress or a protocol that distinguishes preparation from externally committed effects requires source-specific recovery work; a generic transactional pipe would change ordinary Linux behavior. A drain costs the measured extra I/O and cannot establish invisibility once consumption occurs. These native methods have no stock-verifier result, compiled runtime cost or component-replacement proof. [Design P4/P5](../design.md) requires Linux-observable behavior and recovery, so the runtime must account for the real external history instead of treating a private snapshot as a complete rollback boundary.
 
 ## Decision and rule location
 

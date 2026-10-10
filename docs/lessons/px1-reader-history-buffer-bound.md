@@ -1,6 +1,10 @@
 # A history-buffer bound must precede its indexed read
 
+Checking a history length after reading into an indexed destination cannot establish that the preceding read fit. Even a small planned test domain needs an explicit bound before signed offsets become unsigned capacities.
+
 ## What happened
+
+The failed and corrected attempts were published on 2026-10-10 in [f1ea32595](https://github.com/eunomia-bpf/ebpfos/commit/f1ea325957d1d46d892cd8c44ab72a4720bff822).
 
 The first [rollback pipe prototype](../../experiments/proto/rollback-consumed-pipe/README.md)
 build on 2026-10-10 failed in GCC/G++ 13.3.0 before a guest launched. Retained
@@ -30,6 +34,8 @@ and adds one copy; the accumulated history still needs a capacity check
 before copying. Suppressing the warning would leave the missing bound in
 place. The corrected fixture uses the temporary buffer and checks the
 append before `memcpy`, with all warnings still enabled.
+
+The extra copy is acceptable orchestration/test cost for this small reader history; checking capacity before a direct append could avoid it at more arithmetic-proof effort. Neither choice changes Linux pipe semantics or supplies stock-verifier admission. Preserving complete observed output supports [Design Measurement and P4](../design.md), without inserting a product gate or changing kernel behavior.
 
 ## Decision and rule location
 
