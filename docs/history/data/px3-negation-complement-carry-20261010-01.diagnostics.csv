@@ -1,0 +1,19 @@
+source,source_line,diagnostic
+build.log.gz,2,probe.c:58:9: error: ‘kind’ undeclared (first use in this function)
+build.log.gz,6,probe.c:58:15: error: implicit declaration of function ‘UPDATE’ [-Werror=implicit-function-declaration]
+build.log.gz,9,probe.c:58:29: error: ‘suffix’ undeclared (first use in this function)
+build.log.gz,12,probe.c:58:45: error: ‘dr’ undeclared (first use in this function); did you mean ‘idr’?
+build.log.gz,16,probe.c:66:11: error: implicit declaration of function ‘SELECT’ [-Werror=implicit-function-declaration]
+build.log.gz,19,probe.c:74:47: error: ‘begin’ undeclared (first use in this function)
+build.log.gz,22,probe.c:75:26: error: ‘result’ undeclared (first use in this function)
+build.log.gz,25,probe.c:75:65: error: ‘receiver’ undeclared (first use in this function)
+build.log.gz,28,probe.c:76:25: error: ‘armed’ undeclared (first use in this function)
+build.log.gz,31,probe.c:76:71: error: ‘returned’ undeclared (first use in this function)
+build.log.gz,35,"probe.c:83:5: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+build.log.gz,49,/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/include/linux/percpu-defs.h:333:2: error: expected identifier or ‘(’ before ‘)’ token
+build.log.gz,61,"probe.c:83:45: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+build.log.gz,64,"probe.c:84:5: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+build.log.gz,67,"probe.c:84:36: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+build.log.gz,72,/workspaces/repository/results/px3-negation-complement-carry-20261010-01/build-0195bvin/source/include/linux/irqflags.h:258:10: error: expected identifier or ‘(’ before ‘)’ token
+build.log.gz,78,"probe.c:84:69: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘.’ token"
+build.log.gz,81,probe.c:85:1: error: expected identifier or ‘(’ before ‘}’ token

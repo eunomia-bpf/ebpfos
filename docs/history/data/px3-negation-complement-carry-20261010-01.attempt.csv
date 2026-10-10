@@ -1,0 +1,2 @@
+source,run,diagnostic_only,guest_executed,rows,build_notices,gzip_files_checked,cause
+audit-summary.json.gz,px3-negation-complement-carry-20261010-01,True,False,19,18,7,Source edit retained an obsolete macro body; compilation failed before KVM
