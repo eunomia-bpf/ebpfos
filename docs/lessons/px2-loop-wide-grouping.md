@@ -1,5 +1,10 @@
 # Retaining both loops did not give larger groups a uniform proof benefit
 
+Larger step groups can reduce the main iteration bound without uniformly reducing stock verifier work. Even with both compiled loops retained at the same source bound, caller ordering and linkage change the measured result, and lower processed work can coexist with more states.
+
+## What happened
+
+On 2026-10-10 [5486f4a3](https://github.com/eunomia-bpf/ebpfos/commit/5486f4a3) published the
 [Prototype and analysis](../../experiments/proto/loop-wide-grouping/README.md),
 [eight-row CSV](../../experiments/proto/loop-wide-grouping/results.csv), raw
 `results/proto-loop-wide-grouping-20261010/`. LLVM 18.1.3/O2/BPF v3,
@@ -29,14 +34,32 @@ rises three→four. Independently verified globals fall 152→141 (7.2%),
 total/peak states rise 12/12→13/13 and maximum stays one. Callee slots grow
 46→55, program slots 108→117 and JIT bytes 526→565. No stock limit is reached.
 
+## Root cause
+
 Retaining both loops removes loop elimination from this comparison, yet
 larger groups still have a mixed proof cost depending on caller ordering
 and linkage. Fewer processed instructions can coexist with more states
 or a higher per-instruction maximum. These aggregate counts identify no
 individual pruning decision; grouping, folded arithmetic and remainder
-control flow still vary together. Cycles and verification time were not
+control flow still vary together.
+
+## Options and trade-offs
+
+Comparing at a common bound with both backward jumps retained costs another KVM control but removes the earlier loop-elimination confound. Choosing larger groups uniformly would mispredict ascending static proof work here and add nine callee slots/39 JIT bytes. Choosing by caller order/linkage requires actual measurement and still gives no generic pruning argument. Any Linux transformation must retain every defined step and intermediate store, fault, callback, exit and ordering effect; this pure recurrence is not that proof. Ordinary optimization and unchanged stock limits fit [Design P2–P4/P9/Measurement](../design.md). Neither fewer states nor fewer processed instructions establishes lower runtime or verification time.
+
+## Decision and rule location
+
+Cycles and verification time were not
 measured. This pure scalar fixture establishes no generic transformation
 of stores, faults, callbacks, exits or ordering in Linux loops and no WK
 gain. [AGENTS.md](../../AGENTS.md) and
 [design P2–P4 and Measurement](../design.md) own semantic preservation,
-unchanged stock limits and evidence scope; LS owns the lesson index.
+unchanged stock limits and evidence scope; the control implements no product rule.
+
+## Notice it early
+
+Hold count semantics, caller masks and inputs fixed, then inspect optimized IR and actual backward jumps. Report processed work, total/peak states and maximum states per instruction separately for each linkage/order. Check code size independently; an aggregate verifier counter cannot identify an individual pruning cause.
+
+## Related lessons
+
+[Optional loop removal](px2-loop-thirtytwo.md), [widening restores iteration](px2-loop-thirtytwo-wide.md), [volatile step effects](px2-loop-volatile-grouping.md), [sixteen-step reversal](px2-loop-sixteen.md), [global caller bounds](px2-global-loop-caller-bounds.md).
