@@ -14,4 +14,4 @@ The associated analysis retains failing early attempts, passing host controls, e
 
 ## Retention
 
-Raw remains until this report and its CSV are pushed and its actual timestamp is older than a day. [INDEX](INDEX.md) records retirement; historical raw paths identify the original evidence.
+Raw removed after this analysis and its CSV were pushed (commit `80ed9e3e`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
