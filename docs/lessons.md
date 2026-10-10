@@ -262,6 +262,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 - [Caller bounds did not constrain an independently verified global loop](lessons/px2-global-loop-caller-bounds.md) — Masked caller inputs did not bound the stock global callee's independently checked scalar.
 - [A value-preserving stack atomic lost its verifier range](lessons/stack-atomic-range-loss.md) — Atomic OR-by-zero kept executed values but erased bounds needed by a later indexed access.
 - [The launch closure exceeded the stock BPF call depth](lessons/stock-call-depth-versus-generated-depth.md) — A source call graph that compiles is not necessarily callable under the stock BPF frame limit.
+- [A stack-local initializer stored a caller-frame pointer across a subprogram boundary](lessons/stack-self-reference-across-subprograms.md) — A live caller-local object still encountered a stack-pointer store restriction; ordinary LLVM inlining preserved its self-links.
 - [A basename or broad parent rule selected the wrong sibling](lessons/path-selection-key-scope.md) — A component name alone does not identify a path within multiple directories.
 - [Inherited protection does not own a local unlock](lessons/inherited-protection-and-local-unlock.md) — Entry protection did not authorize an unmatched local RCU release or IRQ restore.
 - [Inlined typed reads did not resolve a canonical global's BTF type](lessons/canonical-global-btf-ambiguity.md) — Single-GS production and inlined execution succeeded while the canonical callee’s typed argument remained ambiguous.
