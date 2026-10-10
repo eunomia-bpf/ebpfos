@@ -16,6 +16,8 @@ On 2026-09-30 [e40a3a1](https://github.com/eunomia-bpf/ebpfos/commit/e40a3a1) fo
 
 The [September 8 v56 evidence](https://github.com/eunomia-bpf/ebpfos/blob/9ee28726/results/upstream-jit-busybox-compiler-20260908-runtime-pointer-loads-v56/repair-evidence.md) already recorded verifier-fixup coordinates: trace target 142451 differed from request target 142455, with the request coordinate identifying pcpu_setup_first_chunk. The actual offset-56 scalar rejection stayed unchanged. This is a documented mapping fact, not a reported mistaken v56 diagnosis or new admission result; it explains why comparing raw indices without their artifact axis is unsafe.
 
+The full [September 19 copy correction](https://github.com/eunomia-bpf/ebpfos/commit/07f42fefcef27094a4fd57c208c5e4892fb609e0) is narrower than its headline: it replaces a log-derived start 133043 with the manifest's packed start 133047, 40 packed versus 38 canonical instructions, identifies the cast at 133059 and the wide-loop backedge at 133068. Its stated R1/R3 shared-argument inference remains incorrect for the retained provider's separate destination and length parameters; the [trace/unit lesson](verifier-trace-count-versus-total-work.md) keeps that independent correction. These attributed positions describe the reported artifact; this lane did not independently recover its full raw trace or reconstruct the large packed image.
+
 ## Root cause
 
 Insertion and rewriting changed coordinate systems, while the metadata omitted which module the index described. A proposed defensive calculation was separately withdrawn as an unobserved bug in efa15cbb.

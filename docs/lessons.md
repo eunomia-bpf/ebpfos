@@ -581,7 +581,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 ## Measurement
 
-- [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace shares, processed counts, byte lengths and loop trips needed separate units and denominators.
+- [Printed verifier visits were treated as total proof work](lessons/verifier-trace-count-versus-total-work.md) — Trace shares, processed work and loop trips needed separate units; corrected instruction coordinates did not prove source argument relationships.
 - [Repeating a shuffled trace during warmup changed measured costs](lessons/px2-shuffled-caller-warmup.md) — Identical timed records had different placement costs after replayed versus other warmup permutations.
 - [A native dispatch option changed both code shape and warmup sensitivity](lessons/px2-native-dispatch-shape-warmup.md) — Common callee bodies retained different measured history effects when native entries used jump tables or branch trees.
 - [Uniform target counts did not price a skewed native dispatch workload](lessons/px2-native-dispatch-target-skew.md) — Changed target frequencies altered relative dispatch costs with the same native entries, callees and work counts.
@@ -697,7 +697,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Several writers shared one serialized open file description](lessons/shared-ofd-false-concurrency.md) — Multiple processes or vCPUs do not establish concurrent provider execution when all writers share an open file description whose position lock serializes the path.
 - [Regex parsers disagreed about the same LLVM traversal census](lessons/regex-ir-census.md) — Counting an LLVM pattern that spans PHIs and latch loads requires the real control-flow and value graph.
 - [Dropping malformed records turned missing calls into a success claim](lessons/malformed-records-erased-obligations.md) — An invalid metadata record must not disappear from the denominator of an execution claim.
-- [Instruction numbers belonged to different transformed artifacts](lessons/instruction-coordinate-domains.md) — A verifier log index, packed instruction number and LLVM ordinal need not identify the same instruction.
+- [Instruction numbers belonged to different transformed artifacts](lessons/instruction-coordinate-domains.md) — Log, packed, canonical and LLVM coordinates differed; repairing their mapping did not repair an independent byte/trip or argument inference.
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
 - [Publication success was reported as workload success](lessons/publication-workload-oracle.md) — A root publication, a running virtual machine or a repository test pass does not establish that the requested application executed.
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
