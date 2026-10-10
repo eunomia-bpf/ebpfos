@@ -40,6 +40,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Non-text section sequences looked like executable instructions](lessons/nontext-sections.md) — Section data and push/pop directives needed interpretation before MC binding.
 - [MC expressions outlived their parser context](lessons/mc-parser-lifetime.md) — Release-mode comparisons missed a real compiler use-after-free.
 - [Instruction values alone did not preserve machine effects](lessons/machine-flags-and-atomicity.md) — Flags, widths, addresses, DF and LOCK semantics needed explicit lifting.
+- [An integer union appeared as an initialized byte array](lessons/initialized-array-atomic-span.md) — The locked-byte matcher needed exact initialized array spans rather than only explicit word cells.
 - [A replacement wrapper changed the caller observed by source code](lessons/source-caller-observations.md) — RETURNADDR needed the source caller context across nested and resumable calls.
 - [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
 - [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation.
@@ -346,6 +347,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Separate globals did not form the assumed userspace structure](lessons/px2-global-map-layout.md) — Equal map size concealed different ELF offsets for the harness’s fields.
 - [Program descriptor publication added a filesystem boot dependency](lessons/bootstrap-file-descriptor-publication.md) — The public loader wrapper reached anonymous-inode publication before that service had initialized.
 - [The diagnostic’s native triple disabled a BPF-specific pass](lessons/target-triple-before-specific-pass.md) — Matching pass names did not mean the source unit took the intended lowering path.
+- [A padding control used a layout the pass had already replaced](lessons/padding-control-target-layout.md) — BPF DataLayout conversion invalidated a custom i16-padding fixture before instruction lifting.
 
 
 ## Process
