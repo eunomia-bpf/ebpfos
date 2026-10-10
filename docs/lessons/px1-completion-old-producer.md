@@ -5,9 +5,10 @@ signal still lands on the old object. Keeping that object alive prevents an
 expired-pointer access, but does not make a waiter on its replacement receive
 the notification.
 
-## Measured evidence
+## What happened
 
-The [native prototype](../../experiments/proto/completion-old-producer/README.md)
+On 2026-10-10, [a37f1817](https://github.com/eunomia-bpf/ebpfos/commit/a37f18174ee0dbcc13aaf5d61494865f97d90cbd)
+published the [native prototype](../../experiments/proto/completion-old-producer/README.md), which
 lets a producer capture the original completion before publication, then
 copies its count into an independently initialized replacement. A consumer
 uses the selected object, consumes an optional initial token and parks in a
@@ -25,7 +26,7 @@ were empty after all joins. [Analysis and adjacent CSV](../../experiments/proto/
 retain 50 records, 11,907 bytes. Locked copy/publication measured 90–1,020 ns,
 with no ordinary-call or general switching-performance claim.
 
-## Why exact state retention was insufficient
+## Root cause
 
 The [previous state-transfer prototype](px1-completion-state-transfer.md)
 compared future waits after all old users were excluded. Here the producer's
@@ -47,10 +48,35 @@ The fixture does not move sleeping waiters, retire code, revoke references,
 handle a concurrent signal/copy race or establish payload compatibility.
 BTF-generated migration and compiled eBPF remain untested.
 
-## Discriminating control
+## Options and trade-offs
+
+Preserving resident original storage avoids expired accesses but strands events
+when consumers move. Explicitly reloading the selected target works in this
+ordered fixture, costs a selection and changes producer addressing; it does
+not update arbitrary old frames. Quiescing all old users before migration
+avoids this saved-target dependency but can wait on blocked work. A forwarding
+design would need a separate ordering/ownership proof and extra operation cost;
+none was tested or added. P4/P5 in [design](../design.md) requires faithful
+whole-call behavior and effects, beyond an equal copied count. Instrumented
+copy intervals establish no ordinary-call or complete switching cost.
+
+## Decision and rule location
+
+The count-copy finding remains exclusive-use evidence; this separate lesson
+records future producer addressing. [Design Safety](../design.md) owns the
+replacement, epoch and effect obligations. The native diagnostic's explicit
+reload is not a product mechanism or general migration policy.
+
+## Notice it early
 
 Capture a producer pointer before publication, park a new consumer on the
 selected object, and record both target queue and count at signal time. Check
 that a missed wait expires after the producer has already signaled. Compare
 with an unchanged object and an explicit reload; retaining a correct snapshot
 alone does not test future operations through admitted old frames.
+
+## Related lessons
+
+[Counted completion state](px1-completion-state-transfer.md),
+[result ownership after delivery](px1-completion-result-owner.md),
+[pending wake state](px1-wait-transfer-pending-wake.md).

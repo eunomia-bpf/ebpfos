@@ -5,9 +5,10 @@ An empty wait queue can accompany multiple stored `complete` tokens or the
 persistent `complete_all` state. Reconstructing `done` as one Boolean loses
 that distinction even when the first readiness check agrees.
 
-## Measured evidence
+## What happened
 
-The [native prototype](../../experiments/proto/completion-state-transfer/README.md)
+On 2026-10-10, [e2f9629b](https://github.com/eunomia-bpf/ebpfos/commit/e2f9629bba67a7cb48e8578784732aca82ddcddf)
+published the [native prototype](../../experiments/proto/completion-state-transfer/README.md), which
 creates zero, one or three tokens or calls `complete_all`, optionally consumes
 one token, selects unchanged/exact/Boolean/cleared state and executes four
 native timed waits. Its first KVM run,
@@ -26,7 +27,7 @@ There were no extra successes or native cleanup errors. Locked selections
 measured 70–240 ns excluding initialization and waits; this supplies no ordinary
 call benchmark or general migration bound.
 
-## Cause and replacement boundary
+## Root cause
 
 [Native completion source](../../kernel/kernel/sched/completion.c) decrements
 ordinary positive counts on success but never decrements `UINT_MAX`.
@@ -49,14 +50,37 @@ cases. Exact copying therefore does not establish event uniqueness or handle
 redirection if old users can still signal or consume it. BTF-generated migration,
 code retirement and compiled eBPF remain untested; no product policy was added.
 
-## Discriminating control
+## Options and trade-offs
+
+Clearing state is simple but loses existing progress. Boolean reconstruction
+preserves the first readiness result but loses counted and persistent events.
+Exact semantic copying preserves this observed wait history and costs locks
+and protocol-aware state selection; copying raw object bytes would incorrectly
+carry lock/list state. Retaining old storage until users drain avoids redirecting
+saved references but can postpone replacement. No method here establishes a
+performance ranking, full rollback or safe reclamation. P4/P5 in
+[design](../design.md) requires abstract-state preservation and whole-call
+ownership, not just equal BTF field widths.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns the migration obligation. The diagnostic
+keeps exact-count copying scoped to exclusive future use; it implements no
+compiled runtime policy. The separate saved-producer control below owns the
+future-reference question rather than expanding this result into a protocol.
+
+## Notice it early
 
 Compare more than the first readiness result. Include zero, multiple events,
 already-consumed state and `complete_all`, then record several actual waits
 and the count after each. Keep the old producer boundary explicit before
 calling state copying a complete replacement protocol.
 
-## Later saved-producer control
+## Related lessons
+
+[Token consumption](px1-completion-token-second-wait.md),
+[saved producer targets](px1-completion-old-producer.md),
+[result ownership](px1-completion-result-owner.md).
 
 The [saved-producer record](../history/data/px1-completion-old-producer-20261010a.md) now measures a separate boundary that the original exclusive-use fixture left untested. Exact count copying retains the initial token but a producer holding the old completion pointer sends its later event to old storage. The replacement waiter expires. Unchanged and explicitly retargeted native controls deliver that event. Its linked CSV retains the actual captured target, active target, queue membership and both objects' final counts.
 
