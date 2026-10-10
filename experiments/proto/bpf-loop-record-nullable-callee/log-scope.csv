@@ -1,0 +1,4 @@
+entry,admitted,global_symbol,log_bytes,retained_caller_assumption_messages,retained_dispatch_validation_messages,invalid_memory_messages,work_limit_messages
+o35_guard_inline,1,inline_record,173,0,0,,0
+p35_guard_inline,0,ordinary_record,556,0,1,R3 invalid mem access 'mem_or_null',0
+n35_guard_inline,1,nonnull_record,178,0,0,,0

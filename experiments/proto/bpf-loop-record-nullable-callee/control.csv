@@ -1,0 +1,4 @@
+entry,prior_entry,prior_raw,current_admitted,prior_admitted,current_text_bytes,prior_text_bytes,equal_entry_relocations,equal_relocations_after_record_symbol_normalization,differing_byte_offsets,prior_processed,current_processed
+o35_guard_inline,o35_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,1,984,984,1,1,,6283,6283
+p35_guard_inline,o40_guard_inline,results/proto-bpf-loop-record-nonnull-work-20261010,0,0,1200,1200,0,1,76;84,1000001,573082
+n35_guard_inline,n35_guard_inline,results/proto-bpf-loop-record-pointer-remainder-boundary-20261010,1,1,1200,1200,1,1,,576971,576971

@@ -1,0 +1,9 @@
+entry,selection,line_number,slot,text
+p35_guard_inline,complete-failure-log,1,,Validating ordinary_record() func#1...
+p35_guard_inline,complete-failure-log,2,150,"150: R1=mem_or_null(id=56301,sz=24) R10=fp0"
+p35_guard_inline,complete-failure-log,3,,; __attribute__((noinline)) unsigned long RECORD_NAME(const volatile struct Input *record POINTER_CONTRACT) { @ dispatch.c:12
+p35_guard_inline,complete-failure-log,4,150,"150: (bf) r3 = r1                     ; R1=mem_or_null(id=56301,sz=24) R3=mem_or_null(id=56301,sz=24)"
+p35_guard_inline,complete-failure-log,5,,"; unsigned long n = record->count, x = record->seed; @ dispatch.c:13"
+p35_guard_inline,complete-failure-log,6,151,151: (79) r1 = *(u64 *)(r3 +0)
+p35_guard_inline,complete-failure-log,7,,R3 invalid mem access 'mem_or_null'
+p35_guard_inline,complete-failure-log,8,,processed 573082 insns (limit 1000000) max_states_per_insn 24 total_states 20952 peak_states 217 mark_read 0

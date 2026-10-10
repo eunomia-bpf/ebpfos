@@ -1,0 +1,11 @@
+entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,record_dispatch,arg_nonnull,record_argument,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+o35_guard_inline,o35,35,64,4,last,global-noinline,0,uint32-index,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,6283,1000000,7,155,136,0
+p35_guard_inline,p35,35,64,4,last,global-noinline,0,record-pointer,pointer,,,-fno-strict-overflow,guard,inline,-13,13,"Validating ordinary_record() func#1...
+150: R1=mem_or_null(id=56301,sz=24) R10=fp0
+; __attribute__((noinline)) unsigned long RECORD_NAME(const volatile struct Input *record POINTER_CONTRACT) { @ dispatch.c:12
+150: (bf) r3 = r1                     ; R1=mem_or_null(id=56301,sz=24) R3=mem_or_null(id=56301,sz=24)
+; unsigned long n = record->count, x = record->seed; @ dispatch.c:13
+151: (79) r1 = *(u64 *)(r3 +0)
+R3 invalid mem access 'mem_or_null'
+processed 573082 insns (limit 1000000) max_states_per_insn 24 total_states 20952 peak_states 217 mark_read 0",,,,573082,1000000,24,20952,217,0
+n35_guard_inline,n35,35,64,4,last,global-noinline,1,nonnull-record-pointer,pointer,,,-fno-strict-overflow,guard,inline,0,22,,770,4388,708,576971,1000000,24,21024,275,0

@@ -1,0 +1,4 @@
+name,optimized_ir_arg_count,optimized_ir_definition,btf_arg_count,btf_arg0_kind,btf_arg0_tags
+inline_record,1,define dso_local i64 @inline_record(i32 noundef %0) local_unnamed_addr #0 !dbg !31 {,1,1,
+ordinary_record,1,define dso_local i64 @ordinary_record(ptr noundef %0) local_unnamed_addr #0 !dbg !8 {,1,2,
+nonnull_record,1,define dso_local i64 @nonnull_record(ptr noundef %0) local_unnamed_addr #0 !dbg !8 {,1,2,arg:nonnull
