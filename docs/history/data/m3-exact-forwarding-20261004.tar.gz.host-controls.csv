@@ -1,0 +1,13 @@
+source,observation,scope
+m3-exact-forwarding-20261004/field-tests.log,Field owners: shared/unknown writers and conflicting/missing versions stay ambiguous; U selects candidates only,host diagnostic
+m3-exact-forwarding-20261004/bulk-tests.log,"Bulk IR: exact bases, copy directions, partial fields and bounded lengths OK",host diagnostic
+m3-exact-forwarding-20261004/discovery-tests.log,"BTF typedef layout, added-field version, exact writes, and typed table store: OK",host diagnostic
+m3-exact-forwarding-20261004/forward-test.log,Pointer forwarding: exact slots and chains retained; may-alias reloads and atomic clobbers excluded,host diagnostic
+m3-exact-forwarding-20261004/baseline-test.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/tools/ownership/test_forward_ir.py"", line 57, in <module>
+    assert exact_writers == {'exact', 'chain'}, exact_writers
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'chain', 'exact', 'may_alias', 'atomic_clobber'}",host diagnostic
+m3-exact-forwarding-20261004/ir-tests.log,"IR field, escape, table and lock candidate: OK
+IR counting mode emits trace calls: OK
+IR synchronization mode emits field-address trace calls: OK",host diagnostic

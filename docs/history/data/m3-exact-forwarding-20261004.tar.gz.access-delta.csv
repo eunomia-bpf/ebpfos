@@ -1,0 +1,6 @@
+change,component,field,direction,function
+removed,struct:acpi_table_attr,node,readers,acpi_sysfs_init
+removed,struct:cpu_entry_area,cpu_debug_store,readers,reserve_ds_buffers
+removed,struct:hid_device,dev,writers,hidinput_connect
+removed,struct:subsys_private,glue_dirs,readers,get_device_parent
+removed,struct:wq_drain_dead_softirq_work,done,readers,workqueue_softirq_dead
