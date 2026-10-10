@@ -1,8 +1,5 @@
 # A bad robust-list node and later owner-death cleanup
 
-**Question:** does an inaccessible first node prevent cleanup of later locks
-whose nodes and words remain accessible? Can a pending pointer rescue them?
-
 **Setup:** native C++17 in four-vCPU KVM Linux
 `7.1.8-00269-gb809cfaaf37b-dirty` #63, GCC 13.3.0, QEMU 8.2.2.
 An explicit robust-list head and two offset-8 nodes occupy separate pages of
@@ -52,16 +49,9 @@ parent's address space does not supply access in the dying owner's address space
 [Lesson](../../../docs/lessons/px1-robust-futex-traversal-fault.md).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../results/px1-robust-futex-broken-chain-20261010a/).
-All records parsed without repair. Results untracked; image read in place;
-temporary executable/initramfs removed. No whole-image batch ran.
+Records parsed without repair; image read in place;
+temporary executable/initramfs removed. No batch.
 No BTF migration, PI locking, code replacement or actual storage reclamation.
 
-```sh
-python3 experiments/proto/rcu-function-switch/run.py --native \
-  --probe experiments/proto/robust-futex-broken-chain \
-  --out results/px1-robust-futex-broken-chain-REPEAT
-```
 
-**Next question:** can a migration that retains every word but reorders nodes
-change which locks receive owner-death cleanup when the list exceeds Linux's
-traversal limit?
+[Full report/reproduction](../../../docs/history/2026-10-10-proto-robust-futex-broken-chain-rounds.md). [Cleanup audit](../../../results/docs-cleanup-robust-futex-broken-chain-20261010.tar.gz); [CSV](cleanup-robust-futex-broken-chain.csv).
