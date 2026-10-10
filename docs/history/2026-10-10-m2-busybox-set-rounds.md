@@ -11890,3 +11890,18 @@ Active WK and documented tool inputs remain with their owners.
 ### M2 maintenance detail before this retirement handoff
 
 | M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `132432`; switching frozen. Oct 7+ data: retire pushed aged raw, then newly aged runs, then resolve extraction holds. | One-page [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 2,904 original own-body admissions / 2,696 closures; +38/+37 with no losses against `110731`, no per-rule attribution. Recorded CORE: 1,928 image members, 73 admitted/59 closed. [Data index](data/INDEX.md): three more raw archives retired after all extracts pushed. [Historical P MC](data/p-mc-configured-20261008T233556Z.tar.gz.md) text-size/name holds and [U union-padding](data/u-union-padding-20261009.tar.gz.md) six table-schema holds resolved; [V enclosing-atomic](data/v-enclosing-atomic-regression-20261009.tar.gz.md) retired at actual cutoff. No uncovered aged run or eligible unheld raw at check; active WK/tool inputs stay owned by their lanes. [Writer-span review](data/v-type-writer-spans-20261008.tar.gz.md) retains positional cells despite absent raw and unresolved schema. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1554-utc) preserves prior technical records. No M2 compiler/KVM run; boot/BusyBox untested. |
+
+
+## Stack-code publication raw retired — 2026-10-10 16:06 UTC
+
+| Rule / record | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| [Stack-code publication metadata](data/sc-stack-code-transport-20261009-commit.json.md) | None; metadata only | Historical report publication checks; no execution. Raw retired after pushed analysis/extract and actual 24-hour cutoff. |
+
+All three stack-code raw inputs are now retired, with their saved decision,
+failures and key observations preserved in committed CSVs. Bitfield raw remains
+inside its 16:16–16:20 UTC retention window. CORE/STATUS remain joined to
+completed WK `132432`; no replacement full result is available. No compiler,
+verifier or guest was launched, no canonical input copied, and no uncovered
+aged run or eligible unheld raw remained at the check. The shared implementation
+page has pending changes from another lane; this handoff preserves them.
