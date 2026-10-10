@@ -8,15 +8,21 @@ On 2026-09-29 [85f01a6](https://github.com/eunomia-bpf/ebpfos/commit/85f01a6) st
 
 An earlier August episode in the whole verifier document records dev329's four-vCPU raw `results/selfhost-busybox-dev329-upstream-jit/stdout.log` stopping at “the call stack of 9 frames is too deep”. Inlining one identity-derived propagation consumer removed a frame, but dev331 reached another over-depth VFS/writeback chain ending in `inode_to_bdi`. The prior manifest omitted generated call boundaries. The next mapping inlined only same-value, read-only, call-free pointer projections of at most 16 source IR instructions; dev333 image/request generation found three relations and removed the observed projection call. The document explicitly left the KVM result pending at that stage. This is the earlier instance of emitted-frame accounting, inherited when [6c54c861](https://github.com/eunomia-bpf/ebpfos/commit/6c54c861) retired the route, rather than another completed BusyBox result. [Whole verifier document retained until October 1](https://github.com/eunomia-bpf/ebpfos/blob/7c891273f526ce18897ae5ca6e306958545bebdf/docs/verifier-model.md).
 
+An earlier 2026-09-25 source repair, [732441f5](https://github.com/eunomia-bpf/ebpfos/commit/732441f5aa9cf9ea8b3a194f8f700839250a783b), corrected the scope of this diagnostic. `pack_program` had rejected an over-depth aggregate even when the request would load a separately extracted entry unit. The patch defers the aggregate refusal only for such requests, then recomputes depth on the extracted unit after its entry adapter and arena lowering. It maps the unit's kfunc sites through the restoration map before discovering its real local subprogram entries, and still rejects a unit above the same eight-frame limit. These are inspected source checks: the commit adds no passing guest witness, new test fixture or measured count showing a particular unit newly admitted.
+
 ## Root cause
 
 The entry adapter and terminal leaf each consumed a frame in the emitted closure. The compiler’s then-available pointer-projection reductions did not touch this path. The apparent repair changed emitted control structure, while the host lacked the capability needed to reach admission; these are separate constraints reported in the commits.
+
+Inference from [732441f5](https://github.com/eunomia-bpf/ebpfos/commit/732441f5aa9cf9ea8b3a194f8f700839250a783b): applying the aggregate's maximum to an independently loaded unit can stop a valid diagnostic before that unit is checked, while simply deleting the limit would hide a real refusal. The relevant graph is the graph actually loaded, including generated adapters and resolved call kinds; an extracted subset does not establish whole-image closure.
 
 ## Options and trade-offs
 
 Raising the stock frame limit changes the admission target and is excluded. Ordinary source/IR compilation can inline or eliminate a genuinely redundant adapter while preserving calls, effects and context; this increases compiler effort and can increase code size or verifier complexity. Splitting a real continuation requires transporting all live values and resources and preserving source ordering. The historical bytecode bridge reduced a measured count cheaply, but rewriting bytecode to hide call structure is excluded today. None of these alternatives has a measured end-state performance result in this evidence.
 
 The 16-instruction threshold limited code expansion; it supplied no semantic trip bound and did not cover every callable path. Selective projection inlining avoids broad duplication while needing actual argument identity and callee-effect analysis. It can expose a different deepest path immediately, so reducing one path or one manifest count is weaker than admission of the final closure. The historical report contains no timing comparison for that choice. [Whole verifier document retained until October 1](https://github.com/eunomia-bpf/ebpfos/blob/7c891273f526ce18897ae5ca6e306958545bebdf/docs/verifier-model.md).
+
+Checking the complete aggregate is appropriate when it is the loaded artifact, but can unnecessarily refuse a smaller selected unit. Checking the final selected unit costs another graph walk and preserves the same stock limit; it supplies per-unit feedback without claiming that omitted dependencies disappeared from the kernel. [September 25 patch](https://github.com/eunomia-bpf/ebpfos/commit/732441f5aa9cf9ea8b3a194f8f700839250a783b), [Design Measurement and testing](../design.md). This is diagnostic scope selection, not permission to hide source calls or bypass admission. No run-time performance result accompanies the graph-check change.
 
 ## Decision and rule location
 
@@ -25,3 +31,5 @@ The September generator reported its local depth blocker resolved, with KVM admi
 ## Notice it early
 
 Count the final emitted call graph including adapters and effect leaves before requesting a load. Preserve the exact deepest chain, label a generator refusal separately from a verifier rejection, and retain the raw matching-image KVM result before crediting admission.
+
+Keep aggregate and selected-unit depth in separate observations, and identify which bytes are to be loaded. Retain a selected-unit refusal when its adapter or actual callee closure remains over-depth. The [September 25 placement of the check](https://github.com/eunomia-bpf/ebpfos/commit/732441f5aa9cf9ea8b3a194f8f700839250a783b) protects that distinction; the later nine-frame launch remains a separate real blocker.
