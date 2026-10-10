@@ -1,0 +1,29 @@
+control,field,closed,encoded,kind,global,function,instruction,file,line,byte_offset,value,value_definition
+copy_open_fixture,struct first.run,False,False,initializer,a,,,,,0,@target,{}
+copy_open_fixture,struct first.run,False,False,store,,backward,4,tools/componentizer/indirect_calls/copy_open_fixture.c,7,,backward:instruction:3,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/copy_open_fixture.c"", ""function"": ""backward"", ""instruction"": 3, ""line"": 7, ""opcode"": ""load"", ""operands"": [""backward:argument:1""]}"
+copy_open_fixture,struct second.invoke,False,False,initializer,b,,,,,0,@target,{}
+copy_open_fixture,struct second.invoke,False,False,store,,forward,4,tools/componentizer/indirect_calls/copy_open_fixture.c,6,,forward:instruction:3,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/copy_open_fixture.c"", ""function"": ""forward"", ""instruction"": 3, ""line"": 6, ""opcode"": ""load"", ""operands"": [""forward:argument:0""]}"
+copy_open_fixture,struct second.invoke,False,False,store,,unknown,3,tools/componentizer/indirect_calls/copy_open_fixture.c,8,,unknown:argument:1,{}
+object_copy_fixture,struct source_methods.run,True,True,initializer,source_add,,,,,0,@add,{}
+object_copy_fixture,struct source_methods.run,True,True,initializer,source_xor,,,,,0,@xor_value,{}
+object_copy_fixture,struct destination_methods.invoke,True,True,initializer,destination,,,,,0,@add,{}
+object_copy_fixture,struct destination_methods.invoke,True,True,store,,copy_method,4,tools/componentizer/indirect_calls/object_copy_fixture.c,10,,copy_method:instruction:3,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/object_copy_fixture.c"", ""function"": ""copy_method"", ""instruction"": 3, ""line"": 10, ""opcode"": ""load"", ""operands"": [""@source_add""]}"
+fixture,struct operations.run,True,True,initializer,add_operations,,,,,0,@target_add,{}
+fixture,struct operations.run,True,True,initializer,xor_operations,,,,,0,@target_xor,{}
+fixture,struct operations.run,True,True,initializer,null_operations,,,,,0,null,{}
+fixture,struct operations.run,True,True,initializer,mutable_operations,,,,,0,@target_add,{}
+fixture,struct operations.run,True,True,store,,store_callback,3,tools/componentizer/indirect_calls/fixture.c,15,,store_callback:argument:0,{}
+fixture,struct operations.run,True,True,store,,stack_ops_caller,5,tools/componentizer/indirect_calls/fixture.c,35,,ptrtoint (ptr @target_xor to i64),{}
+fixture,struct copied_operations.run,True,True,initializer,copied,,,,,0,@target_add,{}
+fixture,struct copied_operations.run,True,True,store,,get_copied_operations,6,tools/componentizer/indirect_calls/fixture.c,60,,get_copied_operations:instruction:5,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/fixture.c"", ""function"": ""get_copied_operations"", ""instruction"": 5, ""line"": 60, ""opcode"": ""select"", ""operands"": [""get_copied_operations:instruction:2"", ""null"", ""get_copied_operations:instruction:4""]}"
+fixture,struct copied_operations.run,True,True,store,,copy_back,4,tools/componentizer/indirect_calls/fixture.c,57,,copy_back:instruction:3,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/fixture.c"", ""function"": ""copy_back"", ""instruction"": 3, ""line"": 57, ""opcode"": ""load"", ""operands"": [""@relayed""]}"
+fixture,struct relay_operations.invoke,True,True,initializer,relayed,,,,,0,@target_xor,{}
+fixture,struct relay_operations.invoke,True,True,store,,copy_forward,4,tools/componentizer/indirect_calls/fixture.c,54,,copy_forward:instruction:3,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/fixture.c"", ""function"": ""copy_forward"", ""instruction"": 3, ""line"": 54, ""opcode"": ""load"", ""operands"": [""@copied""]}"
+fixture,struct object_methods.run,True,True,initializer,object_add,,,,,0,@target_add,{}
+fixture,struct object_methods.run,True,True,initializer,object_xor,,,,,0,@target_xor,{}
+fixture,struct object_destination.invoke,True,True,initializer,object_result,,,,,0,@target_add,{}
+fixture,struct object_destination.invoke,True,True,store,,copy_object,4,tools/componentizer/indirect_calls/fixture.c,75,,copy_object:instruction:3,"{""directory"": ""/workspaces/repository"", ""file"": ""tools/componentizer/indirect_calls/fixture.c"", ""function"": ""copy_object"", ""instruction"": 3, ""line"": 75, ""opcode"": ""load"", ""operands"": [""@object_add""]}"
+fixture,struct one_operation.run,True,True,initializer,one,,,,,0,@target_add,{}
+fixture,struct unrelated_operation.run,True,False,initializer,unrelated,,,,,0,@unrelated_target,{}
+fixture,struct linked_methods.run,True,True,initializer,linked_object,,,,,8,@target_add,{}
+fixture,struct other_linked_methods.run,True,False,initializer,other_linked_object,,,,,8,@target_xor,{}

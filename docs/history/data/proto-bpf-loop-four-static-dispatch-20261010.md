@@ -13,3 +13,7 @@ Current assessment: the fixture remains evidence that a real function boundary a
 Earlier observation extracts: [proto-bpf-loop-four-static-dispatch-20261010.001.csv](proto-bpf-loop-four-static-dispatch-20261010.001.csv).
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+Published related evidence: [px2-static-record-dispatch-admits-with-more-work.md](../../lessons/px2-static-record-dispatch-admits-with-more-work.md).
+
+Published related evidence: [proof-delta.csv](../../../experiments/proto/bpf-loop-four-static-dispatch/proof-delta.csv).

@@ -1,36 +1,17 @@
 # proto-bpf-loop-four-eleventh-group-20261010
 
-Recorded 2026-10-10 from `results/proto-bpf-loop-four-eleventh-group-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-loop-four-eleventh-group-20261010`. Storage, age and raw availability are in the [inventory](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf loop four eleventh group 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This complete stock KVM fixture compares static and global noinline record dispatch at adjacent visit bounds 43 and 44. It retains four visits per group, remainder last, a command pointer, masked scalar record index, the same recurrence bodies and `-fno-strict-overflow`. Clang/LLVM 18.1.3 emits BPF v3; stock Linux 7.1.8 #10 supplies unchanged verification and JIT. The preceding bound-40 control is cited separately and was not rerun here.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [admission CSV](proto-bpf-loop-four-eleventh-group-20261010.admission.csv) shows both linkages admitted at 43, then global admitted and static rejected at the work limit at 44. The failed static log retains a finite eleven-group range before stopping during sum accumulation. Its peak state count is lower than the admitted static control, so that counter alone does not explain exhaustion. The failed count is stopped work, not complete verification cost; no translated/JIT result exists for that rejected entry. Unlinked entry/dispatcher sizes and caller frame remain fixed, and entry call relocation names retain the linkage difference.
 
-Observed results (source statements, including failed attempts):
+All admitted BPF variants and separately compiled native variants agree with the independent oracle on the saved inputs, command patterns and final sum/observation fields; input, length and command preservation checks pass. The rejected static BPF variant never executes. Above-bound guards are present but their returns were not executed. No timing was requested. Current assessment: this brackets a boundary for the named bounded fixture and compiler/verifier combination, not a Linux source limit, generic lowering, WK gain or proof of every intermediate effect. The [published boundary lesson](../../lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md) keeps this scope explicit.
 
-- `proto-bpf-loop-four-eleventh-group-20261010/checks.txt.gz`: libbpf: prog 's44_guard_inline_entry': BPF program load failed: -E2BIG
-- `proto-bpf-loop-four-eleventh-group-20261010/checks.txt.gz`: libbpf: prog 's44_guard_inline_entry': failed to load: -E2BIG
-- `proto-bpf-loop-four-eleventh-group-20261010/parameters.json.gz`: count_widths[0]=64
-- `proto-bpf-loop-four-eleventh-group-20261010/parameters.json.gz`: count_widths[1]=64
-- `proto-bpf-loop-four-eleventh-group-20261010/parameters.json.gz`: count_widths[2]=64
-- `proto-bpf-loop-four-eleventh-group-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-loop-four-eleventh-group-20261010/btf-functions.csv.gz`: numeric.arg_count.max=2.0
-- `proto-bpf-loop-four-eleventh-group-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=23.0
+Published related evidence: [README.md](../../../experiments/proto/bpf-loop-four-eleventh-group/README.md).
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Published related evidence: [execution.csv](../../../experiments/proto/bpf-loop-four-eleventh-group/execution.csv).
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+Earlier observation extracts: [proto-bpf-loop-four-eleventh-group-20261010.001.csv](proto-bpf-loop-four-eleventh-group-20261010.001.csv).
 
-Inspection listed 162 regular files and read 7 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-loop-four-eleventh-group-20261010.001.csv](proto-bpf-loop-four-eleventh-group-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

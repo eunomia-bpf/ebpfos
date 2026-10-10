@@ -1,0 +1,14 @@
+entry,shape,max_visits,count_bits,visit_group_width,remainder_placement,record_dispatch,command_addressing,command_ordinal_bits,command_ordinal_signedness,entry_overflow_flags,dispatch,style,rc,errno,verifier_tail,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+o43_guard_inline,o43,43,64,4,last,global-noinline,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,7018,1000000,7,177,142,0
+s43_guard_inline,s43,43,64,4,last,static-noinline,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,919704,1000000,68,41760,1732,0
+o44_guard_inline,o44,44,64,4,last,global-noinline,pointer,,,-fno-strict-overflow,guard,inline,0,22,,747,4296,596,7660,1000000,7,199,150,0
+s44_guard_inline,s44,44,64,4,last,static-noinline,pointer,,,-fno-strict-overflow,guard,inline,-7,7,"96: (b4) w9 = 255                     ; R9=255
+97: (05) goto pc-73
+; *sum += RECORD(index); @ entries.c:25
+25: (79) r1 = *(u64 *)(r10 -24)       ; R1=scalar(id=115848) R10=fp0 fp-24=scalar(id=115848)
+26: (0f) r6 += r1                     ; R1=scalar(id=115848) R6=scalar()
+27: (79) r1 = *(u64 *)(r10 -32)       ; R1=scalar(id=115849) R10=fp0 fp-32=scalar(id=115849)
+28: (0f) r6 += r1                     ; R1=scalar(id=115849) R6=scalar()
+29: (79) r1 = *(u64 *)(r10 -40)
+BPF program is too large. Processed 1000001 insn
+processed 1000001 insns (limit 1000000) max_states_per_insn 67 total_states 45431 peak_states 1661 mark_read 0",,,,1000001,1000000,67,45431,1661,0

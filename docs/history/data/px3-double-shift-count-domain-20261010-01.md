@@ -9,3 +9,9 @@ The linked observation extract preserves the command and complete relevant diagn
 Earlier observation extracts: [px3-double-shift-count-domain-20261010-01.001.csv](px3-double-shift-count-domain-20261010-01.001.csv).
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+Published related evidence: [double-shift-width-and-defined-count.md](../../lessons/double-shift-width-and-defined-count.md).
+
+Published related evidence: [kbuild-misleading-switch-break.md](../../lessons/kbuild-misleading-switch-break.md).
+
+Published related evidence: [measurements.csv](../../../experiments/proto/double-shift-count-domain/measurements.csv).

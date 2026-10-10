@@ -13,3 +13,9 @@ Current assessment: these bounded AMD/KVM controls inform faithful machine-opera
 Earlier observation extracts: [px3-double-shift-count-domain-20261010-02.001.csv](px3-double-shift-count-domain-20261010-02.001.csv), [px3-double-shift-count-domain-20261010-02.002.csv](px3-double-shift-count-domain-20261010-02.002.csv), [px3-double-shift-count-domain-20261010-02.003.csv](px3-double-shift-count-domain-20261010-02.003.csv), [px3-double-shift-count-domain-20261010-02.004.csv](px3-double-shift-count-domain-20261010-02.004.csv).
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
+
+Published related evidence: [double-shift-width-and-defined-count.md](../../lessons/double-shift-width-and-defined-count.md).
+
+Published related evidence: [kbuild-misleading-switch-break.md](../../lessons/kbuild-misleading-switch-break.md).
+
+Published related evidence: [measurements.csv](../../../experiments/proto/double-shift-count-domain/measurements.csv).
