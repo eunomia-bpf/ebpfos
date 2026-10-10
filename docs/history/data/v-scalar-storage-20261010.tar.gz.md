@@ -1,46 +1,15 @@
-# v-scalar-storage-20261010.tar.gz
+# Completed scalar-storage archive resolves the earlier active snapshot
 
-Recorded 2026-10-10 from `results/v-scalar-storage-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-scalar-storage-20261010.tar.gz`, the producer's archive of the [earlier active directory](v-scalar-storage-20261010.md). The pushed [V analysis](../../../experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md) explains exact integer-cell recovery in scalar/nested global allocations before full-cell index refinement. It preserves supported loads and read-modify-write ordering, excludes mixed/padded/partial/wrapping/escaping/per-CPU cases, and changes no pointer contract or verifier rule. [Compilation](v-scalar-storage-20261010.tar.gz.compilation.csv) and [stock verdicts](v-scalar-storage-20261010.tar.gz.stock-verdicts.csv) preserve actual canonical functions selected from completed WK 162136 with compiler snapshot 181917. Loader after-identifiers are recorded alongside original source identifiers rather than mistaken for extra functions.
 
-The existing committed document records experiment context and inputs:
+`test_taint` and `cpuidle_governor_latency_req` independently admit after the extension. `dirty_sched_domain_sysctl` retains its lowered atomic-call rejection. Emitted instruction slots, processed verifier work and unchanged budget remain separate fields; a residual errno on successful load is not a rejection. These selected bodies establish no containing whole-image delta.
 
-From [experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md](../../../experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md):
+[Paired execution scope](v-scalar-storage-20261010.tar.gz.paired-scope.csv) retains the completed separate native/eBPF KVM comparison for actual Linux `test_taint`: zero reported differences, both bit results, the original bit-position range, selected taint-mask word, CPU count and actual image/compiler identities. The producer's [effective-input and outcome CSV](../../../experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010-cases.csv) shows the exercised word patterns and bit positions. Native Linux #10 and separate eBPF execution image #108 are distinct from stock admission; LLVM is 18.1.3 with BPF v3. This is a bounded input comparison, not a proof across faults or concurrent mutations.
 
-> Raw `results/v-scalar-storage-20261010/`, compressed as
-> `results/v-scalar-storage-20261010.tar.gz`, retains compiler binaries, derived
-> units, objects, commands and guest logs. It includes corrected host fixture
-> errors and an incorrect image filename that stopped QEMU before Linux boot.
-> Canonical IR/BTF/images were referenced in place. Only these three touched
-> functions received scoped checks; WK alone measures whole-image admission.
-> Key CSV,
-> effective inputs and paired results.
+[Host scope](v-scalar-storage-20261010.tar.gz.host-scope.csv) preserves corrected and existing controls, repeat stability and the native instruction/call-attribute comparison. [Failed attempts](v-scalar-storage-20261010.tar.gz.failed-attempts.csv) retain the invalid host fixture cast and incorrect image filename that prevented QEMU from booting Linux. Those failures are separate from the corrected completed guest comparison. The existing [storage-domain lesson](../../lessons/fixed-array-access-domain-before-refinement.md) remains applicable.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: the final producer assessment supports the scoped admission gain and completed matching execution for `test_taint`; broader WK admission, closure, boot and BusyBox claims remain pending. The archive resolves the earlier directory's provisional assessment and receives no freed-space credit merely for producer archival. Its analysis and extracts are pushed before any retirement; the raw is younger than a day.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `v-scalar-storage-20261010/host-new/lower.log`: opt-18: results/v-scalar-storage-20261010/host-new/source.ll:102:12: error: invalid cast opcode for cast from 'i64' to 'i64'
-- `v-scalar-storage-20261010/wk-rows.json`: [0].failed_subprogram=test_taint
-- `v-scalar-storage-20261010/host-existing/summary.json`: bounded_loop_counts=6
-- `v-scalar-storage-20261010/host-existing/summary.json`: implicit_and_early_exit_counts_unchanged=true
-- `v-scalar-storage-20261010/wk-rows.json`: [2].verdict_cache_origin.load_id=20235
-- `v-scalar-storage-20261010/wk-rows.json`: [2].verdict_cache_origin.run=/workspaces/repository/results/wk-20261009T212020Z
-- `v-scalar-storage-20261010/wk-rows.json`: [2].verdict_cached=true
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 219 regular files and read 97 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-scalar-storage-20261010.tar.gz.001.csv](v-scalar-storage-20261010.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

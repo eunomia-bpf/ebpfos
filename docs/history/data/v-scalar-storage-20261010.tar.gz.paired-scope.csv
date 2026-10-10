@@ -1,0 +1,31 @@
+source,field,value
+differential/comparison.json,entry,test_taint
+differential/comparison.json,paired_cases,8192
+differential/comparison.json,differences,0
+differential/comparison.json,writer_address_input_mask,
+differential/comparison.json,scalar_input_limit,
+differential/comparison.json,scalar_argument_masks,[]
+differential/comparison.json,percpu_scalar_storage,False
+differential/comparison.json,observation_start,
+differential/comparison.json,observation_selector,False
+differential/comparison.json,writer_view,
+differential/comparison.json,pinned_guest_cpu,
+differential/comparison.json,verifier_entry,__wk_btf_746573745f7461696e74
+differential/comparison.json,distinct_results,"[""0000000000000000"", ""0000000000000001""]"
+differential/comparison.json,first_argument_range,"[0, 63]"
+differential/comparison.json,vcpus,4
+differential/comparison.json,input_seed_stride,1
+differential/comparison.json,scalar_global_words,"[""tainted_mask=1""]"
+differential/comparison.json,linker_map,
+differential/comparison.json,linker_map_sha256,
+differential/comparison.json,native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+differential/comparison.json,native_control_bitcode,
+differential/comparison.json,native_scalar_global_inputs,[]
+differential/comparison.json,bpf_unit,/workspaces/repository/results/v-scalar-storage-20261010/test-taint.bc.gz
+differential/comparison.json,bpf_control_bitcode,
+differential/comparison.json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+differential/comparison.json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+differential/comparison.json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+differential/comparison.json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+differential/comparison.json,compiler,Ubuntu LLVM version 18.1.3
+differential/comparison.json,plugin_sha256,5ae111a9d494996f0ad4335eb71125fafd0796f36df282e12f4687fefb09badf

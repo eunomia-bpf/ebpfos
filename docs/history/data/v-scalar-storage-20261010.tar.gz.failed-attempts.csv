@@ -1,0 +1,5 @@
+source,line,text,scope
+differential-wrong-image/native-kvm.log,1,qemu: could not open kernel file '/workspaces/canonical/20261006-2d3e88d9f/stock-bzImage': No such file or directory,failed host preparation; not Linux execution
+host-new/lower.log,1,opt-18: results/v-scalar-storage-20261010/host-new/source.ll:102:12: error: invalid cast opcode for cast from 'i64' to 'i64',failed host preparation; not Linux execution
+host-new/lower.log,2, %i = sext i64 %indexndex to i64,failed host preparation; not Linux execution
+host-new/lower.log,3,           ^,failed host preparation; not Linux execution

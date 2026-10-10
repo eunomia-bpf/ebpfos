@@ -1,0 +1,27 @@
+source,field,value,line,text
+inputs.json,wk_run,20261010T162136Z,,
+inputs.json,compiler_snapshot,20261010T181917Z,,
+inputs.json,canonical,/workspaces/canonical/20261006-2d3e88d9f,,
+inputs.json,functions,"{""20243"": ""cpuidle_governor_latency_req"", ""2793"": ""test_taint"", ""4878"": ""dirty_sched_domain_sysctl""}",,
+host-corrected/summary.json,pairs,11,,
+host-corrected/summary.json,supported,4,,
+host-corrected/summary.json,exclusions,12,,
+host-corrected/summary.json,repeat_stable,True,,
+host-corrected/summary.json,native_unchanged,True,,
+host-existing/summary.json,positive_functions,23,,
+host-existing/summary.json,bounded_geps,25,,
+host-existing/summary.json,bounded_loop_counts,6,,
+host-existing/summary.json,implicit_and_early_exit_counts_unchanged,True,,
+host-existing/summary.json,excluded_functions,34,,
+host-existing/summary.json,idempotent,True,,
+host-existing/summary.json,native_no_change,True,,
+host-existing/summary.json,wrapping_pointer_identity_controls,2,,
+host-existing/summary.json,host_pairs,654,,
+host-existing/summary.json,host_differences,0,,
+native-body-check.json,same_source_instructions,True,,
+native-body-check.json,entry,test_taint,,
+native-body-check.json,diagnostic,strip debug and expand identical call attributes/srcloc numbered references; native branch receives no product passes,,
+host-final/lower.log,,,1,FIXED_INTEGER_ARRAY_ROW word_read elements=1
+host-final/lower.log,,,2,FIXED_INTEGER_ARRAY_ROW bitmap_read elements=2
+host-final/lower.log,,,3,FIXED_INTEGER_ARRAY_ROW packed_read elements=3
+host-final/lower.log,,,4,FIXED_INTEGER_ARRAY_ROW rmw elements=1
