@@ -897,7 +897,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A direct-call baseline can include different tail-call optimization](lessons/px2-native-tailcall-comparison.md) — The compared compilers used different call/return structures despite similar C dispatch.
 - [Function numbers belong to one prepared module](lessons/px2-prepared-inventory.md) — The numeric inventory described an older prepared module, so extraction selected another body.
 - [Verbose verifier logs can fail a valid timing load](lessons/px2-verifier-log-capacity.md) — The output buffer filled during verbose verification, independently of the instruction/state budgets.
-- [Verifier state memory exhausted the compiler guest](lessons/verifier-memory-capacity.md) — More physical guest memory cleared an OOM; the separately raised verifier budget still ended in a pointer rejection.
+- [Verifier state memory exhausted the compiler guest](lessons/verifier-memory-capacity.md) — September guest RAM repair exposed the unchanged 1M-instruction rejection; later raised-budget evidence remains separate; faithful closure is open.
 - [Worker overlap and weak controls matter in an ordering experiment](lessons/litmus-negative-controls-and-start.md) — A clean relaxed control reflected insufficient overlap rather than proof of a barrier.
 - [A clean x86 message-passing control did not distinguish ordering variants](lessons/x86-message-publication-controls.md) — Identical native instructions made zero stale reads unable to demonstrate an added barrier’s effect.
 - [Optional program-BTF fallback changed the verification experiment](lessons/px2-optional-program-btf.md) — Loading after BTF failure tested caller-context checks instead of the intended global contracts.
