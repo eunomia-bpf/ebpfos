@@ -6,6 +6,8 @@ A shared validator parameter can be misused when its meaning is unclear: the tot
 
 The July 29 [FxMark readdir attempt 2](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-29-rq2-fxmark-readdir-kvm-preflight-attempt-2.md) completed five guest boots and 20 passing cells, then failed collection. The suite passed five direct observations as the optional nested-file count; actual observations were at depth two and the nested count was zero. Removing that optional argument preserved direct-file, boot, matrix and attribution checks. Raw results/experiments/fxmark-readdir-preflight/20260729T080444Z-fxmark-readdir-preflight-v2/ stayed running and excluded from formal performance. A diagnostic copy supported review, not a rewritten original run.
 
+The preceding July 28 [suite convergence](https://github.com/eunomia-bpf/ebpfos/blob/d8a39e53/docs/tmp/2026-07-28-suite-infrastructure-convergence.md) records the inverse layout failure: the common validator’s zero-nested default prohibited Checkpoint/Restore’s three intentional condition-level observations. It added an explicit exact count of three for that suite while preserving direct-file validation and rejecting nested boot records. Eighteen host infrastructure checks covered valid and invalid counts. A layout-specific exception for actual semantic records costs a small interface contract; a blanket recursive allowance would recreate the unchecked-boundary problem. This was a validator blocker, not a new guest result.
+
 ## Root cause
 
 The caller interpreted an optional tree-layout parameter as a total population count, while the shared helper used it only for deeper suite-specific records.
