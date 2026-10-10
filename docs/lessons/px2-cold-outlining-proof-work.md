@@ -34,6 +34,22 @@ The loops already belonged to an independently verified global worker. Adding an
 
 Keeping the path inline avoids a second call and retains source behavior, but keeps the worker's 128-byte local frame. Outlining retains behavior in the tested control and removes that local storage; it adds a callee and grows total JIT text by 32 bytes. It is straightforward compiler work, with neither a measured hot-path gain nor reduced proof states here. Skipping the cold path would miscompile valid errors and violate stock verification. Choosing global or caller-context verification for real Linux functions needs a prototype and closure argument; this control cannot predict that gain. These trade-offs fit [Design P3/P4/P6](../design.md).
 
+The 2026-10-10 real-core recurrence, published in
+[3925dc19](https://github.com/eunomia-bpf/ebpfos/commit/3925dc19a570ebc6eadbbad40a35263db1fc890d),
+also separates a proven compiler unroll bound from a valid caller contract.
+Cutting only scalar arithmetic keeps effects and pointer facts in the caller,
+with extra calls and total code; it does not supply structural progress.
+Transporting the full boundary would need its six live XArray pointers and
+reference/context facts as well as scalar bytes. Unrolling the proven small
+inner loop spends code size to reduce explored work but leaves the outer
+jump rejection. Inserting a request cap or changing the signed comparison is
+easier and needs a source-equivalence argument absent here. Independent
+arithmetic admission and smaller verifier work justify neither root admission
+nor executed speed. These choices preserve [design P3/P4](../design.md#required-properties)
+when original exits and effects remain; source-valid bounds and continuation
+compilation are still obligations, not supplied by this prototype.
+[Actual-core analysis/CSVs](../../experiments/proto/core-verifier-loop-cuts/analysis.md).
+
 ## Decision and rule location
 
 Separate the claims: moving storage, reducing proof work, shrinking total
@@ -45,6 +61,13 @@ remain in [design.md](../design.md); execution evidence in
 ## Notice it early
 
 Compare each function's frame with the complete call tree's code and stack, inspect processed instructions and states, and exercise the cold path. Use paired measurements across hot, rare and all-error inputs; retain timing spreads and the changed batch recipe.
+
+For a proposed cut, identify the actual first stock limit and inspect the
+complete load as well as each generated global. A reduced instruction count
+can coexist with unchanged states or an outer-loop jump stop. Record live
+pointer facts across candidate boundaries and distinguish static edge counts
+from executed transfers. The [nineteen actual loads and boundary tables](../../experiments/proto/core-verifier-loop-cuts/analysis.md)
+retain those controls with no executed entries or WK gain.
 
 ## Related lessons
 

@@ -33,6 +33,20 @@ The June report identifies an incomplete intermediate and missing source depende
 
 Incremental reuse saves considerable time and disk when outputs are complete. Rebuilding only the affected owned products costs work but repairs the actual artifact; blanket cleanup of shared outputs can destroy another lane’s work. Tracking real prerequisites is inexpensive prevention. Build completion still supplies no independent Linux equivalence, stock admission or speed claim.
 
+The 2026-10-10 [e155f9f0 recovery](https://github.com/eunomia-bpf/ebpfos/commit/e155f9f0a011561b62ff64093470e6dbc8451b98)
+chooses to preserve the unfinished attempt and reuse completed Kbuild objects
+from the same committed source/configuration. That saves rebuild work and
+shared disk versus starting another image build. A detached process with
+explicit input/output survives tool-session separation, but a later live PID
+proves launch rather than image completion. Deleting only owned corrupt
+products can repair a specific stage; blanket deletion would discard useful
+work and could affect other lanes. Retaining the exact interrupted log/state
+costs small compressed storage and keeps the unknown termination cause honest.
+No before/after OOM counter or exit record identifies this loss as a memory
+kill. A completed host image would still need KVM evidence under
+[design measurement](../design.md#measurement-and-testing).
+[Recovery assessment/CSV](../history/wk-runs/wk-typed-store-image-094d11884-recovery.md).
+
 ## Decision and rule location
 
 [AGENTS.md Git workflow](../../AGENTS.md) protects shared work; [design P9 and Measurement](../design.md) owns actual compiler inputs and results. The historical output was repaired without defining a new identity gate.
@@ -40,3 +54,18 @@ Incremental reuse saves considerable time and disk when outputs are complete. Re
 ## Notice it early
 
 When switching variants, inspect the actual compiled layout and instructions rather than trusting source labels or restored timestamps. After interruption, inspect the failed stage and its owned intermediates. Touch a relevant source/header and confirm the actual image consumer rebuilds. Also change a pass configuration input without changing source timestamps: confirm the affected producer recompiles and inspect its actual emitted records, as the October 6 pilot did.
+
+
+For the recovered L1 build, compare final image presence and the terminal build
+record with the saved `building` state; inspect gzip completion separately
+from decoded error text. Keep process-loss cause unknown when only a cumulative
+OOM counter survives. The transition request remains conditional on image
+completion and the sole stock controller's completed named audit.
+[Build state/CSV](../history/wk-runs/wk-typed-store-image-094d11884.md).
+
+## Related lessons
+
+[Workspace memory kills](workspace-group-oom.md),
+[frozen compiler dependencies](frozen-compiler-header-layout.md),
+[one whole-image batch](duplicate-image-batches.md),
+[comparable cohorts](measurement-identity-drift.md).
