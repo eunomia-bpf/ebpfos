@@ -55,3 +55,38 @@ The [native save-history control](../history/data/px3-xsaveopt-save-history-2026
 An optimized save is not an unconditional serialization of the selected current registers into arbitrary destination contents. Preserve source restore/save history and actual destination bytes; neither a selected mask nor present-state bits establish that every selected payload was refreshed. This observation concerns the recorded CPU and controlled task-side sequence, not universal tracking behavior across implementations. Changed-byte maps also cannot distinguish a write reproducing an existing byte from no write.
 
 The worker owns the FPU, masks interrupts during its assembly window and restores known-valid original state before ordinary C. Tampered diagnostic payloads are never restored. The control has no fault injection, arbitrary concurrent mutation, interrupt-side ownership, compiler lowering or stock admission result. Whole-window timing includes preparation and both saves/restoration and gives no isolated opcode price. [Compacted initial-state omission](xsavec-save-does-not-initialize-whole-image.md) is a separate source of unwritten payload; [XSAVE header memory](xsave-zero-mask-still-needs-header-memory.md) separately preserves alignment and faults.
+
+## Compacted-restore follow-up
+
+The [restore-format control](../../experiments/proto/xsaveopt-restore-format/README.md)
+and its [analysis/CSV](../../experiments/proto/xsaveopt-restore-format/analysis.md)
+cite `results/px3-xsaveopt-restore-format-20261010-01/`: one four-vCPU AMD/KVM
+guest, 288 pairs / 576 studied saves, zero state/register/flag/context failures.
+All 144 matched format pairs had equal measured pre-save YMM0/MXCSR.
+
+After overwriting saved vector slots without writing registers, all 48
+standard-restore cases kept the filler, while all 48 compacted-restore cases
+wrote selected current values. Reloading equal YMM0 values wrote selected
+slots in all 96 controls across both formats. All 96 intact cases had no byte
+changes; those alone cannot establish omitted writes. Original state was
+restored inside assembly before C, and altered images were never restored.
+The seed-save opcode and unused initial x87 bytes differ by format; this is a
+measured comparison with equal YMM0/MXCSR, not byte-identical seeds or a capture
+of every physical register.
+
+XSAVEOPT retained XCOMP_BV in every case, including bit63|7 in all 144
+compacted-seed cases. Intel's modified-state reuse requires the last restore's
+format field to be zero, while XSAVEOPT leaves XCOMP_BV untouched. A pointer
+and equal register values therefore do not describe the complete save effect;
+the last restore's format matters as well as its address. This guest enables
+only AVX beyond the legacy state, whose compacted/standard offsets coincide,
+so the control does not demonstrate a conversion for larger layouts.
+[Intel SDM volume 1, §§13.8.3–13.9](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/64-ia-32-architectures-software-developer-vol-1-manual.pdf)
+
+CSV/raw retain a watchdog notice during the probe and the complete timing
+range: 540/560/20,130 ns minimum/median/maximum. The outlier passed state/context
+checks; no cause or watchdog attribution is established. Timing includes the
+paired setup, 4 KiB before copy, saves and restoration. No isolated opcode
+price, interrupt-side ownership, fault atomicity, stock admission or boot
+claim follows. This extends the same restore-history problem; no product rule
+or separate duplicate lesson was added.
