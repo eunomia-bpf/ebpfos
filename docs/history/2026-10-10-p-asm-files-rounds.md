@@ -1,0 +1,499 @@
+# p-asm-files — retained report and round record
+
+Archived on 2026-10-10. These are historical snapshots; current work follows [the implementation plan](../implementation.md). No technical sections were removed. Paths in commands retain their original repository working-directory meaning; Markdown links are rebased.
+
+<a id="census"></a>
+
+## Original report: `experiments/p-asm-files/CENSUS.md`
+
+<a id="census-configured-image-functions-without-ir-bodies"></a>
+# Configured-image functions without IR bodies
+
+Canonical BusyBox image: `20261006-2d3e88d9f`, Linux `2d3e88d9f`, LLVM 18.1.3.
+
+The read-only C++ census covers all 497 missing bodies in the original 21,462-function M2 denominator. 69 have matching assembled-object source candidates. The lane started with 66 assembled-source matches and 54 decoded but unattributed extents; their 120 rows remain ranked below by the number of original-IR image closures that reach each body. Counts overlap. Inline-assembly callers are reported separately because M2's headline graph does not include those edges. Intrinsic memory operations also do not add ordinary C call edges.
+
+The 374 `__SCT__*` entries belong to lane SC. Under `docs/design.md` (commit `3ccb12e3`) they compile to typed runtime bindings; their trampoline bytes are not assembly bodies to lift. They remain in the raw 497-row census for denominator accounting and are excluded from the lane ranking below. Two explicit IR aliases (`cpu_show_ghostwrite`, `sched_clock_noinstr`) and the one zero-size extent are also accounted separately.
+
+LLVM MC identifies 47 of the originally unattributed extents as weak module-assembly aliases of an existing C IR definition. Each alias and its target have exactly the same address and size in the saved image. These are additional names for existing code, not 47 distinct assembly implementations. They remain explicit rows and are not inferred admitted. LLVM MC also identifies 4 non-trampoline module-assembly labels; three in `arch/x86/kernel/alternative.c` have reconstructed object bytes matching the saved image. `int3_selftest_asm` needs its exception context; `int3_selftest_callee` and `nop_func` are plain computation. Neither a label nor an assignment supplies a calling convention.
+
+The persistent canonical `vmlinux` has changed. Code and special sections below come from the ELF extracted from the original pinned `image.bzImage`, with addresses and exact extents from its saved LLD map. The stripped ELF has no symbol table. Ordinary object input uses ELF symbols and relocations. Source attribution compares every non-relocation byte and exact symbol size with the image; a candidate that differs is retained as unconfirmed. It is never used as an image replacement.
+
+Rows without a matching object remain explicitly unresolved. No source filename or ABI is inferred from an entry name. An unattributed extent is not asserted to originate in a `.S` file: boot-time C code outside the linked IR and compiler-generated code also need source attribution.
+
+Section records use the x86 Linux layouts: 14-byte `alt_instr`, 12-byte `exception_table_entry`, and 16-byte `jump_entry`, with each signed relative address based on its own field. The configured jump table is empty. The opcode histogram describes the original pre-boot bytes, including unreachable instructions and padding inside symbol extents; it does not claim that alternatives have been applied. Full records, caller constraints and blocked root names are in raw JSON.
+
+Decode results: 496 complete symbol extents, 0 decoding failures, 1 missing sized extents (`ftrace_ops_list_func`, zero-size in the saved map).
+
+Raw: `results/p-asm-files-20261007/` (`census.json`, `objects.tsv`, extracted `image.elf`, build/census/extraction logs). Tool: `tools/componentizer/plan/asm_file_census.cpp`; shared decoder: `asm_object.h`.
+
+The module-assembly attribution update is in `results/p-asm-attribution-20261007/census-with-module.json`. `asm_module_symbols.h` records MC labels, weak attributes and single-symbol assignments; expressions with offsets are not alias definitions. `asm_module_object.cpp` assembles unchanged original module assembly through MC, including its symbols, code sections and relocations. The `alternative.c` compilation unit supplies its own source filename. The module parser completes with zero diagnostics; an incomplete parse remains reported explicitly.
+
+This read-only census establishes no KVM execution or stock admission and removes no unavailable-body barrier. Compilation batches and their measured headlines are in [STATUS.md](../../experiments/p-asm-files/STATUS.md); the shared headline belongs to M2.
+
+| Function | Original closures blocked | Inline callers | Source / attribution | Bytes | Caller ABI | Sections | MC opcodes (count) |
+| --- | ---: | ---: | --- | ---: | --- | --- | --- |
+| `copy_mc_enhanced_fast_string` | 8643 | 0 | arch/x86/lib/copy_mc_64.S | 15 | i64 (ptr, ptr, i32) | __ex_table | MOV64rr:3, MOVSB:1, RET64:2, XOR32rr:1 |
+| `__switch_to_asm` | 8639 | 0 | arch/x86/entry/entry_64.S | 70 | ptr (ptr, ptr) | .altinstructions | JMP_1:1, JMP_4:1, MOV64mr:1, MOV64rm:1, NOOP:29, POP64r:6, PUSH64r:6 |
+| `blake2s_compress_avx512` | 355 | 0 | lib/crypto/x86/blake2s-core.S | 368 | void (ptr, ptr, i64, i32) | none observed | ADD64ri8:2, DEC64r:1, DEC8r:1, JCC_4:2, JMP_1:1, LEA64r:1, MOV8ri:1, NOOPL:1, NOOPW:2, RET64:1, VEXTRACTI128rr:2, VMOVDI2PDIrr:1, VMOVDQAYrr_REV:2, VMOVDQArm:2, VMOVDQArr:2, VMOVDQArr_REV:1, VMOVDQUYrm:2, VMOVDQUmr:2, VMOVDQUrm:3, VMOVPQI2QImr:1, VPADDDrr:12, VPADDQrr:1, VPERMI2DZ256rr:2, VPMOVZXBDYrm:2, VPRORDZ128ri:8, VPSHUFDri:6, VPTERNLOGDZ128rri:2, VPXORrr:9, VZEROUPPER:1 |
+| `blake2s_compress_ssse3` | 355 | 0 | lib/crypto/x86/blake2s-core.S | 576 | void (ptr, ptr, i64, i32) | none observed | ADD64ri8:2, CMP64rr:1, DEC64r:1, JCC_4:2, JMP_1:1, LEA64r:2, MOVDI2PDIrm:16, MOVDI2PDIrr:1, MOVDQArm:3, MOVDQArr:7, MOVDQUmr:2, MOVDQUrm:3, MOVPQI2QImr:1, MOVZX32rm8:16, NOOPL:1, NOOPW:1, PADDDrr:12, PADDQrr:1, PORrr:4, PSHUFBrr:4, PSHUFDri:6, PSLLDri:4, PSRLDri:4, PUNPCKLDQrr:8, PUNPCKLQDQrr:4, PXORrm:1, PXORrr:12, RET64:1 |
+| `asm_load_gs_index` | 81 | 0 | arch/x86/entry/entry_64.S | 28 | void (i16) | .altinstructions, __ex_table | JMP_1:1, MOV32sr:2, NOOP:10, RET64:1, SWAPGS:3, XOR32rr:1 |
+| `ibt_selftest` | 9 | 0 | arch/x86/kernel/ibt_selftest.S | 9 | i32 () | none observed | JMP64r:1, LEA64r:1 |
+| `int3_selftest_asm` | 6 | 0 | arch/x86/kernel/alternative.c | 6 | void (ptr) | none observed | INT3:1, NOOP:4, RET64:1 |
+| `copy_to_nontemporal` | 3 | 0 | arch/x86/lib/copy_user_uncached_64.S | 327 | i64 (ptr, ptr, i64) | __ex_table | ADD64ri8:14, CMP32ri8:5, DEC32r:2, INC64r:2, JCC_1:11, JCC_4:2, JMP_1:1, JMP_4:2, MOV16mr:2, MOV16rm:2, MOV32rm:3, MOV32rr:3, MOV64rm:9, MOV8mr:2, MOV8rm:2, MOVNTI_64mr:9, MOVNTImr:3, NOOP:1, RET64:3, SFENCE:2, SUB32ri8:15, TEST32rr:1, TEST8ri:7 |
+| `csum_partial_copy_generic` | 3 | 0 | arch/x86/lib/csum-copy_64.S | 467 | i32 (ptr, ptr, i32) | __ex_table | ADC32rr:4, ADC64rr:11, ADD32rr:2, ADD64ri8:1, ADD64rr:3, AND32ri8:2, CLC:3, CMP32ri8:1, DEC32r:3, JCC_1:9, JCC_4:4, JMP_1:2, JMP_4:3, LEA64r:13, MOV16mr:2, MOV16rm:2, MOV32mr:1, MOV32ri:2, MOV32rm:1, MOV32rr:5, MOV64mr:14, MOV64rm:14, MOV64rr:1, MOV8mr:2, MOV8rm:2, NOOP:1, NOOPL:2, NOOPW:2, PREFETCHT0:1, RET64:1, ROL32ri:1, ROR64r1:1, SHL32ri:1, SHR32r1:1, SHR32ri:1, SHR64ri:2, SUB64ri8:3, TEST64rr:1, TEST8ri:5, XOR32rr:5 |
+| `asm_acpi_mp_play_dead` | 2 | 0 | arch/x86/kernel/acpi/madt_playdead.S | 18 | void (i64, i64) | none observed | AND64ri32:1, JMP64r:1, MOV64cr:2, MOV64rc:1 |
+| `rdmsr_safe_regs` | 2 | 0 | arch/x86/lib/msr-reg.S | 78 | i32 (ptr) | __ex_table | ENDBR64:1, JMP_1:1, MOV32mr:7, MOV32ri:1, MOV32rm:7, MOV32rr:1, MOV64rr:1, POP64r:2, PUSH64r:2, RDMSR:1, RET64:1, XOR32rr:1 |
+| `wrmsr_safe_regs` | 2 | 0 | arch/x86/lib/msr-reg.S | 78 | i32 (ptr) | __ex_table | ENDBR64:1, JMP_1:1, MOV32mr:7, MOV32ri:1, MOV32rm:7, MOV32rr:1, MOV64rr:1, POP64r:2, PUSH64r:2, RET64:1, WRMSR:1, XOR32rr:1 |
+| `__memcpy` | 1 | 0 | arch/x86/lib/memcpy_64.S | 15 | ptr (ptr, ptr, i64) | .altinstructions | ENDBR64:1, JMP_1:1, MOV64rr:2, MOVSB:1, RET64:1 |
+| `__pi_startup_64_load_idt` | 1 | 0 | unresolved | 92 | void (ptr) | none observed | ADD64ri8:1, ENDBR64:1, JCC_1:1, LEA64r:1, LIDT64m:1, MOV16mi:1, MOV16mr:2, MOV32mi:2, MOV32mr:1, MOV32rr:1, MOV64mr:1, MOV64rr:1, RET64:1, SHR32ri:1, SHR64ri:1, SUB64ri8:1, TEST64rr:1 |
+| `copy_page` | 1 | 0 | arch/x86/lib/copy_page_64.S | 15 | void (ptr, ptr) | .altinstructions | ENDBR64:1, JMP_1:1, MOV32ri:1, MOVSQ:1, RET64:1 |
+| `sha256_ni_finup2x` | 1 | 0 | lib/crypto/x86/sha256-ni-asm.S | 2391 | void (ptr, ptr, ptr, i32, ptr, ptr) | none observed | ADD32ri8:1, ADD32rr:1, ADD64ri8:2, AND32ri8:1, AND64ri8:1, BSWAP64r:1, CMP32ri8:2, JCC_1:1, JCC_4:5, JMP_1:3, JMP_4:2, LEA64r:2, MOV32ri:6, MOV32rr:1, MOV64mr:1, MOV64rm:1, MOV64rr:2, MOV64toPQIrr:1, MOVDI2PDIrr:2, MOVDQAmr:20, MOVDQArm:25, MOVDQArr:81, MOVDQUmr:12, MOVDQUrm:38, PADDDrm:4, PADDDrr:56, PALIGNRrri:24, POP64r:2, PSHUFBrr:12, PSHUFDri:38, PSLLDQri:1, PUNPCKHQDQrr:3, PUNPCKLQDQrr:3, PUSH64r:2, PXORrr:6, RET64:1, ROR64ri:1, SHA256MSG1rr:24, SHA256MSG2rr:24, SHA256RNDS2rr:64, SHL64ri:1, SUB32ri8:2, SUB32rr:1, SUB64ri32:1, SUB64ri8:1, SUB64rr:4, XOR32rr:1 |
+| `sha256_ni_transform` | 1 | 0 | lib/crypto/x86/sha256-ni-asm.S | 761 | void (ptr, ptr, i64) | none observed | ADD64ri8:1, ADD64rr:1, CMP64rr:1, JCC_4:1, LEA64r:1, MOVDQArm:17, MOVDQArr:16, MOVDQUmr:2, MOVDQUrm:6, PADDDrr:30, PALIGNRrri:12, PSHUFBrr:4, PSHUFDri:4, PUNPCKHQDQrr:18, PUNPCKLQDQrr:2, RET64:1, SHA256MSG1rr:12, SHA256MSG2rr:12, SHA256RNDS2rr:32, SHL64ri:1 |
+| `sha256_transform_avx` | 1 | 0 | lib/crypto/x86/sha256-avx-asm.S | 3236 | void (ptr, ptr, i64) | none observed | ADD32rm:32, ADD32rr:120, ADD64ri8:3, ADD64rr:1, AND32rr:72, AND64ri8:1, CMP64rm:1, JCC_4:3, LEA64r:1, MOV32mr:8, MOV32rm:8, MOV32rr:120, MOV64mr:2, MOV64ri32:2, MOV64rm:1, MOV64rr:2, NOOPL:1, OR32rr:48, POP64r:6, PUSH64r:6, RET64:1, SHL64ri:1, SHLD32rri8:144, SUB64ri8:3, VMOVDQAmr:6, VMOVDQArm:3, VMOVDQArr:2, VMOVDQUrm:4, VPADDDrm:6, VPADDDrr:16, VPALIGNRrri:8, VPORrr:4, VPSHUFBrr:12, VPSHUFDri:8, VPSLLDri:8, VPSRLDri:20, VPSRLQri:16, VPXORrr:28, XOR32rr:144 |
+| `sha256_transform_rorx` | 1 | 0 | lib/crypto/x86/sha256-avx2-asm.S | 4343 | void (ptr, ptr, i64) | none observed | ADD32rm:48, ADD32rr:192, ADD64ri32:1, ADD64ri8:4, AND32rr:96, AND64ri8:1, CMP64ri32:3, CMP64rm:2, CMP64rr:1, JCC_1:1, JCC_4:6, JMP_1:1, JMP_4:1, LEA64r:7, MOV32mr:16, MOV32rm:16, MOV32rr:96, MOV64mr:4, MOV64rm:4, MOV64rr:2, NOOP:1, NOOPL:1, OR32rr:64, POP64r:6, PUSH64r:6, RET64:1, RORX32ri:192, SHL64ri:1, SUB64ri32:1, VMOVDQAYmr:6, VMOVDQAYrm:6, VMOVDQAYrr:2, VMOVDQUYrm:4, VMOVDQUrm:4, VPADDDYrm:6, VPADDDYrr:16, VPALIGNRYrri:8, VPERM2I128rr:4, VPORYrr:4, VPSHUFBYrr:12, VPSHUFBrr:4, VPSHUFDYri:8, VPSLLDYri:8, VPSRLDYri:20, VPSRLQYri:16, VPXORYrr:28, VZEROUPPER:1, XOR32rr:192, XOR64rr:2 |
+| `sha256_transform_ssse3` | 1 | 0 | lib/crypto/x86/sha256-ssse3-asm.S | 3328 | void (ptr, ptr, i64) | none observed | ADD32rm:32, ADD32rr:120, ADD64ri8:3, ADD64rr:1, AND32rr:72, AND64ri8:1, CMP64rm:1, JCC_4:3, LEA64r:1, MOV32mr:8, MOV32rm:8, MOV32rr:120, MOV64mr:2, MOV64ri32:2, MOV64rm:1, MOV64rr:2, MOVDQAmr:6, MOVDQArm:7, MOVDQArr:42, MOVDQUrm:4, NOOP:1, NOOPW:1, OR32rr:48, PADDDrm:2, PADDDrr:20, PALIGNRrri:8, POP64r:6, PORrr:4, PSHUFBrr:12, PSHUFDri:8, PSLLDri:8, PSRLDri:20, PSRLQri:16, PUSH64r:6, PXORrr:28, RET64:1, ROR32ri:144, SHL64ri:1, SUB64ri8:3, XOR32rr:144 |
+| `write_ibpb` | 1 | 6 | arch/x86/entry/entry.S | 47 | void (); ={rsp},{rsp},~{rax},~{rcx},~{rdx},~{memory},~{dirflag},~{fpsr},~{flags} | .altinstructions | JMP_1:1, MOV32ri:1, MOV32rm:1, NOOP:29, RET64:1, WRMSR:1, XOR32rr:1 |
+| `__WARN_trap` | 0 | 0 | arch/x86/entry/entry.S | 6 | void (ptr, ...) | none observed | RET64:1, UD1Qm:1 |
+| `__clear_pages_unrolled` | 0 | 6 | arch/x86/lib/clear_page_64.S | 58 | ={cx},={di},={rsp},{ax},0,1,{rsp},~{cc},~{memory},~{dirflag},~{fpsr},~{flags} | none observed | DEC64r:1, ENDBR64:1, JCC_1:1, LEA64r:1, MOV64mr:8, NOOP:1, NOOPL:1, RET64:1, SHR64ri:1 |
+| `__fentry__` | 0 | 0 | arch/x86/kernel/ftrace_64.S | 1 | void () | none observed | RET64:1 |
+| `__get_user_1` | 0 | 0 | arch/x86/lib/getuser.S | 29 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | CMOV64rr:1, CMP64rr:1, MOV64ri:1, MOVZX32rm8:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__get_user_2` | 0 | 0 | arch/x86/lib/getuser.S | 29 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | CMOV64rr:1, CMP64rr:1, MOV64ri:1, MOVZX32rm16:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__get_user_4` | 0 | 0 | arch/x86/lib/getuser.S | 28 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | CMOV64rr:1, CMP64rr:1, MOV32rm:1, MOV64ri:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__get_user_8` | 0 | 0 | arch/x86/lib/getuser.S | 29 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | CMOV64rr:1, CMP64rr:1, MOV64ri:1, MOV64rm:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__get_user_nocheck_1` | 0 | 0 | arch/x86/lib/getuser.S | 15 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOVZX32rm8:1, NOOP:9, RET64:1, XOR32rr:1 |
+| `__get_user_nocheck_2` | 0 | 0 | arch/x86/lib/getuser.S | 15 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOVZX32rm16:1, NOOP:9, RET64:1, XOR32rr:1 |
+| `__get_user_nocheck_4` | 0 | 0 | arch/x86/lib/getuser.S | 14 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV32rm:1, NOOP:9, RET64:1, XOR32rr:1 |
+| `__get_user_nocheck_8` | 0 | 0 | arch/x86/lib/getuser.S | 15 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV64rm:1, NOOP:9, RET64:1, XOR32rr:1 |
+| `__memmove` | 0 | 0 | arch/x86/lib/memmove_64.S | 425 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ADD64ri8:2, ADD64rr:3, CLD:1, CMP64ri32:2, CMP64ri8:7, CMP64rr:2, CMP8rr:2, ENDBR64:1, JCC_1:13, JCC_4:2, JMP_1:4, JMP_4:3, LEA64r:7, MOV16mr:2, MOV16rm:2, MOV32mr:2, MOV32rm:2, MOV64mr:16, MOV64rm:16, MOV64rr:5, MOV8mr:1, MOV8rm:1, MOVSQ:2, NOOP:7, NOOPL:2, NOOPW:2, RET64:1, SHR64ri:2, STD:1, SUB64ri8:4, SUB64rr:2 |
+| `__memset` | 0 | 0 | arch/x86/lib/memset_64.S | 21 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ENDBR64:1, JMP_1:1, MOV64rr:3, MOV8rr:1, RET64:1, STOSB:1 |
+| `__pi___startup_64` | 0 | 0 | unresolved | 711 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ADD32ri:1, ADD32rr:1, ADD64i32:1, ADD64mr:5, ADD64ri8:2, ADD64rr:2, AND32i32:2, AND32ri:5, AND32rr:2, AND8mi:2, BT32ri8:3, CDQE:1, CMOV32rr:3, CMP32ri:2, CMP64i32:1, CMP64ri32:1, CMP64rr:3, DEC32r:1, DEC64r:1, DIV32m:2, ENDBR64:3, INC32r:5, INC64r:2, JCC_1:14, JMP_1:5, JMP_4:1, LEA64_32r:5, LEA64r:12, MOV32mi:5, MOV32ri:5, MOV32rr:3, MOV64mr:12, MOV64rc:1, MOV64ri32:2, MOV64rm:1, MOV64rr:11, MOV8rm:4, MOVSX64rr32:6, NEG32r:1, OR64ri8:1, POP64r:3, PUSH64r:3, RET64:1, SHL64ri:1, SHR32ri:2, SHR64rCL:5, SHR64ri:4, SUB32rr:2, SUB64rr:3, TEST32ri:1, TEST32rr:3, TEST64rr:1, TEST8ri:1, XOR32rr:7 |
+| `__pi_memcpy` | 0 | 0 | arch/x86/lib/memcpy_64.S | 15 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ENDBR64:1, JMP_1:1, MOV64rr:2, MOVSB:1, RET64:1 |
+| `__pi_memset` | 0 | 0 | arch/x86/lib/memset_64.S | 21 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ENDBR64:1, JMP_1:1, MOV64rr:3, MOV8rr:1, RET64:1, STOSB:1 |
+| `__pi_startup_64_setup_gdt_idt` | 0 | 0 | unresolved | 70 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ADD64ri8:1, ENDBR64:1, LEA64r:2, LGDT64m:1, LIDT64m:1, MOV16mi:2, MOV32ri:1, MOV32sr:3, MOV64mr:2, RET64:1, SUB64ri8:1 |
+| `__put_user_1` | 0 | 0 | arch/x86/lib/putuser.S | 21 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV64rr:1, MOV8mr:1, NOOP:6, OR64rr:1, RET64:1, SAR64ri:1, XOR32rr:1 |
+| `__put_user_2` | 0 | 0 | arch/x86/lib/putuser.S | 22 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV16mr:1, MOV64rr:1, NOOP:6, OR64rr:1, RET64:1, SAR64ri:1, XOR32rr:1 |
+| `__put_user_4` | 0 | 0 | arch/x86/lib/putuser.S | 21 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV32mr:1, MOV64rr:1, NOOP:6, OR64rr:1, RET64:1, SAR64ri:1, XOR32rr:1 |
+| `__put_user_8` | 0 | 0 | arch/x86/lib/putuser.S | 22 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV64mr:1, MOV64rr:1, NOOP:6, OR64rr:1, RET64:1, SAR64ri:1, XOR32rr:1 |
+| `__put_user_nocheck_1` | 0 | 0 | arch/x86/lib/putuser.S | 11 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV8mr:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__put_user_nocheck_2` | 0 | 0 | arch/x86/lib/putuser.S | 12 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV16mr:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__put_user_nocheck_4` | 0 | 0 | arch/x86/lib/putuser.S | 11 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV32mr:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__put_user_nocheck_8` | 0 | 0 | arch/x86/lib/putuser.S | 12 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions, __ex_table | MOV64mr:1, NOOP:6, RET64:1, XOR32rr:1 |
+| `__static_call_return` | 0 | 0 | original module assembly (compilation unit unresolved) | 2 | void () | none observed | INT3:1, RET64:1 |
+| `__sw_hweight32` | 0 | 10 | arch/x86/lib/hweight.S | 56 | ={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags} | none observed | ADD32rr:2, AND32i32:2, AND32ri:2, IMUL32rri:1, MOV32rr:4, POP64r:1, PUSH64r:1, RET64:1, SHR32r1:1, SHR32ri:3, SUB32rr:1 |
+| `__sw_hweight64` | 0 | 72 | arch/x86/lib/hweight.S | 94 | ={ax},={rsp},{di},{rsp},~{dirflag},~{fpsr},~{flags} | none observed | ADD64rr:2, AND64rr:4, IMUL64rr:1, MOV64ri:4, MOV64rr:3, POP64r:2, PUSH64r:2, RET64:1, SHR64r1:1, SHR64ri:3, SUB64rr:1 |
+| `arch_bpf_timed_may_goto` | 0 | 0 | arch/x86/net/bpf_timed_may_goto.S | 36 | i64 () | none observed | CALL64pcrel32:1, LEA64r:1, LEAVE64:1, MOV64rr:3, POP64r:6, PUSH64r:7, RET64:1 |
+| `clear_bhb_loop` | 0 | 0 | arch/x86/entry/entry_64.S | 166 | void () | none observed | CALL64pcrel32:2, INT3:117, JCC_1:2, JMP_1:1, JMP_4:1, LFENCE:1, MOV32ri:2, MOV64rr:1, NOOP:1, POP64r:1, PUSH64r:1, RET64:3, SUB32ri8:2 |
+| `compat_sys_epoll_pwait` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_epoll_pwait2` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_fadvise64_64` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_fanotify_mark` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_get_robust_list` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_getitimer` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_getsockopt` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_io_pgetevents` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_io_pgetevents_time64` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_io_setup` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_io_submit` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_ipc` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_kexec_load` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_keyctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_mq_getsetattr` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_mq_notify` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_mq_open` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_msgctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_msgrcv` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_msgsnd` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_old_msgctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_old_semctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_old_shmctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_open_by_handle_at` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_ppoll_time32` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_process_vm_readv` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_process_vm_writev` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_pselect6_time32` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_recv` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_recvfrom` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_recvmmsg_time32` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_recvmmsg_time64` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_recvmsg` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_rt_sigtimedwait_time32` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_s390_ipc` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_semctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_sendmmsg` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_sendmsg` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_set_robust_list` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_setitimer` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_setsockopt` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_shmat` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_shmctl` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_signalfd` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_signalfd4` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_socketcall` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `compat_sys_timer_create` | 0 | 0 | kernel/sys_ni.c (MC weak alias to `sys_ni_syscall`, same image extent) | 17 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, MOV64ri32:1, NOOPL:1, RET64:1 |
+| `copy_page_regs` | 0 | 0 | arch/x86/lib/copy_page_64.S | 216 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ADD64ri8:1, DEC32r:1, DEC64r:1, JCC_1:2, LEA64r:4, MOV32ri:2, MOV64mr:18, MOV64rm:18, NOOPL:1, NOOPW:2, PREFETCHT0:1, RET64:1, SUB64ri8:1 |
+| `ftrace_caller` | 0 | 0 | arch/x86/kernel/ftrace_64.S | 195 | void () | none observed | ADD64ri32:1, CALL64pcrel32:1, LEA64r:2, MOV64mi32:2, MOV64mr:11, MOV64rm:12, MOV64rr:1, RET64:1, SUB64ri32:1, SUB64ri8:1 |
+| `ftrace_regs_caller` | 0 | 0 | arch/x86/kernel/ftrace_64.S | 477 | void () | .altinstructions | ADD64ri32:3, ADD64ri8:1, AND64ri8:1, CALL64pcrel32:2, INT3:1, JCC_1:2, LEA64r:2, MOV64mi32:1, MOV64mr:26, MOV64ri32:2, MOV64rm:38, MOV64rr:1, NOOP:1, POPF64:3, PUSHF64:1, RET64:3, SUB64ri32:1, SUB64ri8:1, TEST64rr:1, TEST8i8:1 |
+| `ftrace_stub` | 0 | 0 | arch/x86/kernel/ftrace_64.S | 5 | void (i64, i64, ptr, ptr) | none observed | ENDBR64:1, RET64:1 |
+| `ftrace_stub_direct_tramp` | 0 | 0 | arch/x86/kernel/ftrace_64.S | 1 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | RET64:1 |
+| `ftrace_stub_graph` | 0 | 0 | arch/x86/kernel/ftrace_64.S | 5 | void (ptr, ptr, ptr) | none observed | ENDBR64:1, RET64:1 |
+| `int3_selftest_callee` | 0 | 0 | arch/x86/kernel/alternative.c | 7 | void (ptr) | none observed | MOV32mi:1, RET64:1 |
+| `memcpy` | 0 | 0 | arch/x86/lib/memcpy_64.S | 15 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ENDBR64:1, JMP_1:1, MOV64rr:2, MOVSB:1, RET64:1 |
+| `memcpy_orig` | 0 | 0 | arch/x86/lib/memcpy_64.S | 271 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ADD32ri8:2, ADD64rr:2, CMP32ri8:3, CMP64ri8:1, CMP8rr:1, JCC_1:9, JMP_1:1, LEA64r:4, MOV32mr:2, MOV32rm:2, MOV64mr:14, MOV64rm:14, MOV64rr:1, MOV8mr:3, MOVZX32rm8:1, MOVZX64rm8:2, NOOP:2, NOOPL:1, NOOPW:2, RET64:4, SUB32ri8:1, SUB64ri8:4, SUB64rr:2 |
+| `memmove` | 0 | 0 | arch/x86/lib/memmove_64.S | 425 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ADD64ri8:2, ADD64rr:3, CLD:1, CMP64ri32:2, CMP64ri8:7, CMP64rr:2, CMP8rr:2, ENDBR64:1, JCC_1:13, JCC_4:2, JMP_1:4, JMP_4:3, LEA64r:7, MOV16mr:2, MOV16rm:2, MOV32mr:2, MOV32rm:2, MOV64mr:16, MOV64rm:16, MOV64rr:5, MOV8mr:1, MOV8rm:1, MOVSQ:2, NOOP:7, NOOPL:2, NOOPW:2, RET64:1, SHR64ri:2, STD:1, SUB64ri8:4, SUB64rr:2 |
+| `memset` | 0 | 0 | arch/x86/lib/memset_64.S | 21 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | .altinstructions | ENDBR64:1, JMP_1:1, MOV64rr:3, MOV8rr:1, RET64:1, STOSB:1 |
+| `memset_orig` | 0 | 0 | arch/x86/lib/memset_64.S | 172 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ADD64rr:1, AND32ri8:3, CMP64ri8:1, DEC32r:2, DEC64r:1, IMUL64rr:1, JCC_1:8, JMP_4:1, LEA64r:3, MOV32rr:2, MOV64mr:10, MOV64ri:1, MOV64ri32:1, MOV64rr:3, MOV8mr:1, MOVZX32rr8:1, NOOPL:1, NOOPW:2, RET64:1, SHR32ri:1, SHR64ri:1, SUB64rr:2 |
+| `native_save_fl` | 0 | 0 | arch/x86/kernel/irqflags.S | 7 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | ENDBR64:1, POP64r:1, PUSHF64:1, RET64:1 |
+| `nop_func` | 0 | 0 | arch/x86/kernel/alternative.c | 5 | void () | none observed | ENDBR64:1, RET64:1 |
+| `preempt_schedule_notrace_thunk` | 0 | 462 | arch/x86/entry/thunk.S | 37 | ={rsp},{rsp},~{dirflag},~{fpsr},~{flags} | none observed | CALL64pcrel32:1, MOV64rr:1, POP64r:10, PUSH64r:10, RET64:1 |
+| `preempt_schedule_thunk` | 0 | 812 | arch/x86/entry/thunk.S | 37 | ={rsp},{rsp},~{dirflag},~{fpsr},~{flags} | none observed | CALL64pcrel32:1, MOV64rr:1, POP64r:10, PUSH64r:10, RET64:1 |
+| `rep_movs_alternative` | 0 | 156 | arch/x86/lib/copy_user_64.S | 113 | ={cx},={di},={si},={rsp},0,1,2,{rsp},~{memory},~{rax},~{dirflag},~{fpsr},~{flags} | .altinstructions, __ex_table | ADD64ri8:2, ADD64rr:2, AND32ri8:1, AND64ri8:1, CMP32ri8:2, CMP64ri8:1, DEC64r:1, INC64r:2, JCC_1:7, JMP_1:3, LEA64r:2, MOV32rr:1, MOV64mr:2, MOV64rm:2, MOV64rr:1, MOV8mr:1, MOV8rm:1, MOVSQ:1, NOOP:1, RET64:3, SHR64ri:1, SUB32ri8:1, SUB64rr:2, TEST32rr:2 |
+| `rep_stos_alternative` | 0 | 9 | arch/x86/lib/clear_page_64.S | 103 | ={cx},={di},={rsp},{ax},0,1,{rsp},~{dirflag},~{fpsr},~{flags} | __ex_table | ADD64ri8:2, CMP32ri8:3, CMP64ri8:2, DEC64r:1, INC64r:1, JCC_1:9, JMP_1:1, MOV64mr:9, MOV8mr:1, NOOPL:1, RET64:2, SUB32ri8:1, SUB64ri8:1, TEST32rr:2 |
+| `sev_verify_cbit` | 0 | 0 | arch/x86/kernel/head_64.S | 4 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | MOV64rr:1, RET64:1 |
+| `this_cpu_cmpxchg16b_emu` | 0 | 0 | arch/x86/lib/cmpxchg16b_emu.S | 45 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | AND32mi8:1, CLI:1, CMP64rm:2, JCC_1:2, MOV64mr:2, MOV64rm:2, OR32mi8:1, POPF64:2, PUSHF64:1, RET64:2 |
+| `verify_cpu` | 0 | 0 | arch/x86/boot/compressed/head_64.S<br>arch/x86/kernel/head_64.S | 241 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | AND32i32:1, AND32ri:4, BTR32ri8:2, CMP32i32:1, CMP32ri:7, CMP32ri8:3, CPUID:6, JCC_1:15, JCC_4:1, JMP_1:2, MOV16ri:1, MOV32ri:9, MOV32rr:1, POPF64:3, PUSH64i8:1, PUSHF64:1, RDMSR:2, RET64:2, SHR32ri:2, TEST16rr:1, WRMSR:2, XOR16rr:2, XOR32ri:2, XOR32rr:1 |
+| `warn_thunk_thunk` | 0 | 0 | arch/x86/entry/entry.S | 37 | no observed IR caller ABI; entry/address-only/assembly calls unresolved | none observed | CALL64pcrel32:1, MOV64rr:1, POP64r:10, PUSH64r:10, RET64:1 |
+
+Entry/context-switch obligations remain P7/P8 work: saved architectural state and stack types, IRQ/NMI/task/boot context, exception delivery, return-to-user state and one-opcode KOperations for privileged instructions. An unsupported instruction or context remains a compile error/open problem; this census supplies no native fallback.
+
+<a id="hubs"></a>
+
+## Original report: `experiments/p-asm-files/HUBS.md`
+
+<a id="hubs-core-assembly-hubs"></a>
+# Core assembly hubs
+
+The generic exception-load rule now compiles `sized_strscpy` in the normal WK
+pipeline. Its independent stock check rejects nullable-pointer arithmetic (V).
+Admission and closure gains await WK’s next full run.
+Blocking counts overlap (WK's completed ranking); they are not gains.
+
+| Rule or remaining requirement | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| MC PREFETCHT0, Linux type 1 fallthrough recovery (`csum_partial_copy_generic`) | 0 measured; newly lifts and compiles (695 BPF instructions). Scoped stock load rejects incomplete pointer BTF before body verification (V); WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; following null read and plain null hint reject. Exception occurrence/cache timing unmeasured. Raw: `results/p-prefetch-20261009.tar.gz`, `results/p-prefetch-kvm-20261009.tar.gz` |
+| MC MOVNTI32/64 + SFENCE (`copy_to_nontemporal`) | 0 measured; newly lifted and compiled. Stock load stops before body checking at incomplete pointer BTF (V); WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; undersized/null destination rejection. Actual faults/concurrent ordering untested. Raw: `results/p-stream-20261009.tar.gz` |
+| MC MOV8/16/32/64mr, Linux exception types 1/3: exact destination footprints and recovery CFG (`copy_to_kernel_nofault`) | 0 in the scoped check; all four stores lift, remaining GS load needs U; WK pending | 1,024 separate native/eBPF KVM pairs, zero differences; three undersized destinations and null rejected. Fault recovery untested. Raw: `results/p-stores-20261009.tar.gz` |
+| MC MOV64rm, Linux exception type 20: typed eight-byte source, original zero-padding handler (`sized_strscpy`, 8,938 blocked) | 0 in the quick check; compiles, then rejects `R2 pointer arithmetic on mem_or_null prohibited` (V) | 65 host controls; 1,024 separate native/eBPF KVM pairs, zero differences; stock seven-byte-map and null-source rejection |
+| MC MOV8/16/32/64rm, type 3: register result and recovery successor (`copy_from_kernel_nofault`, 8,920 blocked) | All four output-only MOV results are stored on recovery; type 3 preserves an incoming register value absent from the constraints (P7 context). GS needs U. WK source/diagnostics: `results/p-fault-observation-20261009.tar.gz`. Multi-instruction/file bodies now retain incoming registers on recovery and update aliases only on success; WK pending | Combined MOV family: 1,024 separate native/eBPF KVM pairs, zero differences; eight undersized/null source/destination controls reject. Actual faults untested. Raw: `results/p-mov-cfg-20261009.tar.gz` |
+| GS MOV32rm with typed CPU storage (`_prb_read_valid`, 8,917 blocked) | Pending; U owns GS semantics | U's differential tests |
+| REP MOVSB, Linux exception types 3/14: remaining count, pointer progress and recovery CFG (`copy_mc_enhanced_fast_string`) | WK pending. Full-register caller lifts; canonical i32 C input still has unbound RDX high bits; native C callers forward that register without defining its upper half (`results/p-frame-ranges-20261009.tar.gz`, `native-count-callers.txt`) | 1,024 separate native/eBPF KVM pairs, zero differences; source and destination bounds rejection. Partial-fault/MCE recovery untested. Raw: `results/p-rep-20261009.tar.gz` |
+
+Stock typed memory checks require a readable/writable source footprint.
+Eight load-only KVM controls admit the exact 1/2/4/8-byte MOV footprints and
+reject undersized/null sources: `results/p-fault-bounds-20261009.tar.gz`.
+Unknown kernel addresses, actual recovery, readonly sources and P7 context
+remain open. The native null-address SMAP failure is retained; the typed
+proof rejects that address. No probe-read substitution is used.
+
+All 120 file rows now have 31 lifted, 47 C-body alias obligations and 42
+unavailable; `csum_partial_copy_generic` is newly lifted, with no losses.
+Full-image admission is pending; no closure gain is claimed.
+Raw compiler replay, KVM logs and prior failures:
+`results/p-fault-loads-20261009.tar.gz`.
+
+The stock privileged loader also permits uninitialized stack reads
+(`CAP_PERFMON`); an extra initialization guard was discarded. The restored
+proof repeated 1,024 KVM pairs with zero differences and both rejection
+controls. Diagnostic raw: `results/p-fault-init-20261009.tar.gz`.
+
+The three-hub quick check uses WK’s normal compiler and load-only driver:
+`results/p-core-20261009.tar.gz`. WK is the only full-image runner.
+The MOV load/store, MOVNTI/SFENCE and REP rules require kernel commit
+`8ec9354cb`; matching BTF/image are `.build/p-stream-image-20261009/vmlinux` and
+`.build/p-stream-image-20261009/arch/x86/boot/bzImage`
+(image SHA256 `d0c7ef3e857d`). WK can select it with
+`--kernel-build .build/p-stream-image-20261009`; P does not start a full run.
+This image includes the separate native family oracle, enabled only by the
+`fault_store_native` test-boot parameter; normal admission boots leave it idle.
+The canonical image lacks these descriptors. GS semantics remain U’s; observed fault outputs with
+no incoming binding remain open rather than choosing a register value.
+
+The protected PREFETCHT0 proof additionally requires `c944c124a`; WK’s
+matching image selection is in [BATCH.md](../../experiments/p-asm-files/BATCH.md).
+
+<a id="readme"></a>
+
+## Original report: `experiments/p-asm-files/README.md`
+
+<a id="readme-file-assembly-compilation"></a>
+# File-assembly compilation
+
+Architecture: [`docs/design.md`](../design.md); repository workflow:
+[`AGENTS.md`](../../AGENTS.md). Current census: [CENSUS.md](#census).
+
+The C++ tools read assembled x86-64 ELF functions, with LLVM MC decoding and
+ELF relocations. `asm_file_lift.cpp` injects LLVM definitions into its input
+module. It infers the ABI from an existing C declaration or the original
+inline-assembly callers' fixed-register constraints. A complete single CALL
+can bind directly to its lifted definition. Partial templates, alternatives
+and extra caller instructions are retained until their semantics are handled.
+
+```sh
+sh tools/componentizer/plan/build-asm-files.sh .build/p-asm-files
+python3 tools/componentizer/plan/test_asm_files.py
+.build/p-asm-files/lift input.bc assembled.o symbols.txt lifted.bc report.json
+.build/p-asm-files/lift input.bc assembled.o symbols.txt lifted.bc report.json \
+  --features /workspaces/canonical/20261006-2d3e88d9f/feature-bits.tsv
+```
+
+`symbols.txt` selects compilation units, one ELF symbol per line. It does not
+select replacement implementations. Every accepted body comes from decoded
+instructions. `--no-inline` retains subprograms for measurement; normal
+compilation may inline them. Output is ordinary LLVM IR for the existing
+idiom passes, component linker, BPF backend and stock admission.
+
+The `--features` input selects Linux alternatives for the configured machine.
+The C++ reader resolves the packed section fields through ELF PC32/PC64
+relocations, retains section coordinates, applies inverted feature tests and
+chooses the last eligible record at each site with the largest original span.
+Replacement instructions keep their logical code addresses; control transfers
+are resolved before rebuilding the CFG. Missing features, unsupported direct
+call alternatives and overlapping sites remain errors. No host CPUID default
+or instruction-text match determines the selection.
+
+MOVS/STOS are decoded instructions lowered to element loops, with REP count,
+pointer updates, zero count and ascending/descending direction preserved.
+Their ordinary memory effects have an IR meaning and need no KOperation.
+The C ABI supplies a clear direction flag on entry and requires it on return;
+raw register callers need their own bound state or an explicit CLD. Arithmetic
+flags are preserved by these instructions. Register aliases retain overlapping
+byte/word state without inventing their unused high bits. Faultable string
+instructions still need the recorded Linux exception recovery semantics.
+
+The census additionally accepts the saved M2 JSON graph, a machine ELF, an
+LLD map, the MC inline-call observations, an object/source TSV, and original
+IR. The pinned boot image can supply a stripped machine ELF when the original
+unstripped `vmlinux` is unavailable. The symbol extents still come from the
+saved map. Its output retains uncertain source attribution and caller ABIs.
+
+Module-level assembly labels and weak aliases are read through LLVM MC.
+Assignments to a single symbol are recorded as possible aliases; the census
+also checks whether alias and target have the same saved image extent and
+whether the target has a C IR body. This is attribution, not admission.
+`module-object` assembles the unchanged module assembly into an ordinary ELF
+object with symbols and relocations; the census can compare its bodies with
+the original image, then the same whole-function lifter consumes it.
+
+```sh
+.build/p-asm-files/module-object input.bc module.o module-report.json
+python3 tools/componentizer/plan/test_asm_module_object.py
+```
+
+The module-assembly report does not guess a prototype or the compilation unit
+of assembly in the merged LTO module. A per-unit bitcode input supplies its
+own source filename. Weak aliases can be overridden by linking and require
+the configured image match before being attributed to their target.
+
+```sh
+.build/p-asm-files/census M2.json image.elf linker.map assembly-calls.json \
+  objects.tsv original.bc census.json
+python3 experiments/p-asm-files/report-census.py census.json \
+  experiments/p-asm-files/CENSUS.md
+```
+
+The differential runner links the actual Linux `.S` object into a native
+oracle and its lifted IR into a separate BPF object. They run in separate KVM
+guests. It uses the existing libbpf C runner, retains raw stock logs and checks
+loaded function records. Native code generation of lifted IR is an optional
+instruction-semantics diagnostic, never an eBPF result. `measure.py` joins the
+C++ emitted source graph and the measured assembly admissions with M2.
+
+Direct assembly tail transfers use symbol/relocation targets and forward the
+current argument registers through the caller's C ABI. The separately lifted
+callee must satisfy that ABI and remains an ordinary linked-body obligation.
+Incompatible declarations, undefined targets, interior labels, conditional
+external branches and transfers with saved registers still on the stack are
+errors. Ordinary assembly CALLs and raw-register tail ABIs remain open.
+
+Local PC-relative references to allocated, read-only ELF sections become
+private LLVM constant byte arrays with the section's alignment. References in
+different lifted functions share the same array and retain their offsets.
+Mutable, external and executable symbols require typed data/code bindings;
+constant sections containing relocations also remain binding obligations.
+
+SSE integer moves, packed dword/qword arithmetic, bitwise operations, byte
+and dword shuffles, shifts and low-lane unpacking use scalar IR lanes. Reads
+precede overlapping writes; legacy writes preserve upper vector-register
+state. These operations preserve integer flags. Aligned memory loads require
+an existing alignment fact. Narrow ABI inputs bind only their supplied bits;
+SSA carries later register definitions across branches and rejects any live
+unknown high bits at a join. Native host diagnostics cover randomized shuffle
+masks, carry, out-of-range shifts, flag preservation and register definitions.
+
+Immediate memory stores use the same MC memory-address operands as register
+stores. `MOV8mi`, `MOV16mi` and `MOV32mi` store their decoded-width constant;
+`MOV64mi32` stores the sign-extended 32-bit immediate as 64 bits. They preserve
+the flags and other register state. Native fixture diagnostics cover unaligned
+addresses, guard bytes, sign extension and condition flags.
+
+The image-matching module-assembly helper is tested with `--pilot module`
+and `.build/p-asm-files/alternative-module.o`. The native oracle exposes its
+local symbol and keeps the original code sections, dropping unrelated export
+and initcall records with undefined C symbols. The completed differential run
+is `results/p-asm-module-store-20261007/`; its driver checks every byte of a
+32-byte stack buffer over 1,024 cases. `nop_func` is available as lifted IR,
+but its empty call is optimized away in the retained control; this fixture
+does not qualify it. The caller that triggers INT3 remains a P7 exception
+context obligation.
+
+Unsupported instructions, live unbound state, unresolved external/indirect
+branches and architectural stack accesses remain compile errors. Exception
+records report their instruction, recovery target and type/data; jump-label
+records require mutable key bindings. Those semantics remain open. There is no native fallback or synthetic
+KOperation declaration. [STATUS.md](../../experiments/p-asm-files/STATUS.md) records the remaining work.
+
+The page-copy batch is reproducible with:
+
+```sh
+python3 experiments/p-asm-files/run-weights.py --pilot page \
+  --lifter .build/p-asm-files/lift \
+  --object .build/u-endstate-kernel/arch/x86/lib/copy_page_64.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-page --results results/p-asm-page-20261007
+python3 experiments/p-asm-files/measure.py \
+  --census .build/p-asm-files/m2-census.json \
+  --emitted-graph results/p-asm-page-20261007/canonical-source-graph.tsv \
+  --outcomes results/p-asm-page-20261007/m2-outcomes-snapshot.json \
+  --run results/p-asm-weights-final-20261007 --run results/p-asm-page-20261007 \
+  --output results/p-asm-page-20261007/closure-measurement.json
+```
+
+`native_alternatives.cpp` is oracle support, not product code. It reads resolved
+Linux records linked into the native executable and applies the saved machine
+features. These pilots select empty replacements; nonempty/native direct-call
+patches are rejected until oracle relocation support is implemented. This keeps
+the native oracle's configured instruction choice aligned with the lifter
+without replacing a function. Guest execution and verifier logs are compressed
+only for serial transport and restored unchanged into each raw run directory.
+
+The SSE Blake2s batch uses `--pilot blake` with the original
+`.build/u-endstate-kernel/lib/crypto/x86/blake2s-core.o`, build directory
+`.build/p-asm-blake-counted` and raw directory
+`results/p-asm-blake-counted-20261007`. Its driver retains the complete private
+state and input arrays. `--diagnose-native-lift` additionally checks native
+code generated from the lifted IR, with LLVM constant initializers retained.
+`blake_review.py` is an independent bounded test, not product code.
+
+The runner applies the C++ `ebpfos-constant-loop-counts` pass after ordinary
+optimization and before BPF code generation. It expresses exact constant loop
+counts from ScalarEvolution as scalar induction variables. It preserves body
+effects and leaves unknown/multiple-exit loops unchanged. The soundness
+argument and observed pointer-loop failure are in
+[constant-loop-counts.md](../idioms/constant-loop-counts.md).
+The compiler diagnostic is `python3 tools/componentizer/idioms/test_constant_loop_counts.py`.
+
+The runner then applies LLVM complete unrolling to exact loops with at most
+16 iterations (IR cost threshold 100,000), recovers integral constant pointer
+offsets, and optimizes again. Constant-pointer recovery turns integer address
+round trips into non-inbounds byte GEPs, including expressions nested beneath
+constant GEPs. LLVM can consequently fold the original read-only permutation
+table. Remaining exact loop counts are expressed again after O2. The rule and
+limits are in [constant-pointer-offsets.md](../idioms/constant-pointer-offsets.md);
+its diagnostic is `python3 tools/componentizer/idioms/test_constant_pointer_offsets.py`.
+The successful SSE regression with this pipeline is
+`results/p-asm-blake-sse-folded-20261007/`.
+
+`--pointer-state` enables pointer-register SSA recovery, exact private-call
+address projections, scaled nonzero guards, guarded narrowing identities,
+pointer identities and coupled pointer/count induction. The pipeline retains
+scalar-derived loop addresses with `llc -disable-lsr` and uses the existing
+dynamic memory-loop expansion after optimization. Each rule has a soundness
+argument in `docs/idioms/`; the compiler diagnostics are:
+
+```sh
+python3 tools/componentizer/idioms/test_pointer_register_state.py
+python3 tools/componentizer/idioms/test_pointer_argument_bits.py
+python3 tools/componentizer/idioms/test_scaled_nonzero_guards.py
+python3 tools/componentizer/idioms/test_guarded_integer_roundtrips.py
+python3 tools/componentizer/idioms/test_pointer_identities.py
+python3 tools/componentizer/idioms/test_pointer_induction.py
+```
+
+The completed original copy/fill batch is reproducible with:
+
+```sh
+python3 experiments/p-asm-files/run-weights.py --pilot memory \
+  --memory-alignment 256 --pointer-state --diagnose-native-lift \
+  --lifter .build/p-asm-files/lift-immediate \
+  --object .build/u-endstate-kernel/arch/x86/lib/memcpy_64.o \
+  --set-object .build/u-endstate-kernel/arch/x86/lib/memset_64.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-memory-narrow-count \
+  --results results/p-asm-memory-narrow-count-20261007
+```
+
+Both native and eBPF fixtures use actual aligned allocations. The data globals
+retain their BTF linkage so libbpf selects a page-aligned mmapable map; the C++
+allocation observer records the actual flags and rejects a missing allocation
+guarantee for the requested alignment. This catches the observed static-map
+allocation bug without changing the assembly body. The batch compares 512
+copy and 512 fill cases, full buffers and return values, and separately loads
+the BPF program in the original canonical guest. See [STATUS.md](../../experiments/p-asm-files/STATUS.md)
+for its scope, retained negative controls and closure remeasurement.
+
+The original local fill entry is isolated by `--memory-set-only`. Both request
+tags test it on the same 512-seed input series, retaining every destination and
+source byte. Its declaration is an explicit standard C ABI test boundary; it
+does not infer original caller constraints where none are observed.
+
+```sh
+python3 experiments/p-asm-files/run-weights.py --pilot memory \
+  --memory-set-only --pointer-state --diagnose-native-lift \
+  --lifter .build/p-asm-files/lift \
+  --object .build/u-endstate-kernel/arch/x86/lib/memset_64.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-set-scaled --results results/p-asm-set-scaled-20261007
+```
+
+The success run retains original native/eBPF differential output and canonical
+stock admission. It qualifies this bounded private fixture; original kernel
+callers and larger lengths have separate compilation/context obligations.
+
+The SHA-NI batch uses the same whole-function lifter and pipeline:
+
+```sh
+python3 tools/componentizer/plan/test_asm_sha256.py
+python3 tools/componentizer/idioms/test_exact_loop_counts.py
+python3 experiments/p-asm-files/test_sha256_review.py
+python3 experiments/p-asm-files/run-weights.py --pilot sha256 \
+  --scheduler source --pointer-state --diagnose-native-lift \
+  --lifter .build/p-asm-sha-ni/lift \
+  --object .build/u-endstate-kernel/lib/crypto/x86/sha256-ni-asm.o \
+  --canonical /workspaces/canonical/20261006-2d3e88d9f \
+  --test-image .build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage \
+  --build .build/p-asm-sha-ni-exact \
+  --results results/p-asm-sha-ni-exact-20261007
+```
+
+SHA instruction opcodes lower to scalar lanes; no compression implementation
+replaces the source body. `--scheduler source` selects LLVM's source-order
+schedule to reduce spills. The runner applies `ebpfos-exact-loop-counts`
+after pointer recovery, expressing only exact counts proved by
+ScalarEvolution. The [opcode rules](../idioms/assembly-sha256.md) and
+[loop proof](../idioms/exact-loop-counts.md) describe their limits.
+The completed batch retains 1,024 separate native/eBPF pairs, full private
+state guards and input bytes, independent numerical review and original
+canonical stock admission. Counts are one or two blocks; zero blocks and
+original kernel caller contexts remain unmeasured.
+
+`--pilot blake --blake-symbol blake2s_compress_avx512` selects the other original
+ELF body. It uses the same private state/input fixtures and independent test
+review. The runner preserves native diagnostics even when BPF code generation
+fails, and never executes a stale object from that failure. The current KVM
+CPU rejects the original AVX512 oracle with an illegal instruction. The
+constant-table pipeline now generates BPF within the stock stack limit and
+passes a canonical stock load plus 1,024 eBPF arithmetic-review cases in
+`results/p-asm-blake-avx-folded-20261007/`. When the native oracle fails, the
+runner preserves these independent BPF diagnostics in `bpf-control.json`,
+returns failure, and creates no qualified differential `summary.json`.
+
+AVX/EVEX vector writes zero upper register lanes; the opcode emitter models
+rotations, byte extension, extraction, permutation indices and immediate
+ternary truth tables with scalar IR. Instruction definitions follow Intel's
+[instruction-set reference](https://www.intel.com/content/dam/develop/external/us/en/documents/319433-024-697869.pdf),
+including VPERMI2D (section 5-590) and VPTERNLOGD (section 5-883). Host EVEX
+checks compare the emitted IR to bounded mathematics; native AVX2 fixtures
+additionally check overlapping register writes and VZEROUPPER effects.
