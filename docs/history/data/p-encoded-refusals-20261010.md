@@ -1,25 +1,11 @@
-# p-encoded-refusals-20261010
+# Expanded encoded-refusal run moved to an archive
 
-Recorded 2026-10-10 from `results/p-encoded-refusals-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/p-encoded-refusals-20261010/`. Inventory observed this expanded directory, but it was absent when selected text inspection began. The [inspection extract](p-encoded-refusals-20261010.001.csv) preserves that absence; no missing command or result is reconstructed.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p encoded refusals 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The same-named [archive record](p-encoded-refusals-20261010.tar.gz.md) preserves the producer's completed scoped compiler check and its initial wrong-function selection. Its findings belong to the retained archive, rather than to an independent second execution.
 
-Recorded command/input/tool observations:
+Current assessment: this is a storage transition, supplying no separate successful experiment. DA did not delete the expanded directory and claims no freed allocation for its disappearance. The archive retains the actual compiler diagnostics for analysis.
 
-- Inspection scope: `raw absent at inspection; no output reconstructed`.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
-
-Key-data format revision: 2.
-
-Reader inspection version: 1.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- No regular raw files were inspected; excluded targets and absent raw supply no execution evidence.
-
-CSV extracts: [p-encoded-refusals-20261010.001.csv](p-encoded-refusals-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
