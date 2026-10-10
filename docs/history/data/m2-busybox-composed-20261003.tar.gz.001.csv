@@ -1,0 +1,711 @@
+member,line_in_preview,record,key,value
+m2-busybox-composed-20261003/oracle/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/oracle/console.log,15,observation,text,Command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/oracle/console.log,15,field,console,ttyS0
+m2-busybox-composed-20261003/oracle/console.log,15,field,panic,-1
+m2-busybox-composed-20261003/oracle/console.log,15,field,init,/init
+m2-busybox-composed-20261003/oracle/console.log,47,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+m2-busybox-composed-20261003/oracle/console.log,159,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/oracle/console.log,159,field,console,ttyS0
+m2-busybox-composed-20261003/oracle/console.log,159,field,panic,-1
+m2-busybox-composed-20261003/oracle/console.log,159,field,init,/init
+m2-busybox-composed-20261003/oracle/console.log,163,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+m2-busybox-composed-20261003/oracle/console.log,173,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+m2-busybox-composed-20261003/oracle/console.log,173,field,HWalign,"64,"
+m2-busybox-composed-20261003/oracle/console.log,173,field,Order,"0-1,"
+m2-busybox-composed-20261003/oracle/console.log,173,field,MinObjects,"0,"
+m2-busybox-composed-20261003/oracle/console.log,173,field,CPUs,"4,"
+m2-busybox-composed-20261003/oracle/console.log,173,field,Nodes,1
+m2-busybox-composed-20261003/oracle/console.log,181,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+m2-busybox-composed-20261003/oracle/console.log,181,field,NR_CPUS,8
+m2-busybox-composed-20261003/oracle/console.log,181,field,nr_cpu_ids,4.
+m2-busybox-composed-20261003/oracle/console.log,191,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m2-busybox-composed-20261003/oracle/console.log,191,field,rcu_fanout_leaf,"16,"
+m2-busybox-composed-20261003/oracle/console.log,191,field,nr_cpu_ids,4
+m2-busybox-composed-20261003/oracle/console.log,193,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/oracle/console.log,193,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/oracle/console.log,193,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/oracle/console.log,195,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/oracle/console.log,195,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/oracle/console.log,195,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/oracle/console.log,213,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m2-busybox-composed-20261003/oracle/console.log,213,field,vector,0x30
+m2-busybox-composed-20261003/oracle/console.log,213,field,apic1,0
+m2-busybox-composed-20261003/oracle/console.log,213,field,pin1,2
+m2-busybox-composed-20261003/oracle/console.log,213,field,apic2,-1
+m2-busybox-composed-20261003/oracle/console.log,213,field,pin2,-1
+m2-busybox-composed-20261003/oracle/console.log,223,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4397.87 BogoMIPS (lpj=8795748)"
+m2-busybox-composed-20261003/oracle/console.log,223,field,lpj,8795748)
+m2-busybox-composed-20261003/oracle/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/oracle/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/oracle/console.log,331,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+m2-busybox-composed-20261003/oracle/console.log,331,field,timestamp_bits,62
+m2-busybox-composed-20261003/oracle/console.log,331,field,max_order,20
+m2-busybox-composed-20261003/oracle/console.log,331,field,bucket_order,0
+m2-busybox-composed-20261003/oracle/console.log,337,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m2-busybox-composed-20261003/oracle/console.log,363,observation,text,COMPOSED_TRACE cpu=0 entries=8322 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,363,field,cpu,0
+m2-busybox-composed-20261003/oracle/console.log,363,field,entries,8322
+m2-busybox-composed-20261003/oracle/console.log,363,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,363,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,363,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,365,observation,text,COMPOSED_TRACE cpu=1 entries=1609 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,365,field,cpu,1
+m2-busybox-composed-20261003/oracle/console.log,365,field,entries,1609
+m2-busybox-composed-20261003/oracle/console.log,365,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,365,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,365,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,367,observation,text,COMPOSED_TRACE cpu=2 entries=3367 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,367,field,cpu,2
+m2-busybox-composed-20261003/oracle/console.log,367,field,entries,3367
+m2-busybox-composed-20261003/oracle/console.log,367,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,367,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,367,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,369,observation,text,COMPOSED_TRACE cpu=3 entries=19439 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,369,field,cpu,3
+m2-busybox-composed-20261003/oracle/console.log,369,field,entries,19439
+m2-busybox-composed-20261003/oracle/console.log,369,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,369,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,369,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,387,observation,text,COMPOSED_ENABLED symbol=irq_fpu_usable
+m2-busybox-composed-20261003/oracle/console.log,387,field,symbol,irq_fpu_usable
+m2-busybox-composed-20261003/oracle/console.log,397,observation,text,COMPOSED_ENABLED symbol=ksoftirqd_should_run
+m2-busybox-composed-20261003/oracle/console.log,397,field,symbol,ksoftirqd_should_run
+m2-busybox-composed-20261003/oracle/console.log,407,observation,text,COMPOSED_ENABLED symbol=__accumulate_pelt_segments
+m2-busybox-composed-20261003/oracle/console.log,407,field,symbol,__accumulate_pelt_segments
+m2-busybox-composed-20261003/oracle/console.log,417,observation,text,COMPOSED_ENABLED symbol=rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/oracle/console.log,417,field,symbol,rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/oracle/console.log,423,observation,text,COMPOSED_TRACE cpu=0 entries=8222 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,423,field,cpu,0
+m2-busybox-composed-20261003/oracle/console.log,423,field,entries,8222
+m2-busybox-composed-20261003/oracle/console.log,423,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,423,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,423,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,425,observation,text,COMPOSED_TRACE cpu=1 entries=1348 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,425,field,cpu,1
+m2-busybox-composed-20261003/oracle/console.log,425,field,entries,1348
+m2-busybox-composed-20261003/oracle/console.log,425,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,425,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,425,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,427,observation,text,COMPOSED_TRACE cpu=2 entries=19376 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,427,field,cpu,2
+m2-busybox-composed-20261003/oracle/console.log,427,field,entries,19376
+m2-busybox-composed-20261003/oracle/console.log,427,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,427,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,427,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,429,observation,text,COMPOSED_TRACE cpu=3 entries=3488 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/oracle/console.log,429,field,cpu,3
+m2-busybox-composed-20261003/oracle/console.log,429,field,entries,3488
+m2-busybox-composed-20261003/oracle/console.log,429,field,overrun,0
+m2-busybox-composed-20261003/oracle/console.log,429,field,commit_overrun,0
+m2-busybox-composed-20261003/oracle/console.log,429,field,dropped,0
+m2-busybox-composed-20261003/oracle/console.log,439,observation,text,COMPOSED_PROVIDER symbol=irq_fpu_usable compiled_calls=1 fallback=0 provider=2 epoch=1
+m2-busybox-composed-20261003/oracle/console.log,439,field,symbol,irq_fpu_usable
+m2-busybox-composed-20261003/oracle/console.log,439,field,compiled_calls,1
+m2-busybox-composed-20261003/oracle/console.log,439,field,fallback,0
+m2-busybox-composed-20261003/oracle/console.log,439,field,provider,2
+m2-busybox-composed-20261003/oracle/console.log,439,field,epoch,1
+m2-busybox-composed-20261003/oracle/console.log,441,observation,text,COMPOSED_PROVIDER symbol=ksoftirqd_should_run compiled_calls=0 fallback=0 provider=0 epoch=0
+m2-busybox-composed-20261003/oracle/console.log,441,field,symbol,ksoftirqd_should_run
+m2-busybox-composed-20261003/oracle/console.log,441,field,compiled_calls,0
+m2-busybox-composed-20261003/oracle/console.log,441,field,fallback,0
+m2-busybox-composed-20261003/oracle/console.log,441,field,provider,0
+m2-busybox-composed-20261003/oracle/console.log,441,field,epoch,0
+m2-busybox-composed-20261003/oracle/console.log,443,observation,text,COMPOSED_PROVIDER symbol=__accumulate_pelt_segments compiled_calls=20 fallback=0 provider=6 epoch=1
+m2-busybox-composed-20261003/oracle/console.log,443,field,symbol,__accumulate_pelt_segments
+m2-busybox-composed-20261003/oracle/console.log,443,field,compiled_calls,20
+m2-busybox-composed-20261003/oracle/console.log,443,field,fallback,0
+m2-busybox-composed-20261003/oracle/console.log,443,field,provider,6
+m2-busybox-composed-20261003/oracle/console.log,443,field,epoch,1
+m2-busybox-composed-20261003/oracle/console.log,445,observation,text,COMPOSED_PROVIDER symbol=rcu_is_cpu_rrupt_from_idle compiled_calls=117 fallback=0 provider=8 epoch=1
+m2-busybox-composed-20261003/oracle/console.log,445,field,symbol,rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/oracle/console.log,445,field,compiled_calls,117
+m2-busybox-composed-20261003/oracle/console.log,445,field,fallback,0
+m2-busybox-composed-20261003/oracle/console.log,445,field,provider,8
+m2-busybox-composed-20261003/oracle/console.log,445,field,epoch,1
+m2-busybox-composed-20261003/oracle/console.log,447,observation,text,COMPOSED_RESULT selected=4 substituted=4 compiled_calls=138 trace_calls=32434 native_trace_calls=32737 share=0.004255 first_divergence=-1
+m2-busybox-composed-20261003/oracle/console.log,447,field,selected,4
+m2-busybox-composed-20261003/oracle/console.log,447,field,substituted,4
+m2-busybox-composed-20261003/oracle/console.log,447,field,compiled_calls,138
+m2-busybox-composed-20261003/oracle/console.log,447,field,trace_calls,32434
+m2-busybox-composed-20261003/oracle/console.log,447,field,native_trace_calls,32737
+m2-busybox-composed-20261003/oracle/console.log,447,field,share,0.004255
+m2-busybox-composed-20261003/oracle/console.log,447,field,first_divergence,-1
+m2-busybox-composed-20261003/oracle/guest-result.txt,1,observation,text,done_second=4
+m2-busybox-composed-20261003/oracle/guest-result.txt,1,field,done_second,4
+m2-busybox-composed-20261003/trial3/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/trial3/console.log,15,observation,text,Command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/trial3/console.log,15,field,console,ttyS0
+m2-busybox-composed-20261003/trial3/console.log,15,field,panic,-1
+m2-busybox-composed-20261003/trial3/console.log,15,field,init,/init
+m2-busybox-composed-20261003/trial3/console.log,47,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+m2-busybox-composed-20261003/trial3/console.log,159,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/trial3/console.log,159,field,console,ttyS0
+m2-busybox-composed-20261003/trial3/console.log,159,field,panic,-1
+m2-busybox-composed-20261003/trial3/console.log,159,field,init,/init
+m2-busybox-composed-20261003/trial3/console.log,163,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+m2-busybox-composed-20261003/trial3/console.log,173,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+m2-busybox-composed-20261003/trial3/console.log,173,field,HWalign,"64,"
+m2-busybox-composed-20261003/trial3/console.log,173,field,Order,"0-1,"
+m2-busybox-composed-20261003/trial3/console.log,173,field,MinObjects,"0,"
+m2-busybox-composed-20261003/trial3/console.log,173,field,CPUs,"4,"
+m2-busybox-composed-20261003/trial3/console.log,173,field,Nodes,1
+m2-busybox-composed-20261003/trial3/console.log,181,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+m2-busybox-composed-20261003/trial3/console.log,181,field,NR_CPUS,8
+m2-busybox-composed-20261003/trial3/console.log,181,field,nr_cpu_ids,4.
+m2-busybox-composed-20261003/trial3/console.log,191,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m2-busybox-composed-20261003/trial3/console.log,191,field,rcu_fanout_leaf,"16,"
+m2-busybox-composed-20261003/trial3/console.log,191,field,nr_cpu_ids,4
+m2-busybox-composed-20261003/trial3/console.log,193,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/trial3/console.log,193,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/trial3/console.log,193,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/trial3/console.log,195,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/trial3/console.log,195,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/trial3/console.log,195,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/trial3/console.log,213,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m2-busybox-composed-20261003/trial3/console.log,213,field,vector,0x30
+m2-busybox-composed-20261003/trial3/console.log,213,field,apic1,0
+m2-busybox-composed-20261003/trial3/console.log,213,field,pin1,2
+m2-busybox-composed-20261003/trial3/console.log,213,field,apic2,-1
+m2-busybox-composed-20261003/trial3/console.log,213,field,pin2,-1
+m2-busybox-composed-20261003/trial3/console.log,223,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4399.24 BogoMIPS (lpj=8798496)"
+m2-busybox-composed-20261003/trial3/console.log,223,field,lpj,8798496)
+m2-busybox-composed-20261003/trial3/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/trial3/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/trial3/console.log,331,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+m2-busybox-composed-20261003/trial3/console.log,331,field,timestamp_bits,62
+m2-busybox-composed-20261003/trial3/console.log,331,field,max_order,20
+m2-busybox-composed-20261003/trial3/console.log,331,field,bucket_order,0
+m2-busybox-composed-20261003/trial3/console.log,337,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m2-busybox-composed-20261003/trial3/console.log,365,observation,text,COMPOSED_TRACE cpu=0 entries=1683 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,365,field,cpu,0
+m2-busybox-composed-20261003/trial3/console.log,365,field,entries,1683
+m2-busybox-composed-20261003/trial3/console.log,365,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,365,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,365,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,367,observation,text,COMPOSED_TRACE cpu=1 entries=8107 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,367,field,cpu,1
+m2-busybox-composed-20261003/trial3/console.log,367,field,entries,8107
+m2-busybox-composed-20261003/trial3/console.log,367,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,367,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,367,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,369,observation,text,COMPOSED_TRACE cpu=2 entries=19440 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,369,field,cpu,2
+m2-busybox-composed-20261003/trial3/console.log,369,field,entries,19440
+m2-busybox-composed-20261003/trial3/console.log,369,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,369,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,369,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,371,observation,text,COMPOSED_TRACE cpu=3 entries=3319 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,371,field,cpu,3
+m2-busybox-composed-20261003/trial3/console.log,371,field,entries,3319
+m2-busybox-composed-20261003/trial3/console.log,371,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,371,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,371,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,389,observation,text,COMPOSED_PUBLISHED symbol=irq_fpu_usable provider=0 epoch=0
+m2-busybox-composed-20261003/trial3/console.log,389,field,symbol,irq_fpu_usable
+m2-busybox-composed-20261003/trial3/console.log,389,field,provider,0
+m2-busybox-composed-20261003/trial3/console.log,389,field,epoch,0
+m2-busybox-composed-20261003/trial3/console.log,399,observation,text,COMPOSED_PUBLISHED symbol=ksoftirqd_should_run provider=0 epoch=0
+m2-busybox-composed-20261003/trial3/console.log,399,field,symbol,ksoftirqd_should_run
+m2-busybox-composed-20261003/trial3/console.log,399,field,provider,0
+m2-busybox-composed-20261003/trial3/console.log,399,field,epoch,0
+m2-busybox-composed-20261003/trial3/console.log,409,observation,text,COMPOSED_PUBLISHED symbol=__accumulate_pelt_segments provider=0 epoch=0
+m2-busybox-composed-20261003/trial3/console.log,409,field,symbol,__accumulate_pelt_segments
+m2-busybox-composed-20261003/trial3/console.log,409,field,provider,0
+m2-busybox-composed-20261003/trial3/console.log,409,field,epoch,0
+m2-busybox-composed-20261003/trial3/console.log,419,observation,text,COMPOSED_PUBLISHED symbol=rcu_is_cpu_rrupt_from_idle provider=0 epoch=0
+m2-busybox-composed-20261003/trial3/console.log,419,field,symbol,rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/trial3/console.log,419,field,provider,0
+m2-busybox-composed-20261003/trial3/console.log,419,field,epoch,0
+m2-busybox-composed-20261003/trial3/console.log,423,observation,text,COMPOSED_TRACE cpu=0 entries=8714 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,423,field,cpu,0
+m2-busybox-composed-20261003/trial3/console.log,423,field,entries,8714
+m2-busybox-composed-20261003/trial3/console.log,423,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,423,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,423,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,425,observation,text,COMPOSED_TRACE cpu=1 entries=1305 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,425,field,cpu,1
+m2-busybox-composed-20261003/trial3/console.log,425,field,entries,1305
+m2-busybox-composed-20261003/trial3/console.log,425,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,425,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,425,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,427,observation,text,COMPOSED_TRACE cpu=2 entries=19634 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,427,field,cpu,2
+m2-busybox-composed-20261003/trial3/console.log,427,field,entries,19634
+m2-busybox-composed-20261003/trial3/console.log,427,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,427,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,427,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,429,observation,text,COMPOSED_TRACE cpu=3 entries=3464 overrun=0 commit_overrun=0 dropped=0
+m2-busybox-composed-20261003/trial3/console.log,429,field,cpu,3
+m2-busybox-composed-20261003/trial3/console.log,429,field,entries,3464
+m2-busybox-composed-20261003/trial3/console.log,429,field,overrun,0
+m2-busybox-composed-20261003/trial3/console.log,429,field,commit_overrun,0
+m2-busybox-composed-20261003/trial3/console.log,429,field,dropped,0
+m2-busybox-composed-20261003/trial3/console.log,439,observation,text,COMPOSED_PROVIDER symbol=irq_fpu_usable compiled_calls=1 fallback=0
+m2-busybox-composed-20261003/trial3/console.log,439,field,symbol,irq_fpu_usable
+m2-busybox-composed-20261003/trial3/console.log,439,field,compiled_calls,1
+m2-busybox-composed-20261003/trial3/console.log,439,field,fallback,0
+m2-busybox-composed-20261003/trial3/console.log,441,observation,text,COMPOSED_PROVIDER symbol=ksoftirqd_should_run compiled_calls=0 fallback=0
+m2-busybox-composed-20261003/trial3/console.log,441,field,symbol,ksoftirqd_should_run
+m2-busybox-composed-20261003/trial3/console.log,441,field,compiled_calls,0
+m2-busybox-composed-20261003/trial3/console.log,441,field,fallback,0
+m2-busybox-composed-20261003/trial3/console.log,443,observation,text,COMPOSED_PROVIDER symbol=__accumulate_pelt_segments compiled_calls=22 fallback=0
+m2-busybox-composed-20261003/trial3/console.log,443,field,symbol,__accumulate_pelt_segments
+m2-busybox-composed-20261003/trial3/console.log,443,field,compiled_calls,22
+m2-busybox-composed-20261003/trial3/console.log,443,field,fallback,0
+m2-busybox-composed-20261003/trial3/console.log,445,observation,text,COMPOSED_PROVIDER symbol=rcu_is_cpu_rrupt_from_idle compiled_calls=117 fallback=0
+m2-busybox-composed-20261003/trial3/console.log,445,field,symbol,rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/trial3/console.log,445,field,compiled_calls,117
+m2-busybox-composed-20261003/trial3/console.log,445,field,fallback,0
+m2-busybox-composed-20261003/trial3/console.log,453,observation,text,"TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'."
+m2-busybox-composed-20261003/trial3/console.log,453,field,tsc,unstable'.
+m2-busybox-composed-20261003/trial3/console.log,459,observation,text,COMPOSED_RESULT selected=4 substituted=4 compiled_calls=140 trace_calls=33117 native_trace_calls=32549 share=0.004227 first_divergence=-1
+m2-busybox-composed-20261003/trial3/console.log,459,field,selected,4
+m2-busybox-composed-20261003/trial3/console.log,459,field,substituted,4
+m2-busybox-composed-20261003/trial3/console.log,459,field,compiled_calls,140
+m2-busybox-composed-20261003/trial3/console.log,459,field,trace_calls,33117
+m2-busybox-composed-20261003/trial3/console.log,459,field,native_trace_calls,32549
+m2-busybox-composed-20261003/trial3/console.log,459,field,share,0.004227
+m2-busybox-composed-20261003/trial3/console.log,459,field,first_divergence,-1
+m2-busybox-composed-20261003/trial3/guest-result.txt,1,observation,text,done_second=4
+m2-busybox-composed-20261003/trial3/guest-result.txt,1,field,done_second,4
+m2-busybox-composed-20261003/trial1/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/trial1/console.log,15,observation,text,Command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/trial1/console.log,15,field,console,ttyS0
+m2-busybox-composed-20261003/trial1/console.log,15,field,panic,-1
+m2-busybox-composed-20261003/trial1/console.log,15,field,init,/init
+m2-busybox-composed-20261003/trial1/console.log,47,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+m2-busybox-composed-20261003/trial1/console.log,159,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/trial1/console.log,159,field,console,ttyS0
+m2-busybox-composed-20261003/trial1/console.log,159,field,panic,-1
+m2-busybox-composed-20261003/trial1/console.log,159,field,init,/init
+m2-busybox-composed-20261003/trial1/console.log,163,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+m2-busybox-composed-20261003/trial1/console.log,173,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+m2-busybox-composed-20261003/trial1/console.log,173,field,HWalign,"64,"
+m2-busybox-composed-20261003/trial1/console.log,173,field,Order,"0-1,"
+m2-busybox-composed-20261003/trial1/console.log,173,field,MinObjects,"0,"
+m2-busybox-composed-20261003/trial1/console.log,173,field,CPUs,"4,"
+m2-busybox-composed-20261003/trial1/console.log,173,field,Nodes,1
+m2-busybox-composed-20261003/trial1/console.log,181,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+m2-busybox-composed-20261003/trial1/console.log,181,field,NR_CPUS,8
+m2-busybox-composed-20261003/trial1/console.log,181,field,nr_cpu_ids,4.
+m2-busybox-composed-20261003/trial1/console.log,191,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m2-busybox-composed-20261003/trial1/console.log,191,field,rcu_fanout_leaf,"16,"
+m2-busybox-composed-20261003/trial1/console.log,191,field,nr_cpu_ids,4
+m2-busybox-composed-20261003/trial1/console.log,193,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/trial1/console.log,193,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/trial1/console.log,193,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/trial1/console.log,195,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/trial1/console.log,195,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/trial1/console.log,195,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/trial1/console.log,213,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m2-busybox-composed-20261003/trial1/console.log,213,field,vector,0x30
+m2-busybox-composed-20261003/trial1/console.log,213,field,apic1,0
+m2-busybox-composed-20261003/trial1/console.log,213,field,pin1,2
+m2-busybox-composed-20261003/trial1/console.log,213,field,apic2,-1
+m2-busybox-composed-20261003/trial1/console.log,213,field,pin2,-1
+m2-busybox-composed-20261003/trial1/console.log,223,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4398.99 BogoMIPS (lpj=8797984)"
+m2-busybox-composed-20261003/trial1/console.log,223,field,lpj,8797984)
+m2-busybox-composed-20261003/trial1/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/trial1/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/trial1/console.log,331,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+m2-busybox-composed-20261003/trial1/console.log,331,field,timestamp_bits,62
+m2-busybox-composed-20261003/trial1/console.log,331,field,max_order,20
+m2-busybox-composed-20261003/trial1/console.log,331,field,bucket_order,0
+m2-busybox-composed-20261003/trial1/console.log,337,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m2-busybox-composed-20261003/trial1/console.log,365,observation,text,COMPOSED_FAIL native command or trace
+m2-busybox-composed-20261003/kernel-build.log,51,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
+m2-busybox-composed-20261003/eligibility.tsv,0,json,rows,52
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns.length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[0],function
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[1],eligible
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[2],return
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[3],arguments
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[4],reason
+m2-busybox-composed-20261003/eligibility.tsv,0,json,malformed_rows,0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,header_recognized,true
+m2-busybox-composed-20261003/eligibility.tsv,0,json,counts.reason.,4
+m2-busybox-composed-20261003/eligibility.tsv,0,json,counts.reason.void_result,19
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 300 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 262 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,counts.reason.unsupported integer size 8,2
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4901 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.entity_lag: expected one BTF FUNC, found 0",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4133 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 445 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 114 is PTR, not an integer",3
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 1087 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 205 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 7860 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 184 is PTR, not an integer",3
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 61 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 1219 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 46597 is STRUCT, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 139 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 31267 is ENUM, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4444 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.sane_fdtable_size: expected one BTF FUNC, found 0",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 363 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.init_once.15434: expected one BTF FUNC, found 0",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 1598 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 815 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes.length,0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows.length,52
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][0],irq_fpu_usable
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][2],u8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][0],fpstate_reset
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][0],sighand_ctor
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][0],ksoftirqd_should_run
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][2],s32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][3],u32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][0],sigaction_compat_abi
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][0],pid_vnr
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][4],"BTF type 300 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][0],get_pid_task
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][4],"BTF type 262 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][0],__x64_sys_rseq
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][4],unsupported integer size 8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][0],notifier_call_chain
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][4],"BTF type 4901 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][0],entity_lag
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][4],"entity_lag: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][0],sched_use_asym_prio
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][4],"BTF type 4133 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][0],arch_cpu_idle_exit
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][0],__accumulate_pelt_segments
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][2],u32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][3],"u64,u32,u32"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][0],calc_global_load
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][0],calc_global_load_tick
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][0],rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][2],s32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][0],rcu_gpnum_ovf
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][0],set_normalized_timespec64
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][0],calc_wheel_index
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][4],"BTF type 445 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][0],__hrtimer_get_next_event
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][4],unsupported integer size 8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][0],shmem_file_open
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][4],"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][0],shmem_init_inode
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][0],pcpu_block_update
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][0],workingset_activation
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][0],is_valid_gup_args
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][4],"BTF type 1087 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][0],vm_stat_account
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][0],mprotect_folio_pte_batch
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][4],"BTF type 205 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][0],__zone_watermark_ok
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][4],"BTF type 7860 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][0],kernel_init_pages
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][0],prep_compound_page
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][0],memfd_check_seals_mmap
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][4],"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][0],rw_verify_area
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][4],"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][0],init_file
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][4],"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][0],exact_match
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][4],"BTF type 61 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][0],exact_lock
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][4],"BTF type 4 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][0],bprm_stack_limits
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][4],"BTF type 1219 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][0],count
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][4],"BTF type 46597 is STRUCT, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][0],d_op_flags
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][4],"BTF type 139 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][0],d_flags_for_inode
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][4],"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][0],find_submount
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][4],"BTF type 31267 is ENUM, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][0],inode_just_drop
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][4],"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][0],inode_init_owner
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][0],__file_ref_put
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][4],"BTF type 4444 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][0],sane_fdtable_size
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][4],"sane_fdtable_size: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][0],count_mounts
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][4],"BTF type 363 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][0],init_once.15434
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][4],"init_once.15434: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][0],kernfs_active
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][4],"BTF type 1598 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][0],chacha_permute
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][0],chacha_block_generic
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][0],do_output_char
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][4],"BTF type 815 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][0],__uart_start
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][0],fast_mix
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][4],void_result
+m2-busybox-composed-20261003/trial2/console.log,13,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/trial2/console.log,15,observation,text,Command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/trial2/console.log,15,field,console,ttyS0
+m2-busybox-composed-20261003/trial2/console.log,15,field,panic,-1
+m2-busybox-composed-20261003/trial2/console.log,15,field,init,/init
+m2-busybox-composed-20261003/trial2/console.log,47,observation,text,last_pfn = 0xbffe0 max_arch_pfn = 0x400000000
+m2-busybox-composed-20261003/trial2/console.log,159,observation,text,Kernel command line: console=ttyS0 panic=-1 init=/init
+m2-busybox-composed-20261003/trial2/console.log,159,field,console,ttyS0
+m2-busybox-composed-20261003/trial2/console.log,159,field,panic,-1
+m2-busybox-composed-20261003/trial2/console.log,159,field,init,/init
+m2-busybox-composed-20261003/trial2/console.log,163,observation,text,printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+m2-busybox-composed-20261003/trial2/console.log,173,observation,text,"SLUB: HWalign=64, Order=0-1, MinObjects=0, CPUs=4, Nodes=1"
+m2-busybox-composed-20261003/trial2/console.log,173,field,HWalign,"64,"
+m2-busybox-composed-20261003/trial2/console.log,173,field,Order,"0-1,"
+m2-busybox-composed-20261003/trial2/console.log,173,field,MinObjects,"0,"
+m2-busybox-composed-20261003/trial2/console.log,173,field,CPUs,"4,"
+m2-busybox-composed-20261003/trial2/console.log,173,field,Nodes,1
+m2-busybox-composed-20261003/trial2/console.log,181,observation,text,rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+m2-busybox-composed-20261003/trial2/console.log,181,field,NR_CPUS,8
+m2-busybox-composed-20261003/trial2/console.log,181,field,nr_cpu_ids,4.
+m2-busybox-composed-20261003/trial2/console.log,191,observation,text,"rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4"
+m2-busybox-composed-20261003/trial2/console.log,191,field,rcu_fanout_leaf,"16,"
+m2-busybox-composed-20261003/trial2/console.log,191,field,nr_cpu_ids,4
+m2-busybox-composed-20261003/trial2/console.log,193,observation,text,RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/trial2/console.log,193,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/trial2/console.log,193,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/trial2/console.log,195,observation,text,RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+m2-busybox-composed-20261003/trial2/console.log,195,field,rcu_task_cb_adjust,1
+m2-busybox-composed-20261003/trial2/console.log,195,field,rcu_task_cpu_ids,4.
+m2-busybox-composed-20261003/trial2/console.log,213,observation,text,..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+m2-busybox-composed-20261003/trial2/console.log,213,field,vector,0x30
+m2-busybox-composed-20261003/trial2/console.log,213,field,apic1,0
+m2-busybox-composed-20261003/trial2/console.log,213,field,pin1,2
+m2-busybox-composed-20261003/trial2/console.log,213,field,apic2,-1
+m2-busybox-composed-20261003/trial2/console.log,213,field,pin2,-1
+m2-busybox-composed-20261003/trial2/console.log,223,observation,text,"Calibrating delay loop (skipped), value calculated using timer frequency.. 4399.22 BogoMIPS (lpj=8798456)"
+m2-busybox-composed-20261003/trial2/console.log,223,field,lpj,8798456)
+m2-busybox-composed-20261003/trial2/console.log,315,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/trial2/console.log,319,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/trial2/console.log,331,observation,text,workingset: timestamp_bits=62 (anon: 58) max_order=20 bucket_order=0 (anon: 0)
+m2-busybox-composed-20261003/trial2/console.log,331,field,timestamp_bits,62
+m2-busybox-composed-20261003/trial2/console.log,331,field,max_order,20
+m2-busybox-composed-20261003/trial2/console.log,331,field,bucket_order,0
+m2-busybox-composed-20261003/trial2/console.log,337,observation,text,"serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
+m2-busybox-composed-20261003/trial2/console.log,363,observation,text,COMPOSED_FAIL native command or trace
