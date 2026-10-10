@@ -1,5 +1,14 @@
 # A counted circular walk exhausted verification work with a per-visit branch
 
+A small visit count, bounded circular accesses and correct native results did
+not keep stock verification within its work budget. Source-equivalent
+arithmetic admitted this fixture, while the branch form exhausted that budget.
+
+## What happened
+
+On 2026-10-10, [6c5bf834](https://github.com/eunomia-bpf/ebpfos/commit/6c5bf834)
+published the real KVM experiment, executed sources and extracts below.
+
 The [PX2 changing-direction prototype](../../experiments/proto/bpf-loop-changing-direction/README.md)
 captures a visit count masked to 0–255 and starts at ring index zero.
 After each record call, it reads a command byte whose low bit chooses a
@@ -46,6 +55,8 @@ positions bounded to ±255. Inputs, count and commands stay unchanged;
 Bounded snapshots do not prove every store, fault, concurrent command mutation
 or Linux behavior. Native entries are each 279 bytes; no timing is measured.
 
+## Root cause
+
 A small bounded loop and correct native results do not establish affordable
 stock verification. Changing direction every visit admits in the arithmetic
 fixture while the source-equivalent branch fixture reaches the work budget.
@@ -62,3 +73,44 @@ log, compiler IR, executed sources, admitted public code dumps and generated
 work. Its adjacent 17 CSVs total 723,966 bytes, including both verdicts,
 the rejection tail and every bounded match/input/order/command sequence.
 All seven executed sources match the published snapshots.
+
+## Options and trade-offs
+
+- Preserve the branch form. It needs little compiler effort and retains the
+  tested unsigned circular semantics, but this closure rejects under the stock
+  budget. Native correctness cannot replace admission.
+- Express the update arithmetically. This fixture admits and matches both
+  native forms and the oracle. A general compiler rule needs proof of widths,
+  wrap, load order and effects to fit [P3/P4/P6](../design.md). No timings show
+  it executes faster. The changed width, branches and call order prevent
+  attribution of the verification gap to a single branch.
+- Reduce the maximum visit count. That is a possible diagnostic, not an
+  established result here; arbitrarily capping a Linux traversal changes its
+  behavior. Raising the budget or concealing control flow in rewritten bytecode
+  violates [the safety invariant](../../AGENTS.md).
+
+## Decision and rule location
+
+Retain both verdicts as a bounded prototype fact, without a product lowering or
+WK gain. [AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics;
+[design P3/P4/P6](../design.md) owns static proof and source preservation.
+The [prototype analysis](../../experiments/proto/bpf-loop-changing-direction/README.md),
+[admission CSV](../../experiments/proto/bpf-loop-changing-direction/admission.csv)
+and [execution CSV](../../experiments/proto/bpf-loop-changing-direction/execution.csv)
+own this measurement. The cause of the verifier's different pruning remains
+unresolved; assigning it to one emitted difference would be an inference.
+
+## Notice it early
+
+Load both complete closures before concluding from a small count or static
+text. Retain the first rejection, distinguish processed work from emitted size,
+and compare IR widths, branches and call order together. Rejected counters are
+budget-stopped observations; absent loaded/JIT data cannot be reconstructed as
+an executed result.
+
+## Related lessons
+
+[Captured forward/backward direction](px2-bidirectional-counted-cursor.md),
+[zero stride with an independent count](px2-zero-stride-counted-traversal.md),
+[proof work versus state counts](px2-loop-exit-proof-work-versus-states.md),
+[zero-gain probes](zero-gain-probes.md).
