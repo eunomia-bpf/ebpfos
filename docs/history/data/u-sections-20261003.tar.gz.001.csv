@@ -10,6 +10,7 @@ u-sections-20261003/alt-selected-final.tsv,0,json,columns[5],side_effect
 u-sections-20261003/alt-selected-final.tsv,0,json,columns[6],call_kind
 u-sections-20261003/alt-selected-final.tsv,0,json,malformed_rows,0
 u-sections-20261003/alt-selected-final.tsv,0,json,header_recognized,false
+u-sections-20261003/alt-selected-final.tsv,0,json,preface.length,0
 u-sections-20261003/alt-selected-final.tsv,0,json,schema_known,true
 u-sections-20261003/alt-selected-final.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/alt-selected-final.tsv,0,json,counts.kind.module_asm,14212
@@ -31,6 +32,7 @@ u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,columns[5],side_effect
 u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/whole-forms.tsv,0,json,counts.kind.module_asm,15527
@@ -56,6 +58,7 @@ u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,columns[9],cons
 u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,columns[10],unit
 u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,header_recognized,true
+u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,schema_source,named header
 u-sections-20261003/canonical-aux/inventory/functions.tsv,0,json,outcomes.length,0
@@ -80,6 +83,7 @@ u-sections-20261003/canonical-aux/preflight.tsv,0,json,columns[2],reason_functio
 u-sections-20261003/canonical-aux/preflight.tsv,0,json,columns[3],koperation_class
 u-sections-20261003/canonical-aux/preflight.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/preflight.tsv,0,json,header_recognized,true
+u-sections-20261003/canonical-aux/preflight.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/preflight.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/preflight.tsv,0,json,schema_source,named header
 u-sections-20261003/canonical-aux/preflight.tsv,0,json,counts.reason_id.5304,3212
@@ -2315,6 +2319,7 @@ u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12314/forms.tsv,0,json,counts.kind.asm,80
@@ -2386,6 +2391,7 @@ u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4792/forms.tsv,0,json,counts.kind.asm,51
@@ -2456,6 +2462,7 @@ u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4795/forms.tsv,0,json,counts.kind.asm,52
@@ -2498,6 +2505,7 @@ u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/2512/forms.tsv,0,json,counts.kind.asm,47
@@ -2555,6 +2563,7 @@ u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4761/forms.tsv,0,json,counts.kind.asm,43
@@ -2609,6 +2618,7 @@ u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/3260/forms.tsv,0,json,counts.kind.asm,44
@@ -2654,6 +2664,7 @@ u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/3196/forms.tsv,0,json,counts.kind.asm,47
@@ -2692,6 +2703,7 @@ u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/13311/forms.tsv,0,json,counts.kind.asm,46
@@ -2727,6 +2739,7 @@ u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/18252/forms.tsv,0,json,counts.kind.asm,62
@@ -2761,6 +2774,7 @@ u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6430/forms.tsv,0,json,counts.kind.asm,19
@@ -2815,6 +2829,7 @@ u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/10376/forms.tsv,0,json,counts.kind.asm,57
@@ -2861,6 +2876,7 @@ u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4393/forms.tsv,0,json,counts.kind.asm,45
@@ -2907,6 +2923,7 @@ u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/13456/forms.tsv,0,json,counts.kind.asm,61
@@ -2944,6 +2961,7 @@ u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12484/forms.tsv,0,json,counts.kind.asm,14
@@ -3016,6 +3034,7 @@ u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12985/forms.tsv,0,json,counts.kind.asm,5
@@ -3049,6 +3068,7 @@ u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/18098/forms.tsv,0,json,counts.kind.asm,40
@@ -3100,6 +3120,7 @@ u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6302/forms.tsv,0,json,counts.kind.asm,44
@@ -3142,6 +3163,7 @@ u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6340/forms.tsv,0,json,counts.kind.asm,57
@@ -3180,6 +3202,7 @@ u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5029/forms.tsv,0,json,counts.kind.asm,5
@@ -3212,6 +3235,7 @@ u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/11259/forms.tsv,0,json,counts.kind.asm,65
@@ -3255,6 +3279,7 @@ u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4789/forms.tsv,0,json,counts.kind.asm,51
@@ -3346,6 +3371,7 @@ u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5734/forms.tsv,0,json,counts.kind.asm,51
@@ -3386,6 +3412,7 @@ u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/3586/forms.tsv,0,json,counts.kind.asm,45
@@ -3453,6 +3480,7 @@ u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12973/forms.tsv,0,json,counts.kind.asm,66
@@ -3539,6 +3567,7 @@ u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/3172/forms.tsv,0,json,counts.kind.asm,45
@@ -3579,6 +3608,7 @@ u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5044/forms.tsv,0,json,counts.kind.asm,38
@@ -3625,6 +3655,7 @@ u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4497/forms.tsv,0,json,counts.kind.asm,49
@@ -3682,6 +3713,7 @@ u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4308/forms.tsv,0,json,counts.kind.asm,52
@@ -3768,6 +3800,7 @@ u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5735/forms.tsv,0,json,counts.kind.asm,44
@@ -3831,6 +3864,7 @@ u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4467/forms.tsv,0,json,counts.kind.asm,49
@@ -3887,6 +3921,7 @@ u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/11015/forms.tsv,0,json,counts.kind.asm,61
@@ -3961,6 +3996,7 @@ u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12976/forms.tsv,0,json,counts.kind.asm,57
@@ -4037,6 +4073,7 @@ u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4465/forms.tsv,0,json,counts.kind.asm,52
@@ -4085,6 +4122,7 @@ u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12977/forms.tsv,0,json,counts.kind.asm,50
@@ -4136,6 +4174,7 @@ u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/17612/forms.tsv,0,json,counts.kind.asm,44
@@ -4176,6 +4215,7 @@ u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/14216/forms.tsv,0,json,counts.kind.asm,44
@@ -4220,6 +4260,7 @@ u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4304/forms.tsv,0,json,counts.kind.asm,23
@@ -4260,6 +4301,7 @@ u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/10434/forms.tsv,0,json,counts.kind.asm,62
@@ -4316,6 +4358,7 @@ u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12526/forms.tsv,0,json,counts.kind.asm,6
@@ -4350,6 +4393,7 @@ u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12476/forms.tsv,0,json,counts.kind.asm,14
@@ -4387,6 +4431,7 @@ u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4684/forms.tsv,0,json,counts.kind.asm,87
@@ -4437,6 +4482,7 @@ u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12856/forms.tsv,0,json,counts.kind.asm,11
@@ -4503,6 +4549,7 @@ u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4382/forms.tsv,0,json,counts.kind.asm,110
@@ -4542,6 +4589,7 @@ u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4745/forms.tsv,0,json,counts.kind.asm,23
@@ -4693,6 +4741,7 @@ u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6335/forms.tsv,0,json,counts.kind.asm,74
@@ -4752,6 +4801,7 @@ u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/13502/forms.tsv,0,json,counts.kind.asm,11
@@ -4780,6 +4830,7 @@ u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4309/forms.tsv,0,json,counts.kind.asm,22
@@ -4827,6 +4878,7 @@ u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/14061/forms.tsv,0,json,counts.kind.asm,78
@@ -4869,6 +4921,7 @@ u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/12881/forms.tsv,0,json,counts.kind.asm,54
@@ -4908,6 +4961,7 @@ u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,rows,0
 u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,columns.length,0
 u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,schema_source,empty table
 u-sections-20261003/canonical-aux/work/13670/forms.tsv,0,json,outcomes.length,0
@@ -4961,6 +5015,7 @@ u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6455/forms.tsv,0,json,counts.kind.asm,5
@@ -5046,6 +5101,7 @@ u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4826/forms.tsv,0,json,counts.kind.asm,43
@@ -5113,6 +5169,7 @@ u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4302/forms.tsv,0,json,counts.kind.asm,45
@@ -5176,6 +5233,7 @@ u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5035/forms.tsv,0,json,counts.kind.asm,55
@@ -5210,6 +5268,7 @@ u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4502/forms.tsv,0,json,counts.kind.asm,58
@@ -5247,6 +5306,7 @@ u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4810/forms.tsv,0,json,counts.kind.asm,52
@@ -5303,6 +5363,7 @@ u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/10956/forms.tsv,0,json,counts.kind.asm,45
@@ -5345,6 +5406,7 @@ u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6342/forms.tsv,0,json,counts.kind.asm,44
@@ -5457,6 +5519,7 @@ u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/4762/forms.tsv,0,json,counts.kind.asm,43
@@ -5503,6 +5566,7 @@ u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,columns[5],side_ef
 u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/13244/forms.tsv,0,json,counts.kind.asm,56
@@ -5618,6 +5682,7 @@ u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5039/forms.tsv,0,json,counts.kind.asm,5
@@ -5645,6 +5710,7 @@ u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/5045/forms.tsv,0,json,counts.kind.asm,37
@@ -5703,6 +5769,7 @@ u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,columns[5],side_eff
 u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,columns[6],call_kind
 u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,schema_source,tools/componentizer/plan/x86_ir_pass.cpp: Inventory and whole_kernel/preflight.py
 u-sections-20261003/canonical-aux/work/6301/forms.tsv,0,json,counts.kind.asm,51
@@ -5741,6 +5808,7 @@ u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,rows,0
 u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,columns.length,0
 u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,header_recognized,false
+u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,schema_source,empty table
 u-sections-20261003/canonical-aux/work/14919/forms.tsv,0,json,outcomes.length,0
@@ -5782,6 +5850,7 @@ u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,columns[9],constan
 u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,columns[10],unit
 u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,header_recognized,true
+u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,schema_source,named header
 u-sections-20261003/canonical-aux/stream/functions.tsv,0,json,outcomes.length,0
@@ -5818,6 +5887,7 @@ u-sections-20261003/canonical-aux/coverage.tsv,0,json,columns[14],koperation_cla
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,columns[15],evidence
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,malformed_rows,0
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,header_recognized,true
+u-sections-20261003/canonical-aux/coverage.tsv,0,json,preface.length,0
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,schema_known,true
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,schema_source,named header
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,counts.first_failure.unmapped_x86_operation,676
@@ -8514,63 +8584,3 @@ u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[892].id,14060
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[892].function,prepend
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[892].first_failure,
 u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[893].id,14061
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[893].function,d_path
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[893].first_failure,unmapped_inline_asm
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[894].id,14062
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[894].function,prepend_path
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[894].first_failure,unresolved_external_btf
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[895].id,14072
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[895].function,copy_fs_struct
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[895].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[896].id,14073
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[896].function,free_fs_struct
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[896].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[897].id,14077
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[897].function,exit_fs
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[897].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[898].id,14122
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[898].function,vfs_parse_monolithic_sep
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[898].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[899].id,14123
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[899].function,vfs_parse_fs_qstr
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[899].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[900].id,14124
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[900].function,vfs_parse_fs_param
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[900].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[901].id,14126
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[901].function,vfs_parse_fs_param_source
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[901].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[902].id,14128
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[902].function,put_fs_context
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[902].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[903].id,14132
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[903].function,alloc_fs_context
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[903].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[904].id,14139
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[904].function,lookup_constant
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[904].first_failure,verifier_invalid_access
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[905].id,14152
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[905].function,__fs_parse
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[905].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[906].id,14204
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[906].function,pidfs_add_pid
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[906].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[907].id,14206
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[907].function,pidfs_remove_pid
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[907].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[908].id,14207
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[908].function,pidfs_free_pid
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[908].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[909].id,14216
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[909].function,pidfs_exit
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[909].first_failure,unmapped_inline_asm
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[910].id,14282
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[910].function,load_script
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[910].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[911].id,14285
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[911].function,load_elf_binary
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[911].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[912].id,14286
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[912].function,load_elf_phdrs
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[912].first_failure,unmapped_x86_operation
-u-sections-20261003/canonical-aux/coverage.tsv,0,json,outcomes[913].id,14289

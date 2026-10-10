@@ -22,14 +22,14 @@ Observed results (source statements, including failed attempts):
 
 - `u-imports-typed-entry-20261002/kvm/guest.log`: libbpf: prog 'ops_provider': failed to load: -22
 - `u-imports-typed-entry-20261002/kvm/guest.log`: libbpf: failed to load object '/objects/debugfs-typed.o'
-- `u-imports-typed-entry-20261002/state-roots.tsv`: rows=789
+- `u-imports-typed-entry-20261002/state-roots.tsv`: rows=788
 - `u-imports-typed-entry-20261002/tracefs-read-write-package/missing-file-methods.tsv`: rows=0
 - `u-imports-typed-entry-20261002/tracefs-read-write-package/unsupported-methods.tsv`: rows=0
 - `u-imports-typed-entry-20261002.tar.gz:artifact-counts`: member_bytes=55897369
 - `u-imports-typed-entry-20261002.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=20
 - `u-imports-typed-entry-20261002.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=3
 
-The extract contains 4,317 observation/field/table rows from 15 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
@@ -39,11 +39,14 @@ Identical selected lines within one log are stored once with occurrence count an
 
 Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
 
+Key-data format revision: 2.
+
 Reader inspection version: 9.
+
+Table format revision: 2.
 
 Extraction limitations; raw is retained for further review:
 
-- u-imports-typed-entry-20261002/state-roots.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-imports-typed-entry-20261002/empty-bound-pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
 This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.

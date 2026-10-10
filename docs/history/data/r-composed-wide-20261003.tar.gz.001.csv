@@ -330,6 +330,7 @@ r-composed-wide-20261003/all-build.tsv,0,json,columns[2],entry
 r-composed-wide-20261003/all-build.tsv,0,json,columns[3],detail
 r-composed-wide-20261003/all-build.tsv,0,json,malformed_rows,0
 r-composed-wide-20261003/all-build.tsv,0,json,header_recognized,true
+r-composed-wide-20261003/all-build.tsv,0,json,preface.length,0
 r-composed-wide-20261003/all-build.tsv,0,json,schema_known,true
 r-composed-wide-20261003/all-build.tsv,0,json,schema_source,named header
 r-composed-wide-20261003/all-build.tsv,0,json,outcomes.length,0
@@ -1061,6 +1062,7 @@ r-composed-wide-20261003/kop-current.tsv,0,json,columns[0],column_1
 r-composed-wide-20261003/kop-current.tsv,0,json,columns[1],column_2
 r-composed-wide-20261003/kop-current.tsv,0,json,malformed_rows,0
 r-composed-wide-20261003/kop-current.tsv,0,json,header_recognized,false
+r-composed-wide-20261003/kop-current.tsv,0,json,preface.length,0
 r-composed-wide-20261003/kop-current.tsv,0,json,schema_known,false
 r-composed-wide-20261003/kop-current.tsv,0,json,schema_source,unknown
 r-composed-wide-20261003/kop-current.tsv,0,json,outcomes.length,0
