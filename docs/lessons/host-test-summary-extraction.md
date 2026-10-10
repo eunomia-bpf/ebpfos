@@ -31,3 +31,7 @@ Spot-check a retained log's final summary when extraction says no outcomes. Reco
 ## Related lessons
 
 [Outcome-column selection](result-outcome-column-selection.md), [header recognition](headerless-result-tables.md), [finite switching models](switching-proof-scope.md), [publication before deletion](raw-retention-before-data-publication.md).
+
+## Follow-up: inventory output labeled as an invocation
+
+The [per-CPU capacity record](../history/data/m2-percpu-capacity-round-20261007.tar.gz.md) called a selected source-recheck row an invocation/tool observation. Reading the retained `source-recheck/command-2.log` gives only `static_key_false\t4` and `arch_hybrid_cpu_scale\t16`: symbol/count inventory output. The adjacent key CSV preserves those observations; the analysis now labels their actual scope. A command-like filename does not make its output a command. This is a record-only correction, with no recovered tool identity or new execution, and no generic reader repair is claimed.
