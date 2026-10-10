@@ -83,6 +83,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Field permission did not establish stored-value safety](lessons/px2-field-authority-value-type.md) — An experimental destination-field table admitted an invalid integer value into a pointer field.
 - [Small loops can exhaust stock verifier proof work](lessons/px2-loop-proof-work.md) — Ten-to-fifteen-instruction fixtures reached the processed-instruction limit despite tiny static code.
 - [Kernel privilege did not identify the active GS base](lessons/swapgs-active-base-state.md) — SWAPGS changed the mapped owner without changing CPL, so bounds alone missed the wrong owner.
+- [Folding a signed-index bias lost the verifier’s address bounds](lessons/signed-index-bounds-folding.md) — A control for scalar extension also introduced a separate signed table-address failure.
 
 ## Components and switching
 
@@ -114,8 +115,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Placed JIT instructions also needed matching fault fixups](lessons/jit-fault-fixup-placement.md) — Resolving text operands alone omitted the exception metadata required at the final address.
 - [An invalidation reply did not establish pathname withdrawal](lessons/fuse-invalidation-visible-state.md) — Targeted FUSE notification errors coexisted with a still-visible stale cached entry.
 - [A workqueue flush did not finish a self-rearming chain](lessons/px1-work-flush-generations.md) — A later work generation survived the flush that drained the preceding generation.
-
-- [Intact state and code did not restore pending work on abort](lessons/px1-rollback-pending-work.md) — Disabling suppressed the callback’s successor; preserving bytes and enabling alone left 63 steps unfinished.
 
 ## Measurement
 
