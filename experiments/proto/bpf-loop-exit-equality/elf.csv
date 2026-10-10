@@ -1,0 +1,13 @@
+entry,instructions,slots,conditional_branches,direct_calls,call_order
+ge_tree_inline,49,51,10,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+ge_guard_inline,49,51,10,8,inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2;inline_rec6
+ge_hint_inline,49,51,10,8,inline_rec3;inline_rec0;inline_rec5;inline_rec7;inline_rec1;inline_rec2;inline_rec4;inline_rec6
+eq_tree_inline,45,47,9,8,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2
+eq_guard_inline,45,47,9,8,inline_rec6;inline_rec1;inline_rec5;inline_rec3;inline_rec7;inline_rec0;inline_rec4;inline_rec2
+eq_hint_inline,45,47,9,8,inline_rec0;inline_rec3;inline_rec5;inline_rec7;inline_rec1;inline_rec2;inline_rec4;inline_rec6
+ge_tree_shared,49,51,10,8,shared_rec1;shared_rec5;shared_rec3;shared_rec7;shared_rec0;shared_rec4;shared_rec2;shared_rec6
+ge_guard_shared,49,51,10,8,shared_rec1;shared_rec5;shared_rec3;shared_rec7;shared_rec0;shared_rec4;shared_rec2;shared_rec6
+ge_hint_shared,49,51,10,8,shared_rec3;shared_rec0;shared_rec5;shared_rec7;shared_rec1;shared_rec2;shared_rec4;shared_rec6
+eq_tree_shared,45,47,9,8,shared_rec6;shared_rec1;shared_rec5;shared_rec3;shared_rec7;shared_rec0;shared_rec4;shared_rec2
+eq_guard_shared,45,47,9,8,shared_rec6;shared_rec1;shared_rec5;shared_rec3;shared_rec7;shared_rec0;shared_rec4;shared_rec2
+eq_hint_shared,45,47,9,8,shared_rec0;shared_rec3;shared_rec5;shared_rec7;shared_rec1;shared_rec2;shared_rec4;shared_rec6

@@ -1,0 +1,13 @@
+entry,shape,dispatch,style,rc,errno,translated_slots,jit_bytes,entry_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+ge_tree_inline,ge,tree,inline,0,22,643,3818,274,34891,1000000,29,2434,215,0
+ge_guard_inline,ge,guard,inline,0,22,643,3818,274,34891,1000000,29,2434,215,0
+ge_hint_inline,ge,hint,inline,0,22,643,3818,274,52142,1000000,31,2248,244,0
+ge_tree_shared,ge,tree,shared,0,22,487,2781,274,32230,1000000,29,2437,218,0
+ge_guard_shared,ge,guard,shared,0,22,487,2781,274,32230,1000000,29,2437,218,0
+ge_hint_shared,ge,hint,shared,0,22,487,2781,274,49481,1000000,31,2251,244,0
+eq_tree_inline,eq,tree,inline,0,22,639,3786,242,35511,1000000,26,2197,156,0
+eq_guard_inline,eq,guard,inline,0,22,639,3786,242,35511,1000000,26,2197,156,0
+eq_hint_inline,eq,hint,inline,0,22,639,3786,242,52084,1000000,31,2247,242,0
+eq_tree_shared,eq,tree,shared,0,22,483,2749,242,32850,1000000,26,2201,157,0
+eq_guard_shared,eq,guard,shared,0,22,483,2749,242,32850,1000000,26,2201,157,0
+eq_hint_shared,eq,hint,shared,0,22,483,2749,242,49423,1000000,31,2250,242,0

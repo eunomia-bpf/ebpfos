@@ -1,0 +1,7 @@
+style,dispatch,comparison,eq_text_bytes,ge_text_bytes,equal_unlinked_text,eq_relocations,ge_relocations,equal_relocations
+inline,tree,eq_minus_ge,376,408,0,10,10,0
+inline,guard,eq_minus_ge,376,408,0,10,10,0
+inline,hint,eq_minus_ge,376,408,0,10,10,0
+shared,tree,eq_minus_ge,376,408,0,10,10,0
+shared,guard,eq_minus_ge,376,408,0,10,10,0
+shared,hint,eq_minus_ge,376,408,0,10,10,0

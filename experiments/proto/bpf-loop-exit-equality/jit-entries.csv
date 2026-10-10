@@ -1,0 +1,13 @@
+entry,bytes,conditional_branches,direct_calls,pushes,pops,leaves
+ge_tree_inline,274,10,8,5,4,1
+ge_guard_inline,274,10,8,5,4,1
+ge_hint_inline,274,10,8,5,4,1
+ge_tree_shared,274,10,8,5,4,1
+ge_guard_shared,274,10,8,5,4,1
+ge_hint_shared,274,10,8,5,4,1
+eq_tree_inline,242,9,8,4,3,1
+eq_guard_inline,242,9,8,4,3,1
+eq_hint_inline,242,9,8,4,3,1
+eq_tree_shared,242,9,8,4,3,1
+eq_guard_shared,242,9,8,4,3,1
+eq_hint_shared,242,9,8,4,3,1
