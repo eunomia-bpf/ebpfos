@@ -180,7 +180,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An encoded Linux error was classified as an unknown pointer](lessons/error-pointer-sentinel-versus-live-object.md) — Encoded Linux errors require preserved value semantics without live-object authority.
 - [A scalar select cannot become a branch without preserving poison semantics](lessons/scalar-select-branch-poison.md) — Freezing the selector avoids introducing immediate undefined behavior when integer choices become branches.
 - [A reduced-content view changed the file contract](lessons/content-abstraction-versus-file-byte-contract.md) — Serving a shortened or transformed file to reduce application input is a new file-content contract.
-- [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — An independently maintained allocator size formula can drift from the configured Linux source even when its current output happens to match.
+- [A runtime generator maintained its own kmalloc size formula](lessons/copied-allocator-size-formula.md) — Compiled size classes and selected root extent replaced a copied formula; generator capacity, stride and pointer lifetime remained separate obligations.
 - [Removing an absence action left whiteout semantics unexpressed](lessons/positioning-removed-required-absence-action.md) — Reducing an interface to emphasize its distinguishing feature can remove an operation required by the real workload.
 - [A configured inline alternative lost the native caller's register facts](lessons/inline-alternative-input-facts.md) — Binding proved physical register facts at the source site made them available independently of assembly-body lifting.
 
