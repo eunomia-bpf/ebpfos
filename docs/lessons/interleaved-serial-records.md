@@ -288,3 +288,12 @@ at checked case/neighbor positions in a parsing copy. The 31-record CSV
 preserves the notice as JSON and all 157 original fields per case. Raw
 `results/px1-rcu-work-timer-shutdown-20261010a/` is unchanged. No broad
 filter or guest rerun was used to recover the interrupted record.
+
+The [timer-queued work drain](../../experiments/proto/timer-queued-work-drain/analysis.md)
+retains three clock notices splitting case 3's `drain_held_timer_calls`
+and `drain_held_work_calls`. Inspection of the complete console preceded
+extraction. Only the exact CRLF fragments at checked case/neighbor positions
+are removed in a parsing copy; the 24-record CSV retains their full bytes
+as JSON and all 203 original fields per case. Raw
+`results/px1-timer-queued-work-drain-20261010a/` stays unchanged. No broad
+filter or guest rerun was used for extraction.

@@ -120,3 +120,23 @@ clock notices remain in the analysis. Paused join-to-return-marker samples
 span 11.13–143.00 ms including deliberate holds and grace-period work;
 they are not a runtime latency bound. This recurrence adds no new rule or
 admission claim: [Design Safety](../design.md#safety) still owns retirement.
+
+## A kernel drain-thread join has its own function boundary
+
+The [timer/work drain control](../../experiments/proto/timer-queued-work-drain/analysis.md)
+joins a real kernel thread with `kthread_stop` after its `cancel_work_sync`
+or `flush_work` call completes. All 16 drains pass; the function and API
+completion contracts are retained independently of subsequent task exit.
+With explicit task references held, 13 immediate post-join snapshots read
+`(state=0,on_cpu=1)` and three read `(128,0)`. After a 3/20 ms observation
+window, all 16 read `(128,0)`. These separate field readings locate no
+instruction and do not imply that the already returned drain function runs.
+
+Native `kthread` calls `threadfn` before `kthread_exit`; its exit completion
+uses `vfork_done`, which the earlier exit-mm path can signal before final
+switch-out. A join's useful function contract must not be promoted to a
+retirement boundary for every component in later kernel exit. Raw
+`results/px1-timer-queued-work-drain-20261010a/` and the
+[24-record CSV](../../experiments/proto/timer-queued-work-drain/measurements.csv)
+preserve all observations alongside successful timer/work shutdown. Code
+is native and resident; no retired callback or general exit proof is claimed.

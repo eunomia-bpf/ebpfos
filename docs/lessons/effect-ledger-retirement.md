@@ -140,3 +140,33 @@ admission is claimed. Raw
 retain all contexts, waits, return values and timings, with the clock notice
 unchanged. This recurrence extends the existing producer/drain obligation
 without adding a rule, gate or general shutdown proof.
+
+## An actual timer queue can be cancelled or completed, with different effects
+
+The [timer-queued work control](../../experiments/proto/timer-queued-work-drain/analysis.md)
+passes 16 native KVM cases. An RCU callback starts work that sleeps; a real
+timer then successfully queues the same work again in every case. The work
+mask is 3: running plus pending, with one actual wait entry. After shutting
+down the timer, a drain thread calls cancellation or flushing while the
+first invocation remains asleep. Cancellation removes the pending bit;
+flushing retains it. Both drains stay blocked through their 3/20 ms holds.
+
+After gate release, the eight cancel cases execute only the first invocation;
+the eight flush cases execute both. All 24 executed invocations attempt
+rearming, which shutdown suppresses. Both APIs return true, for different
+source reasons, and both leave the known registrations idle. These are
+different invocation histories: a runtime cannot replace source-required
+completion with cancellation merely to remove future code reachability.
+Preserve or hand over queued operations and completed effects according to
+the source lifecycle.
+
+Native workqueue non-reentrance conditions hold here; zero body-overlap
+errors and ordered markers supplement that source contract but are not
+a frame proof. Code stays resident and native, with no admission or
+retirement claim. `kthread_stop` joins the drain function, yet 13 immediate
+task snapshots still read `(state=0,on_cpu=1)` in later exit; those samples
+do not show the returned drain function executing. Raw
+`results/px1-timer-queued-work-drain-20261010a/`, the analysis and its
+[24-record CSV](../../experiments/proto/timer-queued-work-drain/measurements.csv)
+retain all timer firings, waits, drain effects, task observations and exact
+clock notices. This recurrence adds no new gate or general liveness proof.
