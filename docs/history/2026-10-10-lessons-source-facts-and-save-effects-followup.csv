@@ -1,0 +1,197 @@
+kind,name,value,unit,evidence,scope
+scope,base,abdcca4ad3de23ba57ebba55ebf1e982b729a0bd,commit,docs/history/2026-10-10-lessons-storage-and-destination-followup.md,inherited predecessor boundary
+scope,source,5f221e8d773d16971e42d443d72db404e5868c7f,commit,git parent history,fixed chronological cutoff; later commits excluded
+scope,new_parent_bodies,82,commits,git log abdcca4ad3de23ba57ebba55ebf1e982b729a0bd..5f221e8d773d16971e42d443d72db404e5868c7f,full bodies read
+scope,changed_paths,338,paths,git diff --name-only,membership only
+membership,history_all,14525,count,5f221e8d773d16971e42d443d72db404e5868c7f,inventory; not fresh whole reading
+membership,history_md,3687,count,5f221e8d773d16971e42d443d72db404e5868c7f,inventory; not fresh whole reading
+membership,idiom_files,32,count,5f221e8d773d16971e42d443d72db404e5868c7f,inventory; not fresh whole reading
+membership,parent_commits,8451,count,5f221e8d773d16971e42d443d72db404e5868c7f,inventory; not fresh whole reading
+membership,design_revisions,46,count,5f221e8d773d16971e42d443d72db404e5868c7f,inventory; not fresh whole reading
+reading,parent_commit,fa02d9466c97b3dbb77dc9aabe3fa54a67376775,commit,docs(data): preserve measured scope for proto-bpf-private-continuation-heavy-batches-20261010,full body read
+reading,parent_commit,e7462b0ef9665fac376a56d15431dc27f72ec242,commit,docs(data): record cleanup of 1 published raw entries,full body read
+reading,parent_commit,b265fd2230f3871963a26f06af65f0e57f4d1da9,commit,proto: publish heavy batch-length control and end timing series,full body read
+reading,parent_commit,88e823b8cdde079b4c142022f43a49577af3c51b,commit,docs(data): preserve measured scope for px1-pipe-growth-writer-chain-20261010a,full body read
+reading,parent_commit,21fb1806dabf063c68d010956302489da8120555,commit,docs(m2): join completed WK 162136 to frozen core and short status,full body read
+reading,parent_commit,f69318646deb51005b78bf972aecf91283312129,commit,docs(data): record 1 retained runs through 2026-10-10,full body read
+reading,parent_commit,dcbdfa9a86f189bc6231f29756e6d76944d4d16c,commit,docs(data): reconcile historical V delta with published raw retirement,full body read
+reading,parent_commit,e2e8c83850a0ef2ea38c2fb4e25d28e5523294a6,commit,proto: measure pipe growth with several sleeping writers,full body read
+reading,parent_commit,259145ab6c5fab8effcc5004ad5c3d621de50bfc,commit,docs(m2): record completed WK join and historical retirement handoff,full body read
+reading,parent_commit,bc0ff34c794cd0453d18d5364e36ac77ff5b46c3,commit,docs(data): preserve measured scope for lk-indirect-members-20261005.tar.gz,full body read
+reading,parent_commit,7679515bf3b5f4f2ae980ddea5b82c4257c2ba70,commit,docs(data): record cleanup of 1 published raw entries,full body read
+reading,parent_commit,f7045fae931a8338a40ade31451785f09a439b3b,commit,docs(data): record 1 retained runs through 2026-10-10,full body read
+reading,parent_commit,6a9c8fab0a85846bc29ad2f1bd55ab9eb3c49ac1,commit,docs(data): preserve measured scope for wk-20261010T181917Z,full body read
+reading,parent_commit,d600664672cce1dabefda9470414a4ecbde9ba14,commit,docs(data): preserve measured scope for sc-local-callback-forwarding-20261010,full body read
+reading,parent_commit,7d19b29a1755ff9d857bea474f4676f6f30c82e0,commit,docs(data): release completed compacted-header assessment hold,full body read
+reading,parent_commit,e301fb876965bc1090d59df36cedc452f403c753,commit,docs(data): retain terminal batch-length assessment,full body read
+reading,parent_commit,989f26b16332594328a2528b1db63a1c80cf01ae,commit,wk: publish audited whole-image gains and start the next incremental run,full body read
+reading,parent_commit,d30b6265545e281a02a132792e5330dd6a179c2e,commit,compiler: preserve source C DF facts in extracted declarations,full body read
+reading,parent_commit,68b5979379b9dfc0e1d17a50732c0519dc974dfe,commit,V: lower dense immutable pointer storage with original data addresses,full body read
+reading,parent_commit,c7a232a0b17dc0322531e491b5568fa8eb2d576c,commit,docs(data): distinguish final REP register control from discarded ABI diagnostic,full body read
+reading,parent_commit,58f8d3f8a63c5f8484e204ce93840923907caa58,commit,docs: extend existing physical storage and local-effect lessons,full body read
+reading,parent_commit,6aca6a49fb47a4ea57a55897810b634956dd124a,commit,U: collect whole-image pointer writers without assuming nonnull fields,full body read
+reading,parent_commit,5c49e60995ea7f55983fe2ccee23284657d1c3fe,commit,docs(data): index REP recovery and retain narrow-register ABI recurrence,full body read
+reading,parent_commit,6586c2fd2757a405291e4a7b47321efe763e664d,commit,docs(data): record cleanup of 2 published raw entries,full body read
+reading,parent_commit,9dff02bf21315837d764b21fa69a1c52e1196294,commit,docs(data): record 2 retained runs through 2026-10-10,full body read
+reading,parent_commit,e56eec92f9fca8285704fa3ae9ac6639f081acb0,commit,docs: distinguish completed image results from diagnostic admissions,full body read
+reading,parent_commit,4c9ce0b131f48457b0f632312fefcf295ab09926,commit,docs(data): record 2 retained runs through 2026-10-10,full body read
+reading,parent_commit,a8ad36c5ab82167563c5cf8f1e64f26cfa852647,commit,docs(data): record 2 retained runs through 2026-10-10,full body read
+reading,parent_commit,3838565edd47d7309431db7330fe16520c6870a1,commit,docs: merge repeated verifier register-layout build traps,full body read
+reading,parent_commit,19e88cfe2cf1f1671f264ef60ff52f9fa4f033a7,commit,docs(data): preserve measured scope for px1-pipe-fresh-writer-merge-20261010a,full body read
+reading,parent_commit,1a36ceeb6ddcf5af2df62bd475fc35912f7dc9ea,commit,docs(data): preserve measured scope for px1-pipe-fresh-writer-merge-20261010b,full body read
+reading,parent_commit,b280f816e58eb95aa6249a16b70888da6ad52a68,commit,proto: measure XSAVEC initial-state payload and retained bytes,full body read
+reading,parent_commit,83b6bb9be3bb80d8e8d5072e236972199bcc31cd,commit,docs(data): preserve measured scope for p-source-df-20261010.tar.gz,full body read
+reading,parent_commit,d5f0eebf1d1f8e2ffbaf024f5cbc8526dacb7221,commit,docs(data): preserve measured scope for v-pointer-table-storage-20261010.tar.gz,full body read
+reading,parent_commit,d3c254802335874c24c2ba8b9d2b547d46b7f190,commit,docs: complete entered-write and capacity-restoration lessons,full body read
+reading,parent_commit,8bad139f9a5dab218a17ddafe183479dec84c0ff,commit,docs(data): reconcile REP availability with published retirement,full body read
+reading,parent_commit,a9e43708b83fa2738e6d7c3584a57f04d1eb494c,commit,docs(data): preserve measured scope for px3-xsavec-initial-bytes-20261010-01,full body read
+reading,parent_commit,b3cd52b5028df2b4ae9a3dd09c9a93ebac5bcb70,commit,docs(data): preserve measured scope for px3-xsavec-initial-bytes-20261010-02,full body read
+reading,parent_commit,f7e7a3cc7a3f7df9b8948373650d10c362404161,commit,docs(data): record 1 retained runs through 2026-10-10,full body read
+reading,parent_commit,4b0ef4b941c23752ba9665a8f4ca3eb14efcadef,commit,docs: complete XRSTOR header and mapping trade-offs,full body read
+reading,parent_commit,7fe3425bfcea9d1e50b93d276d9591bd0afe3956,commit,docs(data): preserve measured scope for proto-core-verifier-loop-cuts-20261010,full body read
+reading,parent_commit,4b8e02897e7a6371ab1a8d313dfba6e637fc69b2,commit,docs(data): release completed compacted-save publication hold,full body read
+reading,parent_commit,2dc4c43ebf3dbec2012277ba9aee90c273ece1e5,commit,docs(data): condense deferred source-pointer storage records with failed controls,full body read
+reading,parent_commit,69cc5e02d0623ba10a0704b0f347f8c8fa8271d3,commit,docs(data): record cleanup of 3 published raw entries,full body read
+reading,parent_commit,e4e3c26ee2e5d85a59132bbad74eeb4cddb6a5c8,commit,docs: complete saved-state fault and zero-mask lessons,full body read
+reading,parent_commit,d5664bfc6907656aff46e63d1c91f624376fa751,commit,docs(data): index source-pointer extracts and reconcile other-lane retirement,full body read
+reading,parent_commit,1729a3d8485dbb81704a94f14033e9578a65ba50,commit,docs(data): record 1 retained runs through 2026-10-10,full body read
+reading,parent_commit,fecd9bf1c3bb0be0e54ecfb3fed73978ad97c93c,commit,docs(m2): hand off published REP and source-pointer records,full body read
+reading,parent_commit,568a0dcd5367a5b86c68ac14d7758b84d98a4ec1,commit,docs(data): preserve measured scope for u-nullable-store-20261010.tar.gz,full body read
+reading,parent_commit,4fec75ce8d3a475f42455d2def7fdcf04da907a4,commit,docs(data): link nullable preparation to completed producer archive,full body read
+reading,parent_commit,abe24efe3b580c91e5fe5bb63053f28a8dc6d927,commit,docs(data): close indirect-member and newly aged retirement continuation,full body read
+reading,parent_commit,4de200e65c278df7a44d251f67bf795d62555456,commit,proto: measure fresh pipe merges ahead of a sleeping writer,full body read
+reading,parent_commit,c5836387a36fa77713db458a15e51d408d4b7d95,commit,docs(data): record 1 retained runs through 2026-10-10,full body read
+reading,parent_commit,f9f48382812ea7713d6eb64c0bab7a4a0e25c705,commit,docs(data): resolve saved-read table schemas and preserve final KVM cases,full body read
+reading,parent_commit,b2144e0260eb2e5c7bf9d4ed628772fc89f2d25a,commit,U: update active strict model and retain verified control evidence,full body read
+reading,parent_commit,658156ec1206c6909b8987ca0d2bde6d79eb6317,commit,docs(data): index saved-read schema and case extracts,full body read
+reading,parent_commit,31b75ae4afd3e3b9c5fee0aa1feab0ca37a012ab,commit,docs(m2): link audited WK delta and distinguish active checkpoint,full body read
+reading,parent_commit,48399df60689c09359cbab66f7363d27881d1a97,commit,docs(data): preserve measured scope for px3-xsaveopt-save-history-20261010-01,full body read
+reading,parent_commit,190e5d0d8ce2e46c133772f9453f83e4ef42b603,commit,docs(data): release published fresh-writer assessment hold,full body read
+reading,parent_commit,5f98d86b0b12672e25e00b56d3d94979ff9ec45c,commit,docs(data): release published fresh-writer assessment hold,full body read
+reading,parent_commit,18559d392c43087d1381940ca51428c58b125e8d,commit,docs(lessons): retain saved-read encoded-root query recurrence,full body read
+reading,parent_commit,58202544166af64a66902dfa9e1e2b18ad777e0a,commit,report: join all assembly bodies to completed WK verdicts,full body read
+reading,parent_commit,c7ca6e3707f790e4f692abcba5d399655a4246d3,commit,docs(data): close save-history record and published pipe holds,full body read
+reading,parent_commit,a1a761a57dbfe47fefdd605fb3583d9681b5c7b2,commit,proto: measure XSAVEOPT dependence on restore history and saved bytes,full body read
+reading,parent_commit,ae181b5294ad2e45ad4a9eb14d9fec6bdf2e7ee7,commit,docs(data): record saved-read raw retirement after evidence publication,full body read
+reading,parent_commit,ff7fbdc0636e3bad752da266fad7872072bace7a,commit,docs: retain the repeated-field extract-size recurrence,full body read
+reading,parent_commit,891ce0c5ca09dba354fd66024cf9bd43861704d6,commit,docs(m2): hand off saved-read retirement and audited WK join,full body read
+reading,parent_commit,81db7050c5155dec965e94529866b16bb365cc69,commit,docs(data): merge save-history lessons and release published assessment hold,full body read
+reading,parent_commit,e139739f68b885b8ffb50ad4118b23eb845562ed,commit,wk: stream previous gradients in the complete raw audit,full body read
+reading,parent_commit,b5e1de122b317afdd0a06aebbcac91e7a48efbe5,commit,docs: publish storage and destination history review with key data,full body read
+reading,parent_commit,7443bbd08ae6c38fdbc6d2c4699e9814a6939766,commit,docs(data): record 2 retained runs through 2026-10-10,full body read
+reading,parent_commit,d981e1b5536c05af776190321b6f10e30bd64590,commit,docs(data): record 1 retained runs through 2026-10-10,full body read
+reading,parent_commit,08b66115b54f113fb7a107b8e0e799d74549982c,commit,docs: link the completed current-era lesson review by hand,full body read
+reading,parent_commit,0ccb2c8d5a6e28bed6a7a7e92ae63c6a74574a94,commit,docs(data): resolve local-exchange extraction holds with saved stock records,full body read
+reading,parent_commit,1aeb9147072d68e159a5e8e24f85a1ee3d1b2192,commit,docs(data): index local-exchange recovery and release stale size hold,full body read
+reading,parent_commit,dfb0580a37d5ba2bdbc0c98c92835240e30aaf08,commit,docs(data): retire local-exchange raw after recovered evidence publication,full body read
+reading,parent_commit,c39c5436bf9f6f967594de69287a2efebebbba41,commit,docs(data): preserve measured scope for px1-pipe-merge-poll-readiness-20261010a,full body read
+reading,parent_commit,a500bd95ce1167981133dcc6c1319f9e060a2642,commit,docs(data): preserve measured scope for px3-xsaveopt-restore-format-20261010-01,full body read
+reading,parent_commit,ce1b39357b006272f7ba1103398558420d9debe3,commit,docs(data): preserve measured scope for v-scalar-storage-20261010,full body read
+reading,parent_commit,0067eaffaafa43a597b3d3f995ed781e582e55c6,commit,proto: compare XSAVEOPT writes after standard and compacted restore,full body read
+reading,parent_commit,0b6bb5439f97d85ee16c51699b810e5db5e4d809,commit,docs(data): recover historical arithmetic and DF record schemas,full body read
+reading,parent_commit,5f221e8d773d16971e42d443d72db404e5868c7f,commit,compiler: recover bounds for exact scalar bitmap storage,full body read
+reading,docs/history/data/lk-indirect-members-20261005.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/lk-indirect-members-20261005.tar.gz.md,full source body read; data
+reading,docs/history/data/p-local-arithmetic-20261008.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/p-local-arithmetic-20261008.tar.gz.md,full source body read; data
+reading,docs/history/data/p-local-exchanges-20261008.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/p-local-exchanges-20261008.tar.gz.md,full source body read; data
+reading,docs/history/data/p-proof-df-20261008.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/p-proof-df-20261008.tar.gz.md,full source body read; data
+reading,docs/history/data/p-rep-20261009.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/p-rep-20261009.tar.gz.md,full source body read; data
+reading,docs/history/data/p-source-df-20261010.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/p-source-df-20261010.tar.gz.md,full source body read; data
+reading,docs/history/data/proto-bpf-private-continuation-heavy-batches-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/proto-bpf-private-continuation-heavy-batches-20261010.md,full source body read; data
+reading,docs/history/data/proto-core-verifier-loop-cuts-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/proto-core-verifier-loop-cuts-20261010.md,full source body read; data
+reading,docs/history/data/px1-pipe-fresh-writer-merge-20261010a.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px1-pipe-fresh-writer-merge-20261010a.md,full source body read; data
+reading,docs/history/data/px1-pipe-fresh-writer-merge-20261010b.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px1-pipe-fresh-writer-merge-20261010b.md,full source body read; data
+reading,docs/history/data/px1-pipe-growth-writer-chain-20261010a.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px1-pipe-growth-writer-chain-20261010a.md,full source body read; data
+reading,docs/history/data/px1-pipe-merge-poll-readiness-20261010a.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px1-pipe-merge-poll-readiness-20261010a.md,full source body read; data
+reading,docs/history/data/px3-xrstor-compacted-header-20261010-01.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px3-xrstor-compacted-header-20261010-01.md,full source body read; data
+reading,docs/history/data/px3-xsavec-initial-bytes-20261010-01.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px3-xsavec-initial-bytes-20261010-01.md,full source body read; data
+reading,docs/history/data/px3-xsavec-initial-bytes-20261010-02.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px3-xsavec-initial-bytes-20261010-02.md,full source body read; data
+reading,docs/history/data/px3-xsaveopt-restore-format-20261010-01.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px3-xsaveopt-restore-format-20261010-01.md,full source body read; data
+reading,docs/history/data/px3-xsaveopt-save-history-20261010-01.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/px3-xsaveopt-save-history-20261010-01.md,full source body read; data
+reading,docs/history/data/sc-local-callback-forwarding-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/sc-local-callback-forwarding-20261010.md,full source body read; data
+reading,docs/history/data/sc-source-pointer-storage-20261009.commit.json.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/sc-source-pointer-storage-20261009.commit.json.md,full source body read; data
+reading,docs/history/data/sc-source-pointer-storage-20261009.tar.audit.json.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/sc-source-pointer-storage-20261009.tar.audit.json.md,full source body read; data
+reading,docs/history/data/sc-source-pointer-storage-20261009.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/sc-source-pointer-storage-20261009.tar.gz.md,full source body read; data
+reading,docs/history/data/u-nullable-store-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/u-nullable-store-20261010.md,full source body read; data
+reading,docs/history/data/u-nullable-store-20261010.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/u-nullable-store-20261010.tar.gz.md,full source body read; data
+reading,docs/history/data/v-pointer-table-storage-20261010.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/v-pointer-table-storage-20261010.tar.gz.md,full source body read; data
+reading,docs/history/data/v-saved-read-calls-20261009.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/v-saved-read-calls-20261009.tar.gz.md,full source body read; data
+reading,docs/history/data/v-scalar-storage-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/v-scalar-storage-20261010.md,full source body read; data
+reading,docs/history/data/v-wk-delta-151459-20261009.tar.gz.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/v-wk-delta-151459-20261009.tar.gz.md,full source body read; data
+reading,docs/history/data/wk-20261010T181917Z.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/wk-20261010T181917Z.md,full source body read; data
+reading,docs/history/2026-10-10-memory-model-strict-control-history.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/2026-10-10-memory-model-strict-control-history.md,full source body read; primary
+reading,docs/history/wk-runs/wk-20261010T162136Z-delta.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/wk-runs/wk-20261010T162136Z-delta.md,full source body read; primary
+reading,docs/history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md,full source body read; primary
+reading,docs/history/wk-runs/wk-20261010T181917Z-start.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/wk-runs/wk-20261010T181917Z-start.md,full source body read; primary
+reading,docs/idioms/constant-tables.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/idioms/constant-tables.md,full source body read; primary
+reading,docs/idioms/kernel-writes.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/idioms/kernel-writes.md,full source body read; primary
+reading,docs/idioms/memory-model.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/idioms/memory-model.md,full source body read; primary
+reading,docs/idioms/per-cpu-pointers.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/idioms/per-cpu-pointers.md,full source body read; primary
+reading,experiments/m2-busybox-set/CORE.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/m2-busybox-set/CORE.md,full source body read; primary
+reading,experiments/m2-busybox-set/STATUS.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/m2-busybox-set/STATUS.md,full source body read; primary
+reading,experiments/proto/bpf-private-continuation-heavy-batches/README.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/bpf-private-continuation-heavy-batches/README.md,full source body read; primary
+reading,experiments/proto/pipe-fresh-writer-merge/README.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/pipe-fresh-writer-merge/README.md,full source body read; primary
+reading,experiments/proto/pipe-fresh-writer-merge/analysis.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/pipe-fresh-writer-merge/analysis.md,full source body read; primary
+reading,experiments/proto/pipe-growth-writer-chain/README.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/pipe-growth-writer-chain/README.md,full source body read; primary
+reading,experiments/proto/pipe-growth-writer-chain/analysis.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/pipe-growth-writer-chain/analysis.md,full source body read; primary
+reading,experiments/proto/xsavec-initial-bytes/README.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/xsavec-initial-bytes/README.md,full source body read; primary
+reading,experiments/proto/xsavec-initial-bytes/analysis.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/xsavec-initial-bytes/analysis.md,full source body read; primary
+reading,experiments/proto/xsaveopt-restore-format/README.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/xsaveopt-restore-format/README.md,full source body read; primary
+reading,experiments/proto/xsaveopt-restore-format/analysis.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/xsaveopt-restore-format/analysis.md,full source body read; primary
+reading,experiments/proto/xsaveopt-save-history/README.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/xsaveopt-save-history/README.md,full source body read; primary
+reading,experiments/proto/xsaveopt-save-history/analysis.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/proto/xsaveopt-save-history/analysis.md,full source body read; primary
+reading,experiments/u-imports/STATUS.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/u-imports/STATUS.md,full source body read; primary
+reading,experiments/u-imports/pointer-field-facts-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/u-imports/pointer-field-facts-20261010.md,full source body read; primary
+reading,experiments/u-imports/typed-store-nullable-destination-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/u-imports/typed-store-nullable-destination-20261010.md,full source body read; primary
+reading,experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md,full source body read; primary
+reading,experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md,full source body read; primary
+reading,experiments/wk-whole-kernel/STATUS.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/wk-whole-kernel/STATUS.md,full source body read; primary
+reading,experiments/p-asm-files/BATCH.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,experiments/p-asm-files/BATCH.md,complete chronological delta; earlier text inherited
+reading,docs/history/2026-10-10-m2-busybox-set-rounds.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/2026-10-10-m2-busybox-set-rounds.md,complete chronological delta; earlier text inherited
+reading,docs/history/2026-10-06-to-now-problems.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/2026-10-06-to-now-problems.md,complete chronological delta; earlier text inherited
+reading,docs/history/2026-10-10-lessons-store-and-source-values-followup.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/2026-10-10-lessons-store-and-source-values-followup.md,complete chronological delta; earlier text inherited
+reading,docs/history/data/INDEX.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/INDEX.md,changed inventory/status projection and retirement prose; not whole ledger
+reading,docs/history/data/RETIREMENT.md,5f221e8d773d16971e42d443d72db404e5868c7f,commit,docs/history/data/RETIREMENT.md,changed inventory/status projection and retirement prose; not whole ledger
+WK,compiled,13964,functions,docs/history/wk-runs/wk-20261010T162136Z-delta.md,completed full cohort; multiple artifacts
+WK,admitted,2910,functions,docs/history/wk-runs/wk-20261010T162136Z-delta.md,loaded; entries never executed
+WK,closure_complete,2699,functions,docs/history/wk-runs/wk-20261010T162136Z-delta.md,completed source-graph conjunction
+WK,final_controller_clock,7047.635,seconds,docs/history/wk-runs/wk-20261010T162136Z-delta.md,through normal publication; preflight/later cleanup excluded
+audit,before_peak_rss,8006616,KiB,docs/history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md,host saved-input control; no fresh guest
+audit,after_peak_rss,6060612,KiB,docs/history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md,same full named delta; one sequential pair
+U,source_functions,20965,functions,experiments/u-imports/pointer-field-facts-20261010.md,host all-writer analysis; no compilation batch
+U,write_sites,65590,sites,experiments/u-imports/pointer-field-facts-20261010.md,original source IR
+U,pointer_slots,2824,slots,experiments/u-imports/pointer-field-facts-20261010.md,resolved field slots; effective nullable remains one
+U,conservative_events,103187,events,experiments/u-imports/pointer-field-facts-20261010.md,includes unresolved writers/initializers; not distinct functions
+U,read_promotions,0,promotions,experiments/u-imports/pointer-field-facts-20261010.md,not a landed L1 rule or WK gain
+V,pointer_pairs,32768,pairs,experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md,actual source; separate native/BPF KVM; scoped admission plus one
+V,scalar_pairs,8192,pairs,experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md,actual test_taint; two scoped admissions; containing WK pending
+P,originals_reaching_stock,0,functions,experiments/p-asm-files/BATCH.md,four affected source DF units still blocked
+XSAVEC,pairs,320,pairs,experiments/proto/xsavec-initial-bytes/analysis.md,native task-side; 640 studied saves; initial host failure separate
+XSAVEOPT,history_pairs,288,pairs,experiments/proto/xsaveopt-save-history/analysis.md,native task-side; no BPF admission
+XSAVEOPT,format_pairs,288,pairs,experiments/proto/xsaveopt-restore-format/analysis.md,native task-side; 144 matched formats equal measured YMM0/MXCSR
+timing,narrower_bpf_middle_halves,13,of 24,experiments/proto/bpf-private-continuation-heavy-batches/README.md,descriptive; other eleven widen
+timing,bpf_median_sign_flips,12,of 24,experiments/proto/bpf-private-continuation-heavy-batches/README.md,no universal argument order
+pipe,writer_chain_cases,24,cases,experiments/proto/pipe-growth-writer-chain/analysis.md,native; entered continuation; no switching
+pipe,fresh_writer_cases,48,cases,experiments/proto/pipe-fresh-writer-merge/analysis.md,two separate guests; original host failures retained
+lesson,docs/lessons/constant-storage-address-chains.md,1,updated file,docs/lessons/constant-storage-address-chains.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/nullable-reload-is-not-a-valid-write-destination.md,1,updated file,docs/lessons/nullable-reload-is-not-a-valid-write-destination.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/machine-flags-and-atomicity.md,1,updated file,docs/lessons/machine-flags-and-atomicity.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/xsavec-save-does-not-initialize-whole-image.md,1,updated file,docs/lessons/xsavec-save-does-not-initialize-whole-image.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/xsaveopt-destination-depends-on-restore-history.md,1,updated file,docs/lessons/xsaveopt-destination-depends-on-restore-history.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/archive-audit-retained-whole-decoded-inputs.md,1,updated file,docs/lessons/archive-audit-retained-whole-decoded-inputs.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/partial-stock-cohort-scope.md,1,updated file,docs/lessons/partial-stock-cohort-scope.md,six sections; original nonheading text preserved; no new lesson
+lesson,docs/lessons/fixed-array-access-domain-before-refinement.md,1,updated file,docs/lessons/fixed-array-access-domain-before-refinement.md,six sections; original nonheading text preserved; no new lesson
+publication,own_lesson_step,760a45f9f8edab842b3680a40316c6bf54bb4c32,commit,git commit body,explicit paths; pushed
+publication,own_lesson_step,73076211f65a3efdd0a7de86d0940fcc18722e8d,commit,git commit body,explicit paths; pushed
+publication,own_lesson_step,8c849488c88c9f0caa26e94af683b98278fb7db3,commit,git commit body,explicit paths; pushed
+publication,own_lesson_step,e1b3ebf72b96570baa50be500308935ba2110ef4,commit,git commit body,explicit paths; pushed
+check,lessons,8,count or Boolean,LS retained source/document checks,host document verification only
+check,local_links_and_anchors,177,count or Boolean,LS retained source/document checks,host document verification only
+check,historical_raw_links,4,count or Boolean,LS retained source/document checks,host document verification only
+check,original_text_preserved,True,count or Boolean,LS retained source/document checks,host document verification only
+check,six_sections,True,count or Boolean,LS retained source/document checks,host document verification only
+catalog,source,8c849488c88c9f0caa26e94af683b98278fb7db3,count or commit,docs/lessons.md,separate publication; later catalog changes excluded
+catalog,lessons,1281,count or commit,docs/lessons.md,separate publication; later catalog changes excluded
+catalog,must_read,28,count or commit,docs/lessons.md,separate publication; later catalog changes excluded
+catalog,missing,[],count or commit,docs/lessons.md,separate publication; later catalog changes excluded
+catalog,csv_companions,4,count or commit,docs/lessons.md,separate publication; later catalog changes excluded
+merge,other_lane_donor,docs/lessons/xsaveopt-restored-payload-can-retain-overwrites.md,path,81db7050c5155dec965e94529866b16bb365cc69,all original nonheading donor lines preserved in survivor; not LS new merge
