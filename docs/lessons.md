@@ -263,6 +263,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Sample count was treated as a computed confidence interval](lessons/sample-count-without-confidence-interval.md) — Having several samples does not mean a confidence interval has been calculated.
 - [Opening an alias did not test its updated contents](lessons/opening-file-without-update-content-oracle.md) — A pathname can remain accessible while resolving to stale data.
 - [The summary omitted newly executed policy tests](lessons/summary-omits-executed-tests.md) — Adding tests to an execution target does not automatically update its report.
 - [Candidate trace hits were named as redirected-operation coverage](lessons/candidate-trace-hits-versus-policy-engagement.md) — Counting substring matches for hand-selected names in a host trace does not measure how often an attached policy redirected the workload.
@@ -380,6 +381,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Infrastructure
 
+- [The guest overlay could not serve as an OverlayFS upper](lessons/overlayfs-upper-on-guest-overlay.md) — A writable guest path is not necessarily a supported upper filesystem for another OverlayFS mount.
+- [A Make recipe lost status in the next shell](lessons/make-recipe-shell-status-lifetime.md) — Variables assigned in one Make recipe shell do not survive into a later recipe line’s shell.
 - [The FUSE control needed a feature absent from the guest kernel](lessons/guest-module-with-skip-modules.md) — A host filesystem control can work while the guest lacks its kernel implementation.
 - [A chained helper failure lost its negative error code](lessons/negative-return-versus-errno.md) — A helper returning a negative error code need not set errno.
 - [Archive hashes were recorded without checking the input](lessons/recorded-checksum-without-validation.md) — Recording a downloaded archive’s hash does not establish that it matches the intended source input.

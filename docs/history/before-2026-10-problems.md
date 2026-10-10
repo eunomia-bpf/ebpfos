@@ -36,6 +36,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [The FUSE control needed a feature absent from the guest kernel](../lessons/guest-module-with-skip-modules.md) — Historical diagnostic kernel repaired; compiled product closure remains open.
 - **06-15:** [Several compile jobs were one experiment, not several repetitions](../lessons/compile-jobs-versus-experiment-repetitions.md) — Job/repetition accounting corrected; neither count implies independent boots.
 - **06-15:** [A passing matrix could omit planned cases](../lessons/passing-matrix-with-missing-cases.md) — Observed semantic omissions repaired; full source-oracle scope remained separate.
+- **06-15:** [A Make recipe lost status in the next shell](../lessons/make-recipe-shell-status-lifetime.md) — Historical Make status transfer repaired.
+- **06-15:** [Sample count was treated as a computed confidence interval](../lessons/sample-count-without-confidence-interval.md) — Historical evidence fields repaired; performance uncertainty remains experiment-specific.
+- **06-15:** [The guest overlay could not serve as an OverlayFS upper](../lessons/overlayfs-upper-on-guest-overlay.md) — Historical smoke substrate repaired; source-matched storage timing remains separate.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
