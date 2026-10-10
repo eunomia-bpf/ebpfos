@@ -8,6 +8,16 @@ The August 2 [Spindle preflight 6](https://github.com/eunomia-bpf/ebpfos/blob/46
 
 ## Root cause
 
+The [132432 WK nonleaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-closed-nonleaf.md)
+record a related 2026-10-10 recurrence: `git diff --check` flags the CSV's
+default CRLF record endings, but a following shell command still commits the
+cleanup report. The combined command returns the later successful status.
+The repair retains the original CSV and failed check output, writes LF record
+endings, and confirms all 339 original parsed records are unchanged; the new
+diff check passes. No compiler/KVM call or verdict changes. Explicit checked
+subprocess calls now stop publication if the check fails. This differs from
+the historical jq substitution, but has the same masked-failure mechanism.
+
 The shell exposed the outer printf status instead of the failed substitution status. Nested quoting caused the inner failure; successful output concealed it.
 
 ## Options and trade-offs

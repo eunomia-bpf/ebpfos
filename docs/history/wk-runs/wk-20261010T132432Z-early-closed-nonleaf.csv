@@ -338,3 +338,6 @@ post-publication cleanup,,analysis_csv_pushed,053a705e1,compressed raw original 
 post-publication cleanup,,parent_payloads_untouched,True,compressed raw original evidence retained
 post-publication cleanup,,compressed_recipes_tables_audits_kvm_retained,True,compressed raw original evidence retained
 post-publication cleanup,,private_build_remaining_files,0,compressed raw original evidence retained
+CSV line-ending repair,,prior_check_exit,2,original CSV and failed check retained compressed; no compiler/KVM call or verdict change
+CSV line-ending repair,,original_records_preserved,339,original CSV and failed check retained compressed; no compiler/KVM call or verdict change
+CSV line-ending repair,,all_original_field_values_unchanged,True,original CSV and failed check retained compressed; no compiler/KVM call or verdict change
