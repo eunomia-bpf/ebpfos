@@ -6,7 +6,7 @@ Delta from previous full run on the same IR/BTF/guest image: compiled +10 (10 ga
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 10474.7s before reporting/audit; 9912 reused stock loads, 4125 new KVM loads. Cached raw logs undergo the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 35.10 minutes including reporting/audit; compiled/admitted/closure deltas +0/+5/-1; 13701 reused stock loads, 336 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
+Incremental one-plugin replay: **35.10 minutes** end to end; 13701 verdicts reused (122 capacity-limited), 336 new KVM loads, including 78 unchanged saturated logs. Diagnostic variant: 13885/2861/2649, delta 0/+5/−1; `tk_xtime_add` loses admission and closure. Compilation/preparation/stock/audit: 654/318/691/91s; the few-minute target remains unmet. [Named comparison and CSV](../../docs/history/wk-runs/wk-20261010T103220Z-comparison.md). Canonical [named gains/losses](../../docs/history/wk-runs/wk-20261010T073245Z-delta.md) include the `init_scattered_cpuid_features` loss. Sole watcher now runs `wk-20261010T110731Z` with the cache reload repair; pending results are excluded. U’s typed-store rule is not landed; stock/L1 pairing remains pending.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|

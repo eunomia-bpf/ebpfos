@@ -1,0 +1,533 @@
+scope,metric_or_function,before,after,delta_or_detail
+original functions,compiled,13885,13885,0
+original functions,admitted,2856,2861,5
+gained admitted,early_memblock,not_checked,admitted,closure=False; 
+gained admitted,err_pos,not_checked,admitted,closure=False; 
+gained admitted,filter_assign_type,not_checked,admitted,closure=False; 
+gained admitted,init_rootfs,not_checked,admitted,closure=False; 
+gained admitted,regex_match_middle,not_checked,admitted,closure=False; 
+gained admitted,strict_iomem,not_checked,admitted,closure=False; 
+lost admitted,tk_xtime_add,admitted,rejected,closure=False; infinite loop detected at insn 35
+original functions,closure_complete,2650,2649,-1
+lost closure_complete,tk_xtime_add,admitted,rejected,closure=False; infinite loop detected at insn 35
+end-to-end timing,elapsed_seconds,,2106.159049632959,includes first reporting/audit/publication/cleanup; excludes later timing annotation
+timed phase,compilation,,653.9650302128866,seconds
+timed phase,load_preparation,,317.78399855829775,seconds
+timed phase,stock_verdicts,,690.6575101017952,seconds
+timed phase,audit,,91.06691349484026,seconds
+cache operations,image/assembly_reused,,1,operations
+cache operations,image/bindings_reused,,1,operations
+cache operations,image/prepare_reused,,1,operations
+cache operations,extraction_reused,,1,operations
+cache operations,function_result_executed,,21320,operations
+cache operations,lower/idioms_reused,,22554,operations
+cache operations,lower/assembly_reused,,22554,operations
+cache operations,lower/optimize_executed,,22554,operations
+cache operations,lower/types_reused,,16524,operations
+cache operations,lower/assembly-requirements_reused,,15376,operations
+cache operations,lower/codegen_reused,,12095,operations
+cache operations,lower/types_executed,,6030,operations
+cache operations,lower/assembly-requirements_executed,,4887,operations
+cache operations,lower/codegen_executed,,3481,operations
+cache operations,preparation_result_reused,,10602,operations
+cache operations,preparation_result_executed,,3509,operations
+cache operations,link/driver_executed,,2275,operations
+cache operations,link/codegen_executed,,2265,operations
+cache operations,link/source_reused,,1234,operations
+cache operations,link/driver_reused,,1234,operations
+cache operations,link/codegen_reused,,10,operations
+cache operations,stock_load_reused,,13701,operations
+cache operations,stock_load_executed,,336,operations
+cache operations,stock_load_limited_reused,,122,operations
+loaded-object partition,unchanged_reused,,13523,original and auxiliary loads
+loaded-object partition,changed_reused,,178,original and auxiliary loads
+loaded-object partition,changed_missed,,258,original and auxiliary loads
+loaded-object partition,unchanged_missed,,78,original and auxiliary loads
+saved-record join,unchanged_saturated_misses,,78,recorded value
+saved-record join,matching_unchanged_saturated_own_statuses,,78,recorded value
+saved-record join,extraction_seconds,,21.138286340981722,recorded value
+normalized cause,dependency not compiled,9338,9338,0
+normalized cause,assembly: typed CPU/context storage binding required,3711,3711,0
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2168,2168,0
+normalized cause,assembly: opcode=TRAP; instruction or operand lowering required,252,252,0
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,219,219,0
+normalized cause,loop_bound: infinite loop detected at insn #,185,187,2
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',176,176,0
+normalized cause,no_diagnostic_store,147,147,0
+normalized cause,dependency binding unresolved,134,134,0
+normalized cause,pointer_provenance: # invalid mem access 'scalar',115,115,0
+normalized cause,codegen: unimplemented opcode,106,106,0
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,93,93,0
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,91,91,0
+normalized cause,assembly: opcode=STAC; instruction or operand lowering required,89,89,0
+normalized cause,codegen: unsupported argument ABI,83,83,0
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",70,70,0
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",68,68,0
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,64,64,0
+normalized cause,assembly: opcode=OR8mi; instruction or operand lowering required,61,61,0
+normalized cause,assembly: opcode=CLI; instruction or operand lowering required,60,60,0
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,67,60,-7
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (map_value),57,57,0
+normalized cause,assembly: opcode=CALL64pcrel32; instruction or operand lowering required,48,48,0
+normalized cause,codegen: aggregate returns are not supported,37,37,0
+normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=#",33,33,0
+normalized cause,"assembly: Linux exception recovery (WRMSR, type 8)",31,31,0
+normalized cause,assembly: opcode=AND8mi; instruction or operand lowering required,29,29,0
+normalized cause,codegen: only small returns supported,28,28,0
+normalized cause,memory_bounds: access beyond BTF type bounds,26,26,0
+normalized cause,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",26,26,0
+normalized cause,other: # cannot write into rdonly_untrusted_mem,24,24,0
+normalized cause,assembly: opcode=OUT8rr; instruction or operand lowering required,23,23,0
+normalized cause,assembly: opcode=STI; instruction or operand lowering required,22,22,0
+normalized cause,assembly: opcode=OUT8ir; instruction or operand lowering required,21,21,0
+normalized cause,assembly: opcode=IN8rr; instruction or operand lowering required,20,20,0
+normalized cause,assembly: opcode=XOR8mi; instruction or operand lowering required,18,18,0
+normalized cause,elf_section: function or data section cannot be linked by libbpf,18,18,0
+normalized cause,codegen: unsupported LLVM opcode,17,17,0
+normalized cause,codegen: BPF stack limit exceeded,16,16,0
+normalized cause,other: # type=scalar expected=fp,16,16,0
+normalized cause,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,14,14,0
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 11)",13,13,0
+normalized cause,assembly: opcode=IN32rr; instruction or operand lowering required,12,12,0
+normalized cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,12,12,0
+normalized cause,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,12,12,0
+normalized cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,11,11,0
+normalized cause,assembly: opcode=IN8ri; instruction or operand lowering required,8,8,0
+normalized cause,assembly: opcode=OUT16rr; instruction or operand lowering required,8,8,0
+normalized cause,assembly: opcode=OUT32rr; instruction or operand lowering required,8,8,0
+normalized cause,no_diagnostic,8,8,0
+normalized cause,offset_bounds: value -# makes map_value pointer be out of bounds,8,8,0
+normalized cause,"assembly: Linux exception recovery (MOV64rm, type 20)",7,7,0
+normalized cause,"assembly: Linux exception recovery (WRMSR, type 10)",7,7,0
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",7,7,0
+normalized cause,pointer_provenance: # #-bit pointer arithmetic prohibited,7,7,0
+normalized cause,assembly: opcode=MOV32rs; instruction or operand lowering required,6,6,0
+normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",6,6,0
+normalized cause,assembly: opcode=MOV64cr; instruction or operand lowering required,5,5,0
+normalized cause,assembly: opcode=XADD64rm; KOperation binding missing: local_add64,5,5,0
+normalized cause,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,5,5,0
+normalized cause,"assembly: Linux exception recovery (MOV32rm, type 3)",4,4,0
+normalized cause,assembly: opcode=CMPXCHG64rm; KOperation binding missing: local_cmpxchg64,4,4,0
+normalized cause,assembly: opcode=INC64m; KOperation binding missing: local_add64,4,4,0
+normalized cause,assembly: opcode=LIDT64m; instruction or operand lowering required,4,4,0
+normalized cause,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,4,4,0
+normalized cause,return_abi: Global function <function>() return value not void or scalar. Only those are supported.,4,4,0
+normalized cause,assembly: opcode=BTS64mr; KOperation binding missing: local_bit64_carry,3,3,0
+normalized cause,assembly: opcode=LGDT64m; instruction or operand lowering required,3,3,0
+normalized cause,assembly: opcode=RDRAND64r; instruction or operand lowering required,3,3,0
+normalized cause,assembly: opcode=VERWm; instruction or operand lowering required,3,3,0
+normalized cause,assembly: opcode=WBINVD; instruction or operand lowering required,3,3,0
+normalized cause,"other: # is ptr_bpf_verifier_state invalid variable offset: off=#, var_off=(#; #)",3,3,0
+normalized cause,pointer_provenance: # bitwise operator &= on pointer prohibited,3,3,0
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),3,3,0
+normalized cause,"assembly: Linux exception recovery (XRSTORS64, type 15)",2,2,0
+normalized cause,assembly: MC instruction parse failed,2,2,0
+normalized cause,assembly: opcode=ADD64mr; KOperation binding missing: local_add64,2,2,0
+normalized cause,assembly: opcode=IN16rr; instruction or operand lowering required,2,2,0
+normalized cause,assembly: opcode=LEA64r; instruction or operand lowering required,2,2,0
+normalized cause,assembly: opcode=MOV64rd; instruction or operand lowering required,2,2,0
+normalized cause,assembly: opcode=SGDT64m; instruction or operand lowering required,2,2,0
+normalized cause,assembly: opcode=SWAPGS; instruction or operand lowering required,2,2,0
+normalized cause,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,2,2,0
+normalized cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),2,2,0
+normalized cause,btf_prototype: arg## has invalid combination of tags,2,2,0
+normalized cause,memory_bounds: access beyond the end of member flags (mend:#) in struct trace_buffer with off # size #,2,2,0
+normalized cause,other: # is ptr_list_head invalid negative access: off=-#,2,2,0
+normalized cause,other: # is ptr_rb_node invalid negative access: off=-#,2,2,0
+normalized cause,"other: # is ptr_trace_buffer invalid variable offset: off=#, var_off=(#; #)",2,2,0
+normalized cause,pointer_provenance: # bitwise operator |= on pointer prohibited,2,2,0
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (mem),2,2,0
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),2,2,0
+normalized cause,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,2,2,0
+normalized cause,stack: invalid write to stack # off=# size=#,2,2,0
+normalized cause,"assembly: Linux exception recovery (MOV32sr, type 5)",1,1,0
+normalized cause,"assembly: Linux exception recovery (WAIT, type 1)",1,1,0
+normalized cause,"assembly: Linux exception recovery (XSAVE64, type 17)",1,1,0
+normalized cause,"assembly: Linux exception recovery (XSAVES64, type 15)",1,1,0
+normalized cause,assembly: opcode=ADD64mi32; KOperation binding missing: local_add64,1,1,0
+normalized cause,assembly: opcode=BTC64mr; KOperation binding missing: local_btc64,1,1,0
+normalized cause,assembly: opcode=BTR64mr; KOperation binding missing: local_bit64_carry,1,1,0
+normalized cause,assembly: opcode=CMPXCHG16B; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=DEC64m; KOperation binding missing: local_add64,1,1,0
+normalized cause,assembly: opcode=FNINIT; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=FXSAVE; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=INSB; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=INSL; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=INSW; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=MOV64rc; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=MOV64rm; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=OUTSB; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=OUTSL; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=OUTSW; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=RDPMC; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=XOR8mr; instruction or operand lowering required,1,1,0
+normalized cause,assembly: opcode=XSETBV; instruction or operand lowering required,1,1,0
+normalized cause,codegen: unsupported variadic function ABI,1,1,0
+normalized cause,global_linkage: load succeeded without independent global-root prototype verification,1,1,0
+normalized cause,lock_state: # is ptr_spinlock invalid negative access: off=-#,1,1,0
+normalized cause,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz,1,1,0
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",1,1,0
+normalized cause,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,1,1,0
+normalized cause,offset_bounds: value -# makes mem pointer be out of bounds,1,1,0
+normalized cause,"other: # is ptr_backtrack_state invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_bpf_reg_state invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_hid_parser invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_vc_data invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,"other: # is ptr_workqueue_attrs invalid variable offset: off=#, var_off=(#; #)",1,1,0
+normalized cause,other: cannot access ptr member prog with moff # in struct bpf_verifier_env with off # size #,1,1,0
+normalized cause,pointer_provenance: # pointer arithmetic with >>= operator prohibited,1,1,0
+overlapping blocking callee,sized_strscpy,,8937,not compiled; P
+overlapping blocking callee,__ebpfos_bound_apic_call_read,,8922,unavailable body or binding; SC
+overlapping blocking callee,copy_from_kernel_nofault,,8922,not compiled; U
+overlapping blocking callee,_prb_read_valid,,8919,not compiled; U
+overlapping blocking callee,__mod_zone_page_state,,8918,not compiled; U
+overlapping blocking callee,ktime_get_with_offset,,8917,not compiled; SC
+overlapping blocking callee,mod_node_page_state,,8915,not compiled; U
+overlapping blocking callee,strncpy_from_user,,8913,not compiled; P
+overlapping blocking callee,cpu_util,,8912,not compiled; U
+overlapping blocking callee,ktime_get,,8912,not compiled; SC
+new KVM load,unknown_bootoption,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,set_init_arg,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,init_rootfs,not_checked,admitted,changed; rc=-22; errno=22; verifier_bytes=54467
+new KVM load,events_ht_sysfs_show,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=14602
+new KVM load,pt_buffer_reset_offsets,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=26764
+new KVM load,pt_buffer_reset_markers,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=43301
+new KVM load,pt_topa_entry_for_page,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,copy_bootdata,admitted,admitted,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,__memcpy,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=48358
+new KVM load,e820__mapped_any,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,e820__get_entry_type,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,e820__mapped_raw_any,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,e820__mapped_all,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,e820_search_gap,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,get_xsave_addr,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,__raw_xsave_addr,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,xstate_calculate_size,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,copy_xstate_to_uabi_buf,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=247272
+new KVM load,__copy_xstate_to_uabi_buf,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=188690
+new KVM load,proc_pid_arch_status,admitted,admitted,changed; rc=0; errno=22; verifier_bytes=3109
+new KVM load,regs_query_register_offset,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=39573
+new KVM load,topology_hotplug_apic,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,find_equiv_id,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,find_isa_irq_pin,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,save_args,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=62069
+new KVM load,restore_regs,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,set_max_threads,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,setup_panic_sys_info,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=212020
+new KVM load,strict_iomem,not_checked,admitted,changed; rc=-22; errno=22; verifier_bytes=74452
+new KVM load,get_work_pool,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=18580
+new KVM load,find_pid_ns,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=14882
+new KVM load,find_ge_pid,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=72855
+new KVM load,find_task_by_pid_ns,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=17506
+new KVM load,parameq,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,enqueue_pushable_dl_task,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=18714
+new KVM load,housekeeping_isolcpus_setup,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,__control_devkmsg,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,prb_first_seq,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,rcu_barrier_entrain,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,dma_set_mask,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=13382
+new KVM load,dma_set_coherent_mask,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=38155
+new KVM load,dma_get_required_mask,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=319488
+new KVM load,filter_irq_stacks,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,adjust_historical_crosststamp,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,alarmtimer_enqueue,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=42841
+new KVM load,ftrace_match,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=86682
+new KVM load,g_next,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=5556
+new KVM load,t_show.7630,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=17974
+new KVM load,trace_event_format,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,err_pos,not_checked,admitted,changed; rc=-22; errno=22; verifier_bytes=63136
+new KVM load,trace_print_bputs_msg_only,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=17702
+new KVM load,trace_print_printk_msg_only,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=21179
+new KVM load,trace_wake_hex,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=114631
+new KVM load,trace_ctxwake_hex,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=113611
+new KVM load,trace_ctx_hex,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=114615
+new KVM load,trace_fn_hex,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=49330
+new KVM load,trace_seq_putmem_hex,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=44951
+new KVM load,trace_seq_puts,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=18109
+new KVM load,ftrace_traceoff,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=6735
+new KVM load,ftrace_traceon,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=6578
+new KVM load,process_pointer,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=159119
+new KVM load,trace_event_raw_init,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,get_call_len,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,filter_assign_type,not_checked,admitted,changed; rc=-22; errno=22; verifier_bytes=146109
+new KVM load,filter_parse_regex,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=11782
+new KVM load,regex_match_glob,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,regex_match_middle,not_checked,admitted,changed; rc=-22; errno=22; verifier_bytes=82804
+new KVM load,regex_match_end,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,regex_match_front,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,process_preds,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,eprobe_dyn_event_match,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=104295
+new KVM load,trace_probe_compare_arg_type,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,trace_probe_match_command_args,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_prog_array_copy_info,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,bpf_prog_get_file_line,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_record_equal,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_find_subprog,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,check_attach_modify_return,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,reg_bounds_sync,admitted,admitted,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,mark_ptr_or_null_reg,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,reg_btf_record,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,is_kfunc_arg_const_mem_size,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=90480
+new KVM load,is_kfunc_arg_scalar_with_name,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=35768
+new KVM load,add_scalar_to_reg,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,coerce_reg_to_size,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,mark_reg_stack_read,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=49393
+new KVM load,bpf_strncmp,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,verbose_linfo,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,bpf_stack_slot_alive,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,clear_stack_for_all_offs,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,__htab_map_lookup_elem,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,htab_map_hash,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,htab_map_lookup_elem,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,htab_lru_map_lookup_elem_sys,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,htab_percpu_map_lookup_percpu_elem,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,htab_of_map_lookup_elem,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,array_map_meta_equal,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_map_meta_equal,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,trie_lookup_elem,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,longest_prefix_match,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bloom_map_peek_elem,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,hash,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,scc_visit_lookup,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_mprog_pos_after,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_mprog_pos_before,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_ctx_arg_idx,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_param_match_suffix,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=40124
+new KVM load,btf_resolve_size,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_find_decl_tag_value,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=156582
+new KVM load,btf_find_next_decl_tag,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_ctx_arg_offset,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_core_essential_name_len,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_kfunc_flags,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_kfunc_id_set_contains,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,btf_type_ids_nocast_alias,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=108267
+new KVM load,bpf_struct_ops_find_value,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_struct_ops_find,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,check_zero_holes,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_cpumask_full,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bpf_core_names_match,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=69192
+new KVM load,bpf_core_match_member,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=358
+new KVM load,ebpfos_kop_bit64_instantiate,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ebpfos_kop_atomic32_instantiate,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ebpfos_kop_atomic64_instantiate,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ebpfos_kop_bit64_emit_x86,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ebpfos_kop_atomic32_emit_x86,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ebpfos_kop_atomic64_emit_x86,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ptr_tag_instantiate,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,ptr_tag_emit_x86,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,perf_event_groups_insert,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=15514
+new KVM load,rotate_ctx,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=40922
+new KVM load,__perf_pmu_remove,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,perf_output_copy_aux,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,pgdat_balanced,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,vmstat_show,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=225460
+new KVM load,cmdline_parse_kernelcore,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=98830
+new KVM load,absent_pages_in_range,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,calculate_node_totalpages,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,zone_absent_pages_in_node,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,pcpu_find_block_fit,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,pcpu_chunk_refresh_hint,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=55218
+new KVM load,pcpu_next_md_free_region,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,pcpu_next_fit_region,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,insert_vmap_area,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=15895
+new KVM load,insert_vmap_area_augment,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=21784
+new KVM load,vmap_node_shrink_count,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,zone_watermark_ok,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,early_memblock,not_checked,admitted,changed; rc=-22; errno=22; verifier_bytes=61460
+new KVM load,reserve_mem_find_by_name_nolock,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,memblock_estimated_nr_free_pages,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,memblock_is_region_reserved,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,sane_fdtable_size,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,mnt_add_to_ns,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=15440
+new KVM load,seq_put_decimal_ull,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=226797
+new KVM load,seq_put_decimal_ull_width,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=217192
+new KVM load,seq_put_decimal_ll,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=219145
+new KVM load,__seq_puts,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=13198
+new KVM load,xattr_full_name,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,seq_put_hex_ll,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=39392
+new KVM load,simple_xattr_space,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,xattr_list_one,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=14817
+new KVM load,simple_xattr_hashfn,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,sx_hashfn,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,simple_xattr_obj_hashfn,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,pidfd_show_fdinfo,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,show_sb_opts,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=16465
+new KVM load,show_vfsmnt_opts,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=22002
+new KVM load,show_vma_header_prefix,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=390660
+new KVM load,__show_smap,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=582034
+new KVM load,render_sigset_t,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=30371
+new KVM load,render_cap_t,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=62817
+new KVM load,cmdline_proc_show,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=9641
+new KVM load,xlate_dir,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=292
+new KVM load,find_subdir,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=38231
+new KVM load,find_entry,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=24898
+new KVM load,get_links,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=91812
+new KVM load,sysctl_is_alias,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=15525
+new KVM load,process_sysctl_arg,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,kernfs_name_hash,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,utf8s_to_utf16s,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=50732
+new KVM load,utf16s_to_utf8s,rejected,rejected,changed; rc=-7; errno=7; verifier_bytes=6661568
+new KVM load,match_token,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=84300
+new KVM load,bitmap_find_next_zero_area_off,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bitmap_bitremap,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,sg_miter_get_next_page,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,__sg_page_iter_next,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,__sg_page_iter_dma_next,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,xas_next_entry,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,iov_iter_npages,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,iov_iter_alignment,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,_find_last_bit,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,skip_spaces,rejected,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,strim,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=10101
+new KVM load,hex_dump_to_buffer,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,hchacha_block_generic,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,chacha_block_generic,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,LZ4_decompress_safe_usingDict,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=326269
+new KVM load,LZ4_decompress_safe,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=54158
+new KVM load,LZ4_decompress_safe_withSmallPrefix,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=54155
+new KVM load,LZ4_decompress_safe_withPrefix64k,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=55059
+new KVM load,LZ4_decompress_safe_forceExtDict,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=67754
+new KVM load,LZ4_decompress_safe_partial,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=55177
+new KVM load,LZ4_decompress_safe_continue,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=316934
+new KVM load,HUF_decompress4X1_usingDTable_internal_fast,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=1189091
+new KVM load,HUF_decompress4X1_usingDTable_internal,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=2014297
+new KVM load,HUF_decompress4X1_usingDTable_internal_bmi2,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=368085
+new KVM load,FSE_decompress_wksp_bmi2,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=332
+new KVM load,FSE_decompress_wksp_body_bmi2,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=319
+new KVM load,glob_match_len,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,glob_match,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,glob_match_str,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_get_subtable_type,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_os_name_setup,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_handle_list_equal,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_bus_check_add,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_info_matches_ids,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_mipi_scan_crs_csi2,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_processor_add,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_pnp_match,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_create_platform_device,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_data_get_property,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_dev_get_property,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_ex_write_data_to_field,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_ex_opcode_1A_1T_1R,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_ex_opcode_3A_1T_1R,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_ex_write_serial_bus,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_ns_lookup,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_rs_get_resource_source,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=38655
+new KVM load,acpi_put_table,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_get_table,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_tb_get_rsdp_length,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_unload_parent_table,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_tb_validate_rsdp,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_ut_copy_eobject_to_iobject,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_ut_safe_strcpy,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_ut_safe_strcat,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_ut_safe_strncat,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,acpi_ut_allocate_owner_id,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,param_set_lid_init_state,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,acpi_thermal_probe,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,pnp_bus_match,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,compare_pnp_id,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=169909
+new KVM load,match_device,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,pnp_get_resource_value,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=55658
+new KVM load,pnpacpi_setup,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,n_tty_receive_buf_standard,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,tty_encode_baud_rate,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,tty_termios_encode_baud_rate,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,ucs_is_zero_width,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,ucs_is_double_width,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,conv_uni_to_8bit,admitted,admitted,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,uart_parse_options,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=30810
+new KVM load,serial_core_ctrl_find,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,serial_base_match,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,driver_allows_async_probing,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=48059
+new KVM load,platform_get_resource_byname,not_checked,rejected,changed; rc=-7; errno=7; verifier_bytes=5288992
+new KVM load,platform_get_resource,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,auxiliary_match,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,auxiliary_match_id,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=66472
+new KVM load,ps2_is_keyboard_id,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,input_mt_get_slot_by_key,rejected,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,psmouse_protocol_by_name,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,psmouse_set_maxproto,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,synaptics_init_ps2,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,trackpoint_is_dt_capable,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,ps2pp_detect,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,__power_supply_is_supplied_by,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,power_supply_batinfo_ocv2cap,admitted,admitted,changed; rc=-7; errno=7; verifier_bytes=5170683
+new KVM load,power_supply_charge_behaviour_parse,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=42529
+new KVM load,__resolve_freq,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,cpufreq_driver_resolve_freq,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,hid_unregister_driver,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,hid_match_id,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,hidinput_getkeycode,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,hidinput_setkeycode,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=73410
+new KVM load,hidinput_locate_usage,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,hid_ignore,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,next_arg,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=16465
+new KVM load,parse_option_str,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=30177
+new KVM load,idr_get_next,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=73008
+new KVM load,idr_find,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=13766
+new KVM load,idr_get_next_ul,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=49807
+new KVM load,zap_modalias_env,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=912590
+new KVM load,kobject_synth_uevent,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,radix_tree_lookup,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=13414
+new KVM load,radix_tree_lookup_slot,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=18369
+new KVM load,radix_tree_gang_lookup_tag,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=55461
+new KVM load,radix_tree_gang_lookup_tag_slot,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=54900
+new KVM load,radix_tree_gang_lookup,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=49329
+new KVM load,seq_buf_puts,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=15726
+new KVM load,seq_buf_putmem_hex,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=184871
+new KVM load,strstr,not_checked,rejected,changed; rc=-22; errno=22; verifier_bytes=50524
+new KVM load,strnstr,not_checked,rejected,changed; rc=-22; errno=22; verifier_bytes=48557
+new KVM load,strlen,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,bcmp,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,memchr_inv,not_checked,not_checked,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,sys_info_parse_param,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=224461
+new KVM load,timerqueue_linked_add,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=17013
+new KVM load,timerqueue_add,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=14423
+new KVM load,vsnprintf,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,number,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=342132
+new KVM load,resource_or_range,admitted,admitted,changed; rc=-22; errno=22; verifier_bytes=2223768
+new KVM load,bitmap_list_string,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=482398
+new KVM load,netdev_bits,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=395595
+new KVM load,bitmap_string,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=489250
+new KVM load,address_val,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=364989
+new KVM load,fourcc_string,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=716823
+new KVM load,time_and_date,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=2754630
+new KVM load,flags_string,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=996053
+new KVM load,default_pointer,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=394687
+new KVM load,timespec64_str,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=1784405
+new KVM load,time64_str,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,date_str,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=683036
+new KVM load,time_str,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=678337
+new KVM load,ip6_addr_string,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=1437945
+new KVM load,special_hex_number,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=345021
+new KVM load,rtc_str,not_checked,not_checked,changed; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,format_flags,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=478786
+new KVM load,ip4_addr_string,admitted,admitted,changed; rc=-13; errno=13; verifier_bytes=208067
+new KVM load,ip4_addr_string_sa,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=684021
+new KVM load,range_string,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=818505
+new KVM load,hex_range,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=385903
+new KVM load,resource_string,rejected,rejected,changed; rc=-22; errno=22; verifier_bytes=1344450
+new KVM load,sscanf,admitted,admitted,unchanged; rc=-28; errno=28; verifier_bytes=8388607
+new KVM load,ip4_string,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=111172
+new KVM load,ip6_compressed_string,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=763503
+new KVM load,vbin_printf,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,bstr_printf,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,memcpy,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=48342
+new KVM load,__pi_memcpy,not_checked,not_checked,changed; rc=-22; errno=22; verifier_bytes=48382
+new KVM load,__ebpfos_callback_41,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=21561
+new KVM load,__ebpfos_callback_42,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=22782
+new KVM load,__ebpfos_callback_43,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=21621
+new KVM load,__ebpfos_callback_91,rejected,rejected,changed; rc=-13; errno=13; verifier_bytes=13412
+new KVM load,__ebpfos_callback_198,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
+new KVM load,__ebpfos_callback_199,not_checked,not_checked,changed; rc=-2; errno=2; verifier_bytes=0
