@@ -29,6 +29,8 @@ are neither original-only compiler failure counts nor new whole-image gains.
 
 The verifier’s global checks are prototype-based and independent, but loading still supplies a complete object. Inference: whole-load status was conflated with the individual function’s check.
 
+The completed October 10 [035509 delta](../history/wk-runs/wk-20261010T035509Z-delta.md), raw `results/wk-20261010T035509Z/`, has three lost own-body admissions. `btf_resolve_size` and `calculate_node_totalpages` now stop at load-entry instruction/jump budgets before their bodies are checked; only `inat_get_avx_attribute` has a named root rejection (map value size 1024, offset 8160, access size 8). The independent saved-table join and stock-log audit preserve this distinction. A decline in the admitted count alone does not establish a rejection of each formerly admitted root.
+
 ## Options and trade-offs
 
 Counting load success is simple and sufficient for that whole load, but loses independently admitted roots when later callees fail. Counting any success inflates roots. Named log attribution costs parsing and complete logs, preserves stock semantics, and fits the two-level design metric. Static functions still need caller-context evidence. None of these load metrics establishes execution or performance.

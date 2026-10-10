@@ -1,0 +1,265 @@
+scope,metric_or_cause,function_or_callee,previous,current,delta,detail
+original functions,compiled,,13851,13875,24,20965 originals
+gained,compiled,adjust_scalar_min_max_vals,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'scalar32_min_max_sub' [187] section: -2
+gained,compiled,bhi_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'spec_ctrl_bhi_dis' [6] section: -2
+gained,compiled,bpf_ebpfos_x86_rdseed64,0,1,1,admitted; ; ; ; 
+gained,compiled,cpu_set_bug_bits,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'x86_read_arch_cap_msr' [7] section: -2
+gained,compiled,event_trace_init_fields,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '__trace_define_field' [12] section: -2
+gained,compiled,fpu__init_system_xstate,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,its_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'its_return_thunk' [4] section: -2
+gained,compiled,l1tf_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,mds_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,mmio_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,native_calibrate_tsc,0,1,1,admitted; ; ; ; 
+gained,compiled,retbleed_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'retbleed_return_thunk' [4] section: -2
+gained,compiled,retbleed_parse_cmdline,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'strchr' [11] section: -2
+gained,compiled,rfds_apply_mitigation,0,1,1,admitted; ; ; ; 
+gained,compiled,show_stat,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'arch_irq_stat_cpu' [50] section: -2
+gained,compiled,spec_ctrl_bhi_dis,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'update_spec_ctrl' [9] section: -2
+gained,compiled,spectre_v2_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,spectre_v2_parse_cmdline,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'strcmp' [10] section: -2
+gained,compiled,spectre_v2_select_rsb_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,srso_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'do_clear_cpu_cap' [36] section: -2
+gained,compiled,ssb_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'update_spec_ctrl' [7] section: -2
+gained,compiled,taa_apply_mitigation,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern '_printk': -2
+gained,compiled,tsa_apply_mitigation,0,1,1,admitted; ; ; ; 
+gained,compiled,tsx_init,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'tsx_dev_mode_disable' [4] section: -2
+gained,compiled,vmscape_parse_cmdline,0,1,1,not_checked; dependency not compiled; ; unresolved_symbol; libbpf: failed to find BTF for extern 'strcmp' [10] section: -2
+lost,compiled,sha256_blocks_generic,1,0,-1,not_compiled; ; codegen: BPF stack limit exceeded; ; 
+original functions,admitted,,2813,2840,27,20965 originals
+gained,admitted,__file_ref_put_badval,0,1,1,admitted; ; ; ; 
+gained,admitted,adjust_zone_range_for_zone_movable,0,1,1,admitted; ; ; ; 
+gained,admitted,arch_match_cpu_phys_id,0,1,1,admitted; ; ; ; 
+gained,admitted,arch_scale_cpu_capacity,0,1,1,admitted; ; ; ; 
+gained,admitted,blake2s_mod_init,0,1,1,admitted; ; ; ; 
+gained,admitted,bp_init_aperfmperf,0,1,1,admitted; ; ; ; 
+gained,admitted,bpf_ebpfos_x86_rdseed64,0,1,1,admitted; ; ; ; 
+gained,admitted,bpf_opcode_in_insntable,0,1,1,admitted; ; ; ; 
+gained,admitted,conv_8bit_to_uni,0,1,1,admitted; ; ; ; 
+gained,admitted,copy_irq_alloc_info,0,1,1,admitted; ; ; ; 
+gained,admitted,cpus_equal_capacity,0,1,1,admitted; ; ; ; 
+gained,admitted,find_suitable_fallback,0,1,1,admitted; ; ; ; 
+gained,admitted,freeze_inc,0,1,1,admitted; ; ; ; 
+gained,admitted,ftrace_call_replace,0,1,1,admitted; ; ; ; 
+gained,admitted,get_total_entries_cpu,0,1,1,admitted; ; ; ; 
+gained,admitted,inat_get_escape_attribute,0,1,1,admitted; ; ; ; 
+gained,admitted,inat_get_group_attribute,0,1,1,admitted; ; ; ; 
+gained,admitted,inat_get_last_prefix_id,0,1,1,admitted; ; ; ; 
+gained,admitted,inat_get_opcode_attribute,0,1,1,admitted; ; ; ; 
+gained,admitted,intel_pmu_event_map,0,1,1,admitted; ; ; ; 
+gained,admitted,intel_pt_validate_hw_cap,0,1,1,admitted; ; ; ; 
+gained,admitted,map_lsapic_id,0,1,1,admitted; ; ; ; 
+gained,admitted,mm_compute_batch_init,0,1,1,admitted; ; ; ; 
+gained,admitted,native_calibrate_tsc,0,1,1,admitted; ; ; ; 
+gained,admitted,rfds_apply_mitigation,0,1,1,admitted; ; ; ; 
+gained,admitted,rtc_year_days,0,1,1,admitted; ; ; ; 
+gained,admitted,tsa_apply_mitigation,0,1,1,admitted; ; ; ; 
+gained,admitted,uni2char,0,1,1,admitted; ; ; ; 
+gained,admitted,zhaoxin_pmu_event_map,0,1,1,admitted; ; ; ; 
+gained,admitted,zone_spanned_pages_in_node,0,1,1,admitted; ; ; ; 
+lost,admitted,btf_resolve_size,1,0,-1,not_checked; ; ; load_entry; BPF program is too large. Processed 1000001 insn
+lost,admitted,calculate_node_totalpages,1,0,-1,not_checked; ; ; load_entry; The sequence of 8193 jumps is too complex.
+lost,admitted,inat_get_avx_attribute,1,0,-1,"rejected; ; ; memory_bounds; invalid access to map value, value_size=1024 off=8160 size=8"
+original functions,closure_complete,,2605,2639,34,20965 originals
+gained,closure_complete,__file_ref_put,0,1,1,admitted; ; ; ; 
+gained,closure_complete,__file_ref_put_badval,0,1,1,admitted; ; ; ; 
+gained,closure_complete,__initstub__kmod_blake2s__173_155_blake2s_mod_init4,0,1,1,admitted; ; ; ; 
+gained,closure_complete,__initstub__kmod_mm_init__456_233_mm_compute_batch_init6,0,1,1,admitted; ; ; ; 
+gained,closure_complete,adjust_zone_range_for_zone_movable,0,1,1,admitted; ; ; ; 
+gained,closure_complete,arch_match_cpu_phys_id,0,1,1,admitted; ; ; ; 
+gained,closure_complete,arch_scale_cpu_capacity,0,1,1,admitted; ; ; ; 
+gained,closure_complete,blake2s_mod_init,0,1,1,admitted; ; ; ; 
+gained,closure_complete,bpf_ebpfos_x86_rdseed64,0,1,1,admitted; ; ; ; 
+gained,closure_complete,bpf_opcode_in_insntable,0,1,1,admitted; ; ; ; 
+gained,closure_complete,conv_8bit_to_uni,0,1,1,admitted; ; ; ; 
+gained,closure_complete,copy_irq_alloc_info,0,1,1,admitted; ; ; ; 
+gained,closure_complete,cpus_equal_capacity,0,1,1,admitted; ; ; ; 
+gained,closure_complete,find_suitable_fallback,0,1,1,admitted; ; ; ; 
+gained,closure_complete,freeze_inc,0,1,1,admitted; ; ; ; 
+gained,closure_complete,ftrace_call_replace,0,1,1,admitted; ; ; ; 
+gained,closure_complete,get_total_entries,0,1,1,admitted; ; ; ; 
+gained,closure_complete,get_total_entries_cpu,0,1,1,admitted; ; ; ; 
+gained,closure_complete,inat_get_escape_attribute,0,1,1,admitted; ; ; ; 
+gained,closure_complete,inat_get_group_attribute,0,1,1,admitted; ; ; ; 
+gained,closure_complete,inat_get_last_prefix_id,0,1,1,admitted; ; ; ; 
+gained,closure_complete,inat_get_opcode_attribute,0,1,1,admitted; ; ; ; 
+gained,closure_complete,intel_pmu_event_map,0,1,1,admitted; ; ; ; 
+gained,closure_complete,intel_pt_validate_hw_cap,0,1,1,admitted; ; ; ; 
+gained,closure_complete,map_lsapic_id,0,1,1,admitted; ; ; ; 
+gained,closure_complete,mm_compute_batch_init,0,1,1,admitted; ; ; ; 
+gained,closure_complete,native_calibrate_tsc,0,1,1,admitted; ; ; ; 
+gained,closure_complete,rfds_apply_mitigation,0,1,1,admitted; ; ; ; 
+gained,closure_complete,rtc_year_days,0,1,1,admitted; ; ; ; 
+gained,closure_complete,trace_total_entries,0,1,1,admitted; ; ; ; 
+gained,closure_complete,trace_total_entries_cpu,0,1,1,admitted; ; ; ; 
+gained,closure_complete,tsa_apply_mitigation,0,1,1,admitted; ; ; ; 
+gained,closure_complete,uni2char,0,1,1,admitted; ; ; ; 
+gained,closure_complete,zhaoxin_pmu_event_map,0,1,1,admitted; ; ; ; 
+gained,closure_complete,zone_spanned_pages_in_node,0,1,1,admitted; ; ; ; 
+lost,closure_complete,inat_get_avx_attribute,1,0,-1,"rejected; ; ; memory_bounds; invalid access to map value, value_size=1024 off=8160 size=8"
+normalized cause,dependency not compiled,,9309,9330,21,ranked by current count; idioms excluded
+normalized cause,assembly: typed CPU/context storage binding required,,3711,3711,0,ranked by current count; idioms excluded
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2168,2168,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=TRAP; instruction or operand lowering required,,252,252,0,ranked by current count; idioms excluded
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,,214,222,8,ranked by current count; idioms excluded
+normalized cause,loop_bound: infinite loop detected at insn #,,185,185,0,ranked by current count; idioms excluded
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',,171,175,4,ranked by current count; idioms excluded
+normalized cause,no_diagnostic_store,,146,145,-1,ranked by current count; idioms excluded
+normalized cause,dependency binding unresolved,,134,134,0,ranked by current count; idioms excluded
+normalized cause,pointer_provenance: # invalid mem access 'scalar',,119,116,-3,ranked by current count; idioms excluded
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,108,109,1,ranked by current count; idioms excluded
+normalized cause,codegen: unimplemented opcode,,106,106,0,ranked by current count; idioms excluded
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,,110,92,-18,ranked by current count; idioms excluded
+normalized cause,codegen: unsupported argument ABI,,90,90,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=STAC; instruction or operand lowering required,,89,89,0,ranked by current count; idioms excluded
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",,69,70,1,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 9)",,68,68,0,ranked by current count; idioms excluded
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,,64,65,1,ranked by current count; idioms excluded
+normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,,63,63,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OR8mi; instruction or operand lowering required,,82,61,-21,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=CLI; instruction or operand lowering required,,60,60,0,ranked by current count; idioms excluded
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (map_value),,57,57,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=CALL64pcrel32; instruction or operand lowering required,,50,50,0,ranked by current count; idioms excluded
+normalized cause,codegen: aggregate returns are not supported,,37,37,0,ranked by current count; idioms excluded
+normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,32,33,1,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (WRMSR, type 8)",,31,31,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=AND8mi; instruction or operand lowering required,,29,29,0,ranked by current count; idioms excluded
+normalized cause,codegen: only small returns supported,,29,28,-1,ranked by current count; idioms excluded
+normalized cause,memory_bounds: access beyond BTF type bounds,,26,26,0,ranked by current count; idioms excluded
+normalized cause,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",,33,25,-8,ranked by current count; idioms excluded
+normalized cause,other: # cannot write into rdonly_untrusted_mem,,24,24,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUT8rr; instruction or operand lowering required,,23,23,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=STI; instruction or operand lowering required,,22,22,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUT8ir; instruction or operand lowering required,,21,21,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=IN8rr; instruction or operand lowering required,,20,20,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XOR8mi; instruction or operand lowering required,,18,18,0,ranked by current count; idioms excluded
+normalized cause,elf_section: function or data section cannot be linked by libbpf,,18,18,0,ranked by current count; idioms excluded
+normalized cause,codegen: BPF stack limit exceeded,,18,17,-1,ranked by current count; idioms excluded
+normalized cause,codegen: unsupported LLVM opcode,,17,17,0,ranked by current count; idioms excluded
+normalized cause,other: # type=scalar expected=fp,,16,16,0,ranked by current count; idioms excluded
+normalized cause,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,,14,14,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (RDMSR, type 11)",,13,13,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=IN32rr; instruction or operand lowering required,,12,12,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,,0,12,12,ranked by current count; idioms excluded
+normalized cause,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,,12,12,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,,0,11,11,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=IN8ri; instruction or operand lowering required,,8,8,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUT16rr; instruction or operand lowering required,,8,8,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUT32rr; instruction or operand lowering required,,8,8,0,ranked by current count; idioms excluded
+normalized cause,no_diagnostic,,16,8,-8,ranked by current count; idioms excluded
+normalized cause,offset_bounds: value -# makes map_value pointer be out of bounds,,8,8,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (MOV64rm, type 20)",,7,7,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (WRMSR, type 10)",,7,7,0,ranked by current count; idioms excluded
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",,7,7,0,ranked by current count; idioms excluded
+normalized cause,pointer_provenance: # #-bit pointer arithmetic prohibited,,7,7,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=MOV32rs; instruction or operand lowering required,,6,6,0,ranked by current count; idioms excluded
+normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",,6,6,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=MOV64cr; instruction or operand lowering required,,5,5,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XADD64rm; KOperation binding missing: local_add64,,0,5,5,ranked by current count; idioms excluded
+normalized cause,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,,5,5,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (MOV32rm, type 3)",,4,4,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=CMPXCHG64rm; KOperation binding missing: local_cmpxchg64,,0,4,4,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=INC64m; KOperation binding missing: local_add64,,0,4,4,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=LIDT64m; instruction or operand lowering required,,4,4,0,ranked by current count; idioms excluded
+normalized cause,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,,4,4,0,ranked by current count; idioms excluded
+normalized cause,return_abi: Global function <function>() return value not void or scalar. Only those are supported.,,8,4,-4,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=BTS64mr; KOperation binding missing: local_bit64_carry,,0,3,3,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=LGDT64m; instruction or operand lowering required,,3,3,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=RDRAND64r; instruction or operand lowering required,,3,3,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=VERWm; instruction or operand lowering required,,3,3,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=WBINVD; instruction or operand lowering required,,3,3,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_bpf_verifier_state invalid variable offset: off=#, var_off=(#; #)",,3,3,0,ranked by current count; idioms excluded
+normalized cause,pointer_provenance: # bitwise operator &= on pointer prohibited,,3,3,0,ranked by current count; idioms excluded
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),,2,3,1,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (XRSTORS64, type 15)",,2,2,0,ranked by current count; idioms excluded
+normalized cause,assembly: MC instruction parse failed,,2,2,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=ADD64mr; KOperation binding missing: local_add64,,0,2,2,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=IN16rr; instruction or operand lowering required,,2,2,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=LEA64r; instruction or operand lowering required,,2,2,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=MOV64rd; instruction or operand lowering required,,2,2,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=SGDT64m; instruction or operand lowering required,,2,2,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=SWAPGS; instruction or operand lowering required,,2,2,0,ranked by current count; idioms excluded
+normalized cause,btf_prototype: Arg## type STRUCT in <function>() is not supported yet.,,2,2,0,ranked by current count; idioms excluded
+normalized cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,2,0,ranked by current count; idioms excluded
+normalized cause,btf_prototype: arg## has invalid combination of tags,,2,2,0,ranked by current count; idioms excluded
+normalized cause,memory_bounds: access beyond the end of member flags (mend:#) in struct trace_buffer with off # size #,,2,2,0,ranked by current count; idioms excluded
+normalized cause,other: # is ptr_list_head invalid negative access: off=-#,,2,2,0,ranked by current count; idioms excluded
+normalized cause,other: # is ptr_rb_node invalid negative access: off=-#,,2,2,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_trace_buffer invalid variable offset: off=#, var_off=(#; #)",,2,2,0,ranked by current count; idioms excluded
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (mem),,2,2,0,ranked by current count; idioms excluded
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),,2,2,0,ranked by current count; idioms excluded
+normalized cause,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,,2,2,0,ranked by current count; idioms excluded
+normalized cause,stack: invalid write to stack # off=# size=#,,2,2,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (MOV32sr, type 5)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (WAIT, type 1)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (XSAVE64, type 17)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"assembly: Linux exception recovery (XSAVES64, type 15)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=ADD64mi32; KOperation binding missing: local_add64,,0,1,1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=BTC64mr; KOperation binding missing: local_btc64,,0,1,1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=BTR64mr; KOperation binding missing: local_bit64_carry,,0,1,1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=CMPXCHG16B; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=DEC64m; KOperation binding missing: local_add64,,0,1,1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=FNINIT; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=FXSAVE; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=INSB; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=INSL; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=INSW; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=MOV64rc; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=MOV64rm; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUTSB; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUTSL; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=OUTSW; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=RDPMC; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XOR8mr; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XSETBV; instruction or operand lowering required,,1,1,0,ranked by current count; idioms excluded
+normalized cause,codegen: unsupported variadic function ABI,,1,1,0,ranked by current count; idioms excluded
+normalized cause,global_linkage: load succeeded without independent global-root prototype verification,,1,1,0,ranked by current count; idioms excluded
+normalized cause,lock_state: # is ptr_spinlock invalid negative access: off=-#,,1,1,0,ranked by current count; idioms excluded
+normalized cause,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz,,1,1,0,ranked by current count; idioms excluded
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",,1,1,0,ranked by current count; idioms excluded
+normalized cause,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,,1,1,0,ranked by current count; idioms excluded
+normalized cause,offset_bounds: value -# makes mem pointer be out of bounds,,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_backtrack_state invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_bpf_reg_state invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_cpudl_item invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_hid_parser invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_hlist_head invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_root_domain invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_vc_data invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,"other: # is ptr_workqueue_attrs invalid variable offset: off=#, var_off=(#; #)",,1,1,0,ranked by current count; idioms excluded
+normalized cause,other: cannot access ptr member prog with moff # in struct bpf_verifier_env with off # size #,,1,1,0,ranked by current count; idioms excluded
+normalized cause,pointer_provenance: # bitwise operator |= on pointer prohibited,,1,1,0,ranked by current count; idioms excluded
+normalized cause,pointer_provenance: # pointer arithmetic with >>= operator prohibited,,0,1,1,ranked by current count; idioms excluded
+normalized cause,stack: invalid read from stack # off=-# size=#,,1,1,0,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=ADD64mi32; instruction or operand lowering required,,1,0,-1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=ADD64mr; instruction or operand lowering required,,2,0,-2,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=BTC64mr; instruction or operand lowering required,,1,0,-1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=BTR64mr; instruction or operand lowering required,,1,0,-1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=BTS64mr; instruction or operand lowering required,,3,0,-3,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=CMPXCHG64rm; instruction or operand lowering required,,15,0,-15,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=DEC64m; instruction or operand lowering required,,1,0,-1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=INC64m; instruction or operand lowering required,,4,0,-4,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=RDSEED64r; instruction or operand lowering required,,1,0,-1,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XADD64rm; instruction or operand lowering required,,5,0,-5,ranked by current count; idioms excluded
+normalized cause,assembly: opcode=XCHG64rm; instruction or operand lowering required,,12,0,-12,ranked by current count; idioms excluded
+blocking callee,,sized_strscpy,8910,8930,20,not compiled; P; overlapping sets
+blocking callee,,__ebpfos_bound_apic_call_read,8895,8915,20,unavailable body or binding; SC; overlapping sets
+blocking callee,,copy_from_kernel_nofault,8895,8915,20,not compiled; U; overlapping sets
+blocking callee,,_prb_read_valid,8892,8912,20,not compiled; U; overlapping sets
+blocking callee,,__mod_zone_page_state,8891,8911,20,not compiled; U; overlapping sets
+blocking callee,,ktime_get_with_offset,8890,8910,20,not compiled; SC; overlapping sets
+blocking callee,,mod_node_page_state,8888,8908,20,not compiled; U; overlapping sets
+blocking callee,,strncpy_from_user,8886,8906,20,not compiled; P; overlapping sets
+blocking callee,,cpu_util,8885,8905,20,not compiled; U; overlapping sets
+blocking callee,,ktime_get,8885,8905,20,not compiled; SC; overlapping sets
+own-body verdict,admitted,,,2840,,originals
+own-body verdict,rejected,,,1081,,originals
+own-body verdict,not_checked,,,9954,,originals
+own-body verdict,not_compiled,,,7090,,originals
+host delta extraction,elapsed_seconds,,,9.009148826822639,,saved-table reads; no compilation/KVM

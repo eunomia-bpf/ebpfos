@@ -6,7 +6,7 @@ Delta from previous full run on the same IR/BTF/guest image: compiled +24 (25 ga
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 10240.0s before reporting/audit; 11161 reused stock loads, 2867 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Content-addressed rerun: 10240.0s before reporting/audit; 11161 reused stock loads, 2867 new KVM loads. Cached raw logs pass the named-body/closure audit. Single-plugin replay is queued. Losses: `sha256_blocks_generic` exceeds the backend stack limit; `btf_resolve_size`/`calculate_node_totalpages` stop before their bodies at instruction/jump budgets; `inat_get_avx_attribute` is rejected for map bounds and loses closure-complete.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -35,4 +35,4 @@ Blocking callees and extern bindings ranked by compiled functions blocked (overl
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261010T035509Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). Single-pass loop-rule timing queued after initial cache population.
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch` (all cores). [Analysis/CSV](../../docs/history/wk-runs/wk-20261010T035509Z.md); [named delta/CSV](../../docs/history/wk-runs/wk-20261010T035509Z-delta.md).
