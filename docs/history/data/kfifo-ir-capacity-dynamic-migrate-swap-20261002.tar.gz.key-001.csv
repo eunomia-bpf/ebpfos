@@ -44,12 +44,8 @@ kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-plan.json,0,json,copie
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-plan.json,0,json,copies[7].new,84
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-plan.json,0,json,copies[7].size,32
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-plan.json,0,json,init_u32.length,0
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/sources.txt,1,observation,text,loader_commit=59f89c7
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/sources.txt,1,field,loader_commit,59f89c7
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/sources.txt,2,observation,text,source_result=/workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/sources.txt,2,field,source_result,/workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/sources.txt,3,observation,text,mapping_mode=swap
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/sources.txt,3,field,mapping_mode,swap
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,1,observation,text,KFIFO_DYNAMIC_MIGRATE_RETURN_MISMATCH size=16 op=2 expected=1 actual=4294967293
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,1,field,size,16
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,1,field,op,2
@@ -59,18 +55,6 @@ kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,3,observation,text,q
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,3,field,qemu_status,3
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,4,observation,text,mapping_mode=swap
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/summary.txt,4,field,mapping_mode,swap
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,14,observation,text,KFIFO_DYNAMIC_MIGRATE_RETURN_MISMATCH size=16 op=2 expected=1 actual=4294967293
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,14,field,size,16
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,14,field,op,2
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,14,field,expected,1
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,14,field,actual,4294967293
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,16,observation,text,EBPFOS_ISA_DEBUG_EXIT status=1
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/console.log,16,field,status,1
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-generator.log,1,observation,text,old_size=116 new_size=116 copied_fields=8 initialized_fields=0
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-generator.log,1,field,old_size,116
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-generator.log,1,field,new_size,116
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-generator.log,1,field,copied_fields,8
-kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-generator.log,1,field,initialized_fields,0
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/identity.txt,1,observation,text,dd57613da41e5831b31d97c925240e5582d4e2544d2caeef2d430cdfa317569a  /workspaces/repository/results/kfifo-ir-capacity-dynamic-migrate-swap-20261002/work.HRf0Xp/bzImage
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/identity.txt,2,observation,text,d45b28378e234f46bc5138926cd7d1a9d81f1a6e4e4de4abfadeaa3cca095eac  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/dynamic_lifecycle.bpf.o
 kfifo-ir-capacity-dynamic-migrate-swap-20261002/identity.txt,3,observation,text,5eb348e4ae1a71ab84eb108f5b7e079c7e9c3d8d8b432c0002f4685fed5ec442  /workspaces/repository/results/kfifo-ir-capacity-dynamic-migrate-swap-20261002/migration-plan.json

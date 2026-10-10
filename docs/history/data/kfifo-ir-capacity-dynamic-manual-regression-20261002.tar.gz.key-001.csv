@@ -1,11 +1,4 @@
 member,line_in_preview,record,key,value
-kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity-check.log,1,observation,text,descriptor_size=24 state_size=52 scalars=4 pointers=1
-kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity-check.log,1,field,descriptor_size,24
-kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity-check.log,1,field,state_size,52
-kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity-check.log,1,field,scalars,4
-kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity-check.log,1,field,pointers,1
-kfifo-ir-capacity-dynamic-manual-regression-20261002/sources.txt,1,observation,text,loader_commit=59f89c7
-kfifo-ir-capacity-dynamic-manual-regression-20261002/sources.txt,1,field,loader_commit,59f89c7
 kfifo-ir-capacity-dynamic-manual-regression-20261002/sources.txt,2,observation,text,source_method_result=/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
 kfifo-ir-capacity-dynamic-manual-regression-20261002/sources.txt,2,field,source_method_result,/workspaces/repository/results/kfifo-lifecycle-persistent16migraterename-20261003
 kfifo-ir-capacity-dynamic-manual-regression-20261002/sources.txt,3,observation,text,x86_descriptor_result=/workspaces/repository/results/kfifo-binding-x86-v5-wide3-20261002
@@ -23,8 +16,6 @@ kfifo-ir-capacity-dynamic-manual-regression-20261002/console.log,13,observation,
 kfifo-ir-capacity-dynamic-manual-regression-20261002/console.log,13,field,sizes,2
 kfifo-ir-capacity-dynamic-manual-regression-20261002/console.log,13,field,calls,2
 kfifo-ir-capacity-dynamic-manual-regression-20261002/console.log,13,field,map_checks,2
-kfifo-ir-capacity-dynamic-manual-regression-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kfifo-ir-capacity-dynamic-manual-regression-20261002/console.log,15,field,status,0
 kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity.json,0,json,callee,__kfifo_init
 kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity.json,0,json,capacity_upper_bound_bytes,32
 kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity.json,0,json,element_bytes,2
@@ -42,11 +33,6 @@ kfifo-ir-capacity-dynamic-manual-regression-20261002/identity.txt,7,observation,
 kfifo-ir-capacity-dynamic-manual-regression-20261002/identity.txt,8,observation,text,90bba8d743d783914af0003971ed57512c3395df37f4026001815e4755d19cee  /workspaces/repository/results/kfifo-ir-capacity-dynamic-manual-regression-20261002/capacity.json
 kfifo-ir-capacity-dynamic-manual-regression-20261002/identity.txt,9,observation,text,d011d3ee61ac8ad967ad6896eae15c9bb9447fa19efdf2e1c1892239c4718296  /workspaces/repository/results/kfifo-ir-capacity-dynamic-manual-regression-20261002/checked/binding-plan.json
 kfifo-ir-capacity-dynamic-manual-regression-20261002/identity.txt,10,observation,text,d937a29e5a0c1951a4ac7b4c06dc9355c22eb9fe2dc710145a01479d21c3e367  /workspaces/repository/results/kfifo-ir-capacity-dynamic-manual-regression-20261002/extract
-kfifo-ir-capacity-dynamic-manual-regression-20261002/layout.log,1,observation,text,descriptor_size=24 state_size=52 scalars=4 pointers=1
-kfifo-ir-capacity-dynamic-manual-regression-20261002/layout.log,1,field,descriptor_size,24
-kfifo-ir-capacity-dynamic-manual-regression-20261002/layout.log,1,field,state_size,52
-kfifo-ir-capacity-dynamic-manual-regression-20261002/layout.log,1,field,scalars,4
-kfifo-ir-capacity-dynamic-manual-regression-20261002/layout.log,1,field,pointers,1
 kfifo-ir-capacity-dynamic-manual-regression-20261002/checked/binding-plan.json,0,json,descriptor_size,24
 kfifo-ir-capacity-dynamic-manual-regression-20261002/checked/binding-plan.json,0,json,state_size,52
 kfifo-ir-capacity-dynamic-manual-regression-20261002/checked/binding-plan.json,0,json,scalars.length,4

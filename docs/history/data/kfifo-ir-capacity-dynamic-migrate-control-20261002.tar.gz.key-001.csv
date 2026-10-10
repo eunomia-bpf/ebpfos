@@ -44,12 +44,8 @@ kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-plan.json,0,json,co
 kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-plan.json,0,json,copies[7].new,84
 kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-plan.json,0,json,copies[7].size,32
 kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-plan.json,0,json,init_u32.length,0
-kfifo-ir-capacity-dynamic-migrate-control-20261002/sources.txt,1,observation,text,loader_commit=59f89c7
-kfifo-ir-capacity-dynamic-migrate-control-20261002/sources.txt,1,field,loader_commit,59f89c7
 kfifo-ir-capacity-dynamic-migrate-control-20261002/sources.txt,2,observation,text,source_result=/workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002
 kfifo-ir-capacity-dynamic-migrate-control-20261002/sources.txt,2,field,source_result,/workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002
-kfifo-ir-capacity-dynamic-migrate-control-20261002/sources.txt,3,observation,text,mapping_mode=correct
-kfifo-ir-capacity-dynamic-migrate-control-20261002/sources.txt,3,field,mapping_mode,correct
 kfifo-ir-capacity-dynamic-migrate-control-20261002/summary.txt,1,observation,text,Booting from ROM...
 kfifo-ir-capacity-dynamic-migrate-control-20261002/summary.txt,2,observation,text,KFIFO_DYNAMIC_MIGRATE_EXEC_PASS loads=3 migrations=2 calls=68 map_checks=38 sizes=2
 kfifo-ir-capacity-dynamic-migrate-control-20261002/summary.txt,2,field,loads,3
@@ -67,13 +63,6 @@ kfifo-ir-capacity-dynamic-migrate-control-20261002/console.log,13,field,migratio
 kfifo-ir-capacity-dynamic-migrate-control-20261002/console.log,13,field,calls,68
 kfifo-ir-capacity-dynamic-migrate-control-20261002/console.log,13,field,map_checks,38
 kfifo-ir-capacity-dynamic-migrate-control-20261002/console.log,13,field,sizes,2
-kfifo-ir-capacity-dynamic-migrate-control-20261002/console.log,15,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kfifo-ir-capacity-dynamic-migrate-control-20261002/console.log,15,field,status,0
-kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-generator.log,1,observation,text,old_size=116 new_size=116 copied_fields=8 initialized_fields=0
-kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-generator.log,1,field,old_size,116
-kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-generator.log,1,field,new_size,116
-kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-generator.log,1,field,copied_fields,8
-kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-generator.log,1,field,initialized_fields,0
 kfifo-ir-capacity-dynamic-migrate-control-20261002/identity.txt,1,observation,text,dd57613da41e5831b31d97c925240e5582d4e2544d2caeef2d430cdfa317569a  /workspaces/repository/results/kfifo-ir-capacity-dynamic-migrate-control-20261002/work.LiO3qD/bzImage
 kfifo-ir-capacity-dynamic-migrate-control-20261002/identity.txt,2,observation,text,d45b28378e234f46bc5138926cd7d1a9d81f1a6e4e4de4abfadeaa3cca095eac  /workspaces/repository/results/kfifo-ir-capacity-dynamic-full-wrap-20261002/dynamic_lifecycle.bpf.o
 kfifo-ir-capacity-dynamic-migrate-control-20261002/identity.txt,3,observation,text,3f6e040909d06fc6054828b3873f31424832cf9a93f71c308b73075adc646e16  /workspaces/repository/results/kfifo-ir-capacity-dynamic-migrate-control-20261002/migration-plan.json

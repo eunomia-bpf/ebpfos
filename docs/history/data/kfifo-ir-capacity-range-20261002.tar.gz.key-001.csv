@@ -6,11 +6,6 @@ kfifo-ir-capacity-range-20261002/dynamic-capacity.json,0,json,entry,kfifo_dynami
 kfifo-ir-capacity-range-20261002/dynamic-capacity.json,0,json,extent_kind,range_upper_bound
 kfifo-ir-capacity-range-20261002/dynamic-capacity.json,0,json,map,state
 kfifo-ir-capacity-range-20261002/dynamic-capacity.json,0,json,state_offset,20
-kfifo-ir-capacity-range-20261002/full-generator.log,1,observation,text,descriptor_size=24 state_size=84 scalars=4 pointers=1
-kfifo-ir-capacity-range-20261002/full-generator.log,1,field,descriptor_size,24
-kfifo-ir-capacity-range-20261002/full-generator.log,1,field,state_size,84
-kfifo-ir-capacity-range-20261002/full-generator.log,1,field,scalars,4
-kfifo-ir-capacity-range-20261002/full-generator.log,1,field,pointers,1
 kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,descriptor_size,24
 kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,state_size,52
 kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,scalars.length,4
@@ -37,11 +32,6 @@ kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,pointe
 kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,pointers[0].state_offset,20
 kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,pointers[0].target_count,32
 kfifo-ir-capacity-range-20261002/dynamic-binding/binding-plan.json,0,json,pointers[0].required_capacity,32
-kfifo-ir-capacity-range-20261002/dynamic-generator.log,1,observation,text,descriptor_size=24 state_size=52 scalars=4 pointers=1
-kfifo-ir-capacity-range-20261002/dynamic-generator.log,1,field,descriptor_size,24
-kfifo-ir-capacity-range-20261002/dynamic-generator.log,1,field,state_size,52
-kfifo-ir-capacity-range-20261002/dynamic-generator.log,1,field,scalars,4
-kfifo-ir-capacity-range-20261002/dynamic-generator.log,1,field,pointers,1
 kfifo-ir-capacity-range-20261002/summary.txt,1,observation,text,IR_CAPACITY_PASS constant=32 dynamic_max=32 short=16 esize=2 wrong_offset=rejected unbounded=rejected
 kfifo-ir-capacity-range-20261002/summary.txt,1,field,constant,32
 kfifo-ir-capacity-range-20261002/summary.txt,1,field,dynamic_max,32

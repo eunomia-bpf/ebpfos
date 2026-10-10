@@ -1,5 +1,7 @@
 # kfifo-bsr-native-diff-20261002.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Header audit, 2026-10-10: 1 table(s) have a data record where the original reader assumed a header. Their counts in the primary CSV are corrected to include that record; `first_data_record` preserves its cells. `later_rows_with_inferred_keys` retains the earlier positional interpretation and must not be read as named source columns. Duplicate inferred keys can have lost later cells; this is an extraction limit, not a source verdict. The raw archive was already removed before this defect was found; no fresh reread is claimed. See [kfifo-bsr-native-diff-20261002.tar.gz.header-audit.csv](kfifo-bsr-native-diff-20261002.tar.gz.header-audit.csv) and [the lesson](../../lessons/headerless-result-tables.md).
 
 Recorded 2026-10-10 from `results/kfifo-bsr-native-diff-20261002.tar.gz`. Run date 2026-10-02 (name); lane KFIFO; stored allocation 1,622,016 bytes.
@@ -40,10 +42,10 @@ Observed results (source statements, including failed attempts):
 - `kfifo-bsr-native-diff-20261002/compiler/original-codegen.log`: error: invalid operand in inline asm: 'bsrq $1,${0:q}' at line 980890
 - `kfifo-bsr-native-diff-20261002/compiler/original-codegen.log`: <inline asm>:1:2: error: invalid register/token name
 
-The extract contains 551 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 185 observation/field/table rows from 1 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 59 regular files and read 38 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [kfifo-bsr-native-diff-20261002.tar.gz.001.csv](kfifo-bsr-native-diff-20261002.tar.gz.001.csv).
+CSV extracts: [kfifo-bsr-native-diff-20261002.tar.gz.key-001.csv](kfifo-bsr-native-diff-20261002.tar.gz.key-001.csv).
