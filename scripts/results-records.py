@@ -23,7 +23,17 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "docs/history/data"
 FIELDS = ["run", "bytes", "allocated_bytes", "date", "date_source", "lane",
           "analysis", "extract", "raw_status", "references", "mtime_utc",
-          "freed_bytes"]
+          "freed_bytes", "newest_raw_utc"]
+
+
+def read_inventory():
+    rows = []
+    paths = [DATA / "inventory.csv", *sorted(DATA.glob("inventory-[0-9][0-9][0-9].csv"))]
+    for path in paths:
+        if path.exists():
+            with path.open(newline="") as source:
+                rows.extend(csv.DictReader(source))
+    return rows
 
 
 def named_header(cells):
@@ -69,10 +79,7 @@ def references():
 def inventory():
     DATA.mkdir(parents=True, exist_ok=True)
     previous = {}
-    path = DATA / "inventory.csv"
-    if path.exists():
-        with path.open(newline="") as source:
-            previous = {row["run"]: row for row in csv.DictReader(source)}
+    previous = {row["run"]: row for row in read_inventory()}
     paths = sorted((ROOT / "results").iterdir())
     present = {path.name for path in paths}
     for name, row in previous.items():
@@ -104,18 +111,41 @@ def inventory():
                                str(allocated.get(path.name, 0)), date, source, lane, "", "", status,
                                ";".join(documents), utc(stat.st_mtime), "0"]))
         if path.name in previous:
-            for key in ("analysis", "extract", "freed_bytes"):
-                row[key] = previous[path.name][key]
+            for key in ("analysis", "extract", "freed_bytes", "newest_raw_utc"):
+                row[key] = previous[path.name].get(key, "")
         previous[path.name] = row
     write(previous.values())
 
 
 def write(rows):
     rows = sorted(rows, key=lambda row: (row["date"], row["run"]))
-    with (DATA / "inventory.csv").open("w", newline="") as target:
-        writer = csv.DictWriter(target, FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    # Inventory is data too: keep every CSV page below 1 MB.
+    page_paths = []
+    page = io.StringIO()
+    writer = csv.DictWriter(page, FIELDS, lineterminator="\n")
+    writer.writeheader()
+    page_bytes = len(page.getvalue().encode())
+    def save_page():
+        path = DATA / ("inventory.csv" if not page_paths else f"inventory-{len(page_paths)+1:03d}.csv")
+        path.write_text(page.getvalue())
+        page_paths.append(path)
+    for row in rows:
+        row["analysis"] = row["analysis"].split(";")[0]
+        cell = io.StringIO()
+        csv.DictWriter(cell, FIELDS, lineterminator="\n").writerow(row)
+        encoded = cell.getvalue()
+        if page_bytes + len(encoded.encode()) > 950_000:
+            save_page()
+            page = io.StringIO()
+            writer = csv.DictWriter(page, FIELDS, lineterminator="\n")
+            writer.writeheader()
+            page_bytes = len(page.getvalue().encode())
+        writer.writerow(row)
+        page_bytes += len(encoded.encode())
+    save_page()
+    for path in DATA.glob("inventory-[0-9][0-9][0-9].csv"):
+        if path not in page_paths:
+            path.unlink()
     freed = sum(int(row["freed_bytes"]) for row in rows)
     retained = sum(int(row["allocated_bytes"]) for row in rows
                    if not row["raw_status"].startswith(("deleted", "missing")))
@@ -129,7 +159,7 @@ def write(rows):
              "The CSV also retains file bytes, mtime and committed reference candidates. "
              "A reference candidate is not yet a reviewed analysis. Blank analysis/extract cells mean pending review. "
              "WK data and link targets are excluded from cleanup. Raw younger than 24 hours is retained. "
-             "Deleted rows remain in the inventory. See [inventory.csv](inventory.csv).", "",
+             "Deleted rows remain in the inventory. CSV pages: " + ", ".join(f"[{p.name}]({p.name})" for p in page_paths) + ".", "",
              "| Run | Allocated bytes | Date | Lane / experiment | Analysis | CSV extract | Raw status |",
              "|---|---:|---|---|---|---|---|"]
     for row in rows:
@@ -151,6 +181,7 @@ def inspect(names):
         path = ROOT / "results" / name
         members = []
         observations = []
+        newest = 0
         if path.is_symlink():
             observations.append((name, "link_target", os.readlink(path)))
         else:
@@ -258,6 +289,7 @@ def inspect(names):
                 with tarfile.open(path, "r|*") as archive:
                     for member in archive:
                         if member.isfile():
+                            newest = max(newest, member.mtime)
                             read_member(member.name, member.size, lambda: archive.extractfile(member))
             elif path.is_dir():
                 for folder, directories, files in os.walk(path, followlinks=False):
@@ -265,19 +297,38 @@ def inspect(names):
                     for filename in files:
                         item = Path(folder) / filename
                         if not item.is_symlink():
+                            newest = max(newest, item.stat().st_mtime)
                             read_member(str(item.relative_to(ROOT / "results")), item.stat().st_size, lambda: item.open("rb"))
             else:
+                newest = path.stat().st_mtime
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
-        output.write_text(json.dumps({"run": name, "inspection_version": 4, "members": members, "observations": observations}, indent=2))
+        output.write_text(json.dumps({"run": name, "inspection_version": 5, "members": members, "observations": observations,
+                                      "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
 
 ANSI = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|.)")
 IMPORTANT = re.compile(r"(?:\b(?:PASS|FAIL|RESULT|SUMMARY|ERROR|VERDICT)\b|_[A-Z]*(?:PASS|FAIL|RESULT)|"
                        r"\b(?:error|fatal|rejected|admitted|verified|processed|elapsed|duration|mismatch|"
-                       r"divergence|timeout|panic|Cannot select|not allowed|is ready)\b)", re.I)
+                       r"divergence|timeout|panic|invalid|unbounded|unsupported|passed|failed|"
+                       r"Cannot select|not allowed|not supported|combined stack|stack depth|stack limit|"
+                       r"infinite loop|back-edge|out of bounds|too many|is ready)\b)", re.I)
 SOURCE_DIRS = {"node_modules", ".git", "include", "src", "source", "pinned-source", "pyelftools", "Documentation"}
+
+
+def key_log_line(member, line):
+    base = Path(member).name.lower().removesuffix(".gz")
+    # Instruction/register dumps are raw verifier logs, not a verdict table.
+    if re.match(r"(?:\d+[:;]|[Rr]\d+(?:_[a-z]+)?=|;\s|%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)", line):
+        return False
+    if "Command line:" in line or "Kernel command line:" in line:
+        return False
+    is_input = bool(re.search(r"command|identity|version|kernel-head", base))
+    is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
+    return bool(is_input or is_summary or IMPORTANT.search(line) or
+                re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line) or
+                re.match(r"(?:case|function|name|status|verdict|count|total|rows|calls|iterations|median|p99|elapsed|duration)=", line))
 
 
 def analyze(names):
@@ -286,7 +337,7 @@ def analyze(names):
     Reports with unread large text, truncated tables or no outcome remain
     retained. This command does not authorize or perform raw deletion.
     """
-    rows = list(csv.DictReader((DATA / "inventory.csv").open(newline="")))
+    rows = read_inventory()
     byname = {row["run"]: row for row in rows}
     document_cache = {}
     created = []
@@ -296,6 +347,10 @@ def analyze(names):
             continue
         preview = Path("/tmp") / ("ebpfos-da-" + name + ".json")
         data = json.loads(preview.read_text())
+        if data.get("newest_member_mtime"):
+            row["newest_raw_utc"] = utc(data["newest_member_mtime"])
+        if data.get("raw_mtime"):
+            row["mtime_utc"] = utc(data["raw_mtime"])
         values = []
         findings = []
         inputs = []
@@ -334,13 +389,26 @@ def analyze(names):
                                 flatten(v, key + ("." if key else "") + str(k))
                         elif isinstance(value, list):
                             values.append([member, 0, "json", key + ".length", str(len(value))])
+                            if key == "small_rows" and Path(member).name in {"forms.tsv", "whole-forms.tsv", "frontier-forms.tsv", "residual-forms.tsv"}:
+                                # These cells are compiler input assembly
+                                # inventories, not verdicts or timings.
+                                return
+                            outcome_list = bool(value and isinstance(value[0], dict) and
+                                                any(re.search(r"status|verdict|admit|mismatch|native_result|bpf_result", k, re.I) for k in value[0]))
+                            if len(value) > 1000 and not outcome_list:
+                                # Large source/type/instruction collections are
+                                # input inventories; retain their size only.
+                                return
                             for i, v in enumerate(value):
                                 flatten(v, f"{key}[{i}]")
                         else:
                             text = json.dumps(value, ensure_ascii=False) if not isinstance(value, str) else value
+                            if isinstance(value, str) and len(text) > 1000 and re.search(r"(?:log|stdout|stderr)$", key, re.I):
+                                lines = [line.strip() for line in ANSI.sub("", text).splitlines() if key_log_line(member, line.strip())]
+                                text = "\n".join(dict.fromkeys(lines[:4] + lines[-2:]))
                             if len(text.encode()) <= 16000:
                                 values.append([member, 0, "json", key, text])
-                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch", key, re.I):
+                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason", key, re.I):
                                     findings.append((member, f"{key}={text}"))
                             else:
                                 limitations.append(f"{member}: scalar {key} too large for a key-data record")
@@ -368,9 +436,7 @@ def analyze(names):
                 is_input = bool(re.search(r"command|identity|version|kernel-head", base)) or bool(re.search(r"Program arguments:|Linux version|clang version|qemu-system.*-enable-kvm", line))
                 is_summary = bool(re.search(r"summary|result|verdict|exit.code|divergence", base))
                 significant = bool(IMPORTANT.search(line))
-                if not (is_input or is_summary or significant or "=" in line):
-                    continue
-                if re.match(r"(?:%[^ ]+\s*=|define\s|declare\s|target (?:triple|datalayout)|@[^ ]+\s*=)", line):
+                if not key_log_line(member, line):
                     continue
                 # Do not turn an IR dump, a compiler stack trace or a boot
                 # configuration line into an execution conclusion.
@@ -427,7 +493,7 @@ def analyze(names):
             matches = [p for p in paragraphs if bare in p or name in p]
             if matches:
                 contexts.append((document, matches[0]))
-            if len(contexts) >= 2:
+            if len(contexts) >= 1:
                 break
         lines = [f"# {name}", "", f"Recorded 2026-10-10 from `results/{name}`. "
                  f"Run date {row['date']} ({row['date_source']}); lane {row['lane']}; "
@@ -437,8 +503,8 @@ def analyze(names):
             for document, paragraph in contexts:
                 # Context is a historical statement, not newly asserted truth.
                 paragraph = paragraph.strip()
-                if len(paragraph) > 4000:
-                    paragraph = paragraph[:4000] + " [context excerpt ends]"
+                if len(paragraph) > 1600:
+                    paragraph = paragraph[:1600] + " [context excerpt ends]"
                 paragraph = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", paragraph)
                 lines += [f"From [{document}](../../../{document}):", "", *["> " + s for s in paragraph.splitlines()], ""]
         else:
@@ -448,7 +514,7 @@ def analyze(names):
         unique_inputs = list(dict.fromkeys(inputs))
         if unique_inputs:
             lines += ["Recorded command/input/tool observations:", ""]
-            lines += ["- " + s.replace("\n", " ")[:1800] for s in unique_inputs[:8]] + [""]
+            lines += ["- " + s.replace("\n", " ")[:600] for s in unique_inputs[:3]] + [""]
         else:
             lines += ["No explicit invocation was recovered from the selected text; the existing analysis and "
                       "member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.", ""]
@@ -456,10 +522,10 @@ def analyze(names):
         # and separates source members, so reruns and failures remain visible.
         distinct = list(dict.fromkeys(findings))
         failure = [(m, s) for m, s in distinct if re.search(r"FAIL|error:|fatal|rejected|mismatch|not allowed|divergence", s, re.I)]
-        shown = list(dict.fromkeys(failure[:4] + distinct[:6] + distinct[-6:]))
+        shown = list(dict.fromkeys(failure[:2] + distinct[:3] + distinct[-3:]))
         if shown:
             lines += ["Observed results (source statements, including failed attempts):", ""]
-            lines += [f"- `{m}`: {s.replace(chr(10), ' ')[:1800]}" for m, s in shown] + [""]
+            lines += [f"- `{m}`: {s.replace(chr(10), ' ')[:640]}" for m, s in shown] + [""]
             lines += [f"The extract contains {len(values):,} observation/field/table rows from "
                       f"{len(structured)} parsed structured files. These observations establish the recorded "
                       "outputs for the named inputs; counts of log lines are not counts of independent experiments. "

@@ -1,5 +1,7 @@
 # arena-reserved-page-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Reviewed 2026-10-10. Raw entry: `results/arena-reserved-page-20261001.tar.gz`; named run date 2026-10-01; stored allocation 376,832 bytes.
 
 Four-vCPU KVM two-page arena probe reserving one page and allocating its neighbor.
@@ -8,7 +10,7 @@ Reservation returned zero; reserved-page read and store/read returned zero, allo
 
 Reservation excluded allocation but did not trap invalid memory accesses. This historical limitation still bounds the recorded probe; the compatibility route is retired.
 
-Existing analysis: [arena-reserved-page.md](../../../docs/history/toolchain-before-end-state/arena-compat-probes/arena-reserved-page.md), [reserved-arena-guard.md](../../../docs/lessons/reserved-arena-guard.md). Supplementary extract: [arena-reserved-page-20261001.tar.gz.csv](arena-reserved-page-20261001.tar.gz.csv). The CSV preserves summary values and selected failure, version, input and identity observations. Repeated keys keep separate rows and source locations; QEMU exit values are recorded literally, not interpreted as generic success. Archive listing covered 9 regular files; images and objects were not extracted. Log observations use bounded head/tail previews, so the CSV line column is explicitly a preview coordinate, not a raw-file coordinate.
+Existing analysis: [arena-reserved-page.md](../../../docs/history/toolchain-before-end-state/arena-compat-probes/arena-reserved-page.md), [reserved-arena-guard.md](../../../docs/lessons/reserved-arena-guard.md). CSV extracts: [arena-reserved-page-20261001.tar.gz.key-001.csv](arena-reserved-page-20261001.tar.gz.key-001.csv).
 
 Recorded summary:
 

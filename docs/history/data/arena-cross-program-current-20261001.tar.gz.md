@@ -1,5 +1,7 @@
 # arena-cross-program-current-20261001.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Reviewed 2026-10-10. Raw entry: `results/arena-cross-program-current-20261001.tar.gz`; named run date 2026-10-01; stored allocation 385,024 bytes.
 
 Four-vCPU KVM probe sharing one allocated arena page between separately loaded writer/reader methods, with ordinary BPF and component-mode controls and a single-program dispatcher.
@@ -8,7 +10,7 @@ The ordinary writer and reader ran; component-mode loading of the second method 
 
 This supports the published lease/mapping limitation for the recorded image, not a general bound on deferred destruction or atomic live replacement. The exclusive arena compatibility mechanism was retired; current compiler admission does not inherit this result.
 
-Existing analysis: [arena-cross-program.md](../../../docs/history/toolchain-before-end-state/arena-compat-probes/arena-cross-program.md). Supplementary extract: [arena-cross-program-current-20261001.tar.gz.csv](arena-cross-program-current-20261001.tar.gz.csv). The CSV preserves summary values and selected failure, version, input and identity observations. Repeated keys keep separate rows and source locations; QEMU exit values are recorded literally, not interpreted as generic success. Archive listing covered 6 regular files; images and objects were not extracted. Log observations use bounded head/tail previews, so the CSV line column is explicitly a preview coordinate, not a raw-file coordinate.
+Existing analysis: [arena-cross-program.md](../../../docs/history/toolchain-before-end-state/arena-compat-probes/arena-cross-program.md). CSV extracts: [arena-cross-program-current-20261001.tar.gz.key-001.csv](arena-cross-program-current-20261001.tar.gz.key-001.csv).
 
 Recorded summary:
 

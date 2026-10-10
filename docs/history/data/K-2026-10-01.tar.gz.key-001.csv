@@ -359,7 +359,6 @@ K-2026-10-01/provider/stdout.txt,313,observation,text,TWIN_B_AS_A frame oracle: 
 K-2026-10-01/provider/stdout.txt,317,observation,text,TWIN_B frame oracle: satisfied (0 of 5 claims failed)
 K-2026-10-01/provider/stdout.txt,321,observation,text,PROVIDER_ORACLE_PASS: frame contract execution-backed on the twin; the component provider itself is load-only by kernel policy
 K-2026-10-01/build-94afd.log,96,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
-K-2026-10-01/component-package.log,7,observation,text,FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/tools/component-gen/target_successor_runtime.py'
 K-2026-10-01/component-dispatch-unsigned.log,1,observation,text,PACKAGE_MEASURE_PASS entrypoints=2
 K-2026-10-01/component-dispatch-unsigned.log,1,field,entrypoints,2
 K-2026-10-01/component-dispatch-unsigned.log,2,observation,text,PACKAGE_EMIT_PASS entrypoints=2 imports_bytes=10304
