@@ -4,7 +4,9 @@ Stock private stacks are per-program, per-CPU allocations associated with
 individual subprograms. A direct call does not imply one shared frame, and
 passing a caller-stack pointer does not erase which frame owns that pointer.
 
-On 2026-10-10 the [PX3 prototype](../../experiments/proto/private-stack-subprogram-nmi/README.md)
+## What happened
+
+On 2026-10-10 [375525a9](https://github.com/eunomia-bpf/ebpfos/commit/375525a9)'s [PX3 prototype](../../experiments/proto/private-stack-subprogram-nmi/README.md)
 executed separate native and compiled KVM controls in
 `results/px3-private-stack-subprogram-nmi-20261010-03/`. Caller and callee each
 held sixteen volatile words across a real NMI request in the callee. The
@@ -22,6 +24,26 @@ compiled NMI invocations through the stock recursion guard. No guard bypass
 was attempted. Counts, allocation observations and sizes are in the
 [64-row CSV](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv).
 
+The four-vCPU guest was Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63,
+with GCC 13.3.0/GNU ld 2.42, LLVM 18.1.3 O2/BPF v3 and QEMU 8.2.2.
+Its two exported function bodies measured 1,041/1,945 JIT bytes. CPU 0's
+native request kept IRQ/preemption disabled and RCU protection in place;
+the measured boundary remained intact. The earlier two runs stopped at an
+[observer layout mismatch](probe-module-image-member-offsets.md), after
+stock loading and before compiled entry; they are retained failed controls.
+[Run identities and complete analysis](../../experiments/proto/private-stack-subprogram-nmi/README.md).
+
+## Root cause
+
+Inference: reasoning from a single source-local array, summed source frame
+sizes or the entry guard alone would conflate three different properties:
+subprogram allocation, typed access to a caller's live frame and permission
+to enter the program again. The observed `fp[0]-128`, four allocation bases
+and separate missed/executed counters distinguish them in this control.
+[Actual program metadata and counters](../../experiments/proto/private-stack-subprogram-nmi/measurements.csv).
+
+## Options and trade-offs
+
 The observed 768-byte sum is compatible with stock adaptive private-frame
 admission, extending the earlier [call-chain lesson](px2-private-stack-call-chains.md)
 with execution during interrupt overlap. This does not grant unlimited stack
@@ -32,8 +54,38 @@ entry/storage arrangement that allows it to execute: the same-instance guard
 suppresses the entire second call tree. Independent instances cost code and
 per-CPU storage; they are a bounded control, not an end-state replacement rule.
 
+Inlining could avoid this call boundary but increases body/proof size and
+does not make re-entry permissible. Distinct compiled instances preserve
+the measured inner work at extra text/storage and compiler-placement effort.
+Changing the guard or verifier would violate the safety invariant. None of
+these measurements prices latency or establishes a general entry policy.
+[Design P3/P4/P7](../design.md) requires faithful calls and interrupt context;
+[AGENTS.md](../../AGENTS.md) keeps stock admission unchanged.
+
+## Decision and rule location
+
+Keep frame ownership and entry eligibility as separate compiler/runtime
+obligations under [design Compilation and execution contexts](../design.md).
+The prototype observes the stock implementation; it chooses no product stack
+or replacement scheme. [Implementation](../implementation.md) keeps the
+complete compiled kernel and entry/runtime arrangements open.
+
+## Notice it early
+
+Check the actual per-subprogram allocation bases, emitted prologues and
+caller-pointer type, then count hardware delivery, inner execution and
+recursion misses separately. Intact outer values are insufficient when
+required inner work never ran. Use actual function addresses when interpreting
+relative calls, since concatenated exported bytes omit allocation gaps.
+[Retained observations](../../experiments/proto/private-stack-subprogram-nmi/README.md).
+
 NMI occurred inside the native request kfunc, not at an arbitrary JIT
 instruction. NMI-to-NMI nesting, recursive calls and cross-CPU overlap remain
-unmeasured. [Design P3/P4/P7](../design.md) owns faithful calls and context;
-[AGENTS.md](../../AGENTS.md) owns unchanged verifier semantics. Related:
-[private-stack entry suppression](private-stack-nmi-work-suppression.md).
+unmeasured; no timing, tail-call or arbitrary stack-size result follows.
+
+## Related lessons
+
+[Private-stack entry suppression](private-stack-nmi-work-suppression.md),
+[private call chains](px2-private-stack-call-chains.md),
+[observer offsets](probe-module-image-member-offsets.md),
+[exported function layout](concatenated-jit-export-lost-function-layout.md).
