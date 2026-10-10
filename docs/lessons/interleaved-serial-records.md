@@ -116,6 +116,16 @@ checksums. The third original archive passes without recovery. Its README
 and 404-row CSV retain all cases, exact notices and earlier objtool warnings;
 recovery itself reran no guest, while subsequent boots tested source changes.
 
+The [CMPXCHG16B alignment control](../../experiments/proto/cmpxchg16b-alignment-faults/README.md)
+retained all 512 final cases and exited zero, but the exact
+`[    8.027785] reboot: Power down` insertion corrupted its decoded archive
+with `BadGzipFile:CRC check failed`. Raw
+`results/px3-cmpxchg16b-alignment-faults-20261010-02/` keeps the unchanged
+console, original corrupt archive/error and separate recovered archive with
+its full checksum passing. The README and 971-row CSV retain all final
+cases, exact notice and recovery; the earlier run's separate printk-buffer
+loss is also explicit. Recovery reran no guest and adds no broader filter.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).

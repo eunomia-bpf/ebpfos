@@ -1,0 +1,41 @@
+# A passing end record can outlive missing case records
+
+The [native CMPXCHG16B control](../../experiments/proto/cmpxchg16b-alignment-faults/README.md)
+completed 512 operations and reported zero fixture failures in
+`results/px3-cmpxchg16b-alignment-faults-20261010-01/`. The guest exited zero
+and its original log archive passed its full gzip checksum. Nevertheless,
+its kernel log begins at task-mode-1 trial 0: the setup and all 64 earlier
+task-mode-0 observations had already been overwritten. Only 448 individual
+cases survived. The retained kernel log is 260,517 bytes.
+
+The image has `CONFIG_LOG_BUF_SHIFT=18`, a default 256 KiB printk ring.
+Saving `dmesg` only after all trials preserves the ring's remaining tail;
+compressing that tail does not restore overwritten records. Suppressing
+console printk likewise does not enlarge the ring. This loss occurred
+before artifact export, separately from serial archive corruption.
+
+The runner repeated the unchanged module with the existing image and
+`log_buf_len=1M`. Raw
+`results/px3-cmpxchg16b-alignment-faults-20261010-02/` retains setup, all 512
+cases and the same end counts with no fixture failures. Its kernel log is
+321,619 bytes. The image-revision
+[kernel parameter documentation](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/Documentation/admin-guide/kernel-parameters.txt)
+describes the printk-buffer size parameter; it changes measurement storage,
+not verifier budgets or operation semantics. The second archive separately
+needed recovery of one exact shutdown insertion; its original error and
+bytes remain recorded.
+
+The adjacent [CSV](../../experiments/proto/cmpxchg16b-alignment-faults/measurements.csv)
+retains every surviving record, the first run's explicit 512 reported / 448
+retained disagreement, and the complete second run. Invocation zero in the
+first extract means the setup record was absent; it does not invent an
+initialization sequence. Missing observations are not filled from the end
+counter. Both directories have committed analysis in the prototype README
+and remain compressed.
+
+The compiler experiment needs enough log capacity for its actual records,
+or an incremental collection method. Comparing the end count with retained
+case records catches this observed evidence loss. A zero guest exit and
+valid transport checksum alone establish neither complete observations nor
+the missing cases' individual outcomes. This is an orchestration lesson;
+no product change or whole-image batch was needed.
