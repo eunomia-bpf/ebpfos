@@ -1,0 +1,45 @@
+member,line_in_preview,record,key,value
+u-imports-linked-modules-kvm-20261002/qemu-exit-code.txt,1,observation,text,0
+u-imports-linked-modules-kvm-20261002/guest.log,437,repeated_observation,occurrences,4
+u-imports-linked-modules-kvm-20261002/guest.log,437,repeated_observation,last_source_line,547
+u-imports-linked-modules-kvm-20261002/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00193-g72237ebe70b9-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #65 SMP PREEMPT_DYNAMIC Thu Oct  1 23:04:35 UTC 2026"
+u-imports-linked-modules-kvm-20261002/guest.log,355,observation,text,"[    2.466168] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+u-imports-linked-modules-kvm-20261002/guest.log,387,observation,text,[    2.897756] kwatchdog (83) used greatest stack depth: 15584 bytes left
+u-imports-linked-modules-kvm-20261002/guest.log,388,observation,text,"[    2.899061] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+u-imports-linked-modules-kvm-20261002/guest.log,390,observation,text,[    2.908678] busybox (84) used greatest stack depth: 13496 bytes left
+u-imports-linked-modules-kvm-20261002/guest.log,393,observation,text,F_CASE_BEGIN u_m[    2.921049] busybox (88) used greatest stack depth: 13328 bytes left
+u-imports-linked-modules-kvm-20261002/guest.log,410,observation,text,libbpf: map 'ebpfos_component_arena[    2.966639] f-load (89) used greatest stack depth: 12984 bytes left
+u-imports-linked-modules-kvm-20261002/guest.log,415,observation,text,libbpf: prog 'bad_file_open': failed to load: -22
+u-imports-linked-modules-kvm-20261002/guest.log,416,observation,text,libbpf: failed to load object '/objects/u_modules__fs_bad_inode_c_bad_file_ops__auto.o'
+u-imports-linked-modules-kvm-20261002/guest.log,420,observation,text,PROGRAM bad_file_open FAIL fd=-2
+u-imports-linked-modules-kvm-20261002/guest.log,420,field,fd,-2
+u-imports-linked-modules-kvm-20261002/guest.log,421,observation,text,LOAD_RESULT -22
+u-imports-linked-modules-kvm-20261002/guest.log,436,observation,text,libbpf: failed to find BTF for extern 'single_open' [366] section: -2
+u-imports-linked-modules-kvm-20261002/guest.log,437,observation,text,OPEN_FAIL -2
+u-imports-linked-modules-kvm-20261002/guest.log,461,observation,text,LOAD_RESULT 0
+u-imports-linked-modules-kvm-20261002/guest.log,505,observation,text,libbpf: failed to find BTF for extern '__tracepoint_inode_set_ctime_to_ts': -2
+u-imports-linked-modules-kvm-20261002/guest.log,511,observation,text,OBJECT /objects/u_modules__fs_ramfs_file_mmu_c_ramfs_file_operat[    3.281927] f-load (93) used greatest stack depth: 12896 bytes left
+u-imports-linked-modules-kvm-20261002/guest.log,522,observation,text,libbpf: failed to find BTF for extern 'mm_get_unmapped_area' [82] section: -2
+u-imports-linked-modules-kvm-20261002/guest.log,546,observation,text,libbpf: failed to find BTF for extern 'tracefs_create_file': -2
+u-imports-linked-modules-kvm-20261002/guest.log,551,observation,text,[    6.298510] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000000
+u-imports-linked-modules-kvm-20261002/guest.log,551,field,exitcode,0x00000000
+u-imports-linked-modules-kvm-20261002/guest.log,558,observation,text,[    6.299445]  panic+0x4a/0x50
+u-imports-linked-modules-kvm-20261002/cases.json,0,json,u_modules__fs_bad_inode_c_bad_file_ops__auto,results/u-imports-linked-modules-37-20261002/components/fs/bad_inode.c_bad_file_ops/component.o
+u-imports-linked-modules-kvm-20261002/cases.json,0,json,u_modules__fs_debugfs_file_c_debugfs_devm_entry_ops__auto,results/u-imports-linked-modules-37-20261002/components/fs/debugfs/file.c_debugfs_devm_entry_ops/component.o
+u-imports-linked-modules-kvm-20261002/cases.json,0,json,u_modules__fs_debugfs_file_c_debugfs_noop_file_operations__auto,results/u-imports-linked-modules-37-20261002/components/fs/debugfs/file.c_debugfs_noop_file_operations/component.o
+u-imports-linked-modules-kvm-20261002/cases.json,0,json,u_modules__fs_inode_c_inode_init_always_gfp_no_open_fops__auto,results/u-imports-linked-modules-37-20261002/components/fs/inode.c_inode_init_always_gfp.no_open_fops/component.o
+u-imports-linked-modules-kvm-20261002/cases.json,0,json,u_modules__fs_ramfs_file_mmu_c_ramfs_file_operations__auto,results/u-imports-linked-modules-37-20261002/components/fs/ramfs/file-mmu.c_ramfs_file_operations/component.o
+u-imports-linked-modules-kvm-20261002/cases.json,0,json,u_modules__fs_tracefs_inode_c_tracefs_file_operations__auto,results/u-imports-linked-modules-37-20261002/components/fs/tracefs/inode.c_tracefs_file_operations/component.o
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,regular_files,24
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,member_bytes,24215854
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..txt,1
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..snapshot,1
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],6
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..o,6
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..log,2
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..json,1
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1
+u-imports-linked-modules-kvm-20261002.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,6

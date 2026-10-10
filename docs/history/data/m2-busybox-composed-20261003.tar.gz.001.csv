@@ -1,0 +1,501 @@
+member,line_in_preview,record,key,value
+m2-busybox-composed-20261003/oracle/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/oracle/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/oracle/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/oracle/console.log,225,observation,text,COMPOSED_RESULT selected=4 substituted=4 compiled_calls=138 trace_calls=32434 native_trace_calls=32737 share=0.004255 first_divergence=-1
+m2-busybox-composed-20261003/oracle/console.log,225,field,selected,4
+m2-busybox-composed-20261003/oracle/console.log,225,field,substituted,4
+m2-busybox-composed-20261003/oracle/console.log,225,field,compiled_calls,138
+m2-busybox-composed-20261003/oracle/console.log,225,field,trace_calls,32434
+m2-busybox-composed-20261003/oracle/console.log,225,field,native_trace_calls,32737
+m2-busybox-composed-20261003/oracle/console.log,225,field,share,0.004255
+m2-busybox-composed-20261003/oracle/console.log,225,field,first_divergence,-1
+m2-busybox-composed-20261003/oracle/guest-result.txt,1,observation,text,done_second=4
+m2-busybox-composed-20261003/oracle/guest-result.txt,1,field,done_second,4
+m2-busybox-composed-20261003/trial3/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/trial3/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/trial3/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/trial3/console.log,231,observation,text,COMPOSED_RESULT selected=4 substituted=4 compiled_calls=140 trace_calls=33117 native_trace_calls=32549 share=0.004227 first_divergence=-1
+m2-busybox-composed-20261003/trial3/console.log,231,field,selected,4
+m2-busybox-composed-20261003/trial3/console.log,231,field,substituted,4
+m2-busybox-composed-20261003/trial3/console.log,231,field,compiled_calls,140
+m2-busybox-composed-20261003/trial3/console.log,231,field,trace_calls,33117
+m2-busybox-composed-20261003/trial3/console.log,231,field,native_trace_calls,32549
+m2-busybox-composed-20261003/trial3/console.log,231,field,share,0.004227
+m2-busybox-composed-20261003/trial3/console.log,231,field,first_divergence,-1
+m2-busybox-composed-20261003/trial3/guest-result.txt,1,observation,text,done_second=4
+m2-busybox-composed-20261003/trial3/guest-result.txt,1,field,done_second,4
+m2-busybox-composed-20261003/trial1/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/trial1/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/trial1/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/trial1/console.log,183,observation,text,mount: mounting proc on /proc failed: No such file or directory
+m2-busybox-composed-20261003/trial1/console.log,184,observation,text,COMPOSED_FAIL native command or trace
+m2-busybox-composed-20261003/kernel-build.log,51,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#3)
+m2-busybox-composed-20261003/eligibility.tsv,0,json,rows,52
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns.length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[0],function
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[1],eligible
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[2],return
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[3],arguments
+m2-busybox-composed-20261003/eligibility.tsv,0,json,columns[4],reason
+m2-busybox-composed-20261003/eligibility.tsv,0,json,malformed_rows,0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,header_recognized,true
+m2-busybox-composed-20261003/eligibility.tsv,0,json,schema_known,true
+m2-busybox-composed-20261003/eligibility.tsv,0,json,schema_source,named header
+m2-busybox-composed-20261003/eligibility.tsv,0,json,counts.reason.,4
+m2-busybox-composed-20261003/eligibility.tsv,0,json,counts.reason.void_result,19
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 300 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 262 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,counts.reason.unsupported integer size 8,2
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4901 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.entity_lag: expected one BTF FUNC, found 0",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4133 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 445 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 114 is PTR, not an integer",3
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 1087 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 205 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 7860 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 184 is PTR, not an integer",3
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 61 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 1219 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 46597 is STRUCT, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 139 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 31267 is ENUM, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 4444 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.sane_fdtable_size: expected one BTF FUNC, found 0",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 363 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.init_once.15434: expected one BTF FUNC, found 0",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 1598 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,"counts.reason.BTF type 815 is PTR, not an integer",1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes.length,52
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[0].function,irq_fpu_usable
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[0].reason,
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[1].function,fpstate_reset
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[1].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[2].function,sighand_ctor
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[2].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[3].function,ksoftirqd_should_run
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[3].reason,
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[4].function,sigaction_compat_abi
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[4].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[5].function,pid_vnr
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[5].reason,"BTF type 300 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[6].function,get_pid_task
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[6].reason,"BTF type 262 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[7].function,__x64_sys_rseq
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[7].reason,unsupported integer size 8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[8].function,notifier_call_chain
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[8].reason,"BTF type 4901 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[9].function,entity_lag
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[9].reason,"entity_lag: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[10].function,sched_use_asym_prio
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[10].reason,"BTF type 4133 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[11].function,arch_cpu_idle_exit
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[11].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[12].function,__accumulate_pelt_segments
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[12].reason,
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[13].function,calc_global_load
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[13].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[14].function,calc_global_load_tick
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[14].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[15].function,rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[15].reason,
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[16].function,rcu_gpnum_ovf
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[16].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[17].function,set_normalized_timespec64
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[17].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[18].function,calc_wheel_index
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[18].reason,"BTF type 445 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[19].function,__hrtimer_get_next_event
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[19].reason,unsupported integer size 8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[20].function,shmem_file_open
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[20].reason,"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[21].function,shmem_init_inode
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[21].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[22].function,pcpu_block_update
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[22].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[23].function,workingset_activation
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[23].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[24].function,is_valid_gup_args
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[24].reason,"BTF type 1087 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[25].function,vm_stat_account
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[25].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[26].function,mprotect_folio_pte_batch
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[26].reason,"BTF type 205 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[27].function,__zone_watermark_ok
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[27].reason,"BTF type 7860 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[28].function,kernel_init_pages
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[28].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[29].function,prep_compound_page
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[29].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[30].function,memfd_check_seals_mmap
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[30].reason,"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[31].function,rw_verify_area
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[31].reason,"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[32].function,init_file
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[32].reason,"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[33].function,exact_match
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[33].reason,"BTF type 61 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[34].function,exact_lock
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[34].reason,"BTF type 4 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[35].function,bprm_stack_limits
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[35].reason,"BTF type 1219 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[36].function,count
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[36].reason,"BTF type 46597 is STRUCT, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[37].function,d_op_flags
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[37].reason,"BTF type 139 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[38].function,d_flags_for_inode
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[38].reason,"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[39].function,find_submount
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[39].reason,"BTF type 31267 is ENUM, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[40].function,inode_just_drop
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[40].reason,"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[41].function,inode_init_owner
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[41].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[42].function,__file_ref_put
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[42].reason,"BTF type 4444 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[43].function,sane_fdtable_size
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[43].reason,"sane_fdtable_size: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[44].function,count_mounts
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[44].reason,"BTF type 363 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[45].function,init_once.15434
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[45].reason,"init_once.15434: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[46].function,kernfs_active
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[46].reason,"BTF type 1598 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[47].function,chacha_permute
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[47].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[48].function,chacha_block_generic
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[48].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[49].function,do_output_char
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[49].reason,"BTF type 815 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[50].function,__uart_start
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[50].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[51].function,fast_mix
+m2-busybox-composed-20261003/eligibility.tsv,0,json,outcomes[51].reason,void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows.length,52
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][0],irq_fpu_usable
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][2],u8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[0][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][0],fpstate_reset
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[1][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][0],sighand_ctor
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[2][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][0],ksoftirqd_should_run
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][2],s32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][3],u32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[3][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][0],sigaction_compat_abi
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[4][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][0],pid_vnr
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[5][4],"BTF type 300 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][0],get_pid_task
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[6][4],"BTF type 262 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][0],__x64_sys_rseq
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[7][4],unsupported integer size 8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][0],notifier_call_chain
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[8][4],"BTF type 4901 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][0],entity_lag
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[9][4],"entity_lag: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][0],sched_use_asym_prio
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[10][4],"BTF type 4133 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][0],arch_cpu_idle_exit
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[11][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][0],__accumulate_pelt_segments
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][2],u32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][3],"u64,u32,u32"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[12][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][0],calc_global_load
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[13][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][0],calc_global_load_tick
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[14][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][0],rcu_is_cpu_rrupt_from_idle
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][1],1
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][2],s32
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[15][4],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][0],rcu_gpnum_ovf
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[16][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][0],set_normalized_timespec64
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[17][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][0],calc_wheel_index
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[18][4],"BTF type 445 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][0],__hrtimer_get_next_event
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[19][4],unsupported integer size 8
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][0],shmem_file_open
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[20][4],"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][0],shmem_init_inode
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[21][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][0],pcpu_block_update
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[22][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][0],workingset_activation
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[23][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][0],is_valid_gup_args
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[24][4],"BTF type 1087 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][0],vm_stat_account
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[25][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][0],mprotect_folio_pte_batch
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[26][4],"BTF type 205 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][0],__zone_watermark_ok
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[27][4],"BTF type 7860 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][0],kernel_init_pages
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[28][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][0],prep_compound_page
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[29][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][0],memfd_check_seals_mmap
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[30][4],"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][0],rw_verify_area
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[31][4],"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][0],init_file
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[32][4],"BTF type 184 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][0],exact_match
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[33][4],"BTF type 61 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][0],exact_lock
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[34][4],"BTF type 4 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][0],bprm_stack_limits
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[35][4],"BTF type 1219 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][0],count
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[36][4],"BTF type 46597 is STRUCT, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][0],d_op_flags
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[37][4],"BTF type 139 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][0],d_flags_for_inode
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[38][4],"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][0],find_submount
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[39][4],"BTF type 31267 is ENUM, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][0],inode_just_drop
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[40][4],"BTF type 114 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][0],inode_init_owner
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[41][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][0],__file_ref_put
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[42][4],"BTF type 4444 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][0],sane_fdtable_size
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[43][4],"sane_fdtable_size: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][0],count_mounts
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[44][4],"BTF type 363 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][0],init_once.15434
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[45][4],"init_once.15434: expected one BTF FUNC, found 0"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][0],kernfs_active
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[46][4],"BTF type 1598 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][0],chacha_permute
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[47][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][0],chacha_block_generic
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[48][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][0],do_output_char
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[49][4],"BTF type 815 is PTR, not an integer"
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][0],__uart_start
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[50][4],void_result
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51].length,5
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][0],fast_mix
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][1],0
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][2],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][3],
+m2-busybox-composed-20261003/eligibility.tsv,0,json,small_rows[51][4],void_result
+m2-busybox-composed-20261003/trial2/console.log,8,observation,text,"Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Sat Oct  3 07:59:41 UTC 2026"
+m2-busybox-composed-20261003/trial2/console.log,159,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-busybox-composed-20261003/trial2/console.log,161,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-busybox-composed-20261003/trial2/console.log,183,observation,text,COMPOSED_FAIL native command or trace
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,regular_files,19
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,member_bytes,1360369
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,extensions..sha256,6
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,extensions..log,5
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,extensions..txt,2
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,extensions..o,4
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,extensions..c,1
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,extensions..tsv,1
+m2-busybox-composed-20261003.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4

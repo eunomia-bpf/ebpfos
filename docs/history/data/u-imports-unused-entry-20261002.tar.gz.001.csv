@@ -1,0 +1,28 @@
+member,line_in_preview,record,key,value
+u-imports-unused-entry-20261002/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00213-gf22125085ecf (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #19 SMP PREEMPT_DYNAMIC Fri Oct  2 02:56:44 UTC 2026"
+u-imports-unused-entry-20261002/guest.log,355,observation,text,"[    1.442614] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+u-imports-unused-entry-20261002/guest.log,387,observation,text,"[    1.837904] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+u-imports-unused-entry-20261002/guest.log,389,observation,text,[    1.843044] busybox (82) used greatest stack depth: 13848 bytes left
+u-imports-unused-entry-20261002/guest.log,410,observation,text,libbpf: BTF loading error: -22
+u-imports-unused-entry-20261002/guest.log,1022,observation,text,[287] FUNC ops_provider type_id=286 Invalid arg#1
+u-imports-unused-entry-20261002/guest.log,1022,field,type_id,286
+u-imports-unused-entry-20261002/guest.log,1025,observation,text,"libbpf: Error loading .BTF into kernel: -22. BTF is optional, ignoring."
+u-imports-unused-entry-20261002/guest.log,1054,observation,text,0: .1.345.... (7b) *(u64 *)(r10 -8) =[    2.651177] f-load (87) used greatest stack depth: 13200 bytes left
+u-imports-unused-entry-20261002/guest.log,1081,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-imports-unused-entry-20261002/guest.log,1084,observation,text,PROGRAM ops_provider PASS fd=3
+u-imports-unused-entry-20261002/guest.log,1084,field,fd,3
+u-imports-unused-entry-20261002/guest.log,1085,observation,text,LOAD_RESULT 0
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,regular_files,33
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,member_bytes,28865489
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..1,4
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..6,1
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions.[no suffix],8
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..2,1
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..o,10
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..bin,2
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..log,2
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..c,1
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..bc,2
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..ll,1
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,extensions..gz,1
+u-imports-unused-entry-20261002.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,10
