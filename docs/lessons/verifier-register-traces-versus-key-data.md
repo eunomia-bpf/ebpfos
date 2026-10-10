@@ -45,3 +45,5 @@ Inspect sampled CSV values and total size, not only each split's size. Compare r
 ## Related lessons
 
 [Numbered failure text](numbered-failure-text-filter.md), [outcome-column selection](result-outcome-column-selection.md), [bounded previews](bounded-log-previews.md), [publication before deletion](raw-retention-before-data-publication.md), [disk pressure](disk-pressure.md).
+
+The `i-array-unified-20261005` extract then exposed a different excess: 1,738,489 selected log rows included tens of thousands of identical BPF stack-limit diagnostics per compressed code-generation log. This yielded about 727 MB of CSV for one run. The reader now stores an identical selected line once per member, with its occurrence count and first/last source-line coordinates. Function names and differing diagnostic text stay distinct; diagnostic repetition counts are not counts of independent compilations or executions. The duplicate-heavy unpublished CSVs were discarded and the retained raw is reread before publication. Raising the stack budget suggested by the historical compiler text remains outside the repository safety rules.

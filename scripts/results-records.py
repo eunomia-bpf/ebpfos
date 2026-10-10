@@ -275,7 +275,7 @@ def inspect(names):
                     observations.append((member_name, "table_summary", json.dumps(summary)))
                     return
                 if base.endswith((".log", ".txt")):
-                    selected = []
+                    selected = {}
                     with source() as raw_stream:
                         stream = gzip.GzipFile(fileobj=raw_stream) if compressed else raw_stream
                         try:
@@ -289,11 +289,16 @@ def inspect(names):
                                     if len(line.encode()) > 16000:
                                         observations.append((member_name, "large_text_not_read", "oversized single log line"))
                                     else:
-                                        selected.append([number, line])
+                                        if line in selected:
+                                            selected[line][1] = number
+                                            selected[line][2] += 1
+                                        else:
+                                            selected[line] = [number, number, 1]
                         finally:
                             if compressed:
                                 stream.close()
-                    observations.append((member_name, "log_key_lines", json.dumps(selected)))
+                    observations.append((member_name, "log_key_counts", json.dumps(
+                        [[first, last, count, line] for line, (first, last, count) in selected.items()])))
                     return
                 text_limit = 32_000_000 if base.endswith(".json") else 2_000_000
                 if size > text_limit and not compressed:
@@ -411,7 +416,7 @@ def analyze(names, refresh=False):
             if "[preview omits middle]" in content and base.endswith((".json", ".jsonl", ".csv", ".tsv")):
                 limitations.append(f"{member}: structured text exceeds the preview; full table extraction pending")
                 values.append([member, 0, "limitation", "table", "truncated preview; not a complete table"])
-            elif kind != "log_key_lines" and (base.endswith(".json") or kind == "table_summary"):
+            elif kind not in {"log_key_lines", "log_key_counts"} and (base.endswith(".json") or kind == "table_summary"):
                 try:
                     parsed = json.loads(content)
                 except json.JSONDecodeError:
@@ -467,7 +472,14 @@ def analyze(names, refresh=False):
                         structured.append(member)
                         outcome_count += int(any(re.search(r"status|verdict|pass|fail|admit|result", h, re.I) for h in header))
                         continue
-            if kind == "log_key_lines":
+            if kind == "log_key_counts":
+                log_lines = []
+                for first, last, count, text in json.loads(content):
+                    log_lines.append([first, text])
+                    if count > 1:
+                        values.append([member, first, "repeated_observation", "occurrences", str(count)])
+                        values.append([member, first, "repeated_observation", "last_source_line", str(last)])
+            elif kind == "log_key_lines":
                 log_lines = json.loads(content)
             else:
                 content = ANSI.sub("", content).replace("\r", "\n")
@@ -602,6 +614,10 @@ def analyze(names, refresh=False):
                   f"{len(data['observations']):,} selected text members. Images, IR, BTF and objects were not copied. "
                   + coordinate +
                   "They preserve key observations rather than large raw logs.", ""]
+        if data.get("inspection_version", 1) >= 8:
+            lines += ["Identical selected lines within one log are stored once with occurrence count and "
+                      "first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. "
+                      "The extract does not preserve the ordering of identical repetitions.", ""]
         lines += [f"Reader inspection version: {data.get('inspection_version', 1)}.", ""]
         if limitations:
             lines += ["Extraction limitations; raw is retained for further review:", ""]
