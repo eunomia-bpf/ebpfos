@@ -24,7 +24,7 @@ Completed prior-plugin replay `155611` has the identical graph and unchanged cor
 
 Core own-body admission is 73; closure-complete is 59, over this graph's 1,928 image members. [STATUS](STATUS.md) joins named stock outcomes.
 
-WK's [second current-source early selection/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-early-gains-2.md) admits and closes `build_open_how`, outside this frozen core. Full current-source admission/closure remains pending; this partial result changes no completed core count.
+WK's [third current-source early selection/CSV](../../docs/history/wk-runs/wk-20261010T162136Z-early-gains-3.md) retains admitted and closed `build_open_how`, outside this frozen core. Full current-source admission/closure remains pending; this partial result changes no completed core count.
 
 [Core CSV](CORE-132432.csv) preserves membership, reach and obstruction fields; [counts CSV](STATUS-132432-counts.csv) includes graph measurements. [WK analysis/CSV](../../docs/history/wk-runs/wk-20261010T132432Z.md) records the source batch. [Previous core](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#core-and-status-before-completed-wk-132432-join) preserves the prior graph.
 
