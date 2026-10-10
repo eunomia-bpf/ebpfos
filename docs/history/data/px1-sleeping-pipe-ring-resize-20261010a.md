@@ -1,36 +1,11 @@
-# px1-sleeping-pipe-ring-resize-20261010a
+# Sleeping pipe resize fails its final native-write check
 
-Recorded 2026-10-10 from `results/px1-sleeping-pipe-ring-resize-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-sleeping-pipe-ring-resize-20261010a/`. [Commands](px1-sleeping-pipe-ring-resize-20261010a.commands.csv) retain the GCC module and G++ C++17 client build, then a four-vCPU/512-MiB QEMU 8.2.2 KVM run using existing Linux 7.1.8-b809cfaaf37b-dirty #63. Frozen `first-failed-probe.c.gz` and `first-failed-client.cpp.gz` describe a kernel thread performing one real `kernel_write` while userspace fills and resizes its pipe. The test attempts rejected shrink, same-size replacement and growth with no prior progress or partial prior progress; later intended inputs were not completed here.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 sleeping pipe ring resize 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+The [failure record](px1-sleeping-pipe-ring-resize-20261010a.failure.csv) preserves the exact kernel notice interrupting `one-native-write` across serial lines and the failing guest exit. Only that exact notice is removed to recover the stage, following the [serial lesson](../../lessons/interleaved-serial-records.md). The frozen client checks call/return counts, full write result and accumulated errors after JOIN; the module also accumulates joined wait/completion errors. No failing subpredicate or actual write result was printed. Saved errno 16 can remain from the earlier expected EBUSY resize; it is not an identified kernel-write failure or an open failure.
 
-Recorded command/input/tool observations:
+Current assessment: this is an executed native diagnostic failure, with no completed workload table, demonstrated resume correctness, restart boundary or eBPF replacement conclusion. The first failed sources remain distinct from later producer repairs. Raw remains on a documented hold pending the producer's completed assessment; no later success is retroactively assigned to this attempt.
 
-- `px1-sleeping-pipe-ring-resize-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-Observed results (source statements, including failed attempts):
-
-- `px1-sleeping-pipe-ring-resize-20261010a/summary.txt`: PX1_FAIL stage=o[    1.994795] client (73) used greatest stack depth: 13536 bytes left
-- `px1-sleeping-pipe-ring-resize-20261010a/console.log.gz`: PX1_FAIL stage=o[    1.994795] client (73) used greatest stack depth: 13536 bytes left
-- `px1-sleeping-pipe-ring-resize-20261010a/summary.txt`: PX1_EXIT=1
-- `px1-sleeping-pipe-ring-resize-20261010a/console.log.gz`: [    1.859682] x86/mm: Checked W+X mappings: passed, no W+X pages found.
-- `px1-sleeping-pipe-ring-resize-20261010a/console.log.gz`: Linux (none) 7.1[    1.885456] busybox (69) used greatest stack depth: 13840 bytes left
-- `px1-sleeping-pipe-ring-resize-20261010a/console.log.gz`: [    1.985243] busybox (70) used greatest stack depth: 13800 bytes left
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [px1-sleeping-pipe-ring-resize-20261010a.001.csv](px1-sleeping-pipe-ring-resize-20261010a.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
