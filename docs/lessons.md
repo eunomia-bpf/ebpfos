@@ -1242,6 +1242,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A libbpf C initializer failed the strict C++ build](lessons/libbpf-options-cxx-initialization.md) — Partial options initialization stopped the host harness before KVM, while explicit zero initialization preserved the API defaults.
 - [A prototype's C++ global collided with POSIX link](lessons/prototype-posix-link-name-collision.md) — An included function declaration conflicted with the controller handle name and stopped the host build before KVM.
 - [The first map was not the arena map](lessons/map-role-versus-position.md) — Multi-map requests exposed a positional loader assumption.
+- [An ELF map was created but unused by the loaded program](lessons/unused-elf-maps-versus-program-resources.md) — Debug-only constant data made object-wide map leasing fail after admission; actual program map IDs repaired the historical loader.
 - [An error-valued map BTF record crashed publication](lessons/error-valued-map-btf-record.md) — An unrelated scalar map carried ERR_PTR(-EINVAL); a NULL-only metadata guard crashed after stock admission.
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — Installing hardware aliases avoided a halt while leaving the low-address classification difference.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
