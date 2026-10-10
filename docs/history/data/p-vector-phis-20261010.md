@@ -1,34 +1,11 @@
-# p-vector-phis-20261010
+# Vector-PHI assembly preparation
 
-Recorded 2026-10-10 from `results/p-vector-phis-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/p-vector-phis-20261010/`. Storage, date and raw status are in the [index](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p vector phis 20261010. The commands, tables and diagnostics below define the recoverable scope.
+This arrival snapshot retains baseline lifted IR, its assembly-function report and a candidate source catalog for the vector-PHI work. Baseline object paths point into the prior P assembly-input preparation; the catalog records the source archive/member and linker map. No invocation, candidate lowering output, terminal comparison or guest verdict is retained in this snapshot.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [baseline function extract](p-vector-phis-20261010.baseline.csv) preserves lifted/unavailable functions, source object paths, decoded opcodes, compiler reasons and rebound-call information. Its report explicitly has `admission_measured=false`; catalog dependency reach is a host ranking, not expected admission. The [original extract](p-vector-phis-20261010.001.csv) retains the saved catalog and report facts. No new vector-PHI improvement follows from a baseline alone.
 
-Observed results (source statements, including failed attempts):
+Current assessment: host preparation for an active lane, with no compiler-result comparison, KVM execution or WK gain yet established. Raw is held until the producer completes the experiment. No compiler or guest was run in this data review.
 
-- `p-vector-phis-20261010/baseline.json`: failure_clusters.REP MOVSB exception recovery requires its image descriptor=1
-- `p-vector-phis-20261010/baseline.json`: failure_clusters.call requires a linked scalar C register ABI=1
-- `p-vector-phis-20261010/baseline.json`: failure_clusters.exception recovery required at offset 3: type/data 1, fixup section .entry.text offset 5196=1
-- `p-vector-phis-20261010/baseline.json`: functions[119].decode_failure=
-- `p-vector-phis-20261010/baseline.json`: functions[119].failure=no observed caller ABI
-- `p-vector-phis-20261010/baseline.json`: functions[119].status=unavailable
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 3 regular files and read 3 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [p-vector-phis-20261010.001.csv](p-vector-phis-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
