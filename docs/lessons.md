@@ -166,7 +166,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 
 - [BTF still required a result that the compiled function no longer returned](lessons/physical-void-result-btf.md) — Physical void-result metadata restored the actual callable ABI while retaining the logical source prototype.
 
-- [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Adding executable glue after the compiler’s source analysis means the admitted image contains code whose pointers and imports were not analyzed with the rest of the source.
+- [A separately merged adapter bypassed source analysis](lessons/launch-adapter-outside-source-analysis.md) — Link executable roots before shared LLVM analysis, expose only their imports and read combined definitions once; host closure repair still left the guest rejected.
 - [A late builtin introduced reads after the address ABI changed](lessons/late-builtin-address-reads.md) — LLVM expanded a retained defined comparison into direct reads after source reads had been outlined.
 - [A struct-only storage analysis missed pointer-array slots](lessons/nested-pointer-array-analysis-gap.md) — Exact ABI slots and live selection repaired layout coverage; actual-image materialization stayed zero with dynamic table authority open.
 - [Generated load wrappers hid the actual pointer storage slot](lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — Exact read bodies preserve each call's slot and live result; extra effects/bundles refuse, and 1,663 full-image matches still materialized zero loads.
