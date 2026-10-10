@@ -39,6 +39,15 @@ The same run's [failed attempts](../history/data/lk-cpp-import-abi-20261005.tar.
 
 ## Root cause
 
+The October 10 [assembly checks/CSV](../../experiments/p-asm-files/BATCH.md)
+retain the same backend boundary for nonstandard register-result tuples:
+`rep_movs_alternative` returns `{i64, ptr, ptr}` and `rep_stos_alternative`
+returns `{i64, ptr}`. Both MC bodies lift, then fail aggregate-return code
+generation. Eight other selected definitions compile; two MSR globals admit
+and six remain unmeasured at pointer sizing. Raw
+`results/p-file-admission-20261010.tar.gz` keeps all ten scoped units and
+actual compiler/KVM failures; no whole-image run or new differential execution.
+
 The distinct [unused-pointer prototype lesson](unused-pointer-prototype-checks.md) records [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a)'s 2026-10-10 smaller-arity case. It preserves argument-producing effects and logical BTF types without requiring an unobserved physical pointer's size; it supplies no whole-image gain.
 
 BPF calls pass at most five register arguments on the studied backend; Linux’s native calling convention can use more and return aggregates. Inference: representing the IR prototype as if native ABI support transferred directly to BPF created the mismatch.

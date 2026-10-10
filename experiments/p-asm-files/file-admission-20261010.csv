@@ -1,0 +1,11 @@
+function,compiled,instructions,own_body_admitted,verification,next_barrier,family_differential,evidence
+__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,1,6,0,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,rows.json;compile/0;kvm/0.tar.gz
+__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001,1,6,0,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,rows.json;compile/1;kvm/0.tar.gz
+__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,1,6,0,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,rows.json;compile/2;kvm/0.tar.gz
+__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001,1,6,0,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,rows.json;compile/3;kvm/0.tar.gz
+copy_to_nontemporal,1,563,0,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,rows.json;compile/6;kvm/0.tar.gz
+csum_partial_copy_generic,1,695,0,not_checked,arg#0 reference type('UNKNOWN ') size cannot be determined: -22,,rows.json;compile/7;kvm/0.tar.gz
+rdmsr_safe_regs,1,213,1,admitted,,existing RDMSR 1024 pairs / 0 differences; no new execution,rows.json;compile/8;kvm/0.tar.gz
+wrmsr_safe_regs,1,188,1,admitted,,existing WRMSR 1024 pairs / 0 differences; no new execution,rows.json;compile/9;kvm/0.tar.gz
+rep_movs_alternative,0,,0,pending,"error: /workspaces/repository/kernel/arch/x86/lib/copy_user_64.S:36:0: in function rep_movs_alternative { i64, ptr, ptr } (i64, ptr, ptr): aggregate returns are not supported",,rows.json;compile/38
+rep_stos_alternative,0,,0,pending,"error: /workspaces/repository/kernel/arch/x86/lib/clear_page_64.S:46:0: in function rep_stos_alternative { i64, ptr } (i32, i64, ptr): aggregate returns are not supported",,rows.json;compile/39
