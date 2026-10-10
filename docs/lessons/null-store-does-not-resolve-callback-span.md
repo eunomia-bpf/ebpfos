@@ -25,15 +25,16 @@ sets remain unchanged. [Analysis and scope](../../experiments/sc-static-calls/ef
 
 ## Root cause
 
-A later [allocated-tail source check](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
+A later 2026-10-10 [5c5360bb](https://github.com/eunomia-bpf/ebpfos/commit/5c5360bb)
+[allocated-tail source check](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
 recovers one span from the allocator's `allocsize` contract, acyclic PHI path
 facts and the native flexible element layout. The write remains assigned to
 erased callback storage, rather than excluded as data. Two other sentinel
 spans remain unresolved; WK admission and KVM differential results are pending.
 This adds the missing destination facts; NULL itself supplies none of them.
 
-The remaining source views do not establish a complete destination span for
-three of the selected sentinel writes. Recognizing their NULL values cannot
+The original source check lacked a complete destination span for
+three selected sentinel writes. Recognizing their NULL values could not
 recover missing object/field facts. This is a recorded unresolved prerequisite,
 not evidence of a false admission or an observed overwritten callback.
 The fourth already-resolved data write demonstrates why these cases must
@@ -50,9 +51,10 @@ remain distinct. [Actual verdicts](../../experiments/sc-static-calls/tracepoint-
   recovered. This is the retained decision.
 - Recover allocation origins, address arithmetic and complete field spans.
   This requires source/type analysis and may resolve some cases without
-  changing bytes. It must cover the actual write width, aliases and source
-  bounds rather than grant authority from NULL. It remains a proposed next
-  analysis, with no measured admission or speed gain here.
+  changing bytes. It must cover actual write width, aliases and source
+  bounds rather than grant authority from NULL. The later allocated-tail
+  analysis recovers one callback-bearing span this way, with no measured
+  admission or speed gain. Two selected sentinel spans remain unresolved.
 
 Complete source-derived effects and closed verified target sets fit
 [Design P2/P4/P5](../design.md). Neither ignoring writes nor runtime fallback
@@ -64,7 +66,7 @@ can replace the unchanged stock admission obligation.
 [C++ analysis](../../tools/componentizer/static_calls/indirect_calls.h) own
 target closure and source effects. [Design Components](../design.md) owns
 publication of verified dispatch; [AGENTS.md](../../AGENTS.md) owns honest
-host-versus-KVM evidence. Three sentinel spans remain unresolved and the
+host-versus-KVM evidence. Two sentinel spans remain unresolved after the later
 already data-only store gains no new credit.
 
 ## Notice it early
@@ -81,3 +83,4 @@ span cannot establish a closed target set.
 - [Unavailable callee effects](unavailable-callee-effects-keep-bindings-open.md).
 - [Callable-storage derived pointers](callable-storage-derived-pointers.md).
 - [Instruction-coordinate domains](instruction-coordinate-domains.md).
+- [Allocation capacity and flexible-tail spans](allocated-flexible-tail-write-span.md).

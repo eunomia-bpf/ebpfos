@@ -8,6 +8,15 @@ On 2026-10-10 [5690019f](https://github.com/eunomia-bpf/ebpfos/commit/5690019f) 
 
 ## Root cause
 
+On 2026-10-10, [75a6a58f](https://github.com/eunomia-bpf/ebpfos/commit/75a6a58fd2b94b2d9b5cded6b7d3729f84b20378)
+retained a separate selection failure: an old prepared ID selected
+`irq_is_level` instead of `find_irq_entry`. Extraction before whole-image
+argument projection also supplied the wrong prototype. The corrected scoped
+check uses the actual prepared stages and named BTF global; that Linux entry
+loads but never executes. Separate generic KVM fixture pairs supply execution
+evidence, and WK's containing delta stays pending.
+[Loop report and CSV](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.md).
+
 The intended scope lived in the shell input rather than the [tool's `Select` option](../../tools/componentizer/whole_kernel/batch_units.cpp). Its default behavior was valid whole-image preparation; the invocation had not selected the intended original function. The observed excess work was orchestration scope, not a compiler or verifier failure.
 
 ## Options and trade-offs
@@ -21,6 +30,10 @@ An explicit selection list preserves the original function and limits diagnostic
 ## Notice it early
 
 Read the actual CLI and inspect the first selected output/name before starting extraction. Keep the requested original name, selected inventory ID and actual output scope distinct. Retain an accidentally broad partial log separately from the completed selected control.
+
+Join IDs to their actual inventory and inspect the emitted BTF name. Preserve
+the pass order used by the containing whole-image recipe; selecting a name
+correctly cannot repair extraction at the wrong prototype stage.
 
 ## Related lessons
 

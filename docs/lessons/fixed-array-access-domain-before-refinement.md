@@ -42,7 +42,8 @@ no measured runtime cost. [2026-10-10 implementation](https://github.com/eunomia
 
 ## Decision and rule location
 
-The [loop-array extension and CSV](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.md)
+The 2026-10-10 [75a6a58f](https://github.com/eunomia-bpf/ebpfos/commit/75a6a58fd2b94b2d9b5cded6b7d3729f84b20378)
+[loop-array extension and CSV](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.md)
 add LLVM ScalarEvolution's signed index range when KnownBits cannot establish
 nonwrapping scaling. All ranges are queried before changing the IR. Bounding
 the IRQ-table addresses alone still hit the stock 8,193-jump diagnostic.
@@ -64,6 +65,14 @@ pairs in separate native/BPF guests. These are distinct subjects; WK's
 containing whole-image delta remains pending. Initial extraction before
 whole-image argument projection, a mistaken prepared ID and unsigned-latch
 omissions remain in the cited archive rather than being counted as gains.
+
+The loaded actual body processes 41,514 instructions and translates 38.
+The separate four-export fixture verifies with 461 processed instructions;
+its 4,096 pairs include 2,048 defined `INT_MAX` early exits and 18 return
+values. Both earlier generic attempts missing unsigned-latch lowering execute
+zero BPF cases. Enlarging a saturated diagnostic log buffer to 32 MiB changes
+neither the identical final object nor stock budgets or WK's loader.
+[Separate subjects and failed attempts](../../experiments/v-verifier/LOOP-ARRAY-BOUNDS-20261010.csv).
 
 The implementation lives in [fixed_global_array_indices.h](../../tools/componentizer/idioms/fixed_global_array_indices.h), invoked by the constant-pointer-offset pass. [Design Compilation and Verification](../design.md) owns faithful generic lowering; [implementation.md](../implementation.md) requires WK admission evidence before crediting progress. This scalar index rule does not resolve held pointer-provenance or write-authority contracts. [Published boundary](../../experiments/v-verifier/FIXED-ARRAY-BOUNDS-20261010.md).
 
