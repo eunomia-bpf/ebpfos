@@ -1,0 +1,17 @@
+source,failure
+differential-launch.log,"Traceback (most recent call last):
+  File ""/workspaces/repository/experiments/v-verifier/run-scalar-differential.py"", line 378, in <module>
+    main()
+  File ""/workspaces/repository/experiments/v-verifier/run-scalar-differential.py"", line 369, in main
+    'plugin_sha256': hashlib.sha256(a.plugin.read_bytes()).hexdigest()}
+                                    ^^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3.12/pathlib.py"", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File ""/usr/lib/python3.12/pathlib.py"", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspaces/repository/.build/wk-whole-kernel/20261010T162136Z/subprograms.so'"
+host-pointer-initial/assemble.log,"llvm-as-18: results/v-pointer-table-storage-20261010/host-pointer/source.ll:52:12: error: redefinition of function '@plain'
+define i64 @plain(i64 %i) {
+           ^"

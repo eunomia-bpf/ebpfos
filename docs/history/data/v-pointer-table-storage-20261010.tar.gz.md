@@ -1,48 +1,15 @@
-# v-pointer-table-storage-20261010.tar.gz
+# Dense immutable pointer storage keeps original data addresses and NULL cells
 
-Recorded 2026-10-10 from `results/v-pointer-table-storage-20261010.tar.gz`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-pointer-table-storage-20261010.tar.gz`. The committed [producer analysis](../../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md), [key data](../../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.csv) and [effective input/results](../../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010-cases.csv) analyze this run. LLVM 18.1.3/BPF v3 translates the actual canonical Linux `inat_get_xop_attribute` body. LLVM packs its immutable pointer array as `<{ptr,ptr,ptr,[21 x ptr]}>`; the repaired rule preserves original allocation offsets, pointer origins and NULL cells within the existing bounded selection limit and unchanged memory contracts.
 
-The existing committed document records experiment context and inputs:
+[Stock verdicts](v-pointer-table-storage-20261010.tar.gz.stock-verdicts.csv) separate the scoped canonical Linux 7.1.8 #10 rejection for a possible pointer-table access beyond the map's 192-byte value from the repaired independent admission. Processed instructions, translated size and unchanged instruction budget remain named fields. A successful return code is the verdict; the retained residual errno 22 on success does not make it a rejection. This scoped result is separate from a containing whole-image delta.
 
-From [experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md](../../../experiments/v-verifier/POINTER-TABLE-STORAGE-20261010.md):
+[Differential summary](v-pointer-table-storage-20261010.tar.gz.differential-summary.csv) preserves completed separate native canonical #10 and BPF execution-image #108 KVM outcomes. The actual native source instructions remain intact; effective selectors cover valid map/opcode combinations and invalid selectors. Producer paired CSV preserves actual inputs/results rather than claiming raw pseudo-random request words are distinct effective arguments. [Host controls](v-pointer-table-storage-20261010.tar.gz.host-controls.csv) retain immutable pointer/integer/nested/packed selection, modular indices, idempotence and excluded mutable, weak, volatile, atomic, incomplete, misaligned and unsupported objects. They are diagnostics, separate from actual guest execution.
 
-> Raw `results/v-pointer-table-storage-20261010/`, compressed as
-> `results/v-pointer-table-storage-20261010.tar.gz`, retains commands, compiler
-> artifacts, units, binaries and logs, including fixture/extraction mistakes.
-> WK cleanup removed the compiler after both guests completed; the final hash
-> read failed. Comparison was recovered from complete logs and the retained
-> plugin, without rerunning guests; the runner now reads that hash earlier.
-> Canonical assets remain referenced in place.
-> Key CSV,
-> paired effective inputs/results.
+[Recovery](v-pointer-table-storage-20261010.tar.gz.recovery.csv) preserves the old WK numeric ID resolving to `read_current_timer` in the newer prepared input, its corrected named ID, and that the wrong unit was never compiled, loaded or executed. [Failed attempts](v-pointer-table-storage-20261010.tar.gz.failed-attempts.csv) retain a duplicate `@plain` host fixture declaration and the final plugin-hash read failing after WK removed a temporary compiler. Both guests had already completed; full native/BPF serial lines and retained plugin/source evidence recover the comparison without a guest rerun. The runner now reads that temporary artifact earlier.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: the original constant-storage address chain can select original typed data addresses without inventing pointer authority or flattening incompatible storage. [Constant storage](../../lessons/constant-storage-address-chains.md), [coordinate domains](../../lessons/instruction-coordinate-domains.md) and [shared build races](../../lessons/shared-build-output-races.md) already retain these recurrences. The whole-kernel containing delta remains separately owned by WK; this scoped admission and finite execution establish no general pointer dereference rule, effect-history/fault/concurrency proof or BusyBox gain.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-- `v-pointer-table-storage-20261010/155611-summary.json.gz`: statuses.libbpf_failure=9507
-- `v-pointer-table-storage-20261010/155611-summary.json.gz`: statuses.verifier_failure=1080
-- `v-pointer-table-storage-20261010/155611-function-delta.json.gz`: gradients.admitted.net=5
-- `v-pointer-table-storage-20261010/155611-function-delta.json.gz`: gradients.admitted.gained[0]=early_memblock
-- `v-pointer-table-storage-20261010/155611-function-delta.json.gz`: gradients.admitted.gained[1]=err_pos
-- `v-pointer-table-storage-20261010/wk-rows.json`: [6].verdict_cache_origin.load_id=20936
-- `v-pointer-table-storage-20261010/wk-rows.json`: [6].verdict_cache_origin.run=/workspaces/repository/results/wk-20261010T035509Z
-- `v-pointer-table-storage-20261010/wk-rows.json`: [6].verdict_cached=true
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 270 regular files and read 129 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-pointer-table-storage-20261010.tar.gz.001.csv](v-pointer-table-storage-20261010.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

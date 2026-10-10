@@ -1,0 +1,4 @@
+source,old_WK_id,new_prepared_function_at_old_id,correct_new_WK_id,function,wrong_unit_compiled,wrong_unit_loaded,wrong_unit_executed,native_complete,bpf_complete,matching_full_input_and_result_lines,plugin_identity_recovered,independent_global_marker,native_body_identical,rerun_guests,identical,source_sha256,native_sha256,normalization
+coordinate-correction.json,20930,read_current_timer,20936,inat_get_xop_attribute,False,False,False,,,,,,,,,,,
+recovery.json,,,,,,,,True,True,32768,True,True,True,0,,,,
+source-body-integrity.json,,,,,,,,,,,,,,,True,c117075fc04966dad9d5614d546b415025f18d33bc67cc479aa50198f09fcbb1,c117075fc04966dad9d5614d546b415025f18d33bc67cc479aa50198f09fcbb1,"function instructions with debug attachments, debug intrinsics and printed comments removed"

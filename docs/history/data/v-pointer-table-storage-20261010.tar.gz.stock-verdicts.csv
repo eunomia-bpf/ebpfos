@@ -1,0 +1,3 @@
+arm,rc,errno,stage,load_instructions,global_functions,processed_instructions,instruction_limit,failure
+before,-13,13,load,33,0,17,1000000,"invalid access to map value, value_size=192 off=2040 size=8"
+after,0,22,load,56,2,91,1000000,
