@@ -11,7 +11,7 @@ import tarfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE_ARCHIVE = ROOT/'results/m2-core-wk-181325-20261009.tar.gz'
+CORE_ARCHIVE = ROOT/'results/m2-core-wk-212020-20261010.tar.gz'
 
 
 def admitted_functions(rows):
@@ -269,9 +269,10 @@ WK/M2 closure count agreement: {agreement}. Historical fixtures add no coverage.
 | M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
 {change_row}
 
-{recovery}Raw WK rows/graph/KVM logs:`{raw}`; M2 join:`{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}`.
+{recovery}Raw WK rows/graph/KVM logs:`{raw}`; [M2 join](../../{result.get('join_archive', 'results/m2-wk-join-20261007.tar.gz')}).
 {comparison_note}Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run {raw} --out {output}{recovery_option}{comparison_option} --publish`.
-[Historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
+[Previous reports](../../docs/history/2026-10-10-m2-busybox-set-rounds.md) and
+[historical fixture results](../../docs/history/m2-closure-measurement-rounds.md)
 are excluded. [IDIOMS.md](IDIOMS.md) is frozen. [Switching](../../docs/idioms/component-switching.md)
 remains obligations only; P10/VIEWS/model extensions are deferred under the
 [current phase](../../docs/implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
