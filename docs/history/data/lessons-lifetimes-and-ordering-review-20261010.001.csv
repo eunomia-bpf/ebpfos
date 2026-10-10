@@ -1,0 +1,202 @@
+member,line_in_preview,record,key,value
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.source,da868efc190c6ce0b310b9253dbf01af2f630031
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.base,fd3f3ebf631e390b5d285d59c030a7ad5035c92b
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,47
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,6456
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,3398
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.history_files,12222
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,3245
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,45
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,6034946573
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,42
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,records.length,12254
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs.length,45
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,84d7786fcd7a4180c8c558034b4069d5f6130988
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,25043
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23803
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,23652
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22789
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,22050
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,21301
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,17026
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,15317
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12274
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,12090
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,9466
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,23162
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,21305
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20406
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,20138
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19864
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19861
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,19064
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17998
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17866
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17865
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17756
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,17126
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,15895
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14945
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,14233
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12795
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,12879
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,14369
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,12575
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11736
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,11737
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10587
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,10065
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,9552
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4866
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4547
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,4296
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,0
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,false
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8720
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,8522
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6180
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,6157
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5823
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[44].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[44].bytes,5807
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,designs[44].exists,true
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,chronology.length,6456
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,47
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],952e293eeb7130ef80423a0d8c815978899b7f69 2026-10-10 docs: trace withdrawn arena transport and workload execution subjects
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],6914f7cad34b81af36be5f494609edf40833d6d2 2026-10-10 docs: update M2 saved-evidence retirement progress
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],0c3634bcadff77a7fa441c051503b0fa6dbb586a 2026-10-10 PX1: measure pinned retry faults outliving VMA teardown
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],e1bfacb969f7fe477e4b0d90ccd1bf8a10011ecc 2026-10-10 docs(data): retire standalone reports and document remaining raw holds
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],a34b48461af3ae79ebf1ee25c0e840de15a48cd5 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],06a97f8cc6d6119421d3273b2925261196f5607c 2026-10-10 docs: retain the scope of early verifier and call-record controls
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],b22f70ef1a7e228124e30241befc776732f4d521 2026-10-10 docs(data): recover saved assembly-frontier JSON and outcome fields
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],c6cec526bc6314efe432caf07040805237f6f2b1 2026-10-10 docs(data): retire published assembly-frontier raw
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],7614992d6db3bc5da40fe7e2f0284889db4a7f6d 2026-10-10 docs(data): index assembly-frontier recovery and raw retirement
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],46bfef3a3108c2d8667ba06d5b3401422e9ee1f1 2026-10-10 docs: explain fixed-array access domains and repeat-pass intervals
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],2bf928f3fff8f328b8390f917a63b54d38ad1433 2026-10-10 docs(data): condense pointer comparison records before raw retirement
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],e677416e5bef347deb33abbab90041c34898bcf6 2026-10-10 docs: complete loop predicate proof-work and disassembly lessons
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],46a181eb0c65a71137a6d3329940be1d0d962029 2026-10-10 docs: distinguish parser repairs from remaining era-end producer gaps
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],6ea396ae0065de0f38ed1f69d6e0976d76bc65f8 2026-10-10 docs(data): retire newly aged published pointer comparison raw
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],e1c29d3d918e56823216db6138ef2c085193999a 2026-10-10 docs(data): index pointer comparison retirement after age cutoff
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],b04453a181e4317827eb593cd06f3db367020166 2026-10-10 docs(data): link measured outcomes without duplicating table sizes
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],177a23b76f84d671df312a3a9cdc01b527eec510 2026-10-10 docs: complete per-CPU exclusion and bottom-half entry lessons
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],e673d4a17f16b2d7071c50db5a8a6c81246c4e1a 2026-10-10 proto: measure INVLPG placement before completion publication
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],69580331fd3fa76b9d3eff8094f5950a4962ae19 2026-10-10 WK: import completed frozen load preparations before retirement
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],a4f584a64dc28d6c82f8d1a59d5664ed6ebe8949 2026-10-10 docs: complete running-work rollback and sleeping-fault lifetime lessons
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],97a82f261334fed52947023578cf3bc3e12f3ed7 2026-10-10 docs(data): publish continuing coverage and raw-retirement audit
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],b290cb8658331701552de9c13499ee542089b67d 2026-10-10 docs: record September 24 history coverage and evidence limits
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],1da945916d29507f7cadd605836f0a53303a87f9 2026-10-10 docs(data): link published native invalidation measurements
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],761a4b9bea386c9a7d1ecc1582dc285759bb2eac 2026-10-10 proto: measure bounded loop exits with empty lengths in stock KVM
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],4740e2552600eab2ffe768a4947f48b011614b4d 2026-10-10 docs: separate eager image-reader cost from evidence-cache validity
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],ad4b9007b1a021d704f173ade4d9d63a7739abbc 2026-10-10 U: test modeled pointer-store lifetimes and expose union typing gap
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],b1c897d09e3fb60ceba24a817881a7c8a3a7daaa 2026-10-10 docs(data): record 1 retained runs through 2026-10-10
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],2005a1627c7851a06463080ed6efdccc65e68633 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],739fc8817b4142a8560396820f1499c23612f91b 2026-10-10 docs(data): prioritize published raw retirement before extract improvements
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],6b9dec844f113832dfadafc885668b290e60ce45 2026-10-10 docs(data): recover dynptr saved JSON and correct inventory scope
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],7023606bdf6826897a04c152065c5b0f97abfee1 2026-10-10 docs(data): retire published dynptr raw and preserve report link
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],34dff55cce2869b2d90d3b1905bd3f297e708ec7 2026-10-10 docs(data): record newly aged writer archive retirement
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],156a924186d045a696ff95635fadc1f98a4ff3fd 2026-10-10 docs: complete report-worker import evidence and index preparation lessons
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],ab6e1b9f4463afee8efa0ffccf717813d1e7f59c 2026-10-10 docs(data): index dynptr saved-field recovery and raw retirement
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],ba557127a166719e94d9f36ba311ddb586eac370 2026-10-10 docs: restore individual context loop and lifetime index entries by hand
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],5c3d70bcea3971a07c819aaadf886626865164f7 2026-10-10 docs: update M2 dynptr evidence retirement progress
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],63eb8606965a2c6f7fe962e558d2e71ae3cb2c9d 2026-10-10 docs(data): record 2 retained runs through 2026-10-10
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],db2806d940839712fca56fce96a2b38b10d4ce80 2026-10-10 asm: retain LOCK semantics in failure clusters
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],2e409646568244bcaac6b7adf1d881995dbbaa65 2026-10-10 docs: publish context and loop-exit history review with key CSV data
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],44d1d32e5d4d1f5cb9fd6a6a7701cad43c31d34b 2026-10-10 docs: record literal-null classification and remaining join limits
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],dfdb0cb6b2f60f43f6686f19fd5a088c12fa4440 2026-10-10 docs: publish current review pointers and retain grouped concurrent entries
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],79df8dbc87a66ae4bc8c5a8913c31bda655f9577 2026-10-10 docs(data): resolve historical block-route table inputs before retirement
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],b7d840861b7832bddab5edfddbf46c3b75eea28c 2026-10-10 PX1: measure retry selecting a remapped file and byte address
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],a02f9d0aef93d23ec8fe539d17a25e4ec0555107 2026-10-10 proto: measure completion collection across three remote CPUs
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],1eb9cb1499378a9cae342845e48364a0968f9d61 2026-10-10 WK: queue post-cache replay and replace inherited timing annotation
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],6e44578352ae5768a8b19020551ad2d7070d8e33 2026-10-10 docs: bound September workload modes and generated-state demonstration
+lessons-lifetimes-and-ordering-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],da868efc190c6ce0b310b9253dbf01af2f630031 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-lifetimes-and-ordering-review-20261010:artifact-counts,0,json,regular_files,1
+lessons-lifetimes-and-ordering-review-20261010:artifact-counts,0,json,member_bytes,723961
+lessons-lifetimes-and-ordering-review-20261010:artifact-counts,0,json,extensions..gz,1
