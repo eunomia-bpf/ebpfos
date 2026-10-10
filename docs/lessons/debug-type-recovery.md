@@ -18,15 +18,21 @@ It supplies no pointer authority, stock admission or execution evidence.
 
 The same [October 6 callable-linkage audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/BTF-CALLABLE-LINKAGE.md) identified two residual losses without claiming a landed enclosing-pointer repair. Its source described anon_vma_chain and mount outer records, but strict nested-graph matching rejected incomplete child graphs; complete outer records with retained nested forward declarations matched. A mount view also shared the original vfsmount SSA value while carrying a debug expression offset of minus 32: ignoring that expression lost the actual enclosing view. Raw `results/v-container-6531-20261006.tar.gz`, with four explicitly retained diagnostic IR samples. Relaxing unrelated fields or assigning the outer record by name would invent layout/authority; preserving the actual expression and checking complete available outer fields is more precise at compiler-analysis effort. Neither diagnosis supplied enclosing allocation, lifetime or writes, nor changed measured counts. Include nonzero debug expressions and nested FWDs in source-description controls before interpreting a missing view as absent source evidence.
 
+The October 5 [whole typed-entry report in b8d01b32](https://github.com/eunomia-bpf/ebpfos/blob/b8d01b32/experiments/i-indirect/typed-entry/README.md) records another occurrence during the complete de109 rebuild: remapping a local type cloned an unlisted compile unit, leaving 83 objects without BTF. The emitter preserved the module CU roots; corrected pointer entries (135) were rebuilt through the frozen recipe while other outputs were retained byte-for-byte. The final 1,015-root census had 768 emitted objects, seven stock admissions and no full-cohort bindings installed, versus 779 emitted and the same seven admissions before unsupported non-struct pointer results were refused. Raw: `results/i-pointer-entry-20261005/{cohort,cohort-load,cohort-load-retry,cohort-load-final-retry}/`. Neither repairing metadata nor the diagnostic pointer fixture supplied a BusyBox running gain.
+
 ## Root cause
 
 The distinct 2026-10-10 [physical void-result mismatch](physical-void-result-btf.md) has its own record: retained source return metadata did not describe the optimized function's actual return contract.
 
 The reports identify debug ownership and ABI-origin loss, distinct from runtime pointer provenance. Inference: a plausible source type name was treated as sufficient without checking emitted binary BTF.
 
+The [whole report](https://github.com/eunomia-bpf/ebpfos/blob/b8d01b32/experiments/i-indirect/typed-entry/README.md) identifies a local type remapping that did not preserve the containing compile unit's module membership. Inference: metadata attached to an instruction/function can remain individually plausible while losing the root ownership required by final debug/BTF emission.
+
 ## Options and trade-offs
 
 Recreating types from text is quick but duplicates source/compiler knowledge. LLVM metadata APIs and libbpf binary BTF comparisons cost implementation effort while preserving recursive layouts and actual ABI. Recovered metadata does not add pointer authority or prove object lifetime. Keeping all image metadata is expensive; reachable roots and correct scope remapping fit P2/P3/P9 without runtime cost.
+
+Preserving/remapping the real module CU roots adds compiler metadata work while retaining source type/ABI descriptions. Dropping debug information can emit instructions but loses required typed loading facts; inventing a root/type from a name does not recover the real source layout. The [complete rebuilt report](https://github.com/eunomia-bpf/ebpfos/blob/b8d01b32/experiments/i-indirect/typed-entry/README.md) retained actual stock outcomes and no gain. This fits [Design Compilation and Verification](../design.md) without runtime instruction overhead or new pointer permission.
 
 ## Decision and rule location
 
@@ -35,6 +41,8 @@ Recreating types from text is quick but duplicates source/compiler knowledge. LL
 ## Notice it early
 
 Inspect binary BTF after full optimization/packing and check real TYPE_TAG nodes, parameter indices and global/static linkage. Distinguish missing descriptions from scalar capabilities.
+
+Take a local source type through the full entry-emission, packing, internalization and codegen recipe, then inspect actual BTF and llvm.dbg.cu membership. A pass-local IR verifier control cannot replace the loader-facing check. [Whole typed-entry rebuild](https://github.com/eunomia-bpf/ebpfos/blob/b8d01b32/experiments/i-indirect/typed-entry/README.md).
 
 ## Related lessons
 
