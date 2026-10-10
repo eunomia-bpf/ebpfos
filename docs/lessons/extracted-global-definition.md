@@ -9,9 +9,11 @@ The 2026-10-10 public-result control recorded in [dd62a596](https://github.com/e
 The converse 2026-10-10 setup failure has its own record:
 [separate extractions duplicated shared state](separate-extractions-duplicate-state.md).
 
+The earlier 2026-10-01 [1b3698b7 provider-closure repair](https://github.com/eunomia-bpf/ebpfos/commit/1b3698b7) already invalidated an `llvm-extract` trial that omitted referenced global definitions. The [whole compile-in record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/P-COMPILE-IN.md#reachability-preserving-provider-closure) marks those raw trials with `INVALID.txt` and excludes their apparent state reductions. The corrected slices kept imported function roots, internal helpers and referenced constant/writable globals through LLVM GlobalDCE. The 37-object replay still had 30 writable-state stops, two codegen failures and five ELFs; a real four-vCPU KVM retry admitted or executed none. Raw: `results/u-imports-closure-37-20261001/` and `results/u-imports-closure-37-kvm-20261001/guest.log`. Its later guest image had no re-established layout parity with P's earlier IR. This is evidence that omitted state was an extraction error, not evidence of compiled ownership or a component that ran.
+
 ## Root cause
 
-The extraction selection included callable bodies but omitted the referenced storage definition. Unlike the earlier shared-state visibility bug, this failure occurred at load preparation rather than O2 deleting a now-private source effect.
+Both records selected callable bodies but omitted referenced storage definitions. Unlike the earlier shared-state visibility bug, this failure occurred at load preparation rather than O2 deleting a now-private source effect.
 
 ## Options and trade-offs
 

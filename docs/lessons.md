@@ -215,6 +215,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Private membership was mistaken for an exported implementation](lessons/component-export-ownership.md) — A private body copy created a false competing callable provider.
 - [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Explicit member and export lists omitted retained helper bodies and their real callees.
+- [A closed provider slice replaced a full source translation unit](lessons/provider-slice-versus-full-unit.md) — One helper’s slice hid six sibling callbacks needed by another component.
 - [Retained helpers collided across entry caches](lessons/retained-body-coalescing.md) — Equivalent source bodies needed destination-space comparison while changed callback metadata still refused.
 - [Export checks missed a stale compiled caller’s import ABI](lessons/actual-import-contracts.md) — Actual caller BTF disagreed with the matching manifest and exporter.
 - [Generated accessors exhausted the stock kfunc registration table](lessons/generated-kfunc-registration-capacity.md) — Exact type/slot sharing reduced a retired native interface’s registrations without weakening the checker.
@@ -361,6 +362,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Synthetic probes were counted as source admission](lessons/source-less-admissions.md) — Specialized or empty entries did not establish the original function body.
 - [The verifier checked a different program from the one executed](lessons/verified-executed-program-divergence.md) — Substituted pointer values and missing calls invalidated the successor’s claimed verifier progress.
 - [Different cohorts and recipes were compared as one compiler delta](lessons/measurement-identity-drift.md) — Changing inputs, source selection or execution windows invalidated causal gains.
+- [Repeated call sites were counted as one imported target](lessons/call-sites-versus-distinct-targets.md) — Import-set deduplication lost emitted site multiplicity.
 - [A coverage field rename silently removed valid results](lessons/report-schema-silent-skips.md) — Unsupported report schemas were mistaken for empty coverage.
 - [A partial run overwrote the complete result table](lessons/partial-run-overwrites-complete-report.md) — Historical pass tables concealed loss of the current report's later-stage outcomes.
 - [A report check ran before regeneration](lessons/checking-reports-before-generation.md) — Dependency order and meaningful values mattered beyond byte-identical stale output.
