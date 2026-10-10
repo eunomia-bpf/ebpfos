@@ -4,8 +4,8 @@ Recorded from `results/v-result-projections-20261010/`. Saved invocations use a 
 
 The [preparation extract](v-result-projections-20261010.preparation.csv) retains each selected extraction/pass invocation and its recorded exit. Successful extraction and host pass completion describe preparation; no scoped stock load, native/BPF comparison or terminal result-projection outcome is retained in this arrival snapshot. Original CSVs in the [index](INDEX.md) preserve source/build observations.
 
-Current assessment: active compiler preparation only. A prepared object or successful LLVM verification does not establish stock admission or source-equivalent execution. Raw remains held for the V producer's completed comparisons; no gain is inferred from the function IDs or earlier integer-record results.
+Current assessment: active compiler preparation only. A prepared object or successful LLVM verification does not establish stock admission or source-equivalent execution. The producer later archived the completed run; its [archive analysis](v-result-projections-20261010.tar.gz.md) preserves scoped outcomes separately. This preparation snapshot itself infers no gain from function IDs or earlier integer-record results.
 
-Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
+Storage, date and raw status are in the [index](INDEX.md). The expanded directory was archived by its owner; current availability is in the index. No compiler or guest was run in this data review.
 
 Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
