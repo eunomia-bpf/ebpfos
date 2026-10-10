@@ -283,6 +283,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [A directory error was mistaken for an absent entry](lessons/directory-open-error-versus-hidden-entry.md) — A failed directory read cannot establish that a policy hid a particular entry.
+- [Terminal summaries reported planned counts after early failure](lessons/planned-counts-reported-as-completed-work.md) — A constant planned event count can appear in a failed terminal summary even when the runner stopped before those events.
+- [A selected current directory did not retain the lookup spelling](lessons/selected-cwd-object-versus-logical-spelling.md) — A pathname lookup may select a lower directory object whose reconstructed current-directory path differs from the original logical spelling.
 - [Unacknowledged signals did not establish the measurement phase](lessons/unacknowledged-measurement-phase.md) — Sending a phase-change signal is not evidence that the receiver has changed its counters before timing begins.
 - [FxMark counted end-of-directory calls as completed entries](lessons/readdir-eof-counted-as-work.md) — A successful directory-read call can return no entry at EOF.
 - [Timed pre-work produced different directory sizes](lessons/duration-dependent-benchmark-fixture.md) — Creating files for a fixed duration lets a faster setup path produce a larger tree.

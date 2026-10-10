@@ -137,11 +137,14 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [The service runner depended on a disabled proc interface](../lessons/proc-children-runtime-dependency.md) — Open historical diagnosis: disabled proc interface explains source control flow; no successful service preflight or logged first errno.
 - **07-28:** [Publishing configuration did not validate the consumer configuration](../lessons/publication-versus-service-validation.md) — Corrected in the plan; service publication and nginx validation remain distinct obligations.
 - **07-28:** [A fixed denylist did not establish a declared-input sandbox](../lessons/denylist-versus-declared-input-sandbox.md) — Historical policy repaired; complete sandbox and compiled Linux coverage remain open.
+- **07-28:** [Terminal summaries reported planned counts after early failure](../lessons/planned-counts-reported-as-completed-work.md) — Source-task summary repaired; failed service counts remain incomplete.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.
 - **07-29:** [The collector looked for direct boot observations at nested depth](../lessons/readdir-observation-depth.md) — Fixed in the recorded scope.
 - **07-29:** [Skipping a test suite did not make its unreadable fixtures disposable](../lessons/spindle-write-only-fixtures.md) — Fixed in the recorded scope.
+- **07-29:** [A selected current directory did not retain the lookup spelling](../lessons/selected-cwd-object-versus-logical-spelling.md) — Oracle repaired; bounded custom-hook task passed, without general compiled-kernel evidence.
+- **07-29:** [A directory error was mistaken for an absent entry](../lessons/directory-open-error-versus-hidden-entry.md) — Oracle repaired and three-boot visibility subset passed; general access control remains outside scope.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
