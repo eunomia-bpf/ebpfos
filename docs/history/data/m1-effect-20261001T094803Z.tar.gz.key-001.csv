@@ -1,0 +1,7 @@
+member,line_in_preview,record,key,value
+m1-effect-20261001T094803Z/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT_DYNAMIC Thu Oct  1 09:33:59 UTC 2026"
+m1-effect-20261001T094803Z/guest.log,338,observation,text,POLICY_ACTIVATE_PASS
+m1-effect-20261001T094803Z/guest.log,350,observation,text,processed 1795 insns (limit 1000000) max_states_per_insn 5 total_states 76 peak_states 55 mark_read 0
+m1-effect-20261001T094803Z/guest.log,356,observation,text,PROGRAM arena_string_probe PASS fd=6
+m1-effect-20261001T094803Z/guest.log,356,field,fd,6
+m1-effect-20261001T094803Z/guest.log,358,observation,text,LOAD_RESULT 0

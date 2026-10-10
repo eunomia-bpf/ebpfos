@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+m3-fs-native-20261001T102647Z/qemu-exit-code.txt,1,observation,text,1
+m3-fs-native-20261001T102647Z/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #24 SMP PREEMPT_DYNAMIC Thu Oct  1 10:25:38 UTC 2026"
+m3-fs-native-20261001T102647Z/guest.log,342,observation,text,M3_RAMFS_NATIVE_PASS inode=3081 linux_entries=2
+m3-fs-native-20261001T102647Z/guest.log,342,field,inode,3081
+m3-fs-native-20261001T102647Z/guest.log,342,field,linux_entries,2
+m3-fs-native-20261001T102647Z/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fs-native-20261001T102647Z/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-fs-native-20261001T102647Z/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-fs-native-20261001T102647Z/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

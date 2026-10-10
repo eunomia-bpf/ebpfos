@@ -6,19 +6,6 @@ kvm-test-20261001T135321Z/component-call.log,1,field,provider_insns,36
 kvm-test-20261001T135321Z/component-call.log,1,field,caller_insns,161
 kvm-test-20261001T135321Z/component-call.log,1,field,noop_provider_insns,5
 kvm-test-20261001T135321Z/component-call.log,15,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
-kvm-test-20261001T135321Z/component-call.log,17,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
-kvm-test-20261001T135321Z/component-call.log,17,field,console,ttyS0
-kvm-test-20261001T135321Z/component-call.log,17,field,panic,-1
-kvm-test-20261001T135321Z/component-call.log,17,field,kunit.enable,0
-kvm-test-20261001T135321Z/component-call.log,57,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-call.log,67,observation,text,[    0.002322] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-call.log,219,observation,text,[    0.892776] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-kvm-test-20261001T135321Z/component-call.log,219,field,timestamp_bits,56
-kvm-test-20261001T135321Z/component-call.log,219,field,max_order,18
-kvm-test-20261001T135321Z/component-call.log,219,field,bucket_order,0
-kvm-test-20261001T135321Z/component-call.log,251,observation,text,"[    0.937708] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-kvm-test-20261001T135321Z/component-call.log,311,observation,text,"[    1.029479]   ""trace_clock=local"""
-kvm-test-20261001T135321Z/component-call.log,311,field,trace_clock,"local"""
 kvm-test-20261001T135321Z/component-call.log,341,observation,text,COMPONENT_CALL_EXECUTION_PASS chain_edges=100 input=35 output=5685 input=100 output=15750 state=307 epoch=1 provider_prog_id=1 invalid_target=ENOENT verifier=ADMITTED jit=EXECUTED package_admission=TRANSACTIONAL epoch_publish=ATOMIC
 kvm-test-20261001T135321Z/component-call.log,341,field,chain_edges,100
 kvm-test-20261001T135321Z/component-call.log,341,field,input,35
@@ -33,8 +20,6 @@ kvm-test-20261001T135321Z/component-call.log,341,field,verifier,ADMITTED
 kvm-test-20261001T135321Z/component-call.log,341,field,jit,EXECUTED
 kvm-test-20261001T135321Z/component-call.log,341,field,package_admission,TRANSACTIONAL
 kvm-test-20261001T135321Z/component-call.log,341,field,epoch_publish,ATOMIC
-kvm-test-20261001T135321Z/component-call.log,343,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kvm-test-20261001T135321Z/component-call.log,343,field,status,0
 kvm-test-20261001T135321Z/component-call.log,345,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
 kvm-test-20261001T135321Z/component-call.log,345,field,guest_status,0
 kvm-test-20261001T135321Z/component-call.log,345,field,qemu_status,1
@@ -45,19 +30,6 @@ kvm-test-20261001T135321Z/component-call-noop.log,1,field,provider_insns,36
 kvm-test-20261001T135321Z/component-call-noop.log,1,field,caller_insns,161
 kvm-test-20261001T135321Z/component-call-noop.log,1,field,noop_provider_insns,5
 kvm-test-20261001T135321Z/component-call-noop.log,15,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
-kvm-test-20261001T135321Z/component-call-noop.log,17,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
-kvm-test-20261001T135321Z/component-call-noop.log,17,field,console,ttyS0
-kvm-test-20261001T135321Z/component-call-noop.log,17,field,panic,-1
-kvm-test-20261001T135321Z/component-call-noop.log,17,field,kunit.enable,0
-kvm-test-20261001T135321Z/component-call-noop.log,57,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-call-noop.log,67,observation,text,[    0.002299] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-call-noop.log,221,observation,text,[    0.881785] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-kvm-test-20261001T135321Z/component-call-noop.log,221,field,timestamp_bits,56
-kvm-test-20261001T135321Z/component-call-noop.log,221,field,max_order,18
-kvm-test-20261001T135321Z/component-call-noop.log,221,field,bucket_order,0
-kvm-test-20261001T135321Z/component-call-noop.log,253,observation,text,"[    0.927042] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-kvm-test-20261001T135321Z/component-call-noop.log,313,observation,text,"[    1.019932]   ""trace_clock=local"""
-kvm-test-20261001T135321Z/component-call-noop.log,313,field,trace_clock,"local"""
 kvm-test-20261001T135321Z/component-call-noop.log,343,observation,text,COMPONENT_CALL_NOOP_REJECTED_PASS entered=1 output_size=0 caller_status=-71 provider_prog_id=1 verifier=ADMITTED jit=EXECUTED
 kvm-test-20261001T135321Z/component-call-noop.log,343,field,entered,1
 kvm-test-20261001T135321Z/component-call-noop.log,343,field,output_size,0
@@ -65,33 +37,16 @@ kvm-test-20261001T135321Z/component-call-noop.log,343,field,caller_status,-71
 kvm-test-20261001T135321Z/component-call-noop.log,343,field,provider_prog_id,1
 kvm-test-20261001T135321Z/component-call-noop.log,343,field,verifier,ADMITTED
 kvm-test-20261001T135321Z/component-call-noop.log,343,field,jit,EXECUTED
-kvm-test-20261001T135321Z/component-call-noop.log,345,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kvm-test-20261001T135321Z/component-call-noop.log,345,field,status,0
 kvm-test-20261001T135321Z/component-call-noop.log,347,observation,text,COMPONENT_CALL_EXECUTION_EXIT_PASS guest_status=0 qemu_status=1
 kvm-test-20261001T135321Z/component-call-noop.log,347,field,guest_status,0
 kvm-test-20261001T135321Z/component-call-noop.log,347,field,qemu_status,1
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,15,field,console,ttyS0
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,15,field,panic,-1
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,15,field,kunit.enable,0
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,65,observation,text,[    0.002372] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,227,observation,text,[    0.869217] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,227,field,timestamp_bits,56
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,227,field,max_order,18
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,227,field,bucket_order,0
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,259,observation,text,"[    0.915049] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,319,observation,text,"[    1.007209]   ""trace_clock=local"""
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,319,field,trace_clock,"local"""
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,349,observation,text,"COMPONENT_MULTIMAP_LEASE_PASS maps=2 sum=8 state=4,6 missing_rejected=1 duplicate_rejected=1"
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,349,field,maps,2
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,349,field,sum,8
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,349,field,state,"4,6"
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,349,field,missing_rejected,1
 kvm-test-20261001T135321Z/component-multimap-lease/console.log,349,field,duplicate_rejected,1
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,351,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kvm-test-20261001T135321Z/component-multimap-lease/console.log,351,field,status,0
 kvm-test-20261001T135321Z/component-replace.log,1,observation,text,COMPONENT_CALL_PACKAGE_PASS provider_insns=36 caller_insns=141 noop_provider_insns=5
 kvm-test-20261001T135321Z/component-replace.log,1,field,provider_insns,36
 kvm-test-20261001T135321Z/component-replace.log,1,field,caller_insns,141
@@ -103,19 +58,6 @@ kvm-test-20261001T135321Z/component-replace.log,2,field,noop_provider_insns,5
 kvm-test-20261001T135321Z/component-replace.log,4,observation,text,COMPONENT_REPLACE_KVM_PASS console=/workspaces/repository/results/kvm-test-20261001T135321Z/component-replace/console.log
 kvm-test-20261001T135321Z/component-replace.log,4,field,console,/workspaces/repository/results/kvm-test-20261001T135321Z/component-replace/console.log
 kvm-test-20261001T135321Z/component-replace/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
-kvm-test-20261001T135321Z/component-replace/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
-kvm-test-20261001T135321Z/component-replace/console.log,15,field,console,ttyS0
-kvm-test-20261001T135321Z/component-replace/console.log,15,field,panic,-1
-kvm-test-20261001T135321Z/component-replace/console.log,15,field,kunit.enable,0
-kvm-test-20261001T135321Z/component-replace/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-replace/console.log,65,observation,text,[    0.002352] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/component-replace/console.log,227,observation,text,[    0.726931] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-kvm-test-20261001T135321Z/component-replace/console.log,227,field,timestamp_bits,56
-kvm-test-20261001T135321Z/component-replace/console.log,227,field,max_order,18
-kvm-test-20261001T135321Z/component-replace/console.log,227,field,bucket_order,0
-kvm-test-20261001T135321Z/component-replace/console.log,259,observation,text,"[    0.770288] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-kvm-test-20261001T135321Z/component-replace/console.log,319,observation,text,"[    0.863145]   ""trace_clock=local"""
-kvm-test-20261001T135321Z/component-replace/console.log,319,field,trace_clock,"local"""
 kvm-test-20261001T135321Z/component-replace/console.log,349,observation,text,"COMPONENT_REPLACE_PASS handles=2 calls_a=1001 calls_b=1236 epochs=1,2 rollback=V3 mixed=0 lost=0"
 kvm-test-20261001T135321Z/component-replace/console.log,349,field,handles,2
 kvm-test-20261001T135321Z/component-replace/console.log,349,field,calls_a,1001
@@ -124,25 +66,8 @@ kvm-test-20261001T135321Z/component-replace/console.log,349,field,epochs,"1,2"
 kvm-test-20261001T135321Z/component-replace/console.log,349,field,rollback,V3
 kvm-test-20261001T135321Z/component-replace/console.log,349,field,mixed,0
 kvm-test-20261001T135321Z/component-replace/console.log,349,field,lost,0
-kvm-test-20261001T135321Z/component-replace/console.log,351,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kvm-test-20261001T135321Z/component-replace/console.log,351,field,status,0
 kvm-test-20261001T135321Z/runtime-control/console.log,13,observation,text,"[    0.000000] Linux version 7.1.8-00162-gdf16121768f2 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #4 SMP PREEMPT_DYNAMIC Thu Oct  1 13:53:50 UTC 2026"
-kvm-test-20261001T135321Z/runtime-control/console.log,15,observation,text,[    0.000000] Command line: console=ttyS0 panic=-1 kunit.enable=0
-kvm-test-20261001T135321Z/runtime-control/console.log,15,field,console,ttyS0
-kvm-test-20261001T135321Z/runtime-control/console.log,15,field,panic,-1
-kvm-test-20261001T135321Z/runtime-control/console.log,15,field,kunit.enable,0
-kvm-test-20261001T135321Z/runtime-control/console.log,55,observation,text,[    0.000000] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/runtime-control/console.log,65,observation,text,[    0.002362] last_pfn = 0x3ffe0 max_arch_pfn = 0x400000000
-kvm-test-20261001T135321Z/runtime-control/console.log,229,observation,text,[    0.740347] workingset: timestamp_bits=56 (anon: 52) max_order=18 bucket_order=0 (anon: 0)
-kvm-test-20261001T135321Z/runtime-control/console.log,229,field,timestamp_bits,56
-kvm-test-20261001T135321Z/runtime-control/console.log,229,field,max_order,18
-kvm-test-20261001T135321Z/runtime-control/console.log,229,field,bucket_order,0
-kvm-test-20261001T135321Z/runtime-control/console.log,261,observation,text,"[    0.783419] 00:04: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A"
-kvm-test-20261001T135321Z/runtime-control/console.log,321,observation,text,"[    0.875040]   ""trace_clock=local"""
-kvm-test-20261001T135321Z/runtime-control/console.log,321,field,trace_clock,"local"""
 kvm-test-20261001T135321Z/runtime-control/console.log,351,observation,text,COMPONENT_RUNTIME_CONTROL_PASS calls=100000 mixed=0 rollback=1
 kvm-test-20261001T135321Z/runtime-control/console.log,351,field,calls,100000
 kvm-test-20261001T135321Z/runtime-control/console.log,351,field,mixed,0
 kvm-test-20261001T135321Z/runtime-control/console.log,351,field,rollback,1
-kvm-test-20261001T135321Z/runtime-control/console.log,353,observation,text,EBPFOS_ISA_DEBUG_EXIT status=0
-kvm-test-20261001T135321Z/runtime-control/console.log,353,field,status,0

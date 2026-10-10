@@ -1,5 +1,7 @@
 # g-migrate-m3-cutover-20261001T120431Z.tar.gz
 
+Extract review, 2026-10-10: numbered verifier instructions/register states and IR dump lines were removed from the committed key-data extract. Verdicts, named counts/timings, failure reasons and recorded tool/input observations remain. This review used the saved CSV; it does not claim a fresh read of removed raw data.
+
 Recorded 2026-10-10 from `results/g-migrate-m3-cutover-20261001T120431Z.tar.gz`. Run date 2026-10-01T12:04:31Z (name); lane G; stored allocation 11,800,576 bytes.
 
 The existing committed analysis describes the experiment and its inputs:
@@ -76,10 +78,10 @@ Observed results (source statements, including failed attempts):
 - `g-migrate-m3-cutover-20261001T120431Z/m3/guest.log`: M3_CHAR_NATIVE_PASS
 - `g-migrate-m3-cutover-20261001T120431Z/m3/guest.log`: G_CHAR_PUBLISH_ROLLBACK_PASS fault_errno=22 compiled_survived=1 native_return=1
 
-The extract contains 410 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 34 observation/field/table rows from 0 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
 Inspection listed 2,137 regular files and read 11 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-CSV extracts: [g-migrate-m3-cutover-20261001T120431Z.tar.gz.001.csv](g-migrate-m3-cutover-20261001T120431Z.tar.gz.001.csv).
+CSV extracts: [g-migrate-m3-cutover-20261001T120431Z.tar.gz.key-001.csv](g-migrate-m3-cutover-20261001T120431Z.tar.gz.key-001.csv).

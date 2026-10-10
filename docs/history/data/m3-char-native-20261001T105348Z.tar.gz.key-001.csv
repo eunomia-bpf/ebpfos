@@ -1,0 +1,31 @@
+member,line_in_preview,record,key,value
+m3-char-native-20261001T105348Z/qemu-exit-code.txt,1,observation,text,1
+m3-char-native-20261001T105348Z/guest.log,13,observation,text,"[    0.000000] Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #37 SMP PREEMPT_DYNAMIC Thu Oct  1 10:49:43 UTC 2026"
+m3-char-native-20261001T105348Z/guest.log,291,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+m3-char-native-20261001T105348Z/guest.log,291,field,name,null
+m3-char-native-20261001T105348Z/guest.log,291,field,linux_entries,6
+m3-char-native-20261001T105348Z/guest.log,293,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+m3-char-native-20261001T105348Z/guest.log,293,field,provider_fd,6
+m3-char-native-20261001T105348Z/guest.log,305,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+m3-char-native-20261001T105348Z/guest.log,305,field,name,null
+m3-char-native-20261001T105348Z/guest.log,331,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+m3-char-native-20261001T105348Z/guest.log,331,field,name,zero
+m3-char-native-20261001T105348Z/guest.log,331,field,linux_entries,6
+m3-char-native-20261001T105348Z/guest.log,333,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+m3-char-native-20261001T105348Z/guest.log,333,field,provider_fd,8
+m3-char-native-20261001T105348Z/guest.log,347,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+m3-char-native-20261001T105348Z/guest.log,347,field,name,zero
+m3-char-native-20261001T105348Z/guest.log,371,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+m3-char-native-20261001T105348Z/guest.log,371,field,name,full
+m3-char-native-20261001T105348Z/guest.log,371,field,linux_entries,6
+m3-char-native-20261001T105348Z/guest.log,373,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+m3-char-native-20261001T105348Z/guest.log,373,field,provider_fd,10
+m3-char-native-20261001T105348Z/guest.log,383,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+m3-char-native-20261001T105348Z/guest.log,383,field,name,full
+m3-char-native-20261001T105348Z/guest.log,385,observation,text,M3_READ name=ful[    1.804506] m3-char-oracle (86) used greatest stack depth: 12712 bytes left
+m3-char-native-20261001T105348Z/guest.log,385,field,name,ful[
+m3-char-native-20261001T105348Z/guest.log,393,observation,text,M3_CHAR_NATIVE_PASS
+m3-char-native-20261001T105348Z/command.txt,1,observation,text,image=/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-20261001T105348Z/command.txt,1,field,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+m3-char-native-20261001T105348Z/command.txt,2,observation,text,build=/workspaces/repository/.build/kernel-x86_64
+m3-char-native-20261001T105348Z/command.txt,2,field,build,/workspaces/repository/.build/kernel-x86_64

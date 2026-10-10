@@ -1,0 +1,35 @@
+member,line_in_preview,record,key,value
+g-migrate-m3-cutover-20261001T120431Z/m3/qemu-exit-code.txt,1,observation,text,1
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,14,observation,text,"[    0.000000] Linux version 7.1.8-00151-g3b78781ef84c-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #42 SMP PREEMPT_DYNAMIC Thu Oct  1 11:53:31 UTC 2026"
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,290,observation,text,M3_FAULT_FALLBACK_PASS name=null linux_entries=6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,290,field,name,null
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,290,field,linux_entries,6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,292,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,292,field,provider_fd,6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,304,observation,text,M3_SOURCE_TAKEOVER_PASS name=null
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,304,field,name,null
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,330,observation,text,M3_FAULT_FALLBACK_PASS name=zero linux_entries=6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,330,field,name,zero
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,330,field,linux_entries,6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,332,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=8
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,332,field,provider_fd,8
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,346,observation,text,M3_SOURCE_TAKEOVER_PASS name=zero
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,346,field,name,zero
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,370,observation,text,M3_FAULT_FALLBACK_PASS name=full linux_entries=6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,370,field,name,full
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,370,field,linux_entries,6
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,372,observation,text,M3_STOCK_VERIFIER_PASS provider_fd=10
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,372,field,provider_fd,10
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,382,observation,text,M3_SOURCE_TAKEOVER_PASS name=full
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,382,field,name,full
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,384,observation,text,M3_READ name=ful[    1.734012] m3-char-oracle (86) used greatest stack depth: 12760 bytes left
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,384,field,name,ful[
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,392,observation,text,M3_CHAR_NATIVE_PASS
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,396,observation,text,G_CHAR_PUBLISH_ROLLBACK_PASS fault_errno=22 compiled_survived=1 native_return=1
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,396,field,fault_errno,22
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,396,field,compiled_survived,1
+g-migrate-m3-cutover-20261001T120431Z/m3/guest.log,396,field,native_return,1
+g-migrate-m3-cutover-20261001T120431Z/m3/command.txt,1,observation,text,image=/workspaces/repository/.build/g-migrate-kernel/arch/x86/boot/bzImage
+g-migrate-m3-cutover-20261001T120431Z/m3/command.txt,1,field,image,/workspaces/repository/.build/g-migrate-kernel/arch/x86/boot/bzImage
+g-migrate-m3-cutover-20261001T120431Z/m3/command.txt,2,observation,text,build=/workspaces/repository/.build/g-migrate-kernel
+g-migrate-m3-cutover-20261001T120431Z/m3/command.txt,2,field,build,/workspaces/repository/.build/g-migrate-kernel
