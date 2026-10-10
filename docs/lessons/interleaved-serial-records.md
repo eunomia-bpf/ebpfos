@@ -70,6 +70,15 @@ metadata; its README and 74-row CSV retain the exact transport notice,
 independent clock-watchdog notice and complete measurements. No guest rerun
 occurred. This recurrence adds no broad filtering rule.
 
+The [EDU DMA completion control](../../experiments/proto/device-doorbell-completion/README.md)
+completed 64 cases / 128 transfers with guest exit zero, then encountered
+`Incorrect padding` from the exact `[   15.037843] reboot: Power down`
+archive insertion. Raw `results/px3-device-doorbell-completion-20261010-01/`
+retains the original console/error and the separately recovered archive;
+full gzip checksum validation passes. Its README and 71-row CSV record every
+case and the exact removed notice. No original decoded archive existed,
+no guest was rerun and no broader filtering rule was added.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [report field quoting](report-field-quoting.md), [late futex waker](px1-futex-address-reuse.md), [unmapped futex waiter](px1-futex-unmap-registration.md), [early clock resolution](early-boot-timing-resolution.md).
