@@ -301,6 +301,9 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [The FUSE daemon was assigned slower host cores](lessons/heterogeneous-core-baseline-placement.md) — Equal CPU counts do not give equal processing capacity on a host with different core classes.
+- [The reported Mean was not the mean of rank rates](lessons/slowest-rank-throughput-aggregate.md) — A benchmark’s Mean column can summarize its own aggregate statistic rather than average individual worker rates.
+- [mdtest could report a rate after failed stat operations](lessons/mdtest-warnings-counted-as-work.md) — A benchmark that warns and continues after an operation failure can still include intended work in its throughput denominator.
 - [One read did not establish complete payload contents](lessons/single-read-versus-complete-payload.md) — A successful read may return only part of a regular or FUSE file.
 - [Independent hardware-random calls need relationship checks](lessons/random-instruction-differential.md) — Separate native and compiled random words cannot serve as equal replay inputs, so the control checks defined flags and value relationships.
 - [A passing random sample never exercised failure](lessons/random-failure-unobserved.md) — Zero observed failures leave the carry-clear return branch untested despite passing conditional assertions.

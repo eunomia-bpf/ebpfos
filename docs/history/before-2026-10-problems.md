@@ -168,6 +168,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-29:** [Inherited pipe ends prevented a barrier from seeing child failure](../lessons/inherited-barrier-pipe-writers-hid-child-failure.md) — Historical controller repaired; paired start is not measured overlap.
 - **07-30:** [Delaying affinity verification did not repair malformed QMP requests](../lessons/vcpu-affinity-control.md) — Fixed in the recorded scope.
 - **07-30:** [One read did not establish complete payload contents](../lessons/single-read-versus-complete-payload.md) — Both historical controllers repaired and bounded complete-byte source comparison passed.
+- **07-30:** [mdtest could report a rate after failed stat operations](../lessons/mdtest-warnings-counted-as-work.md) — Historical protocol repaired; initial guest attempts executed no mdtest phases.
+- **07-30:** [The reported Mean was not the mean of rank rates](../lessons/slowest-rank-throughput-aggregate.md) — Historical statistic/parser corrected; host feasibility is not a guest rate result.
+- **07-30:** [The FUSE daemon was assigned slower host cores](../lessons/heterogeneous-core-baseline-placement.md) — Placement plan corrected; actual affinity and workload performance remain separately required.
 - **07-31:** [Concurrent lookup did not demonstrate survival of an old borrowed path](../lessons/borrowed-target-overlap-oracle.md) — Oracle repaired in scope; the full sanitizer matrix remained negative.
 - **07-31:** [A PTY put the VM launcher into a stopped process group](../lessons/pty-background-guest-launch.md) — Fixed in the recorded scope.
 - **07-31:** [A clean workload oracle coexisted with unresolved sanitizer races](../lessons/sanitizer-window-versus-report-attribution.md) — **Open historical diagnosis**; strict-KCSAN races unresolved, route retired.
