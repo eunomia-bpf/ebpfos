@@ -30,6 +30,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 ## Compilation and lifting
 
+- [An overwritten register kept its old pointer alias](lessons/overwritten-register-kept-pointer-alias.md) — Move transfer rules attributed a later dereference to a value that had already been replaced.
 - [A shared callee was analyzed as a single-caller tree](lessons/shared-callee-entry-facts.md) — Common entry facts must include every caller and any independent entry path.
 - [A stored callback value was checked as a sized memory argument](lessons/observed-code-value-argument-abi.md) — Exact scalar transport preserved observed code bits and logical types while leaving invocation and field-write proofs separate.
 
