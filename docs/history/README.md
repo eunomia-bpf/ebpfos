@@ -31,3 +31,5 @@ Current results stay under `experiments/`. Complete technical content and round 
 Initial cleanup: 198 shortened reports (maximum 451 words), 74 archived directories; original report bodies and compatibility paths checked. Relative links were rebased; runner repository lookups repaired. No compiler batch or KVM experiment ran for this cleanup.
 
 [Compressed preservation, reference and path-resolution audits](../../results/docs-cleanup-20261010.tar.gz) include source snapshots/hashes, move manifests, link checks and the orchestration scripts. The [relocation lesson](../lessons/archive-relocation.md) records the root-lookup trap.
+
+Follow-up: five additional planner trial directories (18 files) archived; V’s rule table condensed from 518 to 498 words with its full original retained. [Compressed preservation and reference checks](../../results/docs-cleanup-followup-20261010.tar.gz). No experiments reran.

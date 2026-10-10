@@ -24,7 +24,7 @@ These directories preserve stopped-lane work and removed-route records. They are
 | m3-busybox-set | [Archive](m3-busybox-set/README.md) |
 | m3-components | [Archive](m3-components/README.md) |
 | modules | [Archive](modules/) |
-| Planner saved rounds / removed routes (49 directories) | [Archive](p-planner/) |
+| Planner saved rounds / removed routes (54 directories) | [Archive](p-planner/) |
 | s-composed-perf | [Archive](s-composed-perf/README.md) |
 | shared-state-methods | [Archive](shared-state-methods/README.md) |
 | w-blocking | [Archive](w-blocking/README.md) |
@@ -32,3 +32,5 @@ These directories preserve stopped-lane work and removed-route records. They are
 | z-componentizer | [Archive](z-componentizer/README.md) |
 
 [Complete report narratives](../README.md) and [compressed move/reference checks](../../../results/docs-cleanup-20261010.tar.gz).
+
+Additional retained trials: [Round 12 frontier](p-planner/closure-frontier-round12/summary.md), [native import layouts](p-planner/import-layout/summary.md), [bounded copy](p-planner/bounded-memcpy/summary.md), [per-CPU reads](p-planner/percpu-typed/STATUS.md) and [jiffies effects](p-planner/jiffies-effect/STATUS.md). Their original reader paths still resolve. [Follow-up move checks](../../../results/docs-cleanup-followup-20261010.tar.gz).
