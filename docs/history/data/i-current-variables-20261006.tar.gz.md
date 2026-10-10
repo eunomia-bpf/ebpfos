@@ -43,7 +43,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - i-current-variables-20261006/audit.tsv: 671 rows disagree with the table header
 - i-current-variables-20261006/audit.tsv: no unambiguous named header; cells retained by position, column meanings need review

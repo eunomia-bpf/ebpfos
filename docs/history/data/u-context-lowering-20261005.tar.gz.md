@@ -46,7 +46,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-context-lowering-20261005/u_context_report.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-context-lowering-20261005/u_real_pairs.tsv: no unambiguous named header; cells retained by position, column meanings need review

@@ -44,7 +44,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m2-closure-census-20261006/census.json: 135814219 bytes of text not read
 

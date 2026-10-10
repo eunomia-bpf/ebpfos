@@ -55,7 +55,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-x86-registers-20261005/mc-names.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-x86-registers-20261005/source-returnaddr.tsv: no unambiguous named header; cells retained by position, column meanings need review

@@ -52,7 +52,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - results/v-btf-global-imports-20261005/candidate-form-audit-initial-malformed.json: JSON parsing failed; preserved diagnostic lines only
 - results/v-btf-global-imports-20261005/control-form-audit-initial-malformed.json: JSON parsing failed; preserved diagnostic lines only

@@ -23,7 +23,8 @@ Recorded command/input/tool observations:
 
 - `s-entry-fault-propagation-20261005/fault-only/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #63 SMP PREEMPT Mon Oct  5 10:21:39 UTC 2026
 - `s-entry-fault-propagation-20261005/fault-only/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-- `s-entry-fault-propagation-20261005/before/console.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #61 SMP PREEMPT Mon Oct  5 10:11:19 UTC 2026
+- `s-entry-fault-propagation-20261005/before/console.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #61 SMP PREEMPT Mon Oct  5 10:11:19 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
@@ -52,7 +53,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - s-entry-fault-propagation-20261005/fault-only/compiler-slot-validation.json: JSON parsing failed; preserved diagnostic lines only
 - s-entry-fault-propagation-20261005/before/compiler-slot-validation.json: JSON parsing failed; preserved diagnostic lines only

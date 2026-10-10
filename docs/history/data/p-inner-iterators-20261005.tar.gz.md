@@ -45,7 +45,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-inner-iterators-20261005/affected.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-inner-iterators-20261005/final/affected.tsv: no unambiguous named header; cells retained by position, column meanings need review

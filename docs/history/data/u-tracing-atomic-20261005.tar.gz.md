@@ -15,7 +15,8 @@ From [experiments/u-imports/TRACING-ATOMIC.md](../../../experiments/u-imports/TR
 
 Recorded command/input/tool observations:
 
-- `u-tracing-atomic-20261005/guest/after.log`: Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #13 SMP PREEMPT Mon Oct  5 07:45:44 UTC 2026
+- `u-tracing-atomic-20261005/guest/after.log`: Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #13 SMP PREEMPT Mon Oct  5 07:45:44 UTC 2026
 - `u-tracing-atomic-20261005/guest/after-final.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #13 SMP PREEMPT Mon Oct  5 07:45:44 UTC 2026
 - `u-tracing-atomic-20261005/guest/baseline.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #12 SMP PREEMPT Mon Oct  5 07:30:17 UTC 2026
 
@@ -46,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-tracing-atomic-20261005/guest/rootfs/field-declaration.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

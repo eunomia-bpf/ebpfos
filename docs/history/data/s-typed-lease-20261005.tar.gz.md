@@ -44,7 +44,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - s-typed-lease-20261005/run-a/compiler-slot-validation.json: JSON parsing failed; preserved diagnostic lines only
 

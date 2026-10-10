@@ -52,7 +52,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-callback-cut-20261005/entropy-uses.log: oversized single log line bytes of text not read
 

@@ -42,7 +42,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - q-kop-pointer-ids-20261005/bootstrap-development-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - q-kop-pointer-ids-20261005/current-canonical-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review

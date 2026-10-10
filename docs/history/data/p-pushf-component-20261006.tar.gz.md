@@ -16,7 +16,8 @@ From [experiments/p-planner/PUSHF-COMPONENT.md](../../../experiments/p-planner/P
 Recorded command/input/tool observations:
 
 - `p-pushf-component-20261006/no-net-fixture-probe/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #12 SMP PREEMPT Tue Oct  6 18:27:18 UTC 2026
-- `p-pushf-component-20261006/unpatched-probe/guest.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Tue Oct  6 18:19:30 UTC 2026
+- `p-pushf-component-20261006/unpatched-probe/guest.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #11 SMP PREEMPT Tue Oct  6 18:19:30 UTC 2026
 - `p-pushf-component-20261006/initial-control-probe/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Tue Oct  6 16:00:53 UTC 2026
 
 Observed results (source statements, including failed attempts):
@@ -46,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-pushf-component-20261006/candidate-native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

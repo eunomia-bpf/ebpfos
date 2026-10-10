@@ -43,7 +43,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m3-field-version-20261005/selected-field-load/14152.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m3-field-version-20261005/selected-field-load/13070.tsv: no unambiguous named header; cells retained by position, column meanings need review

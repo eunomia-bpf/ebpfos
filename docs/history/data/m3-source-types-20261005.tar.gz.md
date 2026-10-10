@@ -46,7 +46,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m3-source-types-20261005/field-delta.json: scalar ('list_head', '6475eaae3cb815a5fe0a02935fde685cd83169ac684d2830ecdd165f8931382c', 'prev').before.writer_functions too large for a key-data record
 - m3-source-types-20261005/declarations-added.tsv: no unambiguous named header; cells retained by position, column meanings need review

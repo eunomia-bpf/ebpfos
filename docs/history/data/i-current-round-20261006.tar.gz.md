@@ -48,7 +48,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - i-current-round-20261006/stock/candidate-inventory.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - i-current-round-20261006/stock/compiler-sha256.tsv: no unambiguous named header; cells retained by position, column meanings need review

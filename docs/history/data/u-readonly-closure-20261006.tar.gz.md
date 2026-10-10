@@ -44,7 +44,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-readonly-closure-20261006/btf-semantic-comparison.tsv: 44967 rows disagree with the table header
 - u-readonly-closure-20261006/btf-semantic-comparison.tsv: no unambiguous named header; cells retained by position, column meanings need review

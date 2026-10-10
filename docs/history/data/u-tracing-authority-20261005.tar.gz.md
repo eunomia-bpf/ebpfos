@@ -47,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-tracing-authority-20261005/guest-tracing/rootfs/field-declaration.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-tracing-authority-20261005/test-field-load-2/0.tsv: no unambiguous named header; cells retained by position, column meanings need review

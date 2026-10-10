@@ -47,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - q-kop-directive-encoding-20261005/before-6/candidate-opcodes.tsv: 2 rows disagree with the table header
 - q-kop-directive-encoding-20261005/before-6/candidate-opcodes.tsv: no unambiguous named header; cells retained by position, column meanings need review
