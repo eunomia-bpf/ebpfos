@@ -1,0 +1,24 @@
+source,field,value
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,ambiguous_members.duplicate,"[""d"", ""e""]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,ambiguous_members.foo,"[""b"", ""private-copy""]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,bindings,"[{""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""b"", ""importer"": ""a"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""foo""}, {""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""c"", ""importer"": ""b"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""bar""}, {""btf_prototype"": ""[\""fn\"",\""long\"",[\""long\""]]"", ""exporter"": ""b"", ""importer"": ""c"", ""interface_type_versions"": {""object"": ""v1""}, ""shared_type_versions"": {""object"": ""v1""}, ""symbol"": ""foo""}]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,components,"[{""all_members"": [""root"", ""member_only""], ""id"": ""a"", ""ownership"": ""fixture"", ""per_function_admitted"": 1, ""per_function_compiled"": 1, ""selected_cohort_members"": [""root""]}]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,dependency_order,"[{""components"": [""b"", ""c""], ""stubs_first"": true}, {""components"": [""a""], ""stubs_first"": false}, {""components"": [""d""], ""stubs_first"": false}, {""components"": [""e""], ""stubs_first"": false}, {""components"": [""private-copy""], ""stubs_first"": false}]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,native_candidates,"[{""importer"": ""a"", ""kind"": ""native_candidate_requires_counted_U_binding"", ""symbol"": ""outside""}]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,refused_bindings,[]
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,replacement_importers.a,[]
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,replacement_importers.b,"[""a"", ""c""]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,replacement_importers.c,"[""b""]"
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,replacement_importers.d,[]
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,replacement_importers.e,[]
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,replacement_importers.private-copy,[]
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,schema,ebpfos-component-link-plan-1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,scope,static diagnostic
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.ambiguous,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.cohort,4
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.per_function_admitted,2
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.per_function_compiled,3
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.selected_component_candidates,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.unassigned,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,summary.uniquely_assigned,1
+lk-cpp-import-abi-20261005/plan/private-copy-plan.json,unassigned_members,"[""absent""]"

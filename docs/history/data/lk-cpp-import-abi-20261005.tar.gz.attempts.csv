@@ -1,0 +1,44 @@
+source,scope,observation
+lk-cpp-import-abi-20261005/before/return-abi.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/link: /tmp/lk-cpp-cut-7wc9vcmc/bad.ll:7:17: error: expected type
+declare signext !dbg !11 dso_local i64 @foo(i64 noundef) local_unnamed_addr #0 section "".ksyms""
+                ^
+"
+lk-cpp-import-abi-20261005/after.log,"saved host diagnostic, not KVM","libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: failed to find BTF for extern 'foo' [5] section: -2
+LK_CPP_CUT_PENDING_OPEN_REFUSED -2 errno 2
+Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-cut-imports.py"", line 204, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-cut-imports.py"", line 188, in main
+    assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"
+lk-cpp-import-abi-20261005/after/return-abi.log,"saved host diagnostic, not KVM","/workspaces/repository/.build/lk-component-linker/link: /tmp/lk-cpp-cut-8_fuljp5/bad.ll:7:17: error: expected type
+declare signext !dbg !11 dso_local i64 @foo(i64 noundef) local_unnamed_addr #0 section "".ksyms""
+                ^
+"
+lk-cpp-import-abi-20261005/before.log,"saved host diagnostic, not KVM","libbpf: elf: skipping unrecognized data section(21) .eh_frame
+libbpf: elf: skipping relo section(22) .rel.eh_frame for section(21) .eh_frame
+libbpf: failed to find BTF for extern 'foo' [5] section: -2
+LK_CPP_CUT_PENDING_OPEN_REFUSED -2 errno 2
+Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-cut-imports.py"", line 204, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-cut-imports.py"", line 188, in main
+    assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+"
+lk-cpp-import-abi-20261005/actual.log,"saved host diagnostic, not KVM","Traceback (most recent call last):
+  File ""/workspaces/repository/tools/componentizer/component_link/test-import-abi.py"", line 103, in <module>
+    main()
+  File ""/workspaces/repository/tools/componentizer/component_link/test-import-abi.py"", line 78, in main
+    run(*command)
+  File ""/workspaces/repository/tools/componentizer/component_link/test-import-abi.py"", line 41, in run
+    raise RuntimeError(logs[-1])
+RuntimeError: /workspaces/repository/.build/lk-component-linker/link --manifest /tmp/lk-import-abi-cqmabokb/extension/manifest.json --component caller --input /tmp/lk-import-abi-cqmabokb/extension/unit.ll --out /tmp/lk-import-abi-cqmabokb/extension/linked.bc --graph /tmp/lk-import-abi-cqmabokb/extension/calls.tsv --native-addresses /tmp/lk-import-abi-cqmabokb/extension/addresses --image-btf /tmp/lk-import-abi-cqmabokb/extension/image.o
+native binding files missing
+
+"

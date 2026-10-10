@@ -1,0 +1,11 @@
+source,scope,diagnostic
+lk-cpp-import-abi-20261005/actual-final/extension-return-refused.log,completed intended host refusal,"component cut import ABI mismatch: foo
+"
+lk-cpp-import-abi-20261005/actual-final/storage-alignment-refused.log,completed intended host refusal,"component cut import ABI mismatch: foo
+"
+lk-cpp-import-abi-20261005/actual-final/storage-named-refused.log,completed intended host refusal,"component import call ABI mismatch: foo
+"
+lk-cpp-import-abi-20261005/actual-final/extension-named-refused.log,completed intended host refusal,"component import call ABI mismatch: foo
+"
+lk-cpp-import-abi-20261005/actual-final/extension-argument-refused.log,completed intended host refusal,"component cut import ABI mismatch: foo
+"

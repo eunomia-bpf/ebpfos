@@ -1,0 +1,27 @@
+source,source_line,scope,observation
+lk-cpp-import-abi-20261005/after.log,9,saved host diagnostic,    assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
+lk-cpp-import-abi-20261005/actual-final/extension-return-refused.log,1,saved host diagnostic,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/storage-alignment-refused.log,1,saved host diagnostic,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/storage-named-refused.log,1,saved host diagnostic,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/extension-named-refused.log,1,saved host diagnostic,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,296,saved host diagnostic,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,299,saved host diagnostic,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,302,saved host diagnostic,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,660,saved host diagnostic,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/controls.log,663,saved host diagnostic,component import call ABI mismatch: foo
+lk-cpp-import-abi-20261005/actual-final/extension-argument-refused.log,1,saved host diagnostic,component cut import ABI mismatch: foo
+lk-cpp-import-abi-20261005/before.log,9,saved host diagnostic,    assert failure.returncode and 'component cut import ABI mismatch: foo' in failure.stderr
+lk-cpp-import-abi-20261005/plan.log,1,saved host diagnostic,"LK_CPP_PLAN_HOST_PASS typed bindings, refusals, SCC order, members, counted-native separation"
+lk-cpp-import-abi-20261005/cut-final.log,5,saved host diagnostic,"LK_CPP_CUT_IMPORTS_HOST_PASS real native cut, pending component vs counted native, stale contracts/address/ABI and indirect refusals"
+lk-cpp-import-abi-20261005/units.log,1,saved host diagnostic,"LK_CPP_UNITS_HOST_PASS actual per-function U/R units; 3 members, 2 entries, one shared ELF body; native ABI preserved; stale identity/ABI/state refused"
+lk-cpp-import-abi-20261005/actual-final.log,1,saved host diagnostic,LK_IMPORT_ABI_HOST_PASS actual signed-char/byval calls; extension and storage alignment preserved; mismatches refused
+lk-cpp-import-abi-20261005/units/controls.log,1,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-mbl8gjob/source.c -o /tmp/lk-cpp-units-mbl8gjob/source.bc
+lk-cpp-import-abi-20261005/units/controls.log,3,saved host diagnostic,COMMAND clang -g -O1 -c /tmp/lk-cpp-units-mbl8gjob/source.c -o /tmp/lk-cpp-units-mbl8gjob/image.o
+lk-cpp-import-abi-20261005/units/controls.log,150,saved host diagnostic,COMMAND clang -shared -fPIC /tmp/lk-cpp-units-mbl8gjob/linked.bc -o /tmp/lk-cpp-units-mbl8gjob/linked.so
+lk-cpp-import-abi-20261005/units/controls.log,168,saved host diagnostic,component member address identity mismatch or unavailable: shared
+lk-cpp-import-abi-20261005/units/controls.log,171,saved host diagnostic,component member address identity mismatch or unavailable: shared
+lk-cpp-import-abi-20261005/units/controls.log,173,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-mbl8gjob/bad.c -o /tmp/lk-cpp-units-mbl8gjob/bad.bc
+lk-cpp-import-abi-20261005/units/controls.log,176,saved host diagnostic,component unit ABI mismatch: shared
+lk-cpp-import-abi-20261005/units/controls.log,178,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-mbl8gjob/state.c -o /tmp/lk-cpp-units-mbl8gjob/state.bc
+lk-cpp-import-abi-20261005/units/controls.log,185,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -S /tmp/lk-cpp-units-mbl8gjob/context.c -o /tmp/lk-cpp-units-mbl8gjob/context.ll
+lk-cpp-import-abi-20261005/cut-final/return-abi.log,1,saved host diagnostic,component cut import ABI mismatch: foo

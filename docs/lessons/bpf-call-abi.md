@@ -117,3 +117,7 @@ pending at that snapshot. Neither fixture execution nor a successful leaf
 load establishes an all-eBPF kernel boot.
 
 [pointer return globals](pointer-return-globals.md), [native caller bridges](native-caller-bridges.md), [debug type recovery](debug-type-recovery.md).
+
+The [October 5 C++ import-ABI controls](../history/data/lk-cpp-import-abi-20261005.tar.gz.md) retain actual Clang signed-char and byval calling conventions. Compatible imports preserve return/argument extension and storage alignment; recreated declarations take the call's ABI attributes, and named imports are checked too. The [intended refusals](../history/data/lk-cpp-import-abi-20261005.tar.gz.abi-refusals.csv) reject changed extension/alignment despite compatible-looking LLVM pointer/value types. Prototype and BTF type compatibility alone cannot replace the physical call ABI. Native purity is not invented for a pending component call. These are host diagnostics, with no new admission or invocation.
+
+The same run's [failed attempts](../history/data/lk-cpp-import-abi-20261005.tar.gz.attempts.csv) preserve a hand-edited declaration with signext in an invalid position before declaration metadata. LLVM reports `expected type` before the intended ABI comparison, so that attempt cannot count as a correct contract rejection. A later actual-Clang fixture also failed for missing native-binding inputs before reaching its intended check. Completed corrected controls remain separate from both preparation failures.
