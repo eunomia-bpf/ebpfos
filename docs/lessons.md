@@ -195,6 +195,7 @@ The [effects and context review](history/2026-10-10-lessons-effects-and-context-
 
 ## Verification model
 
+- [A memory fence left a warmed translation active after the PTE changed](lessons/pte-fence-versus-tlb-invalidation.md) — Native warmed accesses retained old permissions and physical destinations until explicit invalidation, despite an intervening fence.
 - [Catch-up reported success without replaying work](lessons/catchup-success-without-progress.md) — A successful catch-up call can mean either completed work or an empty queue.
 - [An untrusted task supplied its own authorization label](lessons/self-assigned-label-versus-trusted-authorization.md) — A policy cannot obtain a trusted authorization fact merely by accepting a label supplied by the task it is supposed to constrain.
 - [A complexity concern became an untested verifier impossibility claim](lessons/unexecuted-verifier-impossibility-claim.md) — Knowing that the stock BPF verifier has limits does not establish that a whole class of OS operations is impossible.
