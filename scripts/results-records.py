@@ -252,7 +252,7 @@ def inspect(names):
                             schema_source = "df6925612 and a65311551:tools/componentizer/imports/trial.py recursion output (retired native-import route); optional third cell names added functions"
                         elif (not has_header and re.fullmatch(r"[0-9]+\.tsv", base)
                               and len(first) == 3 and all(cell.isdigit() for cell in first)
-                              and any(part.startswith("field-") or part in {"load-before", "load-after"}
+                              and any(part.startswith("field-") or part.endswith("-field-load") or part in {"load-before", "load-after"}
                                       for part in Path(member_name).parts[:-1])):
                             header = ["btf_id", "offset_bytes", "size_bytes"]
                             schema_known = True
