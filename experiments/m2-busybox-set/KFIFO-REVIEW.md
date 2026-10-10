@@ -41,6 +41,6 @@ budget are changed.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-kfifo-round-20261007.tar.gz](../../results/m2-kfifo-round-20261007.tar.gz).
+Recorded raw evidence: [Saved byte-FIFO analysis and CSV](../../docs/history/data/m2-kfifo-round-20261007.tar.gz.md).
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#kfifo-review).
