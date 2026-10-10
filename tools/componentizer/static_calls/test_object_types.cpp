@@ -691,6 +691,50 @@ int main(int argc,char **argv) {
      !localEffects.callEffects(overrunClear).writes ||
      !localEffects.callEffects(codeClear).writes ||
      !localEffects.callEffects(wrappedClear).writes)return 1;
+  // Selecting a local address for a bounded observer does not publish it.
+  // The foreign address retains its own unknown storage domain, and every
+  // use of the selected local alternative must remain within the allocation.
+  SmallVector<AllocaInst *,8> observedLocals;
+  SmallVector<Value *,8> observedMerges;
+  for(unsigned mode=0;mode<7;++mode) {
+    auto *probe=Function::Create(FunctionType::get(builder.getVoidTy(),
+      {builder.getInt1Ty(),localWord->getType()},false),GlobalValue::ExternalLinkage,
+      "private_merge_observer_"+Twine(mode),*module);
+    IRBuilder<> observerBuilder(BasicBlock::Create(context,"entry",probe));
+    auto *local=observerBuilder.CreateAlloca(builder.getInt64Ty());
+    observerBuilder.CreateStore(builder.getInt64(0),local);
+    auto *merge=observerBuilder.CreateSelect(probe->getArg(0),local,probe->getArg(1));
+    observedLocals.push_back(local);observedMerges.push_back(merge);
+    if(mode==1)observerBuilder.CreateStore(builder.getInt64(1),merge);
+    else if(mode==2)observerBuilder.CreateCall(observer,{merge});
+    else if(mode==3) {
+      auto *overrun=observerBuilder.CreateConstGEP1_64(builder.getInt8Ty(),merge,1);
+      observerBuilder.CreateLoad(builder.getInt64Ty(),overrun);
+    } else if(mode==4) {
+      recovered.sourceViews[merge].push_back({merge,0,expected,{cast<Instruction>(merge)}});
+      observerBuilder.CreateLoad(builder.getInt64Ty(),merge);
+    } else if(mode==5) {
+      auto *read=observerBuilder.CreateCall(readerCall,
+        {merge,ConstantPointerNull::get(cast<PointerType>(merge->getType()))});
+      read->addParamAttr(0,Attribute::ReadOnly);read->addParamAttr(0,Attribute::NoCapture);
+    } else if(mode==6) {
+      auto *head=BasicBlock::Create(context,"loop",probe);
+      auto *leave=BasicBlock::Create(context,"leave",probe);
+      auto *incoming=observerBuilder.GetInsertBlock();observerBuilder.CreateBr(head);
+      observerBuilder.SetInsertPoint(head);auto *phi=observerBuilder.CreatePHI(merge->getType(),2);
+      phi->addIncoming(merge,incoming);
+      auto *advance=observerBuilder.CreateConstGEP1_64(builder.getInt8Ty(),phi,1);
+      phi->addIncoming(advance,head);observerBuilder.CreateLoad(builder.getInt8Ty(),phi);
+      observerBuilder.CreateCondBr(probe->getArg(0),head,leave);observerBuilder.SetInsertPoint(leave);
+    } else observerBuilder.CreateLoad(builder.getInt64Ty(),merge);
+    observerBuilder.CreateRetVoid();
+  }
+  IndirectAnalysis observedEffects(recovered);
+  for(unsigned mode=0;mode<observedLocals.size();++mode) {
+    bool data=observedEffects.privateDataAccess(observedLocals[mode],builder.getInt64Ty());
+    if(data!=(mode==0 || mode==5) || observedEffects.nonCodeSpan(observedMerges[mode],8))return 1;
+  }
+  outs()<<"Private addresses selected by bounded load/readonly observers stay confined; foreign storage, writes, capture, overruns, code views and advancing cycles stay unresolved: pass\n";
   // A retained container_of view describes the enclosing native record,
   // while the original SSA pointer still names its small embedded object.
   int interior=btf__add_struct(types.data,"effect_interior",8);

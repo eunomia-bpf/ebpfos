@@ -50,14 +50,16 @@ Active WK 001808 ranks APIC at **8,737 compiled roots**; full admission and
 closure verdicts are pending. These counts use a different compiled cohort
 from completed WK 212020.
 
-The source-storage candidate was withheld: **804 core rows and 67 hub/update
-rows** are unchanged. `__static_call_update` already attributes `key.func`;
-its temporary/list pointer merges stay unresolved. Public
-`bpf_dispatcher_change_prog` has no physical IR callers; neither its unknown
-key input nor the trampoline operand supplies a closed key set. No target
-closure or execution credit. Raw: `results/sc-hub-key-domains-20261010.tar.gz`
-(`keys.jsonl`, `details.jsonl`, `merge-domains.jsonl`, `physical-callers.json`,
-`summary.json`, baseline/candidate comparisons).
+The updater's two local pointer-slot stores no longer contribute global
+callback effects: their merged addresses have only bounded, noncapturing
+readers. All other **65 hub/update rows** and **804 core rows** are unchanged.
+Remaining unknown updates/writes keep both leading bindings open; no immediate
+closure gain is predicted. Compiler controls cover foreign domains, writes,
+capture, overruns, callback views and advancing cycles. Acceptance awaits WK.
+Raw: `results/sc-key-escape-20261010.tar.gz` (`key-delta.json`, `stores-delta.json`,
+`summary.json`, compiler-control logs). The externally visible APIC key remains
+subject to unknown writers; its IR users alone do not prove exclusivity
+(`uses.json`). No KVM differential or admission credit.
 
 Raw ranking: `results/sc-core-container-effects-20261010.tar.gz` (`priority/`).
 Target replay: `results/sc-hub-verdicts-20261010.tar.gz`

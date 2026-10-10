@@ -1368,26 +1368,50 @@ struct IndirectAnalysis {
     if(views!=a.sourceViews.end())for(auto &view:views->second)
       known &= !containsCodeStorage(view.record);
     for(auto &view:a.effectSourceViews[local])known &= !containsCodeStorage(view.record);
+    // A merge may select this private address or an unrelated address. It
+    // does not capture this object when every derived use is a bounded,
+    // noncapturing observer. Retain the offset of the local alternatives
+    // only; this gives no data classification to the foreign alternatives.
+    std::map<Value *,int64_t> offsets{{local,0}};
+    std::set<Value *> observers;
     auto span=[&](Value *address,uint64_t width,Instruction *use) {
-      int64_t offset=0;
-      auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
-      return base==local && offset>=0 && uint64_t(offset)<=extent && width<=extent-uint64_t(offset) &&
+      auto found=offsets.find(address);if(found==offsets.end())return false;
+      auto offset=found->second;
+      return offset>=0 && uint64_t(offset)<=extent && width<=extent-uint64_t(offset) &&
         !residence(address,use).first;
     };
     std::set<Value *> pending{local},seen;
+    auto retain=[&](Value *child,int64_t offset,bool observer) {
+      auto [it,inserted]=offsets.emplace(child,offset);
+      if(!inserted && it->second!=offset){known=false;return;}
+      bool changed=observer && observers.insert(child).second;
+      if(inserted || changed){seen.erase(child);pending.insert(child);}
+    };
     while(known && !pending.empty()) {
       auto *pointer=*pending.begin();pending.erase(pending.begin());if(!seen.insert(pointer).second)continue;
       if(seen.size()>512){known=false;break;}
       for(auto *user:pointer->users()) {
         if(auto *gep=dyn_cast<GEPOperator>(user)) {
-          if(gep->getPointerOperand()==pointer)pending.insert(gep);else known=false;
+          APInt delta(a.m.getDataLayout().getIndexTypeSizeInBits(gep->getType()),0);int64_t offset;
+          if(gep->getPointerOperand()!=pointer || delta.getBitWidth()!=64 ||
+             !gep->accumulateConstantOffset(a.m.getDataLayout(),delta) ||
+             __builtin_add_overflow(offsets.at(pointer),delta.getSExtValue(),&offset))known=false;
+          else retain(gep,offset,observers.count(pointer));
+        } else if(a.mergeValue(user)) {
+          bool data=!mayHaveErasedStorageOrigin(user);
+          if(unsigned type=a.objectType(user))data &= !containsCodeStorage(type);
+          for(auto &view:a.sourceViews[user])data &= !containsCodeStorage(view.record);
+          for(auto &view:a.effectSourceViews[user])data &= !containsCodeStorage(view.record);
+          if(!data)known=false;
+          else retain(user,offsets.at(pointer),true);
         } else if(auto *load=dyn_cast<LoadInst>(user)) {
           auto width=a.m.getDataLayout().getTypeStoreSize(load->getType());
           known &= load->getPointerOperand()==pointer && !width.isScalable() &&
             span(pointer,width.getFixedValue(),load);
         } else if(auto *store=dyn_cast<StoreInst>(user)) {
           auto width=a.m.getDataLayout().getTypeStoreSize(store->getValueOperand()->getType());
-          known &= store->getPointerOperand()==pointer && store->getValueOperand()!=pointer &&
+          known &= !observers.count(pointer) &&
+            store->getPointerOperand()==pointer && store->getValueOperand()!=pointer &&
             !codeValue(store->getValueOperand()) && !width.isScalable() &&
             span(pointer,width.getFixedValue(),store);
         } else if(auto *copy=dyn_cast<MemIntrinsic>(user)) {
@@ -1395,6 +1419,8 @@ struct IndirectAnalysis {
           auto *transfer=dyn_cast<MemTransferInst>(copy);
           known &= length.has_value() &&
             (copy->getRawDest()==pointer || (transfer && transfer->getRawSource()==pointer)) &&
+            (!observers.count(pointer) || (transfer && transfer->getRawSource()==pointer &&
+                                           copy->getRawDest()!=pointer)) &&
             span(pointer,length.value_or(0),copy);
         } else if(auto *intrinsic=dyn_cast<IntrinsicInst>(user)) {
           known &= isa<DbgInfoIntrinsic>(intrinsic) ||
