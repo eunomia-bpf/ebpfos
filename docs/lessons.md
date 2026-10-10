@@ -78,6 +78,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [Bit-count IR returned to an unsupported backend operation](lessons/bit-count-backend-reformation.md) — BSR/TZCNT needed source zero semantics and final target-codegen checks.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
+- [An ABI prologue made an originally static stack allocation dynamic](lessons/static-alloca-prologue-placement.md) — Preserve original fixed-entry storage when cloning an ABI prologue.
 - [Redundant stack saves emitted an invalid BPF register](lessons/fixed-frame-stacksave-r11.md) — Fixed entry frames retained stacksave/restore that selected R11 moves.
 - [Compiler helpers lacked callable ELF symbols](lessons/compiler-subprogram-symbols.md) — Late lowering needed private FUNC symbols and actual lowered-ABI BTF.
 - [Sequential scalar call packets exhausted the BPF stack](lessons/scalar-argument-packet-lifetimes.md) — Missing call-scoped lifetimes retained 33 compiler-owned packets after exact-trip unrolling.
@@ -457,6 +458,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A runtime query used the admission descriptor](lessons/diagnostic-file-descriptor-role.md) — A valid fd did not support the control device’s counter operation.
 - [Verifier log endpoints](lessons/verifier-log-endpoints.md) — A final printed store is not a proved missing exit or an identified denial branch.
 - [Queued guest deadlines](lessons/queued-guest-deadlines.md) — Start the VM execution budget after resource waiting; retain child cleanup.
+- [Four guests launched with no staged BPF objects](lessons/empty-guest-object-staging.md) — Check actual staged inputs before interpreting guest diagnostics as loads.
 - [A concurrent probe shared progress and lost observations](lessons/probe-counter-concurrency.md) — Per-CPU progress and atomic test accounting repaired bounded loop fixtures.
 - [Lifecycle probe hold window](lessons/lifecycle-probe-hold-window.md) — Observe closure and retirement before explicitly releasing the held call.
 - [Stale BTF IDs could bind the wrong KOperation](lessons/descriptor-id-drift.md) — Raw load success with an old numeric descriptor was not semantic admission.
@@ -655,6 +657,7 @@ The [effects and observation review](history/2026-10-10-lessons-effects-and-obse
 - [A clean Git status produced an empty report file](lessons/clean-status-empty-file.md) — The report required content where file existence was the valid condition.
 - [Parsing the guest Makefile eagerly queried source Git](lessons/eager-make-guest-identity.md) — A deferred variable avoided identity lookup until the value was actually needed.
 - [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
+- [A nested timeout left two completed QEMU guests alive](lessons/nested-timeout-process-group-cleanup.md) — Nested timeout groups require cleanup of the actual owned guest.
 - [A queued experiment worker vanished without an exit record](lessons/unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
