@@ -68,7 +68,7 @@ raw outputs compressed.
 | LS | assistant (assistant model) | Current-era review through source `e9c50b04`: eight further individual lessons, seven current records completed, recurring inventory/load-scope findings retained; current compiler/runtime work first; index edited by individual lines and concurrent entries preserved | [Follow-up and checks](history/2026-10-10-lessons-current-era-followup.md), [October 6–10 problems](history/2026-10-06-to-now-problems.md) and [prior full review](history/2026-10-10-lessons-current-continuation.md); all history/idiom blobs and 44 design changes revisited; later concurrent source findings remain for the next continuation |
 | PX1 | assistant (assistant model) | Prototypes: components, switching and the runtime (live replacement, layout migration, effect ledger, waits, rollback, per-process views) | `experiments/proto/<name>/README.md` per prototype; lessons when they teach one |
 | PX2 | assistant (assistant model) | Prototypes: verification and code generation (largest core functions, code quality, dispatch cost, typed-pointer model gap, loops, stack) | Same |
-| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; seventeen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
+| PX3 | assistant (assistant model) | Prototypes: machine operations, entry and bootstrap; eighteen measured controls published, follow-up questions below | [PX3 measurements](#px3-prototypes) |
 | H1 | assistant (assistant model) | Continuing full pre-October source reviews: extend existing lessons or add one per distinct problem, with trade-offs and evidence; preserve the grouped index by individual lines | [Chronological collection](history/before-2026-10-problems.md); open obligations and unresolved historical diagnoses marked; first pass contained 130 problems |
 | H2 | assistant (assistant model) | October 1–6 review continuing: 55 new lessons and 26 existing lessons extended with era evidence, trade-offs and current rule locations; entire dated git log and I/LK reports read, remaining era archives in progress | [118 dated problem entries, with open obligations marked](history/2026-10-01-to-06-problems.md); small explicit-path commits pushed; source reading and final coverage audit remain in progress |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
@@ -77,7 +77,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-Seventeen controls measured and published individually on 2026-10-10. Native code
+Eighteen controls measured and published individually on 2026-10-10. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -102,9 +102,11 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Barrier scratch contention](../experiments/proto/barrier-scratch-contention/README.md) | 21 million native/compiled locked operations preserve values. Four-worker shared versus isolated median costs are 50.612/6.170 ns native and 53.441/13.863 ns compiled; adjacent distinct words also contend. A 19-instruction/98-byte component retains its locked instruction. |
 | [Stack barriers and nested entry](../experiments/proto/stack-barrier-entry/README.md) | Six instructions/51 JIT bytes retain a stack barrier; 2,074 actual hard-timer interruptions with the compiled word live preserve values. Shared-word control exposes 2,104 outer errors. OR-by-zero loses the verifier index range; compiled/native `smp_mb` median calls are 32.367/20.110 ns including carrier work. |
 | [Private stacks and nested entry](../experiments/proto/private-stack-entry/README.md) | A 99-instruction/433-byte private-stack entry skips 2,159 of 2,176 nested timer attempts via the stock guard. Distinct instances deliver all 2,058 correctly. Intentional guard bypass corrupts the entry-kind spill and misclassifies 2,115 outer calls. |
+| [Early BTF and call registration](../experiments/proto/bootstrap-btf-kfunc/README.md) | 28 boot admission observations: BTF parses before workqueues, but RCU calls reject until stock registration. The balanced four-instruction/37-byte component then executes; unowned unlock and unfinished scopes still reject. |
 
 Next prototype questions: loading earlier than the measured pre-workqueue
-point, and the extra BTF/kfunc prerequisites of typed components; actual
+point; prerequisites for registering pointer-taking and sleepable calls earlier
+in bootstrap; actual
 task-register typing and user writes at syscall entry; hard interrupts over
 nonzero explicit RCU nesting and protected-pointer access; actual NMI arrival
 during a GS entry sequence; private-stack entry under NMI and nested subprogram
