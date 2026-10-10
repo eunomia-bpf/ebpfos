@@ -1,0 +1,13 @@
+name,linkage,arg_count,arg0_kind,arg0_bytes,return_kind,return_bytes
+inline_rec0,1,2,1,8,1,8
+inline_rec1,1,2,1,8,1,8
+inline_rec2,1,2,1,8,1,8
+inline_rec3,1,2,1,8,1,8
+inline_rec4,1,2,1,8,1,8
+inline_rec5,1,2,1,8,1,8
+inline_rec6,1,2,1,8,1,8
+inline_rec7,1,2,1,8,1,8
+o40_guard_inline_entry,1,1,2,8,1,4
+s40_guard_inline_entry,1,1,2,8,1,4
+static_record,0,1,1,4,1,8
+inline_record,1,1,1,4,1,8
