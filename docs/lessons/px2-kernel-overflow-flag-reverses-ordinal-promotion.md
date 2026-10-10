@@ -6,7 +6,7 @@ verification work in this bounded control.
 
 ## What happened
 
-The [overflow-flags prototype](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md)
+On 2026-10-10 [e5c544d1](https://github.com/eunomia-bpf/ebpfos/commit/e5c544d1365b7ec1495024fbaa3033f54d057598), the [overflow-flags prototype](../../experiments/proto/bpf-loop-paired-overflow-flags/README.md)
 keeps signed int command ordinals, odd-first paired countdown visits and bounds
 31/32/33. Only entry compilation flags differ: default versus
 `-fno-strict-overflow`, the option in the pinned [kernel Makefile](../../kernel/Makefile)
@@ -50,15 +50,21 @@ Dropping kernel options to recover a default-flags result would change the
 compilation contract. A next bounded test can keep this flag and widen the
 ordinal; any general source change still needs actual range/wrap/effect reasoning.
 
+Keeping the actual option costs no new compiler implementation and preserves Linux's arithmetic contract. Recovering pointer progress through a generic proven-width transformation needs range/effect analysis and compiler effort; a source-type substitution alone cannot justify it. This comparison changes no stock rule or budget and fits [Design P2/P3/P4/P6](../design.md) as bounded evidence. Lower peak states, smaller native text and less verifier work are separate performance questions; no cycles were measured.
+
 ## Decision and rule location
 
 This remains a prototype fact under its README. [Design](../design.md) owns
 faithful Linux semantics and stock admission; [AGENTS.md](../../AGENTS.md) owns
 execution evidence. Final snapshots do not prove every intermediate volatile
-write, fault or concurrent effect. Related: [default-flags signed promotion](px2-signed-ordinal-restores-pointer-progress.md).
+write, fault or concurrent effect.
 
 ## Notice it early
 
 Compare actual build flags, frontend overflow/pointer facts, optimized widths,
 address formation, spills and every state/work counter before extrapolating
 from a C type or smaller native text.
+
+## Related lessons
+
+[Default-flags signed promotion](px2-signed-ordinal-restores-pointer-progress.md), [wide ordinals with this flag](px2-wide-ordinal-keeps-kernel-overflow-flags.md), [reported branch operands](px2-disassembly-label-removal-ate-branch-operands.md).
