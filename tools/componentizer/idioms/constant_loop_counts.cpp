@@ -16,13 +16,19 @@
 #include "llvm/Transforms/Scalar/SimplifyCFG.h"
 #include "llvm/Transforms/InstCombine/InstCombine.h"
 #include "finite_effect_loops.h"
+#include "subtraction_loops.h"
 using namespace llvm;
 namespace {
 struct FiniteEffectCleanup : PassInfoMixin<FiniteEffectCleanup> {
   PreservedAnalyses run(Function &function, FunctionAnalysisManager &analyses) {
+    // Summarize only pure, source-proven repeated subtraction before the
+    // existing finite-effect cleanup. Other loops retain their original SSA.
+    auto subtraction = ebpfos::SubtractionLoops().run(function, analyses);
+    bool summarized = !subtraction.areAllPreserved();
+    if (summarized) analyses.invalidate(function, subtraction);
     ebpfos::FiniteEffectLoops effects;
     auto preserved = effects.run(function, analyses);
-    if (!effects.unrolled) return preserved;
+    if (!effects.unrolled) return summarized ? PreservedAnalyses::none() : preserved;
     analyses.invalidate(function, preserved);
     // Only simplify effects we actually exposed. Running InstCombine on
     // unrelated functions after late zero-count lowering recreates ctpop
@@ -126,6 +132,9 @@ struct ConstantLoopCounts : PassInfoMixin<ConstantLoopCounts> {
 extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION,"constant-loop-counts",LLVM_VERSION_STRING,[](PassBuilder &builder) {
     builder.registerPipelineParsingCallback([](StringRef name,FunctionPassManager &passes,ArrayRef<PassBuilder::PipelineElement>) {
+      if (name=="ebpfos-subtraction-loops") {
+        passes.addPass(ebpfos::SubtractionLoops()); return true;
+      }
       if (name=="ebpfos-finite-effect-loops") {
         // Late source-field proofs also consume pointer SSA. Canonicalizing
         // every unrelated loop into LCSSA can introduce pointer PHIs that

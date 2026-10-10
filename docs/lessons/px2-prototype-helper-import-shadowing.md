@@ -12,6 +12,15 @@ then host postprocessing raised `FileNotFoundError` for `summary.json.gz`.
 The guest archive and prototype's `results.json.gz` were already complete
 under `results/proto-loop-counter-direction-20261010/`.
 
+U's scoped compiler replay encountered a related host collision: after
+symlinking LLVM plugins into its script directory, Python selected `types.so`
+instead of its standard-library `types` module, failing with
+`ImportError: dynamic module does not define module export function (PyInit_types)`.
+The same replay with `python3 -P` completed; only the unsafe script-directory
+search entry was removed. No compiler/verifier behavior changed and no guest
+was launched by the failed import. [Analysis/CSV](../../experiments/u-imports/subtraction-loops-20261010.md),
+raw `results/u-subtraction-loops-20261010.tar.gz:stdlib-shadowing.log`.
+
 ## Root cause
 
 The runner prepended `experiments/wk-whole-kernel/` to `sys.path` to import
