@@ -12061,3 +12061,19 @@ remains obligations only; P10/VIEWS/model extensions are deferred under the
 [current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
 
 [Counts CSV](../../experiments/m2-busybox-set/STATUS-132432-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-132432-changes.csv).
+
+## Read-view and sequence records prepared — 2026-10-10 16:34 UTC
+
+| Record | Current result | Evidence / retention |
+| --- | --- | --- |
+| [Returned read views](data/v-read-view-contracts-20261009.tar.gz.md) | Both headerless-schema holds resolved from exact historical tables and saved writers; saved native/eBPF payloads match, original-function admission unmeasured | Analysis/source CSV and hand-edited INDEX/inventory rows pushed in `910968450`; raw cutoff 16:50:33 UTC |
+| [Sequence cursor](data/v-seq-cursor-regression-20261009.tar.gz.md) | Complete compressed stage logs retain baseline root failure and repaired codegen; historical caller recovery has a still-rejected callee, no new admission/execution credit | Short analysis/key CSV and generic reader fix pushed in `3ed303e96`; raw cutoff 16:54:27 UTC |
+
+The existing [compression lesson](../lessons/nested-compressed-table-extraction.md)
+records the extensionless `logs/types.gz` selection omission. A single saved
+archive inspection verifies the fix; the shared cursor differential is counted
+once. The owned temporary preview was removed after publication. No compiler,
+verifier or guest was invoked. No uncovered aged run or eligible unheld raw
+remains; the next cutoff is the already-prepared P fault-load record at
+16:44:21 UTC. CORE/STATUS retain canonical `132432` and separate completed
+prior-plugin comparison `155611`; current-source WK `162136` is active.
