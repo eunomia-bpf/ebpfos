@@ -52,7 +52,4 @@ canonical image. They supply no ID discovery for this run or today's image.
 
 ## Retention
 
-Both named-header holds are resolved from the consuming source. Raw remains
-until this analysis and every linked CSV page are pushed. Earlier positional
-extracts are unchanged; their preview/repetition limitations remain recorded
-in the CSV. No compiler, guest or image lookup was executed for this recovery.
+Raw removed after this analysis and its CSV were pushed (commit `3dbaf906`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
