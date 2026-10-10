@@ -33,6 +33,6 @@ field authority is inferred from one-byte storage accesses.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/m2-masked-blake-round-20261007.tar.gz](../../results/m2-masked-blake-round-20261007.tar.gz), `results/m2-masked-blake-round-20261007`.
+Historical raw paths: `results/m2-masked-blake-round-20261007.tar.gz` and `results/m2-masked-blake-round-20261007` (retired after publication). The [preserved analysis and CSV extracts](../../docs/history/data/m2-masked-blake-round-20261007.tar.gz.md) retain the recorded observations.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#masked-blake-closures).
