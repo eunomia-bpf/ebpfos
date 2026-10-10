@@ -773,6 +773,8 @@ The [ports and entered-calls review](history/2026-10-10-lessons-ports-and-entere
 
 ## Infrastructure
 
+- [A string parameter attribute used the enum-only LLVM query](lessons/llvm-string-parameter-attribute-query.md) — Two host builds failed on the attribute API before the separately recorded source-width admission and execution controls.
+
 - [A workload-label replacement changed a C++ library identifier](lessons/workload-label-replacement-changed-library-identifier.md) — An unrestricted label edit failed the host build before the separately recorded native KVM retry.
 
 - [A loaded probe module read a kernel member at the wrong offset](lessons/probe-module-image-member-offsets.md) — A later structure member differed between observer headers and the boot image despite matching earlier offsets.

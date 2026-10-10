@@ -1,8 +1,10 @@
 # A numeric-switch probability hint disappeared before native code generation
 
+A source probability hint is not a retained profile or a changed instruction sequence. Here the hint disappeared during optimization, yet two timing sites with identical unlinked text still produced some negative paired contrasts. Attributing those differences to a shortcut would price an optimization that did not appear. [Analysis](../../experiments/proto/native-dispatch-probability/README.md).
+
 ## What happened
 
-The 2026-10-10 [prototype analysis](../../experiments/proto/native-dispatch-probability/README.md),
+The 2026-10-10 [publication 15d4d364](https://github.com/eunomia-bpf/ebpfos/commit/15d4d3643a5851fcc23d2484314ebb80ca0f8cc6), [prototype analysis](../../experiments/proto/native-dispatch-probability/README.md),
 [timing summary](../../experiments/proto/native-dispatch-probability/results.csv),
 [paired source variants](../../experiments/proto/native-dispatch-probability/dispatch.csv),
 [mismatch contrasts](../../experiments/proto/native-dispatch-probability/mismatch.csv),
@@ -55,11 +57,11 @@ For hot7/shared/replayed, whose source expectation is wrong, it is −0.723,
 These are source-site/window comparisons, not evidence of a shortcut gain or
 of a cost for a retained incorrect profile. Both source forms lack weights.
 
-## Causes and limits
+## Root cause
 
 The hint exists in initial IR but disappears before final optimized IR
 without retained weights. The exact pass or implementation reason is not
-isolated. This observation concerns an assignment before a numeric switch;
+isolated. Any claim about that pass or a hardware timing cause would be an inference. This observation concerns an assignment before a numeric switch;
 it does not establish that Boolean guards, direct switch expressions, other
 compilers or other targets handle probability hints the same way. The earlier
 [BPF loop control](px2-loop-branch-likelihood.md) retained weights without
@@ -79,16 +81,26 @@ contrasts; separate windows remain noisy. Hardware cycles and TSC ticks are
 separate; guest clocksource was unobserved. Matching aggregate outputs does
 not establish every volatile store, fault or concurrent observation.
 
-## Options and rule location
+## Options and trade-offs
 
 Inspect initial IR, optimized profile data and emitted code before pricing a
 hint. A Boolean dominant-target guard is a further concrete compiler control;
 its retained metadata and actual dispatch path need their own measurement.
 No general hint/placement policy, BPF JIT gap, kernel-function speed or WK gain
 follows. Workload selector/permutation changes do not license kernel effect
-reordering. [Design P2–P4/P6/P9](../design.md) owns semantics and performance;
+reordering.
+
+Adding a numeric hint is cheap but requires checking whether profile metadata and the intended path survive. A Boolean guard or profile-guided build is a different compiler control, requiring new IR/code inspection and measurement; this run establishes neither. Common callees remove body recompilation as a confound at separate-build effort, but duplicated entries retain different linked addresses and call displacements. Product hints must preserve every Linux path and effect; they cannot become input assertions or hide an error path from the stock verifier. Native-only timing measures no stock-verifier work, compiled-kernel speed or switching cost under [the design](../design.md).
+
+## Decision and rule location
+
+Report discarded metadata and unchanged unlinked code rather than a hint benefit, keeping every paired site/window contrast. The [analysis](../../experiments/proto/native-dispatch-probability/README.md) owns this control's scope; [Design P2–P4/P6/P9](../design.md) owns semantics and performance;
 [AGENTS.md](../../AGENTS.md) owns evidence scope. No product/kernel change or
 new product gate.
+
+## Notice it early
+
+Read initial IR, optimized weights, unlinked text/relocations and actual linked sites before naming a measured difference after a hint. Keep zero-work controls and mismatched source expectations: both can expose a claimed mechanism absent from the code. The [frontend](../../experiments/proto/native-dispatch-probability/frontend.csv), [optimized IR](../../experiments/proto/native-dispatch-probability/ir.csv) and [code](../../experiments/proto/native-dispatch-probability/code.csv) record those stages. A later site comparison cannot recover a discarded profile.
 
 ## Related lessons
 
