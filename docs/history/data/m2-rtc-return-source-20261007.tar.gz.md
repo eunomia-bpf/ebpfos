@@ -25,7 +25,7 @@ The original recorded control covers `rtc_ktime_to_tm`, `rtc_time64_to_tm`. Its 
 | `m2-rtc-return-source-20261007/producer-summary.json` | `admitted` | 2 |
 
 
-[Key extract](m2-rtc-return-source-20261007.tar.gz.key.csv): 682 rows, 69,168 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-rtc-return-source-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 

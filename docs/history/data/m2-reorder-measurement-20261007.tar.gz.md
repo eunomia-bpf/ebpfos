@@ -23,7 +23,7 @@ Historical reporting join: 23 closure-complete roots and 12 completed closure te
 | `m2-reorder-measurement-20261007/per-function.tsv` | `counts.closure_idioms.kernel_field_write,kernel_global_write,list_or_tree,loop_no_static_bound,per_cpu,tagged_pointer_candidate` | 4 |
 
 
-[Key extract](m2-reorder-measurement-20261007.tar.gz.key.csv): 2,325 rows, 267,485 bytes. It retains selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
+[Key extract](m2-reorder-measurement-20261007.tar.gz.key.csv): selected summary fields, table counts/distributions and diagnostic statements with source members. Large input/name lists retain counts; per-function tables over 100 rows retain outcome distributions rather than all rows. Numeric table aggregates are explicitly labelled as floating-point summaries.
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
