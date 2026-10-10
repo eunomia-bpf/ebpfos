@@ -1103,7 +1103,6 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Path filtering counted foreign architecture and GPU assembly as x86](lessons/assembly-inventory-architecture-scope.md) — Architecture scope must follow actual paths and configured source selection.
 - [A passing guest was rejected by an obsolete success record](lessons/guest-success-record-field-drift.md) — A new epoch-gap field invalidated the old wrapper expectation; guest and wrapper outcomes stayed separate.
 - [Average overhead was stated without its aggregation](lessons/mean-overhead-versus-worst-case.md) — An under-1% literature average did not bound the reported workload maxima or predict compiled-kernel performance.
-- [Interrupted or interleaved serial output changed verdict accounting](lessons/guest-output-attribution.md) — Missing records and printk fragments were not compiler rejections.
 - [A booted diagnostic guest had no serial console](lessons/guest-serial-console-configuration.md) — Check the actual diagnostic image’s serial console before classifying missing output.
 - [Quoted guest initialization suppressed the requested setup](lessons/guest-setup-heredoc.md) — Host setup commands remained unexpanded in the guest script.
 - [Startup invoked cat before BusyBox installed its applet links](lessons/guest-applet-installation-order.md) — September direct-dispatch versus PATH requirements precede the later startup-order failure; actual invocation and command availability determine the fixture inputs.
@@ -1319,7 +1318,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [The selected QEMU binary lacked the network backend](lessons/qemu-build-missing-network-backend.md) — System QEMU cleared startup; guest readiness and later compat preparation remained separate outcomes.
 - [Bare tracepoints generated names with a `_tp` suffix](lessons/bare-tracepoint-name-suffix.md) — The declared hook's generated call name differed from the module's initial invocation.
 - [A host control exited before receiving its required IR input](lessons/test-runner-required-input.md) — A missing runtime argument stopped the diagnostic before it checked the compiler property.
-- [Kernel notices interrupted structured guest records](lessons/interleaved-serial-records.md) — September token suppression narrowed console evidence; later exact parsing reconstruction retained complete cases and unchanged compressed raw.
+- [Interrupted serial output changed verdict accounting](lessons/interleaved-serial-records.md) — August marker splitting, September PS/2 interference and later truncated/corrupt exports retain actual verdicts and original raw evidence.
 - [A fixed header count rejected the compiler's complete catalog](lessons/catalog-header-count-assumption.md) — An obsolete eleven-header assertion failed while the C++ emitter produced twenty-two checked descriptions.
 - [CTest knew test names before their executables existed](lessons/ctest-registration-versus-built-tests.md) — CTest registration can describe tests that were never built or were invoked from the wrong build directory.
 - [A retained artifact path exceeded the UNIX socket name budget](lessons/unix-socket-path-budget.md) — A build or result path valid as a filesystem pathname can exceed the smaller pathname budget for an AF_UNIX socket.

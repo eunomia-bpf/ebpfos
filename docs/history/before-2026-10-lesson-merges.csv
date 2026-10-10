@@ -1,0 +1,2 @@
+removed_lesson,surviving_lesson,removed_first_row_date,surviving_first_row_date,archive_commit,removed_evidence,reason
+guest-output-attribution.md,interleaved-serial-records.md,2026-06-13,2026-08-17,24514e6ef,https://github.com/eunomia-bpf/ebpfos/blob/24514e6ef/docs/lessons/guest-output-attribution.md,Same interrupted guest-record transport problem; all old evidence links preserved in survivor. June 13 command-line false-panic parsing remains in its separate lesson; August 17 is the earliest actual serial-splitting report retained here.
