@@ -6,7 +6,7 @@ new_handoff_controls,4,handoff-tests.log.gz
 configuration_difference_count,0,state.json.gz
 new_kvm_calls,0,handoff-tests.log.gz
 whole_image_l1_verdicts_available,0,state.json.gz
-stock_arm,results/wk-20261010T181917Z,commands.json.gz
+active_stock_arm,results/wk-20261010T181917Z,../wk-20261010T181917Z/identity.json.gz
 compiler_snapshot,completed current stock arm,kernel_transition.py
 canonical_assets_copied,0,state.json.gz
 private_fixture_source,0,state.json.gz
