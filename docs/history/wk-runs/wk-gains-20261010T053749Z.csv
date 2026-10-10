@@ -1,0 +1,18 @@
+scope,metric,value,unit,raw_source
+selected checkpoint,remaining_compilation_gains,2,functions,selection.json.gz
+selected checkpoint,prepared_selected,1,functions,checkpoint-summary.json.gz
+selected checkpoint,own_body_admitted,1,functions,checkpoint-summary.json.gz
+selected checkpoint,complete_triplets,1,loads,checkpoint-audit.json.gz
+selected checkpoint,elapsed,5.235268386080861,seconds,checkpoint-summary.json.gz
+selected checkpoint,new_kvm_loads,1,loads,checkpoint-summary.json.gz
+selected checkpoint,reused_loads,0,loads,checkpoint-summary.json.gz
+own-body verdict,bpf_ebpfos_x86_rdseed64,admitted,verdict,per-function.jsonl.gz
+source dependencies,bpf_ebpfos_x86_rdseed64,0,missing dependencies,checkpoint-audit.json.gz
+source dependencies,bpf_ebpfos_x86_rdseed64,0,unresolved compiled externs,checkpoint-audit.json.gz
+stock verifier,processed_instructions,27,instructions,kvm/0.tar.gz
+stock verifier,instruction_limit,1000000,instructions,kvm/0.tar.gz
+not ready at selection,show_stat,unmeasured,verdict,selection.json.gz
+host audit repair,failed attempts,2,attempts,audit-review-first-error.txt.gz; audit-review-second-error.txt.gz
+combined selected scope,compiled_gains_measured,24,functions,checkpoint-summary.json.gz; earlier selected checkpoints
+combined selected scope,own_body_admitted,4,functions,checkpoint-summary.json.gz; earlier selected checkpoints
+combined selected scope,dependency_not_compiled,20,functions,earlier selected checkpoints
