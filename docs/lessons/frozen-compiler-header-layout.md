@@ -31,3 +31,25 @@ M2's [recorded decision](https://github.com/eunomia-bpf/ebpfos/blob/6e04ccb0873a
 Prepare once in an empty directory and once after switching frozen revisions. Check which physical headers are consumed, including relative includes and obsolete files in the build root, before running a cohort.
 
 Retain the first missing-header diagnostic and the selected revision's include paths. Check a recipe predating optional headers as well as the current cold preparation, as required by the two revisions supported in the [M2 repair](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5).
+
+## PX3 live kernel-header recurrence, 2026-10-10
+
+A native bootstrap fixture initially linked its kernel source files to the
+shared checkout. During a follow-up build, Clang 18 reported an invalid suffix
+on the `BPF_OBJ_NAME_LEN` integer and aborted in `kernel/sysctl.o`; the source
+shown for that macro expansion was `_u64 offset;` rather than its definition.
+The checkout then had concurrent edits to the BPF UAPI and internal headers,
+verifier and loader source. This is consistent with a compiler reading a file
+that changed after its tokens/offsets were recorded; the final edited header
+alone does not reproduce that transient input. Raw host diagnostics and the
+compiler-generated reproducer are retained in
+`results/px3-bootstrap-before-scheduler-20261010-05/`. No KVM ran in that attempt.
+[Analysis](../../experiments/proto/bootstrap-before-scheduler/README.md),
+[host verdict and bootstrap records](../../experiments/proto/bootstrap-before-scheduler/key-data.csv).
+
+The repair reads those seven observed mutable source files from the selected
+kernel commit into the fixture's own overlay, retaining their include layout
+and archiving the small source set. Other native source remains linked in
+place. It changes neither the shared kernel checkout nor verifier semantics,
+and copies no canonical IR, BTF or images. This stabilizes the observed inputs;
+it is not a general clean-tree gate, source-identity proof or bootstrap result.

@@ -1,0 +1,65 @@
+run,stage,record,component,phase,error,value,jited,jit_bytes,verified,bad_error,pid,online,irq_disabled,slab,preempt,gfp,preempt_delta,irq_changed,put,processed,limit,exit,detail
+px3-bootstrap-before-scheduler-20261010-01,,host_error,,,,,,,,,,,,,,,,,,,,,/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/init/main.c:1035:2: error: call to undeclared function 'px3_early_boot_probe'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/init/main.c:1490:13: error: conflicting types for 'px3_early_boot_probe'
+px3-bootstrap-before-scheduler-20261010-02,,host_error,,,,,,,,,,,,,,,,,,,,,/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/init/main.c:1:6: error: variable has incomplete type 'void' | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/init/main.c:1:12: error: expected ';' after top level declarator | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/init/main.c:1036:2: error: call to undeclared function 'px3_early_boot_probe'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/kernel/px3_early_boot_probe.c:30:19: error: use of undeclared identifier 'BPF_LOG_LEVEL1'
+px3-bootstrap-before-scheduler-20261010-03,,host_error,,,,,,,,,,,,,,,,,,,,,/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/kernel/px3_early_boot_probe.c:30:19: error: use of undeclared identifier 'BPF_LOG_LEVEL1'
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,begin,,,,,,,,,0,1,1,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,failure,,,,,,,,,,,,,,,,,,,,,"BUG: kernel NULL pointer dereference, address: 0000000000000000"
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,failure,,,,,,,,,,,,,,,,,,,,,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04,after_rcu,boot,,,,,,,,,,,,,,,,,,,,failed,
+px3-bootstrap-before-scheduler-20261010-04,after_sched,begin,,,,,,,,,0,1,1,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_sched,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_sched,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_sched,failure,,,,,,,,,,,,,,,,,,,,,"BUG: kernel NULL pointer dereference, address: 0000000000000000"
+px3-bootstrap-before-scheduler-20261010-04,after_sched,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_sched,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_sched,failure,,,,,,,,,,,,,,,,,,,,,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04,after_sched,boot,,,,,,,,,,,,,,,,,,,,failed,
+px3-bootstrap-before-scheduler-20261010-04,after_poking,begin,,,,,,,,,0,1,1,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_poking,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_poking,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_poking,failure,,,,,,,,,,,,,,,,,,,,,"BUG: kernel NULL pointer dereference, address: 0000000000000000"
+px3-bootstrap-before-scheduler-20261010-04,after_poking,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_poking,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_poking,failure,,,,,,,,,,,,,,,,,,,,,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04,after_poking,boot,,,,,,,,,,,,,,,,,,,,failed,
+px3-bootstrap-before-scheduler-20261010-04,after_mm,begin,,,,,,,,,0,1,1,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_mm,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_mm,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-04,after_mm,failure,,,,,,,,,,,,,,,,,,,,,"BUG: kernel NULL pointer dereference, address: 0000000000000000"
+px3-bootstrap-before-scheduler-20261010-04,after_mm,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_mm,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-04,after_mm,failure,,,,,,,,,,,,,,,,,,,,,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-04,after_mm,boot,,,,,,,,,,,,,,,,,,,,failed,
+px3-bootstrap-before-scheduler-20261010-05,,host_error,,,,,,,,,,,,,,,,,,,,,/workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/include/linux/bpf.h:321:12: error: invalid suffix '	};' on integer constant | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/include/linux/bpf.h:321:7: error: flexible array member 'name' with type 'char[]' is not at the end of struct | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/include/linux/bpf.h:1957:12: error: invalid suffix '	};' on integer constant | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/include/linux/bpf.h:1957:7: error: flexible array member 'name' with type 'char[]' is not at the end of struct | /workspaces/repository/.build/px3-bootstrap-before-scheduler-20261010-01/source/include/linux/bpf.h:3092:2: error: invalid suffix ' {' on integer constant | clang-18: error: clang frontend command failed with exit code 134 (use -v to see invocation)
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,begin,,,,,,,,,0,1,0,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,verifier,constant,,,,,,,,,,,,,,,,,2,1000000,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,step,bad_pointer,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,step,bad_pointer,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,verifier,bad_pointer,,,,,,,,,,,,,,,,,2,1000000,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,result,,,0,74565,1,27,2,-13,,,,,,,0,0,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,release,,,,,,,,,1,4,0,,,,,,2,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_irqs,boot,,,,,,,,,,,,,,,,,,,,0,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,begin,,,,,,,,,0,1,1,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,verifier,constant,,,,,,,,,,,,,,,,,2,1000000,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,step,bad_pointer,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,step,bad_pointer,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,verifier,bad_pointer,,,,,,,,,,,,,,,,,2,1000000,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,result,,,0,74565,1,27,2,-13,,,,,,,0,0,,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,release,,,,,,,,,1,4,0,,,,,,2,,,,
+px3-bootstrap-before-scheduler-20261010-06,after_timekeeping,boot,,,,,,,,,,,,,,,,,,,,0,
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,begin,,,,,,,,,0,1,1,1,1,33551167,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,step,constant,allocate,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,step,constant,check,,,,,,,,,,,,,,,,,,,
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,failure,,,,,,,,,,,,,,,,,,,,,"BUG: kernel NULL pointer dereference, address: 0000000000000000"
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,failure,,,,,,,,,,,,,,,,,,,,,RIP: 0010:ktime_get+0x88/0xd0
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,failure,,,,,,,,,,,,,,,,,,,,,Kernel panic - not syncing: Attempted to kill the idle task!
+px3-bootstrap-before-scheduler-20261010-06,before_timekeeping,boot,,,,,,,,,,,,,,,,,,,,failed,
