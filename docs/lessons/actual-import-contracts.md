@@ -8,11 +8,13 @@ On 2026-10-05 [7d4c495a](https://github.com/eunomia-bpf/ebpfos/commit/7d4c495a) 
 
 ## Root cause
 
+The 2026-10-05 [two-register result record](https://github.com/eunomia-bpf/ebpfos/blob/4fb54da9/experiments/s-composed-perf/README.md#two-register-integer-aggregate-results-2026-10-05) supplies an executed stale-caller example in the private runtime API. Adding a fourth context-export parameter broke an existing three-argument diagnostic caller and caused a NULL write in image #96. The old API was restored, publication derived result width from the already-checked immutable BTF result, and diagnostic consumers were rebuilt against matching private headers before image #97 passed. Both failed guests remain in `results/s-two-register-return-20261005.tar.gz`. A new exporter prototype did not update an already-built caller. The final diagnostic supports the tested result shapes; it does not establish general compiled-kernel closure or arbitrary ABI migration.
+
 The report identifies checking planned importer records and actual exports while omitting actual import BTF. Inference: a complete-looking plan concealed an unchecked emitted boundary.
 
 ## Options and trade-offs
 
-Manifest-only checks are cheap but cannot detect stale caller objects. Checking actual import prototypes and referenced layouts adds linker work and protects the observed ABI bug without modifying code or verifier semantics. ABI-compatible values still need source calling attributes, lifetime, execution-context and write contracts. Imports absent from the compiled subset need no runtime dependency; future lowering must preserve the contracts of the calls it actually emits. This matches today's compiled component linking. Verification time and call cost remain unmeasured by host compatibility checks.
+Manifest-only checks are cheap but cannot detect stale caller objects. Checking actual import prototypes and referenced layouts adds linker work and protects the observed ABI bug without modifying code or verifier semantics. Restoring the existing API and deriving immutable data at publication avoided the observed private-caller break at small implementation effort; changing an interface instead requires rebuilding its actual consumers. ABI-compatible values still need source calling attributes, lifetime, execution-context and write contracts. Imports absent from the compiled subset need no runtime dependency; future lowering must preserve the contracts of the calls it actually emits. This matches today's compiled component linking. Verification time and call cost remain unmeasured by host compatibility checks.
 
 ## Decision and rule location
 

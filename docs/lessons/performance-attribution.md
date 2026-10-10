@@ -24,6 +24,8 @@ The June 16–17 [matched baseline review](https://github.com/eunomia-bpf/ebpfos
 
 ## Root cause
 
+The 2026-10-06 [92ba0f9f longer-sample record](https://github.com/eunomia-bpf/ebpfos/blob/92ba0f9f/experiments/s-composed-perf/README.md#retain-longer-hpet-samples-and-their-raw-durations-2026-10-06) measured unchanged kernel, compiler entry and providers with 64 rather than eight checked sub-batches. The packed-bridge median changed 131.724→58.431 ns and pointer 63.375→55.620 ns; these were sampling changes, not code speedups. Per-ioctl CPU pinning stayed at 2,048/4,096 calls. All 31 post-warmup pairs, negative slopes, raw durations and watchdog timeouts remained; raw sums and derived invocation counts were checked. Three four-vCPU KVM guests completed. Evidence: `results/s-long-batches-20261006.tar.gz`; seven host format/consistency tests also reproduced old-format medians. Longer aggregate sampling narrowed ranges but left substantial noise. It cost measurement time rather than changing source fidelity or stock admission, and cannot turn nonadditive stage loops into a full-call cost decomposition.
+
 Inference: timer identity, ABI glue, compiler optimization and host scheduling can dominate the effect attributed to a lowering.
 
 ## Options and trade-offs
