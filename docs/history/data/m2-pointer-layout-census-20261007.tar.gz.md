@@ -29,4 +29,4 @@ Inspection streamed 26 regular members; 21 selected text observations. Images, I
 
 ## Retention
 
-The schema limitation is resolved. Raw can be retired after this updated analysis, key extract and saved-edge CSV are pushed.
+Raw removed after this analysis and its CSV were pushed (commit `7e486770`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
