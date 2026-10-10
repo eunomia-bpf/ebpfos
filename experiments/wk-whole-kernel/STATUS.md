@@ -2,11 +2,13 @@
 
 Last completed run: compiled **13896/20,965**; own-body admitted **2866/20,965**; closure-complete **2659/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled +11 (14 gained/3 lost); own-body admitted +10 (10 gained/0 lost); closure-complete +9 (9 gained/0 lost). No per-rule attribution.
+Delta from previous full run on the same IR/BTF/guest image: compiled +11 (14 gained/3 lost); own-body admitted +10 (10 gained/0 lost); closure-complete +9 (9 gained/0 lost). No per-rule attribution. [Named changes and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-delta.md): ten admission gains, nine closure gains, no losses; all fourteen compilation gains remain dependency stops.
 
 Canonical LLVM 18.1.3 IR/BTF; stock Linux `2d3e88d9f` KVM, limits unchanged. Own-body admission is the stock named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
 Initial compile-cache population: 7917.2s before reporting/audit; 13074 reused stock loads, 949 new KVM loads. Cached raw logs undergo the same named-body/closure audit. Single-pass whole-image replay of the prior `loop-counts.so`: 35.10 minutes including reporting/audit; compiled/admitted/closure deltas +0/+5/-1; 13701 reused stock loads, 336 new KVM loads. Raw timing: `results/wk-cache/single-pass-timing.json.gz`.
+
+The few-minute incremental target remains unmet. Next snapshot `wk-20261010T132432Z` is running with the [unit-context/lazy extraction](../../docs/history/wk-runs/wk-20261010T110731Z-unit-context.md), [result transport](../../docs/history/wk-runs/wk-20261010T110731Z-result-compression.md), [packed bodies](../../docs/history/wk-runs/wk-20261010T110731Z-packed-cache-restore.md) and [cached-log packing](../../docs/history/wk-runs/wk-20261010T110731Z-packed-verdict-archive.md) changes. Their scoped controls preserve bodies/prototypes and raw verdicts; replacement end-to-end latency is pending. U’s typed-store rule remains held; stock/L1 pairing awaits its corrected landing.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|

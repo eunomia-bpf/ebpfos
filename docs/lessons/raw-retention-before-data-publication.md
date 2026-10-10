@@ -35,6 +35,17 @@ Raw tests and the current progress snapshot are under
 
 The later [compact-archive lesson](compact-archive-lost-report-metadata.md) records [4e77e96e](https://github.com/eunomia-bpf/ebpfos/commit/4e77e96e)'s distinct metadata-loss repair: archival dropped inputs needed to reproduce an already published report. Its 85-test host diagnostic preserves the earlier 84-test log and claims no new stock measurement. This file owns the earlier publication-before-deletion trap.
 
+The completed [110731 delta and CSV](../history/wk-runs/wk-20261010T110731Z-delta.md)
+show the expected lifetime after correct publication: two-run retention
+removes the old `073245` raw directory, including its diagnostic recipe,
+while retaining comparison tables in `wk-history`. A later recipe lookup
+fails before creating its planned script; the follow-on console and
+summarized retrieval observation remain in the new run. A fresh calculation
+through committed `audit.previous_value` reads the archived tables and
+independently reproduces every 20,965-name delta in 12.636566 seconds, with
+zero compiler/KVM calls. Metadata retention does not promise that disposable
+raw recipes remain live. No original observation or published CSV is changed.
+
 ## Root cause
 
 The September runner gave disposable binaries/initramfs and irreplaceable attempt output one cleanup lifetime. Its unconditional trap owns the log even after a failed verdict; printing that log is only a possible external capture channel. This is a source-derived risk, unlike an identified missing raw archive. [Whole runner](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/run-kvm.sh).
