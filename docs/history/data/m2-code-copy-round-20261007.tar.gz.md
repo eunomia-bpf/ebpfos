@@ -26,7 +26,7 @@ This historical copy/layout coverage join records 46 closure-complete roots, 22 
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 41 regular members; 32 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. The original large-JSON skips are resolved below. Other original text coordinates retain their original normalization. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Inspection streamed 41 regular members; 32 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. The original large-JSON skips are resolved below. Other original text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
 
 ## Structured-member review
 
@@ -36,4 +36,4 @@ Saved barrier counts agree with the image denominator, qualified-name lists agre
 
 ## Retention
 
-The large-JSON skips are resolved. Raw can be retired after this analysis and both linked CSVs are pushed. Historical paths identify the original run.
+Raw removed after this analysis and its CSV were pushed (commit `aeb10991`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
