@@ -36,3 +36,6 @@ sc-ambiguous-storage-effects-20261009-archive-audit.json,0,json,owned_files.tool
 sc-ambiguous-storage-effects-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,cf9f7c1d64b7e32ca74d14734a6bdba7dc550b9e55a10d201cc70829d1f50e7d
 sc-ambiguous-storage-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,1cac30963965c3aabdd06f4c7cc194b7a618f26480c79c119dcc840941223491
 sc-ambiguous-storage-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,0e010002a2dc9bd61907df69f17d393255adc87d1b0edc35b4ba6e18d9cabed0
+sc-ambiguous-storage-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-ambiguous-storage-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2137
+sc-ambiguous-storage-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

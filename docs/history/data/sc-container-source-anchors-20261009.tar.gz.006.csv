@@ -1629,3 +1629,23 @@ sc-container-source-anchors-20261009/summary.log,150,observation,text,"""previou
 sc-container-source-anchors-20261009/summary.log,151,observation,text,"""newly_admitted"": ""pending WK"","
 sc-container-source-anchors-20261009/summary.log,152,observation,text,"""differential_test"": ""not executed"","
 sc-container-source-anchors-20261009/summary.log,153,observation,text,"""whole_image_run"": ""WK only; none launched by SC"""
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,regular_files,477
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,member_bytes,13099456
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..h,68
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..c,46
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..ll,52
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..py,5
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,10
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..sh,2
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..log,15
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],5
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..jsonl,2
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..sha256,1
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..json,108
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..txt,1
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..so,1
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..bc,122
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..o,33
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,extensions..btf,6
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_3,1
+sc-container-source-anchors-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,33

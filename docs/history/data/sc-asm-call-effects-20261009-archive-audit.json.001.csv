@@ -9,3 +9,6 @@ sc-asm-call-effects-20261009-archive-audit.json,0,json,all_members_read,true
 sc-asm-call-effects-20261009-archive-audit.json,0,json,all_raw_files_match,true
 sc-asm-call-effects-20261009-archive-audit.json,0,json,gzip_crc_checked,true
 sc-asm-call-effects-20261009-archive-audit.json,0,json,owned_paths_match,true
+sc-asm-call-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-asm-call-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,360
+sc-asm-call-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

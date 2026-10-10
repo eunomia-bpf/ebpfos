@@ -42,3 +42,6 @@ sc-ambiguous-write-domains-20261009-archive-audit.json,0,json,owned_files.tools/
 sc-ambiguous-write-domains-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,f5a034d34be89ab64f4864ae6b249ac3618b3171f6dde16f9551f49a33b8e4a0
 sc-ambiguous-write-domains-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,5a72f51c8648747e8076ac41475e17c28538a90cf66677a50a82e3711700c56e
 sc-ambiguous-write-domains-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,ef7715b08a15fbe685b1af2af0c97da96da33667b3f7d25b6dbde5de24fdb9b0
+sc-ambiguous-write-domains-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-ambiguous-write-domains-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2281
+sc-ambiguous-write-domains-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

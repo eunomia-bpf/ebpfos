@@ -40,3 +40,6 @@ sc-bounded-write-effects-20261009-archive-audit.json,0,json,owned_files.tools/co
 sc-bounded-write-effects-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,12c7a82cef6a9e4634b9565109c29dde3dc69011e86bfab06122aafad67e6843
 sc-bounded-write-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,bbbee618ae3b806ab639dc01c85abf02616c79ff9681e7c124b76c6cdd9c86af
 sc-bounded-write-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,017de23ede7556d2aa8e3cd427d82b6a9befe3601bbfe66c20480ceabd29d504
+sc-bounded-write-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-bounded-write-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2475
+sc-bounded-write-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

@@ -3,3 +3,6 @@ sc-ambiguous-storage-effects-20261009-commit.json,0,json,commit,8b28f002bdd0e831
 sc-ambiguous-storage-effects-20261009-commit.json,0,json,pushed,true
 sc-ambiguous-storage-effects-20261009-commit.json,0,json,archive,results/sc-ambiguous-storage-effects-20261009.tar.gz
 sc-ambiguous-storage-effects-20261009-commit.json,0,json,owned_paths_match_commit,true
+sc-ambiguous-storage-effects-20261009-commit.json:artifact-counts,0,json,regular_files,1
+sc-ambiguous-storage-effects-20261009-commit.json:artifact-counts,0,json,member_bytes,182
+sc-ambiguous-storage-effects-20261009-commit.json:artifact-counts,0,json,extensions..json,1

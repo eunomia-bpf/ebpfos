@@ -38,3 +38,6 @@ sc-bitfield-code-transport-20261009-archive-audit.json,0,json,compiler_checks.ba
 sc-bitfield-code-transport-20261009-archive-audit.json,0,json,compiler_checks.candidate_inputs_unchanged,true
 sc-bitfield-code-transport-20261009-archive-audit.json,0,json,compiler_checks.data_and_scoped_callback_writes_account_for_all_removed,true
 sc-bitfield-code-transport-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,72eddeae50d9868a7330dc642c69a10f972194fb509e594e1493a948d3ff38f9
+sc-bitfield-code-transport-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-bitfield-code-transport-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,1916
+sc-bitfield-code-transport-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

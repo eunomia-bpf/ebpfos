@@ -9,3 +9,6 @@ sc-container-source-anchors-20261009.commit.json,0,json,paths[3],experiments/sc-
 sc-container-source-anchors-20261009.commit.json,0,json,paths[4],experiments/sc-static-calls/PRIORITY.md
 sc-container-source-anchors-20261009.commit.json,0,json,WK_acceptance,pending
 sc-container-source-anchors-20261009.commit.json,0,json,differential_test,not executed
+sc-container-source-anchors-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-container-source-anchors-20261009.commit.json:artifact-counts,0,json,member_bytes,432
+sc-container-source-anchors-20261009.commit.json:artifact-counts,0,json,extensions..json,1

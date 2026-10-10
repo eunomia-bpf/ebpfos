@@ -42,3 +42,6 @@ sc-code-transport-fields-20261009-archive-audit.json,0,json,owned_files.tools/co
 sc-code-transport-fields-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,71223c4887a38af8048decfd45bbc4e4d739003b572dd91ce0ae6e11f1af296c
 sc-code-transport-fields-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,8d5bc2c9c1f7bea296a050c8fb898623f4fbdf155af85fe0a111f56aa7552598
 sc-code-transport-fields-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,ccf785476ad8d6d63bd8847190acee0053f7d09764da9d780a829df41b9e77a0
+sc-code-transport-fields-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-code-transport-fields-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2332
+sc-code-transport-fields-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

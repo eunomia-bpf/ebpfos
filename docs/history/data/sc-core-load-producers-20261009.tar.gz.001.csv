@@ -96,3 +96,13 @@ sc-core-load-producers-20261009/summary.json,0,json,exit_codes.verified_build,0
 sc-core-load-producers-20261009/summary.json,0,json,exit_codes.verified_query,0
 sc-core-load-producers-20261009/verified-producers.jsonl,0,limitation,unread_bytes,2246233
 sc-core-load-producers-20261009/verified-query.log,1,observation,text,Selected functions are unchanged and pass LLVM verification.
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,regular_files,50
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,member_bytes,7452457
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..md,2
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..d,1
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..log,5
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..cpp,3
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions.[no suffix],2
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..jsonl,2
+sc-core-load-producers-20261009.tar.gz:artifact-counts,0,json,extensions..h,33

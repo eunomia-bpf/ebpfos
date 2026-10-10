@@ -68,3 +68,6 @@ sc-containing-field-effects-20261009-archive-audit.json,0,json,owned_files.tools
 sc-containing-field-effects-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/indirect_calls/README.md,1186593e6df5529f01e52367ad9ee73d4a3ae2b1b6e0163478eddf0ad41f9807
 sc-containing-field-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,26a894ac8d45ed1b8752afe188cea433e570f9b1efce6fd3bfcca906d75cb69f
 sc-containing-field-effects-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,e99d222032a96d2ed6e494f95797f1734245a8ede4815730c9bd8aef786bd657
+sc-containing-field-effects-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-containing-field-effects-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,3654
+sc-containing-field-effects-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

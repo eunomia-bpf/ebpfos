@@ -9,3 +9,6 @@ sc-core-write-provenance-20261009.tar.audit.json,0,json,all_member_hashes_match,
 sc-core-write-provenance-20261009.tar.audit.json,0,json,gzip_crc_pass,true
 sc-core-write-provenance-20261009.tar.audit.json,0,json,canonical_files_copied,false
 sc-core-write-provenance-20261009.tar.audit.json,0,json,all_comparison_checks_pass,true
+sc-core-write-provenance-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-core-write-provenance-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,410
+sc-core-write-provenance-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

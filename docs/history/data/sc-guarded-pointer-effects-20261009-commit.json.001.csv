@@ -9,3 +9,6 @@ sc-guarded-pointer-effects-20261009-commit.json,0,json,committed_owned_hashes.ex
 sc-guarded-pointer-effects-20261009-commit.json,0,json,archive,/workspaces/repository/results/sc-guarded-pointer-effects-20261009.tar.gz
 sc-guarded-pointer-effects-20261009-commit.json,0,json,archive_sha256,bc3dc64c3aafe455cea21cdc76a7614757638113f04a94dec008629863c3f4b1
 sc-guarded-pointer-effects-20261009-commit.json,0,json,pushed,true
+sc-guarded-pointer-effects-20261009-commit.json:artifact-counts,0,json,regular_files,1
+sc-guarded-pointer-effects-20261009-commit.json:artifact-counts,0,json,member_bytes,953
+sc-guarded-pointer-effects-20261009-commit.json:artifact-counts,0,json,extensions..json,1

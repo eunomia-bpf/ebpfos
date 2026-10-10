@@ -57,3 +57,6 @@ sc-address-transport-20261009-archive-audit.json,0,json,owned_files.tools/compon
 sc-address-transport-20261009-archive-audit.json,0,json,owned_files.tools/componentizer/static_calls/test_object_types.cpp,4c200e4fba72ace248d20a65347beb12d757579aedd2fb7fa4d02f03e2b8804c
 sc-address-transport-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/STATUS.md,06a2418ab5f6ba46b95cbcf26bc0abd6ec2ffc6750e762e98a30bf413bc8f99f
 sc-address-transport-20261009-archive-audit.json,0,json,owned_files.experiments/sc-static-calls/PRIORITY.md,2bdd4a62982e389b26725f4c027c00c0a5a3cd5f5c546a9b14ebbc5554e257a9
+sc-address-transport-20261009-archive-audit.json:artifact-counts,0,json,regular_files,1
+sc-address-transport-20261009-archive-audit.json:artifact-counts,0,json,member_bytes,2847
+sc-address-transport-20261009-archive-audit.json:artifact-counts,0,json,extensions..json,1

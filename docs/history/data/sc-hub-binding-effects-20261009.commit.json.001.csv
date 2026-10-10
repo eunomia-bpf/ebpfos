@@ -12,3 +12,6 @@ sc-hub-binding-effects-20261009.commit.json,0,json,push,origin/main contains com
 sc-hub-binding-effects-20261009.commit.json,0,json,archive,results/sc-hub-binding-effects-20261009.tar.gz
 sc-hub-binding-effects-20261009.commit.json,0,json,archive_sha256,b25e7b1f865f5a81c43e0361756473e2430f6bea360fa7a346959f605231dd9d
 sc-hub-binding-effects-20261009.commit.json,0,json,archive_source_matches_commit,true
+sc-hub-binding-effects-20261009.commit.json:artifact-counts,0,json,regular_files,1
+sc-hub-binding-effects-20261009.commit.json:artifact-counts,0,json,member_bytes,649
+sc-hub-binding-effects-20261009.commit.json:artifact-counts,0,json,extensions..json,1

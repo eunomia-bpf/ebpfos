@@ -9,3 +9,6 @@ sc-ambiguous-write-domains-20261009-commit.json,0,json,owned_paths_match_verifie
 sc-ambiguous-write-domains-20261009-commit.json,0,json,archive,/workspaces/repository/results/sc-ambiguous-write-domains-20261009.tar.gz
 sc-ambiguous-write-domains-20261009-commit.json,0,json,archive_sha256,7eda18f210043ad0155fe9dcff69f3b2eb561e8bab3335fafcd873f170ba0049
 sc-ambiguous-write-domains-20261009-commit.json,0,json,expanded_outputs_removed_after_push,true
+sc-ambiguous-write-domains-20261009-commit.json:artifact-counts,0,json,regular_files,1
+sc-ambiguous-write-domains-20261009-commit.json:artifact-counts,0,json,member_bytes,641
+sc-ambiguous-write-domains-20261009-commit.json:artifact-counts,0,json,extensions..json,1

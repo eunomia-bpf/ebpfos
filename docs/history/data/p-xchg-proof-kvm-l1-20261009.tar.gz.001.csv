@@ -125,3 +125,10 @@ p-xchg-proof-kvm-l1-20261009/summary.json,0,json,stock_load,true
 p-xchg-proof-kvm-l1-20261009/summary.json,0,json,admission_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
 p-xchg-proof-kvm-l1-20261009/summary.json,0,json,admission_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
 p-xchg-proof-kvm-l1-20261009/summary.json,0,json,observables,"old values from implicitly locked and explicit-LOCK XCHG32/64, intermediate and final words, unchanged neighbors, and an optimized register-derived address; no concurrency stress proof"
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,regular_files,18
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,member_bytes,276735
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,extensions..log,13
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,extensions..o,1
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,extensions..json,2
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,extensions..bc,2
+p-xchg-proof-kvm-l1-20261009.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,1

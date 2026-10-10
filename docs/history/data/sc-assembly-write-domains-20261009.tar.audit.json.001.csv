@@ -7,3 +7,6 @@ sc-assembly-write-domains-20261009.tar.audit.json,0,json,gzip_bytes_read,3419648
 sc-assembly-write-domains-20261009.tar.audit.json,0,json,full_gzip_crc_read,true
 sc-assembly-write-domains-20261009.tar.audit.json,0,json,sha256,ced69cebc0a9a38b52017f30251cfa723325a5c2637f6a739ad3a7cdfc7e17ad
 sc-assembly-write-domains-20261009.tar.audit.json,0,json,elapsed_seconds,4.487420943565667
+sc-assembly-write-domains-20261009.tar.audit.json:artifact-counts,0,json,regular_files,1
+sc-assembly-write-domains-20261009.tar.audit.json:artifact-counts,0,json,member_bytes,327
+sc-assembly-write-domains-20261009.tar.audit.json:artifact-counts,0,json,extensions..json,1

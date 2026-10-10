@@ -9,3 +9,6 @@ sc-code-transport-fields-20261009-commit.json,0,json,owned_paths_match_verified_
 sc-code-transport-fields-20261009-commit.json,0,json,archive,/workspaces/repository/results/sc-code-transport-fields-20261009.tar.gz
 sc-code-transport-fields-20261009-commit.json,0,json,archive_sha256,c0691085c7eaa41f316a32ca7b54bc1408e24656a5d9ea01f6ee772b65696f5f
 sc-code-transport-fields-20261009-commit.json,0,json,expanded_outputs_removed_after_push,true
+sc-code-transport-fields-20261009-commit.json:artifact-counts,0,json,regular_files,1
+sc-code-transport-fields-20261009-commit.json:artifact-counts,0,json,member_bytes,639
+sc-code-transport-fields-20261009-commit.json:artifact-counts,0,json,extensions..json,1
