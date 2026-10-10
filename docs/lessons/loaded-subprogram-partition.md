@@ -8,9 +8,11 @@ On 2026-09-24 [commit d19f61b2](https://github.com/eunomia-bpf/ebpfos/commit/d19
 
 The September 22 [fd084d33 patch](https://github.com/eunomia-bpf/ebpfos/commit/fd084d332235663a9f4936edf6286f244f5a7fac) had already corrected the adapter variant: the first component body reached by fall-through from instruction zero belongs to the main program, rather than beginning another callable subprogram. Its fixture changed the candidate entries from `[0, 5, 190, 224]` to `[0, 190, 224]`. That is a committed layout control, with no independent KVM result claimed by this patch. The later September 24 audit still had to derive boundaries from the final relocated pseudo-calls; neither component order nor this fixture list was the final verifier partition.
 
+The 2026-09-24 [4c9f758d patch](https://github.com/eunomia-bpf/ebpfos/commit/4c9f758d8a09a3bbc869bcd24defa7c04cb086f7) fixed the complementary unresolved-marker case in role closure discovery and relocation. This old format encoded an unresolved kfunc with pseudo-call immediate -1; interpreting it as a resolved relative subprogram call made its apparent target the call instruction itself. Both scanners now left that marker for its real relocation. A committed six-instruction fixture has a real call from the first three-instruction body to the second, whose first instruction is the placeholder; extraction must retain both bodies and leave the program bytes unchanged. This is a host layout assertion, with no new guest or admission result. It is evidence about this request format, not a universal rule that every relative immediate -1 denotes a kfunc.
+
 ## Root cause
 
-The diagnostic partitioned an intermediate artifact and modeled the verifier checks in the wrong order. The corrective commit explicitly establishes both errors.
+The diagnostic partitioned an intermediate artifact and modeled the verifier checks in the wrong order. The role scanner also confused an unresolved relocation marker with an already resolved call edge. The corrective commit explicitly establishes both errors.
 
 ## Options and trade-offs
 
@@ -24,4 +26,4 @@ Preserving a main body reached by ordinary fall-through requires different treat
 
 ## Notice it early
 
-Inspect the bytes passed to BPF_PROG_LOAD after relocations and the kernel’s real check order. State separately whether a guest exercised a claimed repair.
+Inspect the bytes passed to BPF_PROG_LOAD after relocations and the kernel’s real check order. Keep unresolved call relocations distinct from real local-call displacements; exercise a placeholder at a nonzero subprogram entry before deriving a closure. State separately whether a guest exercised a claimed repair.

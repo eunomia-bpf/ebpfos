@@ -213,7 +213,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-08:** [Generated load wrappers hid the actual pointer storage slot](../lessons/compiler-wrapper-induced-pointer-analysis-opacity.md) — Exact wrapper analysis repaired; zero actual full-image materializations and unresolved lifetime retained.
 - **09-08:** [A separately merged adapter bypassed source analysis](../lessons/launch-adapter-outside-source-analysis.md) — Analysis boundary repaired; source-root pointer authority and compiled bootstrap remain **open**.
 - **09-08:** [A runtime generator maintained its own kmalloc size formula](../lessons/copied-allocator-size-formula.md) — Independent formula removed; compiled allocator bootstrap and lifetime remain **open**.
-- **09-08:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; verifier and executor must share the actual program.
+- **09-08:** [The verifier checked a different program from the one executed](../lessons/verified-executed-program-divergence.md) — Alternate execution route retired; projected JIT members refused by the old publisher; verifier and executor must share the actual program.
 - **09-08:** [Instruction numbers belonged to different transformed artifacts](../lessons/instruction-coordinate-domains.md) — Fixed in the recorded scope.
 - **09-08:** [Instruction values alone did not preserve machine effects](../lessons/machine-flags-and-atomicity.md) — Scoped source-operation controls passed; complete flags, memory and SMP semantics remain **open**.
 - **09-08:** [A feature probe depended on an unavailable program type](../lessons/feature-probe-configuration-mismatch.md) — Configured diagnostic dependency recorded; separate-image execution supplies no canonical closure credit.
@@ -268,7 +268,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **09-22:** [Image-wide roles were checked against a different request’s bound](../lessons/resource-bound-scope.md) — Fixed in the recorded scope.
 - **09-22:** [New test definitions appeared after the test runner started](../lessons/tests-after-runner-entry.md) — Fixed in the recorded scope.
 - **09-22:** [A failed state read was replaced with plausible zeros](../lessons/unreadable-state-zero-fill.md) — Fabricated-state fallback rejected; real read failure retained.
-- **09-22:** [Component boundaries were mistaken for loaded BPF subprogram boundaries](../lessons/loaded-subprogram-partition.md) — Loaded-call partitions corrected; labels supplied no verifier boundaries.
+- **09-22:** [Component boundaries were mistaken for loaded BPF subprogram boundaries](../lessons/loaded-subprogram-partition.md) — Loaded-call partitions and unresolved-marker handling corrected; component labels supplied no verifier boundaries.
 - **09-23:** [Recorded arena aliases were absent from the page tables](../lessons/arena-aliases-missing-page-tables.md) — Fixed in the recorded scope.
 - **09-23:** [Matching roles did not identify the publisher owning live FDs](../lessons/role-identity-not-publisher-ownership.md) — Recorded descriptor-owner lookup repaired; matching roles were insufficient.
 - **09-23:** [Widening an unsigned value lost the intended 32-bit sign](../lessons/signed-width-after-widening.md) — Fixed in the recorded scope.
