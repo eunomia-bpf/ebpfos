@@ -190,6 +190,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A short API list omitted Linux reference protocols](lessons/reference-api-family-census.md) — API presence describes a protocol candidate, not successful acquisition or verifier ownership.
 - [Assembly outputs and scalar globals disappeared from the write census](lessons/assembly-write-destination-census.md) — Parse operand roles and actual destinations; a memory clobber alone does not name a written field.
 - [Invalid assembly constraints stopped a census fixture](lessons/invalid-inline-assembly-fixture.md) — Validate the synthetic constraint grammar before treating a host failure as a compiler or verifier result.
+- [A standalone MC probe omitted the word-atomic debug context](lessons/mc-word-atomic-probe-needs-debug-contract.md) — Adding its compile unit completed classification while real source effects and stock admission remained separate.
 - [Stored pointer encodings had no ptrtoint ancestor](lessons/stored-integer-tag-census.md) — Integer-loaded tags need actual address-flow analysis; missing ptrtoint does not establish absence.
 - [A containing record was mistaken for an accessed Linux idiom](lessons/layout-presence-versus-access-path.md) — A nested type must be on the actual access path before it supplies an idiom label.
 - [A select condition was mistaken for the selected value's origin](lessons/value-flow-versus-control-dependence.md) — Census ancestry confused select conditions and GEP indexes with value transfer.
