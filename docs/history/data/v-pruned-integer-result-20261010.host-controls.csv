@@ -1,0 +1,5 @@
+source,host_diagnostic_pairs,differences,rejected_result_kinds,controls,rejected_mask_options,exclusions,instructions_unchanged,repeat_stable
+driver-complete/summary.json,1050,0,"[""pointer"", ""floating"", ""over_five_output_words""]","[""union_and_bitfield_payload_with_padding"", ""two_integer_words"", ""existing_sret_result"", ""existing_scalar_result"", ""masked_scalar_domain""]","[""unknown_argument"", ""duplicate_argument"", ""pointer_argument""]",,,
+driver-controls/summary.json,1050,0,"[""pointer"", ""floating"", ""over_five_output_words""]","[""union_and_bitfield_payload_with_padding"", ""two_integer_words"", ""existing_sret_result"", ""existing_scalar_result"", ""masked_scalar_domain""]","[""unknown_argument"", ""duplicate_argument""]",,,
+host-complete/summary.json,260,0,,,,"[""pointer_payload"", ""float_payload"", ""unoptimized_source"", ""native_target""]",True,True
+host-final/summary.json,260,0,,,,"[""pointer_payload"", ""float_payload"", ""unoptimized_source"", ""ordinary_calling_convention"", ""native_target""]",True,True

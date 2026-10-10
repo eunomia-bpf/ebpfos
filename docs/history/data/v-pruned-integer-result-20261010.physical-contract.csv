@@ -1,0 +1,2 @@
+source,return_and_argument_kinds,return_and_argument_bytes,global_linkage
+btf-prototype.json,"[1, 1, 1, 1, 1]","[8, 8, 2, 8, 2]",1

@@ -1,29 +1,13 @@
-# v-pruned-integer-result-20261010
+# Pruned integer return metadata restores a selected stock global load
 
-Recorded 2026-10-10 from `results/v-pruned-integer-result-20261010`. Run date 2026-10-10 (name); lane V. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/v-pruned-integer-result-20261010/`. LLVM 18.1.3 lowers canonical `arg_join_imprecise` from frozen WK `162136` stages. Dead result elimination leaves an integer register result but retained source debug information still describes a record. The [stock load verdicts](v-pruned-integer-result-20261010.stock-loads.csv) and [literal observations](v-pruned-integer-result-20261010.observations.csv) show the original aggregate-result rejection and corrected admission on canonical Linux 7.1.8 #10 SMP PREEMPT. A zero loader return remains success despite retained errno.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is v pruned integer result 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The C++ repair records the live physical integer result while keeping the logical source signature for linking; parameter fragments also retain their physical widths. The [physical contract](v-pruned-integer-result-20261010.physical-contract.csv) preserves scalar return/argument BTF and global linkage. Recorded integrity comparisons show unchanged source body and executable sections; this is metadata correction rather than a source-value or stock-verifier change. The [host controls](v-pruned-integer-result-20261010.host-controls.csv) distinguish integer pruned results from pointer/floating payloads, unoptimized source, ordinary calling convention and native target. Repeated lowering remains stable. Driver extraction controls are separate host diagnostics, including aggregate/union/sret/scalar observations and rejected option shapes.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [comparison scope](v-pruned-integer-result-20261010.comparison.csv) identifies actual input sampling and separate native/BPF KVM executions. Native uses canonical Linux #10; BPF executes on existing Linux 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC, each with four CPUs and 1 GiB. [Paired outputs, first part](v-pruned-integer-result-20261010.paired-outputs-1.csv) and [second part](v-pruned-integer-result-20261010.paired-outputs-2.csv) agree, with varied results. The first argument's sampled range remains explicit; unused/null configuration fields do not establish exhaustive input coverage. No pointer-result authority, input-dependent general proof or execution-time comparison follows.
 
-Observed results (source statements, including failed attempts):
+Current assessment: the selected body has a real restored stock admission and bounded differential agreement; the [debug-result lesson](../../lessons/llvm-pruned-result-needs-physical-debug-type.md) records the observed toolchain trap. The producing lane is still completing final controls, source freeze and report, so this is a measured snapshot with raw held for that completion. It establishes no full WK gain, closure execution or BusyBox boot. No compiler or guest ran for this data review.
 
-- `v-pruned-integer-result-20261010/lower.log`: pruned_integer_result_abi arg_join_imprecise
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 18 regular files and read 15 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [v-pruned-integer-result-20261010.001.csv](v-pruned-integer-result-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

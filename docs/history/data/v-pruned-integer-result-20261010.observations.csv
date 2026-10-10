@@ -1,0 +1,16 @@
+source,source_line,observation
+lower.log,1,pruned_integer_result_abi arg_join_imprecise
+lower.log,2,fragment_value_abi arg_join_imprecise arguments=4
+stock/9099-before.verifier,122,Global function __wk_btf_6172675f6a6f696e5f696d70726563697365() return value not void or scalar. Only those are supported.
+stock/9099-before.verifier,123,Caller passes invalid args into func#1 ('__wk_btf_6172675f6a6f696e5f696d70726563697365')
+stock/9099-before.verifier,124,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+stock/9099-after.verifier,185,processed 39 insns (limit 1000000) max_states_per_insn 0 total_states 4 peak_states 4 mark_read 0
+differential/native-kvm.log,10,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux
+differential/native-kvm.log,11,V_CPUS=4
+differential/native-kvm.log,4108,COMPLETE
+differential/native-kvm.log,4109,V_SCALAR_RC=0
+differential/bpf-kvm.log,10,Linux (none) 7.1.8-00303-g48cdc9785170 #108 SMP PREEMPT_DYNAMIC Mon Oct  5 03:50:19 UTC 2026 x86_64 GNU/Linux
+differential/bpf-kvm.log,11,V_CPUS=4
+differential/bpf-kvm.log,14,ADMITTED btf=13 functions=2 globals=2 instructions=33
+differential/bpf-kvm.log,4111,COMPLETE
+differential/bpf-kvm.log,4143,V_SCALAR_RC=0

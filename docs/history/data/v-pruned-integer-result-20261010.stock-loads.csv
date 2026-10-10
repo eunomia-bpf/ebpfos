@@ -1,0 +1,3 @@
+source,arm,rc,errno,stage,load_instructions,global_functions
+stock/9099-before.json,before,-22,22,load,33,0
+stock/9099-after.json,after,0,22,load,33,2
