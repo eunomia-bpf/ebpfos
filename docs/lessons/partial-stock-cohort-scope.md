@@ -135,6 +135,29 @@ per row; its corrected 1.971111-second audit ran no compiler or guest. Retain
 that interrupted attempt separately rather than presenting an unmeasured
 speedup or stock result.
 
+At source `f92017066` on 2026-10-10, the
+[two-root nonleaf check/CSV](../history/wk-runs/wk-20261010T132432Z-early-closed-nonleaf.md)
+has reached two of those eight remaining gains with real compiled callees.
+Both roots admit independently, but only `timespec64_add_safe` has a complete
+closure; `inode_set_ctime_deleg`'s real clock callee rejects its loop. The
+five-member cohort totals 5 compiled / 4 admitted / 3 complete, with no entry
+execution. This is selected source linking and named stock attribution, not
+a full-image delta or a proof from a successful root alone.
+
+The [changed-leaf check/CSV](../history/wk-runs/wk-20261010T132432Z-early-changed-leaves.md)
+selects twelve previously non-admitted prepared leaves: four named bodies and
+closures admit, five reject, three remain unchecked after entry jump-budget
+stops. Two named successes survive ENOSPC load returns; those failures remain
+recorded. That selection cannot detect losses. The separate
+[regression cohort/CSV](../history/wk-runs/wk-20261010T132432Z-early-regression-leaves.md),
+published in [f92017066](https://github.com/eunomia-bpf/ebpfos/commit/f92017066aa8152615da341dd6edc55edebd2605),
+preserves all four changed, formerly admitted leaf bodies and closures.
+Zero losses in four selected leaves is not a full-image regression result.
+The 32.120803 / 32.510685 / 14.344307-second selected clocks exclude the
+parent build/full compilation and remaining preparations. Multiple artifacts
+changed; changed-plugin replay, full stock delta and source execution remain
+pending. None replaces the completed 35.10-minute whole-image clock.
+
 Waiting for every verdict gives the complete metric but delays useful blocker feedback. A scoped checkpoint provides earlier evidence and can reuse actual complete verdicts, at additional reporting and cache bookkeeping effort. Extrapolating its fraction or combining it with an old completed denominator is easy and unsupported. Retaining separate completed and active reports preserves [Design P9 and Measurement](../design.md), with unchanged Linux semantics and stock limits. Elapsed checkpoint time measures that recipe, not compiler-rule speed or runtime performance.
 
 ## Decision and rule location
