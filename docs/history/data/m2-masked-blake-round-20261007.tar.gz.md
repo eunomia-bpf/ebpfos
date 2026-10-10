@@ -28,9 +28,12 @@ The private masked/aliased-input control covers 3 ALPS functions: 3 admitted, 1,
 
 Historical summary counts are recorded statements, not current WK admission. Source inventories and host compilation are diagnostics. Guest boot/output establishes only the original executed control; no success is inferred from process exit alone. Fixture results do not add Linux coverage, establish boot/BusyBox, or prove general equivalence.
 
-Inspection streamed 349 regular members; 216 selected text observations. Images, IR/BTF and objects were not copied. Logs were streamed in full; selected key lines retain source line numbers. JSON over 32 MB and other non-log structured text over 2 MB remains unreviewed. Other text coordinates follow ANSI removal and CR-to-newline normalization, not byte positions.
+Images, IR/BTF and objects were not copied. The original extract retains its normalized source coordinates; the new extract uses streamed source-line or JSON-pointer coordinates.
+
+## Saved-data review
+
+[m2-masked-blake-round-20261007.tar.gz.structured.001.csv](m2-masked-blake-round-20261007.tar.gz.structured.001.csv), [m2-masked-blake-round-20261007.tar.gz.structured.002.csv](m2-masked-blake-round-20261007.tar.gz.structured.002.csv), [m2-masked-blake-round-20261007.tar.gz.structured.003.csv](m2-masked-blake-round-20261007.tar.gz.structured.003.csv) retain completely parsed JSON scalars and small lists, larger collection lengths and per-field aggregates, named-table distributions and selected diagnostic statements from full text streams. The former cumulative extraction cap is removed through adjacent CSV pages. Large graph/witness lists remain summarized, and table row sums may overlap; they do not establish distinct coverage or new admission. Repeated log statements retain occurrence counts and first/last source-line coordinates. Earlier non-limitation observations remain in the original key extract.
 
 ## Retention
 
-Raw retained: 8 extraction limitations. m2-masked-blake-round-20261007/census.json: 135814219 Key extract exceeded 900,000 bytes; raw retained. m2-masked-blake-round-20261007/closures.json: 186412525 Full limitation fields are in the CSV.
-
+All original extraction limitations are resolved. Raw can be retired after this analysis and every adjacent extract page are pushed. Historical paths identify the original run; no rerun is claimed.
