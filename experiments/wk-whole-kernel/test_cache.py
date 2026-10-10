@@ -133,5 +133,20 @@ class Caching(unittest.TestCase):
         self.assertEqual([r['raw'] for r in previous_reports(results,'wk-20261009T000003Z')],
                          ['wk-20261009T000001Z'])
 
+    def test_stalled_guest_retries_only_its_missing_records(self):
+        calls=[]
+        rows={index:dict(id=index,function=name,compiled=True,verification='ready',admitted=False)
+              for index,name in [(0,'first'),(1,'second')]}
+        def guest(build,result,indices,number,cpus):
+            calls.append(tuple(indices))
+            if number==1:raise run.GuestIncomplete('observed pre-Linux boot stall')
+            return {index:dict(rc=0,errno=0,stage='load',libbpf_log='',verifier_log=
+                f"Func#1 ('__wk_btf_{rows[index]['function'].encode().hex()}') is safe for any args that match its prototype\n")
+                for index in indices}
+        with patch.object(run,'CACHE',None),patch.object(run,'guest',side_effect=guest):
+            run.verify_all(self.root,self.root,[0,1],rows,1,1)
+        self.assertEqual(calls,[(0,),(1,),(1,)])
+        self.assertTrue(all(row['admitted'] for row in rows.values()))
+
 
 if __name__=='__main__':unittest.main()

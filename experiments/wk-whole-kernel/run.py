@@ -29,6 +29,12 @@ KERNEL_BUILD = None
 FROZEN_STAGES = None
 CACHE = None
 TOTAL = 20965
+
+
+class GuestIncomplete(RuntimeError):
+    """No complete guest transport; never a function rejection."""
+
+
 PLUGINS = [
     ('bindings', 'static_calls/pass.cpp', 'core analysis passes transformutils'),
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
@@ -478,11 +484,19 @@ while :; do /bin/busybox sleep 1; done
     serial = folder/'serial.log'
     with serial.open('wb') as stream:
         process = subprocess.Popen(list(map(str,argv)), stdout=stream, stderr=subprocess.STDOUT)
-        deadline = time.monotonic()+1800
+        started=time.monotonic();deadline=started+1800
+        booted=False
         while process.poll() is None and time.monotonic() < deadline:
             with serial.open('rb') as reader:
                 reader.seek(max(0, serial.stat().st_size-8192)); tail = reader.read()
+                if not booted:
+                    reader.seek(0);booted=b'WK_CPUS=' in reader.read(65536)
+            booted |= b'WK_CPUS=' in tail
             if b'WK_COMPLETE' in tail: break
+            # Observed guest 90 spun before Linux output for over eight minutes.
+            # Bound transport startup, retaining its raw serial and retrying
+            # its loads; this never labels a body as verifier-rejected.
+            if not booted and time.monotonic()-started>120: break
             time.sleep(.5)
         if process.poll() is None:
             process.terminate()
@@ -491,7 +505,7 @@ while :; do /bin/busybox sleep 1; done
     rc = process.returncode; text = serial.read_text(errors='replace')
     packed(run/'kvm'/f'{number}.serial.gz', (json.dumps({'argv':list(map(str,argv)), 'rc':rc})+'\n').encode()+text.encode())
     if 'WK_COMPLETE' not in text:
-        shutil.rmtree(folder); raise RuntimeError(f'KVM batch {number} incomplete, rc={rc}')
+        shutil.rmtree(folder); raise GuestIncomplete(f'KVM batch {number} incomplete, rc={rc}; booted={booted}')
     data = decode_results(text)
     (run/'kvm'/f'{number}.tar.gz').write_bytes(data)
     results = {}
@@ -578,7 +592,11 @@ def verify_all(build, run, indices, rows, jobs, batch_size):
             futures = [pool.submit(guest, build, run, b,
                 n if not attempt else f'retry-{attempt}-{n}', cpus) for n, b in enumerate(batches)]
             for f in as_completed(futures):
-                for index, measured in f.result().items():
+                try: results=f.result()
+                except GuestIncomplete as error:
+                    print(f'guest boot/transport incomplete; raw serial retained; retry only missing loads: {error}',flush=True)
+                    continue
+                for index, measured in results.items():
                     raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
                     if CACHE is not None: rows[index]['verdict_cache_key'] = keys[index]
                     apply_verdict(rows[index], measured, raw, libbpf)

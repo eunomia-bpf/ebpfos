@@ -172,6 +172,9 @@ plugin replaced. It audits every row, records total elapsed time in
 report. Benchmark tables retain their actual frozen compiler identities and
 are excluded from subsequent production delta baselines. This does not start
 a competing full batch or copy canonical assets.
+The observed pre-Linux guest boot stall has a two-minute startup watchdog;
+raw serial output is preserved and only missing loads are retried. A guest
+transport failure never becomes a function rejection or a cached verdict.
 
 Batch regression checks:
 
