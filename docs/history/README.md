@@ -51,6 +51,7 @@ Prototype diagnostics follow the lane records.
 | Native history recovery | [Record](2026-10-10-proto-native-history-recovery-rounds.md) |
 | Futex address reuse | [Record](2026-10-10-proto-futex-address-reuse-rounds.md) |
 | Native direct history prototype | [Record](2026-10-10-proto-native-direct-history-rounds.md) |
+| Futex unmapped waiter prototype | [Record](2026-10-10-proto-futex-unmapped-waiter-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
 ## Stopped experiments
