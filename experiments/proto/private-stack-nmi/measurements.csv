@@ -1,0 +1,19 @@
+run,implementation,record,instance,mode,insns,jit_bytes,processed,cpu,task_attempts,reported_task_calls,reported_task_errors,nmi_attempts,reported_nmi_calls,reported_nmi_errors,recursion_misses,fires,outer_live,timeouts,missing_regs,not_nmi,irq_enabled,changed_state,stack_depth,private_outer,private_inner,elapsed_ns,failures,status,error
+px3-private-stack-nmi-20261010-01,native,result,,0,,,,0,256,256,0,0,0,0,0,256,0,256,0,0,0,0,0,0,0,10907640218,,,
+px3-private-stack-nmi-20261010-01,native,done,,,,,,,,,,,,,,,,,,,,,,,,,2,,
+px3-private-stack-nmi-20261010-01,native,exit,,,,,,,,,,,,,,,,,,,,,,,,,,1,
+px3-private-stack-nmi-20261010-01,,error,,,,,,,,,,,,,,,,,,,,,,,,,,,guest failed; see linux-console.log.gz
+px3-private-stack-nmi-20261010-02,,error,,,,,,,,,,,,,,,,,,,,,,,,,,,"Command '['make', '-s', '-C', '/workspaces/repository/kernel', 'O=/workspaces/repository/.build/kvm-test-kernel-x86_64', 'M=/workspaces/repository/results/px3-private-stack-nmi-20261010-02/build-ghpvhfmc/module', '-j2', 'modules']' returned non-zero exit status 2."
+px3-private-stack-nmi-20261010-02,,undefined_symbol,,,,,,,,,,,,,,,,,,,,,,,,,,,__SCT__apic_call_send_IPI
+px3-private-stack-nmi-20261010-02,,undefined_symbol,,,,,,,,,,,,,,,,,,,,,,,,,,,__SCK__apic_call_send_IPI
+px3-private-stack-nmi-20261010-03,native,result,,0,,,,0,256,256,0,256,256,0,0,256,256,0,0,0,0,0,0,0,0,9325490,,,
+px3-private-stack-nmi-20261010-03,native,done,,,,,,,,,,,,,,,,,,,,,,,,,0,,
+px3-private-stack-nmi-20261010-03,native,exit,,,,,,,,,,,,,,,,,,,,,,,,,,0,
+px3-private-stack-nmi-20261010-03,bpf,program,0,,215,1093,,,,,,,,,,,,,,,,,,,,,,,
+px3-private-stack-nmi-20261010-03,bpf,program,1,,215,1093,,,,,,,,,,,,,,,,,,,,,,,
+px3-private-stack-nmi-20261010-03,bpf,result,,1,,,,0,256,256,0,256,0,0,256,256,256,0,0,0,0,0,344,1,1,8711340,,,
+px3-private-stack-nmi-20261010-03,bpf,result,,2,,,,0,256,256,0,256,256,0,0,256,256,0,0,0,0,0,344,1,1,8893560,,,
+px3-private-stack-nmi-20261010-03,bpf,done,,,,,,,,,,,,,,,,,,,,,,,,,0,,
+px3-private-stack-nmi-20261010-03,bpf,exit,,,,,,,,,,,,,,,,,,,,,,,,,,0,
+px3-private-stack-nmi-20261010-03,bpf,verifier,0,,,,531,,,,,,,,,,,,,,,,,,,,,,
+px3-private-stack-nmi-20261010-03,bpf,verifier,1,,,,531,,,,,,,,,,,,,,,,,,,,,,
