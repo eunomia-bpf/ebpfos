@@ -33,3 +33,8 @@ documentation_check,source,b1302b2c6146ee87fbb6046edec60542fac96bd3,checks.log.g
 documentation_check,updated_lane_files,6,checks.log.gz
 documentation_check,verdict,PASS,checks.log.gz
 documentation_check,earlier_failures_before_repairs,0,checks.log.gz
+publication_check,initial_missing_committed_entries,4,index-publication-check.log.gz
+publication_check,manual_entries_added,4,index-publication-check.log.gz
+publication_check,unique_index_targets_after_repair,822,index-publication-check.log.gz
+publication_check,missing_committed_entries_after_repair,0,index-publication-check.log.gz
+publication_check,verdict,PASS,index-publication-check.log.gz

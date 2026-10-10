@@ -218,6 +218,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 ## Verification model
 
+- [The stock private-stack guard skipped every same-program NMI call](lessons/private-stack-nmi-work-suppression.md) — Intact outer storage accompanied omitted nested work in the shared-program control, so preservation alone did not establish faithful entry.
+
 - [An exception return admitted another NMI onto a live IST stack](lessons/nmi-exception-return-live-stack.md) — Exception return allowed nesting before outer NMI completion, corrupting a reused IST stack in the fixed-top control.
 
 - [An exact source progress count lost its useful range in the final recipe](lessons/population-count-range-reformation.md) — Optimization reformed count and scan operations, leaving a faithful scoped candidate rejected under unchanged proof budgets.
@@ -358,6 +360,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Components and switching
+
+- [A socket queue can retain a file with no installed descriptor or active call](lessons/px1-scm-rights-queued-file.md) — Queued ancillary references preserved an open file description after its last installed descriptor closed.
 
 - [Exec ends a sibling call without replacing a surviving file's operations](lessons/px1-pipe-reader-exec.md) — Successful exec removed an entered sibling while unflagged files retained their original layout and methods.
 - [A failed exec attempt is not a call or file lifetime boundary](lessons/px1-pipe-reader-exec-failure.md) — A failed exec attempt did not establish the successful-exec cleanup or descriptor-release boundary.
@@ -511,6 +515,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Measurement
+
+- [Smaller shared loop groups saved text without a consistent BPF timing gain](lessons/px2-loop-shared-group-width.md) — Eight-step groups reduced measured JIT text while mixed-input BPF timing spanned zero and native timings worsened.
 
 - [Multiple distinct callers amortized a shared effectful body's text](lessons/px2-loop-shared-body-reuse.md) — Whole-program helper costs lost text for one tested caller and saved it for multiple distinct callers without timing or kernel-wide credit.
 - [One common ELF helper did not share JIT text across loaded entries](lessons/px2-entry-helper-text-sharing.md) — A helper shared in the object was still compiled into each separately loaded entry's JIT closure.
@@ -695,6 +701,8 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 
 
 ## Infrastructure
+
+- [The selected self-IPI method did not construct an NMI request](lessons/x2apic-self-ipi-nmi-request.md) — Observed handler delivery and the selected APIC driver distinguished a failed vector-only setup from the corrected NMI request.
 
 - [Overlapping session snapshots were treated as divergent tasks](lessons/append-only-session-merge-collisions.md) — Count addition rejected identical or append-only versions of the same development history.
 - [An explicit compiler input was still treated as a build output](lessons/explicit-compiler-path-built-as-output.md) — An unconditional producer dependency rebuilt an overridden executable path.
