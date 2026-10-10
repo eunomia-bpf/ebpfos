@@ -32,6 +32,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
 - [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
+- [A narrow asm input did not define the whole physical register](lessons/narrow-asm-input-upper-register-bits.md) — A native STOSQ comparison rejected zero-extension of a live i32 AX input.
 - [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
 - [Empty assembly was counted as an unmapped machine instruction](lessons/empty-asm-preflight.md) — Correcting 49 excluded closures repaired the original global census.
 - [Whole closures hid local compiler progress](lessons/per-function-compilation.md) — Per-function units expose failures while complete callee closure remains a separate requirement.
@@ -72,6 +73,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [Feature selection and the native oracle had to match the guest](lessons/configured-machine-features.md) — Configured alternatives and unsupported AVX instructions limited conclusions.
 - [Lifting vector code exposed BPF stack limits](lessons/assembly-stack-and-vectors.md) — Emitted IR was progress, but large private frames still failed stock-scale compilation.
 - [Optimization reconstructed an unsupported dynamic copy intrinsic](lessons/memory-loop-idiom-reformation.md) — O2 recreated memcpy or overlapping memmove after the first expansion.
+- [Bit-count IR returned to an unsupported backend operation](lessons/bit-count-backend-reformation.md) — BSR/TZCNT needed source zero semantics and final target-codegen checks.
 - [A valid high-alignment copy crashed LLVM’s BPF expander](lessons/bpf-memcpy-access-alignment.md) — Supported access alignment preserved full copies while large lengths still needed loops.
 - [A helper scratch slot became a dynamic BPF stack allocation](lessons/static-helper-scratch-allocation.md) — DIV remainder storage at conditional callsites failed backend emission.
 - [Redundant stack saves emitted an invalid BPF register](lessons/fixed-frame-stacksave-r11.md) — Fixed entry frames retained stacksave/restore that selected R11 moves.
@@ -492,6 +494,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 - [Kernel command-line text was counted as a panic](lessons/kernel-commandline-versus-failure-record.md) — Searching boot logs for a failure word can match configuration text rather than a failure event.
 - [Repeated run-ID expansion could split host and guest outputs](lessons/recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
 - [BTF generation crashed with the default debug format](lessons/btf-generator-debug-format-crash.md) — A kernel compiler build can reach BTF generation and crash in the debug-information tool.
+- [Distilled module BTF had several matching base types](lessons/distilled-module-btf-ambiguity.md) — IRQ fixtures failed at module load before exercising their gate.
 - [Citations remained undefined without a bibliography command](lessons/missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
 - [Fixing the Dockerfile path would have broken its build context](lessons/dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
 - [The workload command used an unsupported argument format](lessons/unsupported-cli-option-syntax.md) — Similar-looking command-line tools accept different option and list formats.
