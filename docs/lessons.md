@@ -508,7 +508,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Resolved component call contracts](lessons/component-call-contract-loss.md) — Preserve target identity and checked boundaries through later dispatch, binding and linkage repair.
 - [Private membership was mistaken for an exported implementation](lessons/component-export-ownership.md) — A private body copy created a false competing callable provider.
 - [A callback declaration was counted as a local provider body](lessons/declaration-only-callback-provider.md) — A declaration in an ops slot is an import; only a real definition supplies a local member body.
-- [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Explicit member and export lists omitted retained helper bodies and their real callees.
+- [Component extraction lost required private source bodies](lessons/retained-local-closure.md) — Existing-call walks and explicit root lists omitted discarded-call dependencies and retained helper callees.
 - [A dead declaration still created a native data BTF relocation](lessons/unused-native-extern-metadata.md) — A metadata-only dependency must be distinguished from a reachable source access.
 - [A closed provider slice replaced a full source translation unit](lessons/provider-slice-versus-full-unit.md) — One helper’s slice hid six sibling callbacks needed by another component.
 - [Retained helpers collided across entry caches](lessons/retained-body-coalescing.md) — Equivalent source bodies needed destination-space comparison while changed callback metadata still refused.
