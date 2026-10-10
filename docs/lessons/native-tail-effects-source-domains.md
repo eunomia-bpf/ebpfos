@@ -10,7 +10,7 @@ This is a host compiler diagnostic, with no KVM, verifier admission or different
 
 ## Root cause
 
-Knowing where MC instructions write does not justify their mapping onto every caller-side source type. The tail's selected prototype is narrower than the recorded source domains. Inference: keeping only the selected identity would understate effects and could falsely remove an unknown writer from target discovery; the refused candidate installed no such closure. [Actual domains and refusal](../../experiments/sc-static-calls/native-write-footprint.csv).
+Knowing where MC instructions write does not justify their mapping onto every caller-side source type. The tail's selected prototype is narrower than the recorded source domains. Inference: keeping only the selected identity would understate effects and could falsely remove an unknown writer from target discovery; the refused candidate installed no such closure. [Actual domains and refusal](../../experiments/sc-static-calls/native-write-footprint-20261010.csv).
 
 ## Options and trade-offs
 
