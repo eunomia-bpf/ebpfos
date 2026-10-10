@@ -9,7 +9,7 @@ import sys
 import tarfile
 from collections import defaultdict
 
-from report import cause, compiler_cause, owner, history_archives
+from report import cause, compiler_cause, owner, history_archives, previous_gradients
 from retention import RawDirectory, load_records
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -198,10 +198,10 @@ def audit(run):
 
         old_identity = previous_value(previous, 'identity.json.gz')
         assert comparison == {key: old_identity['input'][key] for key in comparison}
-        old_rows = previous_value(previous, 'per-function.jsonl.gz', True)
+        before_sets = previous_gradients(previous)
         delta_evidence = dict(previous=summary['previous'], gradients={})
         for metric in ['compiled', 'admitted', 'closure_complete']:
-            before = {row['function'] for row in old_rows if row[metric]}
+            before = before_sets[metric]
             after = {row['function'] for row in original if row[metric]}
             assert len(after) - len(before) == summary['delta'][metric]
             delta_evidence['gradients'][metric] = dict(net=len(after) - len(before),

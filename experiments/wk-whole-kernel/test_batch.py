@@ -20,7 +20,7 @@ import report
 import audit as batch_audit
 from subprograms import verdicts, collect_evidence, configure_names, source_name
 from retention import RawDirectory, bundle_raw, prune
-from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta
+from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta, previous_gradients
 
 
 class RawAuditReader(unittest.TestCase):
@@ -738,11 +738,14 @@ processed 12 insns (limit 1000000)
                 for row in before: stream.write(json.dumps(row)+'\n')
             expected = {key:dict(net=1, gained=2, lost=1)
                         for key in ['compiled','admitted','closure_complete']}
+            expected_names = dict(compiled={'a','b'}, admitted={'a','b'}, closure_complete={'a'})
             self.assertEqual(gradient_delta(iter(after),previous),expected)
+            self.assertEqual(previous_gradients(previous),expected_names)
             prune(root,publisher=lambda *args:None)
             import shutil
             shutil.rmtree(previous)
             self.assertEqual(gradient_delta(iter(after),previous),expected)
+            self.assertEqual(previous_gradients(previous),expected_names)
 
             # Shared disk cleanup can bundle the entire compact history too.
             history = root/'wk-history'
@@ -751,9 +754,19 @@ processed 12 insns (limit 1000000)
             shutil.rmtree(history)
             self.assertEqual([r['compiled'] for r in previous_reports(root,'wk-20261008T000002Z')],[2])
             self.assertEqual(gradient_delta(iter(after),previous),expected)
+            self.assertEqual(previous_gradients(previous),expected_names)
             self.assertFalse(history.exists())
             self.assertEqual(batch_audit.previous_value(previous,'summary.json.gz')['compiled'],2)
             self.assertEqual(batch_audit.previous_value(previous,'per-function.jsonl.gz',True),before)
+
+    def test_gradient_projection_checks_footer_after_selected_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            previous = Path(tmp)
+            row = dict(function='root', compiled=True, admitted=True, closure_complete=True,
+                       blocking_callees=['unused'] * 1000)
+            encoded = gzip.compress((json.dumps(row)+'\n').encode())
+            (previous/'per-function.jsonl.gz').write_bytes(encoded + gzip.compress(b'trailing')[:-4])
+            with self.assertRaises(EOFError): previous_gradients(previous, {'root'})
 
     def test_cohort_delta_uses_source_names_when_prepared_ids_move(self):
         with tempfile.TemporaryDirectory() as tmp:

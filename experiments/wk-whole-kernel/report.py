@@ -368,18 +368,19 @@ def previous_reports(results, before, inputs=None):
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
 
 
-def gradient_delta(rows, previous, names=None):
-    """Count gains and losses by source name without retaining old closure lists."""
+def gradient_sets(rows, names=None):
+    """Retain just source names for the three published gradients."""
     metrics = ('compiled', 'admitted', 'closure_complete')
-    before = {key:set() for key in metrics}
-    after = {key:set() for key in metrics}
+    result = {key:set() for key in metrics}
+    for row in rows:
+        if names is not None and row['function'] not in names: continue
+        for metric in metrics:
+            if row[metric]: result[metric].add(row['function'])
+    return result
 
-    def collect(stream, sets):
-        for row in stream:
-            if names is not None and row['function'] not in names: continue
-            for key in metrics:
-                if row[key]: sets[key].add(row['function'])
 
+def previous_gradients(previous, names=None):
+    """Stream direct or archived evidence without retaining dependency arrays."""
     previous = Path(previous)
     table = previous / 'per-function.jsonl.gz'
     try:
@@ -390,17 +391,23 @@ def gradient_delta(rows, previous, names=None):
             for member in archive:
                 if member.name == 'per-function.jsonl.gz':
                     with gzip.open(archive.extractfile(member), 'rt') as stream:
-                        collect(map(json.loads, stream), before)
+                        before = gradient_sets(map(json.loads, stream), names)
                     break
             else: raise ValueError(f'{name}: retained per-function table missing')
             break
         else: raise FileNotFoundError(table)
     else:
-        with saved: collect(map(json.loads, saved), before)
-    collect(rows, after)
+        with saved: before = gradient_sets(map(json.loads, saved), names)
+    return before
+
+
+def gradient_delta(rows, previous, names=None):
+    """Count gains and losses by source name without retaining old closure lists."""
+    before = previous_gradients(previous, names)
+    after = gradient_sets(rows, names)
     return {key:dict(net=len(after[key])-len(before[key]),
                      gained=len(after[key]-before[key]), lost=len(before[key]-after[key]))
-            for key in metrics}
+            for key in before}
 
 
 def failure_clusters(rows, auxiliary=()):

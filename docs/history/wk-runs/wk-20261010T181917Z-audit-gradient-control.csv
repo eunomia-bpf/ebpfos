@@ -1,0 +1,80 @@
+kind,name,value,detail
+host_audit_before,elapsed_seconds,163.8197342036292,full saved 162136; same raw records and named delta
+host_audit_before,peak_rss_kib,8006616,full saved 162136; same raw records and named delta
+host_audit_before,audit_and_named_delta_equal,True,full saved 162136; same raw records and named delta
+host_audit_before,compiler_calls,0,full saved 162136; same raw records and named delta
+host_audit_before,new_kvm_calls,0,full saved 162136; same raw records and named delta
+host_audit_after,elapsed_seconds,152.2256822474301,full saved 162136; same raw records and named delta
+host_audit_after,peak_rss_kib,6060612,full saved 162136; same raw records and named delta
+host_audit_after,audit_and_named_delta_equal,True,full saved 162136; same raw records and named delta
+host_audit_after,compiler_calls,0,full saved 162136; same raw records and named delta
+host_audit_after,new_kvm_calls,0,full saved 162136; same raw records and named delta
+unchanged_full_audit,auxiliary,355,both arms equal
+unchanged_full_audit,blocking_callee_rank,True,both arms equal
+unchanged_full_audit,cached_load_records,13652,both arms equal
+unchanged_full_audit,closure_complete,2699,both arms equal
+unchanged_full_audit,closure_fixed_point_rounds,6,both arms equal
+unchanged_full_audit,cluster_partition_and_rank,True,both arms equal
+unchanged_full_audit,compiled,13964,both arms equal
+unchanged_full_audit,compiled_binding_rank,True,both arms equal
+unchanged_full_audit,compiler_failures_matching_raw_logs,7128,both arms equal
+unchanged_full_audit,failed_body_evidence,1114,both arms equal
+unchanged_full_audit,failed_loads_retaining_global_success,213,both arms equal
+unchanged_full_audit,first_image_baseline,False,both arms equal
+unchanged_full_audit,kvm_archives,5,both arms equal
+unchanged_full_audit,kvm_loads,14117,both arms equal
+unchanged_full_audit,original,20965,both arms equal
+unchanged_full_audit,own_body_admitted,2910,both arms equal
+unchanged_admitted_delta,gained,6,same canonical baseline 132432
+unchanged_admitted_delta,lost,0,same canonical baseline 132432
+unchanged_admitted_delta,net,6,same canonical baseline 132432
+unchanged_closure_complete_delta,gained,3,same canonical baseline 132432
+unchanged_closure_complete_delta,lost,0,same canonical baseline 132432
+unchanged_closure_complete_delta,net,3,same canonical baseline 132432
+unchanged_compiled_delta,gained,32,same canonical baseline 132432
+unchanged_compiled_delta,lost,0,same canonical baseline 132432
+unchanged_compiled_delta,net,32,same canonical baseline 132432
+unchanged_named_compiled_gained,__arg_track_join,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,__simple_unlink,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,arg_merge_offsets,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,bpf_get_inode,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,bpf_mkdir,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,bpf_mkobj_ops,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,bpf_symlink,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,build_open_how,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,fill_from_stack,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,fsstack_copy_attr_all,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,inode_set_ctime_current,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,inode_set_ctime_to_ts,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,inode_update_time,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,kernfs_refresh_inode,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,make_bad_inode,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,nullfs_fs_fill_super,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,proc_pid_make_inode,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,proc_setup_self,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,proc_setup_thread_self,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,pseudo_fs_fill_super,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,ramfs_mknod,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,ramfs_symlink,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,rtc_ktime_to_tm,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,setattr_copy,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,shmem_mknod,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,shmem_setattr,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,shmem_truncate_range,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,simple_fill_super,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,simple_inode_init_ts,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,simple_link,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,simple_rename_timestamp,1,both full auditors reproduce this source-name delta
+unchanged_named_compiled_gained,tracefs_get_inode,1,both full auditors reproduce this source-name delta
+unchanged_named_admitted_gained,acpi_is_pnp_device,1,both full auditors reproduce this source-name delta
+unchanged_named_admitted_gained,build_open_how,1,both full auditors reproduce this source-name delta
+unchanged_named_admitted_gained,copy_cpu_funcs,1,both full auditors reproduce this source-name delta
+unchanged_named_admitted_gained,in_gate_area,1,both full auditors reproduce this source-name delta
+unchanged_named_admitted_gained,set_sched_topology,1,both full auditors reproduce this source-name delta
+unchanged_named_admitted_gained,topology_reset_possible_cpus_up,1,both full auditors reproduce this source-name delta
+unchanged_named_closure_complete_gained,build_open_how,1,both full auditors reproduce this source-name delta
+unchanged_named_closure_complete_gained,copy_cpu_funcs,1,both full auditors reproduce this source-name delta
+unchanged_named_closure_complete_gained,topology_reset_possible_cpus_up,1,both full auditors reproduce this source-name delta
+host_tests,passed,117,WK unittest discovery; 0.939 seconds
+whole_workflow_single_plugin,elapsed_seconds,1520.382800953,prior loop-counts.so replay; distinct from this host audit
+current_multi_artifact_cache_close,elapsed_seconds,7047.634801538661,completed 162136; excludes preflight and later GC/build cleanup

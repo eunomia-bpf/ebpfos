@@ -16,6 +16,29 @@ The old [audit reader](../../experiments/wk-whole-kernel/audit.py) first decompr
 
 Report refresh retained both the archive's byte payloads and the parser's decoded log strings across all complete records. The shared reader now lives in [retention.py](../../experiments/wk-whole-kernel/retention.py) and is used by both audit and [report.py](../../experiments/wk-whole-kernel/report.py). The report applies the existing parser per complete triplet; stable load-ID attribution still happens after parsing. New report controls retain named successes from an interleaved failed load and reject damaged data beyond tar EOF, alongside the existing incomplete-retry controls. The full comparison uses untrimmed row dictionaries; its RSS reduction is not inferred from a smaller input projection.
 
+## Previous-gradient retention recurrence, 2026-10-10
+
+The audit still materialized every previous per-function dictionary just to
+compare compiled, admitted and closure-complete source names. Its dependency
+arrays duplicated most of the retained memory. The [complete saved-audit
+control/CSV](../history/wk-runs/wk-20261010T181917Z-audit-gradient-control.md) streams that baseline
+through the report's existing name-set comparison instead. Both host arms
+reproduce all 14,117 real saved stock loads, 1,114 named rejection records,
+7,128 raw compiler failures, full cause/blocker ranks, six closure rounds and
+the exact +32/+6/+3 named delta with zero losses. Raw
+`results/wk-20261010T181917Z/audit-gradient-control/` retains sources, expected
+and actual records and the control; no compiler or fresh guest is invoked.
+
+Complete-process peak RSS is 8,006,616→6,060,612 KiB,
+and the single sequential host clocks are
+163.819734→152.225682s amid active shared work.
+This measures memory reduction, not a typical incremental-rerun speedup;
+the full single-plugin observation remains 25.34 minutes. All 117 WK host
+tests pass, including archive/bundled-history named deltas and a damaged
+footer after the selected source name. Current raw rows remain complete;
+only the audit's previous-comparison retention changes. This recurs within
+the existing whole-input retention problem and adds no new verifier rule.
+
 ## Options and trade-offs
 
 Keeping an entire decoded archive simplifies later access but increases memory and repeated decoding. Streaming complete records reduces that storage at the cost of pending-record bookkeeping; incomplete killed-loader records still need the existing retry handling. Stopping at tar end alone could miss a bad gzip trailer, so the reader must finish the compressed stream. A faster diagnostic that drops members or changes named attribution would not preserve the measured evidence. These Python audit choices change no Linux semantics, BPF bodies, stock rules/budgets or runtime performance. They fit [Design P9 and Measurement](../design.md): reuse exact retained evidence and measure host costs separately from incremental compiler time.
