@@ -210,6 +210,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A failed state read was replaced with plausible zeros](lessons/unreadable-state-zero-fill.md) — A failed diagnostic read must remain unknown.
 - [Publication success was reported as workload success](lessons/publication-workload-oracle.md) — A root publication, a running virtual machine or a repository test pass does not establish that the requested application executed.
 - [A successful callee was mistaken for the named root](lessons/global-verification-attribution.md) — Own-body admission needs the stock verifier’s success for that function.
+- [An early stock checkpoint was not a whole-image delta](lessons/partial-stock-cohort-scope.md) — Prioritized subset verdicts provided feedback while complete admission and closure metrics remained pending.
+- [A compiled callee was absent from its open load group](lessons/missing-load-group-bodies.md) — Inventory emission and loaded body availability differed, leaving the named caller unmeasured.
 - [Crossing failure causes with idiom sets hid the largest cluster](lessons/failure-cause-clustering.md) — Candidate labels fragmented one compiler cause into many rows.
 - [A resolved name was counted before its targets were followed](lessons/barrier-dependency-closure.md) — Static-call graph correction reduced an apparent 4,998 removals to 53.
 - [A -524 test-run return was not execution](lessons/test-run-not-execution.md) — Stock admission and unsupported syscall test-run needed separate results.

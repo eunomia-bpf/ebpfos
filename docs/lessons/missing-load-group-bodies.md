@@ -1,0 +1,29 @@
+# A compiled callee was absent from its open load group
+
+A function's successful BPF emission does not guarantee that a load contains every body required to check it. A callee can be compiled in the inventory yet absent from a selected open load group, so a libbpf failure must not be reported as the caller's verifier rejection or as proof that the immediate callee never compiled.
+
+## What happened
+
+On 2026-10-10 [71eb9723](https://github.com/eunomia-bpf/ebpfos/commit/71eb9723) reported three further compilation gains with no measured own-body admission. `arg_track_join` and `__free_by_rcu` emitted 475 and 28 slots, but their loads lacked `arg_join_imprecise` and `do_call_rcu_ttrace` respectively. Those immediate callees were compiled in the inventory but absent from the open groups; the roots also reached 1,266 and 1,304 uncompiled/unavailable transitive dependencies. Libbpf reported missing BTF externs before checking their own bodies.
+
+`clear_stack_for_all_offs` emitted 320 slots but was not checked after a different global's return-ABI error in a saturated log. Two complete raw verdicts were reusable; the transient log-capacity result remained uncached. Evidence: `results/wk-newly-compiled-stock-20261010/summary.json.gz`, including its explicit `load_scope_note`, and [WK report](../../experiments/wk-whole-kernel/STATUS.md). No placeholder bodies or execution were used.
+
+## Root cause
+
+Compilation inventory, supplied load object and transitive dependency closure are different sets. The retained summary identifies absent loaded definitions separately from uncompiled downstream dependencies and records `not_checked` for the named roots.
+
+## Options and trade-offs
+
+Loading only the root is small but cannot satisfy BPF_PROG_LOAD's required actual callee bodies. Supplying the available faithful group can permit independent checks, at greater preparation, object size and stock proof cost; unavailable dependencies remain open. Empty stand-ins or native bindings might hide preparation failures but violate the source and current architecture. Reporting the root as unmeasured preserves the gradient's meaning while retaining the compilation gain. This fits [Design P3/P4/P9](../design.md) and supplies no performance claim.
+
+## Decision and rule location
+
+[Design Measurement](../design.md) separates own-body checks from closure completeness; [AGENTS.md](../../AGENTS.md) requires honest raw failures. These rows remain unmeasured until their actual named checks run. Available-body grouping and unresolved closures remain WK work.
+
+## Notice it early
+
+Compare inventory presence with definitions in the actual load object, then locate the named function's verifier section. Distinguish missing immediate bodies, uncompiled transitive dependencies, another global's rejection and the root's own verdict.
+
+## Related lessons
+
+[Global verification attribution](global-verification-attribution.md), [barrier dependency closure](barrier-dependency-closure.md), [partial cohort scope](partial-stock-cohort-scope.md), [extracted global definition](extracted-global-definition.md).
