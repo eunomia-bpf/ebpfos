@@ -17,6 +17,6 @@ Standalone fixture/oracle C bodies remain diagnostics; no kfifo ownership or
 complete lifecycle admission is claimed. Missing bodies and compiler failures
 remain visible. The lifter and section passes stay.
 
-[Previous description](../../docs/history/toolchain-before-end-state/kfifo-postcodegen/SOURCE-COMPILER.md)
-and [earlier measurements](../../docs/history/toolchain-before-end-state/kfifo-source-closure.md)
+[Previous description](../../toolchain-before-end-state/kfifo-postcodegen/SOURCE-COMPILER.md)
+and [earlier measurements](../../toolchain-before-end-state/kfifo-source-closure.md)
 are historical; their guest recipes are not current instructions.
