@@ -1,0 +1,2 @@
+run,status,completed_rows,fail_stage,fail_errno,exit_status,module_summary_count,warning_count,oops_count,bug_count
+px1-mapping-retry-copy-20261010a,fixture_assertion_failed,0,cold-retry-calls-new-method,9,1,0,0,0,0
