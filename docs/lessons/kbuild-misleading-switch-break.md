@@ -1,5 +1,15 @@
 # A switch break on an else line stopped the native build
 
+An unconditional switch `break` placed at an `else` indentation can stop a
+native prototype build under Kbuild's warning policy. Such a build failure
+supplies no instruction, verifier or guest result.
+
+## What happened
+
+On 2026-10-10,
+[commit e4bbb316](https://github.com/eunomia-bpf/ebpfos/commit/e4bbb316225595122cc17c54c275a853dc55199b)
+published both attempts and their separate outcomes.
+
 The first [double-shift prototype](../../experiments/proto/double-shift-count-domain/README.md)
 failed before guest execution because each multiline if/else ended with
 `else DOUBLE(...); break;` at the else indentation. The switch break was
@@ -12,6 +22,24 @@ source in `initial-probe.c.gz`, complete build log, commands and frozen
 build-source archive. The [combined CSV](../../experiments/proto/double-shift-count-domain/measurements.csv)
 preserves three build-error rows and the original CalledProcessError.
 No kernel module, guest console or execution result came from that attempt.
+
+## Root cause
+
+The layout concealed the actual unconditional switch control transfer from a
+reader. GCC rejected that misleading layout rather than the arithmetic
+instructions under test; the linked diagnostics name all three cases.
+
+## Options and trade-offs
+
+Moving the break to its own switch-indented line takes little effort and keeps
+the actual C control flow and assembly unchanged. Adding braces can also make
+scope explicit, but needs a check that the break stays unconditional. Disabling
+the warning saves editing while retaining the confusing layout and weakening
+the build's diagnostic value. No option establishes BPF acceptance or a runtime
+performance change. Clear source layout fits the native-oracle role in
+[design](../design.md); only the successful guest can supply execution evidence.
+
+## Decision and rule location
 
 Separating the break onto its own switch-indented line repaired the layout.
 The arithmetic metadata was also completed for zero-count expected carry;
@@ -26,3 +54,16 @@ This is a prototype build fact, not an instruction failure or BPF rejection.
 Use layout that exposes the actual switch control flow before interpreting
 a build result as execution evidence. [AGENTS.md](../../AGENTS.md) owns honest
 failure/evidence reporting; no new repository rule or product change is needed.
+
+## Notice it early
+
+Read the first compiler diagnostic and distinguish build return 2 from a guest
+workload verdict. Retain the first source/logs and identify all edits before
+crediting a subsequent run, including the independent expected-carry metadata
+repair in this case.
+
+## Related lessons
+
+[Double-shift defined counts](double-shift-width-and-defined-count.md) records
+the successful native experiment; [builds are not runs](builds-are-not-runs.md)
+records the broader evidence distinction.
