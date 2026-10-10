@@ -1,35 +1,11 @@
-# lessons-frames-and-segment-state-review-20261010
+# Completed frame and segment-state source review
 
-Recorded 2026-10-10 from `results/lessons-frames-and-segment-state-review-20261010`. Run date 2026-10-10 (name); lane LESSONS. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/lessons-frames-and-segment-state-review-20261010/`. LS reads the fixed source interval from `4763ec117` through `2288f209`, retaining complete delta bodies, selected data analyses, primary producer readings and scoped compiler patches. The [source and publication scope](lessons-frames-and-segment-state-review-20261010.review-scope.csv) preserves membership boundaries, later index-only readings and actual document-check observations. Large complete patches remain compressed reading inputs, rather than key-data cells; omitting them from small CSVs is not missing execution evidence.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is lessons frames and segment state review 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The pushed [completed assessment](../2026-10-10-lessons-frames-and-segment-state-followup.md) and [producer CSV](../2026-10-10-lessons-frames-and-segment-state-followup.csv) distinguish contextual frame proof from original backend admission, visible selectors from hidden FS state, and pipe-reference callbacks from stored future targets. Later append, timing-window and TSC label publications were read only for indexing. Documentation membership/checks do not imply every original experiment binary was inspected or every historical register reread.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: the review is complete within its stated source and publication boundaries, resolving the initial collection hold. It adds no compiler run, KVM execution, stock admission, performance measurement or WK gain. Historical missing raw and removed documents remain separate from current availability.
 
-Observed results (source statements, including failed attempts):
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-- `lessons-frames-and-segment-state-review-20261010/full-delta-commit-bodies.txt.gz`: docs(data): index the scoped core result and pending age cutoff
-- `lessons-frames-and-segment-state-review-20261010/full-delta-commit-bodies.txt.gz`: proto: measure admitted private-step argument-order cycles
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 5 regular files and read 6 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz: scalar complete_chronological_delta too large for a key-data record
-- lessons-frames-and-segment-state-review-20261010/primary-reading-and-patches.json.gz: scalar complete_scoped_compiler_patch too large for a key-data record
-
-CSV extracts: [lessons-frames-and-segment-state-review-20261010.001.csv](lessons-frames-and-segment-state-review-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
