@@ -1,0 +1,9 @@
+case,shape,style,global_linkage,rc,errno,comparisons,emitted_slots,translated_slots,callee_slots,jit_bytes,observed_calls,optimized_ir_calls,named_global_safe,verdict,processed_insns,processed_limit,max_states_per_insn,total_states,peak_states,mark_read,matched_comparisons,odd_count_cases,even_nonzero_count_cases,zero_count_cases,loaded_callee_matches_emitted,recurrence_multipliers,recurrence_addends
+static_tail_ascending,ascending,tail,0,0,22,4096,81,81,19,414,1,1,False,loaded,330,1000000,5,22,22,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_tail_ascending,ascending,tail,1,0,22,4096,81,81,19,414,1,1,True,loaded,259,1000000,3,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_head_ascending,ascending,head,0,0,22,4096,81,81,19,414,1,1,False,loaded,356,1000000,4,24,23,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_head_ascending,ascending,head,1,0,22,4096,81,81,19,414,1,1,True,loaded,259,1000000,3,12,12,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_tail_descending,descending,tail,0,0,22,4096,81,81,19,414,1,1,False,loaded,322,1000000,4,19,19,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_tail_descending,descending,tail,1,0,22,4096,81,81,19,414,1,1,True,loaded,259,1000000,3,11,11,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+static_head_descending,descending,head,0,0,22,4096,81,81,19,414,1,1,False,loaded,315,1000000,4,19,17,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
+global_head_descending,descending,head,1,0,22,4096,81,81,19,414,1,1,True,loaded,259,1000000,3,12,12,0,4096,2048,1496,552,True,1664525;2770643475625,1013904223;1687669940693298
