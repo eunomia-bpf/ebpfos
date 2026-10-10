@@ -79,16 +79,16 @@ static std::optional<BoundBitUpdate> decodeBitUpdate(CallBase *call,InlineAsm *a
       encoded.isImm()?unsigned(encoded.getImm()&(bits-1)):0};
 }
 // Shared unlocked updates remain one instruction. The original bit64
-// recipes 4/5 return zero; the separate carry descriptor returns the old bit.
+// recipes 4/5 return zero; separate carry/toggle descriptors return the old bit.
 // Binding that descriptor by name prevents an old image from receiving an
 // unsupported recipe merely because its original bit64 ABI matches.
-static bool liftLocalMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
+static bool liftLocalMemoryBitUpdate(CallBase *call,InlineAsm *assembly,
+                                     std::string *requirement=nullptr) {
   auto decoded=decodeBitUpdate(call,assembly,false);
-  if (!decoded || decoded->bits!=64 || !(decoded->set || decoded->clear)) return false;
+  if (!decoded || decoded->bits!=64) return false;
   bool flags=!decoded->binding.abi.outputs.empty();
-  unsigned descriptor=koperation_data::descriptorId(*call->getModule(),
-      flags?"local_bit64_carry":"bit64");
-  if (!descriptor) return false;
+  bool toggle=!(decoded->set || decoded->clear);
+  StringRef operation=toggle?"local_btc64":flags?"local_bit64_carry":"bit64";
   Value *memory=decoded->memory;
   bool scalarMemory=false;
   for (unsigned i=0;i<call->arg_size();++i) {
@@ -100,12 +100,18 @@ static bool liftLocalMemoryBitUpdate(CallBase *call,InlineAsm *assembly) {
     scalarMemory|=element && element->isIntegerTy(64);
   }
   if (!scalarMemory) return false;
+  unsigned descriptor=koperation_data::descriptorId(*call->getModule(),operation);
+  if (!descriptor) {
+    if (requirement) *requirement="KOperation binding missing: "+operation.str();
+    return false;
+  }
+  if (requirement) return true;
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   auto *barrier=InlineAsm::get(FunctionType::get(builder.getVoidTy(),false),"","~{memory}",true);
   if (decoded->binding.memoryClobber) builder.CreateCall(barrier);
   Value *index=decoded->index?decoded->index:builder.getInt64(decoded->immediateBit);
   Value *old=koperation_data::emitLocalBit64(builder,descriptor,memory,index,
-                                           decoded->clear,flags);
+                                           decoded->clear,flags,toggle);
   Value *result=call->getType()->isStructTy()?PoisonValue::get(call->getType()):nullptr;
   for (unsigned i=0;i<decoded->binding.abi.outputs.size();++i) {
     Value *carry=builder.CreateTrunc(old,builder.getInt1Ty());

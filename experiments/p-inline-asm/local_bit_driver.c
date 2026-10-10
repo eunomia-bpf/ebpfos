@@ -19,11 +19,19 @@ static __attribute__((noinline)) unsigned update(unsigned long *memory,long inde
 #ifdef LOCAL_BITS_CARRY_DRIVER
  unsigned cf,ncf,result;
  if(clear)asm volatile("btrq %3,%2" : "=@ccc"(cf),"=@ccnc"(ncf) : "m"(*memory),"r"(index) : "memory");
+#ifdef LOCAL_BITS_TOGGLE_DRIVER
+ else asm("btcq %3,%2" : "=@ccc"(cf),"=@ccnc"(ncf) : "m"(*memory),"r"(index) : "memory");
+#else
  else asm("btsq %3,%2" : "=@ccc"(cf),"=@ccnc"(ncf) : "m"(*memory),"r"(index) : "memory");
+#endif
  result=cf|(ncf<<1);
  asm volatile("btsq $255,%2" : "=@ccc"(cf),"=@ccnc"(ncf),"+m"(*memory));
  result|=(cf|(ncf<<1))<<2;
+#ifdef LOCAL_BITS_TOGGLE_DRIVER
+ asm volatile("btcq $255,%2" : "=@ccc"(cf),"=@ccnc"(ncf),"+m"(*memory));
+#else
  asm volatile("btrq $255,%2" : "=@ccc"(cf),"=@ccnc"(ncf),"+m"(*memory));
+#endif
  result|=(cf|(ncf<<1))<<4;
 #else
  if(clear)asm volatile("btrq %1,%0" : "+m"(*memory) : "r"(index) : "memory");
@@ -33,13 +41,20 @@ static __attribute__((noinline)) unsigned update(unsigned long *memory,long inde
  unsigned result=0;
 #endif
  asm volatile("btsq $31,%0" : "+m"(*memory) : : "memory");
+#ifdef LOCAL_BITS_TOGGLE_DRIVER
+ asm volatile("btcq $31,%0" : "+m"(*memory));
+#endif
  return result;
 }
 #ifdef LOCAL_BITS_BOUNDS_DRIVER
 unsigned long too_short SEC(".bss.too_short");
 SEC("syscall") int write_closure_driver(const struct request *request) {
 #ifdef LOCAL_BITS_CARRY_DRIVER
+#ifdef LOCAL_BITS_TOGGLE_DRIVER
+ unsigned old;asm volatile("btcq %2,%1" : "=@ccc"(old) : "m"(too_short),"r"(256UL) : "memory");return old;
+#else
  unsigned old;asm volatile("btrq %2,%1" : "=@ccc"(old) : "m"(too_short),"r"(256UL) : "memory");return old;
+#endif
 #else
  asm volatile("btrq %1,%0" : "+m"(too_short) : "r"(256UL));return 0;
 #endif
@@ -71,11 +86,19 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  unsigned long mask=1UL<<bit;
  unsigned carry=(expected[target]>>bit)&1;
  unsigned expected_flags=carry|((carry^1)<<1);
- if(clear)expected[target]&=~mask;else expected[target]|=mask;
+ if(clear)expected[target]&=~mask;
+#ifdef LOCAL_BITS_TOGGLE_DRIVER
+ else expected[target]^=mask;
+#else
+ else expected[target]|=mask;
+#endif
  carry=expected[base]>>63;
  expected_flags|=(carry|((carry^1)<<1))<<2;
  expected_flags|=1<<4;
  expected[base]=(expected[base]&~(1UL<<63))|(1UL<<31);
+#ifdef LOCAL_BITS_TOGGLE_DRIVER
+ expected[base]^=1UL<<31;
+#endif
  unsigned flags=update(packed?&unaligned.value[base]:&words[base],index,clear);
  unsigned untouched=unaligned.before!=0x57;unsigned long digest=0;
  _Pragma("unroll")

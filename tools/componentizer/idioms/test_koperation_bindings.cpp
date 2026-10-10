@@ -23,6 +23,7 @@ int main(int argc, char **argv) {
   unsigned cpuid = function("bpf_ebpfos_kop_cpuid", qualified, {half, half, pointer});
   unsigned bit64 = function("bpf_ebpfos_kop_bit64", word, {pointer, word});
   unsigned localBitCarry = function("bpf_ebpfos_kop_local_bit64_carry", word, {pointer, word});
+  unsigned localBitToggle = function("bpf_ebpfos_kop_local_btc64", word, {pointer, word});
   function("bpf_ebpfos_kop_rdtsc", signedWord, {});
   function("bpf_ebpfos_kop_pushf64", half, {});
   function("bpf_ebpfos_kop_current_task", pointer, {});
@@ -54,12 +55,13 @@ int main(int argc, char **argv) {
   expect(koperation_data::descriptorId(module, "cpuid") == cpuid, true);
   expect(koperation_data::descriptorId(module, "bit64") == bit64, true);
   expect(koperation_data::descriptorId(module, "local_bit64_carry") == localBitCarry, true);
+  expect(koperation_data::descriptorId(module, "local_btc64") == localBitToggle, true);
   expect(koperation_data::descriptorId(module, "pushf64") == 0, true);
   expect(koperation_data::descriptorId(module, "rdtsc") == 0, true);
   expect(koperation_data::descriptorId(module, "current_task") == 0, true);
   // Re-running must replace the table, not append duplicate records.
   Bind().run(module, analyses);
-  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 3, true);
+  expect(module.getNamedMetadata("ebpfos.koperation.bindings")->getNumOperands() == 4, true);
   std::printf("BTF_BINDINGS checks=%u real_btf=1 stale_id_ignored=1\n", checks);
   return 0;
 }

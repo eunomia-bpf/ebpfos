@@ -110,6 +110,41 @@ ret {{i8,i8}} %r
                         self.assertNotIn('!ebpfos.koperation.func !',kept)
                         self.assertIn('asm',kept)
 
+    def test_shared_bit64_toggle_requires_its_own_descriptor(self):
+        for index in ('$3','$$255'):
+            for volatile in (' sideeffect',''):
+                source=f'''define {{i8,i8}} @update(ptr %memory,i64 %index) {{
+%r=call {{i8,i8}} asm{volatile} "btcq {index},$2", "={{@ccc}},={{@ccnc}},*m,{'Ir,' if index=='$3' else ''}~{{memory}},~{{flags}}"(ptr elementtype(i64) %memory{',i64 %index' if index=='$3' else ''})
+ret {{i8,i8}} %r
+}}
+!ebpfos.koperation.bindings = !{{!0}}
+!0 = !{{!"local_btc64",i32 101}}
+'''
+                lifted,_=self.lower(source)
+                self.assertNotIn('"btcq',lifted)
+                self.assertIn('.byte 0xb7,0x38,',lifted)
+                self.assertIn('xor i8',lifted)
+                self.assertIn('!{i32 0, i32 8, i1 true}',lifted)
+                for control in (source.replace('local_btc64','bit64'),
+                                source.replace('local_btc64','local_bit64_carry'),
+                                source.replace('i32 101','i32 0'),
+                                source.replace('elementtype(i64)','elementtype(ptr)'),
+                                source.replace('{@ccnc}','{@ccz}'),
+                                source.replace('btcq','lock btcq')):
+                    kept,_=self.lower(control)
+                    self.assertNotIn('!ebpfos.koperation.func !',kept)
+                    self.assertIn('asm',kept)
+        void='''define void @toggle(ptr %memory,i64 %index) {
+call void asm sideeffect "btcq $1,$0", "*m,Ir,~{memory},~{flags}"(ptr elementtype(i64) %memory,i64 %index)
+ret void
+}
+!ebpfos.koperation.bindings = !{!0}
+!0 = !{!"local_btc64",i32 101}
+'''
+        lifted,_=self.lower(void)
+        self.assertNotIn('"btcq',lifted)
+        self.assertIn('.byte 0xb7,0x38,',lifted)
+
     def test_protected_prefetch_keeps_cmp_carry_and_checks_section_recovery(self):
         body=r'''define i64 @hint(ptr %address,i64 %a,i64 %b) {
 %v=call i64 asm sideeffect "cmpq $2,$0;1:prefetcht0 ($1);2:adcq $2,$0\0A.pushsection __ex_table, \22a\22\0A.balign 4\0A.long 1b-.\0A.long 2b-.\0A.long 1\0A.popsection", "=r,r,r,0,~{flags},~{memory}"(ptr %address,i64 %b,i64 %a)

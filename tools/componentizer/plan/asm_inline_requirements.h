@@ -65,6 +65,9 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   else if (opcode.starts_with("INC") || opcode.starts_with("DEC") ||
            opcode.starts_with("ADD") || opcode.starts_with("SUB"))
     liftMemoryRmw(&call, &assembly, nullptr, &requirement);
+  else if (opcode.starts_with("BTS") || opcode.starts_with("BTR") ||
+           opcode.starts_with("BTC"))
+    liftLocalMemoryBitUpdate(&call, &assembly, &requirement);
   return "opcode=" + opcode.str() +
       "; " + (requirement.empty() ? "instruction or operand lowering required" : requirement);
 }

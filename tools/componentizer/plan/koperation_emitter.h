@@ -130,12 +130,13 @@ inline Value *emitLockedBit64(IRBuilder<> &builder, unsigned btfId,
 
 // Bit64 recipes 4/5 perform one unlocked BTR/BTS and return zero. Recipes
 // 6/7 return CF and require the separately bound local_bit64_carry descriptor.
+// Recipe 8 is one unlocked BTC with CF, bound through local_btc64 only.
 inline Value *emitLocalBit64(IRBuilder<> &builder, unsigned btfId,
                              Value *memory, Value *index, bool reset,
-                             bool carry=false) {
+                             bool carry=false, bool toggle=false) {
   auto [selected, bit] = bit64Word(builder, memory, index);
   return emitKoperation(builder, btfId,
-      (uint64_t(btfId) << 8) | (carry?(reset?6:7):(reset?4:5)),
+      (uint64_t(btfId) << 8) | (toggle?8:carry?(reset?6:7):(reset?4:5)),
       {selected, bit}, 64, true, 8, true);
 }
 

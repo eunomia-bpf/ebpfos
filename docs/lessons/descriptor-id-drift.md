@@ -20,6 +20,8 @@ contains the specified MOV instructions. Raw: `results/u-frame-image-20261010.ta
 This is neither source-PC equality nor a WK admission gain; selecting this
 image requires fresh bindings and compilation, not reuse of canonical objects.
 
+On 2026-10-10 P compiled the BTC family against its new L1 BTF but accidentally selected the canonical image for eBPF execution. Stock KVM rejected `kernel btf_id 32672 is not a function` before executing any case. Selecting the matching L1 image passed 1,024 separate native/eBPF pairs; the native oracle stayed in canonical Linux. Raw failed and corrected logs remain in `results/p-btc-20261010/differential-image-mismatch/` and `differential/`, summarized in the [P CSV](../../experiments/p-asm-files/btc-20261010.csv). A correct compilation BTF does not select the execution image automatically.
+
 ## Root cause
 
 Inference: numeric identity was treated as a stable API across image changes. Type/prototype and actual descriptor binding were the relevant semantics.

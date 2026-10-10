@@ -1,0 +1,23 @@
+scope,function,metric,value,detail
+canonical-baseline,input_handle_event,compiled,0,error: unlowered x86 assembly: opcode=BTC64mr; instruction or operand lowering required in input_handle_event
+canonical-current,input_handle_event,compiled,0,error: unlowered x86 assembly: opcode=BTC64mr; KOperation binding missing: local_btc64 in input_handle_event
+matching-baseline,input_handle_event,compiled,0,error: unlowered x86 assembly: opcode=BTC64mr; instruction or operand lowering required in input_handle_event
+matching-current,input_handle_event,compiled,1,439 BPF instructions
+matching-current,input_handle_event,own_body_admitted,0,not_checked; unresolved input_handle_abs_event before verifier
+WK-001808,input_handle_event,closures_reaching_body,81,overlapping reachability; not closed/admitted
+WK-001808,,P_owned_admission_losses,0,53 total admission losses classified with WK report
+family-KVM,BTS/BTR/BTC64,paired_cases,1024,canonical native oracle; matching L1 eBPF guest
+family-KVM,BTS/BTR/BTC64,differences,0,canonical native oracle; matching L1 eBPF guest
+family-KVM,BTC64,out_of_bounds_rejected,1,8-byte map; selected word offset 32; stock rejection before execution
+family-KVM-image-mismatch,BTC64,executed_pairs,0,kernel btf_id 32672 is not a function; failed raw retained
+all-120-MC,,selected,120,MC/IR only; no BPF batch or admission
+all-120-MC,,lifted,34,MC/IR only; no BPF batch or admission
+all-120-MC,,assembly_aliases,47,MC/IR only; no BPF batch or admission
+all-120-MC,,unavailable,39,MC/IR only; no BPF batch or admission
+all-120-MC,,lost_lifted,0,relative to p-rng matching L1
+host-constraints,,passed_tests,3,toggle/carry/memory diagnostic controls; final plugin
+host-real-BTF,,passed_checks,21,"new descriptor name and ABI, stale/missing binding controls"
+host-descriptors,,passed_tests,2,22 pinned generated headers and direct LLVM MC binding controls
+legacy-private-bit-baseline,,unmapped_sites,12,unbounded indices rejected; existing host test fails equally; no execution
+legacy-private-bit-current,,unmapped_sites,12,unbounded indices rejected; existing host test fails equally; no execution
+scoped-extraction-retry,,selected_functions,1,--select=19292; stdin is ignored by batch_units; stopped broad extraction at ID 5824
