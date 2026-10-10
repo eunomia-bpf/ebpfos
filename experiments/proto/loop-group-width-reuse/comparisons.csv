@@ -1,0 +1,13 @@
+callers,first,second,jit_bytes_saved,translated_slots_saved,processed_saved,total_states_saved,entry_jit_bytes_saved
+1,inline,eight,305,48,288,-1,0
+1,inline,sixteen,-41,-5,257,0,0
+1,sixteen,eight,346,53,31,-1,0
+2,inline,eight,805,124,603,-1,0
+2,inline,sixteen,273,42,579,-1,0
+2,sixteen,eight,532,82,24,0,0
+4,inline,eight,1805,276,1250,-3,0
+4,inline,sixteen,901,136,1226,-1,0
+4,sixteen,eight,904,140,24,-2,0
+8,inline,eight,3805,580,2493,-7,0
+8,inline,sixteen,2157,324,2427,-1,0
+8,sixteen,eight,1648,256,66,-6,0
