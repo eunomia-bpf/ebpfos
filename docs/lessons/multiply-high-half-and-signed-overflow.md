@@ -4,7 +4,10 @@ MUL and one-operand IMUL can return identical low products while differing
 in the high product and defined CF/OF. For signed multiplication, a nonzero
 high half can fit and a zero high half can overflow.
 
-The [prototype analysis](../../experiments/proto/multiply-full-product-sign/README.md)
+## What happened
+
+On 2026-10-10, [c66bd7de](https://github.com/eunomia-bpf/ebpfos/commit/c66bd7de3f9955368f138fe4c5258167fefd74f5)
+published the [prototype analysis](../../experiments/proto/multiply-full-product-sign/README.md)
 and [adjacent CSV](../../experiments/proto/multiply-full-product-sign/measurements.csv)
 record one real four-vCPU KVM guest on 2026-10-10: QEMU 8.2.2,
 AuthenticAMD AMD EPYC 7R12, Linux `b809cfaaf37b-dirty #63`, GCC 13.3.0.
@@ -27,6 +30,13 @@ and [IMUL](https://www.intel.com/content/dam/www/public/us/en/documents/manuals/
 contracts distinguish unsigned high-nonzero from signed sign-extension
 equivalence. Lifting must retain that distinction and the full product.
 
+## Root cause
+
+Comparing the modular low result drops the high product and the signedness
+needed for the overflow predicate. The executed pairs above distinguish those
+facts. This is a source instruction contract; no existing compiler violation
+is inferred from a native control.
+
 The implicit register footprint also varies by width. All 80 byte calls
 write AX and retain the whole RDX input; AH contains the high byte. Word
 forms preserve higher bits of both RAX and RDX. All 80 dword calls clear
@@ -34,6 +44,19 @@ both upper halves; qword forms write both complete registers. A generic
 two-register result model applied to byte MUL/IMUL would lose this footprint.
 CF/OF are defined and agree in every call; SF/ZF/AF/PF are undefined,
 recorded without assertions, and cannot become compiler facts from samples.
+
+## Options and trade-offs
+
+One modular multiply computes the low value cheaply, but cannot supply the
+discarded high bits or signed overflow. A full-width product plus the correct
+signed/unsigned predicate preserves all defined results at extra compiler and
+potential BPF code cost; actual stock acceptance and performance are unmeasured.
+A low-only rewrite can be valid if the high output and defined flags are
+proven dead, requiring real use analysis. Making undefined flags match one
+processor sample would add unjustified semantics. [Design P4](../design.md)
+requires the defined instruction behavior without changing verifier limits.
+
+## Decision and rule location
 
 Raw `results/px3-multiply-full-product-sign-20261010-01/` retains compressed
 inputs/logs, module, disassembly, original archive and audit. All 322 raw
@@ -46,7 +69,20 @@ not cycle costs or native/BPF performance measurements.
 [Design Compilation/P4](../design.md) owns faithful instruction behavior.
 This is native evidence, with no LLVM replacement execution, product fix
 or BPF admission. Memory/aliased operands, immediate and two/three-operand
-IMUL and other processors remain unmeasured. The related
-[backend arithmetic lesson](backend-overflow-libcalls.md) records a separate
+IMUL and other processors remain unmeasured. The report owns the native
+control; [Design Compilation](../design.md) owns faithful future lifting.
+
+## Notice it early
+
+Capture the complete implicit register footprint and defined CF/OF, including
+signed products with nonzero high halves that fit and zero high halves that
+overflow. Retain undefined flags as observations only. The independent signed
+integer oracle and the same-low/different-high pairs discriminate the trap.
+
+## Related lessons
+
+[Backend arithmetic](backend-overflow-libcalls.md) records a separate
 compiler legalization boundary for checked multiply, not this implicit
-register/flag control.
+register/flag control; [MULX input snapshots](mulx-input-snapshot-and-high-destination.md)
+adds overlapping destinations, and [carry consumers](inc-dec-preserved-carry-reaches-next-instruction.md)
+tests an actual downstream flag effect.
