@@ -1,0 +1,24 @@
+scope,metric,value,unit,raw_source
+selected checkpoint,compiled_gain_selected,1,functions,selection.json.gz
+selected checkpoint,own_body_admitted,0,functions,checkpoint-summary.json.gz
+selected checkpoint,complete_triplets,1,loads,checkpoint-audit.json.gz
+selected checkpoint,elapsed,8.300695817917585,seconds,checkpoint-summary.json.gz
+selected checkpoint,new_kvm_loads,1,loads,checkpoint-summary.json.gz
+selected checkpoint,reused_loads,0,loads,checkpoint-summary.json.gz
+own-body verdict,show_stat,not_checked,verdict,per-function.jsonl.gz
+source dependencies,show_stat,1267,missing dependencies,checkpoint-audit.json.gz
+unresolved compiled extern,arch_irq_stat_cpu,show_stat,blocked load,checkpoint-audit.json.gz
+normalized cause,dependency not compiled,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___d_drop,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___migrate_enable,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___perf_sw_event,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___ratelimit,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___slab_alloc,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),___task_rq_lock,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__alloc_frozen_pages_noprof,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__alloc_pages_slowpath,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__bpf_trace_sys_enter,1,functions,checkpoint-summary.json.gz
+blocking callee (overlapping sets),__bpf_trace_sys_exit,1,functions,checkpoint-summary.json.gz
+combined selected scope,compilation_gains_measured,25,functions,checkpoint-summary.json.gz; preceding selected checkpoints
+combined selected scope,own_body_admitted,4,functions,preceding selected checkpoints
+combined selected scope,dependency_not_compiled,21,functions,checkpoint-summary.json.gz; preceding selected checkpoints
