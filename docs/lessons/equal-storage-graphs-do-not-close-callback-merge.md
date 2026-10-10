@@ -42,12 +42,11 @@ safety. Casting to an integer callback or runtime fallback would evade the
 contract and conflicts with [Design typed calls/P2/P3/P4](../design.md). No stock
 budget or runtime performance result is measured by the host query.
 
+The later [compatible-union dispatcher](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) avoids merging nominal types: it retains each field's contract and publishes one shared dispatcher with every field. This costs producer encoding and publication work, and a union may enlarge generated dispatch. A raw-address observer on either input must block encoding on both; otherwise the same merged load would have incompatible representations. The existing control emits 366 BPF instructions with zero CALLX, but measures neither stock acceptance nor dispatch latency. Unknown writers remain open even when the dispatch representation exists.
+
 ## Decision and rule location
 
-SC adds no identity-merging rule. [Function-pointer idiom](../idioms/function-pointer-calls.md)
-and [Design Components](../design.md) require closed source-derived target sets
-with the actual BTF prototype; the report retains both firmware identity and
-APIC/clock effect prerequisites as open.
+SC adds no nominal identity-merging rule. [Function-pointer idiom](../idioms/function-pointer-calls.md) and [Design Components](../design.md) require closed source-derived target sets with the actual BTF prototype. The [C++ lowerer](../../tools/componentizer/indirect_calls/lower.h) now dispatches compatible closed field alternatives while publishing each field's producers, readers and dispatcher. The actual firmware unknown writers and APIC/clock effects remain open; host repair does not establish a closed Linux root.
 
 ## Notice it early
 
@@ -78,6 +77,7 @@ unknown writers remain open, with no WK acceptance or KVM execution claimed.
 ## A shared dispatch still needs every source field
 
 The following [dispatch repair](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md)
+published on 2026-10-10 in [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae)
 extends lowering to compatible field alternatives. The previous lowerer
 rejected a closed three-target call because it required one source field.
 Both fields now retain their own contracts and producers, encode the same

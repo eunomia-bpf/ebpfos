@@ -1,14 +1,27 @@
 # Named-metadata iteration yielded a temporary pointer value
 
-The [SC merge-dispatch preparation](../history/data/sc-merge-dispatch-20261010.md) retains LLVM 18's compiler error for `for (auto &row : named_metadata->operands())`: a non-const lvalue reference cannot bind the yielded temporary `MDNode *`. The diagnostic identifies the iterator's pointer value type. A later build log is empty, but this preparation snapshot retains no completed terminal control verdict.
+An LLVM iterator can yield a node pointer by value. Binding a mutable reference to that yielded value fails compilation even though inspecting the pointed-to metadata is valid.
 
-Use the yielded pointer value when inspecting metadata nodes rather than binding a mutable reference to the iterator result. This is host C++ diagnostic code, with no change in callback or verifier semantics. Keep its initial build failure separate from the earlier executed control assertion and from any later completed query.
+## What happened
 
-The producer's [completed comparison](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md)
-now retains all four terminal control verdicts and the passing existing compiler
-suite, with an adjacent CSV. `control-build-first.log` records the iterator
-failure; the corrected loop uses `auto *row`. `control-first.log` records a
-separate assertion failure: LLVM debug-value intrinsics are also `CallBase`
-instructions. Counting callable dispatch targets excludes `IntrinsicInst`;
-the corrected control checks three direct targets and three switch cases.
-These host fixes establish no stock admission or KVM execution.
+On 2026-10-10 [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae) published the corrected SC control. The [preparation record](../history/data/sc-merge-dispatch-20261010.md) retains LLVM 18's error for `for (auto &row : named_metadata->operands())`: a non-const lvalue reference cannot bind the temporary `MDNode *`. The [completed report and CSV](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) retain all four terminal controls and the existing passing suite; raw `results/sc-merge-dispatch-20261010.tar.gz` retains `control-build-first.log`. The corrected loop uses `auto *row`. The earlier preparation's empty later build log was insufficient to establish that completed result.
+
+## Root cause
+
+The iterator result is a pointer value, not a mutable pointer slot in the range. The retained compiler diagnostic identifies that API mismatch. A separate target-count assertion involved [debug intrinsics counted as calls](debug-intrinsics-are-callbase.md); repairing iteration alone would not resolve that assertion.
+
+## Options and trade-offs
+
+Copying the yielded pointer with `auto *` expresses inspection directly and costs no metadata-node copy. A const reference could bind a temporary but suggests a reference lifetime/slot that this inspection does not need. Building a copied container adds allocation and maintenance without repairing any compiler semantics. None changes Linux behavior, stock acceptance or runtime performance; this is host C++ compiler testing. Using LLVM's real API fits [Design compiler implementation](../design.md) and avoids a textual metadata parser.
+
+## Decision and rule location
+
+The corrected metadata inspection lives in [the existing C++ control](../../tools/componentizer/indirect_calls/test_read_residences.cpp). [Design](../design.md) owns the compiler architecture; this toolchain fact needs no additional repository rule. Completed host controls still grant no stock admission or KVM execution.
+
+## Notice it early
+
+Inspect the iterator's yielded type before choosing a reference declaration. Build the exact supported LLVM version and retain the first diagnostic; require explicit terminal control verdicts beyond an empty build log.
+
+## Related lessons
+
+[Metadata operands are not a mutable range](llvm-metadata-operands-are-not-mutable-range.md), [debug-array iterator copying](llvm-debug-arrays-need-iterator-copy.md), [debug intrinsics counted as calls](debug-intrinsics-are-callbase.md), [callback field alternatives](equal-storage-graphs-do-not-close-callback-merge.md).
