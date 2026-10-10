@@ -137,6 +137,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
+- [Copying a futex word left its waiter on the old key](lessons/futex-word-copy-registration.md) — Equal replacement values did not move a sleeping task’s private address-keyed wait registration.
 - [Closing descriptors did not reclaim BPF objects immediately](lessons/deferred-bpf-object-destruction.md) — Last-reference release and physical object reclamation can occur at different times.
 - [File-byte continuity did not establish complete file semantics](lessons/file-byte-contract-metadata.md) — Preserving append bytes and file identity does not preserve every Linux file effect.
 - [Read calls advanced the call sequence without changing file state](lessons/call-sequence-state-frontier.md) — Total call order and mutation progress are different quantities.

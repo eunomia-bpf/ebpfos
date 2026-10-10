@@ -1,12 +1,12 @@
 # Moving a futex queue did not move the sleeping call's pointer
 
-The native KVM [futex-word-migration prototype](../../experiments/proto/futex-word-migration/README.md)
-observed a task asleep in a private futex wait on a word containing 7. Copying
-that value to a distinct address and publishing progress 8 there woke zero
-tasks in all eight copy-only controls. The waiter was still observed asleep
-after a deliberate 10 ms hold; explicit wake at the original address repaired
-the stranded call. Evidence:
-`results/px1-futex-word-migration-20261010a/console.log.gz`.
+A sleeping caller can retain the original predicate pointer after its kernel wait registration moves to a replacement address. Successful queue migration and a successful wake therefore do not establish that resumed source code reads the migrated state.
+
+## What happened
+
+On 2026-10-10 [0d9d33fd](https://github.com/eunomia-bpf/ebpfos/commit/0d9d33fd), the native KVM [futex-word-migration prototype](../../experiments/proto/futex-word-migration/README.md) compared forty candidate/reference cases. The copy-only queue failure is recorded separately in [futex word copying](futex-word-copy-registration.md). Raw: `results/px1-futex-word-migration-20261010a/console.log.gz`.
+
+## Root cause
 
 Linux's `get_futex_key` in [futex/core.c](../../kernel/kernel/futex/core.c) derives
 a private futex key from the address space and word address. Equal word values
@@ -23,6 +23,10 @@ The independent native reference read 8 after its normal update/wake.
 Successful wait return therefore did not establish migrated predicate state.
 In [futex/waitwake.c](../../kernel/kernel/futex/waitwake.c), a dequeued wake can
 return success without rechecking the original word's value.
+
+## Options and trade-offs
+
+Retaining the original word avoids relocating in-flight source references. Queue requeue preserves the tested wake route but leaves the saved pointer unchanged. A defined restart or complete alias/caller migration could address that pointer, at substantial compiler/runtime effort and with source effects and lock protocols preserved. Inventing predicate success from syscall success is cheap and changes Linux behavior. None of these native controls admits switching code or measures a general performance cost; [Design P4/P5 and Safety](../design.md) retains those obligations.
 
 Eight comparison failures returned `EAGAIN` with both words still 7 and left
 the waiter available at the old key. Eight rollback cases moved the queue back
@@ -43,6 +47,16 @@ notice removed only from its parsing view; the compressed raw console retains
 both fragments, following the existing
 [serial attribution lesson](guest-output-attribution.md).
 
+## Decision and rule location
+
 [Design Safety](../design.md) owns abstract-state preservation, wait restart,
 effect rebinding and rollback. This adds a concrete futex lifetime observation,
-not a product runtime or admission rule. LS owns the lesson index.
+not a product runtime or admission rule. General resumed-caller migration remains open.
+
+## Notice it early
+
+Observe both the queued key and the caller's saved syscall argument while asleep. After wake, compare the actual predicate read with an independent reference; successful return alone is insufficient.
+
+## Related lessons
+
+[Futex word registration](futex-word-copy-registration.md), [migration interior pointers](px1-migration-interior-pointers.md), [entry restart partial effects](px1-entry-restart-partial-effects.md), [rollback pending work](px1-rollback-pending-work.md).
