@@ -12279,3 +12279,27 @@ verifier or guest was launched, and no canonical IR/BTF/image was copied.
 All-eBPF boot/BusyBox remains untested. The shared task table has an unrelated
 V edit in progress; this committed handoff records current M2 state without
 publishing that unverified edit.
+
+## Global-record raw retired and fourth WK feedback joined — 2026-10-10 18:06 UTC
+
+| Rule / record | Functions newly admitted | Differential test / evidence |
+| --- | --- | --- |
+| Source-global record address lowering | No measured Linux gain | [Analysis and extracts](data/v-global-record-addresses-20261009.tar.gz.md): independently checked saved final native/eBPF payloads match; initial failed attempts and historical callee rejection remain separate. |
+| Fourth WK current-source selection | `build_open_how` admitted/closed, outside CORE | [WK selected results/CSV](wk-runs/wk-20261010T162136Z-early-gains-4.md); RTC measurement entry stops before its named body. Separate V oracle stays linked; full admission/closure pending. |
+
+The four historical table-schema holds are resolved against exact saved tables,
+writers and consumers. Previous technical narrative, commands, control source
+and failed attempts remain in CSV. Analysis/extract publication: `0a7f937ad`;
+the independently committed shared index update is included in `b378a87e4`.
+After every companion was pushed/indexed and the actual 24-hour cutoff passed,
+`results/v-global-record-addresses-20261009.tar.gz` was removed. Retirement is
+recorded in `3f64a01ab`; STATUS/CORE joined in `8088a3ab3`.
+
+The current age audit finds no uncovered eligible or unrecorded run. Next actual
+cutoffs: M2 core `151459` 18:15:27 UTC, M2 full saved join 18:16:56 UTC, V WK delta
+18:20:03 UTC. Documented extraction/tool holds and active WK inputs remain.
+The [17:57 handoff](#local-storage-raw-retired-and-selected-wk-leaf-joined--2026-10-10-1757-utc)
+retains prior SC retirement details and the site-refinement reporting lesson.
+No M2 compiler, verifier or guest ran; boot and BusyBox remain untested.
+The shared TODO had a concurrent foreign edit; this independently published
+handoff preserves the current lane state without committing that edit.
