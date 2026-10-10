@@ -1,5 +1,11 @@
 # Moving translations can leave two owners of original file methods
 
+Moving page tables does not necessarily remove the source VMA or its future callbacks. With MREMAP_DONTUNMAP, an address that lost its translations can fault through the original methods again; retirement must account for both surviving owners. [Observed source refaults and lifetime](../../experiments/proto/mapping-dontunmap-owners/analysis.md).
+
+## What happened
+
+On 2026-10-10 [ac7a8c2a](https://github.com/eunomia-bpf/ebpfos/commit/ac7a8c2ad5c88c00cdd84c38d5512338f60bfe9f) publishes 32 native C-module/static C++17-client cases. Dirty native Linux `7.1.8 #63`, four-vCPU/512-MiB KVM, GCC/G++ 13.3.0, GNU ld 2.42 and QEMU 8.2.2 are identified in the [analysis](../../experiments/proto/mapping-dontunmap-owners/analysis.md). No BPF or component switch runs.
+
 The [native KVM prototype](../../experiments/proto/mapping-dontunmap-owners/README.md)
 closes a reader descriptor and moves its whole three-page file mapping with
 MREMAP_DONTUNMAP. All 32 cases retain the original source VMA and add a
@@ -9,6 +15,8 @@ the source invokes original fault methods again for each page. Those methods
 return the same original pages; both addresses see the writer's update.
 Either unmap order leaves one reader and original VMA owner until the last
 unmap. Address retention includes the ability to call original code again.
+
+## Root cause
 
 The trap is treating a move of page tables as removal of the source effect,
 or treating an address without its former translations as harmless. The
@@ -27,6 +35,18 @@ source VMA. [`copy_vma` in `kernel/mm/vma.c`](../../kernel/mm/vma.c) copies
 original operations/private data, takes a file reference and invokes the
 new open hook. VMA close precedes its file release.
 
+## Options and trade-offs
+
+Treating moved translations as transferred ownership is inexpensive and misses the source's later fault/close code. Recording both actual VMA/file owners preserves Linux behavior at effect-analysis and lifetime-bookkeeping effort. Restricting supported mapping modes would change the Linux interface. Rebinding both mappings to a new implementation needs compatible pages, source/destination fault behavior, type epochs and quiescence; the same-page native fixture establishes none of those replacement conditions. Warm-page reuse may avoid a fault but still needs original close methods. Stock checks and runtime performance of compiled mapping code remain unmeasured. [Design Safety/P4/P5](../design.md), [bounded fixture](../../experiments/proto/mapping-dontunmap-owners/analysis.md).
+
+## Decision and rule location
+
+[Design Safety and object-selected views](../design.md) owns retirement following all surviving owners. The prototype's equal-size eligible mappings expose that obligation; source restrictions are not negative tests, and no broader mapping or reclamation theorem follows. [AGENTS.md](../../AGENTS.md) owns faithful source and execution scope.
+
+## Notice it early
+
+Inspect source and destination owners independently after moving translations; touch both cold and warm cases, then try both unmap orders. Preserve original page offsets/layout and check the final release only after the last owner disappears. The [32-row CSV](../../experiments/proto/mapping-dontunmap-owners/measurements.csv) distinguishes 3,072 updated bytes from 6,144 observations through two addresses and keeps repeated unload-summary fields separate from case totals.
+
 The [analysis](../../experiments/proto/mapping-dontunmap-owners/analysis.md)
 and [32-row CSV](../../experiments/proto/mapping-dontunmap-owners/measurements.csv)
 cite retained compressed raw at
@@ -38,3 +58,7 @@ elapsed times include scheduling and validation and establish no guaranteed
 bound. Companion writer/control files independently pin native module code.
 No eBPF replacement or native-frame quiescence was tested. LS owns the
 lessons index.
+
+## Related lessons
+
+[Ordinary mapping relocation](px1-mapping-move-owners.md), [mapping splits](px1-mapping-split-owners.md), [inherited VMA ownership](px1-scm-rights-cycle-inherited-mapping.md), [translation versus PTE bytes](pte-fence-versus-tlb-invalidation.md).
