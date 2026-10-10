@@ -1,0 +1,55 @@
+member,line_in_preview,record,key,value
+m3-component-version-gate-20261004/qemu-exit-code.txt,1,observation,text,1
+m3-component-version-gate-20261004/versions.json,0,json,added.length,1
+m3-component-version-gate-20261004/versions.json,0,json,added[0].length,3
+m3-component-version-gate-20261004/versions.json,0,json,added[0][0],component_epoch
+m3-component-version-gate-20261004/versions.json,0,json,added[0][1],48
+m3-component-version-gate-20261004/versions.json,0,json,added[0][2],8
+m3-component-version-gate-20261004/versions.json,0,json,copied,5
+m3-component-version-gate-20261004/versions.json,0,json,from,da60cf81c63c87ccd6fde849388784cf50516954fa5910648ad2950f73eda19d
+m3-component-version-gate-20261004/versions.json,0,json,new_size,56
+m3-component-version-gate-20261004/versions.json,0,json,observed.name,count
+m3-component-version-gate-20261004/versions.json,0,json,observed.new_offset,32
+m3-component-version-gate-20261004/versions.json,0,json,observed.old_offset,32
+m3-component-version-gate-20261004/versions.json,0,json,observed.size,8
+m3-component-version-gate-20261004/versions.json,0,json,old_size,48
+m3-component-version-gate-20261004/versions.json,0,json,to,effe015dc4a583b5130d9a7b3b0557462d117b937d744d3542b83a3a8fe98204
+m3-component-version-gate-20261004/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-component-version-gate-20261004/guest.log,354,observation,text,"[    2.110200] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-component-version-gate-20261004/guest.log,372,observation,text,[    2.347861] kwatchdog (80) used greatest stack depth: 15528 bytes left
+m3-component-version-gate-20261004/guest.log,388,observation,text,"[    2.533604] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-component-version-gate-20261004/guest.log,390,observation,text,[    2.545965] busybox (83) used greatest stack depth: 13848 bytes left
+m3-component-version-gate-20261004/guest.log,396,observation,text,[    2.649888] busybox (87) used greatest stack depth: 13376 bytes left
+m3-component-version-gate-20261004/guest.log,402,observation,text,[    2.767391] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-component-version-gate-20261004/guest.log,402,field,type,eventfd_ctx
+m3-component-version-gate-20261004/guest.log,402,field,arena_bytes,56
+m3-component-version-gate-20261004/guest.log,402,field,error,-12
+m3-component-version-gate-20261004/guest.log,402,field,allocations,1
+m3-component-version-gate-20261004/guest.log,407,observation,text,[    2.883007] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-component-version-gate-20261004/guest.log,407,field,type,pipe_inode_info
+m3-component-version-gate-20261004/guest.log,407,field,arena_bytes,816
+m3-component-version-gate-20261004/guest.log,407,field,error,-12
+m3-component-version-gate-20261004/guest.log,407,field,allocations,2
+m3-component-version-gate-20261004/guest.log,415,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-component-version-gate-20261004/guest.log,415,field,native_retained,1
+m3-component-version-gate-20261004/guest.log,416,observation,text,[    2.964041] g-arena (93) used greatest stack depth: 13016 bytes left
+m3-component-version-gate-20261004/g-baseline-guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-component-version-gate-20261004/g-baseline-guest.log,280,observation,text,[    2.384879] kwatchdog (51) used greatest stack depth: 15568 bytes left
+m3-component-version-gate-20261004/g-baseline-guest.log,356,observation,text,"[    3.038036] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-component-version-gate-20261004/g-baseline-guest.log,390,observation,text,"[    3.519277] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-component-version-gate-20261004/g-baseline-guest.log,392,observation,text,[    3.536677] busybox (84) used greatest stack depth: 13848 bytes left
+m3-component-version-gate-20261004/g-baseline-guest.log,393,observation,text,[    3.546758] busybox (86) used greatest stack depth: 13840 bytes left
+m3-component-version-gate-20261004/g-baseline-guest.log,398,observation,text,[    3.649257] busybox (88) used greatest stack depth: 13376 bytes left
+m3-component-version-gate-20261004/g-baseline-guest.log,404,observation,text,[    3.771738] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-component-version-gate-20261004/g-baseline-guest.log,404,field,type,eventfd_ctx
+m3-component-version-gate-20261004/g-baseline-guest.log,404,field,arena_bytes,56
+m3-component-version-gate-20261004/g-baseline-guest.log,404,field,error,-12
+m3-component-version-gate-20261004/g-baseline-guest.log,404,field,allocations,1
+m3-component-version-gate-20261004/g-baseline-guest.log,409,observation,text,[    3.888622] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-component-version-gate-20261004/g-baseline-guest.log,409,field,type,pipe_inode_info
+m3-component-version-gate-20261004/g-baseline-guest.log,409,field,arena_bytes,816
+m3-component-version-gate-20261004/g-baseline-guest.log,409,field,error,-12
+m3-component-version-gate-20261004/g-baseline-guest.log,409,field,allocations,2
+m3-component-version-gate-20261004/g-baseline-guest.log,417,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-component-version-gate-20261004/g-baseline-guest.log,417,field,native_retained,1
+m3-component-version-gate-20261004/g-baseline-guest.log,418,observation,text,[    4.051001] g-arena (94) used greatest stack depth: 13016 bytes left

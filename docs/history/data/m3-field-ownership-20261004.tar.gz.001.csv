@@ -1,0 +1,8 @@
+member,line_in_preview,record,key,value
+m3-field-ownership-20261004/manifest.json.gz,0,limitation,unread_bytes,decompressed text exceeds 32000000 bytes
+m3-field-ownership-20261004/summary.json,0,json,ambiguous,2294
+m3-field-ownership-20261004/summary.json,0,json,ambiguous_reasons.multiple_writer_sources,2054
+m3-field-ownership-20261004/summary.json,0,json,ambiguous_reasons.unresolved_btf_field,240
+m3-field-ownership-20261004/summary.json,0,json,no_writer,848
+m3-field-ownership-20261004/summary.json,0,json,rows,8941
+m3-field-ownership-20261004/summary.json,0,json,single_source_candidate,5799

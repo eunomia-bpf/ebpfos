@@ -1,0 +1,309 @@
+member,line_in_preview,record,key,value
+m3-version-publication-20261004/kvm-call/qemu-exit-code.txt,1,observation,text,3
+m3-version-publication-20261004/kvm-call/versions.json,0,json,added.length,1
+m3-version-publication-20261004/kvm-call/versions.json,0,json,added[0].length,3
+m3-version-publication-20261004/kvm-call/versions.json,0,json,added[0][0],component_epoch
+m3-version-publication-20261004/kvm-call/versions.json,0,json,added[0][1],40
+m3-version-publication-20261004/kvm-call/versions.json,0,json,added[0][2],8
+m3-version-publication-20261004/kvm-call/versions.json,0,json,component,struct:pipe_buffer
+m3-version-publication-20261004/kvm-call/versions.json,0,json,copied,6
+m3-version-publication-20261004/kvm-call/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-version-publication-20261004/kvm-call/versions.json,0,json,new_size,48
+m3-version-publication-20261004/kvm-call/versions.json,0,json,new_type,pipe_buffer
+m3-version-publication-20261004/kvm-call/versions.json,0,json,observed.name,len
+m3-version-publication-20261004/kvm-call/versions.json,0,json,observed.new_offset,12
+m3-version-publication-20261004/kvm-call/versions.json,0,json,observed.old_offset,12
+m3-version-publication-20261004/kvm-call/versions.json,0,json,observed.size,4
+m3-version-publication-20261004/kvm-call/versions.json,0,json,old_size,40
+m3-version-publication-20261004/kvm-call/versions.json,0,json,old_type,pipe_buffer
+m3-version-publication-20261004/kvm-call/versions.json,0,json,owner.field,bufs
+m3-version-publication-20261004/kvm-call/versions.json,0,json,owner.offset,152
+m3-version-publication-20261004/kvm-call/versions.json,0,json,owner.type,pipe_inode_info
+m3-version-publication-20261004/kvm-call/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-version-publication-20261004/kvm-call/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/kvm-call/guest.log,355,observation,text,"[    1.228373] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/kvm-call/guest.log,387,observation,text,"[    1.623765] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/kvm-call/guest.log,389,observation,text,[    1.629067] busybox (81) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/kvm-call/guest.log,391,observation,text,Linux (none) 7.1.8-00274-g94ef8c32f3d5-dirty #10[    1.634067] busybox (84) used greatest stack depth: 13840 bytes left
+m3-version-publication-20261004/kvm-call/guest.log,395,observation,text,[    1.650436] busybox (85) used greatest stack depth: 12400 bytes left
+m3-version-publication-20261004/kvm-call/guest.log,402,observation,text,[    1.764896] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/kvm-call/guest.log,402,field,type,eventfd_ctx
+m3-version-publication-20261004/kvm-call/guest.log,402,field,arena_bytes,56
+m3-version-publication-20261004/kvm-call/guest.log,402,field,error,-12
+m3-version-publication-20261004/kvm-call/guest.log,402,field,allocations,1
+m3-version-publication-20261004/kvm-call/guest.log,407,observation,text,[    1.879621] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/kvm-call/guest.log,407,field,type,pipe_inode_info
+m3-version-publication-20261004/kvm-call/guest.log,407,field,arena_bytes,816
+m3-version-publication-20261004/kvm-call/guest.log,407,field,error,-12
+m3-version-publication-20261004/kvm-call/guest.log,407,field,allocations,2
+m3-version-publication-20261004/kvm-call/guest.log,415,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/kvm-call/guest.log,415,field,native_retained,1
+m3-version-publication-20261004/kvm-call/guest.log,418,observation,text,G_PIPE_VERSION_CALL_FAIL label=PUBLISHED_OLD rc=-22 retval=0 epoch=1 output=0 errno=22
+m3-version-publication-20261004/kvm-call/guest.log,418,field,label,PUBLISHED_OLD
+m3-version-publication-20261004/kvm-call/guest.log,418,field,rc,-22
+m3-version-publication-20261004/kvm-call/guest.log,418,field,retval,0
+m3-version-publication-20261004/kvm-call/guest.log,418,field,epoch,1
+m3-version-publication-20261004/kvm-call/guest.log,418,field,output,0
+m3-version-publication-20261004/kvm-call/guest.log,418,field,errno,22
+m3-version-publication-20261004/kvm-call/guest.log,419,observation,text,G_PIPE_VERSION_PUBLICATION_FAIL epoch=1 errno=22
+m3-version-publication-20261004/kvm-call/guest.log,419,field,epoch,1
+m3-version-publication-20261004/kvm-call/guest.log,419,field,errno,22
+m3-version-publication-20261004/kvm-call/guest.log,420,observation,text,G_PIPE_VERSION_FAIL errno=22
+m3-version-publication-20261004/kvm-call/guest.log,420,field,errno,22
+m3-version-publication-20261004/kvm-final/qemu-exit-code.txt,1,observation,text,1
+m3-version-publication-20261004/kvm-final/versions.json,0,json,added.length,1
+m3-version-publication-20261004/kvm-final/versions.json,0,json,added[0].length,3
+m3-version-publication-20261004/kvm-final/versions.json,0,json,added[0][0],component_epoch
+m3-version-publication-20261004/kvm-final/versions.json,0,json,added[0][1],40
+m3-version-publication-20261004/kvm-final/versions.json,0,json,added[0][2],8
+m3-version-publication-20261004/kvm-final/versions.json,0,json,component,struct:pipe_buffer
+m3-version-publication-20261004/kvm-final/versions.json,0,json,copied,6
+m3-version-publication-20261004/kvm-final/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-version-publication-20261004/kvm-final/versions.json,0,json,new_size,48
+m3-version-publication-20261004/kvm-final/versions.json,0,json,new_type,pipe_buffer
+m3-version-publication-20261004/kvm-final/versions.json,0,json,observed.name,len
+m3-version-publication-20261004/kvm-final/versions.json,0,json,observed.new_offset,12
+m3-version-publication-20261004/kvm-final/versions.json,0,json,observed.old_offset,12
+m3-version-publication-20261004/kvm-final/versions.json,0,json,observed.size,4
+m3-version-publication-20261004/kvm-final/versions.json,0,json,old_size,40
+m3-version-publication-20261004/kvm-final/versions.json,0,json,old_type,pipe_buffer
+m3-version-publication-20261004/kvm-final/versions.json,0,json,owner.field,bufs
+m3-version-publication-20261004/kvm-final/versions.json,0,json,owner.offset,152
+m3-version-publication-20261004/kvm-final/versions.json,0,json,owner.type,pipe_inode_info
+m3-version-publication-20261004/kvm-final/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-version-publication-20261004/kvm-final/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/kvm-final/guest.log,356,observation,text,"[    1.187198] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/kvm-final/guest.log,388,observation,text,"[    1.578692] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/kvm-final/guest.log,390,observation,text,[    1.583814] busybox (82) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/kvm-final/guest.log,396,observation,text,[    1.606955] busybox (86) used greatest stack depth: 13376 bytes left
+m3-version-publication-20261004/kvm-final/guest.log,402,observation,text,[    1.721820] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/kvm-final/guest.log,402,field,type,eventfd_ctx
+m3-version-publication-20261004/kvm-final/guest.log,402,field,arena_bytes,56
+m3-version-publication-20261004/kvm-final/guest.log,402,field,error,-12
+m3-version-publication-20261004/kvm-final/guest.log,402,field,allocations,1
+m3-version-publication-20261004/kvm-final/guest.log,407,observation,text,[    1.837924] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/kvm-final/guest.log,407,field,type,pipe_inode_info
+m3-version-publication-20261004/kvm-final/guest.log,407,field,arena_bytes,816
+m3-version-publication-20261004/kvm-final/guest.log,407,field,error,-12
+m3-version-publication-20261004/kvm-final/guest.log,407,field,allocations,2
+m3-version-publication-20261004/kvm-final/guest.log,415,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/kvm-final/guest.log,415,field,native_retained,1
+m3-version-publication-20261004/kvm-final/guest.log,416,observation,text,[    1.890865] g-arena (91) used greatest stack depth: 13016 bytes left
+m3-version-publication-20261004/kvm-final/guest.log,429,observation,text,G_PIPE_VERSION_FAULT migrated=8 error=EINVAL
+m3-version-publication-20261004/kvm-final/guest.log,429,field,migrated,8
+m3-version-publication-20261004/kvm-final/guest.log,429,field,error,EINVAL
+m3-version-publication-20261004/kvm-final/bpf-compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m3-version-publication-20261004/kvm-btf/qemu-exit-code.txt,1,observation,text,3
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,added.length,1
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,added[0].length,3
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,added[0][0],component_epoch
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,added[0][1],40
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,added[0][2],8
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,component,struct:pipe_buffer
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,copied,6
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,new_size,48
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,new_type,pipe_buffer
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,observed.name,len
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,observed.new_offset,12
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,observed.old_offset,12
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,observed.size,4
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,old_size,40
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,old_type,pipe_buffer
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,owner.field,bufs
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,owner.offset,152
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,owner.type,pipe_inode_info
+m3-version-publication-20261004/kvm-btf/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-version-publication-20261004/kvm-btf/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/kvm-btf/guest.log,356,observation,text,"[    1.130836] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/kvm-btf/guest.log,389,observation,text,"[    1.523572] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/kvm-btf/guest.log,391,observation,text,[    1.528770] busybox (82) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/kvm-btf/guest.log,397,observation,text,[    1.549467] busybox (86) used greatest stack depth: 13376 bytes left
+m3-version-publication-20261004/kvm-btf/guest.log,403,observation,text,[    1.664032] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/kvm-btf/guest.log,403,field,type,eventfd_ctx
+m3-version-publication-20261004/kvm-btf/guest.log,403,field,arena_bytes,56
+m3-version-publication-20261004/kvm-btf/guest.log,403,field,error,-12
+m3-version-publication-20261004/kvm-btf/guest.log,403,field,allocations,1
+m3-version-publication-20261004/kvm-btf/guest.log,408,observation,text,[    1.779884] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/kvm-btf/guest.log,408,field,type,pipe_inode_info
+m3-version-publication-20261004/kvm-btf/guest.log,408,field,arena_bytes,816
+m3-version-publication-20261004/kvm-btf/guest.log,408,field,error,-12
+m3-version-publication-20261004/kvm-btf/guest.log,408,field,allocations,2
+m3-version-publication-20261004/kvm-btf/guest.log,416,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/kvm-btf/guest.log,416,field,native_retained,1
+m3-version-publication-20261004/kvm-btf/guest.log,417,observation,text,[    1.830769] g-arena (91) used greatest stack depth: 13016 bytes left
+m3-version-publication-20261004/kvm-btf/guest.log,420,observation,text,G_PIPE_VERSION_PUBLICATION_FAIL epoch=1 errno=22
+m3-version-publication-20261004/kvm-btf/guest.log,420,field,epoch,1
+m3-version-publication-20261004/kvm-btf/guest.log,420,field,errno,22
+m3-version-publication-20261004/kvm-btf/guest.log,421,observation,text,G_PIPE_VERSION_FAIL errno=22
+m3-version-publication-20261004/kvm-btf/guest.log,421,field,errno,22
+m3-version-publication-20261004/kvm-publish/qemu-exit-code.txt,1,observation,text,3
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,added.length,1
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,added[0].length,3
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,added[0][0],component_epoch
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,added[0][1],40
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,added[0][2],8
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,component,struct:pipe_buffer
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,copied,6
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,new_size,48
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,new_type,pipe_buffer
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,observed.name,len
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,observed.new_offset,12
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,observed.old_offset,12
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,observed.size,4
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,old_size,40
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,old_type,pipe_buffer
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,owner.field,bufs
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,owner.offset,152
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,owner.type,pipe_inode_info
+m3-version-publication-20261004/kvm-publish/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-version-publication-20261004/kvm-publish/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/kvm-publish/guest.log,355,observation,text,"[    1.204067] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/kvm-publish/guest.log,387,observation,text,"[    1.601919] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/kvm-publish/guest.log,389,observation,text,[    1.607018] busybox (81) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/kvm-publish/guest.log,391,observation,text,Linux (none) 7.1[    1.610776] busybox (84) used greatest stack depth: 13808 bytes left
+m3-version-publication-20261004/kvm-publish/guest.log,395,observation,text,[    1.627451] busybox (85) used greatest stack depth: 13376 bytes left
+m3-version-publication-20261004/kvm-publish/guest.log,402,observation,text,[    1.741835] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/kvm-publish/guest.log,402,field,type,eventfd_ctx
+m3-version-publication-20261004/kvm-publish/guest.log,402,field,arena_bytes,56
+m3-version-publication-20261004/kvm-publish/guest.log,402,field,error,-12
+m3-version-publication-20261004/kvm-publish/guest.log,402,field,allocations,1
+m3-version-publication-20261004/kvm-publish/guest.log,407,observation,text,[    1.857437] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/kvm-publish/guest.log,407,field,type,pipe_inode_info
+m3-version-publication-20261004/kvm-publish/guest.log,407,field,arena_bytes,816
+m3-version-publication-20261004/kvm-publish/guest.log,407,field,error,-12
+m3-version-publication-20261004/kvm-publish/guest.log,407,field,allocations,2
+m3-version-publication-20261004/kvm-publish/guest.log,415,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/kvm-publish/guest.log,415,field,native_retained,1
+m3-version-publication-20261004/kvm-publish/guest.log,416,observation,text,[    1.903815] g-arena (90) used greatest stack depth: 13016 bytes left
+m3-version-publication-20261004/kvm-publish/guest.log,426,observation,text,G_PIPE_VERSION_PUBLICATION_FAIL epoch=2 errno=114
+m3-version-publication-20261004/kvm-publish/guest.log,426,field,epoch,2
+m3-version-publication-20261004/kvm-publish/guest.log,426,field,errno,114
+m3-version-publication-20261004/kvm-publish/guest.log,427,observation,text,G_PIPE_VERSION_FAIL errno=114
+m3-version-publication-20261004/kvm-publish/guest.log,427,field,errno,114
+m3-version-publication-20261004/kvm-call-build.log,35,observation,text,ValueError: expected one guest record matching '^G_PIPE_VERSION_STAGE from=(\\w+) to=(\\w+) length=(\\d+) owner=(\\d+) child=(\\d+) migrated=(\\d+)'
+m3-version-publication-20261004/kvm-call-build.log,35,field,from,(\\w+)
+m3-version-publication-20261004/kvm-call-build.log,35,field,to,(\\w+)
+m3-version-publication-20261004/kvm-call-build.log,35,field,length,(\\d+)
+m3-version-publication-20261004/kvm-call-build.log,35,field,owner,(\\d+)
+m3-version-publication-20261004/kvm-call-build.log,35,field,child,(\\d+)
+m3-version-publication-20261004/kvm-call-build.log,35,field,migrated,(\\d+)'
+m3-version-publication-20261004/prototype-failure-guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/prototype-failure-guest.log,354,observation,text,"[    1.205360] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/prototype-failure-guest.log,389,observation,text,"[    1.611580] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/prototype-failure-guest.log,391,observation,text,[    1.616894] busybox (81) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/prototype-failure-guest.log,396,observation,text,[    1.639821] busybox (85) used greatest stack depth: 13376 bytes left
+m3-version-publication-20261004/prototype-failure-guest.log,403,observation,text,[    1.755773] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/prototype-failure-guest.log,403,field,type,eventfd_ctx
+m3-version-publication-20261004/prototype-failure-guest.log,403,field,arena_bytes,56
+m3-version-publication-20261004/prototype-failure-guest.log,403,field,error,-12
+m3-version-publication-20261004/prototype-failure-guest.log,403,field,allocations,1
+m3-version-publication-20261004/prototype-failure-guest.log,408,observation,text,[    1.875246] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/prototype-failure-guest.log,408,field,type,pipe_inode_info
+m3-version-publication-20261004/prototype-failure-guest.log,408,field,arena_bytes,816
+m3-version-publication-20261004/prototype-failure-guest.log,408,field,error,-12
+m3-version-publication-20261004/prototype-failure-guest.log,408,field,allocations,2
+m3-version-publication-20261004/prototype-failure-guest.log,416,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/prototype-failure-guest.log,416,field,native_retained,1
+m3-version-publication-20261004/prototype-failure-guest.log,417,observation,text,[    1.930020] g-arena (91) used greatest stack depth: 13016 bytes left
+m3-version-publication-20261004/prototype-failure-guest.log,421,observation,text,G_PIPE_VERSION_PUBLICATION_FAIL epoch=0 errno=22
+m3-version-publication-20261004/prototype-failure-guest.log,421,field,epoch,0
+m3-version-publication-20261004/prototype-failure-guest.log,421,field,errno,22
+m3-version-publication-20261004/prototype-failure-guest.log,422,observation,text,G_PIPE_VERSION_FAIL errno=22
+m3-version-publication-20261004/prototype-failure-guest.log,422,field,errno,22
+m3-version-publication-20261004/manifest.json.gz,0,limitation,unread_bytes,decompressed text exceeds 32000000 bytes
+m3-version-publication-20261004/kvm/qemu-exit-code.txt,1,observation,text,3
+m3-version-publication-20261004/kvm/versions.json,0,json,added.length,1
+m3-version-publication-20261004/kvm/versions.json,0,json,added[0].length,3
+m3-version-publication-20261004/kvm/versions.json,0,json,added[0][0],component_epoch
+m3-version-publication-20261004/kvm/versions.json,0,json,added[0][1],40
+m3-version-publication-20261004/kvm/versions.json,0,json,added[0][2],8
+m3-version-publication-20261004/kvm/versions.json,0,json,component,struct:pipe_buffer
+m3-version-publication-20261004/kvm/versions.json,0,json,copied,6
+m3-version-publication-20261004/kvm/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-version-publication-20261004/kvm/versions.json,0,json,new_size,48
+m3-version-publication-20261004/kvm/versions.json,0,json,new_type,pipe_buffer
+m3-version-publication-20261004/kvm/versions.json,0,json,observed.name,len
+m3-version-publication-20261004/kvm/versions.json,0,json,observed.new_offset,12
+m3-version-publication-20261004/kvm/versions.json,0,json,observed.old_offset,12
+m3-version-publication-20261004/kvm/versions.json,0,json,observed.size,4
+m3-version-publication-20261004/kvm/versions.json,0,json,old_size,40
+m3-version-publication-20261004/kvm/versions.json,0,json,old_type,pipe_buffer
+m3-version-publication-20261004/kvm/versions.json,0,json,owner.field,bufs
+m3-version-publication-20261004/kvm/versions.json,0,json,owner.offset,152
+m3-version-publication-20261004/kvm/versions.json,0,json,owner.type,pipe_inode_info
+m3-version-publication-20261004/kvm/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-version-publication-20261004/kvm/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/kvm/guest.log,354,observation,text,"[    1.205360] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/kvm/guest.log,389,observation,text,"[    1.611580] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/kvm/guest.log,391,observation,text,[    1.616894] busybox (81) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/kvm/guest.log,396,observation,text,[    1.639821] busybox (85) used greatest stack depth: 13376 bytes left
+m3-version-publication-20261004/kvm/guest.log,403,observation,text,[    1.755773] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/kvm/guest.log,403,field,type,eventfd_ctx
+m3-version-publication-20261004/kvm/guest.log,403,field,arena_bytes,56
+m3-version-publication-20261004/kvm/guest.log,403,field,error,-12
+m3-version-publication-20261004/kvm/guest.log,403,field,allocations,1
+m3-version-publication-20261004/kvm/guest.log,408,observation,text,[    1.875246] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/kvm/guest.log,408,field,type,pipe_inode_info
+m3-version-publication-20261004/kvm/guest.log,408,field,arena_bytes,816
+m3-version-publication-20261004/kvm/guest.log,408,field,error,-12
+m3-version-publication-20261004/kvm/guest.log,408,field,allocations,2
+m3-version-publication-20261004/kvm/guest.log,416,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/kvm/guest.log,416,field,native_retained,1
+m3-version-publication-20261004/kvm/guest.log,417,observation,text,[    1.930020] g-arena (91) used greatest stack depth: 13016 bytes left
+m3-version-publication-20261004/kvm/guest.log,421,observation,text,G_PIPE_VERSION_PUBLICATION_FAIL epoch=0 errno=22
+m3-version-publication-20261004/kvm/guest.log,421,field,epoch,0
+m3-version-publication-20261004/kvm/guest.log,421,field,errno,22
+m3-version-publication-20261004/kvm/guest.log,422,observation,text,G_PIPE_VERSION_FAIL errno=22
+m3-version-publication-20261004/kvm/guest.log,422,field,errno,22
+m3-version-publication-20261004/kvm-publish-build.log,35,observation,text,ValueError: expected one guest record matching '^G_PIPE_VERSION_STAGE from=(\\w+) to=(\\w+) length=(\\d+) owner=(\\d+) child=(\\d+) migrated=(\\d+)'
+m3-version-publication-20261004/kvm-publish-build.log,35,field,from,(\\w+)
+m3-version-publication-20261004/kvm-publish-build.log,35,field,to,(\\w+)
+m3-version-publication-20261004/kvm-publish-build.log,35,field,length,(\\d+)
+m3-version-publication-20261004/kvm-publish-build.log,35,field,owner,(\\d+)
+m3-version-publication-20261004/kvm-publish-build.log,35,field,child,(\\d+)
+m3-version-publication-20261004/kvm-publish-build.log,35,field,migrated,(\\d+)'
+m3-version-publication-20261004/kvm-rollback/qemu-exit-code.txt,1,observation,text,1
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,added.length,1
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,added[0].length,3
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,added[0][0],component_epoch
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,added[0][1],40
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,added[0][2],8
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,component,struct:pipe_buffer
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,copied,6
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,new_size,48
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,new_type,pipe_buffer
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,observed.name,len
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,observed.new_offset,12
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,observed.old_offset,12
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,observed.size,4
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,old_size,40
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,old_type,pipe_buffer
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,owner.field,bufs
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,owner.offset,152
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,owner.type,pipe_inode_info
+m3-version-publication-20261004/kvm-rollback/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-version-publication-20261004/kvm-rollback/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-version-publication-20261004/kvm-rollback/guest.log,355,observation,text,"[    1.391264] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-version-publication-20261004/kvm-rollback/guest.log,388,observation,text,"[    1.827069] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-version-publication-20261004/kvm-rollback/guest.log,390,observation,text,[    1.834479] busybox (83) used greatest stack depth: 13848 bytes left
+m3-version-publication-20261004/kvm-rollback/guest.log,392,observation,text,Linux (none) 7.1.8-00274-g94ef8c32f3d5-dirty #100 SMP PREEMPT_DY[    1.842565] busybox (86) used greatest stack depth: 13808 bytes left
+m3-version-publication-20261004/kvm-rollback/guest.log,396,observation,text,[    1.861187] busybox (87) used greatest stack depth: 13376 bytes left
+m3-version-publication-20261004/kvm-rollback/guest.log,403,observation,text,[    1.980143] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-version-publication-20261004/kvm-rollback/guest.log,403,field,type,eventfd_ctx
+m3-version-publication-20261004/kvm-rollback/guest.log,403,field,arena_bytes,56
+m3-version-publication-20261004/kvm-rollback/guest.log,403,field,error,-12
+m3-version-publication-20261004/kvm-rollback/guest.log,403,field,allocations,1
+m3-version-publication-20261004/kvm-rollback/guest.log,408,observation,text,[    2.093160] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-version-publication-20261004/kvm-rollback/guest.log,408,field,type,pipe_inode_info
+m3-version-publication-20261004/kvm-rollback/guest.log,408,field,arena_bytes,816
+m3-version-publication-20261004/kvm-rollback/guest.log,408,field,error,-12
+m3-version-publication-20261004/kvm-rollback/guest.log,408,field,allocations,2
+m3-version-publication-20261004/kvm-rollback/guest.log,416,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-version-publication-20261004/kvm-rollback/guest.log,416,field,native_retained,1
+m3-version-publication-20261004/kvm-rollback/guest.log,417,observation,text,[    2.153461] g-arena (92) used greatest stack depth: 13016 bytes left
+m3-version-publication-20261004/kvm-rollback/guest.log,430,observation,text,G_PIPE_VERSION_FAULT migrated=8 error=EINVAL
+m3-version-publication-20261004/kvm-rollback/guest.log,430,field,migrated,8
+m3-version-publication-20261004/kvm-rollback/guest.log,430,field,error,EINVAL
