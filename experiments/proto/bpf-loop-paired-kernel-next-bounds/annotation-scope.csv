@@ -1,0 +1,9 @@
+raw,entry,inbounds_gep_instructions,inbounds_runtime_constant_operands,inbounds_debug_constant_operands,inbounds_all_occurrences
+results/proto-bpf-loop-paired-kernel-next-bounds-20261010,o34_guard_inline,0,5,0,5
+results/proto-bpf-loop-paired-kernel-next-bounds-20261010,o35_guard_inline,0,5,0,5
+results/proto-bpf-loop-paired-kernel-next-bounds-20261010,o36_guard_inline,0,5,0,5
+results/proto-bpf-loop-paired-kernel-next-bounds-20261010,p34_guard_inline,0,7,2,9
+results/proto-bpf-loop-paired-kernel-next-bounds-20261010,p35_guard_inline,0,7,2,9
+results/proto-bpf-loop-paired-kernel-next-bounds-20261010,p36_guard_inline,0,7,2,9
+results/proto-bpf-loop-paired-kernel-command-pointer-20261010,o33_guard_inline,0,5,0,5
+results/proto-bpf-loop-paired-kernel-command-pointer-20261010,p33_guard_inline,0,7,2,9
