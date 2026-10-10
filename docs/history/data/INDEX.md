@@ -1,8 +1,8 @@
 # Retained result records
 
-Inventory updated 2026-10-10T09:45:08.845183+00:00. 2739 entries.
+Inventory updated 2026-10-10T09:45:11.464692+00:00. 2739 entries.
 
-Recorded retained storage: 33,605,304,320 allocated bytes (31.297 GiB). Raw storage freed and recorded in this inventory: 48,871,129,088 allocated bytes (45.515 GiB).
+Recorded retained storage: 33,602,682,880 allocated bytes (31.295 GiB). Raw storage freed and recorded in this inventory: 48,873,750,528 allocated bytes (45.517 GiB).
 
 Coverage and remaining evidence limits: [review](REVIEW.md), [totals](review.csv).
 
@@ -1936,7 +1936,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | p-private-bit-flags-kvm-20261009.tar.gz | 204,800 | 2026-10-09 | P: p-private-bit-flags-kvm-20261009 | [p-private-bit-flags-kvm-20261009.tar.gz.md](../../../docs/history/data/p-private-bit-flags-kvm-20261009.tar.gz.md) | [p-private-bit-flags-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-private-bit-flags-kvm-20261009.tar.gz.001.csv) | deleted after analysis/extract push 5c26b783 |
 | p-rdmsr-20261009.tar.gz | 6,361,088 | 2026-10-09 | P: p-rdmsr-20261009 | [p-rdmsr-20261009.tar.gz.md](../../../docs/history/data/p-rdmsr-20261009.tar.gz.md) | [p-rdmsr-20261009.tar.gz.001.csv](../../../docs/history/data/p-rdmsr-20261009.tar.gz.001.csv) | retained archive |
 | p-rep-20261009.tar.gz | 1,105,920 | 2026-10-09 | P: p-rep-20261009 | [p-rep-20261009.tar.gz.md](../../../docs/history/data/p-rep-20261009.tar.gz.md) | [p-rep-20261009.tar.gz.001.csv](../../../docs/history/data/p-rep-20261009.tar.gz.001.csv) | retained archive |
-| p-rmw-conditions-20261009.tar.gz | 2,621,440 | 2026-10-09 | P: p-rmw-conditions-20261009 | [p-rmw-conditions-20261009.tar.gz.md](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.md) | [p-rmw-conditions-20261009.tar.gz.001.csv](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.001.csv), [p-rmw-conditions-20261009.tar.gz.002.csv](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.002.csv), [p-rmw-conditions-20261009.tar.gz.003.csv](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.003.csv) | retained archive |
+| p-rmw-conditions-20261009.tar.gz | 2,621,440 | 2026-10-09 | P: p-rmw-conditions-20261009 | [p-rmw-conditions-20261009.tar.gz.md](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.md) | [p-rmw-conditions-20261009.tar.gz.001.csv](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.001.csv), [p-rmw-conditions-20261009.tar.gz.002.csv](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.002.csv), [p-rmw-conditions-20261009.tar.gz.003.csv](../../../docs/history/data/p-rmw-conditions-20261009.tar.gz.003.csv) | deleted after analysis/extract push a16e563f |
 | p-rmw-conditions-kvm-20261009.tar.gz | 135,168 | 2026-10-09 | P: p-rmw-conditions-kvm-20261009 | [p-rmw-conditions-kvm-20261009.tar.gz.md](../../../docs/history/data/p-rmw-conditions-kvm-20261009.tar.gz.md) | [p-rmw-conditions-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-rmw-conditions-kvm-20261009.tar.gz.001.csv) | deleted after analysis/extract push 6e445783 |
 | p-shared-fixups-kvm-20261009.tar.gz | 102,400 | 2026-10-09 | P: p-shared-fixups-kvm-20261009 | [p-shared-fixups-kvm-20261009.tar.gz.md](../../../docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.md) | [p-shared-fixups-kvm-20261009.tar.gz.001.csv](../../../docs/history/data/p-shared-fixups-kvm-20261009.tar.gz.001.csv) | retained archive |
 | p-shared-recovery-20261009.tar.gz | 323,584 | 2026-10-09 | P: p-shared-recovery-20261009 | [p-shared-recovery-20261009.tar.gz.md](../../../docs/history/data/p-shared-recovery-20261009.tar.gz.md) | [p-shared-recovery-20261009.tar.gz.001.csv](../../../docs/history/data/p-shared-recovery-20261009.tar.gz.001.csv) | retained archive |
