@@ -939,7 +939,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A path was written into JSON without escaping](lessons/unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
 - [The FUSE directory callback ignored continuation offsets](lessons/fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
 - [Guest Git rejection silently left kernel metadata empty](lessons/guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.
-- [Each experiment copied its privileged lifecycle](lessons/copied-privileged-experiment-lifecycle.md) — Suite-local cgroup, attachment, child and cleanup code can diverge as new workloads are added.
+- [Each experiment copied its privileged lifecycle](lessons/copied-privileged-experiment-lifecycle.md) — Shared C helpers and host completion fixed copied lifecycle paths; Agent helpers and incomplete preparation remained explicit.
 - [A process matcher selected its own shell command](lessons/process-command-text-self-match.md) — Literal search strings in the invoking shell matched its own argument text.
 - [A debug fragment covered the entire variable and invalidated the fixture](lessons/debug-fragment-whole-variable.md) — LLVM rejected the metadata control before it could test whether a valid partial source description was usable.
 - [Host benchmark overrides were not forwarded to guest Make](lessons/host-knobs-not-forwarded-to-guest.md) — An orchestration variable set on the host does not automatically configure a new Make invocation inside a VM.
@@ -1004,7 +1004,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [An error-valued map BTF record crashed publication](lessons/error-valued-map-btf-record.md) — An unrelated scalar map carried ERR_PTR(-EINVAL); a NULL-only metadata guard crashed after stock admission.
 - [Recorded arena aliases were absent from the page tables](lessons/arena-aliases-missing-page-tables.md) — Installing hardware aliases avoided a halt while leaving the low-address classification difference.
 - [Canonical inputs disappeared from /tmp](lessons/canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
-- [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Kernel/header intermediate outputs needed isolation; overlapping builds corrupted exception tables, stale modules mismatched images, and resume lost a failure log.
+- [Concurrent builds changed the artifacts a round was using](lessons/shared-build-output-races.md) — Overlapping builders corrupted final exception tables; later review left unprotected readers and a schedule-dependent fixture explicit.
 - [Another round’s cleanup deleted reused guest scratch](lessons/experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
 - [A shared cleanup removed another lane’s route source](lessons/shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
 - [Kernel callback signature propagation](lessons/kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
