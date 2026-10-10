@@ -115,6 +115,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
+- [Hiding backing names in readdir did not deny direct access](lessons/directory-hiding-versus-access-control.md) — A directory listing can omit a file while direct lookup still opens it.
+- [The suffix rule redirected its own backing name](lessons/redirect-rule-also-selected-backing.md) — A broad pathname transformation can apply to its own target names.
 - [Parsed BTF does not make a kernel call available](lessons/bootstrap-btf-call-registration.md) — Resolved RCU call IDs still rejected before stock registration, which remained separate from scope ownership checks.
 - [Branch-selected loop bounds added work at one shared static call](lessons/px2-shared-call-loop-bounds.md) — One emitted call site and equal body sizes still had different proof work when caller ranges varied by branch.
 - [LLVM merged branch-local calls before the verifier could distinguish them](lessons/px2-branch-call-merging.md) — Optimized fixtures contained one call site, so the intended comparison of source call placements was not established.
@@ -266,6 +268,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Measurement
 
+- [Lookup-rule counts omitted the directory-view writes](lessons/lookup-rule-count-omitted-readdir-writes.md) — Counting only one part of a policy’s required state can make a rule-shape change appear to reduce update cost.
 - [A successful quit command did not establish service termination](lessons/quit-command-versus-service-termination.md) — A successful command that requests shutdown does not prove that the service has exited or released its listener.
 - [Twenty samples made nearest-rank p99 the maximum](lessons/sparse-tail-percentile-is-maximum.md) — A high percentile from a small sample can simply select the largest observation.
 - [An unattached row did not establish a never-attached control](lessons/unattached-row-versus-never-attached-control.md) — A baseline row with no program currently attached does not prove that the surrounding process or system never activated the hook.

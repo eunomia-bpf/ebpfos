@@ -47,6 +47,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **06-15:** [Different cohorts and recipes were compared as one compiler delta](../lessons/measurement-identity-drift.md) — Fixed in the recorded scope.
 - **06-15:** [Build cleanup failed under the redirected directory view](../lessons/cleanup-under-redirected-directory-view.md) — Historical rebuild preparation repaired; complete directory-operation semantics remain open.
 - **06-15:** [Twenty samples made nearest-rank p99 the maximum](../lessons/sparse-tail-percentile-is-maximum.md) — Historical interpretation corrected; current performance distributions remain to be established.
+- **06-15:** [The suffix rule redirected its own backing name](../lessons/redirect-rule-also-selected-backing.md) — Historical selector repaired; complete compiled lookup semantics remain open.
+- **06-15:** [Hiding backing names in readdir did not deny direct access](../lessons/directory-hiding-versus-access-control.md) — Historical security claim corrected; presentation alone supplies no authorization.
+- **06-15:** [Lookup-rule counts omitted the directory-view writes](../lessons/lookup-rule-count-omitted-readdir-writes.md) — Historical accounting corrected; release-scale update advantage was not established.
 - **06-16:** [Different source directories changed the build oracle](../lessons/differential-build-source-paths.md) — Same-tree oracle repaired; preprocessing scope retained.
 - **06-16:** [Two manifest entries tried to mount the same visible path](../lessons/alias-manifest-duplicate-destinations.md) — Directory/name deduplication repaired the recorded bind-mount harness.
 - **06-16:** [Mounting a FUSE view could hide its own backing files](../lessons/mount-hides-fuse-backing.md) — Hazard avoided in the historical backing/mount layout; no failed recursive run claimed.
