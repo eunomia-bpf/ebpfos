@@ -23,6 +23,8 @@ retain these fields with the raw member name. These are historical cohort
 categories, not the configured-image closure headline or current WK admission.
 No compiler, verifier or guest was rerun.
 
+On 2026-10-10 [9c7b9673](https://github.com/eunomia-bpf/ebpfos/commit/9c7b9673) corrects a further instance in retained `results/i-array-unified-20261005.tar.gz`: its 1,062-row outcome tables use `first_failure_stage`/`first_failure`, and build tables use `stage`/`reason`. Selecting only exact `status`/`verdict` names preserved aggregate categories but omitted the function/outcome pairs. The existing reader now selects those named columns together with function names, retaining identities as well as counts. Earlier retained records are selected for rereading; this correction establishes no new admission result. [The headerless lesson](headerless-result-tables.md) separately records that archive's source-defined native-address inventory format.
+
 ## Root cause
 
 The categorical selector recognized some naming conventions but omitted admission and failure-stage columns. A syntactically usable header was mistaken for adequate outcome coverage. The missing distributions were present in the actual table and recoverable from retained raw.
