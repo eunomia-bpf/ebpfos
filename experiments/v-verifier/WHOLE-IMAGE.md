@@ -1,6 +1,6 @@
 # Whole-image type rules
 
-WK `212020`: 2,829 own-body admissions (+20; 21 gained, one lost), without per-rule attribution. Its only loss is an unmeasured U driver jump-limit failure. Seven repaired V bodies are confirmed, including all four original V losses. Four later V regression drivers still compile; their independent admission awaits WK. No separate image round ran.
+WK `212020`: **2,829 own-body / 2,602 closure-complete**; +20 admissions (21 gained/one lost), no per-rule attribution. The loss is an unmeasured U jump-limit failure. Seven V repairs include all four original losses; four later drivers compile, independent admission pending.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
@@ -14,6 +14,6 @@ WK `212020`: 2,829 own-body admissions (+20; 21 gained, one lost), without per-r
 
 Open: image-wide gains for queued rules, V driver regressions, and U's typed-memory-model result. Focused checks do not establish whole-image admission or boot. Writers, escapes, atomics, unknown calls and unsupported/annotated inputs retain their exclusions.
 
-Raw: [results/v-table-fields-20261010.tar.gz](../../results/v-table-fields-20261010.tar.gz) (compiler snapshots, two focused source units/stages, host checks, baseline and both KVM controls), [results/v-packed-tables-20261010.tar.gz](../../results/v-packed-tables-20261010.tar.gz) (core inputs/stage diagnostics, frozen compilers, host controls, KVM logs and baseline rejection), [results/v-register-results-20261010.tar.gz](../../results/v-register-results-20261010.tar.gz) (compiler snapshots, focused inputs/diagnostics, control bitcode, both KVM serial logs and stock verifier output; includes the initial wrong-name diagnostic), [results/v-packed-read-checkpoint-20261010.tar.gz](../../results/v-packed-read-checkpoint-20261010.tar.gz), [results/v-frozen-pointer-reads-20261010.tar.gz](../../results/v-frozen-pointer-reads-20261010.tar.gz). Every rule, previous differential result, regression, restriction and evidence path remains in the full table in history.
+Raw: [results/v-table-fields-20261010.tar.gz](../../results/v-table-fields-20261010.tar.gz) (compiler snapshots, two focused source units/stages, host checks, baseline and both KVM controls), [results/v-packed-tables-20261010.tar.gz](../../results/v-packed-tables-20261010.tar.gz) (core inputs/stage diagnostics, frozen compilers, host controls, KVM logs and baseline rejection), [results/v-register-results-20261010.tar.gz](../../results/v-register-results-20261010.tar.gz) (compiler snapshots, focused inputs/diagnostics, control bitcode, both KVM serial logs and stock verifier output; includes the initial wrong-name diagnostic), [results/v-packed-read-checkpoint-20261010.tar.gz](../../results/v-packed-read-checkpoint-20261010.tar.gz), [results/v-frozen-pointer-reads-20261010.tar.gz](../../results/v-frozen-pointer-reads-20261010.tar.gz). History retains every rule, prior result, regression, exclusion and evidence path.
 
 [Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#whole-image).
