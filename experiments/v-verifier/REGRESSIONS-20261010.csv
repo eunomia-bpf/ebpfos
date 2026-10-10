@@ -1,0 +1,21 @@
+kind,name,old_failure,own_admitted,load_rc,slots,processed,native_cases,bpf_cases,pairs,differences,distinct_results,note,raw
+linux-focused,regsafe,R0 invalid mem access 'scalar',true,-13,1240,5968,,,,,,WK full delta pending; dependent check_ids still rejects,focused-regsafe/final-stock-verifier.log
+linux-focused,regs_exact,R7 invalid mem access 'scalar',true,-13,319,5093,,,,,,WK full delta pending; dependent check_ids still rejects,focused-regs_exact/final-stock-verifier.log
+linux-focused,acpi_pnp_match,R8 invalid mem access 'scalar',false,-28,127,,,,,,,million-instruction rejection confirmed separately,focused-acpi_pnp_match/final-stock-verifier.log
+linux-focused,map_lsapic_id,R0 !read_ok,true,0,93,100,,,,,,complete load,focused-map_lsapic_id/final-stock-verifier.log
+generic-kvm,differential-fixed,,true,,,199,4096,4096,4096,0,2404,earlier control revision; diagnostics,differential-fixed/stock-verifier.log
+generic-kvm,prepared-differential-fixed,,true,,,442,4096,4096,4096,0,2404,earlier control revision; diagnostics,prepared-differential-fixed/stock-verifier.log
+generic-kvm,used-fixed,,true,,,506,4096,4096,4096,0,2404,earlier control revision; diagnostics,used-fixed/stock-verifier.log
+generic-kvm,final-differential,,true,,,516,4096,4096,4096,0,2580,final magnitude-observed source,final-differential/stock-verifier.log
+generic-kvm,used-pointer-baseline,R6 invalid mem access 'scalar',false,,,87,4096,0,,,,earlier control revision; diagnostics,used-pointer-baseline/stock-verifier.log
+generic-kvm,used-void-baseline,R0 !read_ok,false,,,44,4096,0,,,,earlier control revision; diagnostics,used-void-baseline/stock-verifier.log
+generic-kvm,final-pointer-baseline,R6 invalid mem access 'scalar',false,,,87,4096,0,,,,final magnitude-observed source,final-pointer-baseline/stock-verifier.log
+linux-stats,acpi_pnp_match,,false,-7,127,1000001,,,,,,same object; log level 4; limits unchanged,acpi-stats-kvm.log
+compiler-host,equality-test,,,,,,,,,,,"{""equality_lengths"": [0, 1, 2, 3, 7, 8, 9, 15, 88, 1024], ""excluded_result_forms"": 5, ""excluded_storage_views"": 5, ""host_checks"": 5376, ""idempotent"": true, ""kvm_execution_claim"": false, ""llvm_nonnull_added"": false, ""stock_admission_claim"": false, ""writer_contracts"": 2}",equality-test/summary.json
+compiler-host,equality-defined-test,,,,,,,,,,,"{""defined_builtin_lowered"": true, ""defined_host_checks"": 5376, ""disabled_defined_preserved"": true, ""equality_lengths"": [0, 1, 2, 3, 7, 8, 9, 15, 88, 1024], ""excluded_result_forms"": 5, ""excluded_storage_views"": 5, ""host_checks"": 5376, ""idempotent"": true, ""kvm_execution_claim"": false, ""llvm_nonnull_added"": false, ""stock_admission_claim"": false, ""writer_contracts"": 2}",equality-defined-test/summary.json
+compiler-host,packet-test,,,,,,,,,,,"{""declaration_debug_scope"": true, ""idempotent"": true, ""late_pointers_retained_in_registers"": true, ""mixed_width_tail"": true, ""native_unchanged"": true, ""nullable_packet_guard"": true, ""sequential_and_nested_packets_fit_stock_stack"": true, ""stock_admission_claim"": false, ""typed_linker_refuses_tail_width_and_extension_mismatches"": true, ""unsupported_shapes_unchanged"": true}",packet-test/summary.json
+compiler-host,read-call-test,,,,,,,,,,,"{""abi_idempotent"": true, ""actual_void_result"": true, ""binary_btf_void"": true, ""kvm"": false, ""late_builtin_disabled"": true, ""native_unchanged"": true}",read-call-test/summary.json
+diagnostic,host,,,,,,,,,,,native retarget of BPF-specific passthrough failed; no execution claim,host/native-lowered-object.log
+diagnostic,focused-kvm,,,,,,,,,,,timed out; rolling verbose log saturated; no admission claim,focused-kvm-completion.json
+diagnostic,focused-fixed-log,,,,,,,,,,,earlier NoBuiltin/void-only revision; regsafe/regs_exact/map roots admitted; acpi not established,preserve-call-only-verdicts.json
+diagnostic,early-licm,,,,,,,,,,,loop optimization inspected; no candidate rule or KVM claim; first type command omitted required BTF env,focused-acpi_pnp_match/early-licm.ll

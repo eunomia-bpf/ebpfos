@@ -88,6 +88,33 @@ def main():
         run(variant+'-build', ['clang-18', '-O2', a.out/(variant+'.bc'), a.out/'main.c', '-o', a.out/variant])
         run(variant+'-execute', [a.out.resolve()/variant])
     assert (a.out/'source-execute.log').read_text() == (a.out/'lowered-execute.log').read_text()
+    # Native Linux can carry a real libc-named definition in the linked image.
+    # The same enabled builtin rule must expose equality reads before a later
+    # memory-argument ABI rewrite, while respecting explicit exclusions.
+    builtin = '''
+__attribute__((noinline,used)) int bcmp(const void *p,const void *q,word n) {
+ const unsigned char *a=p,*b=q;
+ for(word i=0;i<n;++i)if(a[i]!=b[i])return 1;
+ return 0;
+}
+__attribute__((no_builtin("bcmp"))) int disabled_defined(const void *p,const void *q) {
+ return bcmp(p,q,16)==0;
+}
+'''
+    (a.out/'defined.c').write_text(declarations+builtin+definitions)
+    run('defined-source', [*common, a.out/'defined.c', '-o', a.out/'defined-raw.bc'])
+    run('defined-promote', ['opt-18', '-passes=mem2reg,verify', a.out/'defined-raw.bc',
+        '-o', a.out/'defined-source.bc'])
+    run('defined-lower', [a.out.resolve()/'lower', a.out/'defined-source.bc', a.out/'defined-lowered.bc'])
+    defined_ir = run('defined-ir', ['llvm-dis-18', a.out/'defined-lowered.bc', '-o', '-'])
+    for n in SIZES:
+        assert '@bcmp(' not in defined_ir.split('@equal_'+str(n)+'(',1)[1].split('\n}',1)[0]
+    assert '@bcmp(' in defined_ir.split('@disabled_defined(',1)[1].split('\n}',1)[0]
+    for variant in ('source', 'lowered'):
+        run('defined-'+variant+'-build', ['clang-18', '-O2', a.out/('defined-'+variant+'.bc'),
+            a.out/'main.c', '-o', a.out/('defined-'+variant)])
+        run('defined-'+variant+'-execute', [a.out.resolve()/('defined-'+variant)])
+    assert (a.out/'defined-source-execute.log').read_text() == (a.out/'defined-lowered-execute.log').read_text()
     (a.out/'controls.c').write_text(CONTROLS)
     run('controls-source', [*common, '-target', 'bpf', '-mcpu=v3', a.out/'controls.c', '-o', a.out/'controls-raw.bc'])
     run('controls-promote', ['opt-18', '-passes=mem2reg,verify', a.out/'controls-raw.bc', '-o', a.out/'controls.bc'])
@@ -118,7 +145,8 @@ def main():
     for line in text.splitlines():
         if line.startswith('define ') and any('@'+n+'(' in line for n in ('compared_writer', 'full_word')):
             assert 'nonnull' not in line and 'dereferenceable' not in line
-    summary = dict(equality_lengths=list(SIZES), host_checks=5376, idempotent=True,
+    summary = dict(equality_lengths=list(SIZES), host_checks=5376, defined_host_checks=5376,
+        defined_builtin_lowered=True, disabled_defined_preserved=True, idempotent=True,
         writer_contracts=2, excluded_storage_views=5, excluded_result_forms=5,
         llvm_nonnull_added=False, stock_admission_claim=False, kvm_execution_claim=False)
     (a.out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n'); print(json.dumps(summary))

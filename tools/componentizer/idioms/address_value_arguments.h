@@ -584,7 +584,19 @@ inline unsigned lowerAddressValueArguments(llvm::Module &module, bool describeOn
       if (newReaders) errs() << "ADDRESS_READ_ABI " << old->getName() << " arguments=" << newReaders << '\n';
       continue;
     }
-    if (!old->isDeclaration()) outlineReadLoads(module, selectedReads);
+    if (!old->isDeclaration()) {
+      outlineReadLoads(module, selectedReads);
+      // SelectionDAG can expand an ordinary libc-named call into new loads
+      // after this address-word rewrite (fixed-size bcmp, for example). Those
+      // loads would bypass the checked source reads. Preserve the real compiled
+      // forwarding call and its callee body rather than invoking late builtin
+      // recognition on an interface whose memory arguments have changed.
+      if (!readers.empty())
+        for (Instruction &instruction : instructions(*old))
+          if (auto *call = dyn_cast<CallInst>(&instruction);
+              call && !call->isInlineAsm() && !isa<IntrinsicInst>(call))
+            call->addFnAttr(Attribute::NoBuiltin);
+    }
     SmallVector<Type *, 8> types;
     auto reducedAttributes = [&](AttributeList original) {
       SmallVector<AttributeSet, 8> parameters;

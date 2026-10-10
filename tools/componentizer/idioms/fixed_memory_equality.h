@@ -18,7 +18,10 @@ inline unsigned lowerFixedMemoryEquality(llvm::Module &module) {
     auto *call=dyn_cast<CallInst>(&instruction);
     auto *callee=call ? call->getCalledFunction() : nullptr;
     LibFunc kind;
-    if(!callee || !callee->isDeclaration() || call->isNoBuiltin() ||
+    // LLVM's builtin recognition also applies to a defined libc-named target.
+    // Expose its fixed equality reads before address arguments change ABI;
+    // otherwise SelectionDAG may introduce direct loads after read outlining.
+    if(!callee || call->isNoBuiltin() ||
         call->hasOperandBundles() || call->isMustTailCall() ||
         call->use_empty() || function.hasFnAttribute("no-builtins") ||
         call->getCallingConv()!=CallingConv::C || call->arg_size()!=3 ||

@@ -32,6 +32,40 @@ int __v_scalar_driver(struct input *p) {
       ((u64)(unsigned short)value.precision << 16) | ((u64)value.base << 8) | value.flags;
   return 0;
 }
+#elif defined(REWRITTEN_READ_CALL_CONTROL)
+struct read_words { u64 first, second; };
+__attribute__((noinline, used))
+static int bcmp(const void *left, const void *right, u64 length) {
+  const unsigned char *a = left, *b = right;
+  for (u64 i = 0; i < length; ++i)
+    if (a[i] != b[i]) return 1;
+  return 0;
+}
+__attribute__((noinline))
+u64 v_read_compare(const struct read_words *a, const struct read_words *b) {
+  int result = bcmp(a, b, sizeof(*a));
+  // Magnitude remains observable, so the equality-only lowering must preserve
+  // this real call. Late backend expansion would read its rewritten argument.
+  return (result == 0 ? a->first ^ a->second : a->second + b->first) ^
+      ((u64)(unsigned)result << 32);
+}
+static volatile u64 discarded_observation;
+static __attribute__((noinline))
+int v_discarded_result(u64 a, u64 b, u64 c, u64 d, u64 e, u64 f, u64 g) {
+  discarded_observation = a + b*3 + c*5 + d*7 + e*11 + f*13 + g*17;
+  return (int)(a ^ b);
+}
+__attribute__((section("syscall"), noinline))
+int __v_scalar_driver(struct input *p) {
+  struct read_words a = {p->argument[1], p->argument[2]}, b = a;
+  if (p->argument[0] & 1) b.second ^= p->argument[3] | 1;
+  v_discarded_result(p->argument[0], p->argument[1], p->argument[2],
+      p->argument[3], p->argument[4], a.first, b.second);
+  p->result = v_read_compare(&a, &b);
+  p->argument[3] = discarded_observation;
+  p->argument[4] = b.second;
+  return 0;
+}
 #elif defined(MULTIPLY_OVERFLOW_CONTROL)
 __attribute__((noinline))
 u64 v_mul_low(u64 a, u64 b) { return a * b; }

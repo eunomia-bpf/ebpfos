@@ -5,6 +5,41 @@
 #include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
+// Dead-result elimination may leave a void LLVM body with the original C
+// result in its debug signature. Describe the actual no-result ABI, retaining
+// the source signature for component linking. No return or call is changed.
+inline bool normalizeVoidResultABI(llvm::Function &function) {
+  using namespace llvm;
+  Module &module = *function.getParent();
+  auto *scope = function.getSubprogram();
+  if (!Triple(module.getTargetTriple()).isBPF() ||
+      !function.getReturnType()->isVoidTy() || !scope || !scope->getType()) return false;
+  auto original = scope->getType()->getTypeArray();
+  if (!original.size() || !original[0]) return false;
+  if (!function.getMetadata("ebpfos.source.value-abi"))
+    function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
+  DIBuilder debug(module, true);
+  SmallVector<Metadata *, 8> types(original.begin(), original.end());
+  types[0] = nullptr;
+  auto *signature = DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
+      scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
+  if (function.isDeclaration()) {
+    function.setSubprogram(DISubprogram::get(module.getContext(), scope->getScope(), scope->getName(),
+        scope->getLinkageName(), scope->getFile(), scope->getLine(), signature,
+        scope->getScopeLine(), scope->getContainingType(), scope->getVirtualIndex(),
+        scope->getThisAdjustment(), scope->getFlags(), scope->getSPFlags(), scope->getUnit(),
+        scope->getTemplateParams(), scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+        scope->getAnnotations(), scope->getTargetFuncName()));
+  } else {
+    auto *revised = MDNode::replaceWithDistinct(scope->clone());
+    ebpfos::rebaseDebugSubprogram(function, revised);
+    revised->replaceType(signature);
+  }
+  debug.finalize();
+  errs() << "void_result_abi " << function.getName() << '\n';
+  return true;
+}
+
 // Stock global subprograms return a scalar register, even when C spells that
 // word as a pointer (NULL, ERR_PTR or an untrusted address representation).
 // Keep every executable value and the logical source prototype. A trusted

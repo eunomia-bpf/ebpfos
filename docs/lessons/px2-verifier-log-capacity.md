@@ -53,6 +53,15 @@ original return values and first-warning/terminal-error distinction are in
 
 ## Root cause
 
+The V [type ABI regression checks](../../experiments/v-verifier/REGRESSIONS-20261010.md)
+also found a rolling level-two buffer could lose an earlier named global
+success while a later callee filled it. A diagnostic-only loader used the
+stock `BPF_LOG_FIXED` flag (level `2 | 8`) at the same eight-MiB capacity to
+retain the prefix. That establishes the named `regsafe`/`regs_exact` body
+successes, not complete load success. The ACPI prefix still saturates before
+admission; a statistics-only re-load of its unchanged object confirms the
+million-instruction failure. Raw: `results/v-wk-regressions-20261010.tar.gz`.
+
 The output buffer filled during verbose verification, independently of the instruction/state budgets.
 
 ## Options and trade-offs
