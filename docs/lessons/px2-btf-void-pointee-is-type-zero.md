@@ -49,6 +49,18 @@ Handle BTF's void sentinel before using APIs that require a concrete type.
 Keep reader failures separate from kernel load failures and retain both outputs.
 Evidence rules remain in [AGENTS.md](../../AGENTS.md).
 
+## Void-return recurrence
+
+The [saved continuation prototype](../../experiments/proto/bpf-record-loop-continuation/README.md)
+exposed the same sentinel for a function result. The reader returned 5 twice:
+first it required a positive result type, then its repair still called
+`btf__resolve_type` on return ID zero. Recognizing `proto->type == 0` before
+concrete resolution and reporting kind/size zero completed all 23 function
+rows. Its adjacent `host-reader.csv` and
+`results/proto-bpf-record-loop-continuation-20261010/` preserve both failures,
+reader sources, corrected output and the original compiled build. The BPF
+fixture was unchanged; host extraction failure was not a stock verdict.
+
 ## Related lessons
 
 [BTF function linkage uses vlen](px2-btf-function-linkage-is-vlen.md),

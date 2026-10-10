@@ -1,0 +1,11 @@
+name,physical_args,definition,btf_args,btf_linkage
+raw1_step,0,define internal fastcc void @raw1_step() unnamed_addr #1 !dbg !61 {,1,0
+raw1_record,1,define internal fastcc i64 @raw1_record(ptr noundef %0) unnamed_addr #1 !dbg !109 {,1,0
+checked1_step,0,define internal fastcc void @checked1_step() unnamed_addr #1 !dbg !61 {,1,0
+checked1_record,1,define internal fastcc i64 @checked1_record(ptr noundef %0) unnamed_addr #1 !dbg !112 {,1,0
+checked4_step,0,define internal fastcc void @checked4_step() unnamed_addr #1 !dbg !61 {,1,0
+checked4_record,1,define internal fastcc i64 @checked4_record(ptr noundef %0) unnamed_addr #1 !dbg !118 {,1,0
+checked16_step,0,define internal fastcc void @checked16_step() unnamed_addr #1 !dbg !61 {,1,0
+checked16_record,1,define internal fastcc i64 @checked16_record(ptr noundef %0) unnamed_addr #1 !dbg !118 {,1,0
+checked40_step,0,define internal fastcc void @checked40_step() unnamed_addr #1 !dbg !61 {,1,0
+checked40_record,1,define internal fastcc i64 @checked40_record(ptr noundef %0) unnamed_addr #1 !dbg !118 {,1,0

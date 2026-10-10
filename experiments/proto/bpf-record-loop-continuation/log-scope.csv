@@ -1,0 +1,6 @@
+entry,admitted,log_bytes,log_lines,invalid_memory,work_limits
+raw1,0,5288,63,"R1 unbounded memory access, make sure to bounds check any such access",0
+checked1,1,172,2,,0
+checked4,1,174,2,,0
+checked16,1,176,2,,0
+checked40,1,176,2,,0

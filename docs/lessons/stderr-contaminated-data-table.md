@@ -28,6 +28,20 @@ Exercise a reader that writes a diagnostic and exits unsuccessfully while also e
 
 Check an optional output glob when the guest intentionally runs no program and emits no JIT dump. Treat archive diagnostics, decoded verdicts and actual program executions as separate evidence. [No-JIT probe](../../experiments/u-imports/typed-pointer-stores-20261010.md).
 
+## Buffered-record recurrence
+
+The [saved continuation KVM prototype](../../experiments/proto/bpf-record-loop-continuation/README.md)
+completed its comparisons, but libbpf stderr warnings split two buffered stdout
+check records within field names/values. Its initial collector raised a parse
+error. Removing only complete `libbpf:` diagnostic spans joined the existing
+stdout fragments; no data was inserted. All 80 workload records then matched
+the guest's completion counts. Adjacent `stderr-spans.csv` and raw
+`results/proto-bpf-record-loop-continuation-20261010/` retain removed spans and
+positions, original combined output, collector failure and recovered stdout.
+No guest or rejected program was rerun for this repair. Future producers should
+keep diagnostics outside the structured stream; recovery is limited to the
+observed intact fragments rather than a rule for repairing missing data.
+
 ## Related lessons
 
 [Guest output attribution](guest-output-attribution.md), [interleaved serial records](interleaved-serial-records.md), [typed-store read facts](typed-store-read-facts.md), [headerless result tables](headerless-result-tables.md).

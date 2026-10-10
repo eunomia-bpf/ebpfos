@@ -1,0 +1,24 @@
+offset,text
+0,libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+64,libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+147,libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+211,libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+294,libbpf: prog 'raw1_entry': BPF program load failed: -EACCES
+354,libbpf: prog 'raw1_entry': failed to load: -EACCES
+405,libbpf: failed to load object '/objects/0.o'
+450,libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+514,libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+597,libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+661,libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+4840,libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+4904,libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+4987,libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+5051,libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+5134,libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+5198,libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+5281,libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+5345,libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+9524,libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+9588,libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+9671,libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+9735,libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
