@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T15:39:39.190839+00:00. 2974 entries.
+Inventory updated 2026-10-10T15:39:41.975699+00:00. 2974 entries.
 
 Recorded retained storage: 17,463,963,648 allocated bytes (16.265 GiB). Raw storage freed and recorded in this inventory: 64,157,097,984 allocated bytes (59.751 GiB).
 
@@ -2983,4 +2983,4 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-20261010T110731Z | 408,854,528 | 2026-10-10T11:07:31Z | WK: wk-20261010T110731Z | [wk-20261010T110731Z.md](../../../docs/history/data/wk-20261010T110731Z.md) | [wk-20261010T110731Z.001.csv](../../../docs/history/data/wk-20261010T110731Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-20261010T132432Z | 531,591,168 | 2026-10-10T13:24:32Z | WK: wk-20261010T132432Z | [wk-20261010T132432Z.md](../../../docs/history/data/wk-20261010T132432Z.md) | [wk-20261010T132432Z.001.csv](../../../docs/history/data/wk-20261010T132432Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-history | 1,043,714,048 | 2026-10-10T15:28:47.029264+00:00 | WK: wk-history | [wk-history.md](../../../docs/history/data/wk-history.md) | [wk-history.001.csv](../../../docs/history/data/wk-history.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-20261010T152947Z | 388,993,024 | 2026-10-10T15:29:47Z | WK: wk-20261010T152947Z |  |  | retained WK (excluded from cleanup) |
+| wk-20261010T152947Z | 388,993,024 | 2026-10-10T15:29:47Z | WK: wk-20261010T152947Z | [wk-20261010T152947Z.md](../../../docs/history/data/wk-20261010T152947Z.md) | [wk-20261010T152947Z.001.csv](../../../docs/history/data/wk-20261010T152947Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
