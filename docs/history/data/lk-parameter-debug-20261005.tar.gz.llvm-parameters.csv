@@ -1,0 +1,79 @@
+source,variant,actual_arguments,debug_arguments,formals,function,local
+host/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+host/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+host/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+host/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+host/llvm.json,before,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,before,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,before,1,1,"[{""index"": 1, ""name"": ""ebpfos_arg1""}]",lk_scope_open,True
+host/llvm.json,before,1,2,"[{""index"": 1, ""name"": ""value""}]",lk_scope_use,True
+host/llvm.json,before,1,1,"[{""index"": 1, ""name"": ""ebpfos_arg1""}]",lk_rcu_open,True
+host/llvm.json,before,1,2,"[{""index"": 1, ""name"": ""value""}]",lk_rcu_use,True
+host/llvm.json,without-ssa,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,without-ssa,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,without-ssa,1,1,"[{""index"": 1, ""name"": ""ebpfos_arg1""}]",lk_scope_open,True
+host/llvm.json,without-ssa,1,2,"[{""index"": 1, ""name"": ""value""}]",lk_scope_use,True
+host/llvm.json,without-ssa,1,1,"[{""index"": 1, ""name"": ""ebpfos_arg1""}]",lk_rcu_open,True
+host/llvm.json,without-ssa,1,2,"[{""index"": 1, ""name"": ""value""}]",lk_rcu_use,True
+host/llvm.json,without-normalize,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,without-normalize,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,without-normalize,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+host/llvm.json,without-normalize,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+host/llvm.json,without-normalize,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+host/llvm.json,without-normalize,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+host/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+host/llvm.json,missing,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+host/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+host/llvm.json,missing,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+host/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+host/llvm.json,fragment,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+host/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+host/llvm.json,fragment,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+host/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}, {""index"": 2, ""name"": ""contradictory_result""}]",lk_scope_open,True
+host/llvm.json,conflict,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+host/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}, {""index"": 2, ""name"": ""contradictory_result""}]",lk_rcu_open,True
+host/llvm.json,conflict,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+host/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+host/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+host/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+host/llvm.json,public,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,False
+host/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+host/llvm.json,public,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,False
+current-only/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+current-only/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+current-only/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+current-only/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+current-only/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+current-only/llvm.json,current,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+current-only/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+current-only/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+current-only/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+current-only/llvm.json,missing,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+current-only/llvm.json,missing,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+current-only/llvm.json,missing,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+current-only/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+current-only/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+current-only/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+current-only/llvm.json,fragment,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+current-only/llvm.json,fragment,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+current-only/llvm.json,fragment,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+current-only/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+current-only/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+current-only/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}, {""index"": 2, ""name"": ""contradictory_result""}]",lk_scope_open,True
+current-only/llvm.json,conflict,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,True
+current-only/llvm.json,conflict,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}, {""index"": 2, ""name"": ""contradictory_result""}]",lk_rcu_open,True
+current-only/llvm.json,conflict,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,True
+current-only/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_scope_entry,False
+current-only/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ctx""}]",lk_rcu_entry,False
+current-only/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_scope_open,True
+current-only/llvm.json,public,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_scope_use,False
+current-only/llvm.json,public,1,1,"[{""index"": 1, ""name"": ""ebpfos_result""}]",lk_rcu_open,True
+current-only/llvm.json,public,1,2,"[{""index"": 1, ""name"": ""value""}, {""index"": 2, ""name"": ""ebpfos_result""}]",lk_rcu_use,False

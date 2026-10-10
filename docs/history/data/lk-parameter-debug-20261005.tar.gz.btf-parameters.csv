@@ -1,0 +1,55 @@
+source,variant,name,params,linkage,function,parameters
+btf.json,before,lk_scope_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,before,lk_rcu_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,before,lk_scope_open,"[{""name"": ""ebpfos_arg1"", ""type"": 17}]",0,,
+btf.json,before,lk_scope_use,"[{""name"": ""value"", ""type"": 23}, {""name"": """", ""type"": 25}]",0,,
+btf.json,before,lk_rcu_open,"[{""name"": ""ebpfos_arg1"", ""type"": 17}]",0,,
+btf.json,before,lk_rcu_use,"[{""name"": ""value"", ""type"": 23}, {""name"": """", ""type"": 25}]",0,,
+btf.json,current,lk_scope_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,current,lk_rcu_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,current,lk_scope_open,"[{""name"": ""ebpfos_result"", ""type"": 17}]",0,,
+btf.json,current,lk_scope_use,"[{""name"": ""ebpfos_result"", ""type"": 23}]",0,,
+btf.json,current,lk_rcu_open,"[{""name"": ""ebpfos_result"", ""type"": 17}]",0,,
+btf.json,current,lk_rcu_use,"[{""name"": ""ebpfos_result"", ""type"": 23}]",0,,
+btf.json,without-ssa,lk_scope_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,without-ssa,lk_rcu_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,without-ssa,lk_scope_open,"[{""name"": ""ebpfos_arg1"", ""type"": 17}]",0,,
+btf.json,without-ssa,lk_scope_use,"[{""name"": ""value"", ""type"": 23}, {""name"": """", ""type"": 25}]",0,,
+btf.json,without-ssa,lk_rcu_open,"[{""name"": ""ebpfos_arg1"", ""type"": 17}]",0,,
+btf.json,without-ssa,lk_rcu_use,"[{""name"": ""value"", ""type"": 23}, {""name"": """", ""type"": 25}]",0,,
+btf.json,without-normalize,lk_scope_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,without-normalize,lk_rcu_entry,"[{""name"": ""ctx"", ""type"": 12}]",1,,
+btf.json,without-normalize,lk_scope_open,"[{""name"": ""ebpfos_result"", ""type"": 17}]",0,,
+btf.json,without-normalize,lk_scope_use,"[{""name"": ""value"", ""type"": 23}, {""name"": ""ebpfos_result"", ""type"": 24}]",0,,
+btf.json,without-normalize,lk_rcu_open,"[{""name"": ""ebpfos_result"", ""type"": 17}]",0,,
+btf.json,without-normalize,lk_rcu_use,"[{""name"": ""value"", ""type"": 23}, {""name"": ""ebpfos_result"", ""type"": 24}]",0,,
+host/btf.json,current,,,,lk_scope_entry,"[""ctx""]"
+host/btf.json,current,,,,lk_rcu_entry,"[""ctx""]"
+host/btf.json,current,,,,lk_scope_open,"[""ebpfos_result""]"
+host/btf.json,current,,,,lk_scope_use,"[""ebpfos_result""]"
+host/btf.json,current,,,,lk_rcu_open,"[""ebpfos_result""]"
+host/btf.json,current,,,,lk_rcu_use,"[""ebpfos_result""]"
+host/btf.json,before,,,,lk_scope_entry,"[""ctx""]"
+host/btf.json,before,,,,lk_rcu_entry,"[""ctx""]"
+host/btf.json,before,,,,lk_scope_open,"[""ebpfos_arg1""]"
+host/btf.json,before,,,,lk_scope_use,"[""value"", """"]"
+host/btf.json,before,,,,lk_rcu_open,"[""ebpfos_arg1""]"
+host/btf.json,before,,,,lk_rcu_use,"[""value"", """"]"
+host/btf.json,without-ssa,,,,lk_scope_entry,"[""ctx""]"
+host/btf.json,without-ssa,,,,lk_rcu_entry,"[""ctx""]"
+host/btf.json,without-ssa,,,,lk_scope_open,"[""ebpfos_arg1""]"
+host/btf.json,without-ssa,,,,lk_scope_use,"[""value"", """"]"
+host/btf.json,without-ssa,,,,lk_rcu_open,"[""ebpfos_arg1""]"
+host/btf.json,without-ssa,,,,lk_rcu_use,"[""value"", """"]"
+host/btf.json,without-normalize,,,,lk_scope_entry,"[""ctx""]"
+host/btf.json,without-normalize,,,,lk_rcu_entry,"[""ctx""]"
+host/btf.json,without-normalize,,,,lk_scope_open,"[""ebpfos_result""]"
+host/btf.json,without-normalize,,,,lk_scope_use,"[""value"", ""ebpfos_result""]"
+host/btf.json,without-normalize,,,,lk_rcu_open,"[""ebpfos_result""]"
+host/btf.json,without-normalize,,,,lk_rcu_use,"[""value"", ""ebpfos_result""]"
+current-only/btf.json,current,,,,lk_scope_entry,"[""ctx""]"
+current-only/btf.json,current,,,,lk_rcu_entry,"[""ctx""]"
+current-only/btf.json,current,,,,lk_scope_open,"[""ebpfos_result""]"
+current-only/btf.json,current,,,,lk_scope_use,"[""ebpfos_result""]"
+current-only/btf.json,current,,,,lk_rcu_open,"[""ebpfos_result""]"
+current-only/btf.json,current,,,,lk_rcu_use,"[""ebpfos_result""]"

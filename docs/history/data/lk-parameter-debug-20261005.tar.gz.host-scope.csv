@@ -1,0 +1,12 @@
+source,outcome
+host.log,"LK_PARAMETER_DEBUG_HOST_PASS accurate optimized private BTF, missing/fragment/conflict/public controls, intrinsic/record equivalence, repeated ELF equality, unchanged executable bytes and cached source; KVM unmeasured"
+current-only.log,"LK_PARAMETER_DEBUG_HOST_PASS accurate optimized private BTF, missing/fragment/conflict/public controls, intrinsic/record equivalence, repeated ELF equality, unchanged executable bytes and cached source; KVM unmeasured"
+abi-debug.log,producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged
+frame-types.log,"packed typed frames: 100000 native differential inputs
+packed typed frames: 100000 native differential inputs
+BTF frame offsets and pointer members retained; absent source types remain unspecified; BPF ELF emitted"
+import-debug.log,"libbpf: elf: skipping unrecognized data section(18) .eh_frame
+libbpf: elf: skipping relo section(19) .rel.eh_frame for section(18) .eh_frame
+libbpf: elf: skipping unrecognized data section(18) .eh_frame
+libbpf: elf: skipping relo section(19) .rel.eh_frame for section(18) .eh_frame
+LK_IMPORT_DEBUG_HOST_PASS module and cached-unit imports preserve extern FUNC BTF and scalar prototype; actual objects open; KVM unmeasured"

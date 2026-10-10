@@ -65,3 +65,6 @@ stages without turning this host repair into an execution claim.
 [result parameter facts belong to the generated signature](return-abi-versus-parameter-type-facts.md).
 
 The distinct [large-element inline-capacity failure](smallvector-large-record-needs-explicit-capacity.md) has its own build evidence and storage trade-offs; accepting a tuple range does not choose the vector's host storage.
+
+
+The [October 5 parameter-debug build](../history/data/lk-parameter-debug-20261005.tar.gz.md) retained another typed-tuple API mismatch: LLVM 18.1.3 `DITypeRefArray` has no `empty()` member. The historical correction uses its supported `size()` query; the failed-attempt extract preserves the literal compiler diagnostic. That small host repair is separate from the later actual BTF/parameter consistency, guest admission and fixture execution observations.

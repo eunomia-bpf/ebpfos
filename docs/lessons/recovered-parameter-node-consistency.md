@@ -25,3 +25,6 @@ The compiler made recovered signatures and parameter nodes consistent and checke
 ## Notice it early
 
 After signature recovery, inspect every retained argument variable and debug use against its actual parameter index/type. Include both forward-only and already complete qualified pointers, and inspect final emitted BTF rather than only the subprogram signature.
+
+
+The earlier [parameter-debug archive](../history/data/lk-parameter-debug-20261005.tar.gz.md) retains stale private formals after dead-argument elimination and return packing. Actual optimized helpers have one result-storage pointer while old debug/BTF retains the removed value argument and an unnamed result; the wide-frame failure additionally gives the removed `next` and generated `ebpfos_result` the same formal index. Projection uses whole-value debug uses of actual SSA arguments before packing and during late finalization, retaining source types and refusing missing, fragment, conflicting and public controls. Named LLVM/BTF extracts separate actual arguments from debug formals, and unchanged executable/non-debug instructions remain host checks. Optional BTF fallback still loads ordinary programs before its inventory fails; corrected metadata enables accurate callable inventory, not a measured admission gain.

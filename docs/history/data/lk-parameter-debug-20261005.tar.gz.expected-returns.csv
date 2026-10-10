@@ -1,0 +1,7 @@
+source,source_line,program,expected_unsigned_return,input_value,source_expression,writer,consumer
+current-only/test-returns.tsv,1,lk_scope_entry,43,42,value+1,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,"source/component-admit.c fscanf %255s %u; opts.retval equality; four CPUs, six repetitions"
+current-only/test-returns.tsv,2,lk_rcu_entry,44,42,value+2,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,"source/component-admit.c fscanf %255s %u; opts.retval equality; four CPUs, six repetitions"
+host/test-returns.tsv,1,lk_scope_entry,43,42,value+1,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,"source/component-admit.c fscanf %255s %u; opts.retval equality; four CPUs, six repetitions"
+host/test-returns.tsv,2,lk_rcu_entry,44,42,value+2,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,"source/component-admit.c fscanf %255s %u; opts.retval equality; four CPUs, six repetitions"
+execution/test-returns.tsv,1,lk_scope_entry,43,42,value+1,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,"source/component-admit.c fscanf %255s %u; opts.retval equality; four CPUs, six repetitions"
+execution/test-returns.tsv,2,lk_rcu_entry,44,42,value+2,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,"source/component-admit.c fscanf %255s %u; opts.retval equality; four CPUs, six repetitions"

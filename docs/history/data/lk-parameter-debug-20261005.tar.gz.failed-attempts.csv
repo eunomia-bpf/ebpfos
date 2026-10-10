@@ -1,0 +1,12 @@
+source,source_line,diagnostic,scope
+before-load/console.log,202,libbpf: BTF loading error: -EINVAL,optional BTF refused; ordinary fallback load does not validate original independent-global contract
+before-load/console.log,270,[27] FUNC lk_scope_use type_id=24 Invalid arg#2,optional BTF refused; ordinary fallback load does not validate original independent-global contract
+before-load/console.log,273,"libbpf: Error loading .BTF into kernel: -EINVAL. BTF is optional, ignoring.",optional BTF refused; ordinary fallback load does not validate original independent-global contract
+link-initial-build.log,3,/workspaces/repository/tools/componentizer/component_link/parameter_debug.h:20:17: error: no member named 'empty' in 'llvm::DITypeRefArray',host build or LLVM metadata/control failure; no guest verdict
+abi-existing.log,7,AssertionError,host build or LLVM metadata/control failure; no guest verdict
+frame-initial-failure.log,3,conflicting debug info for argument,host build or LLVM metadata/control failure; no guest verdict
+frame-initial-failure.log,7,"LLVM ERROR: Broken module found, compilation aborted!",host build or LLVM metadata/control failure; no guest verdict
+initial-negative-control.log,166,conflicting debug info for argument,host build or LLVM metadata/control failure; no guest verdict
+initial-negative-control.log,170,conflicting debug info for argument,host build or LLVM metadata/control failure; no guest verdict
+initial-negative-control.log,174,conflicting debug info for argument,host build or LLVM metadata/control failure; no guest verdict
+initial-negative-control.log,178,conflicting debug info for argument,host build or LLVM metadata/control failure; no guest verdict

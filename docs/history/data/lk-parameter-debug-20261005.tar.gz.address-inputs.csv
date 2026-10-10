@@ -1,0 +1,5 @@
+source,source_line,symbol,hex_text,synthetic_address,writer,consumer
+inputs/addresses.tsv,1,bpf_preempt_disable,1000,4096,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,072b381e2:tools/componentizer/component_link/link.cpp readNativeAddresses; getAsInteger(16)
+inputs/addresses.tsv,2,bpf_preempt_enable,1100,4352,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,072b381e2:tools/componentizer/component_link/link.cpp readNativeAddresses; getAsInteger(16)
+inputs/addresses.tsv,3,bpf_rcu_read_lock,1200,4608,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,072b381e2:tools/componentizer/component_link/link.cpp readNativeAddresses; getAsInteger(16)
+inputs/addresses.tsv,4,bpf_rcu_read_unlock,1300,4864,072b381e2:tools/componentizer/component_link/test-parameter-debug.py,072b381e2:tools/componentizer/component_link/link.cpp readNativeAddresses; getAsInteger(16)

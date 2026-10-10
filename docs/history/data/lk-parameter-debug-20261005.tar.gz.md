@@ -1,72 +1,19 @@
-# lk-parameter-debug-20261005.tar.gz
+# Optimized private parameter descriptions match actual result-storage arguments
 
-Recorded 2026-10-10 from `results/lk-parameter-debug-20261005.tar.gz`. Run date 2026-10-05 (name); lane LK; stored allocation 114,688 bytes.
+Recorded from `results/lk-parameter-debug-20261005.tar.gz`, analyzed by the historical [LK handoff](../toolchain-before-end-state/lk-native-routes/COORDINATION.md) and compiler commit [072b381e2](https://github.com/eunomia-bpf/ebpfos/commit/072b381e2). The input is a full-O2 synthetic scope fixture with preemption/RCU hooks, not a Linux body or BusyBox provider. LLVM/Clang/LLD 18.1.3 emits BPF v3 using C++ linker/ABI/finalizer passes and libbpf's C API. Canonical assets remain referenced in place.
 
-The existing committed analysis describes the experiment and its inputs:
+[Expected returns](lk-parameter-debug-20261005.tar.gz.expected-returns.csv) preserve headerless program/result records from the retained writer and the C consumer: constant argument 42 plus one or two yields each program's expected unsigned return. The driver compares `opts.retval` for repeated test runs on each of four CPUs; repeated constant-input checks are not distinct source inputs. [Synthetic addresses](lk-parameter-debug-20261005.tar.gz.address-inputs.csv) retain symbol, hexadecimal text and parsed value from writer and historical `getAsInteger(16)` parser. Those identifiers select the old dispatch fixture and are not measured live code addresses. These source-defined schemas resolve the archive's extraction hold.
 
-From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](../../../docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md):
+[LLVM parameters](lk-parameter-debug-20261005.tar.gz.llvm-parameters.csv) and [emitted BTF](lk-parameter-debug-20261005.tar.gz.btf-parameters.csv) retain baseline, full correction and partial/missing/fragment/conflict/public controls. Dead-argument elimination removes the private scalar input; result packing adds the actual result-storage pointer, while old metadata retains the removed `value` and unnamed result. Producer SSA identity and private normalization together recover one named pointer parameter; either partial correction leaves an inaccurate description. The wide-frame failure also collides removed `next` and generated result formal indices. The repair projects whole-value source descriptions before packing and in late finalization, refuses unresolved/fragment/conflicting descriptions and preserves public contracts.
 
-> **R/U/I/M3/S optimized-BTF handoff (2026-10-05):** C++ return packing
-> records its generated result pointer against its SSA value. The shared C++
-> private-parameter correction runs before packing if DAE already ran and in
-> the late component finalizer afterward. Exact producer types survive;
-> missing/fragment/conflicting descriptions and public contracts remain
-> unresolved/unchanged. Executable sections and non-debug LLVM are identical
-> across old/current; either partial fix leaves the wrong two-argument BTF.
-> The real full-O2 scope fixture now retains its actual one-pointer helpers.
-> Regression, intrinsic/record, repeated-object, import-BTF and ABI controls
-> pass, including 200,000 wide-frame host comparisons. The new test is in the
-> host aggregate; no full aggregate rerun is claimed. Canonical 09ec/#1 KVM:
-> **2 loaded / 6 admitted fixtures / global entries 2, static members 4 /
-> verification 370+311 us**. Old optional BTF is discarded, two programs still
-> load, inventory then aborts: no measured admission gain. Unchanged #108 KVM:
-> **2/6 / 48 comparisons / exactly 96 counted native transitions / 840+331 us**.
-> Duplication **1.0**, scope pairs **2** in both positive runs. **Costs unmeasured /
-> linked BusyBox composed 0 / gain 0**. General non-sleepable L1 import emission
-> and full linked publication remain open. Raw
-> `results/lk-parameter-debug-20261005.tar.gz` retains initial failures; own
-> completed scratch is removed after archiving. No removed generator called.
+[Host scope](lk-parameter-debug-20261005.tar.gz.host-scope.csv) retains repeated-object equality, debug-intrinsic/record equality, unchanged executable sections/non-debug LLVM and cached source, plus bounded native wide-frame comparisons. Module/cached-unit external import BTF and scalar prototypes are separate host controls. [Placement and calls](lk-parameter-debug-20261005.tar.gz.placement-and-calls.csv) preserve early planned scope/visibility and import boundaries; actual guest inventory later distinguishes global entries from static helpers. Planned policy is not measured independent verification.
 
-Recorded command/input/tool observations:
+[Failed attempts](lk-parameter-debug-20261005.tar.gz.failed-attempts.csv) retain the nonexistent `DITypeRefArray.empty()` API, malformed conflict-control formal identities, stale ABI debug-test expectation and real wide-frame formal collision. Before-load canonical Linux 7.1.8 #1, Clang/LLD 18.1.3 and libbpf v1.8 reject old `lk_scope_use` BTF `Invalid arg#2`. Optional BTF is discarded, both ordinary programs still load, then function-info allocation fails and the guest exits one. This is neither complete independent-global admission nor a new compiler acceptance gain.
 
-- `lk-parameter-debug-20261005/before-load/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-- `lk-parameter-debug-20261005/before-load/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Mon Oct  5 20:19:09 UTC 2026
-- `lk-parameter-debug-20261005/before-load/guest-command.txt`: qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/canonical/20261005-09ec4fd40/image.bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
+[Guest verdicts](lk-parameter-debug-20261005.tar.gz.guest-verdicts.csv) preserve separate positive four-vCPU/3-GiB KVM runs: canonical 20261005-09ec4fd40/#1 admission only, and Linux 7.1.8-48cdc9785170 #108/GCC 13.3/GNU ld 2.42 execution. Correct metadata retains two loaded programs with two global entries and four static members; each emitted program's verifier log processes 45 instructions at the unchanged one-million budget. Canonical execution is not run. The development-image driver invokes both fixtures across four CPUs, checks expected returns and observes the counted native-transition map. [Verification times](lk-parameter-debug-20261005.tar.gz.verification-time.csv) remain separate from object load wall time, which includes libbpf/load work; neither is a per-call price. The guest's native hook transitions belong to this retired route, not an all-eBPF kernel.
 
-Observed results (source statements, including failed attempts):
+Current assessment: matching actual optimized argument identity, type, name and visibility remains a compiler requirement. The [parameter-node](../../lessons/recovered-parameter-node-consistency.md), [optional BTF](../../lessons/unnamed-btf-function-parameters.md), [typed tuple API](../../lessons/llvm-debug-arrays-need-iterator-copy.md) and [table schemas](../../lessons/headerless-result-tables.md) retain these recurrences. Corrected metadata supplies accurate callable descriptions and bounded fixture outcomes without changing executable source instructions. The old native-import/scoped linker arrangement is retired by today's design; this archive establishes no fresh admission delta, general balanced-scope proof, compiled BusyBox execution, isolated call cost or current kernel boot.
 
-- `lk-parameter-debug-20261005/before-load/console.log`: LK_COMPONENT_HARNESS_FAIL function info allocation
-- `lk-parameter-debug-20261005/frame-initial-failure.log`: LLVM ERROR: Broken module found, compilation aborted!
-- `lk-parameter-debug-20261005/abi-debug.log`: producer result argument named; private/global BTF matches callable visibility; idempotent; executable bytes unchanged
-- `lk-parameter-debug-20261005/abi-existing.log`: assert ("pair_result", 2) in missing_parameters(out / "control.o")
-- `lk-parameter-debug-20261005/before-load/console.log`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
-- `lk-parameter-debug-20261005.tar.gz:artifact-counts`: regular_files=105
-- `lk-parameter-debug-20261005.tar.gz:artifact-counts`: member_bytes=643973
-- `lk-parameter-debug-20261005.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=21
+Storage, date and raw status are in the [index](INDEX.md). Raw retirement follows publication of the analysis and all extracts, subject to age and active-use limits. No compiler or guest ran for this data review.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
-
-Inspection listed 105 regular files and read 58 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-Extraction limitations (current raw availability is recorded in the inventory):
-
-- lk-parameter-debug-20261005/current-only/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-parameter-debug-20261005/execution/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-parameter-debug-20261005/host/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
-- lk-parameter-debug-20261005/inputs/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [lk-parameter-debug-20261005.tar.gz.001.csv](lk-parameter-debug-20261005.tar.gz.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.
