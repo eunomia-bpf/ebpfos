@@ -1,0 +1,219 @@
+member,line_in_preview,record,key,value
+v-seq-cursor-regression-20261009/commands.json,0,json,.length,2
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv.length,11
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261009T151459Z/linker
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[1],--input
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/wk-whole-kernel/20261009T151459Z/prepared/linked.bc
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[3],--members
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[4],/workspaces/repository/results/v-seq-cursor-regression-20261009/members
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[5],--entry
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[6],seq_put_decimal_ull
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[7],--out
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[8],/workspaces/repository/results/v-seq-cursor-regression-20261009/source.bc
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[9],--graph
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].argv[10],/workspaces/repository/results/v-seq-cursor-regression-20261009/graph.tsv
+v-seq-cursor-regression-20261009/commands.json,0,json,[0].rc,0
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv.length,9
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[0],/workspaces/repository/.build/wk-whole-kernel/20261009T151459Z/driver
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[1],--input
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[2],/workspaces/repository/results/v-seq-cursor-regression-20261009/source.bc
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[3],--entry
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[4],seq_put_decimal_ull
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[5],--btf
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[7],--out
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].argv[8],/workspaces/repository/results/v-seq-cursor-regression-20261009/driver.bc
+v-seq-cursor-regression-20261009/commands.json,0,json,[1].rc,0
+v-seq-cursor-regression-20261009/graph.tsv,0,json,rows,7
+v-seq-cursor-regression-20261009/graph.tsv,0,json,columns.length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,columns[0],caller
+v-seq-cursor-regression-20261009/graph.tsv,0,json,columns[1],callee
+v-seq-cursor-regression-20261009/graph.tsv,0,json,columns[2],kind
+v-seq-cursor-regression-20261009/graph.tsv,0,json,malformed_rows,0
+v-seq-cursor-regression-20261009/graph.tsv,0,json,header_recognized,true
+v-seq-cursor-regression-20261009/graph.tsv,0,json,schema_known,true
+v-seq-cursor-regression-20261009/graph.tsv,0,json,schema_source,named header
+v-seq-cursor-regression-20261009/graph.tsv,0,json,counts.kind.compiled_direct,7
+v-seq-cursor-regression-20261009/graph.tsv,0,json,outcomes.length,0
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows.length,7
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[0].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[0][0],seq_put_decimal_ull
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[0][1],seq_put_decimal_ull_width
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[0][2],compiled_direct
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[1].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[1][0],seq_put_decimal_ull_width
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[1][1],strlen
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[1][2],compiled_direct
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[2].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[2][0],seq_put_decimal_ull_width
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[2][1],num_to_str
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[2][2],compiled_direct
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[3].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[3][0],put_dec
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[3][1],put_dec_full8
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[3][2],compiled_direct
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[4].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[4][0],put_dec
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[4][1],put_dec_full8
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[4][2],compiled_direct
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[5].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[5][0],put_dec
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[5][1],put_dec_trunc8
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[5][2],compiled_direct
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[6].length,3
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[6][0],num_to_str
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[6][1],put_dec
+v-seq-cursor-regression-20261009/graph.tsv,0,json,small_rows[6][2],compiled_direct
+v-seq-cursor-regression-20261009/summary.json,0,json,compiler_repair,480d7d97
+v-seq-cursor-regression-20261009/summary.json,0,json,function,seq_put_decimal_ull
+v-seq-cursor-regression-20261009/summary.json,0,json,results.length,2
+v-seq-cursor-regression-20261009/summary.json,0,json,results[0].variant,baseline
+v-seq-cursor-regression-20261009/summary.json,0,json,results[0].stage,types
+v-seq-cursor-regression-20261009/summary.json,0,json,results[0].message,"18/bin/../lib/libLLVM.so.18.1+0xf2e261)
+#12 0x000058b648054a1c llvm::runPassPipeline(llvm::StringRef, llvm::Module&, llvm::TargetMachine*, llvm::TargetLibraryInfoImpl*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::ToolOutputFile*, llvm::StringRef, llvm::ArrayRef<llvm::PassPlugin>, llvm::opt_tool::OutputKind, llvm::opt_tool::VerifierKind, bool, bool, bool, bool, bool, bool, bool) (/usr/lib/llvm-18/bin/opt+0x1fa1c)
+#13 0x000058b648061411 main (/usr/lib/llvm-18/bin/opt+0x2c411)
+#14 0x00007e409166f1ca (/lib/x86_64-linux-gnu/libc.so.6+0x2a1ca)
+#15 0x00007e409166f28b __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28b)
+#16 0x000058b64804e705 _start (/usr/lib/llvm-18/bin/opt+0x19705)
+"
+v-seq-cursor-regression-20261009/summary.json,0,json,results[1].variant,repaired
+v-seq-cursor-regression-20261009/summary.json,0,json,results[1].stage,compiled
+v-seq-cursor-regression-20261009/summary.json,0,json,results[1].message,
+v-seq-cursor-regression-20261009/summary.json,0,json,wk_admission,null
+v-seq-cursor-regression-20261009/summary.json,0,json,new_execution_claim,false
+v-seq-cursor-regression-20261009/summary.json,0,json,differential_evidence,results/v-cursor-member-regression-20261009.tar.gz
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,source_key,4f5cccba5a6db88cf4ee42b131bf8cf7b0e45f91f8eea30fa33dcc825f656b0c
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,input.vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,input.image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.tables.so,6efdad9e39d0444ffc66c1f600108bcd5962b90258d057e2433ccdbdd3745b6a
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.types.so,779df0a97a8f5d977fd0a4ff4ab1b0aa8f4c82c80865aac9cfe6d98d5b681109
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.fences.so,2572e9ee2c9b55b8e878d57d7f99914f3c0fd7b293c67754602873389ae0ddd1
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.kop-bindings.so,e72b31b2d521ccfd2cff9959be82c2aa90a63b7b2bb1f293bdf9474bb091f0fd
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.loader,228f9723013f3be899e99ff582287cf53aaab4f35830cfd051ac855c1091f805
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.linker,e8540f4e75c88e846168a868e313ccba0434d70e9b75d03cf1ab0d1de645d898
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.asm-files.so,b6b6f45f6d9c91a801e58a8bad518360b2b2d5ea2835782be2e36556280d1092
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.loop-counts.so,e79f5ef1a95ba64c45f82095db1ef1e1d6559cdb837b98838714b6952880c056
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.bindings.so,0fe9d7a47b41b77fdbabc0b811538fa2e116faebbdaddbe5bb9cd7e9539b03fb
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.arg-packets.so,9897afa4589f6f3cd0b85d519d998dfe588f22bcc5f4a74781403f819bf5866e
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.subprograms.so,bc542882ee7f6fb8e908b3ff97b2e7ac536267a97ad8c8eba5f62769eeef96a9
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.abi.so,2776ef61518f0195294dc54b6bcbb3dce9e38e43ce08e5276229e5e9011dd351
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.units,b858bfb12f849ea28a0e53bbdc6e6e9f3dd3daecc9fbcd98ae85584127d613c7
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.driver,b8fb1967f7809541d15d948cdd324e40c43b959c7cb5c285c5247072a3cdb0b5
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.assembly.so,a5b21236c949cbbdda25163f0a261155ea0d4f90082fe01967c997523dd6a855
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,kernel_build,null
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,git,3bab68bc7d1924b80a5a11c73289ec4bfe7fb41d
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages.length,5
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0].length,3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0][0],idioms
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0][1].length,3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0][1][0],sections
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0][1][2],fences
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[1].length,3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[1][0],assembly
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[1][1].length,2
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2].length,3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][0],optimize
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1].length,13
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][0],assembly
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][1],memory
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][2],bounds
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][3],cttz
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][4],returns
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][5],induction
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][6],loop-counts
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][7],offsets
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][8],scaled
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][9],rounded
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][10],identities
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][11],roundtrips
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][1][12],tables
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>,p-x86-memory-lower,function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,verify"
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3].length,3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][0],types
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1].length,6
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1][0],types
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1][1],abi
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1][2],arg-packets
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1][3],subprograms
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1][4],fences
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][1][5],wide-integers
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[3][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[4].length,3
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[4][0],assembly-requirements
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[4][1].length,1
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[4][1][0],assembly
+v-seq-cursor-regression-20261009/wk-identity.json,0,json,lowering_stages[4][2],"p-x86-require-lowered,verify"
