@@ -20,6 +20,14 @@ Crossed sets support exploratory breakdowns but explode category count and obscu
 
 ## Notice it early
 
+A one-page cutoff can hide a required cause even when the full ranking is
+correct. The 2026-10-10 WK control
+`test_page_preserves_required_low_frequency_causes_in_rank_order` places inline
+assembly, unimplemented opcode and dependency-not-compiled below twenty other
+causes. Page selection retains those rows in their original cause-rank order;
+the compressed summary retains every cause and its idiom/diagnostic breakdown.
+This is a report control, not a claim about new compiler or verifier outcomes.
+
 Compare the count of a normalized error with its split rows. If one cause dominates only after summing many idiom combinations, fix the report first.
 
 ## Related lessons

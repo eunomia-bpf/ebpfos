@@ -353,6 +353,17 @@ processed 12 insns (limit 1000000)
         self.assertEqual(unchecked['own_body_verdict'],'not_checked')
         self.assertEqual(unchecked['verification'],'not_checked')
 
+    def test_page_preserves_required_low_frequency_causes_in_rank_order(self):
+        clusters=[dict(cause=f'other {n}',functions=100-n) for n in range(24)]
+        required=['assembly: required instruction lowering', 'codegen: unimplemented opcode',
+                  'dependency not compiled']
+        clusters.extend(dict(cause=cause,functions=3-n) for n,cause in enumerate(required))
+        selected=report.page_clusters(clusters)
+        self.assertEqual(len(selected),20)
+        self.assertTrue(set(required)<=set(c['cause'] for c in selected))
+        self.assertEqual([c['functions'] for c in selected],sorted((c['functions'] for c in selected),reverse=True))
+        self.assertEqual(selected[:17],clusters[:17])
+
     def test_mc_assembly_requirements_keep_fault_and_cpu_causes_distinct(self):
         row=dict(compiled=False,compiler_stage='assembly-requirements')
         for opcode,kind in [('MOV8rm',3),('MOV16rm',3),('MOV32rm',3),('MOV64rm',3),('MOV64rm',20)]:

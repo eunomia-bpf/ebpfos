@@ -420,6 +420,19 @@ def failure_clusters(rows, auxiliary=()):
     return clusters
 
 
+def page_clusters(clusters):
+    required=[]
+    for match in [lambda c:c['cause']=='dependency not compiled',
+                  lambda c:c['cause'].startswith('assembly: '),
+                  lambda c:c['cause']=='codegen: unimplemented opcode']:
+        found=next((c for c in clusters if match(c)),None)
+        if found is not None:required.append(found)
+    selected=required+[c for c in clusters if c not in required][:20-len(required)]
+    # Keep the full normalized-cause ranking's order, including any mandatory
+    # row selected below the page cutoff. Breakdowns remain in summary.json.gz.
+    return [c for c in clusters if c in selected]
+
+
 def publish(run, rows, inventory, limit, auxiliary=()):
     run = run.resolve()
     prior_report = None
@@ -540,13 +553,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     if summary['statuses'].get('not_checked') and any(c['cause'].startswith('btf_name_ambiguous') for c in clusters):
         header += 'Legacy BTF source names can collide between distinct IR bodies; ambiguous saved verdicts are withheld. The active run uses distinct measurement names.\n\n'
     header += '| Normalized cause | Functions | Owner |\n|---|---:|---|\n'
-    selected=clusters[:20]
-    # Keep the requested opcode row visible even when it falls below the
-    # page's first twenty causes. Selection never changes cause ranking.
-    opcode=next((c for c in clusters if c['cause']=='codegen: unimplemented opcode'),None)
-    if opcode is not None and opcode not in selected:
-        selected=selected[:19]+[opcode]
-    for c in selected:
+    for c in page_clusters(clusters):
         label = c['cause'].replace('|','/').replace('\n',' ')
         if label.startswith('assembly: '): label = 'inline assembly: '+label.removeprefix('assembly: ')
         elif label == 'no_diagnostic_store': label = 'verifier stopped at memory store without diagnostic'
