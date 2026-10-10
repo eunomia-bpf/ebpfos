@@ -375,3 +375,15 @@ selected normalized causes,dependency not compiled,,0,no rejected or unmeasured 
 selected normalized causes,inline assembly,,0,no rejected or unmeasured selected body
 selected normalized causes,codegen: unimplemented opcode,,0,no rejected or unmeasured selected body
 selected blockers,uncompiled callees,,0,all selected actual source graphs are closed leaves
+cleanup after pushed publication,borrowed_unit_object_links,,56,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,frozen_binary_links,,30,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,generated_load_object_bytes,,146296,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,generated_load_objects,,28,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,parent_compiled_objects,,14149,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,parent_load_objects,,476,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,parent_watcher_alive,,True,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,private_build_bytes,,0,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,private_build_files,,0,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,private_scripts_log_bytes,,10274,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,private_scripts_logs,,4,compressed original evidence/cache retained; parent payload untouched
+cleanup after pushed publication,publication,,622c4b422,compressed original evidence/cache retained; parent payload untouched
