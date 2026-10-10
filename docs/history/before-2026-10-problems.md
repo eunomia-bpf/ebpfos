@@ -168,7 +168,7 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **08-07:** [An invalidation reply did not establish pathname withdrawal](../lessons/fuse-invalidation-visible-state.md) — Bounded withdrawal validated with epoch fallback in fresh preflight and ten FUSE formal boots.
 - **08-07:** [Deleting a selection rule exposed the ordinary lower file](../lessons/removed-selection-rule-exposed-lower-file.md) — Explicit HIDE repaired recorded withdrawal; no macro speedup established.
 - **08-07:** [A probe setup error could satisfy the expected syscall errno](../lessons/probe-setup-error-masqueraded-as-operation-errno.md) — Probe stage domains separated before fresh KVM validation.
-- **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Historical **open**/update ordering repaired; pathname withdrawal required separate invalidation.
+- **08-07:** [A cached FUSE open could finish after withdrawal acknowledgement](../lessons/cached-open-revocation-linearization.md) — Reply-submission/publication ordering repaired; forced in-flight syscall-completion observation remains open, bounded fresh absence passed separately.
 - **08-08:** [An ext4 mount could still have memory-backed or shared-host storage](../lessons/benchmark-storage-backing.md) — Raw-virtio/ext4 repair validated in 20 August 8 boots; earlier 9p timings remain excluded.
 - **08-08:** [A fresh ext4 filesystem was not an empty directory](../lessons/ext4-lost-found-cleanup.md) — Fixed in the recorded scope.
 - **08-08:** [Unmount success was rejected by the wrong mountpoint exit code](../lessons/mountpoint-exit-status-contract.md) — Fixed in the recorded scope.

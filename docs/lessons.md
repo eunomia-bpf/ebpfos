@@ -511,7 +511,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [One action vocabulary did not guarantee lookup/readdir agreement](lessons/shared-actions-without-lookup-readdir-coherence.md) — A kernel can offer the same policy actions at lookup and directory iteration while a policy applies inconsistent rules at those two sites.
 - [A bounded owner-death walk made list order observable](lessons/px1-robust-futex-bounded-order.md) — Swapping boundary nodes preserved words and membership but changed cleanup and wake identities at Linux's traversal limit.
 - [Timer removal left readiness until obsolete notification dequeue](lessons/px1-posix-timer-pending-invalidation.md) — Deletion invalidated old timer events while pending readiness persisted until dequeue, with unrelated notifications retained.
-- [A cached FUSE open could finish after withdrawal acknowledgement](lessons/cached-open-revocation-linearization.md) — Checking a dynamic permission only in lookup misses opens through a cached inode.
+- [A cached FUSE open could finish after withdrawal acknowledgement](lessons/cached-open-revocation-linearization.md) — Mutex ordering covered reply submission before withdrawal publication; actual syscall completion and old descriptors have separate scope.
 - [Deleting a selection rule exposed the ordinary lower file](lessons/removed-selection-rule-exposed-lower-file.md) — Withdrawing a selected target by removing its policy rule does not hide the pathname when missing rules mean PASS.
 - [A list-wide robust offset could not describe two lock layouts](lessons/px1-robust-futex-mixed-offsets.md) — One head offset stranded a mixed-layout lock or changed an unrelated owner-matching field.
 - [A bad earlier robust node suppressed later cleanup](lessons/px1-robust-futex-traversal-fault.md) — Inaccessible or unwritable preceding nodes prevented cleanup of an accessible later lock and its pending root.
@@ -695,7 +695,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [Target-named preparation logs were skipped as binary artifacts](lessons/target-named-build-log-selection.md) — Gzip payloads named for build targets contain saved commands and a real host compiler failure.
 - [The public translated dump represents map loads with map IDs](lessons/px2-map-load-dump.md) — Full byte inequality at real map relocations remained explicit while nonrelocated bytes matched.
 - [Historical workload reproduction and oracle limits](lessons/historical-workload-oracles.md) — External workload setup, adapters, subsets and expected-state observations summarized with their original evidence.
-- [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting problems summarized without reviving their evaluation harnesses.
+- [Historical evaluation harnesses and measurement limits](lessons/historical-evaluation-harnesses.md) — Old timing, accounting and reporting faults, including scalar/batch registry-state confounds, remain one summary topic.
 - [Global hook enablement affected cgroups without a policy](lessons/global-hook-enable-versus-cgroup-scope.md) — A globally enabled pathname hook can impose work on tasks with no effective policy when it changes lookup mode before checking the task’s cgroup.
 - [A flush Boolean did not say whether the work completed](lessons/flush-return-versus-work-completion.md) — A source-based oracle correction separated the API's waited flag from actual joined completion.
 
