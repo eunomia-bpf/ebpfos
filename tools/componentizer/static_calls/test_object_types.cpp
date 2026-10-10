@@ -15,6 +15,59 @@ int main(int argc,char **argv) {
   unsigned expected=source.objectType(add);
   if(!expected || expected!=source.objectType(other) || expected==source.objectType(unrelated))return 1;
   {
+    Module descriptors("descriptor_write_controls",context);
+    descriptors.setDataLayout(module->getDataLayout());
+    descriptors.setTargetTriple("x86_64-pc-linux-gnu");
+    auto *owner=Function::Create(FunctionType::get(Type::getVoidTy(context),false),
+      GlobalValue::InternalLinkage,"descriptor_writer",descriptors);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));
+    auto *word=builder.getInt64Ty();auto *pointer=builder.getPtrTy();
+    auto *dataType=StructType::get(context,{builder.getInt16Ty(),word},true);
+    auto *codeType=StructType::get(context,{builder.getInt16Ty(),pointer},true);
+    auto object=[&](Type *type,StringRef name) {
+      return new GlobalVariable(descriptors,type,false,GlobalValue::InternalLinkage,
+        Constant::getNullValue(type),name);
+    };
+    auto *data=object(dataType,"descriptor_data");
+    auto *shortData=object(word,"short_descriptor_data");
+    auto *code=object(codeType,"descriptor_callback_overlay");
+    auto call=[&](Value *address,Type *element) {
+      auto *signature=FunctionType::get(builder.getVoidTy(),{pointer},false);
+      auto *result=builder.CreateCall(InlineAsm::get(signature,"sgdt $0","=*m,~{memory}",true),{address});
+      result->addParamAttr(0,Attribute::get(context,Attribute::ElementType,element));return result;
+    };
+    auto *dataWrite=call(data,dataType),*shortWrite=call(shortData,word),*codeWrite=call(code,codeType);
+    auto *crossing=call(builder.CreateGEP(builder.getInt8Ty(),data,builder.getInt64(1)),dataType);
+    builder.CreateRetVoid();
+    Analysis descriptorSource(descriptors,argv[2],false);
+    int nativeWord=btf__add_int(descriptorSource.btf.data,"descriptor_word",8,0);
+    int nativeLimit=btf__add_int(descriptorSource.btf.data,"descriptor_limit",2,0);
+    int nativeData=btf__add_struct(descriptorSource.btf.data,"descriptor_data",10);
+    if(nativeWord<0 || nativeLimit<0 || nativeData<0 ||
+       btf__add_field(descriptorSource.btf.data,"limit",nativeLimit,0,0)<0 ||
+       btf__add_field(descriptorSource.btf.data,"base",nativeWord,16,0)<0)return 2;
+    unsigned callback=btf_members(descriptorSource.btf.type(expected))[0].type;
+    int nativeCode=btf__add_struct(descriptorSource.btf.data,"descriptor_callback_overlay",10);
+    if(nativeCode<0 || btf__add_field(descriptorSource.btf.data,"limit",nativeLimit,0,0)<0 ||
+       btf__add_field(descriptorSource.btf.data,"callback",callback,16,0)<0)return 2;
+    descriptorSource.sourceStorage[data]={unsigned(nativeData),0};
+    descriptorSource.sourceStorage[shortData]={unsigned(nativeWord),0};
+    descriptorSource.sourceStorage[code]={unsigned(nativeCode),0};
+    IndirectAnalysis effects(descriptorSource);
+    for(auto *write:{dataWrite,shortWrite,codeWrite,crossing}) {
+      auto attributes=write->getAttributes();auto memory=write->getMemoryEffects();
+      auto result=effects.callEffects(write);
+      if(result.writes!=(write!=dataWrite) || attributes!=write->getAttributes() ||
+         memory!=write->getMemoryEffects())return 1;
+    }
+    json::Object row;
+    if(!effects.scopeAssemblyWrite(codeWrite,row) ||
+       !effects.fields.at({unsigned(nativeCode),1}).unknown.count("unresolved_field_write") ||
+       effects.scopeAssemblyWrite(shortWrite,row) || effects.scopeAssemblyWrite(crossing,row) ||
+       verifyModule(descriptors,&errs()))return 1;
+    outs()<<"Descriptor stores retain all 10 bytes: data span excludes callback effects; short, crossing and callback-overlay spans keep writes; source attributes retained: pass\n";
+  }
+  {
     auto *physical=add->getValueType();
     auto bytes=module->getDataLayout().getTypeAllocSize(physical).getFixedValue();
     int word=btf__add_int(source.btf.data,"zero_projection_word",8,0);

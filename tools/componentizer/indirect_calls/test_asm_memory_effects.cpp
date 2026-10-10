@@ -42,6 +42,24 @@ int main() {
     auto value=effects(text);
     assert(!value || value->writes || value->unknownWrites);
   }
+  for(StringRef text:{"sidt (%rax)","sgdt 8(%rbx)"}) {
+    auto value=effects(text);
+    assert(value && !value->reads && value->writes && !value->unknownReads &&
+      !value->unknownWrites && !value->pointerRead && value->accesses.size()==1 &&
+      value->accesses[0].bytes==10 && !value->accesses[0].reads && value->accesses[0].writes);
+  }
+  // A changed destination, indexed address or literal body keeps its
+  // unknown write; ordinary neighboring writes retain their own spans.
+  for(StringRef text:{"movq %rcx, %rax; sidt (%rax)","sgdt (%rax,%rcx,8)"}) {
+    auto value=effects(text);
+    assert(value && value->writes && value->unknownWrites && value->accesses.empty());
+  }
+  auto descriptorStoreAndWrite=effects("sidt (%rax); movq %rcx, (%rbx)");
+  assert(descriptorStoreAndWrite && descriptorStoreAndWrite->writes &&
+    !descriptorStoreAndWrite->unknownWrites && descriptorStoreAndWrite->accesses.size()==2 &&
+    descriptorStoreAndWrite->accesses[0].bytes==10 && descriptorStoreAndWrite->accesses[1].bytes==8);
+  assert(!effects(".byte 0x0f,0x01,0x08")); // SIDT is never an addressless state operation.
+  assert(!effects("lock; sgdt (%rax)"));
   auto controlAddress=effects("movq %cr4, %rax; movq %rbx, (%rax)");
   assert(controlAddress && controlAddress->writes && controlAddress->unknownWrites &&
     controlAddress->accesses.empty());

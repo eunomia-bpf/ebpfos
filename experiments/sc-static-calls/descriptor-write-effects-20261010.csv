@@ -1,0 +1,16 @@
+kind,function_or_check,sites,changed_or_instruction,span_bytes,result
+source,cpu_init,24,0,0,attributes unchanged
+source,cpu_init_exception_handling,21,1,0,attributes unchanged
+source,page_fault_oops,14,2,0,attributes unchanged
+source,insn_get_seg_base,4,1,0,attributes unchanged
+source,ktime_get_with_offset,5,0,0,attributes unchanged
+source,setup_arch,3,0,0,attributes unchanged
+write_span,cpu_init_exception_handling,1,219,10,data-only callback effect
+write_span,page_fault_oops,1,225,10,data-only callback effect
+write_span,page_fault_oops,1,227,10,data-only callback effect
+write_span,insn_get_seg_base,1,133,10,data-only callback effect
+controls,MC,7,0,0,pass
+controls,source span,4,0,0,pass
+controls,product dispatch,10,0,0,pass
+admission,next WK,0,0,0,pending; expected immediate gain zero
+execution,native/eBPF KVM,0,0,0,not executed
