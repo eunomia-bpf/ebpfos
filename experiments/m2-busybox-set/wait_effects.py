@@ -167,7 +167,7 @@ def markdown(data, summary):
         'python3 -m unittest discover -s experiments/m2-busybox-set -p test_wait_effects.py -v',
         'python3 experiments/m2-busybox-set/wait_effects.py \\',
         '  --out results/m2-wait-effects-20261007', '```', '',
-        'Raw: `results/m2-wait-effects-20261007.tar.gz`, including per-site operand '
+        'Evidence: [published wait-effect record](../../docs/history/data/m2-wait-effects-20261007.tar.gz.md), including selected per-site operand '
         'and pair records, source/fixture snapshots and logs. Archive payloads '
         'are read back and hash-checked before expanded own output is removed. '
         'Python only invokes C++ LLVM and reports JSON; no source/IR text parsing.', '']
