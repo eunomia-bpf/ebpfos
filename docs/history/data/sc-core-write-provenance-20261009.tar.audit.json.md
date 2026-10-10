@@ -1,32 +1,15 @@
-# sc-core-write-provenance-20261009.tar.audit.json
+# SC storage-write archive audit
 
-Recorded 2026-10-10 from `results/sc-core-write-provenance-20261009.tar.audit.json`. Run date 2026-10-09 (name); lane SC; stored allocation 4,096 bytes.
+Raw: `results/sc-core-write-provenance-20261009.tar.audit.json`. [Key CSV](sc-core-write-provenance-20261009.tar.audit.json.001.csv) preserves every saved audit field and the previous analysis. The audit names `results/sc-core-write-provenance-20261009.tar.gz`; its [separate analysis](sc-core-write-provenance-20261009.tar.gz.md) and inspection CSV describe the compiler comparison and incomplete diagnostic.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is sc core write provenance 20261009.tar.audit.json. The commands, tables and diagnostics below define the recoverable scope.
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Record saved compression audit without promoting it to execution | 0 | Saved member-hash, gzip CRC and comparison-check results; no new run |
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+## Current result and open problems
 
-Observed results (source statements, including failed attempts):
+The saved audit reports matching member hashes, a passing gzip CRC, no canonical files copied and passing comparison checks. Its CSV retains the actual archive identity and timing. No audit invocation or independent rerun was recovered here. Compression integrity does not complete the timed-out inspector, close callback targets, establish stock admission or execute Linux. WK admission and separate native/BPF differential remain pending in the linked compiler record.
 
-- `sc-core-write-provenance-20261009.tar.audit.json`: member_bytes=620366665
-- `sc-core-write-provenance-20261009.tar.audit.json`: elapsed_seconds=8.582078794948757
-- `sc-core-write-provenance-20261009.tar.audit.json`: gzip_crc_pass=true
-- `sc-core-write-provenance-20261009.tar.audit.json`: all_comparison_checks_pass=true
-- `sc-core-write-provenance-20261009.tar.audit.json:artifact-counts`: regular_files=1
-- `sc-core-write-provenance-20261009.tar.audit.json:artifact-counts`: member_bytes=410
+## Retention
 
-The extract contains 13 observation/field/table rows from 2 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 1 regular files and read 2 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Reader inspection version: 9.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [sc-core-write-provenance-20261009.tar.audit.json.001.csv](sc-core-write-provenance-20261009.tar.audit.json.001.csv).
+Raw remains until this analysis and its CSV are pushed and its actual timestamp is older than a day. [INDEX](INDEX.md) records retention. Historical raw paths identify the original audit.
