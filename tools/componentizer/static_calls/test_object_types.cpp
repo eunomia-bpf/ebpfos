@@ -14,6 +14,53 @@ int main(int argc,char **argv) {
   if(!add || !other || !unrelated)return 2;
   unsigned expected=source.objectType(add);
   if(!expected || expected!=source.objectType(other) || expected==source.objectType(unrelated))return 1;
+  {
+    auto *physical=add->getValueType();
+    auto bytes=module->getDataLayout().getTypeAllocSize(physical).getFixedValue();
+    int word=btf__add_int(source.btf.data,"zero_projection_word",8,0);
+    int container=btf__add_union(source.btf.data,"zero_projection_union",bytes+8);
+    if(word<0 || container<0 || btf__add_field(source.btf.data,"ops",expected,0,0)<0 ||
+       btf__add_field(source.btf.data,"other",word,0,0)<0)return 2;
+    int parent=btf__add_struct(source.btf.data,"zero_projection_parent",bytes+8);
+    if(parent<0 || btf__add_field(source.btf.data,"nested",container,0,0)<0)return 2;
+    auto refresh=[&] {
+      uint32_t size=0;auto *raw=btf__raw_data(source.btf.data,&size);
+      auto path=std::string(argv[2])+".zero-projection.btf";std::error_code error;
+      raw_fd_ostream output(path,error);if(error || !raw)return false;
+      output.write(static_cast<const char *>(raw),size);output.close();
+      source.sourceTypes=std::make_unique<ImageTypes>(path.c_str(),module->getDataLayout());
+      return true;
+    };
+    if(!refresh())return 2;
+    if(source.zeroStorageRecord(physical,parent)!=expected){errs()<<"missing unique zero projection\n";return 1;}
+    int shifted=btf__add_struct(source.btf.data,"zero_projection_shifted",bytes+8);
+    if(shifted<0 || btf__add_field(source.btf.data,"prefix",word,0,0)<0 ||
+       btf__add_field(source.btf.data,"ops",expected,64,0)<0)return 2;
+    if(!refresh())return 2;
+    if(source.zeroStorageRecord(physical,shifted)){errs()<<"accepted shifted projection\n";return 1;}
+    int duplicate=btf__add_struct(source.btf.data,"zero_projection_other_ops",bytes);
+    auto *layout=source.btf.type(expected);
+    for(unsigned i=0;i<btf_vlen(layout);++i) {
+      auto member=btf_members(layout)[i];
+      auto name=StringRef(btf__name_by_offset(source.btf.data,member.name_off)).str();
+      if(btf__add_field(source.btf.data,name.c_str(),member.type,member.offset,0)<0)return 2;
+      layout=source.btf.type(expected); // libbpf can relocate the type storage.
+    }
+    int ambiguous=btf__add_union(source.btf.data,"zero_projection_ambiguous",bytes+8);
+    if(duplicate<0 || ambiguous<0 || btf__add_field(source.btf.data,"first",expected,0,0)<0 ||
+       btf__add_field(source.btf.data,"second",duplicate,0,0)<0)return 2;
+    if(!refresh())return 2;
+    if(source.zeroStorageRecord(physical,ambiguous)){errs()<<"selected ambiguous projection\n";return 1;}
+    auto *owner=Function::Create(FunctionType::get(Type::getVoidTy(context),{},false),
+      GlobalValue::InternalLinkage,"zero_projection_control",module.get());
+    auto *block=BasicBlock::Create(context,"entry",owner);IRBuilder<> builder(block);
+    auto *base=builder.CreateAlloca(ArrayType::get(physical,4));
+    source.objectAssumptions[base]=parent;
+    auto *stride=builder.CreateGEP(physical,base,{builder.getInt64(1),builder.getInt32(0)});
+    if(source.addressField(stride).first){errs()<<"accepted changed projection stride\n";return 1;}
+    source.objectAssumptions.erase(base);builder.CreateRetVoid();owner->eraseFromParent();
+    outs()<<"Anonymous zero-offset records retain actual native fields; shifted, ambiguous and changed-stride projections remain unresolved: pass\n";
+  }
   // Array elements are actual embedded records. A flexible tail describes
   // its first element's container relationship, never its runtime capacity.
   {

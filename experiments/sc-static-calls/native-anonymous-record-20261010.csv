@@ -1,0 +1,15 @@
+check,function,instruction,before,after,verdict
+load_type,folio_mark_dirty,14,0,7652,recovered
+load_type,folio_mark_dirty,46,0,8484,recovered
+load_type,folio_mark_dirty,48,0,8490,recovered
+call_field,folio_mark_dirty,49,0,31475,recovered
+known_targets,folio_mark_dirty,49,,noop_dirty_folio,open
+load_type,ktime_get_with_offset,7,0,0,unchanged
+load_type,ktime_get_with_offset,45,3431,3431,unchanged
+load_type,ktime_get_with_offset,64,3432,3432,unchanged
+load_type,ktime_get_with_offset,78,3431,3431,unchanged
+call_field,ktime_get_with_offset,65,35921,35921,unchanged
+known_targets,ktime_get_with_offset,65,acpi_pm_read;dummy_clock_read;jiffies_read;read_hpet;read_tsc,acpi_pm_read;dummy_clock_read;jiffies_read;read_hpet;read_tsc,open
+compiler_controls,existing fixtures,,,pass,host only
+expected_admission,whole image,,,0,WK pending
+differential,native/eBPF,,,not run,KVM pending

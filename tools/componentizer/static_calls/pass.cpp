@@ -750,6 +750,28 @@ struct Analysis {
     return !low.slt(APInt::getSignedMinValue(64).sext(128)) &&
            !high.sgt(APInt::getSignedMaxValue(64).sext(128));
   }
+  unsigned zeroStorageRecord(Type *physical,unsigned root) {
+    if(!isa<StructType>(physical))return 0;
+    if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
+    std::set<unsigned> candidates,active;bool complete=true;
+    std::function<void(unsigned,unsigned)> visit=[&](unsigned id,unsigned depth) {
+      id=btf.strip(id);auto *record=btf.type(id);
+      if(depth>24 || !record){complete=false;return;}
+      if(!btf_is_struct(record) && !btf_is_union(record))return;
+      if(!active.insert(id).second){complete=false;return;}
+      auto leave=make_scope_exit([&]{active.erase(id);});
+      if(matchesStorage(*sourceTypes,physical,id))candidates.insert(id);
+      for(unsigned index=0;index<btf_vlen(record);++index) {
+        auto member=btf_members(record)[index];
+        if(btf_member_bitfield_size(record,index) || btf_member_bit_offset(record,index))continue;
+        auto size=btf__resolve_size(btf.data,member.type);
+        if(size<0 || uint64_t(size)>record->size){complete=false;return;}
+        visit(member.type,depth+1);
+      }
+    };
+    visit(root,0);
+    return complete && candidates.size()==1 ? *candidates.begin() : 0;
+  }
   Field addressField(Value *address,unsigned depth=0,Instruction *use=nullptr) {
     if(depth>24)return {0,0};
     if(conflictingLocal(address))return {0,0};
@@ -785,7 +807,17 @@ struct Analysis {
       if(!native || gep->getPointerAddressSpace())return {0,0};
       if(!sourceTypes)sourceTypes=std::make_unique<ImageTypes>(btfPath.c_str(),m.getDataLayout());
       Type *physical=gep->getSourceElementType();
-      if(!matchesStorage(*sourceTypes,physical,native))return {0,0};
+      if(!matchesStorage(*sourceTypes,physical,native)) {
+        // Clang can address a native anonymous record through its containing
+        // object (including a union) without an intervening byte GEP. Keep
+        // the actual object's BTF graph and require one complete storage
+        // projection at offset zero. A changed first stride, equal-layout
+        // alternatives or an unrelated LLVM spelling supplies no identity.
+        auto *first=dyn_cast<ConstantInt>(gep->idx_begin()->get());
+        if(!first || !first->isZero())return {0,0};
+        native=zeroStorageRecord(physical,native);
+        if(!native)return {0,0};
+      }
       bool first=true;
       for(auto &index:gep->indices()) {
         if(first){first=false;continue;}

@@ -15,6 +15,7 @@
 | Distinguish scalar port I/O from callback-storage writes | Pending WK; [clock-source effects](port-memory-effects.md) | Existing host MC controls pass; KVM not executed |
 | Decode safe MSR exception records when classifying callback-storage effects | Pending WK; [two scoped effects removed](safe-msr-effects.md) | Existing host MC controls and product build pass; KVM not executed |
 | Separate inaccessible memory from source writes, including readonly pointer parameters | Pending WK; [18 false prefetch writers removed](addressable-effects.md), APIC/clock still open | Existing C++ controls and product plugin verification pass; KVM not executed |
+| Resolve GEP members through unique native records at offset zero | Pending WK; [core dirty-folio callback field recovered](native-anonymous-record.md); target set remains open | Existing C++ controls and product pass verification pass; KVM not executed |
 | Preserve modular field positions when classifying callback storage | Pending WK; [correctness repair](record-effect-wrap.md) | Paired existing host compiler controls and product plugin check pass; KVM not executed |
 | Retain exact native aggregate member identities | 0; [candidate withheld](native-subrecord-effects.md): no changed write effects in eight core/hub functions | Paired C++ source analysis; KVM not executed |
 | Review completed WK `035509` call barriers | 0 named SC barriers removed; no per-rule admission credit | Existing WK stock KVM admission; no entry execution or new differential test |

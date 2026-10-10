@@ -28,4 +28,16 @@ Compare the full source view with binary BTF's embedding path, including unions 
 
 ## Related lessons
 
+The 2026-10-10 [SC anonymous-record check](../../experiments/sc-static-calls/native-anonymous-record.md)
+found a related omission: `folio_mark_dirty` uses a GEP whose physical source
+record is a native anonymous member inside its containing `folio` union.
+Requiring equality with the whole object's physical layout lost three load
+types and `address_space_operations.dirty_folio`. Following a unique complete
+zero-offset native record recovers that field and the observed stored target
+`noop_dirty_folio`; ambiguous layouts and changed first strides remain
+unresolved. The nine paired source rows and existing compiler controls are in
+`results/sc-native-anonymous-record-20261010.tar.gz`. This establishes source
+dependencies only: memory flow and NULL remain, with zero expected immediate
+admission gain and WK/KVM acceptance pending.
+
 [Array-container recovery](array-container-origin.md), [member bounds versus allocation](array-member-bounds-versus-allocation.md), [typed memory model](typed-memory-model.md).
