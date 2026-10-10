@@ -2,7 +2,7 @@
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
-| Guarded unsigned subtraction and coupled constant increments become quotient/remainder arithmetic | **1 in scoped canonical stock KVM:** `tk_xtime_add`; **WK full-run delta pending**. Baseline rejects `infinite loop detected at insn 38` (45 processed); integrated rule admits the independently checked global (75 processed, unchanged million-instruction limit). Two loops; body 57 → 54 instructions. | **256/256** actual canonical-body outputs match unchanged native IR in a separate four-vCPU guest: complete **640-byte** state, input unchanged. |
+| Guarded unsigned subtraction and coupled constant increments become quotient/remainder arithmetic | **1 new WK admission and closure-complete body:** `tk_xtime_add` in completed `073245Z`, previously infinite-loop rejection. [Completed verdict/CSV](wk-073245-effects-20261010.md). Scoped baseline rejects `infinite loop detected at insn 38` (45 processed); integrated rule admits the independently checked global (75 processed, unchanged million-instruction limit). Two loops; body 57 → 54 instructions. | **256/256** actual canonical-body outputs match unchanged native IR in a separate four-vCPU guest: complete **640-byte** state, input unchanged. |
 
 The generic C++ rule is in `subtraction_loops.h`, called by the existing
 finite-effect pass; WK's recipe requires no change. It selects only pure
