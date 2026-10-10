@@ -1,10 +1,40 @@
 """Sequential full-image single-pass replay after the first cache bootstrap."""
 import copy
+from contextlib import contextmanager
+from functools import wraps
 import gzip
 import json
 from pathlib import Path
 import sys
 import time
+
+
+@contextmanager
+def measured_phases(runner):
+    """Time the sequential replay without changing compiler or guest inputs."""
+    phases = {}
+    originals = {}
+    def timed(name, operation):
+        @wraps(operation)
+        def measured(*args, **kwargs):
+            started = time.monotonic()
+            try:
+                return operation(*args, **kwargs)
+            finally:
+                phases[name] = phases.get(name, 0) + time.monotonic() - started
+        return measured
+    for operation, name in [('compile_all', 'compilation'),
+                            ('assemble_all', 'load_preparation'),
+                            ('verify_all', 'stock_verdicts'),
+                            ('audit_results', 'audit')]:
+        if hasattr(runner, operation):
+            originals[operation] = getattr(runner, operation)
+            setattr(runner, operation, timed(name, originals[operation]))
+    try:
+        yield phases
+    finally:
+        for operation, original in originals.items():
+            setattr(runner, operation, original)
 
 
 def timing_line(data):
@@ -64,7 +94,8 @@ def pending(args, runner=None):
     replay.compiler_snapshot=baseline;replay.plugin_replacements={plugin:replacement}
     started=time.monotonic()
     print(f'sequential single-pass benchmark: {plugin}; baseline {baseline}',flush=True)
-    run.run_once(replay)
+    with measured_phases(run) as phases:
+        run.run_once(replay)
     elapsed=time.monotonic()-started;measured=run.CACHE.run
     with gzip.open(measured/'cache-metrics.json.gz','rt') as f: metrics=json.load(f)
     with gzip.open(measured/'summary.json.gz','rt') as f: summary=json.load(f)
@@ -73,7 +104,7 @@ def pending(args, runner=None):
         input=identity['input'],
         change=request.get('purpose'),delta=summary['delta'],
         baseline_plugin=identity['compiler'][plugin],replacement_plugin=run.digest(replacement),
-        elapsed_seconds=elapsed,operations=metrics['operations'])
+        elapsed_seconds=elapsed,phase_seconds=phases,operations=metrics['operations'])
     run.packed(measured/'single-pass-timing.json.gz',json.dumps(data).encode())
     if baseline.exists():run.packed(baseline/'single-pass-timing.json.gz',json.dumps(data).encode())
     run.packed(run.ROOT/'results/wk-cache/single-pass-timing.json.gz',json.dumps(data).encode())

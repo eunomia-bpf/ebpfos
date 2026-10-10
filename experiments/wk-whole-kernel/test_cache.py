@@ -238,5 +238,19 @@ class Caching(unittest.TestCase):
         for line in lines[6:28]:self.assertIn(line,updated)
         self.assertIn('Missing callees: real callee ranking',updated)
 
+    def test_replay_phase_timing_preserves_results_and_restores_after_failure(self):
+        from single_pass_benchmark import measured_phases
+        def compile_units(value):return value
+        def prepare_loads():raise RuntimeError('actual preparation failure')
+        runner=SimpleNamespace(compile_all=compile_units,assemble_all=prepare_loads)
+        with patch('single_pass_benchmark.time.monotonic',side_effect=[10,13,20,25]):
+            with self.assertRaisesRegex(RuntimeError,'actual preparation failure'):
+                with measured_phases(runner) as phases:
+                    self.assertEqual(runner.compile_all('compiled result'),'compiled result')
+                    runner.assemble_all()
+        self.assertEqual(phases,dict(compilation=3,load_preparation=5))
+        self.assertIs(runner.compile_all,compile_units)
+        self.assertIs(runner.assemble_all,prepare_loads)
+
 
 if __name__=='__main__':unittest.main()

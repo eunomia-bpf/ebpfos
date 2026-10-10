@@ -40,6 +40,13 @@ the workspace volume. Host scratch is rebuildable: if its backing disappears,
 compile/extraction records with missing outputs become cache misses. Complete
 raw stock verdict records retain their exact loaded-object keys and evidence.
 
+The queued single-pass replay records total elapsed time including reporting
+and audit in `results/wk-cache/single-pass-timing.json.gz`. Its phase times
+separate per-function compilation, load preparation, stock verdict reuse/KVM,
+and the independent evidence audit; remaining time includes canonical
+preparation, reporting and cleanup. The replay keeps the original compiler
+snapshot and changes only the requested plugin.
+
 ## Open problems and evidence
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
