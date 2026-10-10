@@ -170,7 +170,7 @@ The [return and sharing review](history/2026-10-10-lessons-return-and-sharing-fo
 - [Cloned debug nodes stopped a structurally matching call rewrite](lessons/cloned-debug-prototype-identity.md) — Equivalent recreated type nodes failed an in-memory pointer comparison.
 - [Loop-carried pointer type recovery](lessons/pointer-type-recovery-cycles.md) — Validate every backedge under a known anchor before publishing a descriptive fact.
 - [Substring parsing changed unsigned BTF enums into signed values](lessons/btf-integer-encoding.md) — The SIGNED test also matched UNSIGNED in 28 historical signatures.
-- [Type versions omitted embedded layouts and integer bit ranges](lessons/btf-layout-version-omitted-representation.md) — Complete layout versions need embedded representation and integer bit ranges, with pointees checked as separate types.
+- [Type versions omitted layout and field-contract facts](lessons/btf-layout-version-omitted-representation.md) — Full versions need inline layouts, integer ranges, enum values and callback contracts; pointees remain separately checked.
 - [Wrapped offsets were parsed in the wrong integer domain](lessons/unsigned-layout-offset-parsing.md) — Unsigned bit representations needed explicit extent classification.
 - [Stale purity attributes erased real call effects](lessons/optimizer-attributes-effects.md) — Dead returns and old memory(none) promises did not justify removing work.
 - [Debug storage extents did not always match linked ELF](lessons/btf-storage-extent.md) — Discarded variables, duplicate DATASEC entries and pre-LTO sizes broke BTF loads.
