@@ -30,3 +30,9 @@ The historical suite excluded four forms and documented its scope. [Design machi
 ## Notice it early
 
 Inspect the MC opcode and explicit/implicit operands produced from the real source constraint, then verify that the binder can reach that exact form. Keep unsupported cases visible in coverage reports when a fixture is removed; a green smaller suite does not close them.
+
+## Related lessons
+
+[Immediate ports without source DX](immediate-port-unused-register-input.md),
+[operation discovery](mc-rule-without-image-binding.md),
+[narrow register facts](narrow-asm-input-upper-register-bits.md).

@@ -110,6 +110,7 @@ The [register and cycle review](history/2026-10-10-lessons-register-and-cycle-fo
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
 - [An opcode list omitted actual fixed-register forms](lessons/fixed-register-operand-coverage.md) — Removing unmapped shift fixtures narrowed the differential without implementing their source forms.
+- [An immediate port instruction does not read DX](lessons/immediate-port-unused-register-input.md) — Decoded byte ports reuse the instruction operation while preserving unrelated source RDX, accumulator bits and flags.
 - [A narrow asm input did not define the whole physical register](lessons/narrow-asm-input-upper-register-bits.md) — Native STOSQ rejected guessed widening; decoded caller definitions now bind proved upper bits across configured CALL replacements.
 - [A later MOV32 masked a register-fact control](lessons/intervening-native-mov-masked-register-test.md) — An intervening native definition let both compiler versions lift the first fixture, so a corrected control was needed to isolate the rule.
 - [LLVM MC named full-width memory immediates differently](lessons/mc-full-width-memory-immediates.md) — An invented mi32 name missed actual ADD32mi/SUB32mi/OR32mi encodings.
