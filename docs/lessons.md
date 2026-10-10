@@ -228,6 +228,8 @@ The [code and queued-owners review](history/2026-10-10-lessons-code-and-queued-o
 
 ## Verification model
 
+- [Unavailable callee effects kept otherwise known callback bindings open](lessons/unavailable-callee-effects-keep-bindings-open.md) — Missing writing bodies remained explicit effects even when other callback stores and pass ordering were known.
+
 - [Private subprogram frames survive bounded task-to-NMI overlap](lessons/private-stack-subprogram-nmi.md) — Distinct private frames preserved caller and callee words in the scoped control while same-program entry still suppressed nested work.
 
 - [The stock private-stack guard skipped every same-program NMI call](lessons/private-stack-nmi-work-suppression.md) — Intact outer storage accompanied omitted nested work in the shared-program control, so preservation alone did not establish faithful entry.
