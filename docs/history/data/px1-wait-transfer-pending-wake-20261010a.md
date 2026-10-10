@@ -1,36 +1,9 @@
-# px1-wait-transfer-pending-wake-20261010a
+# Pending-wake transfer attempt failed during module insertion
 
-Recorded 2026-10-10 from `results/px1-wait-transfer-pending-wake-20261010a`. Run date 2026-10-10 (name); lane PX1. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/px1-wait-transfer-pending-wake-20261010a/`; storage, date and raw status are in the [index](INDEX.md).
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is px1 wait transfer pending wake 20261010a. The commands, tables and diagnostics below define the recoverable scope.
+This real native KVM attempt loads a pending-wake transfer probe into diagnostic Linux `7.1.8-00269-gb809cfaaf37b-dirty #63`. The saved command and console remain in the [original extract](px1-wait-transfer-pending-wake-20261010a.001.csv). The guest reports module failure at index zero with error -22, `insmod` reports Invalid argument, and `PX1_EXIT=22` precedes poweroff. The [failure extract](px1-wait-transfer-pending-wake-20261010a.failures.csv) preserves repeated failure observations and the separately recorded guest exit.
 
-Recorded command/input/tool observations:
+No successful case table, completed wake-transfer oracle or BPF admission is retained. The raw failure code does not identify which internal prerequisite failed; diagnosing that needs the matching module source and a separate corrected attempt. This record remains a failed native fixture, not evidence for successful wait ownership transfer or preserved pending wakes. Repeated failure markers are not independent experiments. Poweroff does not turn the reported guest failure into success. No compiler or guest was run during this review.
 
-- `px1-wait-transfer-pending-wake-20261010a/console.log.gz`: [    0.000000] Linux version 7.1.8-00269-gb809cfaaf37b-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #63 SMP PREEMPT_DYNAMIC Sat Oct  3 23:25:12 UTC 2026
-
-Observed results (source statements, including failed attempts):
-
-- `px1-wait-transfer-pending-wake-20261010a/summary.txt`: [    1.974021] PX1_FAIL index=0 error=-22
-- `px1-wait-transfer-pending-wake-20261010a/summary.txt`: [    2.056030] PX1_FAIL index=0 error=-22
-- `px1-wait-transfer-pending-wake-20261010a/summary.txt`: PX1_EXIT=22
-- `px1-wait-transfer-pending-wake-20261010a/console.log.gz`: [    2.056030] PX1_FAIL index=0 error=-22
-- `px1-wait-transfer-pending-wake-20261010a/console.log.gz`: insmod: can't in[    2.074202] busybox (71) used greatest stack depth: 13352 bytes left
-- `px1-wait-transfer-pending-wake-20261010a/console.log.gz`: sert '/probe.ko': Invalid argument
-
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
-
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 4 regular files and read 5 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-CSV extracts: [px1-wait-transfer-pending-wake-20261010a.001.csv](px1-wait-transfer-pending-wake-20261010a.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.

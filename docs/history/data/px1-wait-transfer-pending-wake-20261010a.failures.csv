@@ -1,0 +1,4 @@
+source,source_line,record,index,error
+summary.txt,1,module_failure,0,-22
+summary.txt,2,module_failure,0,-22
+summary.txt,3,guest_exit,,22

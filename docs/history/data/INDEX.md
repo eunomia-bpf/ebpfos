@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-10T14:08:13.436758+00:00. 2917 entries.
+Inventory updated 2026-10-10T14:08:42.470536+00:00. 2917 entries.
 
 Recorded retained storage: 25,727,004,672 allocated bytes (23.960 GiB). Raw storage freed and recorded in this inventory: 58,383,335,424 allocated bytes (54.374 GiB).
 
@@ -2612,7 +2612,7 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | px1-timer-workqueue-shutdown-20261010a | 45,056 | 2026-10-10 | PX1: px1-timer-workqueue-shutdown-20261010a | [px1-timer-workqueue-shutdown-20261010a.md](../../../docs/history/data/px1-timer-workqueue-shutdown-20261010a.md) | [px1-timer-workqueue-shutdown-20261010a.001.csv](../../../docs/history/data/px1-timer-workqueue-shutdown-20261010a.001.csv) | retained directory |
 | px1-wait-rebind-20261010a | 36,864 | 2026-10-10 | PX1: px1-wait-rebind-20261010a | [px1-wait-rebind-20261010a.md](../../../docs/history/data/px1-wait-rebind-20261010a.md) | [px1-wait-rebind-20261010a.001.csv](../../../docs/history/data/px1-wait-rebind-20261010a.001.csv) | retained directory |
 | px1-wait-rebind-20261010b | 40,960 | 2026-10-10 | PX1: px1-wait-rebind-20261010b | [px1-wait-rebind-20261010b.md](../../../docs/history/data/px1-wait-rebind-20261010b.md) | [px1-wait-rebind-20261010b.001.csv](../../../docs/history/data/px1-wait-rebind-20261010b.001.csv) | retained directory |
-| px1-wait-transfer-pending-wake-20261010a | 28,672 | 2026-10-10 | PX1: px1-wait-transfer-pending-wake-20261010a | [px1-wait-transfer-pending-wake-20261010a.md](../../../docs/history/data/px1-wait-transfer-pending-wake-20261010a.md) | [px1-wait-transfer-pending-wake-20261010a.001.csv](../../../docs/history/data/px1-wait-transfer-pending-wake-20261010a.001.csv) | retained directory |
+| px1-wait-transfer-pending-wake-20261010a | 28,672 | 2026-10-10 | PX1: px1-wait-transfer-pending-wake-20261010a | [px1-wait-transfer-pending-wake-20261010a.md](../../../docs/history/data/px1-wait-transfer-pending-wake-20261010a.md) | [px1-wait-transfer-pending-wake-20261010a.001.csv](../../../docs/history/data/px1-wait-transfer-pending-wake-20261010a.001.csv), [px1-wait-transfer-pending-wake-20261010a.failures.csv](../../../docs/history/data/px1-wait-transfer-pending-wake-20261010a.failures.csv) | retained directory |
 | px1-work-callback-identity-20261010a | 45,056 | 2026-10-10 | PX1: px1-work-callback-identity-20261010a | [px1-work-callback-identity-20261010a.md](../../../docs/history/data/px1-work-callback-identity-20261010a.md) | [px1-work-callback-identity-20261010a.001.csv](../../../docs/history/data/px1-work-callback-identity-20261010a.001.csv) | retained directory |
 | px1-work-reopen-20261010a | 40,960 | 2026-10-10 | PX1: px1-work-reopen-20261010a | [px1-work-reopen-20261010a.md](../../../docs/history/data/px1-work-reopen-20261010a.md) | [px1-work-reopen-20261010a.001.csv](../../../docs/history/data/px1-work-reopen-20261010a.001.csv) | retained directory |
 | px1-work-requests-20261010a | 36,864 | 2026-10-10 | PX1: px1-work-requests-20261010a | [px1-work-requests-20261010a.md](../../../docs/history/data/px1-work-requests-20261010a.md) | [px1-work-requests-20261010a.001.csv](../../../docs/history/data/px1-work-requests-20261010a.001.csv) | retained directory |
