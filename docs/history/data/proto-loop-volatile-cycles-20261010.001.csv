@@ -1,0 +1,24 @@
+member,line_in_preview,record,key,value
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,iterations,4096
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,style,inline
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,rc,-7
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,errno,7
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,timed_batches,0
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,diagnostic,The sequence of 8193 jumps is too complex.
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,statistics.length,1
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,statistics[0],processed 73727 insns (limit 1000000) max_states_per_insn 4 total_states 825 peak_states 825 mark_read 0
+proto-loop-volatile-cycles-20261010/failure.json.gz,0,json,loader_log,"libbpf: elf: skipping unrecognized data section(4) .stack_sizes
+libbpf: elf: skipping relo section(5) .rel.stack_sizes for section(4) .stack_sizes
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+libbpf: prog 'inline_entry': BPF program load failed: -E2BIG
+libbpf: prog 'inline_entry': failed to load: -E2BIG
+libbpf: failed to load object '/objects/0.o'
+load style=inline rc=-7 errno=7
+"
+proto-loop-volatile-cycles-20261010/kvm/loop-volatile-cycles.missing.json.gz,0,json,missing_ids.length,1
+proto-loop-volatile-cycles-20261010/kvm/loop-volatile-cycles.missing.json.gz,0,json,missing_ids[0],0
+proto-loop-volatile-cycles-20261010/kvm/loop-volatile-cycles.missing.json.gz,0,json,reason,loader produced no complete measurement record
+proto-loop-volatile-cycles-20261010:artifact-counts,0,json,regular_files,37
+proto-loop-volatile-cycles-20261010:artifact-counts,0,json,member_bytes,4182380
+proto-loop-volatile-cycles-20261010:artifact-counts,0,json,extensions..gz,37

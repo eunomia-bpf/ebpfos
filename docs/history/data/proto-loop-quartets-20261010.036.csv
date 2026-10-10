@@ -1,0 +1,855 @@
+member,line_in_preview,record,key,value
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4003,field,count,23
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4003,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4003,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4003,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4003,field,got,3618205513477575058
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4003,field,expected,3618205513477575058
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,observation,text,comparison mode=7 raw_count=18446744073709551575 count=23 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=8528207903561801664 expected=8528207903561801664
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,raw_count,18446744073709551575
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,count,23
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,got,8528207903561801664
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4004,field,expected,8528207903561801664
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,observation,text,comparison mode=7 raw_count=18446744073709551574 count=22 seed=0 raw_selector=18446744073709551608 selected=0 got=6195810660651393222 expected=6195810660651393222
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,raw_count,18446744073709551574
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,count,22
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,got,6195810660651393222
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4005,field,expected,6195810660651393222
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,observation,text,comparison mode=7 raw_count=18446744073709551574 count=22 seed=1 raw_selector=18446744073709551608 selected=0 got=2310433395158471629 expected=2310433395158471629
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,raw_count,18446744073709551574
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,count,22
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,got,2310433395158471629
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4006,field,expected,2310433395158471629
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,observation,text,comparison mode=7 raw_count=18446744073709551574 count=22 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=5371287549686872819 expected=5371287549686872819
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,raw_count,18446744073709551574
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,count,22
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,got,5371287549686872819
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4007,field,expected,5371287549686872819
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,observation,text,comparison mode=7 raw_count=18446744073709551574 count=22 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=16949609774770369625 expected=16949609774770369625
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,raw_count,18446744073709551574
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,count,22
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,got,16949609774770369625
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4008,field,expected,16949609774770369625
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,observation,text,comparison mode=7 raw_count=18446744073709551573 count=21 seed=0 raw_selector=18446744073709551608 selected=0 got=15959816058333269495 expected=15959816058333269495
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,raw_count,18446744073709551573
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,count,21
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,got,15959816058333269495
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4009,field,expected,15959816058333269495
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,observation,text,comparison mode=7 raw_count=18446744073709551573 count=21 seed=1 raw_selector=18446744073709551608 selected=0 got=10761921813406317146 expected=10761921813406317146
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,raw_count,18446744073709551573
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,count,21
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,got,10761921813406317146
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4010,field,expected,10761921813406317146
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,observation,text,comparison mode=7 raw_count=18446744073709551573 count=21 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=12485330132149938840 expected=12485330132149938840
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,raw_count,18446744073709551573
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,count,21
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,got,12485330132149938840
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4011,field,expected,12485330132149938840
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,observation,text,comparison mode=7 raw_count=18446744073709551573 count=21 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=7598148180850304534 expected=7598148180850304534
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,raw_count,18446744073709551573
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,count,21
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,got,7598148180850304534
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4012,field,expected,7598148180850304534
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,observation,text,comparison mode=7 raw_count=18446744073709551572 count=20 seed=0 raw_selector=18446744073709551608 selected=0 got=4415924232973855916 expected=4415924232973855916
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,raw_count,18446744073709551572
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,count,20
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,got,4415924232973855916
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4013,field,expected,4415924232973855916
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,observation,text,comparison mode=7 raw_count=18446744073709551572 count=20 seed=1 raw_selector=18446744073709551608 selected=0 got=8128365411456392411 expected=8128365411456392411
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,raw_count,18446744073709551572
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,count,20
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,got,8128365411456392411
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4014,field,expected,8128365411456392411
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,observation,text,comparison mode=7 raw_count=18446744073709551572 count=20 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=14603092993064635537 expected=14603092993064635537
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,raw_count,18446744073709551572
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,count,20
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,got,14603092993064635537
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4015,field,expected,14603092993064635537
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,observation,text,comparison mode=7 raw_count=18446744073709551572 count=20 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=7653288023777977479 expected=7653288023777977479
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,raw_count,18446744073709551572
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,count,20
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,got,7653288023777977479
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4016,field,expected,7653288023777977479
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,observation,text,comparison mode=7 raw_count=18446744073709551571 count=19 seed=0 raw_selector=18446744073709551608 selected=0 got=11731822688030459381 expected=11731822688030459381
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,raw_count,18446744073709551571
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,count,19
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,got,11731822688030459381
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4017,field,expected,11731822688030459381
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,observation,text,comparison mode=7 raw_count=18446744073709551571 count=19 seed=1 raw_selector=18446744073709551608 selected=0 got=6410166024397423136 expected=6410166024397423136
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,raw_count,18446744073709551571
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,count,19
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,got,6410166024397423136
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4018,field,expected,6410166024397423136
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,observation,text,comparison mode=7 raw_count=18446744073709551571 count=19 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=15877368892549597486 expected=15877368892549597486
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,raw_count,18446744073709551571
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,count,19
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,got,15877368892549597486
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4019,field,expected,15877368892549597486
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,observation,text,comparison mode=7 raw_count=18446744073709551571 count=19 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=16465424122106546556 expected=16465424122106546556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,raw_count,18446744073709551571
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,count,19
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,got,16465424122106546556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4020,field,expected,16465424122106546556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,observation,text,comparison mode=7 raw_count=18446744073709551570 count=18 seed=0 raw_selector=18446744073709551608 selected=0 got=916179729590276898 expected=916179729590276898
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,raw_count,18446744073709551570
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,count,18
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,got,916179729590276898
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4021,field,expected,916179729590276898
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,observation,text,comparison mode=7 raw_count=18446744073709551570 count=18 seed=1 raw_selector=18446744073709551608 selected=0 got=17959016465822656569 expected=17959016465822656569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,raw_count,18446744073709551570
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,count,18
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,got,17959016465822656569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4022,field,expected,17959016465822656569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,observation,text,comparison mode=7 raw_count=18446744073709551570 count=18 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=7319195285988271615 expected=7319195285988271615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,raw_count,18446744073709551570
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,count,18
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,got,7319195285988271615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4023,field,expected,7319195285988271615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,observation,text,comparison mode=7 raw_count=18446744073709551570 count=18 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=4819641176527860229 expected=4819641176527860229
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,raw_count,18446744073709551570
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,count,18
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,got,4819641176527860229
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4024,field,expected,4819641176527860229
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,observation,text,comparison mode=7 raw_count=18446744073709551569 count=17 seed=0 raw_selector=18446744073709551608 selected=0 got=5766757344519958211 expected=5766757344519958211
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,raw_count,18446744073709551569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,count,17
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,got,5766757344519958211
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4025,field,expected,5766757344519958211
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,observation,text,comparison mode=7 raw_count=18446744073709551569 count=17 seed=1 raw_selector=18446744073709551608 selected=0 got=17167604029430665590 expected=17167604029430665590
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,raw_count,18446744073709551569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,count,17
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,got,17167604029430665590
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4026,field,expected,17167604029430665590
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,observation,text,comparison mode=7 raw_count=18446744073709551569 count=17 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=14996234027221527252 expected=14996234027221527252
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,raw_count,18446744073709551569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,count,17
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,got,14996234027221527252
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4027,field,expected,14996234027221527252
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,observation,text,comparison mode=7 raw_count=18446744073709551569 count=17 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=4681072343415389042 expected=4681072343415389042
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,raw_count,18446744073709551569
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,count,17
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,got,4681072343415389042
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4028,field,expected,4681072343415389042
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,observation,text,comparison mode=7 raw_count=18446744073709551568 count=16 seed=0 raw_selector=18446744073709551608 selected=0 got=3441496926394681768 expected=3441496926394681768
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,raw_count,18446744073709551568
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,count,16
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,got,3441496926394681768
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4029,field,expected,3441496926394681768
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,observation,text,comparison mode=7 raw_count=18446744073709551568 count=16 seed=1 raw_selector=18446744073709551608 selected=0 got=315257055030576487 expected=315257055030576487
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,raw_count,18446744073709551568
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,count,16
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,got,315257055030576487
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4030,field,expected,315257055030576487
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,observation,text,comparison mode=7 raw_count=18446744073709551568 count=16 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=509672314588158653 expected=509672314588158653
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,raw_count,18446744073709551568
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,count,16
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,got,509672314588158653
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4031,field,expected,509672314588158653
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,observation,text,comparison mode=7 raw_count=18446744073709551568 count=16 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=12762076593028248659 expected=12762076593028248659
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,raw_count,18446744073709551568
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,count,16
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,got,12762076593028248659
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4032,field,expected,12762076593028248659
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,observation,text,comparison mode=7 raw_count=18446744073709551567 count=15 seed=0 raw_selector=18446744073709551608 selected=0 got=14842099247464231905 expected=14842099247464231905
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,raw_count,18446744073709551567
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,count,15
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,got,14842099247464231905
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4033,field,expected,14842099247464231905
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,observation,text,comparison mode=7 raw_count=18446744073709551567 count=15 seed=1 raw_selector=18446744073709551608 selected=0 got=5204009522623878620 expected=5204009522623878620
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,raw_count,18446744073709551567
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,count,15
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,got,5204009522623878620
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4034,field,expected,5204009522623878620
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,observation,text,comparison mode=7 raw_count=18446744073709551567 count=15 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=14368495943329665290 expected=14368495943329665290
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,raw_count,18446744073709551567
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,count,15
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,got,14368495943329665290
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4035,field,expected,14368495943329665290
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,observation,text,comparison mode=7 raw_count=18446744073709551567 count=15 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=977598384107573624 expected=977598384107573624
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,raw_count,18446744073709551567
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,count,15
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,got,977598384107573624
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4036,field,expected,977598384107573624
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,observation,text,comparison mode=7 raw_count=18446744073709551566 count=14 seed=0 raw_selector=18446744073709551608 selected=0 got=14937336190392519102 expected=14937336190392519102
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,raw_count,18446744073709551566
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,count,14
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,got,14937336190392519102
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4037,field,expected,14937336190392519102
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,observation,text,comparison mode=7 raw_count=18446744073709551566 count=14 seed=1 raw_selector=18446744073709551608 selected=0 got=16817551243609405413 expected=16817551243609405413
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,raw_count,18446744073709551566
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,count,14
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,got,16817551243609405413
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4038,field,expected,16817551243609405413
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,observation,text,comparison mode=7 raw_count=18446744073709551566 count=14 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=473732080125399627 expected=473732080125399627
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,raw_count,18446744073709551566
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,count,14
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,got,473732080125399627
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4039,field,expected,473732080125399627
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,observation,text,comparison mode=7 raw_count=18446744073709551566 count=14 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=6765426608650516209 expected=6765426608650516209
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,raw_count,18446744073709551566
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,count,14
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,got,6765426608650516209
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4040,field,expected,6765426608650516209
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,observation,text,comparison mode=7 raw_count=18446744073709551565 count=13 seed=0 raw_selector=18446744073709551608 selected=0 got=486953590478312655 expected=486953590478312655
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,raw_count,18446744073709551565
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,count,13
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,got,486953590478312655
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4041,field,expected,486953590478312655
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,observation,text,comparison mode=7 raw_count=18446744073709551565 count=13 seed=1 raw_selector=18446744073709551608 selected=0 got=532436426658939090 expected=532436426658939090
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,raw_count,18446744073709551565
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,count,13
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,got,532436426658939090
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4042,field,expected,532436426658939090
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,observation,text,comparison mode=7 raw_count=18446744073709551565 count=13 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=256156270558749008 expected=256156270558749008
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,raw_count,18446744073709551565
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,count,13
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,got,256156270558749008
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4043,field,expected,256156270558749008
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,observation,text,comparison mode=7 raw_count=18446744073709551565 count=13 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=9572185549282993422 expected=9572185549282993422
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,raw_count,18446744073709551565
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,count,13
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,got,9572185549282993422
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4044,field,expected,9572185549282993422
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,observation,text,comparison mode=7 raw_count=18446744073709551564 count=12 seed=0 raw_selector=18446744073709551608 selected=0 got=10625209623218073828 expected=10625209623218073828
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,raw_count,18446744073709551564
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,count,12
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,got,10625209623218073828
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4045,field,expected,10625209623218073828
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,observation,text,comparison mode=7 raw_count=18446744073709551564 count=12 seed=1 raw_selector=18446744073709551608 selected=0 got=3161178409747994419 expected=3161178409747994419
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,raw_count,18446744073709551564
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,count,12
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,got,3161178409747994419
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4046,field,expected,3161178409747994419
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,observation,text,comparison mode=7 raw_count=18446744073709551564 count=12 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=12187169204744005673 expected=12187169204744005673
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,raw_count,18446744073709551564
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,count,12
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,got,12187169204744005673
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4047,field,expected,12187169204744005673
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,observation,text,comparison mode=7 raw_count=18446744073709551564 count=12 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=5914832983861303647 expected=5914832983861303647
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,raw_count,18446744073709551564
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,count,12
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,got,5914832983861303647
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4048,field,expected,5914832983861303647
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,observation,text,comparison mode=7 raw_count=18446744073709551563 count=11 seed=0 raw_selector=18446744073709551608 selected=0 got=2884481926811911437 expected=2884481926811911437
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,raw_count,18446744073709551563
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,count,11
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,got,2884481926811911437
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4049,field,expected,2884481926811911437
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,observation,text,comparison mode=7 raw_count=18446744073709551563 count=11 seed=1 raw_selector=18446744073709551608 selected=0 got=1107975724867856344 expected=1107975724867856344
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,raw_count,18446744073709551563
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,count,11
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,got,1107975724867856344
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4050,field,expected,1107975724867856344
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,observation,text,comparison mode=7 raw_count=18446744073709551563 count=11 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=17038558409904653606 expected=17038558409904653606
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,raw_count,18446744073709551563
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,count,11
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,got,17038558409904653606
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4051,field,expected,17038558409904653606
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,observation,text,comparison mode=7 raw_count=18446744073709551563 count=11 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=10849773269330310068 expected=10849773269330310068
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,raw_count,18446744073709551563
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,count,11
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,got,10849773269330310068
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4052,field,expected,10849773269330310068
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,observation,text,comparison mode=7 raw_count=18446744073709551562 count=10 seed=0 raw_selector=18446744073709551608 selected=0 got=3395104740655227034 expected=3395104740655227034
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,raw_count,18446744073709551562
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,count,10
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,got,3395104740655227034
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4053,field,expected,3395104740655227034
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,observation,text,comparison mode=7 raw_count=18446744073709551562 count=10 seed=1 raw_selector=18446744073709551608 selected=0 got=5424802406419066577 expected=5424802406419066577
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,raw_count,18446744073709551562
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,count,10
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,got,5424802406419066577
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4054,field,expected,5424802406419066577
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,observation,text,comparison mode=7 raw_count=18446744073709551562 count=10 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=17114885036314495959 expected=17114885036314495959
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,raw_count,18446744073709551562
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,count,10
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,got,17114885036314495959
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4055,field,expected,17114885036314495959
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,observation,text,comparison mode=7 raw_count=18446744073709551562 count=10 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=16774018748165917 expected=16774018748165917
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,raw_count,18446744073709551562
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,count,10
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,got,16774018748165917
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4056,field,expected,16774018748165917
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,observation,text,comparison mode=7 raw_count=18446744073709551561 count=9 seed=0 raw_selector=18446744073709551608 selected=0 got=16056706812590803995 expected=16056706812590803995
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,raw_count,18446744073709551561
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,count,9
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,got,16056706812590803995
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4057,field,expected,16056706812590803995
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,observation,text,comparison mode=7 raw_count=18446744073709551561 count=9 seed=1 raw_selector=18446744073709551608 selected=0 got=8301622682887562350 expected=8301622682887562350
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,raw_count,18446744073709551561
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,count,9
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,got,8301622682887562350
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4058,field,expected,8301622682887562350
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,observation,text,comparison mode=7 raw_count=18446744073709551561 count=9 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=17724876333310183948 expected=17724876333310183948
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,raw_count,18446744073709551561
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,count,9
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,got,17724876333310183948
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4059,field,expected,17724876333310183948
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,observation,text,comparison mode=7 raw_count=18446744073709551561 count=9 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=11544961600947338986 expected=11544961600947338986
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,raw_count,18446744073709551561
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,count,9
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,got,11544961600947338986
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4060,field,expected,11544961600947338986
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,observation,text,comparison mode=7 raw_count=18446744073709551560 count=8 seed=0 raw_selector=18446744073709551608 selected=0 got=4913241928531730016 expected=4913241928531730016
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,raw_count,18446744073709551560
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,count,8
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,got,4913241928531730016
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4061,field,expected,4913241928531730016
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,observation,text,comparison mode=7 raw_count=18446744073709551560 count=8 seed=1 raw_selector=18446744073709551608 selected=0 got=1691838031065472575 expected=1691838031065472575
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,raw_count,18446744073709551560
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,count,8
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,got,1691838031065472575
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4062,field,expected,1691838031065472575
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,observation,text,comparison mode=7 raw_count=18446744073709551560 count=8 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=11806336900409155797 expected=11806336900409155797
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,raw_count,18446744073709551560
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,count,8
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,got,11806336900409155797
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4063,field,expected,11806336900409155797
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,observation,text,comparison mode=7 raw_count=18446744073709551560 count=8 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=747119326348795819 expected=747119326348795819
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,raw_count,18446744073709551560
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,count,8
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,got,747119326348795819
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4064,field,expected,747119326348795819
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,observation,text,comparison mode=7 raw_count=18446744073709551559 count=7 seed=0 raw_selector=18446744073709551608 selected=0 got=516271300170130809 expected=516271300170130809
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,raw_count,18446744073709551559
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,count,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,got,516271300170130809
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4065,field,expected,516271300170130809
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,observation,text,comparison mode=7 raw_count=18446744073709551559 count=7 seed=1 raw_selector=18446744073709551608 selected=0 got=6336143561415078932 expected=6336143561415078932
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,raw_count,18446744073709551559
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,count,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,got,6336143561415078932
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4066,field,expected,6336143561415078932
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,observation,text,comparison mode=7 raw_count=18446744073709551559 count=7 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=3640748996072685954 expected=3640748996072685954
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,raw_count,18446744073709551559
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,count,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,got,3640748996072685954
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4067,field,expected,3640748996072685954
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,observation,text,comparison mode=7 raw_count=18446744073709551559 count=7 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=17615318091208485936 expected=17615318091208485936
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,raw_count,18446744073709551559
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,count,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,got,17615318091208485936
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4068,field,expected,17615318091208485936
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,observation,text,comparison mode=7 raw_count=18446744073709551558 count=6 seed=0 raw_selector=18446744073709551608 selected=0 got=10033481998968550326 expected=10033481998968550326
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,raw_count,18446744073709551558
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,count,6
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,got,10033481998968550326
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4069,field,expected,10033481998968550326
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,observation,text,comparison mode=7 raw_count=18446744073709551558 count=6 seed=1 raw_selector=18446744073709551608 selected=0 got=10199132441912932605 expected=10199132441912932605
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,raw_count,18446744073709551558
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,count,6
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,got,10199132441912932605
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4070,field,expected,10199132441912932605
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,observation,text,comparison mode=7 raw_count=18446744073709551558 count=6 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=4486300437924257443 expected=4486300437924257443
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,raw_count,18446744073709551558
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,count,6
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,got,4486300437924257443
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4071,field,expected,4486300437924257443
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,observation,text,comparison mode=7 raw_count=18446744073709551558 count=6 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=7177065996974212745 expected=7177065996974212745
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,raw_count,18446744073709551558
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,count,6
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,got,7177065996974212745
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4072,field,expected,7177065996974212745
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,observation,text,comparison mode=7 raw_count=18446744073709551557 count=5 seed=0 raw_selector=18446744073709551608 selected=0 got=17754384209770586279 expected=17754384209770586279
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,raw_count,18446744073709551557
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,count,5
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,got,17754384209770586279
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4073,field,expected,17754384209770586279
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,observation,text,comparison mode=7 raw_count=18446744073709551557 count=5 seed=1 raw_selector=18446744073709551608 selected=0 got=6523383914320402506 expected=6523383914320402506
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,raw_count,18446744073709551557
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,count,5
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,got,6523383914320402506
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4074,field,expected,6523383914320402506
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,observation,text,comparison mode=7 raw_count=18446744073709551557 count=5 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=16743266241440522504 expected=16743266241440522504
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,raw_count,18446744073709551557
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,count,5
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,got,16743266241440522504
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4075,field,expected,16743266241440522504
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,observation,text,comparison mode=7 raw_count=18446744073709551557 count=5 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=4417581299621094662 expected=4417581299621094662
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,raw_count,18446744073709551557
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,count,5
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,got,4417581299621094662
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4076,field,expected,4417581299621094662
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,observation,text,comparison mode=7 raw_count=18446744073709551556 count=4 seed=0 raw_selector=18446744073709551608 selected=0 got=9983677474255244828 expected=9983677474255244828
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,raw_count,18446744073709551556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,count,4
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,got,9983677474255244828
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4077,field,expected,9983677474255244828
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,observation,text,comparison mode=7 raw_count=18446744073709551556 count=4 seed=1 raw_selector=18446744073709551608 selected=0 got=9686975734514689675 expected=9686975734514689675
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,raw_count,18446744073709551556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,count,4
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,got,9686975734514689675
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4078,field,expected,9686975734514689675
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,observation,text,comparison mode=7 raw_count=18446744073709551556 count=4 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=5554363736835961025 expected=5554363736835961025
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,raw_count,18446744073709551556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,count,4
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,got,5554363736835961025
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4079,field,expected,5554363736835961025
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,observation,text,comparison mode=7 raw_count=18446744073709551556 count=4 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=17140743512270656311 expected=17140743512270656311
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,raw_count,18446744073709551556
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,count,4
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,got,17140743512270656311
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4080,field,expected,17140743512270656311
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,observation,text,comparison mode=7 raw_count=18446744073709551555 count=3 seed=0 raw_selector=18446744073709551608 selected=0 got=15958255731484721445 expected=15958255731484721445
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,raw_count,18446744073709551555
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,count,3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,got,15958255731484721445
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4081,field,expected,15958255731484721445
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,observation,text,comparison mode=7 raw_count=18446744073709551555 count=3 seed=1 raw_selector=18446744073709551608 selected=0 got=11346450400220018320 expected=11346450400220018320
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,raw_count,18446744073709551555
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,count,3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,got,11346450400220018320
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4082,field,expected,11346450400220018320
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,observation,text,comparison mode=7 raw_count=18446744073709551555 count=3 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=8404100670307951134 expected=8404100670307951134
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,raw_count,18446744073709551555
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,count,3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,got,8404100670307951134
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4083,field,expected,8404100670307951134
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,observation,text,comparison mode=7 raw_count=18446744073709551555 count=3 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=5263708829673912044 expected=5263708829673912044
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,raw_count,18446744073709551555
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,count,3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,got,5263708829673912044
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4084,field,expected,5263708829673912044
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,observation,text,comparison mode=7 raw_count=18446744073709551554 count=2 seed=0 raw_selector=18446744073709551608 selected=0 got=7210877059653672722 expected=7210877059653672722
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,raw_count,18446744073709551554
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,count,2
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,got,7210877059653672722
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4085,field,expected,7210877059653672722
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,observation,text,comparison mode=7 raw_count=18446744073709551554 count=2 seed=1 raw_selector=18446744073709551608 selected=0 got=7210874289010197097 expected=7210874289010197097
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,raw_count,18446744073709551554
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,count,2
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,got,7210874289010197097
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4086,field,expected,7210874289010197097
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,observation,text,comparison mode=7 raw_count=18446744073709551554 count=2 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=11239239583293789871 expected=11239239583293789871
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,raw_count,18446744073709551554
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,count,2
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,got,11239239583293789871
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4087,field,expected,11239239583293789871
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,observation,text,comparison mode=7 raw_count=18446744073709551554 count=2 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=1687669940693301 expected=1687669940693301
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,raw_count,18446744073709551554
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,count,2
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,got,1687669940693301
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4088,field,expected,1687669940693301
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,observation,text,comparison mode=7 raw_count=18446744073709551553 count=1 seed=0 raw_selector=18446744073709551608 selected=0 got=463454499809566323 expected=463454499809566323
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,raw_count,18446744073709551553
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,count,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,got,463454499809566323
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4089,field,expected,463454499809566323
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,observation,text,comparison mode=7 raw_count=18446744073709551553 count=1 seed=1 raw_selector=18446744073709551608 selected=0 got=463454499807901798 expected=463454499807901798
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,raw_count,18446744073709551553
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,count,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,got,463454499807901798
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4090,field,expected,463454499807901798
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,observation,text,comparison mode=7 raw_count=18446744073709551553 count=1 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=17983289575926129220 expected=17983289575926129220
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,raw_count,18446744073709551553
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,count,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,got,17983289575926129220
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4091,field,expected,17983289575926129220
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,observation,text,comparison mode=7 raw_count=18446744073709551553 count=1 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=1013904226 expected=1013904226
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,raw_count,18446744073709551553
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,count,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,got,1013904226
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4092,field,expected,1013904226
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,observation,text,comparison mode=7 raw_count=18446744073709551552 count=0 seed=0 raw_selector=18446744073709551608 selected=0 got=11400714819323198488 expected=11400714819323198488
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,raw_count,18446744073709551552
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,count,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,seed,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,got,11400714819323198488
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4093,field,expected,11400714819323198488
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,observation,text,comparison mode=7 raw_count=18446744073709551552 count=0 seed=1 raw_selector=18446744073709551608 selected=0 got=11400714819323198487 expected=11400714819323198487
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,raw_count,18446744073709551552
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,count,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,seed,1
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,got,11400714819323198487
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4094,field,expected,11400714819323198487
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,observation,text,comparison mode=7 raw_count=18446744073709551552 count=0 seed=18446744073709551615 raw_selector=18446744073709551608 selected=0 got=7046029254386353133 expected=7046029254386353133
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,raw_count,18446744073709551552
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,count,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,seed,18446744073709551615
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,got,7046029254386353133
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4095,field,expected,7046029254386353133
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,observation,text,comparison mode=7 raw_count=18446744073709551552 count=0 seed=11400714819323198485 raw_selector=18446744073709551608 selected=0 got=3 expected=3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,raw_count,18446744073709551552
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,count,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,seed,11400714819323198485
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,raw_selector,18446744073709551608
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,selected,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,got,3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4096,field,expected,3
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,observation,text,result mode=7 load_rc=0 errno=22 comparisons=4096 translated_slots=90 jit_bytes=448
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,field,mode,7
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,field,load_rc,0
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,field,errno,22
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,field,comparisons,4096
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,field,translated_slots,90
+proto-loop-quartets-20261010/global_quartet_descending-loader.txt.gz,4097,field,jit_bytes,448
+proto-loop-quartets-20261010/global_quartet_ascending-verifier.txt.gz,2,observation,text,processed 176 insns (limit 1000000) max_states_per_insn 2 total_states 11 peak_states 11 mark_read 0
+proto-loop-quartets-20261010:artifact-counts,0,json,regular_files,78
+proto-loop-quartets-20261010:artifact-counts,0,json,member_bytes,4632235
+proto-loop-quartets-20261010:artifact-counts,0,json,extensions..gz,78

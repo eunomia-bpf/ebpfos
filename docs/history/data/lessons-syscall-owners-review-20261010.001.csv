@@ -1,0 +1,244 @@
+member,line_in_preview,record,key,value
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,removed_source_files.length,0
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live.length,4
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[0],docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[1],docs/lessons/spindle-write-only-fixtures.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[2],docs/lessons/dmtcp-shared-result-mapping.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_paths_unavailable_live[3],docs/lessons/optional-junit-file-attribute.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-internal-plugin-activation.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-internal-plugin-activation.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/spindle-write-only-fixtures.md,8b241233b66cb4aba184a1704431b61472028e71^:docs/lessons/spindle-write-only-fixtures.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/dmtcp-shared-result-mapping.md,ba1a3c4831c3c91550009b09cc0c30dd3d7f18f7^:docs/lessons/dmtcp-shared-result-mapping.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,reviewed_structure_historical_refs.docs/lessons/optional-junit-file-attribute.md,4d1587c8c8714512475436f8c9fa02c3df0bee12^:docs/lessons/optional-junit-file-attribute.md
+lessons-syscall-owners-review-20261010/historical-availability.json.gz,0,json,document_targets_unavailable_live.length,0
+lessons-syscall-owners-review-20261010/checks.log.gz,2,repeated_observation,occurrences,2
+lessons-syscall-owners-review-20261010/checks.log.gz,2,repeated_observation,last_source_line,4
+lessons-syscall-owners-review-20261010/checks.log.gz,2,observation,text,"PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution."
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,publication_source,612a90d2fafd39332413bc84b64d5dcc48430fda
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,initial_missing.length,4
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,initial_missing[0],docs/lessons/px1-scm-rights-cycle-collection.md
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,initial_missing[1],docs/lessons/px1-scm-rights-nested-receiver.md
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,initial_missing[2],docs/lessons/px2-shuffled-caller-warmup.md
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,initial_missing[3],docs/lessons/user-string-termination-and-tail.md
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,source_membership_manual_repairs,2
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,manual_repairs,4
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,indexed_live,860
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,duplicate_index_targets,0
+lessons-syscall-owners-review-20261010/publication-index-check.json.gz,0,json,remaining_missing.length,0
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.source,ce2d51087d9d9ebb7784cbecf09ba3e50cfe92d8
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.base,594f665b0e70cfd69b983286f06a848d1ee407ee
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.delta_commits,67
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.parent_commits,5977
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.era_commits,2919
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.history_files,14631
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.history_markdown,2973
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.idiom_files,32
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.design_changes,44
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.delta_design_changes,0
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.expanded_bytes_including_designs,8842978179
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,summary.changed_history_idiom_paths,1411
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,records.length,14663
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs.length,44
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[0].commit,6243b3af87a57b879b204394e93372459510eac5
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[0].bytes,23803
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[0].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[1].commit,ce08e6a5cf1f0e183a512443a69e4ec90491c817
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[1].bytes,23652
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[1].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[2].commit,3ef891ece9ef43d299a66229164aac654de5a4b5
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[2].bytes,22789
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[2].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[3].commit,3ccb12e387022a4c52af38ec862849a12130eca8
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[3].bytes,22050
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[3].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[4].commit,2b4ae4d7f7db1c9793aacd2015754cc0d883b9b2
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[4].bytes,21301
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[4].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[5].commit,7a03732b5b286b4bc5c790713b3025f103f7a60a
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[5].bytes,17026
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[5].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[6].commit,b741552c9b8cc7f1b5f9e035f8452dbef2c22e4b
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[6].bytes,15317
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[6].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[7].commit,342f87467b5ad5f648a01952d6a6f5f705150290
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[7].bytes,12274
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[7].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[8].commit,d26c66864c557549bb1934c0218b1bf000f0edf9
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[8].bytes,12090
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[8].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[9].commit,4fc6ead13addfc3ff6a61d34c64148c3a3bde032
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[9].bytes,9466
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[9].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[10].commit,c2f61029bb69ef5d146c1322e1b0605a69b0d923
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[10].bytes,23162
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[10].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[11].commit,f21b7b53657e668993f73ec3f34d9ffc0e37f163
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[11].bytes,21305
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[11].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[12].commit,11276922002b5b2c9c12688296fba8fa012a8aa8
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[12].bytes,20406
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[12].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[13].commit,5ad06bb3e2511ffec8b9a4c37fe7550a0b287c04
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[13].bytes,20138
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[13].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[14].commit,914c7349cf4017d12c6e1e3af0a9e406d661f422
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[14].bytes,19864
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[14].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[15].commit,0a25d0552667ebc9aa46281a386863cad5534040
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[15].bytes,19861
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[15].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[16].commit,8e61b2bbde083586395485d1ab195dc55679d1fa
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[16].bytes,19064
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[16].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[17].commit,90b5ecb76a33e11cee1c0f3fa9c1685e9f868906
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[17].bytes,17998
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[17].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[18].commit,369b8a7b03f81e6e21533a29d2b33fdb6fa64ca2
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[18].bytes,17866
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[18].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[19].commit,90b0e7c9c0d423dc0edab11eb1a2e274c8e430fd
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[19].bytes,17865
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[19].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[20].commit,bc7f51ea44667faf4b6132fd4a54b49a7c5d524d
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[20].bytes,17756
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[20].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[21].commit,e764194333cc0a015b7eb3e5d2de92ea5e9d3238
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[21].bytes,17126
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[21].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[22].commit,1997f434b10095e893aa660cc731d45262c11af4
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[22].bytes,15895
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[22].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[23].commit,5835e09043a5a7799ae93cc6ee6d2d117151a649
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[23].bytes,14945
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[23].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[24].commit,3ad21d2b52eb5641d9d2480e86bdec484906e916
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[24].bytes,14233
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[24].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[25].commit,fe0445b2d7aa07d55c4e03200041ad34cd03bca6
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[25].bytes,12795
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[25].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[26].commit,10322c0ba88804b0d1a52c74a54bc75cb3584da7
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[26].bytes,12879
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[26].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[27].commit,a1afd7ce876532bd680c457f32a37cad46530c26
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[27].bytes,14369
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[27].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[28].commit,52643a7eaff39b150dbd6ec11c09480b627df24e
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[28].bytes,12575
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[28].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[29].commit,ab01173550624ac086f014f2f00dd7463e9caf9f
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[29].bytes,11736
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[29].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[30].commit,446112ed6c675ee6c99b55659c210e9c97199009
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[30].bytes,11737
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[30].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[31].commit,a3355f02df4135fdddfa1a49cca33b9eedb94e12
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[31].bytes,10587
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[31].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[32].commit,bd4f4bf4f5b48acf18c792a9e144b899e0cbdaa1
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[32].bytes,10065
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[32].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[33].commit,2c22453f63897fbbb1d607c30f1ec3fa21e32bfe
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[33].bytes,9552
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[33].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[34].commit,ceac5b206f258ca4aa051cda637c82a0aa9fad58
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[34].bytes,4866
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[34].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[35].commit,e83b68e5ff7a277b3e5b2e5473e6a9b65375c9d6
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[35].bytes,4547
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[35].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[36].commit,cc08ab005963cfcec43128773bf779e22f97c959
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[36].bytes,4296
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[36].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[37].commit,1e9d979e8551a4d57a5ac97a614d21a1f4d794b7
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[37].bytes,0
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[37].exists,false
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[38].commit,d8a39e530d59a78f70c4697f10854d95335fd766
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[38].bytes,8720
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[38].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[39].commit,45d2f0f0c145d39121006669fb2ea4196eeb7940
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[39].bytes,8522
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[39].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[40].commit,8c26e08fa1a58ef815db37163c005e87a944b3be
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[40].bytes,6180
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[40].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[41].commit,623fcce6346cf37d8d6477c8abad3dd59dfed98d
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[41].bytes,6157
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[41].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[42].commit,79d7dd9ce82c7f3dc570126d268800f1baa37262
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[42].bytes,5823
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[42].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[43].commit,179e642a7bdce118edd28ad2df8c7d8180caf7bf
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[43].bytes,5807
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,designs[43].exists,true
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,chronology.length,5977
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology.length,67
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[0],61252c50bba3f1c174fc3785a398c0e1cf467f3d 2026-10-10 docs: retain August pointer and terminal audit coverage
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[1],163eb7b38f067212367005badc7f284400dd16e7 2026-10-10 docs: record prioritized raw retirement and linked CSV reporting
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[2],7426aaa66e54559910cd70c4d09f94cd2426236a 2026-10-10 proto: measure queued files after partial SCM_RIGHTS peek
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[3],8422e5d29c4360a09ddc5121cce5614532888c75 2026-10-10 docs: separate unavailable callee effects and complete assembly argument lesson
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[4],3d75fcc04fd02d6ff695eb432cdd942f701f37f9 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[5],92e1ccbc9b7a9fc671b37f4f73d2148ebd0ade86 2026-10-10 docs: extend stack provenance and caller frame origin history
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[6],acb597804f85e68d1562b13c49ee55953ed806c9 2026-10-10 proto: measure cycles of equal-width sharing across eight callers
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[7],1f2c456e1a1b1a3a55340cb23db370563d7eb3f6 2026-10-10 docs(data): record cleanup of 11 published raw entries
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[8],eecc3cbdca7dd073edf34f773e259e519da56028 2026-10-10 proto: measure user-store effects at real syscall entry
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[9],76d51f89c2cb35d2f4f08b4a44da8ef3f010c710 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[10],a21a445c3a5a5af6dae3d1b6dcefea54baf7c71c 2026-10-10 docs(p): link published family records from batch reports
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[11],f5b59b2fa8a3ff3aa23f9804537946bee6b830bb 2026-10-10 docs(data): record cleanup of 1 published raw entries
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[12],293b6bcf525a008d3fe1ba98444c2d06d1dc4a7d 2026-10-10 docs: record removed trust flag and incomplete-input load evidence
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[13],036a0b85f696165cb86e1ff749d787b85de1a929 2026-10-10 docs: retain unexplained codegen losses and overwritten ABI inputs
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[14],776fb2403d6f039cab28373e726bf1010377fa1f 2026-10-10 docs(m2): link the published wait-effect record
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[15],15cd79dc7bf268d3151ab1a6f9a55f905cb08392 2026-10-10 docs: record native identity input masking later verifier failures
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[16],351ed59d2702652d03ce5bdee1e8269e920909ba 2026-10-10 docs: record source copy contract lost in integer expansion
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[17],2d2084658e7567372562174cd65eca10d19ff952 2026-10-10 docs(m2): distinguish the wait extract from original raw contents
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[18],c00663d69ae18d549095a5ceeec845c10a588dba 2026-10-10 data: retire seven published report-only archives
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[19],b733a3a4898a5ecc45a749cc183e1b4c700141a8 2026-10-10 data: record retirement of published report-only archives
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[20],bd5202e2ecbfb3d24adbe4ebd5929c3005938535 2026-10-10 docs: complete private subprogram and observer layout lessons
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[21],211b9a78b7ec3df245bab4204721fad988085b65 2026-10-10 docs: complete whole U era status revision reading record
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[22],21dae54462ff709a2af11d74dac4c29ac63c283f 2026-10-10 docs(data): recognize archived planner and feature table formats
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[23],a4574aca2fd01e1746ac0a03002852c90c22a90d 2026-10-10 docs(v): point historical dynptr evidence to published records
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[24],00cf3eeb6324a88d47f7cabadcf1edfad5de3481 2026-10-10 docs: record path-sensitive register survival failure
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[25],d70aaf0ff861e343ccaf6c291a0646093bba383d 2026-10-10 docs(m2): preserve member detail in published evidence pointers
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[26],5047b2a60835be8e31597b997e6a7c54ed373c1d 2026-10-10 proto: measure queued file owners across socket read shutdown
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[27],61f9fcdd5174ad40064ae6f58b11e6fd10fd6976 2026-10-10 data: retire published historical closure diagnostics
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[28],cef7834bb93bb05d18e98831c1e048112b4753c8 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[29],d8da1b360bd18affb43b30763831af757d4f34c9 2026-10-10 data: index retired historical closure diagnostics
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[30],5e28260b9d5380b1b6c28dfdabff4d5f6e156511 2026-10-10 docs: complete partial and peeked file ownership lessons
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[31],b68a5d3f58968704b6ad656598bd30fce8e2a59a 2026-10-10 data: retire published verifier member evidence archives
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[32],55f0664f84387aec5fb494992f0608591e5f3fd1 2026-10-10 data: index retired verifier member evidence archives
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[33],ee061f2010e4fa004f6ee5da9d5f2911a31b7d90 2026-10-10 docs(data): record cleanup of 3 published raw entries
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[34],a3305e64c8c00e21b00768d389df35d5dcfd2f8d 2026-10-10 docs: separate group width from sharing and proof costs
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[35],e91ea2aabe370cccb1c04cd618482f9eb4ff8741 2026-10-10 docs: record cleared raw retention holds and current age audit
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[36],988c681cc9a714aa99c10a941077074f1c9bd02d 2026-10-10 docs: bind cached stock attribution to actual cohort evidence
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[37],e8e597b7f49b24430e4b8ddbf9f4f7e740888b80 2026-10-10 docs: trace early tagged pointer analysis and projected code limits
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[38],5883eb9812c1c10908cb9a946be847997aacf75b 2026-10-10 docs: record original-source ABI and JIT layout recurrence limits
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[39],f2ac3e9e63525282e21a412b2d502bd43897a470 2026-10-10 docs: connect bounded fill contracts and production copy ordering
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[40],c80d7a0c50061ce999acfde99c3ec1236bfb5b5f 2026-10-10 docs: identify the partial BusyBox comparison repair
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[41],d04c7c4385068cb8540ecff325fcdf851171fb08 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[42],b505452ce081d982ab1a43a8fc1f713a456e77ca 2026-10-10 WK: publish whole-image compilation and stock admission results
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[43],24bc942183d9d96402a69bb1d7952f3b55de180d 2026-10-10 docs(data): record cleanup of 9 published raw entries
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[44],9bf86823e5d659c5314459bf0fcb0f7383e43831 2026-10-10 WK: publish measured analysis and CSV before retention
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[45],8dbd471ed64e3b9b268ab4cd1d4cc5cf2c78cf2a 2026-10-10 docs: retain September stack copy and tag audit coverage
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[46],781d5dade3decdd9f1215edc377689bd26853a36 2026-10-10 docs: retain completed BusyBox headlines across partial reports
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[47],4e9eb239b040058fc935e2db993fa34dedf3f825 2026-10-10 proto: measure queued files retained by socket descriptor aliases
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[48],9c29221032f32d72af795405dd291ea302d45cd6 2026-10-10 docs(m2): refresh common-core ranking from completed WK 035509
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[49],9cb9fd7de8be34c54f2d3764bb643fec62fcadf4 2026-10-10 WK: report audited full-run gains and distinct regression verdicts
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[50],d113fd93e0f24534b14417aefa6cef627f0bd0e6 2026-10-10 SC: record leading binding prerequisites in lane table
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[51],007548de0157d404f2fb42a8882037898a094836 2026-10-10 docs(m2): join completed WK 035509 stock admissions and closures
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[52],bc8a488b360bad7f2f549e514bf1daac191a1540 2026-10-10 docs: record callback optimization scope regression and repair
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[53],59ba9799cee03df47bde9ffe0f6b7e7ac8457afc 2026-10-10 proto: measure caller order on the same shared and inline programs
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[54],24e233118d9438611596ad2e56e29a0a9a6cb6c6 2026-10-10 data(m2): index published WK joins and compressed report evidence
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[55],d4193615fe06f305e500cbbc99e8aa856f827e67 2026-10-10 docs(data): reread 40 retained runs after reader correction
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[56],f216675485ed1aabd8b5129d365904d516a306eb 2026-10-10 docs(data): record cleanup of 20 published raw entries
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[57],93148e325bb5fb684c388ee579f211d3d9b28734 2026-10-10 docs(data): record cleanup of 2 published raw entries
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[58],9b59fc20978a40f5333765f8de712e86b745d2a1 2026-10-10 U: confirm record-copy restoration in completed WK round
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[59],768cabb5e8c0ad5c08b33a537e3542f54d53315c 2026-10-10 docs: record whole M2 README and early status history review
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[60],d93c0ece7d93fbc2c95dc06acc9427a1fb8882fb 2026-10-10 docs: publish private frames and installed-owner review with key data
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[61],a853b7d6d42e6beda5ecd9293c27461bfd5e758f 2026-10-10 docs(data): name archived field declaration byte units
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[62],dd292cc062098f882764c94ce5105b55171a2276 2026-10-10 docs: extend manual lesson index and current-era review pointer
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[63],1da808fc9292f421c34c30eced460c87ba87f69f 2026-10-10 proto: measure saved register typing at real syscall entry
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[64],8d5a5c8021f9b2f6d16cf5fdf7fe10fd86018d56 2026-10-10 docs: record PX3 saved-register prototype
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[65],568d1cabeb05058be57ae9b1092c40c9fb74bbd7 2026-10-10 docs: distinguish terminal loop projection from implemented kernel lowering
+lessons-syscall-owners-review-20261010/source-inventory.json.gz,0,json,delta_chronology[66],ce2d51087d9d9ebb7784cbecf09ba3e50cfe92d8 2026-10-10 docs: correct volatile-read attribution and retain DWARF retry limits
+lessons-syscall-owners-review-20261010:artifact-counts,0,json,regular_files,5
+lessons-syscall-owners-review-20261010:artifact-counts,0,json,member_bytes,783914
+lessons-syscall-owners-review-20261010:artifact-counts,0,json,extensions..gz,5
