@@ -1,4 +1,10 @@
-# Equal final values hid a missing conditional store
+# A loaded value could not replace the source fault status
+
+Stock admission and a recovered load value do not identify whether the original source access succeeded. If a later Linux effect depends on its fault flag, guessing success from a value can both suppress required stores and issue stores the source would skip.
+
+## What happened
+
+On 2026-10-10 [081fd009](https://github.com/eunomia-bpf/ebpfos/commit/081fd009) recorded this constructed source-protocol control on dirty Linux #63/Clang 18.1.3 in four-vCPU KVM. This lane did not rerun it.
 
 The [fault-dependent store prototype](../../experiments/proto/fault-conditional-store/README.md)
 tested one native exception load followed by a store only on success. Five
@@ -8,14 +14,13 @@ across 768 calls. Four deliberately wrong controls guessed success from
 read admission or the returned value; together they missed 384 stores and
 issued 768 extra stores.
 
-One control treated a value equal to the destination's initial value as
-failure. On 128 valid reads, it skipped the required volatile store but
-left the correct final memory value. A comparison of final values alone
-therefore missed these effects. The paired store counter exposed them;
-both native and compiled counters exclude destination initialization.
+The separate [store-event oracle lesson](store-event-versus-final-value.md)
+records 128 valid reads whose missing stores left equal final words.
 Other inputs showed that valid zero and source-sentinel
 values also cannot classify faults. Real guard-page and crossing loads
 recovered with zero, not a source success flag.
+
+## Root cause
 
 The cause here is deliberate information loss in the negative controls,
 not a discovered product compiler defect. The exact source fault flag
@@ -25,6 +30,22 @@ For diagnostics, compare the executed effects as well as their final data.
 The helper's boolean success decision matched this small protocol; its
 zero/error result still differed from native sentinel/1 and establishes no
 general helper substitution or KOperation implementation.
+
+## Options and trade-offs
+
+The explicit helper status preserved the tested success/store decision at the cost of a helper and status branch. Its failure result remains `0/-EFAULT`, unlike the native initialized value and flag 1, so it cannot replace a source contract that observes those results. Guessing from zero, a sentinel or admission is smaller in some controls but contradicted valid-data and fault cases. Exact instruction/exception lowering costs compiler and machine-contract work while preserving the full source observations; no implementation was demonstrated by these fixtures. [Design P1/P3/P4](../design.md) keeps stock verification unchanged and source effects faithful. Component sizes include instrumentation; no runtime speed or whole-image gain was measured.
+
+## Decision and rule location
+
+[The prototype and CSV](../../experiments/proto/fault-conditional-store/README.md) own the bounded protocol comparisons. [Design P4](../design.md) and the [user-copy idiom](../idioms/user-copies.md) own exact source success and exception continuation semantics. No product helper substitution rule was adopted.
+
+## Notice it early
+
+Exercise mapped zero, the source sentinel, the destination's existing word and true guard/crossing faults. Compare source status, conditional effect count and final value separately. A safe admitted read is not evidence that the native fault predicate was retained.
+
+## Related lessons
+
+[Store events versus final values](store-event-versus-final-value.md), [fault contracts](fault-semantics.md), [exception-table types](exception-table-types.md), [SMAP before fixup](smap-before-exception-fixup.md).
 
 Raw: `results/px3-fault-conditional-store-20261010-01/`; its committed
 CSV extract is next to the prototype README. The destination was private

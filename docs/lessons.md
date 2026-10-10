@@ -156,6 +156,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Verification model
 
+- [A loaded value could not replace the source fault status](lessons/fault-status-store-effects.md) — Valid zero and sentinel values defeated guessed success predicates while explicit status preserved the bounded store protocol.
 - [A 32-bit check bounded a different index copy](lessons/truncated-index-check-copy.md) — The checked copy retained its bound while the actual address register rejected, and a fixture selector was no generic compiler fix.
 - [Recoverable kernel loads returned through hard-interrupt entry state](lessons/hard-interrupt-load-fixup.md) — Real hard-timer faults restored measured entry boundaries while retaining different native, typed-read and helper fault contracts.
 - [An 8-bit countdown lost admission despite a 0–31 source range](lessons/px2-paired-byte-counter.md) — Byte narrowing added a masked exit-test copy and reached the stock pending-path limit.
@@ -358,6 +359,7 @@ The [fault and control review](history/2026-10-10-lessons-fault-and-control-foll
 
 ## Measurement
 
+- [Equal final memory values hid a missing source store](lessons/store-event-versus-final-value.md) — A valid equal-value input exposed 128 omitted volatile stores that final-word comparison alone would miss.
 - [RCU entry was mistaken for an entirely RCU-mode open](lessons/rcu-entry-versus-completed-pathwalk.md) — A path operation can enter from RCU-walk, legitimize its borrowed path in place and finish without a full restart.
 - [The resource comparison charged observation work to only one client](lessons/resource-window-included-observer-work.md) — A resource delta includes everything performed between its snapshots.
 - [Broad trace markers overstated concurrent target resolution](lessons/trace-window-wider-than-kernel-operation.md) — An event between userspace markers can occur before the kernel update begins, and an entry probe can observe a lookup that later fails.
