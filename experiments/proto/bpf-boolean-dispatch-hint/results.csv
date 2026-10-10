@@ -1,0 +1,7 @@
+entry,dispatch,style,rc,errno,bpf_matched_batches,native_matched_batches,iterations,functions,translated_slots,jit_bytes,entry_jit_bytes,recurrence_jit_bytes,helper_jit_bytes,processed,limit,max_states_per_insn,total_states,peak_states,mark_read
+tree_inline,tree,inline,0,22,12,12,256,9,636,3778,234,3544,0,39602,1000000,37,2410,232,0
+guard_inline,guard,inline,0,22,12,12,256,9,636,3778,234,3544,0,39602,1000000,37,2410,232,0
+hint_inline,hint,inline,0,22,12,12,256,9,636,3774,230,3544,0,31111,1000000,31,2166,240,0
+tree_shared,tree,shared,0,22,12,12,256,10,480,2741,234,2312,195,36941,1000000,37,2413,232,0
+guard_shared,guard,shared,0,22,12,12,256,10,480,2741,234,2312,195,36941,1000000,37,2413,232,0
+hint_shared,hint,shared,0,22,12,12,256,10,480,2737,230,2312,195,28450,1000000,31,2169,240,0

@@ -1,0 +1,7 @@
+style,comparison,left_text_bytes,right_text_bytes,equal_unlinked_text,left_relocations,right_relocations,equal_relocations
+inline,guard_minus_tree,352,352,1,10,10,1
+inline,hint_minus_guard,352,352,0,10,10,0
+inline,hint_minus_tree,352,352,0,10,10,0
+shared,guard_minus_tree,352,352,1,10,10,1
+shared,hint_minus_guard,352,352,0,10,10,0
+shared,hint_minus_tree,352,352,0,10,10,0
