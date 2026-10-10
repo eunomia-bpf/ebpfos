@@ -138,7 +138,7 @@ The [memory and mappings review](history/2026-10-10-lessons-memory-and-mappings-
 - [A stack byval argument was bound as a GP register](lessons/asm-stack-byval-register-slots.md) — An aggregate stack argument did not consume a scalar register slot, so unsupported attributes had to remain explicit.
 
 - [A later dereference did not make every machine result a pointer](lessons/koperation-result-width-versus-pointer-use.md) — Void/narrow result ABIs needed producer-based classification; pointer-sized bits still supplied no authority.
-- [An overwritten register kept its old pointer alias](lessons/overwritten-register-kept-pointer-alias.md) — Move transfer rules attributed a later dereference to a value that had already been replaced.
+- [An overwritten register kept its old pointer alias](lessons/overwritten-register-kept-pointer-alias.md) — MOV transfer repaired; later cast-reuse controls track writes/call clobbers, while implicit atomic outputs limit the retired effect predicate.
 - [A shared callee was analyzed as a single-caller tree](lessons/shared-callee-entry-facts.md) — Common facts must include every entry; a maximum shared-table extent did not justify a shorter caller’s lookup.
 - [A stored callback value was checked as a sized memory argument](lessons/observed-code-value-argument-abi.md) — Exact scalar transport preserved observed code bits and logical types while leaving invocation and field-write proofs separate.
 - [Rewriting a callee hid the caller's original callback uses](lessons/callee-rewrite-invalidated-caller-use-analysis.md) — Computing the closed source-use graph before ABI mutation removed leaf-first module-order dependence.
