@@ -33,5 +33,5 @@ Inspection streamed 214 regular members; 124 selected text observations. Images,
 
 ## Retention
 
-Raw retained: 1 extraction limitations. v-scalar-member-calls-20261008/changed-parameters.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
+Raw retained for the linked historical report. The archived C++ analyzer resolves seven rows as function, zero-based argument index, previous-record-writer predicate and writable-source-record predicate. Each recorded predicate change is 0 to 1; this is source-contract recognition, not admission. All named cells and writer coordinates are now extracted; earlier positional cells remain.
 

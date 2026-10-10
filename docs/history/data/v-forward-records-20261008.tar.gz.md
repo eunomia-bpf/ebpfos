@@ -33,5 +33,5 @@ Inspection streamed 159 regular members; 105 selected text observations. Images,
 
 ## Retention
 
-Raw retained: 1 extraction limitations. v-forward-records-20261008/changed-contracts.tsv: column meanings unknown; row count includes the first positional record. Full limitation fields are in the CSV.
+Raw retained for the linked historical report. The archived C++ writer resolves twenty rows as function and zero-based argument index. Its predicate records newly recognized writable source-record contracts relative to the saved baseline, not admissions. All named cells and writer coordinates are now extracted; earlier positional cells remain.
 
