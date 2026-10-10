@@ -37,4 +37,4 @@ The configured/scoped and snapshot fields describe the historical artifacts only
 
 ## Retention
 
-The extract-cap limitation is resolved. Raw can be retired after this updated analysis, key extract and structured key-data CSV are pushed.
+Raw removed after this analysis and its CSV were pushed (commit `7130afff`). Historical raw paths identify the original run. The linked CSV preserves the selected observations and records retirement; no rerun is claimed.
