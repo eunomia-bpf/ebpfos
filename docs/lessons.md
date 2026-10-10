@@ -214,6 +214,8 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 ## Verification model
 
+- [An exact source progress count lost its useful range in the final recipe](lessons/population-count-range-reformation.md) — Optimization reformed count and scan operations, leaving a faithful scoped candidate rejected under unchanged proof budgets.
+
 - [Normalizing GS in an NMI did not normalize the page tables or stack](lessons/nmi-partial-entry-stack-and-root.md) — A partial entry needed separate GS, root and stack ownership before hardware frames and compiled locals could be safe.
 - [A queued NMI reused IST after the active handler returned](lessons/nmi-queued-ist-reuse.md) — Accepted NMI requests remained pending until return, so the measured IST reuse did not overlap live handler words.
 
@@ -496,6 +498,8 @@ The [entry-lifetimes review](history/2026-10-10-lessons-entry-lifetimes-followup
 
 
 ## Measurement
+
+- [Repeated early diagnostics left later small archive members unreported](lessons/extract-cap-hides-later-members.md) — A capped extract omitted later summaries until retained-member rereading recovered them without hiding earlier failures.
 
 - [Sharing effectful groups helped cycles only where groups executed](lessons/px2-loop-volatile-cycles.md) — Whole-group timing improved while remainder calls retained overhead and source call counts did not explain every timing difference.
 - [Inline remainders improved BPF timing and text versus separate helpers](lessons/px2-loop-volatile-inline-remainders.md) — Inlining remainder steps reduced measured BPF call costs but still used more text than fully inline code and showed no consistent native mixed-input gain.

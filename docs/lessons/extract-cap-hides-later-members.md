@@ -1,0 +1,27 @@
+# Repeated early diagnostics left later small archive members unreported
+
+A compact extract can reach its size limit on repeated early diagnostics while later small members contain useful summaries. The limit describes incomplete reading or selection; it does not make later outcomes absent, erase earlier failures or turn a saved summary into raw execution evidence.
+
+## What happened
+
+On 2026-10-10 [e4555247](https://github.com/eunomia-bpf/ebpfos/commit/e45552473a8b66ed30e5bb25e59590ecd9f762cc) reread `results/p-asm-avx-opt-probes-20261007.tar.gz`. Its earlier extract reached the key-data cap with repeated codegen diagnostics. A raw reread appends 15 fields from a later SSE summary, two passing one-test host suites and a ten-iteration unrolling remark. [Analysis](../history/data/p-asm-avx-opt-probes-20261007.tar.gz.md) and [CSV](../history/data/p-asm-avx-opt-probes-20261007.tar.gz.key.csv) retain the original cap limitation and AVX stack-limit/native-pilot failures. The resulting extract has 2,345 data rows/899,846 bytes. The SSE fields report 1,024 pairs and canonical admission for a separately analyzed private-buffer control; this archive has no SSE guest log with which to repeat the comparison. Empty codegen logs remain unclassified as success. No new guest run or generic reader repair is claimed.
+
+## Root cause
+
+The source record identifies the cap and absent later logs. Inference: spending most of a shared extract budget on repeated early text made useful small later members easy to miss. Exact appended members/coordinates establish this recovery, not the number of all historically affected archives. Outcome classification and extraction coverage are separate.
+
+## Options and trade-offs
+
+Keeping an explicit capped result is honest but leaves retained evidence unread. Increasing every extract without bound consumes disk and violates the small-key-data requirement. Compact per-member diagnostic counts could reserve room for other observations, but must retain repetition counts and source coordinates; this commit does not implement that general policy. Rereading the retained small members repairs this record at modest orchestration effort while raw remains available. No Linux, stock-verifier or runtime behavior changes. This fits [Design Measurement](../design.md) and [AGENTS.md Execution evidence](../../AGENTS.md); a recorded summary retains its original evidentiary scope.
+
+## Decision and rule location
+
+The linked data analysis owns the reread and its remaining limit. [AGENTS.md](../../AGENTS.md) owns analysis/CSV publication before raw deletion. The generic [result reader](../../scripts/results-records.py) owns selection limits; no new product gate or blanket success inference follows.
+
+## Notice it early
+
+Compare regular-member inventory with members represented in a capped extract, including short late logs. Preserve failed attempts, aggregate repeated text only with exact counts, and distinguish a reported summary from its underlying guest evidence. Retain raw while any explicitly limited observations need review.
+
+## Related lessons
+
+[Repeated diagnostic growth](repeated-diagnostic-extract-growth.md), [bounded previews](bounded-log-previews.md), [missed host summaries](host-test-summary-extraction.md), [outcome columns](result-outcome-column-selection.md), [publication before deletion](raw-retention-before-data-publication.md).
