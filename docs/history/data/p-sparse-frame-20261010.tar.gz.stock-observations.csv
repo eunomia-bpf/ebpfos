@@ -1,0 +1,21 @@
+source,source_line,observation
+p-sparse-frame-20261010/differential/admission-execution.log,4,WRITE_BODY name=write_closure_driver
+p-sparse-frame-20261010/differential/admission-execution.log,5,WRITE_ADMITTED jited_len=1059 subprograms=1
+p-sparse-frame-20261010/differential/admission-verifier.log,1,processed 311 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+p-sparse-frame-20261010/differential/bpf-execution.log,4,WRITE_BODY name=write_closure_driver
+p-sparse-frame-20261010/differential/bpf-execution.log,5,WRITE_ADMITTED jited_len=1059 subprograms=1
+p-sparse-frame-20261010/differential/bpf-execution.log,1030,WRITE_EXECUTED selections=2 cases=1024
+p-sparse-frame-20261010/differential/bpf-verifier.log,1,processed 311 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+p-sparse-frame-20261010/differential-canonical-no-test-run/bpf-execution.log,4,WRITE_BODY name=write_closure_driver
+p-sparse-frame-20261010/differential-canonical-no-test-run/bpf-execution.log,5,WRITE_ADMITTED jited_len=1059 subprograms=1
+p-sparse-frame-20261010/differential-canonical-no-test-run/bpf-execution.log,6,WRITE_RUN_ERROR function=0 seed=0 error=-524 result=0 errno=524
+p-sparse-frame-20261010/differential-canonical-no-test-run/bpf-verifier.log,1,processed 311 insns (limit 1000000) max_states_per_insn 0 total_states 8 peak_states 8 mark_read 0
+p-sparse-frame-20261010/differential-rejected-merged-contexts/bpf-execution.log,7,WRITE_REJECT status=-13 errno=13
+p-sparse-frame-20261010/differential-rejected-merged-contexts/bpf-verifier.log,86,R1 subtraction from stack pointer prohibited
+p-sparse-frame-20261010/differential-rejected-merged-contexts/bpf-verifier.log,87,processed 80 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+p-sparse-frame-20261010/differential-rejected-reference/bpf-execution.log,7,WRITE_REJECT status=-13 errno=13
+p-sparse-frame-20261010/differential-rejected-reference/bpf-verifier.log,1462,R2 subtraction from stack pointer prohibited
+p-sparse-frame-20261010/differential-rejected-reference/bpf-verifier.log,1463,processed 1450 insns (limit 1000000) max_states_per_insn 4 total_states 8 peak_states 8 mark_read 0
+p-sparse-frame-20261010/differential-rejected-subtraction/bpf-execution.log,7,WRITE_REJECT status=-13 errno=13
+p-sparse-frame-20261010/differential-rejected-subtraction/bpf-verifier.log,207,R2 subtraction from stack pointer prohibited
+p-sparse-frame-20261010/differential-rejected-subtraction/bpf-verifier.log,208,processed 178 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
