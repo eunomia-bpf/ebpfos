@@ -47,3 +47,5 @@ sc-optimized-local-storage-20261009.tar.audit.json,0,complete_saved_json,raw_byt
 sc-optimized-local-storage-20261009.tar.audit.json,0,complete_saved_json,member_hashes_match,true
 sc-optimized-local-storage-20261009.tar.audit.json,0,complete_saved_json,gzip_crc_pass,true
 sc-optimized-local-storage-20261009.tar.audit.json,0,complete_saved_json,canonical_copied,false
+sc-optimized-local-storage-20261009.tar.audit.json,0,retention,freed_allocated_bytes,4096
+sc-optimized-local-storage-20261009.tar.audit.json,0,retention,deleted_after_pushed_commit,f36f4477f9e4cabf117e792597b687963b2e836b

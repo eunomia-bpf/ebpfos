@@ -1169,7 +1169,7 @@ sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_cluster
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_clusters.no observed caller ABI,15
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_clusters.non-general-purpose memory base requires typed data binding,1
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_clusters.symbolic data relocation requires typed data binding,4
-sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: ,1
+"sc-optimized-local-storage-20261009/guarded-assembly.json","0","json","failure_clusters.unresolved external/indirect branch: ","1"
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_clusters.unresolved external/indirect branch: __switch_to,1
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,failure_clusters.unsupported declared ABI,1
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions.length,120
@@ -1361,7 +1361,7 @@ sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].cl
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].decode_failure,
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].decoded_instructions,5
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].direction_flag_clear_on_entry,true
-sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].failure,unresolved external/indirect branch: 
+"sc-optimized-local-storage-20261009/guarded-assembly.json","0","json","functions[9].failure","unresolved external/indirect branch: "
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].function,asm_acpi_mp_play_dead
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].lifted,false
 sc-optimized-local-storage-20261009/guarded-assembly.json,0,json,functions[9].object,/workspaces/repository/.build/u-endstate-kernel/arch/x86/kernel/acpi/madt_playdead.o
@@ -7727,3 +7727,5 @@ sc-optimized-local-storage-20261009/indirect_calls-suite/argument_taken_fixture.
 sc-optimized-local-storage-20261009/indirect_calls-suite/argument_taken_fixture.json,0,json,calls[3].targets[1].btf_prototype,11
 sc-optimized-local-storage-20261009/indirect_calls-suite/argument_taken_fixture.json,0,json,calls[3].targets[1].function,other
 sc-optimized-local-storage-20261009/indirect_calls-suite/argument_taken_fixture.json,0,json,calls[3].targets[1].ir_compatible,true
+sc-optimized-local-storage-20261009.tar.gz,0,retention,freed_allocated_bytes,20041728
+sc-optimized-local-storage-20261009.tar.gz,0,retention,deleted_after_pushed_commit,f36f4477f9e4cabf117e792597b687963b2e836b
