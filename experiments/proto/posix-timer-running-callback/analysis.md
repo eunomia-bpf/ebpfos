@@ -57,7 +57,7 @@ BTF migration, restart-at-entry, periodic overlap or cancellation tested;
 [measurements.csv](measurements.csv): 32 cases/30 columns, 3,783 bytes,
 integer nanoseconds. One exact printk interruption was removed only from
 the parsing view; all records/terminal counts checked, raw/summary unchanged.
-[Serial lesson](../../../docs/lessons/guest-output-attribution.md). CSV uses LF.
+[Serial lesson](../../../docs/lessons/interleaved-serial-records.md). CSV uses LF.
 
 [Full report/reproduction](../../../docs/history/2026-10-10-proto-posix-timer-running-callback-rounds.md).
 [Cleanup audit](../../../results/docs-cleanup-posix-timer-running-callback-20261010.tar.gz); [CSV](cleanup-posix-timer-running-callback.csv).
