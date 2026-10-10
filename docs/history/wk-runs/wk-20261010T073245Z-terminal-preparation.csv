@@ -1180,3 +1180,10 @@ independent-audit,,,,seconds,0.6841169726103544
 host-tests,,,,rc,0
 host-tests,,,,seconds,0.5885112900286913
 host-tests,,,,cases,104
+cleanup,,,,publication_commit,f193789ea
+cleanup,,,,removed_restored_objects,768
+cleanup,,,,removed_restored_object_compressed_bytes,37853446
+cleanup,,,,archived_stage_logs,3072
+cleanup,,,,removed_borrowed_symlinks,33
+cleanup,,,,removed_private_build_payload_bytes,0
+cleanup,,,,active_parent_payloads_untouched,True
