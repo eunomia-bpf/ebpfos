@@ -1,0 +1,16 @@
+member,line_in_preview,record,key,value
+u-tracing-generated-20261005/guest.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #18 SMP PREEMPT Mon Oct  5 13:58:04 UTC 2026"
+u-tracing-generated-20261005/guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tracing-generated-20261005/guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tracing-generated-20261005/guest.log,197,observation,text,libbpf: prog 'tracing_generated_probe': BPF program load failed: -EACCES
+u-tracing-generated-20261005/guest.log,198,observation,text,libbpf: prog 'tracing_generated_probe': failed to load: -EACCES
+u-tracing-generated-20261005/guest.log,199,observation,text,libbpf: failed to load object '/probe.bpf.o'
+u-tracing-generated-20261005/guest.log,200,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tracing-generated-20261005/guest.log,200,field,flags,0
+u-tracing-generated-20261005/guest.log,200,field,result,-13
+u-tracing-generated-20261005/guest.log,232,observation,text,calling kernel function __accumulate_pelt_segments is not allowed
+u-tracing-generated-20261005/guest.log,233,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tracing-generated-20261005/guest.log,235,observation,text,KFUNC_LOAD flags=1024 result=0
+u-tracing-generated-20261005/guest.log,235,field,flags,1024
+u-tracing-generated-20261005/guest.log,235,field,result,0
+u-tracing-generated-20261005/qemu-exit-code.txt,1,observation,text,0

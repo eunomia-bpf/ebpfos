@@ -1,0 +1,17 @@
+member,line_in_preview,record,key,value
+u-tracing-nonsleep-20261005/guest.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #16 SMP PREEMPT Mon Oct  5 13:38:28 UTC 2026"
+u-tracing-nonsleep-20261005/guest.log,171,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tracing-nonsleep-20261005/guest.log,173,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tracing-nonsleep-20261005/guest.log,200,observation,text,libbpf: prog 'tracing_nonsleep_probe': BPF program load failed: -EACCES
+u-tracing-nonsleep-20261005/guest.log,201,observation,text,libbpf: prog 'tracing_nonsleep_probe': failed to load: -EACCES
+u-tracing-nonsleep-20261005/guest.log,202,observation,text,libbpf: failed to load object '/probe.bpf.o'
+u-tracing-nonsleep-20261005/guest.log,203,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tracing-nonsleep-20261005/guest.log,203,field,flags,0
+u-tracing-nonsleep-20261005/guest.log,203,field,result,-13
+u-tracing-nonsleep-20261005/guest.log,223,observation,text,calling kernel function bpf_ebpfos_effect_mb is not allowed
+u-tracing-nonsleep-20261005/guest.log,224,observation,text,processed 1 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tracing-nonsleep-20261005/guest.log,226,observation,text,KFUNC_LOAD flags=1024 result=0
+u-tracing-nonsleep-20261005/guest.log,226,field,flags,1024
+u-tracing-nonsleep-20261005/guest.log,226,field,result,0
+u-tracing-nonsleep-20261005/kernel-head.txt,1,observation,text,4bce8dbbba5c37543c062673c4881aa7a3d56a5a
+u-tracing-nonsleep-20261005/qemu-exit-code.txt,1,observation,text,0

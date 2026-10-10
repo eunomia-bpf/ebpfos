@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+v-btf-record-access-20261005-archive-check.json,0,json,archive,results/v-btf-record-access-20261005.tar.gz
+v-btf-record-access-20261005-archive-check.json,0,json,sha256,520aba0d1c7d5f8e35c47d345de0316211f20d7dc7e5f9922b13d46d8adeeb0e
+v-btf-record-access-20261005-archive-check.json,0,json,bytes,220751758
+v-btf-record-access-20261005-archive-check.json,0,json,files_verified,36186
+v-btf-record-access-20261005-archive-check.json,0,json,gzip_crc_verified,true
+v-btf-record-access-20261005-archive-check.json,0,json,manifest_sha256,80ea4526d95c54557d7d84224196df17997edf528d195f41e9020766cd82c1ed
+v-btf-record-access-20261005-archive-check.json,0,json,expanded_results_removed,true
+v-btf-record-access-20261005-archive-check.json,0,json,owned_build_removed,true

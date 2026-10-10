@@ -1,0 +1,54 @@
+member,line_in_preview,record,key,value
+u-tsc-20261005/after-guest.log,9,observation,text,"Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Mon Oct  5 14:58:07 UTC 2026"
+u-tsc-20261005/after-guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tsc-20261005/after-guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tsc-20261005/after-guest.log,197,observation,text,libbpf: prog 'tracing_tsc_probe': BPF program load failed: -EACCES
+u-tsc-20261005/after-guest.log,198,observation,text,libbpf: prog 'tracing_tsc_probe': failed to load: -EACCES
+u-tsc-20261005/after-guest.log,199,observation,text,libbpf: failed to load object '/probe.bpf.o'
+u-tsc-20261005/after-guest.log,200,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tsc-20261005/after-guest.log,200,field,flags,0
+u-tsc-20261005/after-guest.log,200,field,result,-13
+u-tsc-20261005/after-guest.log,224,observation,text,calling kernel function bpf_ebpfos_effect_tsc is not allowed
+u-tsc-20261005/after-guest.log,225,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tsc-20261005/after-guest.log,227,observation,text,KFUNC_LOAD flags=1024 result=0
+u-tsc-20261005/after-guest.log,227,field,flags,1024
+u-tsc-20261005/after-guest.log,227,field,result,0
+u-tsc-20261005/before-guest.log,199,repeated_observation,occurrences,2
+u-tsc-20261005/before-guest.log,199,repeated_observation,last_source_line,229
+u-tsc-20261005/before-guest.log,200,repeated_observation,occurrences,2
+u-tsc-20261005/before-guest.log,200,repeated_observation,last_source_line,230
+u-tsc-20261005/before-guest.log,201,repeated_observation,occurrences,2
+u-tsc-20261005/before-guest.log,201,repeated_observation,last_source_line,231
+u-tsc-20261005/before-guest.log,226,repeated_observation,occurrences,2
+u-tsc-20261005/before-guest.log,226,repeated_observation,last_source_line,256
+u-tsc-20261005/before-guest.log,227,repeated_observation,occurrences,2
+u-tsc-20261005/before-guest.log,227,repeated_observation,last_source_line,257
+u-tsc-20261005/before-guest.log,9,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #14 SMP PREEMPT Mon Oct  5 14:40:23 UTC 2026"
+u-tsc-20261005/before-guest.log,170,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+u-tsc-20261005/before-guest.log,172,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+u-tsc-20261005/before-guest.log,199,observation,text,libbpf: prog 'tracing_tsc_probe': BPF program load failed: -EACCES
+u-tsc-20261005/before-guest.log,200,observation,text,libbpf: prog 'tracing_tsc_probe': failed to load: -EACCES
+u-tsc-20261005/before-guest.log,201,observation,text,libbpf: failed to load object '/probe.bpf.o'
+u-tsc-20261005/before-guest.log,202,observation,text,KFUNC_LOAD flags=0 result=-13
+u-tsc-20261005/before-guest.log,202,field,flags,0
+u-tsc-20261005/before-guest.log,202,field,result,-13
+u-tsc-20261005/before-guest.log,226,observation,text,calling kernel function bpf_ebpfos_effect_tsc is not allowed
+u-tsc-20261005/before-guest.log,227,observation,text,processed 2 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+u-tsc-20261005/before-guest.log,232,observation,text,KFUNC_LOAD flags=1024 result=-13
+u-tsc-20261005/before-guest.log,232,field,flags,1024
+u-tsc-20261005/before-guest.log,232,field,result,-13
+u-tsc-20261005/kernel-build.log,1677,repeated_observation,occurrences,4
+u-tsc-20261005/kernel-build.log,1677,repeated_observation,last_source_line,1879
+u-tsc-20261005/kernel-build.log,1678,repeated_observation,occurrences,4
+u-tsc-20261005/kernel-build.log,1678,repeated_observation,last_source_line,1880
+u-tsc-20261005/kernel-build.log,1679,repeated_observation,occurrences,4
+u-tsc-20261005/kernel-build.log,1679,repeated_observation,last_source_line,1881
+u-tsc-20261005/kernel-build.log,1680,repeated_observation,occurrences,4
+u-tsc-20261005/kernel-build.log,1680,repeated_observation,last_source_line,1882
+u-tsc-20261005/kernel-build.log,440,observation,text,CC      kernel/panic.o
+u-tsc-20261005/kernel-build.log,1677,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+u-tsc-20261005/kernel-build.log,1678,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_RETRY_MAYFAIL_BIT': DWARF has no matching ELF storage
+u-tsc-20261005/kernel-build.log,1679,observation,text,Ignoring variable '__TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+u-tsc-20261005/kernel-build.log,1680,observation,text,Ignoring variable 'TRACE_SYSTEM____GFP_NOFAIL_BIT': DWARF has no matching ELF storage
+u-tsc-20261005/kernel-build.log,2188,observation,text,CC      arch/x86/boot/compressed/error.o
+u-tsc-20261005/kernel-build.log,2219,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#1)

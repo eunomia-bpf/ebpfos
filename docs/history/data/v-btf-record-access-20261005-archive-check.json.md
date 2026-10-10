@@ -1,0 +1,30 @@
+# v-btf-record-access-20261005-archive-check.json
+
+Recorded 2026-10-10 from `results/v-btf-record-access-20261005-archive-check.json`. Run date 2026-10-05 (name); lane V; stored allocation 4,096 bytes.
+
+The existing committed analysis describes the experiment and its inputs:
+
+From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+
+> Archive SHA-256:
+> `520aba0d1c7d5f8e35c47d345de0316211f20d7dc7e5f9922b13d46d8adeeb0e`;
+> 220,751,758 bytes. All 36,186 file hashes and gzip CRC pass. Expanded raw
+> results and the sole owned `.build/v-btf-record-access/` directory are removed
+> only after verification. `results/v-btf-record-access-20261005-archive-check.json`
+> records that check and cleanup. The small `native-abi.bc` records the reused
+> C++ producer's ABI dictionary; the archive retains actual producer snapshots,
+> plugins and final emitted objects, not full source-unit IR or runtime images.
+
+No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+
+No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+
+Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
+
+Inspection listed 1 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+
+Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
+
+Reader inspection version: 8.
+
+CSV extracts: [v-btf-record-access-20261005-archive-check.json.001.csv](v-btf-record-access-20261005-archive-check.json.001.csv).

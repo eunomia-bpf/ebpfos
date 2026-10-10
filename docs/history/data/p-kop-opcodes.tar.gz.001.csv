@@ -1,0 +1,279 @@
+member,line_in_preview,record,key,value
+p-kop-opcodes/guarded-irq-kvm-20261004/qemu-exit-code.txt,1,observation,text,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,457,repeated_observation,occurrences,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,457,repeated_observation,last_source_line,1996
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,631,repeated_observation,occurrences,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,631,repeated_observation,last_source_line,1924
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2093,repeated_observation,occurrences,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2093,repeated_observation,last_source_line,2538
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2137,repeated_observation,occurrences,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2137,repeated_observation,last_source_line,2582
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2446,repeated_observation,occurrences,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2446,repeated_observation,last_source_line,2619
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3289,repeated_observation,occurrences,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3289,repeated_observation,last_source_line,3547
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3613,repeated_observation,occurrences,5
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3613,repeated_observation,last_source_line,3947
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00288-g33aa758df946-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #101 SMP PREEMPT_DYNAMIC Sun Oct  4 22:30:59 UTC 2026"
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,355,observation,text,"[    1.206305] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,387,observation,text,"[    1.596454] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,389,observation,text,[    1.601314] busybox (82) used greatest stack depth: 13848 bytes left
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,457,observation,text,processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,462,observation,text,RDTSC_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,462,field,RDTSC_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,462,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,463,observation,text,RDTSC_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,463,field,RDTSC_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,463,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,464,observation,text,RDTSC_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,464,field,RDTSC_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,464,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,465,observation,text,RDTSC_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,465,field,RDTSC_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,465,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,541,observation,text,processed 13 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,545,observation,text,RDTSCP_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,545,field,RDTSCP_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,545,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,546,observation,text,RDTSCP_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,546,field,RDTSCP_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,546,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,547,observation,text,RDTSCP_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,547,field,RDTSCP_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,547,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,548,observation,text,RDTSCP_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,548,field,RDTSCP_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,548,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,631,observation,text,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,894,observation,text,CPUID_CPU_PASS=0 leaves=4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,894,field,CPUID_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,894,field,leaves,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1239,observation,text,CPUID_CPU_PASS=1 leaves=4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1239,field,CPUID_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1239,field,leaves,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1584,observation,text,CPUID_CPU_PASS=2 leaves=4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1584,field,CPUID_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1584,field,leaves,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1929,observation,text,CPUID_CPU_PASS=3 leaves=4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1929,field,CPUID_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,1929,field,leaves,4
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2000,observation,text,PUSHF64_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2000,field,PUSHF64_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2000,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2001,observation,text,PUSHF64_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2001,field,PUSHF64_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2001,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2002,observation,text,PUSHF64_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2002,field,PUSHF64_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2002,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2003,observation,text,PUSHF64_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2003,field,PUSHF64_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2003,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2093,observation,text,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2097,observation,text,IRQ_PAIR_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2097,field,IRQ_PAIR_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2097,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2098,observation,text,IRQ_PAIR_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2098,field,IRQ_PAIR_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2098,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2099,observation,text,IRQ_PAIR_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2099,field,IRQ_PAIR_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2099,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2100,observation,text,IRQ_PAIR_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2100,field,IRQ_PAIR_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2100,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2137,observation,text,processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2233,observation,text,IRQ_SYSCALL_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2233,field,IRQ_SYSCALL_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2233,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2234,observation,text,IRQ_SYSCALL_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2234,field,IRQ_SYSCALL_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2234,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2235,observation,text,IRQ_SYSCALL_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2235,field,IRQ_SYSCALL_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2235,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2236,observation,text,IRQ_SYSCALL_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2236,field,IRQ_SYSCALL_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2236,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2369,observation,text,IRQ_STI_TC_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2369,field,IRQ_STI_TC_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2369,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2370,observation,text,IRQ_STI_TC_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2370,field,IRQ_STI_TC_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2370,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2371,observation,text,IRQ_STI_TC_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2371,field,IRQ_STI_TC_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2371,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2372,observation,text,IRQ_STI_TC_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2372,field,IRQ_STI_TC_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2372,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2446,observation,text,processed 3 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2542,observation,text,IRQ_STI_SYSCALL_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2542,field,IRQ_STI_SYSCALL_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2542,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2543,observation,text,IRQ_STI_SYSCALL_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2543,field,IRQ_STI_SYSCALL_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2543,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2544,observation,text,IRQ_STI_SYSCALL_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2544,field,IRQ_STI_SYSCALL_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2544,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2545,observation,text,IRQ_STI_SYSCALL_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2545,field,IRQ_STI_SYSCALL_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2545,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2812,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 1 total_states 4 peak_states 4 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2816,observation,text,IRQ_GUARDED_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2816,field,IRQ_GUARDED_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2816,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2817,observation,text,IRQ_GUARDED_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2817,field,IRQ_GUARDED_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2817,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2818,observation,text,IRQ_GUARDED_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2818,field,IRQ_GUARDED_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2818,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2819,observation,text,IRQ_GUARDED_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2819,field,IRQ_GUARDED_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2819,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,2952,observation,text,processed 19 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3140,observation,text,processed 35 insns (limit 1000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3144,observation,text,IRQ_GUARDED_FALSE_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3144,field,IRQ_GUARDED_FALSE_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3144,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3145,observation,text,IRQ_GUARDED_FALSE_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3145,field,IRQ_GUARDED_FALSE_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3145,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3146,observation,text,IRQ_GUARDED_FALSE_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3146,field,IRQ_GUARDED_FALSE_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3146,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3147,observation,text,IRQ_GUARDED_FALSE_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3147,field,IRQ_GUARDED_FALSE_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3147,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3208,observation,text,processed 8 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3289,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3293,observation,text,READ_CR0_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3293,field,READ_CR0_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3293,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3294,observation,text,READ_CR0_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3294,field,READ_CR0_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3294,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3295,observation,text,READ_CR0_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3295,field,READ_CR0_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3295,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3296,observation,text,READ_CR0_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3296,field,READ_CR0_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3296,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3379,observation,text,READ_CR2_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3379,field,READ_CR2_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3379,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3380,observation,text,READ_CR2_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3380,field,READ_CR2_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3380,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3381,observation,text,READ_CR2_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3381,field,READ_CR2_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3381,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3382,observation,text,READ_CR2_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3382,field,READ_CR2_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3382,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3465,observation,text,READ_CR3_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3465,field,READ_CR3_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3465,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3466,observation,text,READ_CR3_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3466,field,READ_CR3_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3466,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3467,observation,text,READ_CR3_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3467,field,READ_CR3_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3467,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3468,observation,text,READ_CR3_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3468,field,READ_CR3_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3468,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3551,observation,text,READ_CR4_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3551,field,READ_CR4_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3551,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3552,observation,text,READ_CR4_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3552,field,READ_CR4_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3552,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3553,observation,text,READ_CR4_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3553,field,READ_CR4_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3553,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3554,observation,text,READ_CR4_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3554,field,READ_CR4_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3554,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3613,observation,text,processed 9 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3617,observation,text,CLFLUSH_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3617,field,CLFLUSH_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3617,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3618,observation,text,CLFLUSH_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3618,field,CLFLUSH_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3618,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3619,observation,text,CLFLUSH_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3619,field,CLFLUSH_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3619,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3620,observation,text,CLFLUSH_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3620,field,CLFLUSH_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3620,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3683,observation,text,CLFLUSHOPT_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3683,field,CLFLUSHOPT_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3683,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3684,observation,text,CLFLUSHOPT_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3684,field,CLFLUSHOPT_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3684,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3685,observation,text,CLFLUSHOPT_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3685,field,CLFLUSHOPT_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3685,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3686,observation,text,CLFLUSHOPT_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3686,field,CLFLUSHOPT_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3686,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3749,observation,text,CLWB_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3749,field,CLWB_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3749,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3750,observation,text,CLWB_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3750,field,CLWB_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3750,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3751,observation,text,CLWB_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3751,field,CLWB_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3751,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3752,observation,text,CLWB_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3752,field,CLWB_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3752,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3815,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3819,observation,text,INVLPG_ADDR_CPU_PASS=0 addresses=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3819,field,INVLPG_ADDR_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3819,field,addresses,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3819,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3820,observation,text,INVLPG_ADDR_CPU_PASS=1 addresses=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3820,field,INVLPG_ADDR_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3820,field,addresses,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3820,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3821,observation,text,INVLPG_ADDR_CPU_PASS=2 addresses=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3821,field,INVLPG_ADDR_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3821,field,addresses,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3821,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3822,observation,text,INVLPG_ADDR_CPU_PASS=3 addresses=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3822,field,INVLPG_ADDR_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3822,field,addresses,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3822,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3885,observation,text,PREFETCHT0_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3885,field,PREFETCHT0_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3885,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3886,observation,text,PREFETCHT0_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3886,field,PREFETCHT0_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3886,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3887,observation,text,PREFETCHT0_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3887,field,PREFETCHT0_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3887,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3888,observation,text,PREFETCHT0_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3888,field,PREFETCHT0_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3888,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3951,observation,text,PREFETCHW_CPU_PASS=0 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3951,field,PREFETCHW_CPU_PASS,0
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3951,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3952,observation,text,PREFETCHW_CPU_PASS=1 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3952,field,PREFETCHW_CPU_PASS,1
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3952,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3953,observation,text,PREFETCHW_CPU_PASS=2 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3953,field,PREFETCHW_CPU_PASS,2
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3953,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3954,observation,text,PREFETCHW_CPU_PASS=3 rounds=16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3954,field,PREFETCHW_CPU_PASS,3
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3954,field,rounds,16
+p-kop-opcodes/guarded-irq-kvm-20261004/guest.log,3955,observation,text,[    5.751826] probe-rdtsc (85) used greatest stack depth: 13032 bytes left
+p-kop-opcodes/guarded-irq-kvm-20261004/kernel-head.txt,1,observation,text,33aa758df9468d1da31a70e46a6f7fc4749b3636

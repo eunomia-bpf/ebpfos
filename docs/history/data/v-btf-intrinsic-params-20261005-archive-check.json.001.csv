@@ -1,0 +1,9 @@
+member,line_in_preview,record,key,value
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,archive,results/v-btf-intrinsic-params-20261005.tar.gz
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,bytes,388060465
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,sha256,70e7a7a7c4e4bfcac1befb6da5cf70fc534a780baba5adfcc2d270a880a6364b
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,files_verified,66648
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,gzip_crc_verified,true
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,all_source_hashes_match,true
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,expanded_results_removed,true
+v-btf-intrinsic-params-20261005-archive-check.json,0,json,owned_build_root_removed,true

@@ -1,0 +1,1610 @@
+member,line_in_preview,record,key,value
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[537][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[538].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[538][0],ptrace_may_access
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[538][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[538][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[538][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[538][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[539].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[539][0],put_arg_page
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[539][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[539][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[539][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[539][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[540].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[540][0],put_cred_rcu
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[540][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[540][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[540][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[540][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[541].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[541][0],put_files_struct
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[541][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[541][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[541][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[541][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[542].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[542][0],put_fs_context
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[542][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[542][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[542][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[542][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[543].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[543][0],put_pid
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[543][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[543][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[543][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[543][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[544].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[544][0],put_pipe_info
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[544][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[544][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[544][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[544][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[545].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[545][0],put_prev_task_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[545][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[545][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[545][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[545][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[546].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[546][0],put_prev_task_idle
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[546][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[546][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[546][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[546][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[547].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[547][0],put_task_stack
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[547][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[547][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[547][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[547][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[548].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[548][0],put_task_struct_rcu_user
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[548][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[548][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[548][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[548][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[549].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[549][0],put_ucounts
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[549][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[549][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[549][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[549][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[550].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[550][0],putname
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[550][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[550][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[550][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[550][4],libbpf: extern (var ksym) '__names_cache': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[551].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[551][0],pwq_activate_first_inactive
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[551][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[551][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[551][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[551][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[552].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[552][0],pwq_dec_nr_in_flight
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[552][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[552][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[552][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[552][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[553].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[553][0],pwq_tryinc_nr_active
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[553][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[553][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[553][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[553][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[554].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[554][0],queued_spin_lock_slowpath
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[554][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[554][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[554][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[554][4],libbpf: extern (var ksym) '__cpu_online_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[555].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[555][0],randomize_page
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[555][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[555][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[555][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[555][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[556].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[556][0],randomize_stack_top
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[556][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[556][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[556][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[556][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[557].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[557][0],raw_irqentry_exit_cond_resched
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[557][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[557][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[557][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[557][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[558].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[558][0],rcu_accelerate_cbs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[558][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[558][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[558][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[558][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[559].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[559][0],rcu_advance_cbs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[559][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[559][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[559][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[559][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[560].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[560][0],rcu_core_si
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[560][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[560][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[560][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[560][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[561].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[561][0],rcu_free_slab
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[561][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[561][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[561][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[561][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[562].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[562][0],rcu_gp_cleanup
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[562][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[562][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[562][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[562][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[563].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[563][0],rcu_gp_fqs_loop
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[563][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[563][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[563][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[563][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[564].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[564][0],rcu_gp_kthread_wake
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[564][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[564][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[564][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[564][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[565].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[565][0],rcu_gp_slow
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[565][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[565][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[565][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[565][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[566].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[566][0],rcu_gpnum_ovf
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[566][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[566][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[566][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[566][4],libbpf: extern (var ksym) 'seq_gpwrap_lag': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[567].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[567][0],rcu_is_cpu_rrupt_from_idle
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[567][1],1
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[567][2],
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[567][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[567][4],
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[568].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[568][0],rcu_note_context_switch
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[568][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[568][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[568][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[568][4],libbpf: extern (var ksym) '__tracepoint_rcu_utilization': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[569].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[569][0],rcu_qs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[569][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[569][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[569][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[569][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[570].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[570][0],rcu_report_qs_rdp
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[570][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[570][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[570][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[570][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[571].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[571][0],rcu_report_qs_rnp
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[571][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[571][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[571][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[571][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[572].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[572][0],rcu_sched_clock_irq
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[572][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[572][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[572][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[572][4],libbpf: extern (var ksym) '__tracepoint_rcu_utilization': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[573].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[573][0],rcu_segcblist_accelerate
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[573][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[573][2],native_readonly_access
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[573][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[573][4],only read is supported
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[574].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[574][0],rcu_segcblist_advance
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[574][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[574][2],native_readonly_access
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[574][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[574][4],only read is supported
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[575].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[575][0],rcu_segcblist_extract_done_cbs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[575][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[575][2],native_readonly_access
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[575][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[575][4],only read is supported
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[576].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[576][0],rcu_softirq_qs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[576][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[576][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[576][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[576][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[577].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[577][0],rcu_stall_kick_kthreads
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[577][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[577][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[577][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[577][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[578].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[578][0],rcu_start_this_gp
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[578][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[578][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[578][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[578][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[579].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[579][0],rcu_watching_snap_save
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[579][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[579][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[579][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[579][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[580].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[580][0],recalc_sigpending
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[580][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[580][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[580][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[580][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[581].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[581][0],recalc_sigpending_tsk
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[581][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[581][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[581][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[581][4],access beyond struct thread_info at off 0 size 2368
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[582].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[582][0],redirected_tty_write
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[582][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[582][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[582][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[582][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[583].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[583][0],release_pages
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[583][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[583][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[583][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[583][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[584].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[584][0],release_task
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[584][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[584][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[584][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[584][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[585].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[585][0],relocate_vma_down
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[585][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[585][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[585][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[585][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[586].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[586][0],remove_entity_load_avg
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[586][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[586][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[586][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[586][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[587].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[587][0],remove_vm_area
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[587][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[587][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[587][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[587][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[588].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[588][0],remove_vma
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[588][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[588][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[588][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[588][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[589].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[589][0],restore_altstack
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[589][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[589][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[589][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[589][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[590].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[590][0],restore_nameidata
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[590][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[590][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[590][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[590][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[591].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[591][0],reusable_anon_vma
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[591][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[591][2],other_verifier_or_interleaved
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[591][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[591][4],Global function ebpfos_function_entry() return value not void or scalar. Only those are supported.
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[592].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[592][0],rw_verify_area
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[592][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[592][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[592][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[592][4],access beyond struct spinlock at off 0 size 168
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[593].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[593][0],sched_balance_trigger
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[593][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[593][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[593][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[593][4],libbpf: extern (var ksym) '__cpu_active_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[594].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[594][0],sched_cgroup_fork
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[594][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[594][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[594][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[594][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[595].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[595][0],sched_exec
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[595][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[595][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[595][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[595][4],libbpf: extern (var ksym) '__cpu_active_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[596].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[596][0],sched_fork
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[596][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[596][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[596][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[596][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[597].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[597][0],sched_tick
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[597][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[597][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[597][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[597][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[598].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[598][0],schedule
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[598][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[598][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[598][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[598][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[599].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[599][0],schedule_tail
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[599][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[599][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[599][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[599][4],libbpf: extern (var ksym) '__tracepoint_sched_exit_tp': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[600].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[600][0],schedule_timeout
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[600][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[600][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[600][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[600][4],libbpf: extern (var ksym) '__tracepoint_sched_set_state_tp': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[601].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[601][0],select_collect
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[601][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[601][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[601][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[601][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[602].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[602][0],select_task_rq_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[602][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[602][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[602][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[602][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[603].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[603][0],serial8250_default_handle_irq
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[603][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[603][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[603][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[603][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[604].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[604][0],serial8250_handle_irq
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[604][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[604][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[604][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[604][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[605].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[605][0],serial8250_handle_irq_locked
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[605][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[605][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[605][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[605][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[606].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[606][0],serial8250_interrupt
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[606][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[606][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[606][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[606][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[607].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[607][0],serial8250_modem_status
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[607][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[607][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[607][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[607][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[608].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[608][0],serial8250_start_tx
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[608][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[608][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[608][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[608][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[609].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[609][0],set_cred_ucounts
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[609][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[609][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[609][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[609][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[610].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[610][0],set_dumpable
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[610][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[610][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[610][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[610][4],access beyond struct (anon) at off 0 size 1216
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[611].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[611][0],set_mm_exe_file
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[611][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[611][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[611][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[611][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[612].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[612][0],set_next_task_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[612][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[612][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[612][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[612][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[613].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[613][0],set_next_task_idle
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[613][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[613][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[613][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[613][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[614].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[614][0],set_normalized_timespec64
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[614][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[614][2],native_readonly_access
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[614][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[614][4],only read is supported
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[615].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[615][0],set_personality_64bit
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[615][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[615][2],native_kfunc_permission
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[615][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[615][4],calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[616].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[616][0],set_pte_range
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[616][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[616][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[616][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[616][4],libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[617].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[617][0],set_task_cpu
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[617][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[617][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[617][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[617][4],libbpf: extern (var ksym) '__cpu_online_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[618].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[618][0],set_task_max_allowed_capacity
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[618][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[618][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[618][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[618][4],libbpf: extern (var ksym) 'asym_cap_list': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[619].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[619][0],set_tracefs_inode_owner
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[619][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[619][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[619][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[619][4],access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[620].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[620][0],setattr_prepare
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[620][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[620][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[620][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[620][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[621].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[621][0],setattr_should_drop_sgid
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[621][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[621][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[621][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[621][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[622].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[622][0],setattr_should_drop_suidgid
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[622][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[622][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[622][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[622][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[623].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[623][0],setup_mnt
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[623][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[623][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[623][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[623][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[624].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[624][0],setup_new_exec
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[624][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[624][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[624][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[624][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[625].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[625][0],shmem_alloc_inode
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[625][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[625][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[625][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[625][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[626].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[626][0],shmem_fault
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[626][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[626][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[626][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[626][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[627].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[627][0],shmem_file_open
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[627][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[627][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[627][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[627][4],access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[628].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[628][0],shmem_file_read_iter
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[628][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[628][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[628][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[628][4],libbpf: extern (var ksym) '__zero_page': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[629].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[629][0],shmem_file_splice_read
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[629][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[629][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[629][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[629][4],libbpf: extern (var ksym) '__zero_page': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[630].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[630][0],shmem_free_fc
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[630][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[630][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[630][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[630][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[631].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[631][0],shmem_getattr
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[631][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[631][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[631][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[631][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[632].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[632][0],shmem_init_fs_context
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[632][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[632][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[632][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[632][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[633].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[633][0],shmem_init_inode
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[633][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[633][2],other_verifier_or_interleaved
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[633][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[633][4],arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[634].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[634][0],shmem_mmap_prepare
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[634][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[634][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[634][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[634][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[635].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[635][0],shmem_parse_monolithic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[635][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[635][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[635][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[635][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[636].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[636][0],shmem_parse_one
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[636][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[636][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[636][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[636][4],libbpf: extern (var ksym) '_totalram_pages': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[637].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[637][0],shmem_reserve_inode
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[637][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[637][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[637][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[637][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[638].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[638][0],shrink_dcache_tree
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[638][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[638][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[638][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[638][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[639].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[639][0],shrink_dentry_list
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[639][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[639][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[639][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[639][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[640].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[640][0],sigaction_compat_abi
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[640][1],1
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[640][2],
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[640][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[640][4],
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[641].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[641][0],sighand_ctor
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[641][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[641][2],other_verifier_or_interleaved
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[641][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[641][4],arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[642].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[642][0],signal_setup_done
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[642][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[642][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[642][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[642][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[643].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[643][0],signal_wake_up_state
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[643][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[643][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[643][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[643][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[644].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[644][0],simple_lookup
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[644][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[644][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[644][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[644][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[645].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[645][0],simple_setattr
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[645][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[645][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[645][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[645][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[646].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[646][0],special_mapping_close
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[646][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[646][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[646][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[646][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[647].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[647][0],special_mapping_fault
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[647][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[647][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[647][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[647][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[648].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[648][0],splice_file_to_pipe
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[648][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[648][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[648][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[648][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[649].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[649][0],splice_folio_into_pipe
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[649][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[649][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[649][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[649][4],libbpf: extern (var ksym) 'page_cache_pipe_buf_ops': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[650].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[650][0],splice_from_pipe_next
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[650][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[650][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[650][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[650][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[651].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[651][0],start_dl_timer
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[651][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[651][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[651][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[651][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[652].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[652][0],step_into_slowpath
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[652][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[652][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[652][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[652][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[653].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[653][0],strndup_user
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[653][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[653][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[653][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[653][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[654].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[654][0],swake_up_locked
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[654][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[654][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[654][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[654][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[655].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[655][0],swake_up_one
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[655][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[655][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[655][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[655][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[656].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[656][0],switch_fpu_return
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[656][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[656][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[656][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[656][4],libbpf: extern (var ksym) '__tracepoint_x86_fpu_regs_activated': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[657].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[657][0],switch_task_namespaces
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[657][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[657][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[657][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[657][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[658].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[658][0],sync_lazytime
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[658][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[658][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[658][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[658][4],libbpf: extern (var ksym) '__tracepoint_writeback_lazytime': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[659].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[659][0],task_clear_jobctl_pending
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[659][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[659][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[659][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[659][4],libbpf: extern (var ksym) 'bit_wait_table': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[660].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[660][0],task_dead_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[660][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[660][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[660][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[660][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[661].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[661][0],task_dump_owner
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[661][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[661][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[661][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[661][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[662].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[662][0],task_fork_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[662][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[662][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[662][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[662][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[663].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[663][0],task_tick_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[663][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[663][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[663][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[663][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[664].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[664][0],task_tick_idle
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[664][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[664][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[664][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[664][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[665].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[665][0],task_work_add
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[665][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[665][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[665][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[665][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[666].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[666][0],task_work_run
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[666][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[666][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[666][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[666][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[667].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[667][0],tear_down_vmas
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[667][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[667][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[667][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[667][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[668].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[668][0],terminate_walk
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[668][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[668][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[668][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[668][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[669].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[669][0],thread_group_cputime
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[669][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[669][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[669][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[669][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[670].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[670][0],thread_stack_free_rcu
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[670][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[670][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[670][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[670][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[671].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[671][0],tick_handle_periodic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[671][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[671][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[671][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[671][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[672].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[672][0],tick_periodic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[672][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[672][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[672][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[672][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[673].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[673][0],tlb_finish_mmu
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[673][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[673][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[673][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[673][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[674].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[674][0],tlb_flush_mmu
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[674][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[674][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[674][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[674][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[675].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[675][0],tlb_remove_table
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[675][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[675][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[675][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[675][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[676].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[676][0],tlb_remove_table_rcu
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[676][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[676][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[676][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[676][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[677].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[677][0],tlb_table_flush
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[677][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[677][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[677][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[677][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[678].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[678][0],to_shrink_list
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[678][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[678][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[678][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[678][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[679].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[679][0],touch_atime
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[679][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[679][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[679][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[679][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[680].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[680][0],tracefs_d_revalidate
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[680][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[680][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[680][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[680][4],access beyond the end of member i_mode (mend:2) in struct inode with off 0 size 504
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[681].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[681][0],tracefs_permission
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[681][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[681][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[681][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[681][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[682].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[682][0],tracefs_setattr
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[682][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[682][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[682][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[682][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[683].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[683][0],truncate_inode_pages_final
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[683][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[683][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[683][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[683][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[684].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[684][0],truncate_pagecache
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[684][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[684][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[684][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[684][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[685].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[685][0],truncate_setsize
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[685][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[685][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[685][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[685][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[686].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[686][0],try_grab_folio
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[686][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[686][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[686][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[686][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[687].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[687][0],try_release_thread_stack_to_cache
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[687][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[687][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[687][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[687][4],access beyond struct (anon) at off 0 size 72
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[688].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[688][0],try_to_unlazy
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[688][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[688][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[688][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[688][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[689].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[689][0],ttwu_do_activate
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[689][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[689][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[689][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[689][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[690].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[690][0],ttwu_queue_wakelist
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[690][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[690][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[690][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[690][4],libbpf: extern (var ksym) '__cpu_active_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[691].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[691][0],tty_kref_put
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[691][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[691][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[691][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[691][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[692].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[692][0],tty_ldisc_ref_wait
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[692][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[692][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[692][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[692][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[693].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[693][0],tty_port_default_wakeup
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[693][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[693][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[693][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[693][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[694].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[694][0],tty_port_tty_get
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[694][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[694][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[694][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[694][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[695].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[695][0],tty_update_time
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[695][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[695][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[695][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[695][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[696].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[696][0],tty_wakeup
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[696][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[696][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[696][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[696][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[697].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[697][0],tty_write_lock
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[697][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[697][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[697][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[697][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[698].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[698][0],uart_flush_chars
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[698][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[698][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[698][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[698][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[699].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[699][0],uart_start
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[699][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[699][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[699][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[699][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[700].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[700][0],uart_write_room
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[700][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[700][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[700][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[700][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[701].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[701][0],unlink_anon_vmas
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[701][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[701][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[701][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[701][4],libbpf: extern (var ksym) 'anon_vma_chain_cachep': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[702].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[702][0],unlink_file_vma_batch_add
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[702][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[702][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[702][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[702][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[703].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[703][0],unlink_file_vma_batch_process
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[703][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[703][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[703][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[703][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[704].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[704][0],unlock_page
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[704][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[704][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[704][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[704][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[705].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[705][0],unmap_mapping_pages
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[705][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[705][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[705][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[705][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[706].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[706][0],unmap_region
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[706][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[706][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[706][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[706][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[707].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[707][0],unmap_vmas
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[707][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[707][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[707][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[707][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[708].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[708][0],unmapped_area_topdown
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[708][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[708][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[708][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[708][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[709].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[709][0],unshare_fd
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[709][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[709][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[709][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[709][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[710].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[710][0],unshare_files
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[710][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[710][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[710][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[710][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[711].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[711][0],unwind_deferred_task_exit
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[711][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[711][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[711][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[711][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[712].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[712][0],up_read
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[712][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[712][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[712][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[712][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[713].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[713][0],up_write
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[713][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[713][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[713][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[713][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[714].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[714][0],update_curr
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[714][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[714][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[714][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[714][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[715].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[715][0],update_curr_dl_se
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[715][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[715][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[715][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[715][4],libbpf: extern (var ksym) '__tracepoint_sched_dl_replenish_tp': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[716].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[716][0],update_deadline
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[716][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[716][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[716][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[716][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[717].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[717][0],update_dl_rq_load_avg
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[717][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[717][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[717][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[717][4],libbpf: extern (var ksym) '__tracepoint_pelt_dl_tp': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[718].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[718][0],update_group_capacity
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[718][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[718][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[718][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[718][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[719].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[719][0],update_other_load_avgs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[719][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[719][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[719][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[719][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[720].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[720][0],update_process_times
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[720][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[720][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[720][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[720][4],libbpf: extern (var ksym) '__tracepoint_softirq_raise': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[721].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[721][0],update_rq_clock
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[721][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[721][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[721][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[721][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[722].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[722][0],update_rt_rq_load_avg
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[722][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[722][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[722][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[722][4],libbpf: extern (var ksym) '__tracepoint_pelt_rt_tp': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[723].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[723][0],update_se
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[723][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[723][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[723][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[723][4],libbpf: extern (var ksym) '__tracepoint_sched_stat_runtime': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[724].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[724][0],update_vsyscall
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[724][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[724][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[724][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[724][4],libbpf: extern (var ksym) 'vdso_k_time_data': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[725].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[725][0],update_wall_time
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[725][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[725][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[725][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[725][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[726].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[726][0],uprobe_clear_state
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[726][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[726][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[726][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[726][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[727].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[727][0],uprobe_deny_signal
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[727][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[727][2],native_readonly_access
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[727][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[727][4],only read is supported
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[728].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[728][0],uprobe_end_dup_mmap
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[728][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[728][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[728][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[728][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[729].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[729][0],uprobe_free_utask
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[729][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[729][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[729][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[729][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[730].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[730][0],uprobe_munmap
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[730][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[730][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[730][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[730][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[731].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[731][0],uprobe_start_dup_mmap
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[731][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[731][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[731][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[731][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[732].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[732][0],user_disable_single_step
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[732][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[732][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[732][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[732][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[733].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[733][0],user_path_at
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[733][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[733][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[733][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[733][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[734].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[734][0],vdso_fault
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[734][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[734][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[734][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[734][4],libbpf: extern (var ksym) 'page_offset_base': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[735].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[735][0],vfree
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[735][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[735][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[735][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[735][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[736].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[736][0],vfree_atomic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[736][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[736][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[736][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[736][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[737].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[737][0],vfs_create_mount
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[737][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[737][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[737][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[737][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[738].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[738][0],vfs_fstatat
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[738][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[738][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[738][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[738][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[739].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[739][0],vfs_get_tree
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[739][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[739][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[739][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[739][4],libbpf: extern (var ksym) 'bit_wait_table': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[740].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[740][0],vfs_getattr_nosec
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[740][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[740][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[740][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[740][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[741].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[741][0],vfs_parse_fs_param_source
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[741][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[741][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[741][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[741][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[742].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[742][0],vfs_parse_monolithic_sep
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[742][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[742][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[742][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[742][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[743].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[743][0],vfs_read
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[743][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[743][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[743][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[743][4],libbpf: extern (var ksym) 'USER_PTR_MAX': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[744].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[744][0],vfs_statx
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[744][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[744][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[744][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[744][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[745].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[745][0],vfs_statx_path
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[745][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[745][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[745][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[745][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[746].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[746][0],vfs_write
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[746][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[746][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[746][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[746][4],libbpf: extern (var ksym) 'USER_PTR_MAX': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[747].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[747][0],vm_area_alloc
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[747][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[747][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[747][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[747][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[748].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[748][0],vm_area_dup
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[748][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[748][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[748][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[748][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[749].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[749][0],vm_area_free
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[749][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[749][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[749][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[749][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[750].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[750][0],vm_normal_page
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[750][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[750][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[750][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[750][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[751].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[751][0],vm_stat_account
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[751][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[751][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[751][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[751][4],access beyond struct (anon) at off 0 size 1216
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[752].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[752][0],vm_unmapped_area
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[752][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[752][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[752][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[752][4],libbpf: extern (var ksym) '__tracepoint_vm_unmapped_area': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[753].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[753][0],vma_complete
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[753][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[753][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[753][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[753][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[754].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[754][0],vma_expand
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[754][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[754][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[754][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[754][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[755].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[755][0],vma_interval_tree_augment_rotate
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[755][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[755][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[755][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[755][4],access beyond struct rb_node at off 24 size 8
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[756].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[756][0],vma_interval_tree_insert
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[756][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[756][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[756][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[756][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[757].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[757][0],vma_interval_tree_insert_after
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[757][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[757][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[757][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[757][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[758].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[758][0],vma_interval_tree_remove
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[758][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[758][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[758][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[758][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[759].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[759][0],vma_link
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[759][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[759][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[759][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[759][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[760].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[760][0],vma_link_file
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[760][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[760][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[760][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[760][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[761].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[761][0],vma_merge_new_range
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[761][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[761][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[761][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[761][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[762].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[762][0],vma_modify
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[762][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[762][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[762][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[762][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[763].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[763][0],vma_prepare
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[763][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[763][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[763][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[763][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[764].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[764][0],vma_set_page_prot
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[764][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[764][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[764][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[764][4],libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[765].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[765][0],vma_shrink
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[765][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[765][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[765][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[765][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[766].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[766][0],vma_wants_writenotify
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[766][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[766][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[766][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[766][4],libbpf: extern (var ksym) '__supported_pte_mask': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[767].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[767][0],vms_complete_munmap_vmas
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[767][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[767][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[767][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[767][4],libbpf: extern (var ksym) '__tracepoint_mmap_lock_acquire_returned': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[768].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[768][0],vms_gather_munmap_vmas
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[768][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[768][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[768][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[768][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[769].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[769][0],vruntime_eligible
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[769][1],1
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[769][2],
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[769][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[769][4],
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[770].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[770][0],wait_consider_task
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[770][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[770][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[770][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[770][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[771].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[771][0],wait_for_space
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[771][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[771][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[771][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[771][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[772].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[772][0],wake_up_new_task
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[772][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[772][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[772][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[772][4],libbpf: extern (var ksym) '__tracepoint_sched_wakeup_new': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[773].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[773][0],wakeup_preempt
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[773][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[773][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[773][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[773][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[774].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[774][0],wakeup_preempt_fair
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[774][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[774][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[774][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[774][4],libbpf: extern (var ksym) '__per_cpu_offset': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[775].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[775][0],wakeup_preempt_idle
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[775][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[775][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[775][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[775][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[776].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[776][0],woken_wake_function
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[776][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[776][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[776][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[776][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[777].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[777][0],worker_enter_idle
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[777][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[777][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[777][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[777][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[778].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[778][0],workingset_activation
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[778][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[778][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[778][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[778][4],libbpf: extern (var ksym) 'contig_page_data': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[779].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[779][0],would_dump
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[779][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[779][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[779][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[779][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[780].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[780][0],wq_worker_running
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[780][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[780][2],typed_container_offset
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[780][3],verifier
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[780][4],access beyond struct thread_info at off 0 size 2368
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[781].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[781][0],wq_worker_sleeping
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[781][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[781][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[781][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[781][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[782].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[782][0],xattr_resolve_name
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[782][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[782][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[782][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[782][4],libbpf: extern (var ksym) 'bad_inode_ops': not found in kernel BTF
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[783].length,5
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[783][0],zap_other_threads
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[783][1],0
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[783][2],libbpf_load_or_diagnostic
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[783][3],libbpf_load
+v-btf-record-access-20261005/original-load/stock-loads.tsv,0,json,small_rows[783][4],libbpf: extern (func ksym) 'bpf_ebpfos_component_fault': not found in kernel or module BTFs
+v-btf-record-access-20261005/original-load/build.tsv,0,json,rows,1031
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns.length,6
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns[0],id
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns[1],function
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns[2],stage
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns[3],reason
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns[4],entry
+v-btf-record-access-20261005/original-load/build.tsv,0,json,columns[5],object
+v-btf-record-access-20261005/original-load/build.tsv,0,json,malformed_rows,0
+v-btf-record-access-20261005/original-load/build.tsv,0,json,header_recognized,true
+v-btf-record-access-20261005/original-load/build.tsv,0,json,schema_known,true
+v-btf-record-access-20261005/original-load/build.tsv,0,json,schema_source,named header
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.stage.built,784
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.stage.codegen,205
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.stage.entry,40
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.stage.lower,2
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.,784
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'shrl $$12,${0:k}",4
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.native_argument_count,16
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.LLVM ERROR: Branch target out of insn range,4
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/dcache.c:1839:2: in function __d_alloc void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,40
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.native_parameter_type,4
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (i32, ptr, i32, ptr, ptr, ptr, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/v-btf-intrinsic-params/original-modules/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.[other values],36
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.native_btf_function_count_0,18
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64): stack arguments are not supported",4
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i32, ptr, ptr): stack arguments are not supported",2
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i64, i64, i32, i32, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:4548:4: in function slab_alloc_node void (ptr, i32, i32, ptr): A call to built-in function 'memset' is not supported.",8
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.LLVM ERROR: unimplemented opcode: 22,12
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2150934824,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1080:2: in function __set_task_comm void (ptr, ptr, i1, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x61244c06fcc0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x56c7d4ed2190: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i64, i64, i32, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,12
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, i32, i64, i32, i32, i64): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/drivers/char/random.c:403:4: in function _get_random_bytes void (ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (i64, i64, i64, i64, i32, i32, i64, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/lib/crypto/blake2s.c:118:3: in function blake2s_update void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.LLVM ERROR: Not supported instr: <MCInst 1536 <MCOperand Reg:2> <MCOperand Reg:10> <MCOperand Imm:0>>,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/fork.c:2113:3: in function copy_process void (ptr, i32, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: invalid operand in inline asm: 'movl %es,${0:k}' at line 2149297561",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/drivers/char/random.c:319:2: in function crng_make_state void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr): aggregate returns are not supported",2
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151089608,3
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, i64, i64, ptr, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i32, i32, ptr, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, ptr, ptr, ptr, i64, i32, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, i64, i64, ptr, i1): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/include/linux/bitmap.h:286:2: in function dup_fd void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/lib/string_helpers.c:1011:3: in function dup_task_struct void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, ptr, i32, i32, i64): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.native_return_type,2
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158937185,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i1 (ptr, ptr, ptr, i32, i32, i32): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:163:8: in function get_arg_page void (ptr, i64, i32, ptr): 0x5a4b5f42c1c0: i64 = GlobalAddress<ptr @get_user_pages_remote> 0, kernel-src/fs/exec.c:163:8 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/gup.c:1292:2: in function gup_vma_lookup void (ptr, i64, ptr): 0x61022cda4210: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/gup.c:1292:2 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/softirq.c:625:4: in function handle_softirqs void (i1, ptr): 0x5b709a6cb680: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/softirq.c:625:4 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry { i64, i64 } (ptr, i64, i64): aggregate returns are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/kernfs/inode.c:164:2: in function kernfs_refresh_inode void (ptr, ptr, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:4548:4: in function kmem_cache_alloc_from_sheaf_noprof void (ptr, i32, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/slub.c:2650:4: in function kmem_cache_free_bulk void (ptr, i64, ptr, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (i64, i64, i64, i64, i64, i64): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x5a6c02172050: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/v-btf-intrinsic-params/original-modules/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x582a41b6fb80: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: kernel-src/kernel/fork.c:1170:2: in function mm_alloc void (ptr): A call to built-in function 'memset' is not supported.,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i64 (ptr, i64, i64, i64, i64, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry i32 (ptr, ptr, ptr, ptr, i64, i64, i64): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/percpu.c:1893:3: in function pcpu_alloc_noprof void (i64, i64, i1, i32, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/events/internal.h:182:2: in function perf_event_exit_event void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",2
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/include/asm/pgtable.h:1460:2: in function pgd_alloc void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function proc_pid_make_inode void (ptr, ptr, i16, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3376876,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2149592745,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2151017378,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:300:9: in function setattr_copy void (ptr, ptr, ptr, ptr): only small returns supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x62a54215cf00: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i16, i32, i64): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x5e3bf27c9b00: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.<inline asm>:1:5: error: invalid register/token name,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149121614,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2792:0: in function ebpfos_function_entry { i64, i64 } (i64, i64, ptr): aggregate returns are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2149604699,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2386120,1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x5817a8d50080: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,"counts.reason.error: <unknown>:0:0: in function ebpfos_function_entry ptr (ptr, ptr, ptr, i64, i64, ptr): stack arguments are not supported",1
+v-btf-record-access-20261005/original-load/build.tsv,0,json,outcomes.length,1031
+v-btf-record-access-20261005/original-load/build.tsv,0,json,small_rows.length,0
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,.length,18
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[0],qemu-system-x86_64
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[1],-enable-kvm
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[2],-machine
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[3],q35
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[4],-cpu
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[5],host
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[6],-smp
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[7],4
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[8],-m
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[9],3072
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[10],-kernel
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[11],/workspaces/canonical/20261004-f696333e3/image.bzImage
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[12],-initrd
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[13],/workspaces/repository/.build/v-btf-record-access/original-guest/initramfs.cpio.gz
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[14],-append
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[15],"console=ttyS0 earlycon=uart,io,0x3f8,115200 init=/init panic=-1 loglevel=4 nokaslr"
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[16],-nographic
+v-btf-record-access-20261005/original-load/guest-command.json,0,json,[17],-no-reboot
