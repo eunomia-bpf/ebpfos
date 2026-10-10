@@ -18,6 +18,7 @@ import math
 from pathlib import Path
 import re
 import subprocess
+import struct
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,6 +185,7 @@ def inspect(names):
         path = ROOT / "results" / name
         members = []
         observations = []
+        elf_headers = collections.Counter()
         newest = 0
         if path.is_symlink():
             observations.append((name, "link_target", os.readlink(path)))
@@ -191,6 +193,14 @@ def inspect(names):
             def read_member(member_name, size, source):
                 members.append((member_name, size))
                 base = Path(member_name).name.lower()
+                if base.endswith((".o", ".elf", ".so")):
+                    with source() as stream:
+                        header = stream.read(20)
+                    if len(header) == 20 and header[:4] == b"\x7fELF" and header[5] in (1, 2):
+                        endian = "<" if header[5] == 1 else ">"
+                        elf_type, machine = struct.unpack(endian + "HH", header[16:20])
+                        elf_headers[f"class_{header[4]}_machine_{machine}_type_{elf_type}"] += 1
+                    return
                 compressed = base.endswith(".gz")
                 if compressed:
                     base = base[:-3]
@@ -352,6 +362,11 @@ def inspect(names):
                 newest = path.stat().st_mtime
                 read_member(name, path.stat().st_size, lambda: path.open("rb"))
         output = Path("/tmp") / ("ebpfos-da-" + name.replace("/", "_") + ".json")
+        if members:
+            artifact_counts = {"regular_files": len(members), "member_bytes": sum(size for member, size in members),
+                               "extensions": dict(collections.Counter(Path(member).suffix or "[no suffix]" for member, size in members)),
+                               "elf_headers": dict(elf_headers)}
+            observations.append((name + ":artifact-counts", "artifact_summary", json.dumps(artifact_counts)))
         output.write_text(json.dumps({"run": name, "inspection_version": 9, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
@@ -429,7 +444,7 @@ def analyze(names, refresh=False):
             if "[preview omits middle]" in content and base.endswith((".json", ".jsonl", ".csv", ".tsv")):
                 limitations.append(f"{member}: structured text exceeds the preview; full table extraction pending")
                 values.append([member, 0, "limitation", "table", "truncated preview; not a complete table"])
-            elif kind not in {"log_key_lines", "log_key_counts"} and (base.endswith(".json") or kind == "table_summary"):
+            elif kind not in {"log_key_lines", "log_key_counts"} and (base.endswith(".json") or kind in {"table_summary", "artifact_summary"}):
                 try:
                     parsed = json.loads(content)
                 except json.JSONDecodeError:
@@ -465,7 +480,7 @@ def analyze(names, refresh=False):
                                 text = "\n".join(dict.fromkeys(lines[:4] + lines[-2:]))
                             if len(text.encode()) <= 16000:
                                 values.append([member, 0, "json", key, text])
-                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason|(?:^|\.)rows$", key, re.I):
+                                if re.search(r"count|total|pass|fail|status|verdict|admit|elapsed|duration|mismatch|error|reason|(?:^|\.)rows$|^regular_files$|^member_bytes$|^elf_headers\.", key, re.I):
                                     findings.append((member, f"{key}={text}"))
                             else:
                                 limitations.append(f"{member}: scalar {key} too large for a key-data record")
@@ -631,6 +646,10 @@ def analyze(names, refresh=False):
             lines += ["Identical selected lines within one log are stored once with occurrence count and "
                       "first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. "
                       "The extract does not preserve the ordering of identical repetitions.", ""]
+        if data.get("inspection_version", 1) >= 9:
+            lines += ["Stored artifact counts and ELF header classifications are build/input diagnostics. "
+                      "They do not establish stock admission or guest execution; missing invocation and outcome logs "
+                      "remain missing. No object instructions, images or canonical input bytes were copied.", ""]
         lines += [f"Reader inspection version: {data.get('inspection_version', 1)}.", ""]
         if limitations:
             lines += ["Extraction limitations; raw is retained for further review:", ""]
@@ -651,7 +670,7 @@ def analyze(names, refresh=False):
         created.append(report.relative_to(ROOT).as_posix())
         row["analysis"] = report.relative_to(ROOT).as_posix() + (";" + ";".join(refs) if refs else "")
         row["extract"] = ";".join(extract_paths)
-        has_inventory_result = any(kind == "json" and re.search(r"(?:^|\.)rows$|count|total|\.length$", key, re.I)
+        has_inventory_result = any(kind == "json" and re.search(r"(?:^|\.)rows$|count|total|\.length$|^regular_files$", key, re.I)
                                    for member, number, kind, key, value in values)
         if limitations or (not outcome_count and not has_inventory_result):
             row["raw_status"] += " (further review retained)"

@@ -25,3 +25,7 @@ Before scheduling timing, link every real dependency and record whether failure 
 ## Related lessons
 
 [global verification attribution](global-verification-attribution.md), [source less admissions](source-less-admissions.md), [zero gain probes](zero-gain-probes.md).
+
+## Retained object-only archives
+
+The data review found `results/i-codegen-objects-20261006.tar.gz` containing 814 regular object files and no invocation, verdict or guest logs. Reading only their 20-byte ELF prefixes classified all 814 as ELF64, machine 247 (BPF), type 1 (relocatable). This records the stored artifacts and their target format, not their compiler version, real-call closure, admission or execution. The data reader extracts file/byte/extension counts and ELF header counts without installing objects or copying canonical inputs. Its later analysis preserves the missing-log scope explicitly. The same distinction between emitted artifacts and executable closures applies; no new guest experiment was run.
