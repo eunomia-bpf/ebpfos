@@ -1,0 +1,104 @@
+member,line_in_preview,record,key,value
+u-null-record-writes-20261008/summary.json,0,json,rule,exact full-slot zero/NULL stores in bounded record writers
+u-null-record-writes-20261008/summary.json,0,json,whole_image_new_interfaces,15
+u-null-record-writes-20261008/summary.json,0,json,old_silent_store_candidates,8
+u-null-record-writes-20261008/summary.json,0,json,representative,mutex_init_generic
+u-null-record-writes-20261008/summary.json,0,json,representative_source_id,4982
+u-null-record-writes-20261008/summary.json,0,json,representative_compiled.length,2
+u-null-record-writes-20261008/summary.json,0,json,representative_compiled[0],1
+u-null-record-writes-20261008/summary.json,0,json,representative_compiled[1],1
+u-null-record-writes-20261008/summary.json,0,json,representative_admitted.length,2
+u-null-record-writes-20261008/summary.json,0,json,representative_admitted[0],0
+u-null-record-writes-20261008/summary.json,0,json,representative_admitted[1],1
+u-null-record-writes-20261008/summary.json,0,json,full_wk_delta,null
+u-null-record-writes-20261008/summary.json,0,json,acceptance,candidate pending next full WK
+u-null-record-writes-20261008/summary.json,0,json,latest_canonical_wk.run,wk-20261008T055751Z
+u-null-record-writes-20261008/summary.json,0,json,latest_canonical_wk.compiled,13736
+u-null-record-writes-20261008/summary.json,0,json,latest_canonical_wk.admitted,1759
+u-null-record-writes-20261008/summary.json,0,json,latest_canonical_wk.closure_complete,1648
+u-null-record-writes-20261008/summary.json,0,json,latest_canonical_wk.total,20965
+u-null-record-writes-20261008/summary.json,0,json,controls.writer_contracts,9
+u-null-record-writes-20261008/summary.json,0,json,controls.exclusions,17
+u-null-record-writes-20261008/summary.json,0,json,controls.source_instructions_and_executable_bytes_unchanged,true
+u-null-record-writes-20261008/summary.json,0,json,controls.source_null_pointer_semantics_unchanged,true
+u-null-record-writes-20261008/summary.json,0,json,controls.idempotent,true
+u-null-record-writes-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-null-record-writes-20261008/summary.json,0,json,static_caller_controls,7
+u-null-record-writes-20261008/summary.json,0,json,source_code_unchanged.source_body_instructions_unchanged,true
+u-null-record-writes-20261008/summary.json,0,json,source_code_unchanged.executable_sections_unchanged,true
+u-null-record-writes-20261008/summary.json,0,json,current_integration.executable_sections_and_btf_unchanged_from_stock_test,true
+u-null-record-writes-20261008/summary.json,0,json,current_integration.types_plugin_sha256,ce0fc92348fff5755bdd4053178cb7a4f32de355fc4acf0e186ce2c214074b71
+u-null-record-writes-20261008/summary.json,0,json,source_btf,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+u-null-record-writes-20261008/summary.json,0,json,source_btf_sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-null-record-writes-20261008/summary.json,0,json,differential.entry,mutex_init_generic
+u-null-record-writes-20261008/summary.json,0,json,differential.paired_cases,1024
+u-null-record-writes-20261008/summary.json,0,json,differential.differences,0
+u-null-record-writes-20261008/summary.json,0,json,differential.observed_fields,4
+u-null-record-writes-20261008/summary.json,0,json,differential.distinct_output_tuples,1
+u-null-record-writes-20261008/summary.json,0,json,differential.vcpus,4
+u-null-record-writes-20261008/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-null-record-writes-20261008/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-null-record-writes-20261008/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-null-record-writes-20261008/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-null-record-writes-20261008/summary.json,0,json,initial_failure,Using differential image type BTF fails recursive waiter pointee compatibility; canonical source BTF matches; no product type check relaxed
+u-null-record-writes-20261008/summary.json,0,json,kernel_commit,b2d4ace48f2330cd551d4a8b68bbeb1b8bcb9f7d
+u-null-record-writes-20261008/summary.json,0,json,verifier_object_sha256,6120c6d36c40197b36f80d3ad5784caf596079b1d21aec94d4ee2111bcb6352f
+u-null-record-writes-20261008/summary.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-null-record-writes-20261008/summary.json,0,json,limits.length,4
+u-null-record-writes-20261008/summary.json,0,json,limits[0],No whole-image gain claimed
+u-null-record-writes-20261008/summary.json,0,json,limits[1],No reference ownership or lifetime transfer
+u-null-record-writes-20261008/summary.json,0,json,limits[2],No native objects used
+u-null-record-writes-20261008/summary.json,0,json,limits[3],No lock contention or concurrent constructor execution tested
+u-null-record-writes-20261008/summary.json,0,json,retention.all_archive_bytes_verified,true
+u-null-record-writes-20261008/summary.json,0,json,retention.raw_files,190
+u-null-record-writes-20261008/summary.json,0,json,retention.unused_build_removed,.build/u-null-record-writes

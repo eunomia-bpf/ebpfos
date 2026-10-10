@@ -1,0 +1,42 @@
+member,line_in_preview,record,key,value
+u-address-writers-20261008/summary.json,0,json,rule,closed numeric address observations in declared writable record scalar spans
+u-address-writers-20261008/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-address-writers-20261008/summary.json,0,json,whole_image_added_interfaces.length,1
+u-address-writers-20261008/summary.json,0,json,whole_image_added_interfaces[0],ns_tree_node_init	0	40
+u-address-writers-20261008/summary.json,0,json,whole_image_lost_interfaces.length,0
+u-address-writers-20261008/summary.json,0,json,representative,ns_tree_node_init
+u-address-writers-20261008/summary.json,0,json,representative_compiled_before,1
+u-address-writers-20261008/summary.json,0,json,representative_compiled_after,1
+u-address-writers-20261008/summary.json,0,json,representative_admitted_before,0
+u-address-writers-20261008/summary.json,0,json,representative_admitted_after,1
+u-address-writers-20261008/summary.json,0,json,original_executable_bytes_unchanged,true
+u-address-writers-20261008/summary.json,0,json,stock_image,2d3e88d9f
+u-address-writers-20261008/summary.json,0,json,processed_instructions,151
+u-address-writers-20261008/summary.json,0,json,stock_instruction_limit,1000000
+u-address-writers-20261008/summary.json,0,json,paired_cases,1024
+u-address-writers-20261008/summary.json,0,json,observed_written_views,3
+u-address-writers-20261008/summary.json,0,json,differences,0
+u-address-writers-20261008/summary.json,0,json,vcpus,4
+u-address-writers-20261008/summary.json,0,json,program_sha256,ac80796669fd0a8ce7bb119565b1b099b96ae7936b0b34a75e2539500f2c46e2
+u-address-writers-20261008/summary.json,0,json,canonical_execution_error,-524
+u-address-writers-20261008/summary.json,0,json,execution_image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-address-writers-20261008/summary.json,0,json,control_counts.contracts,7
+u-address-writers-20261008/summary.json,0,json,control_counts.exclusions,14
+u-address-writers-20261008/summary.json,0,json,control_counts.source_contracts,7
+u-address-writers-20261008/summary.json,0,json,control_counts.source_exclusions,14
+u-address-writers-20261008/summary.json,0,json,control_counts.atomic_address_store_excluded_in_llvm,true
+u-address-writers-20261008/summary.json,0,json,control_counts.instructions_and_executable_bytes_unchanged,true
+u-address-writers-20261008/summary.json,0,json,control_counts.idempotent,true
+u-address-writers-20261008/summary.json,0,json,control_counts.observations.self_parent,3
+u-address-writers-20261008/summary.json,0,json,control_counts.observations.offset_parent,2
+u-address-writers-20261008/summary.json,0,json,control_counts.stock_admission_claim,false
+u-address-writers-20261008/summary.json,0,json,control_counts.kvm_execution_claim,false
+u-address-writers-20261008/summary.json,0,json,latest_wk_run,wk-20261008T191144Z
+u-address-writers-20261008/summary.json,0,json,latest_wk_compiled,13758
+u-address-writers-20261008/summary.json,0,json,latest_wk_admitted,2347
+u-address-writers-20261008/summary.json,0,json,latest_wk_closure_complete,2194
+u-address-writers-20261008/summary.json,0,json,full_wk_admission_delta,null
+u-address-writers-20261008/summary.json,0,json,acceptance,candidate until next full WK admission gain
+u-address-writers-20261008/summary.json,0,json,execution_scope,"private initializer; encoded parent and two self-link identities, not traversal, ownership or concurrency"
+u-address-writers-20261008/summary.json,0,json,archive,results/u-address-writers-20261008.tar.gz
+u-address-writers-20261008/summary.json,0,json,completed_build_removed,true

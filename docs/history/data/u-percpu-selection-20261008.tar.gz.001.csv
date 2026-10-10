@@ -1,0 +1,27 @@
+member,line_in_preview,record,key,value
+u-percpu-selection-20261008/summary.json,0,json,paired_cases,4096
+u-percpu-selection-20261008/summary.json,0,json,mismatches,0
+u-percpu-selection-20261008/summary.json,0,json,family,original scheduler accessors through CPU instance capabilities; GS/explicit coherence
+u-percpu-selection-20261008/summary.json,0,json,kvm_cpus,4
+u-percpu-selection-20261008/summary.json,0,json,canonical_stock_admission,true
+u-percpu-selection-20261008/summary.json,0,json,whole_image_admission_delta,null
+u-percpu-selection-20261008/summary.json,0,json,inputs.canonical_btf.path,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+u-percpu-selection-20261008/summary.json,0,json,inputs.canonical_btf.sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-percpu-selection-20261008/summary.json,0,json,inputs.canonical_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-percpu-selection-20261008/summary.json,0,json,inputs.canonical_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-percpu-selection-20261008/summary.json,0,json,inputs.execution_btf.path,.build/u-endstate-kernel/vmlinux
+u-percpu-selection-20261008/summary.json,0,json,inputs.execution_btf.sha256,c6e2c6007ae954cccd1c817114037c2b4af5aec1fc43fdd7bfbc50ab394b695c
+u-percpu-selection-20261008/summary.json,0,json,inputs.execution_image.path,.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-percpu-selection-20261008/summary.json,0,json,inputs.execution_image.sha256,171cf5a0b3e34cb7e5f766e4cd75a52ccdf3b009f71593361bad1c177ab100ca
+u-percpu-selection-20261008/summary.json,0,json,inputs.verifier_source.path,/workspaces/repository/kernel/kernel/bpf/verifier.c
+u-percpu-selection-20261008/summary.json,0,json,inputs.verifier_source.sha256,54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1
+u-percpu-selection-20261008/summary.json,0,json,whole_image_explicit_selections,67
+u-percpu-selection-20261008/summary.json,0,json,whole_image_selection_functions,37
+u-percpu-selection-20261008/summary.json,0,json,whole_image_cpu_arguments,2
+u-percpu-selection-20261008/summary.json,0,json,additional_gs_reads,1
+u-percpu-selection-20261008/summary.json,0,json,selection_host_checks,59
+u-percpu-selection-20261008/summary.json,0,json,argument_host_checks,44
+u-percpu-selection-20261008/summary.json,0,json,prior_effect_host_checks,77
+u-percpu-selection-20261008/summary.json,0,json,cut_units_compiled,5
+u-percpu-selection-20261008/summary.json,0,json,unbounded_caller_rejected,true
+u-percpu-selection-20261008/summary.json,0,json,whole_image_acceptance,Pending successor of WK 20261008T030431Z

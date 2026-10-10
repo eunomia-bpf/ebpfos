@@ -1,0 +1,51 @@
+member,line_in_preview,record,key,value
+u-slot-inductions-20261008/summary.json,0,json,rule,Original induction ranges and complete mutable pointer-slot destinations
+u-slot-inductions-20261008/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-slot-inductions-20261008/summary.json,0,json,compiler,LLVM 18.1.3
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added.length,6
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added[0],alps_decode_packet_v7	0	40
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added[1],chacha_block_generic	0	64
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added[2],drain_zonestat	1	11
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added[3],parse_legacy	0	72
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added[4],rcu_segcblist_init	0	120
+u-slot-inductions-20261008/summary.json,0,json,record_interfaces_added[5],vgacon_blank	0	832
+u-slot-inductions-20261008/summary.json,0,json,profile_losses.length,0
+u-slot-inductions-20261008/summary.json,0,json,representative.function,rcu_segcblist_init
+u-slot-inductions-20261008/summary.json,0,json,representative.compiled_before,1
+u-slot-inductions-20261008/summary.json,0,json,representative.compiled_after,1
+u-slot-inductions-20261008/summary.json,0,json,representative.admitted_before,0
+u-slot-inductions-20261008/summary.json,0,json,representative.admitted_after,1
+u-slot-inductions-20261008/summary.json,0,json,representative.canonical_stock_instructions,374
+u-slot-inductions-20261008/summary.json,0,json,representative.stock_instruction_limit,1000000
+u-slot-inductions-20261008/summary.json,0,json,representative.canonical_test_run,-524
+u-slot-inductions-20261008/summary.json,0,json,representative.paired_cases,3072
+u-slot-inductions-20261008/summary.json,0,json,representative.observed_views,11
+u-slot-inductions-20261008/summary.json,0,json,representative.differences,0
+u-slot-inductions-20261008/summary.json,0,json,representative.vcpus,4
+u-slot-inductions-20261008/summary.json,0,json,representative.initialization_only,true
+u-slot-inductions-20261008/summary.json,0,json,representative.canonical_and_execution_object_sha256,94ad374871eb1353cb2a74dd78f2367d03e9bcd66360aa6d404cb7a4eeb312b7
+u-slot-inductions-20261008/summary.json,0,json,representative.executable_bytes_unchanged,true
+u-slot-inductions-20261008/summary.json,0,json,controls.contracts,6
+u-slot-inductions-20261008/summary.json,0,json,controls.exclusions,14
+u-slot-inductions-20261008/summary.json,0,json,controls.observations.init,8
+u-slot-inductions-20261008/summary.json,0,json,controls.observations.countdown,4
+u-slot-inductions-20261008/summary.json,0,json,controls.observations.clear,4
+u-slot-inductions-20261008/summary.json,0,json,controls.observations.numeric_loop,4
+u-slot-inductions-20261008/summary.json,0,json,controls.instructions_and_executable_bytes_unchanged,true
+u-slot-inductions-20261008/summary.json,0,json,controls.idempotent,true
+u-slot-inductions-20261008/summary.json,0,json,controls.kvm_execution_claim,false
+u-slot-inductions-20261008/summary.json,0,json,whole_run.id,wk-20261008T191144Z
+u-slot-inductions-20261008/summary.json,0,json,whole_run.compiled,13758
+u-slot-inductions-20261008/summary.json,0,json,whole_run.admitted,2347
+u-slot-inductions-20261008/summary.json,0,json,whole_run.closure_complete,2194
+u-slot-inductions-20261008/summary.json,0,json,whole_run.delta_compiled,8
+u-slot-inductions-20261008/summary.json,0,json,whole_run.delta_admitted,92
+u-slot-inductions-20261008/summary.json,0,json,whole_run.delta_closure,99
+u-slot-inductions-20261008/summary.json,0,json,whole_run.store_before,243
+u-slot-inductions-20261008/summary.json,0,json,whole_run.store_after,203
+u-slot-inductions-20261008/summary.json,0,json,whole_run.predates_rule,true
+u-slot-inductions-20261008/summary.json,0,json,acceptance,pending next full WK admission delta
+u-slot-inductions-20261008/summary.json,0,json,raw_archive,results/u-slot-inductions-20261008.tar.gz
+u-slot-inductions-20261008/summary.json,0,json,archive_sha256,a808d3436744b6eb6e408610ed3016a1f742d732e9cc661e218791b1f1c9ec13
+u-slot-inductions-20261008/summary.json,0,json,archive_files_verified,3095
+u-slot-inductions-20261008/summary.json,0,json,archive_bytes,117395199

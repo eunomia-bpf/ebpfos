@@ -1,4 +1,26 @@
 run,bytes,allocated_bytes,date,date_source,lane,analysis,extract,raw_status,references,mtime_utc,freed_bytes,newest_raw_utc
+sc-indexed-field-effects-20261009-archive-audit.json,338,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T13:29:11.826841+00:00,0,
+sc-indexed-field-effects-20261009-commit.json,163,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T13:31:25.402714+00:00,0,
+sc-indexed-field-effects-20261009.tar.gz,47410764,47411200,2026-10-09,name,SC,,,retained archive,,2026-10-09T13:29:09.408789+00:00,0,
+sc-integer-source-effects-20261009-archive-audit.json,2086,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T12:08:54.052097+00:00,0,
+sc-integer-source-effects-20261009.tar.gz,20370914,20377600,2026-10-09,name,SC,,,retained archive,,2026-10-09T12:08:52.931075+00:00,0,
+sc-merge-flow-effects-20261009-archive-audit.json,2803,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:48:24.654184+00:00,0,
+sc-merge-flow-effects-20261009-commit.json,852,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:51:52.050788+00:00,0,
+sc-merge-flow-effects-20261009.tar.gz,22375698,22380544,2026-10-09,name,SC,,,retained archive,,2026-10-09T11:48:23.418157+00:00,0,
+sc-merged-storage-effects-20261009.tar.audit.json,327,4096,2026-10-09,name,SC,docs/history/data/sc-merged-storage-effects-20261009.tar.audit.json.md,docs/history/data/sc-merged-storage-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:05:31.409940+00:00,0,2026-10-09T05:05:31+00:00
+sc-merged-storage-effects-20261009.tar.gz,22816185,22822912,2026-10-09,name,SC,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:05:30.396918+00:00,0,2026-10-09T05:05:26+00:00
+sc-native-source-contracts-20261009.tar.audit.json,308,4096,2026-10-09,name,SC,docs/history/data/sc-native-source-contracts-20261009.tar.audit.json.md,docs/history/data/sc-native-source-contracts-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:11:08.744674+00:00,0,2026-10-09T04:11:08+00:00
+sc-native-source-contracts-20261009.tar.gz,19432106,19439616,2026-10-09,name,SC,docs/history/data/sc-native-source-contracts-20261009.tar.gz.md,docs/history/data/sc-native-source-contracts-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:11:07.608653+00:00,0,2026-10-09T04:10:32+00:00
+sc-native-view-effects-20261009-archive-audit.json,3369,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T08:56:08.577186+00:00,0,
+sc-native-view-effects-20261009.tar.gz,20208118,20213760,2026-10-09,name,SC,,,retained archive,,2026-10-09T08:56:07.453161+00:00,0,
+sc-optimized-local-storage-20261009.commit.json,532,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:52:06.204169+00:00,0,
+sc-optimized-local-storage-20261009.tar.audit.json,331,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:50:29.824094+00:00,0,
+sc-optimized-local-storage-20261009.tar.gz,20035871,20041728,2026-10-09,name,SC,,,retained archive,,2026-10-09T17:50:28.609068+00:00,0,
+sc-optimized-local-storage-site-counts-20261009.commit.json,367,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:55:01.467932+00:00,0,
+sc-optimized-local-storage-site-counts-20261009.tar.audit.json,692,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:54:30.269263+00:00,0,
+sc-optimized-local-storage-site-counts-20261009.tar.gz,64390,65536,2026-10-09,name,SC,,,retained archive,,2026-10-09T17:54:30.261262+00:00,0,
+sc-paired-source-updates-20261009.commit.json,704,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T20:04:02.434892+00:00,0,
+sc-paired-source-updates-20261009.tar.audit.json,313,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T20:02:04.531415+00:00,0,
 sc-paired-source-updates-20261009.tar.gz,168450387,168456192,2026-10-09,name,SC,,,retained archive,,2026-10-09T20:01:58.522290+00:00,0,
 sc-private-callback-dependencies-20261009.commit.json,381,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T22:53:29.369545+00:00,0,
 sc-private-callback-dependencies-20261009.tar.gz,3767688,3768320,2026-10-09,name,SC,,,retained archive,docs/history/2026-10-10-sc-static-calls-rounds.md;experiments/sc-static-calls/PRIORITY.md,2026-10-09T22:52:55.609822+00:00,0,

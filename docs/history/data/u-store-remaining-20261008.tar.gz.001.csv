@@ -1,0 +1,41 @@
+member,line_in_preview,record,key,value
+u-store-remaining-20261008/summary.json,0,json,rule,Zero fills may erase complete pointer slots; BTF storage proofs retain const and declaration tags
+u-store-remaining-20261008/summary.json,0,json,whole_image_additional_interfaces,10
+u-store-remaining-20261008/summary.json,0,json,whole_image_additional_fills,12
+u-store-remaining-20261008/summary.json,0,json,previous_store_failures_among_candidates,6
+u-store-remaining-20261008/summary.json,0,json,representative,rt_mutex_base_init
+u-store-remaining-20261008/summary.json,0,json,compiled_before,1
+u-store-remaining-20261008/summary.json,0,json,compiled_after,1
+u-store-remaining-20261008/summary.json,0,json,stock_admitted_before,0
+u-store-remaining-20261008/summary.json,0,json,stock_admitted_after,1
+u-store-remaining-20261008/summary.json,0,json,paired_cases,1024
+u-store-remaining-20261008/summary.json,0,json,observed_original_views,4
+u-store-remaining-20261008/summary.json,0,json,differences,0
+u-store-remaining-20261008/summary.json,0,json,vcpus,4
+u-store-remaining-20261008/summary.json,0,json,limits,initialization only; no lock contention; caller references stay live
+u-store-remaining-20261008/summary.json,0,json,controls.contracts,5
+u-store-remaining-20261008/summary.json,0,json,controls.exclusions,15
+u-store-remaining-20261008/summary.json,0,json,controls.instructions_and_executable_bytes_unchanged,true
+u-store-remaining-20261008/summary.json,0,json,controls.idempotent,true
+u-store-remaining-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-store-remaining-20261008/summary.json,0,json,controls.kvm_execution_claim,false
+u-store-remaining-20261008/summary.json,0,json,old_annotation_gap.tagged_null,true
+u-store-remaining-20261008/summary.json,0,json,old_annotation_gap.const_null,true
+u-store-remaining-20261008/summary.json,0,json,whole_image_admission_gain,null
+u-store-remaining-20261008/summary.json,0,json,whole_image_gain_pending,true
+u-store-remaining-20261008/summary.json,0,json,latest_completed_WK.run,wk-20261008T093152Z
+u-store-remaining-20261008/summary.json,0,json,latest_completed_WK.compiled,13756
+u-store-remaining-20261008/summary.json,0,json,latest_completed_WK.admitted,2009
+u-store-remaining-20261008/summary.json,0,json,latest_completed_WK.closure_complete,1845
+u-store-remaining-20261008/summary.json,0,json,latest_completed_WK.functions,20965
+u-store-remaining-20261008/summary.json,0,json,compiler_snapshot,"bb7e652d plus candidate BTF/storage proofs; final ca847e79 plus same candidate, both stock-loaded"
+u-store-remaining-20261008/summary.json,0,json,artifact_sha256.types.so,dcf9434eb0a4a9f9752af765d4f317350bcd12135173d18a3c4e80c5a2b7d105
+u-store-remaining-20261008/summary.json,0,json,artifact_sha256.before-types.so,3c9700601f153390830bebf2e8a20ca0d46bed676a5c8e6f9c952d2fad97f860
+u-store-remaining-20261008/summary.json,0,json,artifact_sha256.current-types.so,dcf9434eb0a4a9f9752af765d4f317350bcd12135173d18a3c4e80c5a2b7d105
+u-store-remaining-20261008/summary.json,0,json,artifact_sha256.driver,a384072ed06a4b1d6068d6e70dcfae86405599a95570b43784f4e9c8b2e1c527
+u-store-remaining-20261008/summary.json,0,json,artifact_sha256.subprograms.so,f9c14d1d67361af1e31864870d0592ce910e0fe60b17757561916893bd642b3e
+u-store-remaining-20261008/summary.json,0,json,artifact_sha256.program.o,751fc8f7dc6d2fcd81cf721148520d8d650f3d46a8facfec9d198211ab3e0405
+u-store-remaining-20261008/summary.json,0,json,images.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-store-remaining-20261008/summary.json,0,json,images.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-store-remaining-20261008/summary.json,0,json,images.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-store-remaining-20261008/summary.json,0,json,images.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3

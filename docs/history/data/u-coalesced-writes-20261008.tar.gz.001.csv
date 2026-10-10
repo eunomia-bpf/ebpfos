@@ -1,0 +1,61 @@
+member,line_in_preview,record,key,value
+u-coalesced-writes-20261008/summary.json,0,json,rule,split ordinary coalesced integer accesses into scalar field bytes before bounded writer ABI
+u-coalesced-writes-20261008/summary.json,0,json,whole_image_accesses,128
+u-coalesced-writes-20261008/summary.json,0,json,controls.split_accesses,3
+u-coalesced-writes-20261008/summary.json,0,json,controls.excluded_forms,6
+u-coalesced-writes-20261008/summary.json,0,json,controls.idempotent,true
+u-coalesced-writes-20261008/summary.json,0,json,controls.host_cases,12288
+u-coalesced-writes-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-coalesced-writes-20261008/summary.json,0,json,controls.kvm_execution_claim,false
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.host_paired_cases,60000
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.differences,0
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.host_paired_shift_cases,188400
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.checked_words,2
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.bpf_libcalls,0
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.coalesced_scalar_accesses,0
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.functions,6
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.wide_products,3
+u-coalesced-writes-20261008/summary.json,0,json,wide_controls.wide_shifts,3
+u-coalesced-writes-20261008/summary.json,0,json,representative,cpu_detect
+u-coalesced-writes-20261008/summary.json,0,json,source_id,1508
+u-coalesced-writes-20261008/summary.json,0,json,representative_baseline.run,wk-20261008T093152Z
+u-coalesced-writes-20261008/summary.json,0,json,representative_baseline.compiled,true
+u-coalesced-writes-20261008/summary.json,0,json,representative_baseline.admitted,false
+u-coalesced-writes-20261008/summary.json,0,json,representative_baseline.cause,no_diagnostic_store
+u-coalesced-writes-20261008/summary.json,0,json,representative_stock_admitted,true
+u-coalesced-writes-20261008/summary.json,0,json,windows.length,2
+u-coalesced-writes-20261008/summary.json,0,json,windows[0].start,0
+u-coalesced-writes-20261008/summary.json,0,json,windows[0].fields,5
+u-coalesced-writes-20261008/summary.json,0,json,windows[0].cases,1024
+u-coalesced-writes-20261008/summary.json,0,json,windows[0].differences,0
+u-coalesced-writes-20261008/summary.json,0,json,windows[1].start,5
+u-coalesced-writes-20261008/summary.json,0,json,windows[1].fields,4
+u-coalesced-writes-20261008/summary.json,0,json,windows[1].cases,1024
+u-coalesced-writes-20261008/summary.json,0,json,windows[1].differences,0
+u-coalesced-writes-20261008/summary.json,0,json,vcpus,4
+u-coalesced-writes-20261008/summary.json,0,json,pinned_guest_cpu,0
+u-coalesced-writes-20261008/summary.json,0,json,total_observed_source_views,9
+u-coalesced-writes-20261008/summary.json,0,json,paired_cases,2048
+u-coalesced-writes-20261008/summary.json,0,json,full_wk_delta,null
+u-coalesced-writes-20261008/summary.json,0,json,acceptance,candidate pending next full WK
+u-coalesced-writes-20261008/summary.json,0,json,latest_canonical_wk.run,wk-20261008T093152Z
+u-coalesced-writes-20261008/summary.json,0,json,latest_canonical_wk.compiled,13756
+u-coalesced-writes-20261008/summary.json,0,json,latest_canonical_wk.admitted,2009
+u-coalesced-writes-20261008/summary.json,0,json,latest_canonical_wk.closure_complete,1845
+u-coalesced-writes-20261008/summary.json,0,json,latest_canonical_wk.total,20965
+u-coalesced-writes-20261008/summary.json,0,json,compiler_source_base,f91a136c
+u-coalesced-writes-20261008/summary.json,0,json,compiler_sha256.wide.so,f7ff530d3624a70fd2419e1a219b5a38cacd1d5d1cb097b6e09710f7b5265c50
+u-coalesced-writes-20261008/summary.json,0,json,compiler_sha256.types.so,b6b86565c82edf1d0c98423a02c649a6e1caa2dac3c573a10435308731335587
+u-coalesced-writes-20261008/summary.json,0,json,compiler_sha256.driver,25d24807a807888fee21d111bef985649f42b4853fb148d0a6ccf74b7a015a68
+u-coalesced-writes-20261008/summary.json,0,json,image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-coalesced-writes-20261008/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-coalesced-writes-20261008/summary.json,0,json,source_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-coalesced-writes-20261008/summary.json,0,json,source_ir_sha256,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-coalesced-writes-20261008/summary.json,0,json,failures_retained.length,3
+u-coalesced-writes-20261008/summary.json,0,json,failures_retained[0],missing lifter table before codegen
+u-coalesced-writes-20261008/summary.json,0,json,failures_retained[1],BTF source-name lookup stopped admitted BPF before execution
+u-coalesced-writes-20261008/summary.json,0,json,failures_retained[2],excluded atomic store still fails LLVM BPF instruction selection
+u-coalesced-writes-20261008/summary.json,0,json,limits.length,3
+u-coalesced-writes-20261008/summary.json,0,json,limits[0],CPUID leaves zero and one on a fixed CPU; outputs constant under this CPU configuration
+u-coalesced-writes-20261008/summary.json,0,json,limits[1],"No concurrent writes, volatile or atomic decomposition; no boot or BusyBox claim"
+u-coalesced-writes-20261008/summary.json,0,json,limits[2],All original scalar views observed; record padding is not an execution observation

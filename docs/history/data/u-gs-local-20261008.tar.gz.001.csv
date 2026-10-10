@@ -1,0 +1,35 @@
+member,line_in_preview,record,key,value
+u-gs-local-20261008/summary.json,0,json,rule,GS local INC/DEC/ADD/SUB with ZF/SF from old word and delta
+u-gs-local-20261008/summary.json,0,json,whole_image_sites,3461
+u-gs-local-20261008/summary.json,0,json,whole_image_affected_functions,1439
+u-gs-local-20261008/summary.json,0,json,eligible_storage_objects,57
+u-gs-local-20261008/summary.json,0,json,explicit_cpu_selections,83
+u-gs-local-20261008/summary.json,0,json,controls,230
+u-gs-local-20261008/summary.json,0,json,cpu_selection_controls,59
+u-gs-local-20261008/summary.json,0,json,differential.paired_cases,4096
+u-gs-local-20261008/summary.json,0,json,differential.mismatches,0
+u-gs-local-20261008/summary.json,0,json,differential.family,GS-local INC/DEC/ADD/SUB and ZF/SF through one unlocked memory instruction
+u-gs-local-20261008/summary.json,0,json,differential.kvm_cpus,4
+u-gs-local-20261008/summary.json,0,json,differential.canonical_stock_admission,false
+u-gs-local-20261008/summary.json,0,json,differential.matching_image_stock_admission,true
+u-gs-local-20261008/summary.json,0,json,differential.whole_image_admission_delta,null
+u-gs-local-20261008/summary.json,0,json,differential.inputs.canonical_btf.path,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+u-gs-local-20261008/summary.json,0,json,differential.inputs.canonical_btf.sha256,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-gs-local-20261008/summary.json,0,json,differential.inputs.canonical_image.path,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-gs-local-20261008/summary.json,0,json,differential.inputs.canonical_image.sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-gs-local-20261008/summary.json,0,json,differential.inputs.admission_btf.path,.build/u-minimal-local-kernel/vmlinux
+u-gs-local-20261008/summary.json,0,json,differential.inputs.admission_btf.sha256,9431341359ad2d7638a80cf125324f54150b6261494a03d2660efe1eda576f52
+u-gs-local-20261008/summary.json,0,json,differential.inputs.admission_image.path,.build/u-minimal-local-kernel/arch/x86/boot/bzImage
+u-gs-local-20261008/summary.json,0,json,differential.inputs.admission_image.sha256,61da9cee9f084d2e14914a350b9e4440915a16285e70acd5b1fc579d5b27056b
+u-gs-local-20261008/summary.json,0,json,differential.inputs.execution_btf.path,.build/u-endstate-kernel/vmlinux
+u-gs-local-20261008/summary.json,0,json,differential.inputs.execution_btf.sha256,e3fe52cfdcad2df312f669464f201f1d2c1344bcfae443ce5791b72e73cfd594
+u-gs-local-20261008/summary.json,0,json,differential.inputs.execution_image.path,.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-gs-local-20261008/summary.json,0,json,differential.inputs.execution_image.sha256,93a6254458a407476dec1c596fdb436072900b9813b584f19dfe2289d5e03cac
+u-gs-local-20261008/summary.json,0,json,differential.inputs.verifier_source.path,/workspaces/repository/kernel/kernel/bpf/verifier.c
+u-gs-local-20261008/summary.json,0,json,differential.inputs.verifier_source.sha256,54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1
+u-gs-local-20261008/summary.json,0,json,whole_image_admission_delta,null
+u-gs-local-20261008/summary.json,0,json,latest_completed_WK.run,wk-20261008T030431Z
+u-gs-local-20261008/summary.json,0,json,latest_completed_WK.compiled,12957
+u-gs-local-20261008/summary.json,0,json,latest_completed_WK.admitted,1444
+u-gs-local-20261008/summary.json,0,json,latest_completed_WK.closure_complete,1394
+u-gs-local-20261008/summary.json,0,json,latest_completed_WK.total,20965

@@ -1,0 +1,10 @@
+member,line_in_preview,record,key,value
+u-wk-image-20261008/summary.json,0,json,host_controls,6
+u-wk-image-20261008/summary.json,0,json,batch_controls,19
+u-wk-image-20261008/summary.json,0,json,stock_kvm_load_rc,0
+u-wk-image-20261008/summary.json,0,json,kvm_vcpus,4
+u-wk-image-20261008/summary.json,0,json,newly_admitted_scheduler_functions.length,2
+u-wk-image-20261008/summary.json,0,json,newly_admitted_scheduler_functions[0],arch_asym_cpu_priority
+u-wk-image-20261008/summary.json,0,json,newly_admitted_scheduler_functions[1],sched_set_itmt_core_prio
+u-wk-image-20261008/summary.json,0,json,wk_run,wk-20261008T042115Z
+u-wk-image-20261008/summary.json,0,json,arithmetic_full_image_gain,unmeasured

@@ -1,0 +1,217 @@
+member,line_in_preview,record,key,value
+u-storage-shapes-20261008/summary.json,0,json,rule,Closed pointer arguments copied into complete mutable unowned output slots retain opaque address bits; no pointer capability or reference ownership inferred
+u-storage-shapes-20261008/summary.json,0,json,compiler,LLVM 18.1.3
+u-storage-shapes-20261008/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-storage-shapes-20261008/summary.json,0,json,canonical_kernel,2d3e88d9f
+u-storage-shapes-20261008/summary.json,0,json,writer_interfaces_gained,19
+u-storage-shapes-20261008/summary.json,0,json,writer_interfaces_lost,0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces.length,19
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[0].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[0][0],__kfifo_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[0][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[0][2],24
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[1].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[1][0],__sg_page_iter_start
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[1][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[1][2],24
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[2].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[2][0],bpf_dynptr_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[2][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[2][2],16
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[3].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[3][0],bpf_link_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[3][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[3][2],80
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[4].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[4][0],bpf_link_init_sleepable
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[4][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[4][2],80
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[5].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[5][0],cdev_set_parent
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[5][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[5][2],104
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[6].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[6][0],cpufreq_generic_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[6][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[6][2],768
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[7].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[7][0],device_set_node
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[7][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[7][2],464
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[8].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[8][0],devres_node_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[8][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[8][2],48
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[9].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[9][0],devres_set_node_dbginfo
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[9][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[9][2],48
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[10].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[10][0],dl_server_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[10][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[10][2],272
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[11].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[11][0],insn_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[11][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[11][2],112
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[12].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[12][0],klist_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[12][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[12][2],40
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[13].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[13][0],klist_iter_init
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[13][1],1
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[13][2],16
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[14].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[14][0],nbcon_write_context_set_buf
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[14][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[14][2],56
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[15].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[15][0],ring_buffer_set_clock
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[15][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[15][2],256
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[16].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[16][0],set_named_trigger_data
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[16][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[16][2],120
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[17].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[17][0],sg_miter_start
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[17][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[17][2],72
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[18].length,3
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[18][0],tty_port_link_wq
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[18][1],0
+u-storage-shapes-20261008/summary.json,0,json,gained_interfaces[18][2],360
+u-storage-shapes-20261008/summary.json,0,json,representative,cdev_set_parent
+u-storage-shapes-20261008/summary.json,0,json,compiled_before,1
+u-storage-shapes-20261008/summary.json,0,json,compiled_after,1
+u-storage-shapes-20261008/summary.json,0,json,canonical_stock_admitted_before,0
+u-storage-shapes-20261008/summary.json,0,json,canonical_stock_admitted_after,1
+u-storage-shapes-20261008/summary.json,0,json,program_instructions,55
+u-storage-shapes-20261008/summary.json,0,json,original_body_instructions,2
+u-storage-shapes-20261008/summary.json,0,json,processed_instructions,93
+u-storage-shapes-20261008/summary.json,0,json,stock_instruction_limit,1000000
+u-storage-shapes-20261008/summary.json,0,json,canonical_execution,NET=n test-run returns -524 after successful stock admission
+u-storage-shapes-20261008/summary.json,0,json,differential.entry,cdev_set_parent
+u-storage-shapes-20261008/summary.json,0,json,differential.paired_cases,1024
+u-storage-shapes-20261008/summary.json,0,json,differential.differences,0
+u-storage-shapes-20261008/summary.json,0,json,differential.scalar_input_limit,null
+u-storage-shapes-20261008/summary.json,0,json,differential.observation_start,null
+u-storage-shapes-20261008/summary.json,0,json,differential.pinned_guest_cpu,null
+u-storage-shapes-20261008/summary.json,0,json,differential.verifier_entry,cdev_set_parent
+u-storage-shapes-20261008/summary.json,0,json,differential.distinct_results.length,1
+u-storage-shapes-20261008/summary.json,0,json,differential.distinct_results[0],0000000000000000
+u-storage-shapes-20261008/summary.json,0,json,differential.first_argument_range.length,2
+u-storage-shapes-20261008/summary.json,0,json,differential.first_argument_range[0],1
+u-storage-shapes-20261008/summary.json,0,json,differential.first_argument_range[1],64
+u-storage-shapes-20261008/summary.json,0,json,differential.vcpus,4
+u-storage-shapes-20261008/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-storage-shapes-20261008/summary.json,0,json,differential.bpf_unit,/workspaces/repository/results/u-storage-shapes-20261008/cdev_set_parent.bc.gz
+u-storage-shapes-20261008/summary.json,0,json,differential.bpf_control_bitcode,null
+u-storage-shapes-20261008/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-storage-shapes-20261008/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-storage-shapes-20261008/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-storage-shapes-20261008/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-storage-shapes-20261008/summary.json,0,json,differential.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-storage-shapes-20261008/summary.json,0,json,differential.plugin_sha256,d787e5fff5c2b298c52ee0def1131a438d5b04ae3554ff2176910ca0d8523263
+u-storage-shapes-20261008/summary.json,0,json,observations.null,64
+u-storage-shapes-20261008/summary.json,0,json,observations.source_identity,960
+u-storage-shapes-20261008/summary.json,0,json,observations.unexpected_nonnull,0
+u-storage-shapes-20261008/summary.json,0,json,program_sha256,18856326c6edc63fd3266e2411643eab8128c176c864136606756e29a87456a1
+u-storage-shapes-20261008/summary.json,0,json,executable_sections_unchanged,true
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.output_contracts,4
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.excluded_output_views,17
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.excluded_atomic_copies,2
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.volatile_operations_retained,true
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.idempotent,true
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.llvm_nonnull_added,false
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.stock_admission_claim,false
+u-storage-shapes-20261008/summary.json,0,json,host_reference_controls.kvm_execution_claim,false
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.output_contracts,7
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.excluded_output_views,9
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.excluded_atomic_markers,1
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.layouts.length,2
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.layouts[0],source
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.layouts[1],matching_image
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.stores_unchanged,true
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.volatile_operations_retained,true
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.idempotent,true
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.llvm_nonnull_added,false
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.stock_admission_claim,false
+u-storage-shapes-20261008/summary.json,0,json,host_literal_controls.kvm_execution_claim,false
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-VALID_CALL.expected_accept,true
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-VALID_CALL.compiler_rc,0
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-NULL_CALL.expected_accept,false
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-NULL_CALL.compiler_rc,-6
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-UNKNOWN_CALL.expected_accept,false
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-UNKNOWN_CALL.compiler_rc,-6
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-GUARDED_CALL.expected_accept,true
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-GUARDED_CALL.compiler_rc,0
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-FORWARDED_CALL.expected_accept,true
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O1-FORWARDED_CALL.compiler_rc,0
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O0-VALID_CALL.expected_accept,true
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O0-VALID_CALL.compiler_rc,0
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O0-NULL_CALL.expected_accept,false
+u-storage-shapes-20261008/summary.json,0,json,host_caller_controls.O0-NULL_CALL.compiler_rc,-6
+u-storage-shapes-20261008/summary.json,0,json,last_full_wk.run,wk-20261008T191144Z
+u-storage-shapes-20261008/summary.json,0,json,last_full_wk.compiled,13758
+u-storage-shapes-20261008/summary.json,0,json,last_full_wk.own_body_admitted,2347
+u-storage-shapes-20261008/summary.json,0,json,last_full_wk.closure_complete,2194
+u-storage-shapes-20261008/summary.json,0,json,full_wk_delta,null
+u-storage-shapes-20261008/summary.json,0,json,whole_image_acceptance,false
+u-storage-shapes-20261008/summary.json,0,json,limits,"Private address-bit copy only; no publication, concurrent use, ownership transfer or kernel boot proof. All source stores remain unchanged."
+u-storage-shapes-20261008/summary.json,0,json,discarded_probe,Top-level union/array writer profile gained two non-core ACPI interfaces; reverted before final rule.
+u-storage-shapes-20261008/summary.json,0,json,raw_archive,results/u-storage-shapes-20261008.tar.gz
+u-storage-shapes-20261008/summary.json,0,json,archive_sha256,06858b0f10770c3824a298b31ec03d2231d60bc905f94734729b088ecac5827b
+u-storage-shapes-20261008/summary.json,0,json,archive_bytes,79188887
+u-storage-shapes-20261008/summary.json,0,json,archive_verified_files,2433

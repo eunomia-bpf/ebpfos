@@ -1,0 +1,98 @@
+member,line_in_preview,record,key,value
+u-writer-joins-20261008/summary.json,0,json,rule,same-source bounded PHI/select writer addresses
+u-writer-joins-20261008/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-writer-joins-20261008/summary.json,0,json,compiler,LLVM 18.1.3
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces.length,7
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[0],__intel_pstate_update_max_freq	1	432
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[1],default_abort_op	1	168
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[2],default_pre_xol_op	1	168
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[3],gotoxy	0	832
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[4],intel_pstate_verify_cpu_policy	0	432
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[5],pcpu_chunk_refresh_hint	0	128
+u-writer-joins-20261008/summary.json,0,json,image_new_interfaces[6],place_entity	1	256
+u-writer-joins-20261008/summary.json,0,json,image_interface_losses.length,0
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_pre_xol_op.compiled,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_pre_xol_op.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_pre_xol_op.verifier_class,null
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_pre_xol_op.compiler_message,<inline asm>:1:2: error: invalid register/token name
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_pre_xol_op.verifier_message,null
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_abort_op.compiled,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_abort_op.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_abort_op.verifier_class,null
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_abort_op.compiler_message,<inline asm>:1:2: error: invalid register/token name
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.default_abort_op.verifier_message,null
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.place_entity.compiled,true
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.place_entity.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.place_entity.verifier_class,no_diagnostic_store
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.place_entity.compiler_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.place_entity.verifier_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.pcpu_chunk_refresh_hint.compiled,true
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.pcpu_chunk_refresh_hint.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.pcpu_chunk_refresh_hint.verifier_class,linked_types
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.pcpu_chunk_refresh_hint.compiler_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.pcpu_chunk_refresh_hint.verifier_message,LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.gotoxy.compiled,true
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.gotoxy.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.gotoxy.verifier_class,no_diagnostic_store
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.gotoxy.compiler_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.gotoxy.verifier_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.__intel_pstate_update_max_freq.compiled,true
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.__intel_pstate_update_max_freq.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.__intel_pstate_update_max_freq.verifier_class,unresolved_symbol
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.__intel_pstate_update_max_freq.compiler_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.__intel_pstate_update_max_freq.verifier_message,libbpf: failed to find BTF for extern 'down_write': -2
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.intel_pstate_verify_cpu_policy.compiled,true
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.intel_pstate_verify_cpu_policy.admitted,false
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.intel_pstate_verify_cpu_policy.verifier_class,unresolved_symbol
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.intel_pstate_verify_cpu_policy.compiler_message,
+u-writer-joins-20261008/summary.json,0,json,wk_prior_rows.intel_pstate_verify_cpu_policy.verifier_message,libbpf: failed to find BTF for extern 'intel_pstate_get_hwp_cap' [133] section: -2
+u-writer-joins-20261008/summary.json,0,json,representative,gotoxy
+u-writer-joins-20261008/summary.json,0,json,representative_compiled_before,1
+u-writer-joins-20261008/summary.json,0,json,representative_compiled_after,1
+u-writer-joins-20261008/summary.json,0,json,canonical_admitted_before,0
+u-writer-joins-20261008/summary.json,0,json,canonical_admitted_after,1
+u-writer-joins-20261008/summary.json,0,json,canonical_processed_instructions,250
+u-writer-joins-20261008/summary.json,0,json,verifier_limit,1000000
+u-writer-joins-20261008/summary.json,0,json,exact_stock_loaded_and_executed_object_sha256,d4a03779cdcb2785f708363514cda16f9bde49642f1b1bc77bd97919a8fde22b
+u-writer-joins-20261008/summary.json,0,json,paired_cases,2048
+u-writer-joins-20261008/summary.json,0,json,observation_windows.length,2
+u-writer-joins-20261008/summary.json,0,json,observation_windows[0],0
+u-writer-joins-20261008/summary.json,0,json,observation_windows[1],5
+u-writer-joins-20261008/summary.json,0,json,observed_fields,10
+u-writer-joins-20261008/summary.json,0,json,differences,0
+u-writer-joins-20261008/summary.json,0,json,vcpus,4
+u-writer-joins-20261008/summary.json,0,json,bytecode_unchanged,true
+u-writer-joins-20261008/summary.json,0,json,canonical_test_run_errno,524
+u-writer-joins-20261008/summary.json,0,json,execution_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-writer-joins-20261008/summary.json,0,json,execution_image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-writer-joins-20261008/summary.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-writer-joins-20261008/summary.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-writer-joins-20261008/summary.json,0,json,controls.contracts,7
+u-writer-joins-20261008/summary.json,0,json,controls.exclusions,12
+u-writer-joins-20261008/summary.json,0,json,controls.exact_observations.select_write,2
+u-writer-joins-20261008/summary.json,0,json,controls.exact_observations.select_read_write,2
+u-writer-joins-20261008/summary.json,0,json,controls.exact_observations.nested_write,2
+u-writer-joins-20261008/summary.json,0,json,controls.exact_observations.volatile_write,2
+u-writer-joins-20261008/summary.json,0,json,controls.instructions_and_executable_bytes_unchanged,true
+u-writer-joins-20261008/summary.json,0,json,controls.idempotent,true
+u-writer-joins-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-writer-joins-20261008/summary.json,0,json,controls.kvm_execution_claim,false
+u-writer-joins-20261008/summary.json,0,json,direct_join_checks,42
+u-writer-joins-20261008/summary.json,0,json,latest_full_wk.run,wk-20261008T151701Z
+u-writer-joins-20261008/summary.json,0,json,latest_full_wk.compiled,13750
+u-writer-joins-20261008/summary.json,0,json,latest_full_wk.admitted,2255
+u-writer-joins-20261008/summary.json,0,json,latest_full_wk.closure_complete,2095
+u-writer-joins-20261008/summary.json,0,json,latest_full_wk.denominator,20965
+u-writer-joins-20261008/summary.json,0,json,rule_full_wk_admission_gain,null
+u-writer-joins-20261008/summary.json,0,json,all_ebpf_boot_and_busybox_tested,false
+u-writer-joins-20261008/summary.json,0,json,exclusions.length,2
+u-writer-joins-20261008/summary.json,0,json,exclusions[0],NULL/mixed objects/loaded and integer addresses/cyclic joins
+u-writer-joins-20261008/summary.json,0,json,exclusions[1],pointer slots/qualified spans/unknown bounds/overflow
+u-writer-joins-20261008/summary.json,0,json,dropped_percpu_probe.eligible_objects_before,73
+u-writer-joins-20261008/summary.json,0,json,dropped_percpu_probe.eligible_objects_after,73
+u-writer-joins-20261008/summary.json,0,json,dropped_percpu_probe.explicit_before,127
+u-writer-joins-20261008/summary.json,0,json,dropped_percpu_probe.explicit_after,127
+u-writer-joins-20261008/summary.json,0,json,archive.path,results/u-writer-joins-20261008.tar.gz
+u-writer-joins-20261008/summary.json,0,json,archive.bytes,28524833
+u-writer-joins-20261008/summary.json,0,json,archive.sha256,49037a408e1083550f3688c4961723e301f0dc392aaa8ce11ea397f52863ce10
+u-writer-joins-20261008/summary.json,0,json,archive.files_verified,1263

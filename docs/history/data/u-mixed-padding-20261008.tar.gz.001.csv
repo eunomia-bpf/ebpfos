@@ -1,0 +1,301 @@
+member,line_in_preview,record,key,value
+u-mixed-padding-20261008/summary.json,0,json,rule,"numeric spans across exact source members and known numeric padding, without crossing pointer or qualified storage"
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces.length,3
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[0].function,rcu_sync_init
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[0].argument,0
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[0].source,rcu_sync
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[0].contract,1
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[0].baseline,0
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[1].function,dynevent_arg_init
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[1].argument,0
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[1].source,dynevent_arg
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[1].contract,1
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[1].baseline,0
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[2].function,dynevent_arg_pair_init
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[2].argument,0
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[2].source,dynevent_arg_pair
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[2].contract,1
+u-mixed-padding-20261008/summary.json,0,json,new_whole_image_interfaces[2].baseline,0
+u-mixed-padding-20261008/summary.json,0,json,new_interfaces_in_latest_store_cluster,3
+u-mixed-padding-20261008/summary.json,0,json,whole_image_admission_gain,null
+u-mixed-padding-20261008/summary.json,0,json,whole_image_acceptance,pending successor full WK run
+u-mixed-padding-20261008/summary.json,0,json,latest_wk.run,wk-20261008T151701Z
+u-mixed-padding-20261008/summary.json,0,json,latest_wk.compiled,13750
+u-mixed-padding-20261008/summary.json,0,json,latest_wk.admitted,2255
+u-mixed-padding-20261008/summary.json,0,json,latest_wk.closure_complete,2095
+u-mixed-padding-20261008/summary.json,0,json,active_wk.run,wk-20261008T191144Z
+u-mixed-padding-20261008/summary.json,0,json,active_wk.compiled,13758
+u-mixed-padding-20261008/summary.json,0,json,active_wk.admitted,null
+u-mixed-padding-20261008/summary.json,0,json,active_wk.contains_this_rule,false
+u-mixed-padding-20261008/summary.json,0,json,representative.entry,rcu_sync_init
+u-mixed-padding-20261008/summary.json,0,json,representative.canonical_compiled_before,1
+u-mixed-padding-20261008/summary.json,0,json,representative.canonical_compiled_after,1
+u-mixed-padding-20261008/summary.json,0,json,representative.canonical_admitted_before,0
+u-mixed-padding-20261008/summary.json,0,json,representative.canonical_admitted_after,1
+u-mixed-padding-20261008/summary.json,0,json,representative.canonical_processed,278
+u-mixed-padding-20261008/summary.json,0,json,representative.canonical_execution,test-run unsupported: -524
+u-mixed-padding-20261008/summary.json,0,json,representative.pairs,2048
+u-mixed-padding-20261008/summary.json,0,json,representative.differences,0
+u-mixed-padding-20261008/summary.json,0,json,representative.views,6
+u-mixed-padding-20261008/summary.json,0,json,representative.list_link_identities,2
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.entry,rcu_sync_init
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.paired_cases,1024
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.differences,0
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.scalar_input_limit,null
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.observation_start,0
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.pinned_guest_cpu,null
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.verifier_entry,rcu_sync_init
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.distinct_results.length,1
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.distinct_results[0],0000000000000000
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.first_argument_range.length,2
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.first_argument_range[0],1
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.first_argument_range[1],64
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.vcpus,4
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.bpf_unit,/workspaces/repository/results/u-mixed-padding-20261008/rcu_sync_init.bc.gz
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.bpf_control_bitcode,null
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain.plugin_sha256,5cf03071c38798c5ee2258cfd7ab8e6a043419f5b73ada850a21dd67aa987195
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.entry,rcu_sync_init
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.paired_cases,1024
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.differences,0
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.scalar_input_limit,null
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.observation_start,4
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.pinned_guest_cpu,null
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.verifier_entry,rcu_sync_init
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.distinct_results.length,1
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.distinct_results[0],0000000000000000
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.first_argument_range.length,2
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.first_argument_range[0],1
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.first_argument_range[1],64
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.vcpus,4
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.bpf_unit,/workspaces/repository/results/u-mixed-padding-20261008/rcu_sync_init.bc.gz
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.bpf_control_bitcode,null
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+u-mixed-padding-20261008/summary.json,0,json,representative.comparisons.rcu-domain-tail.plugin_sha256,5cf03071c38798c5ee2258cfd7ab8e6a043419f5b73ada850a21dd67aa987195
+u-mixed-padding-20261008/summary.json,0,json,representative.final_object_identical_to_canonical_loaded_object,true
+u-mixed-padding-20261008/summary.json,0,json,representative.link_slot_input_domain,"NULL, including paths with no source store; final writes are only NULL or one fixed within-record target"
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.contracts,4
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.exclusions,11
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.instructions_and_executable_bytes_unchanged,true
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.idempotent,true
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.direct_callee_bodies_checked,true
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.stock_admission_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.nested.kvm_execution_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.observations.accepted,4
+u-mixed-padding-20261008/summary.json,0,json,controls.observations.excluded,5
+u-mixed-padding-20261008/summary.json,0,json,controls.observations.original_bodies_unchanged,true
+u-mixed-padding-20261008/summary.json,0,json,controls.observations.null_input_domain_host_checks,4
+u-mixed-padding-20261008/summary.json,0,json,controls.observations.kvm_execution_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-VALID_CALL.expected_accept,true
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-VALID_CALL.compiler_rc,0
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-NULL_CALL.expected_accept,false
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-NULL_CALL.compiler_rc,-6
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-UNKNOWN_CALL.expected_accept,false
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-UNKNOWN_CALL.compiler_rc,-6
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-GUARDED_CALL.expected_accept,true
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-GUARDED_CALL.compiler_rc,0
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-FORWARDED_CALL.expected_accept,true
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O1-FORWARDED_CALL.compiler_rc,0
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O0-VALID_CALL.expected_accept,true
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O0-VALID_CALL.compiler_rc,0
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O0-NULL_CALL.expected_accept,false
+u-mixed-padding-20261008/summary.json,0,json,controls.callers.O0-NULL_CALL.compiler_rc,-6
+u-mixed-padding-20261008/summary.json,0,json,controls.self.contracts,7
+u-mixed-padding-20261008/summary.json,0,json,controls.self.exclusions,18
+u-mixed-padding-20261008/summary.json,0,json,controls.self.source_contracts,7
+u-mixed-padding-20261008/summary.json,0,json,controls.self.source_exclusions,18
+u-mixed-padding-20261008/summary.json,0,json,controls.self.instructions_and_executable_bytes_unchanged,true
+u-mixed-padding-20261008/summary.json,0,json,controls.self.idempotent,true
+u-mixed-padding-20261008/summary.json,0,json,controls.self.stock_admission_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.self.kvm_execution_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.fills.contracts,11
+u-mixed-padding-20261008/summary.json,0,json,controls.fills.exclusions,12
+u-mixed-padding-20261008/summary.json,0,json,controls.fills.instructions_and_executable_bytes_unchanged,true
+u-mixed-padding-20261008/summary.json,0,json,controls.fills.idempotent,true
+u-mixed-padding-20261008/summary.json,0,json,controls.fills.stock_admission_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.fills.kvm_execution_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.zero.contracts,6
+u-mixed-padding-20261008/summary.json,0,json,controls.zero.exclusions,14
+u-mixed-padding-20261008/summary.json,0,json,controls.zero.instructions_and_executable_bytes_unchanged,true
+u-mixed-padding-20261008/summary.json,0,json,controls.zero.idempotent,true
+u-mixed-padding-20261008/summary.json,0,json,controls.zero.stock_admission_claim,false
+u-mixed-padding-20261008/summary.json,0,json,controls.zero.kvm_execution_claim,false
+u-mixed-padding-20261008/summary.json,0,json,retained_failures.length,4
+u-mixed-padding-20261008/summary.json,0,json,retained_failures[0],initial diagnostic driver refused clear then self-link
+u-mixed-padding-20261008/summary.json,0,json,retained_failures[1],initial requested BTF name did not match emitted export
+u-mixed-padding-20261008/summary.json,0,json,retained_failures[2],canonical stock admitted but test-run unsupported
+u-mixed-padding-20261008/summary.json,0,json,retained_failures[3],"zero-case diagnostic was refused by the native runner; canonical final admission measured with one requested test-run, which returns -524"
+u-mixed-padding-20261008/summary.json,0,json,limitations.length,3
+u-mixed-padding-20261008/summary.json,0,json,limitations[0],no full WK admission gain yet
+u-mixed-padding-20261008/summary.json,0,json,limitations[1],no RCU concurrency or eBPF kernel boot claim
+u-mixed-padding-20261008/summary.json,0,json,limitations[2],stock verifier and limits unchanged
+u-mixed-padding-20261008/summary.json,0,json,compiler,LLVM 18.1.3
+u-mixed-padding-20261008/summary.json,0,json,base,ce1ba7f4
+u-mixed-padding-20261008/summary.json,0,json,integration_head,c13d97c24775abfa6ea47c4c1aab12e6ce1445b1
+u-mixed-padding-20261008/summary.json,0,json,kernel_pin,b2d4ace48f2330cd551d4a8b68bbeb1b8bcb9f7d
+u-mixed-padding-20261008/summary.json,0,json,sha256./workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+u-mixed-padding-20261008/summary.json,0,json,sha256./workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+u-mixed-padding-20261008/summary.json,0,json,sha256./workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-mixed-padding-20261008/summary.json,0,json,sha256..build/u-endstate-kernel/arch/x86/boot/bzImage,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/before-types.so,835666f8fa54d312da5224c2c812b19f01e78572a6d53565e1cc285e60337411
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/test_zero_pointer_fills.py,acb38f3a8a5c84cdc96502965c33e0a98a59eaf9ca235a76ce65ff19efc5116d
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/profile,a37cb54407ce418caab9de82b92b444855283463b289651944a4ff55017b7867
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/writable_source_record_arguments.h,471ef9862db3d77cda73139c7ea1aeb8786aa1a108cb686a24d40e7b375992cc
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/types.so,c98357b3018017f3f8351579a03c9338b1650649c3ac735b72494a32a534003c
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/types-final.so,1b4479114114ce39cb1d5abcc746400624011750c2e0d9868f0836639326a32d
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/driver.cpp,9862d8aaf283f5b2805eb3c38f694e9a0682c2636ec86e981eb8c57a0b64451d
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/test_record_fills.py,f0d3d4372b9a65a71e957e754ecbe036f1e2a4ab9397512daf60c9971d7f8f40
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/subprograms.so,5cf03071c38798c5ee2258cfd7ab8e6a043419f5b73ada850a21dd67aa987195
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/driver,b1be88c52ade32e0362879212353caa9830c489bd84f465d1dd6554f57c54949
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/test_writer_observations.py,5b85e69e4336a62e8ad2f44dbb535bf915c307274111e080d303785f6df4ab77
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/types-integration.so,32ef89caece264f06660466a7bb2fd043295ab4604a4be3f4ace8e0c87887373
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/test_self_record_links.py,131b3553bd03b6f3847d87bb4aba8c3eaf6a06c01a3099f1544dd96105ef8ea0
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-final/bpf,8796c01d5960f1888b99d3149d1e6adc150748348365baaa0ba9741d43acd2df
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-final/native.bc.gz,6c331861699be4f2c573ff898eccea4c3608779d396cbeccae1a5f5aab85b8e3
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-final/bpf.bc.gz,7bae0c3a135c3e6e86829f7351e293931419fa42e55a71eb771c1c9fab7d21d9
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-final/program.o,1aa8cdcec256cb30ed6024f6cf31770dd45190235d6f6a076aa8ccd66fcd5cc4
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-final/bpf-source.bc.gz,41726e89834fdac6261c42398cd7c39158d7c9df7585192303c897b962bbd97f
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-final/native,4006d5a7a54614941eed4d70f64c9dded18fb85db07987b02700e7d6a984b1b8
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-tail/bpf,8796c01d5960f1888b99d3149d1e6adc150748348365baaa0ba9741d43acd2df
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-tail/native.bc.gz,4f007f2fc223e317ceed0a03558ca555b21b127356a3c5bb314c6f4b133fbdc5
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-tail/bpf.bc.gz,f4de8ac89c060c2f4eff348d7389db05664206ac27525ef95918767cd8889712
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-tail/program.o,410880a1c3623282d0f00942db7b1ca7f63207e63726ba55e48e5785df46637c
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-tail/bpf-source.bc.gz,1ef53571bc6614f520100d77bc7b55c04d408a99a0f162556a744e27e2b4b57e
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-tail/native,607092f1c71b24b9e60a88fc115f80a888c8153978f444db7c2e05d2c50906f4
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/driver-before,98a12d94b4bbdf3a7f4394f82189b075b956babebfe3e3c4563d58b12411490e
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/driver-before.cpp,ef710d66038e7744546d287131a811abd27ea13f26b5b497f7b47ac49b48dcfd
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/driver-final,c7ec0c6d501292b7dee466d5c5ed95ad708bf47f76e8e241738040acb999d662
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/driver-final.cpp,79c5fdff00b7aeff1eb6f537e363f1e965c4f56be77f9dd71188b4cf3059e619
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-stock-domain/bpf,8796c01d5960f1888b99d3149d1e6adc150748348365baaa0ba9741d43acd2df
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-stock-domain/native.bc.gz,36d6a2a5427220904430807bdbd9b3d8625200626d290bf8bfbfe4c2dd1e2950
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-stock-domain/bpf.bc.gz,3c36827d43a19bd2ba7aa76f39424d2d571eeb9fb3d5b30a1438916e763f81f0
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-stock-domain/program.o,5753aa7d85df69628bedc05e7dd67590c331886e4122fa487f765d6824b98213
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-stock-domain/bpf-source.bc.gz,fc8d65962f5cbd3f3ca9fd6a2f38e99ccb70bd91340f134f55110df33805ecfc
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-stock-domain/native,9bc985bc495d468944ff28b74f93678936a8ff0cb9a3348828c8e389f2bacd7a
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain-tail/bpf,8796c01d5960f1888b99d3149d1e6adc150748348365baaa0ba9741d43acd2df
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain-tail/native.bc.gz,a8beda9be8299156d0482ade1a099239b532302fffb8ca8401e678299f7618a5
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain-tail/bpf.bc.gz,8167018ebdc58e3bc6dd4924c548ded5fee172ed97325d299a35ad4cd3a9bae5
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain-tail/program.o,73972470e61728e62838509cd54c635cd8a23b310baadc69144c398f52ba1dc0
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain-tail/bpf-source.bc.gz,2bc6f019cabae8bdfbb9068996c645af777fcbb80f596a0c2034d81409452b9d
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain-tail/native,a33b4a487f0fbcd2526d425c1855f7b4799d4459d2ec3ccd3da61b35c2056a8c
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain/bpf,8796c01d5960f1888b99d3149d1e6adc150748348365baaa0ba9741d43acd2df
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain/native.bc.gz,d04c828a5680a3692d7eab01c7960d7ff0dae9b963e2550229e9dc046566eb7a
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain/bpf.bc.gz,184a057b9fdec43c94aa5a8179e43989e1d61875ee2b25ae7c034174ca244a08
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain/program.o,5753aa7d85df69628bedc05e7dd67590c331886e4122fa487f765d6824b98213
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain/bpf-source.bc.gz,530f6ebb6c337daf6b48d1f447e9c2248447dfe8eac95078fb1badf0fd328419
+u-mixed-padding-20261008/summary.json,0,json,sha256.results/u-mixed-padding-20261008/artifacts/rcu-domain/native,9bc985bc495d468944ff28b74f93678936a8ff0cb9a3348828c8e389f2bacd7a
+u-mixed-padding-20261008/summary.json,0,json,archive,results/u-mixed-padding-20261008.tar.gz
+u-mixed-padding-20261008/summary.json,0,json,compressed_raw.path,results/u-mixed-padding-20261008.tar.gz
+u-mixed-padding-20261008/summary.json,0,json,compressed_raw.bytes,39051391
+u-mixed-padding-20261008/summary.json,0,json,compressed_raw.sha256,fb922b7d0ae6088e6190382ab5fe450377a01d4c282a6af616c09fc5fcc4fc44
+u-mixed-padding-20261008/summary.json,0,json,compressed_raw.verified_members,547

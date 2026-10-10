@@ -1,0 +1,41 @@
+member,line_in_preview,record,key,value
+u-self-records-20261008/summary.json,0,json,rule,Within-record pointer stores establish bounded writer contracts without granting loaded-pointer authority
+u-self-records-20261008/summary.json,0,json,whole_image_additional_interfaces,14
+u-self-records-20261008/summary.json,0,json,whole_image_additional_self_stores,41
+u-self-records-20261008/summary.json,0,json,previous_store_failures_among_candidates,12
+u-self-records-20261008/summary.json,0,json,representative,rcu_cblist_init
+u-self-records-20261008/summary.json,0,json,compiled_before,1
+u-self-records-20261008/summary.json,0,json,compiled_after,1
+u-self-records-20261008/summary.json,0,json,stock_admitted_before,0
+u-self-records-20261008/summary.json,0,json,stock_admitted_after,1
+u-self-records-20261008/summary.json,0,json,paired_cases,1024
+u-self-records-20261008/summary.json,0,json,differences,0
+u-self-records-20261008/summary.json,0,json,vcpus,4
+u-self-records-20261008/summary.json,0,json,observed_original_views,3
+u-self-records-20261008/summary.json,0,json,self_link_observed,tail == address of own head
+u-self-records-20261008/summary.json,0,json,limits,"Initialization only; no callback execution, external pointer authority or reference transfer; source instructions and executable bytes unchanged"
+u-self-records-20261008/summary.json,0,json,controls.contracts,6
+u-self-records-20261008/summary.json,0,json,controls.exclusions,19
+u-self-records-20261008/summary.json,0,json,controls.source_contracts,6
+u-self-records-20261008/summary.json,0,json,controls.source_exclusions,19
+u-self-records-20261008/summary.json,0,json,controls.instructions_and_executable_bytes_unchanged,true
+u-self-records-20261008/summary.json,0,json,controls.idempotent,true
+u-self-records-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-self-records-20261008/summary.json,0,json,controls.kvm_execution_claim,false
+u-self-records-20261008/summary.json,0,json,whole_image_admission_gain,null
+u-self-records-20261008/summary.json,0,json,whole_image_gain_pending,true
+u-self-records-20261008/summary.json,0,json,latest_completed_WK.run,wk-20261008T093152Z
+u-self-records-20261008/summary.json,0,json,latest_completed_WK.compiled,13756
+u-self-records-20261008/summary.json,0,json,latest_completed_WK.admitted,2009
+u-self-records-20261008/summary.json,0,json,latest_completed_WK.closure_complete,1845
+u-self-records-20261008/summary.json,0,json,latest_completed_WK.functions,20965
+u-self-records-20261008/summary.json,0,json,compiler_snapshot,0539362b plus committed 4d1ad828 source pointer spans and only U self-link/diagnostic changes; foreign uncommitted edits excluded
+u-self-records-20261008/summary.json,0,json,artifact_sha256.types.so,1a6c54270dba435937dbc58295ab6600783839d331c4a99d43e9944c3caa69f2
+u-self-records-20261008/summary.json,0,json,artifact_sha256.before-types.so,a1ab92fde3156dd488c9e2f380d666c50ab12b2dec047e0ec9330a6508fd8f6e
+u-self-records-20261008/summary.json,0,json,artifact_sha256.subprograms.so,f9c14d1d67361af1e31864870d0592ce910e0fe60b17757561916893bd642b3e
+u-self-records-20261008/summary.json,0,json,artifact_sha256.driver,d5fd56eb140834b161bc442139c273f3f191600ca958647ee073d28a768f1706
+u-self-records-20261008/summary.json,0,json,program_sha256,57a5ec09af0647d52c518ad206a67104ddda18dd4b2bebdbbb2848c2c183e19a
+u-self-records-20261008/summary.json,0,json,images.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-self-records-20261008/summary.json,0,json,images.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-self-records-20261008/summary.json,0,json,images.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-self-records-20261008/summary.json,0,json,images.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3

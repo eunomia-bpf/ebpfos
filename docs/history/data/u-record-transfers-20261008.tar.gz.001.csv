@@ -1,0 +1,43 @@
+member,line_in_preview,record,key,value
+u-record-transfers-20261008/summary.json,0,json,rule,Fixed scalar record memcpy/memmove spans contribute writer contracts
+u-record-transfers-20261008/summary.json,0,json,whole_image_interfaces,12
+u-record-transfers-20261008/summary.json,0,json,whole_image_transfer_sites,13
+u-record-transfers-20261008/summary.json,0,json,latest_WK_store_failures_among_candidates,5
+u-record-transfers-20261008/summary.json,0,json,representative,coerce_reg_to_size_sx
+u-record-transfers-20261008/summary.json,0,json,representative_compiled_before,1
+u-record-transfers-20261008/summary.json,0,json,representative_compiled_after,1
+u-record-transfers-20261008/summary.json,0,json,representative_stock_admitted_before,0
+u-record-transfers-20261008/summary.json,0,json,representative_stock_admitted_after,1
+u-record-transfers-20261008/summary.json,0,json,paired_cases,4096
+u-record-transfers-20261008/summary.json,0,json,differences,0
+u-record-transfers-20261008/summary.json,0,json,observed_original_scalar_views,10
+u-record-transfers-20261008/summary.json,0,json,vcpus,4
+u-record-transfers-20261008/summary.json,0,json,windows.0.paired_cases,2048
+u-record-transfers-20261008/summary.json,0,json,windows.0.differences,0
+u-record-transfers-20261008/summary.json,0,json,windows.0.distinct_output_vectors,111
+u-record-transfers-20261008/summary.json,0,json,windows.5.paired_cases,2048
+u-record-transfers-20261008/summary.json,0,json,windows.5.differences,0
+u-record-transfers-20261008/summary.json,0,json,windows.5.distinct_output_vectors,111
+u-record-transfers-20261008/summary.json,0,json,scalar_test_domain,"1..4; driver only, real prototype unchanged"
+u-record-transfers-20261008/summary.json,0,json,constant_source,private original tnum_unknown initializer in each guest
+u-record-transfers-20261008/summary.json,0,json,instructions_and_executable_bytes_unchanged,true
+u-record-transfers-20261008/summary.json,0,json,whole_image_admission_gain,null
+u-record-transfers-20261008/summary.json,0,json,whole_image_gain_pending,true
+u-record-transfers-20261008/summary.json,0,json,latest_completed_WK.run,wk-20261008T093152Z
+u-record-transfers-20261008/summary.json,0,json,latest_completed_WK.compiled,13756
+u-record-transfers-20261008/summary.json,0,json,latest_completed_WK.admitted,2009
+u-record-transfers-20261008/summary.json,0,json,latest_completed_WK.closure_complete,1845
+u-record-transfers-20261008/summary.json,0,json,latest_completed_WK.functions,20965
+u-record-transfers-20261008/summary.json,0,json,compiler_snapshot,76c0a2ce plus only candidate writable_record_arguments.h; 146bc804 integration identical object
+u-record-transfers-20261008/summary.json,0,json,artifact_sha256.types.so,92bd5d5f1d2afefa47376f677148f237f1354acc3e0363d9f70c3fff8b477b6d
+u-record-transfers-20261008/summary.json,0,json,artifact_sha256.before-types.so,d378086539fa1789491fc5a0d967bbf2a4121d852adc5fc883a407028b286762
+u-record-transfers-20261008/summary.json,0,json,artifact_sha256.current-types.so,3c9700601f153390830bebf2e8a20ca0d46bed676a5c8e6f9c952d2fad97f860
+u-record-transfers-20261008/summary.json,0,json,artifact_sha256.subprograms.so,098e5035177bad48bfd29c8f62e446447612d7e9750908f90ffe040edb5a2beb
+u-record-transfers-20261008/summary.json,0,json,artifact_sha256.driver,a384072ed06a4b1d6068d6e70dcfae86405599a95570b43784f4e9c8b2e1c527
+u-record-transfers-20261008/summary.json,0,json,artifact_sha256.program.o,0690c59f40b6cebf65444259c8cd2cacbd857d0cfcc9a63dc83f77a3873570b1
+u-record-transfers-20261008/summary.json,0,json,controls.contracts,6
+u-record-transfers-20261008/summary.json,0,json,controls.exclusions,10
+u-record-transfers-20261008/summary.json,0,json,controls.instructions_and_executable_bytes_unchanged,true
+u-record-transfers-20261008/summary.json,0,json,controls.idempotent,true
+u-record-transfers-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-record-transfers-20261008/summary.json,0,json,controls.kvm_execution_claim,false

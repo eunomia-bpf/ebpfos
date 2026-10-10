@@ -1,0 +1,35 @@
+member,line_in_preview,record,key,value
+u-varargs-gp-20261008/summary.json,0,json,rule,Six GP save words only; no never-supplied FP save tail
+u-varargs-gp-20261008/summary.json,0,json,save_area_bytes_before,176
+u-varargs-gp-20261008/summary.json,0,json,save_area_bytes_after,48
+u-varargs-gp-20261008/summary.json,0,json,replay_rows,17
+u-varargs-gp-20261008/summary.json,0,json,newly_compiled.length,3
+u-varargs-gp-20261008/summary.json,0,json,newly_compiled[0],kmem_dump_obj
+u-varargs-gp-20261008/summary.json,0,json,newly_compiled[1],dump_page
+u-varargs-gp-20261008/summary.json,0,json,newly_compiled[2],acpi_ns_lookup
+u-varargs-gp-20261008/summary.json,0,json,newly_admitted,null
+u-varargs-gp-20261008/summary.json,0,json,full_wk_acceptance,pending next complete run
+u-varargs-gp-20261008/summary.json,0,json,whole_ir_diagnostic,NATIVE_VARARGS functions=20 calls=371 copies=5
+u-varargs-gp-20261008/summary.json,0,json,differential.kvm_cpus,4
+u-varargs-gp-20261008/summary.json,0,json,differential.paired_cases,4096
+u-varargs-gp-20261008/summary.json,0,json,differential.mismatches,0
+u-varargs-gp-20261008/summary.json,0,json,differential.verifier_entry,__wk_btf_76617269616469635f636f6e74726f6c
+u-varargs-gp-20261008/summary.json,0,json,differential.execution_image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-varargs-gp-20261008/summary.json,0,json,differential.execution_image_sha256,93a6254458a407476dec1c596fdb436072900b9813b584f19dfe2289d5e03cac
+u-varargs-gp-20261008/summary.json,0,json,canonical_stock_admission,true
+u-varargs-gp-20261008/summary.json,0,json,limitations,Integer/pointer SysV GP profile only; floating/aggregate/foreign/escaping profiles remain unlowered; no whole-body execution claim for replayed kernel functions.
+u-varargs-gp-20261008/summary.json,0,json,baseline_wk,wk-20261008T055751Z compilation checkpoint
+u-varargs-gp-20261008/summary.json,0,json,frozen_wk_orchestration_commit,7861b46c
+u-varargs-gp-20261008/summary.json,0,json,frozen_differential_orchestration_commit,3ce3c5df
+u-varargs-gp-20261008/summary.json,0,json,tested_plugin_sha256,7e7f9c10ef01787f983b6c6aa11b14f38574ee0736b1bf45c47405b32b6f5abc
+u-varargs-gp-20261008/summary.json,0,json,prior_stack_cluster_progress.total,430
+u-varargs-gp-20261008/summary.json,0,json,prior_stack_cluster_progress.now_emitted,413
+u-varargs-gp-20261008/summary.json,0,json,prior_stack_cluster_progress.still_stack_rejected,17
+u-varargs-gp-20261008/summary.json,0,json,prior_stack_cluster_progress.attribution,whole run includes concurrent changes; canonical stock loads pending
+u-varargs-gp-20261008/summary.json,0,json,latest_completed_wk.run,wk-20261008T042115Z
+u-varargs-gp-20261008/summary.json,0,json,latest_completed_wk.compiled,13268
+u-varargs-gp-20261008/summary.json,0,json,latest_completed_wk.admitted,1475
+u-varargs-gp-20261008/summary.json,0,json,latest_completed_wk.closure_complete,1417
+u-varargs-gp-20261008/summary.json,0,json,tested_object_sha256,f9abd53c110e4c1f2afd5cfc51c03f60ddb6937ac62e7d1ffdcd4c69e2cc8d3c
+u-varargs-gp-20261008/summary.json,0,json,canonical_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-varargs-gp-20261008/summary.json,0,json,llvm_identity,LLVM 18.1.3

@@ -1,0 +1,146 @@
+member,line_in_preview,record,key,value
+u-scalar-union-writes-20261008/summary.json,0,json,rule,"Scalar-only union storage within bounded record writers; no pointer, bitfield or opaque alternatives"
+u-scalar-union-writes-20261008/summary.json,0,json,scope,diagnostic replay of all 29 whole-image interfaces changed by scalar-union write rule; not full-image acceptance
+u-scalar-union-writes-20261008/summary.json,0,json,affected_interfaces,29
+u-scalar-union-writes-20261008/summary.json,0,json,compiled.before,16
+u-scalar-union-writes-20261008/summary.json,0,json,compiled.after,16
+u-scalar-union-writes-20261008/summary.json,0,json,admitted.before,0
+u-scalar-union-writes-20261008/summary.json,0,json,admitted.after,5
+u-scalar-union-writes-20261008/summary.json,0,json,newly_admitted.length,5
+u-scalar-union-writes-20261008/summary.json,0,json,newly_admitted[0],bpf_iter_fill_link_info
+u-scalar-union-writes-20261008/summary.json,0,json,newly_admitted[1],bpf_iter_map_fill_link_info
+u-scalar-union-writes-20261008/summary.json,0,json,newly_admitted[2],bpf_tracing_link_fill_link_info
+u-scalar-union-writes-20261008/summary.json,0,json,newly_admitted[3],init_dl_bw
+u-scalar-union-writes-20261008/summary.json,0,json,newly_admitted[4],perf_ibs_set_period
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_write_unlock_irq,error: couldn't allocate output register for constraint '{@cce}' at line 2147892479
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_spin_unlock,error: couldn't allocate output register for constraint '{@cce}' at line 2147892479
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_write_unlock_bh,libbpf: failed to find BTF for extern '__local_bh_enable_ip' [30] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_spin_unlock_irqrestore,error: couldn't allocate output register for constraint '{@cce}' at line 2147892479
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_write_unlock,error: couldn't allocate output register for constraint '{@cce}' at line 2147892479
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_write_unlock_irqrestore,error: couldn't allocate output register for constraint '{@cce}' at line 2147892479
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.htab_unlock_bucket,error: couldn't allocate output register for constraint '{@cce}' at line 2148603446
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.intel_unlock_cpuid_leafs,libbpf: failed to find BTF for extern 'msr_clear_bit' [42] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_spin_unlock_bh,libbpf: failed to find BTF for extern '__local_bh_enable_ip' [24] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.cacheinfo_amd_init_llc_id,libbpf: failed to find BTF for extern 'amd_fill_cpuid4_info' [48] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining._raw_spin_unlock_irq,error: couldn't allocate output register for constraint '{@cce}' at line 2147892479
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.bpf_raw_tp_link_fill_link_info,libbpf: failed to find BTF for extern 'strlen' [74] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.lockref_mark_dead,<inline asm>:1:3: error: invalid register/token name
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.fs_param_is_enum,libbpf: failed to find BTF for extern 'logfc': -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.update_saved_topdown_regs,<inline asm>:1:2: error: invalid register/token name
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.fs_param_is_bool,libbpf: failed to find BTF for extern 'logfc': -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.bpf_perf_link_fill_link_info,"error: kernel-src/kernel/bpf/syscall.c:4112:8: in function bpf_perf_link_fill_link_info i32 (ptr, ptr): 0x5a3be205f800: i64 = GlobalAddress<ptr @bpf_perf_link_fill_common> 0, kernel-src/kernel/bpf/syscall.c:4112:8 @[ kernel-src/kernel/bpf/syscall.c:4163:10 @[ kernel-src/kernel/bpf/syscall.c:4214:10 ] ] too many arguments"
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.msr_init_perf,libbpf: failed to find BTF for extern 'rdmsr_safe_on_cpu' [45] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.bpf_struct_ops_map_link_fill_link_info,error: couldn't allocate output register for constraint '{@cce}' at line 2148569880
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.shmem_init_perf,libbpf: failed to find BTF for extern 'cppc_get_perf_caps' [46] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.amd_pstate_init_freq,libbpf: failed to find BTF for extern 'cppc_get_perf_caps' [46] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.fs_param_is_file_or_string,libbpf: failed to find BTF for extern 'fs_param_is_string' [96] section: -2
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.bpf_uprobe_multi_link_fill_link_info,error: couldn't allocate output register for constraint '{cx}' at line 5116026
+u-scalar-union-writes-20261008/summary.json,0,json,remaining.setattr_prepare,<inline asm>:1:2: error: invalid register/token name
+u-scalar-union-writes-20261008/summary.json,0,json,whole_image_admission_delta,null
+u-scalar-union-writes-20261008/summary.json,0,json,whole_image_status,candidate; next full WK required
+u-scalar-union-writes-20261008/summary.json,0,json,latest_canonical_wk.run,wk-20261008T055751Z
+u-scalar-union-writes-20261008/summary.json,0,json,latest_canonical_wk.compiled,13736
+u-scalar-union-writes-20261008/summary.json,0,json,latest_canonical_wk.admitted,1759
+u-scalar-union-writes-20261008/summary.json,0,json,latest_canonical_wk.closure_complete,1648
+u-scalar-union-writes-20261008/summary.json,0,json,controls.writer_contracts,5
+u-scalar-union-writes-20261008/summary.json,0,json,controls.exclusions,11
+u-scalar-union-writes-20261008/summary.json,0,json,controls.source_instructions_and_executable_bytes_unchanged,true
+u-scalar-union-writes-20261008/summary.json,0,json,controls.source_null_pointer_semantics_unchanged,true
+u-scalar-union-writes-20261008/summary.json,0,json,controls.idempotent,true
+u-scalar-union-writes-20261008/summary.json,0,json,controls.stock_admission_claim,false
+u-scalar-union-writes-20261008/summary.json,0,json,differential.entry,init_dl_bw
+u-scalar-union-writes-20261008/summary.json,0,json,differential.paired_cases,256
+u-scalar-union-writes-20261008/summary.json,0,json,differential.differences,0
+u-scalar-union-writes-20261008/summary.json,0,json,differential.vcpus,4
+u-scalar-union-writes-20261008/summary.json,0,json,differential.verifier_entry,__wk_btf_696e69745f646c5f6277
+u-scalar-union-writes-20261008/summary.json,0,json,differential.image,/workspaces/repository/.build/u-endstate-kernel/arch/x86/boot/bzImage
+u-scalar-union-writes-20261008/summary.json,0,json,differential.image_sha256,eeb5abc77c15a042de473a54142501dc486c73979b6e139677ef22a593606436
+u-scalar-union-writes-20261008/summary.json,0,json,differential.native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+u-scalar-union-writes-20261008/summary.json,0,json,differential.native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+u-scalar-union-writes-20261008/summary.json,0,json,differential.native_source,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
+u-scalar-union-writes-20261008/summary.json,0,json,differential.bpf_unit,/workspaces/repository/results/u-nullable-writes-20261008/cluster/after/units/4692.bc.gz
+u-scalar-union-writes-20261008/summary.json,0,json,differential.plugin_sha256,098e5035177bad48bfd29c8f62e446447612d7e9750908f90ffe040edb5a2beb
+u-scalar-union-writes-20261008/summary.json,0,json,observed_outputs,three written fields; void source return; fixed source configuration
+u-scalar-union-writes-20261008/summary.json,0,json,scalar_configuration.sysctl_sched_rt_period,1000000
+u-scalar-union-writes-20261008/summary.json,0,json,scalar_configuration.sysctl_sched_rt_runtime,950000
+u-scalar-union-writes-20261008/summary.json,0,json,distinct_results,1
+u-scalar-union-writes-20261008/summary.json,0,json,raw_paths.length,4
+u-scalar-union-writes-20261008/summary.json,0,json,raw_paths[0],cluster
+u-scalar-union-writes-20261008/summary.json,0,json,raw_paths[1],differential-config
+u-scalar-union-writes-20261008/summary.json,0,json,raw_paths[2],differential/native-source.log
+u-scalar-union-writes-20261008/summary.json,0,json,raw_paths[3],controls
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.clamp.so,20ee759e92df7f34ca716987928fcc4b6f5df034bb3c943634d7423ef3376548
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.before-types.so,dce6d1c8899462646f8ccf7c323ec140e3c2408103c73a35db2b38ba086dbffa
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.tables.so,7859cc18fbfbc35b50414d8e647130c4ab062bcc7d8765745c4c341084f501fc
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.types.so,eb6570a0ea93440f3db434d2b3c3d518c6cd5cbe46da6563fc4b2f2cad05e9cc
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.returns.so,44630c2d2fb699f27275443702aa2664c560ae10a911c71934cbd65de8b1ea20
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.fences.so,3b731ee40d1b86c81912ab8aaff2221e7aab723fb5a958c532f73dbba13a4fec
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.kop-bindings.so,6670ec7e9da80d09f33f7b2b04463aa417ce2ff9955849a9da6a3534e3455040
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.asm-files.so,91e865bf054de61bac36b725d380962da8c8464005af10c1f268b578b6d8ec36
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.loop-counts.so,c81d50ddacea7392e0e4695460c0969a7f38cea8084bfb1e45e5838db5245914
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.bindings.so,f3a4ca925912d17091c4e89dc475b3f73df56dae4bba2e6e367753bc76039115
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.arg-packets.so,34431b2b8456322efc764cfe06d6271103e861b51ccbf8fb939f97cd812ed7bf
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.subprograms.so,098e5035177bad48bfd29c8f62e446447612d7e9750908f90ffe040edb5a2beb
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.offsets.so,d2cba7975c125ad81e21d16cf1f312869d70b7e045117b032efce6b909b2cff4
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.abi.so,f080d17290dba41ea3e5a0d28700243761b1494dc7ae8eb4c9eac62c211af52b
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.assembly.so,1a159615afd5dc484b5887f120b2a3d5339fafd87bb72a5ecc30f5117eb77036
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+u-scalar-union-writes-20261008/summary.json,0,json,compiler_sha256.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+u-scalar-union-writes-20261008/summary.json,0,json,kernel_changes,false
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons.length,16
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[0].id,14313
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[0].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[0].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[1].id,14315
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[1].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[1].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[2].id,14316
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[2].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[2].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[3].id,1460
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[3].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[3].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[4].id,1700
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[4].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[4].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[5].id,20007
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[5].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[5].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[6].id,20027
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[6].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[6].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[7].id,20072
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[7].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[7].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[8].id,312
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[8].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[8].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[9].id,4692
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[9].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[9].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[10].id,5033
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[10].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[10].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[11].id,5043
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[11].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[11].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[12].id,8487
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[12].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[12].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[13].id,8491
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[13].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[13].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[14].id,9141
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[14].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[14].executable_bytes_equal,true
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[15].id,9161
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[15].llvm_diff_rc,0
+u-scalar-union-writes-20261008/summary.json,0,json,paired_executable_comparisons[15].executable_bytes_equal,true

@@ -1,0 +1,49 @@
+member,line_in_preview,record,key,value
+u-writer-footprints-20261008/summary.json,0,json,rule,complete unannotated mutable pointer slots accept literal marker bits and constant-only PHI/select choices
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces.length,2
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[0].length,3
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[0][0],rt_mutex_proxy_unlock
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[0][1],0
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[0][2],32
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[1].length,3
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[1][0],xas_pause
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[1][1],0
+u-writer-footprints-20261008/summary.json,0,json,new_writer_interfaces[1][2],56
+u-writer-footprints-20261008/summary.json,0,json,writer_interface_losses.length,0
+u-writer-footprints-20261008/summary.json,0,json,baseline_interfaces,559
+u-writer-footprints-20261008/summary.json,0,json,after_interfaces,561
+u-writer-footprints-20261008/summary.json,0,json,representative,rt_mutex_proxy_unlock
+u-writer-footprints-20261008/summary.json,0,json,representative_compiled_before,1
+u-writer-footprints-20261008/summary.json,0,json,representative_compiled_after,1
+u-writer-footprints-20261008/summary.json,0,json,representative_stock_admitted_before,0
+u-writer-footprints-20261008/summary.json,0,json,representative_stock_admitted_after,1
+u-writer-footprints-20261008/summary.json,0,json,instructions,106
+u-writer-footprints-20261008/summary.json,0,json,stock_instruction_limit,1000000
+u-writer-footprints-20261008/summary.json,0,json,paired_cases,1024
+u-writer-footprints-20261008/summary.json,0,json,differences,0
+u-writer-footprints-20261008/summary.json,0,json,observed_marker_values.NULL,64
+u-writer-footprints-20261008/summary.json,0,json,observed_marker_values.one,960
+u-writer-footprints-20261008/summary.json,0,json,vcpus,4
+u-writer-footprints-20261008/summary.json,0,json,canonical_test_run_rc,-524
+u-writer-footprints-20261008/summary.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+u-writer-footprints-20261008/summary.json,0,json,whole_image_admission_delta,null
+u-writer-footprints-20261008/summary.json,0,json,whole_image_rule_accepted,false
+u-writer-footprints-20261008/summary.json,0,json,wk_latest.run,wk-20261008T191144Z
+u-writer-footprints-20261008/summary.json,0,json,wk_latest.compiled,13758
+u-writer-footprints-20261008/summary.json,0,json,wk_latest.admitted,2347
+u-writer-footprints-20261008/summary.json,0,json,wk_latest.closure_complete,2194
+u-writer-footprints-20261008/summary.json,0,json,product_test,tools/componentizer/idioms/test_literal_pointer_storage.py
+u-writer-footprints-20261008/summary.json,0,json,host_controls.contracts,6
+u-writer-footprints-20261008/summary.json,0,json,host_controls.exclusions,10
+u-writer-footprints-20261008/summary.json,0,json,host_controls.atomic_exclusions,1
+u-writer-footprints-20261008/summary.json,0,json,host_controls.layouts.length,2
+u-writer-footprints-20261008/summary.json,0,json,host_controls.layouts[0],source
+u-writer-footprints-20261008/summary.json,0,json,host_controls.layouts[1],matching_image
+u-writer-footprints-20261008/summary.json,0,json,matching_object_sha256,e2f2b4a38317e4ca3e36084156f4df2f0261e3c4fba68851d6882aa3b272dbf7
+u-writer-footprints-20261008/summary.json,0,json,discarded_probes.length,5
+u-writer-footprints-20261008/summary.json,0,json,discarded_probes[0],finite field footprints: one non-core interface
+u-writer-footprints-20261008/summary.json,0,json,discarded_probes[1],loaded pointer PHI/select copies: zero interfaces
+u-writer-footprints-20261008/summary.json,0,json,discarded_probes[2],"root address equality: three interfaces, all uncompiled"
+u-writer-footprints-20261008/summary.json,0,json,discarded_probes[3],wide integer-zero pointer erasure: zero interfaces
+u-writer-footprints-20261008/summary.json,0,json,discarded_probes[4],read plus address copy: two non-core decoder interfaces
+u-writer-footprints-20261008/summary.json,0,json,first_differential_failure,libbpf bad call relocation into source .sched.text; diagnostic clone fixed to match splitter

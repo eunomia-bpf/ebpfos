@@ -1747,33 +1747,33 @@ p-shuffle-final-kvm-20261008.tar.gz,1526322,1527808,2026-10-08,name,P,docs/histo
 p-tail-calls-kvm-20261008.tar.gz,231950,233472,2026-10-08,name,P,docs/history/data/p-tail-calls-kvm-20261008.tar.gz.md,docs/history/data/p-tail-calls-kvm-20261008.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-08-assembly-batch-before-short-report.md;docs/history/2026-10-10-p-inline-asm-rounds.md,2026-10-08T13:52:15.700386+00:00,0,2026-10-08T13:52:15+00:00
 p-tail-mc-20261008.tar.gz,900972,901120,2026-10-08,name,P,docs/history/data/p-tail-mc-20261008.tar.gz.md,docs/history/data/p-tail-mc-20261008.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-08-assembly-batch-before-short-report.md;docs/history/2026-10-10-p-inline-asm-rounds.md,2026-10-08T13:56:13.200865+00:00,0,2026-10-08T13:56:12+00:00
 p-tail-wk-20261008.tar.gz,557159,561152,2026-10-08,name,P,docs/history/data/p-tail-wk-20261008.tar.gz.md,docs/history/data/p-tail-wk-20261008.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-08-assembly-batch-before-short-report.md;docs/history/2026-10-10-p-inline-asm-rounds.md,2026-10-08T13:54:36.868311+00:00,0,2026-10-08T13:54:36+00:00
-u-address-writers-20261008.tar.gz,998,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:34.543464+00:00,0,
-u-coalesced-contracts-20261008.tar.gz,1159,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:19.858149+00:00,0,
-u-coalesced-writes-20261008.tar.gz,1402,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:18.445833+00:00,0,
-u-fixed-record-fills-20261008.tar.gz,1241,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:12.942001+00:00,0,
-u-frame-address-20261008.tar.gz,429235,430080,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:34.606465+00:00,0,
-u-gs-local-20261008.tar.gz,1077,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:10.561665+00:00,0,
-u-local-cmp-20261008.tar.gz,1345,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:10.532664+00:00,0,
-u-local-xadd-20261008.tar.gz,1260,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:14.592751+00:00,0,
-u-mixed-padding-20261008.tar.gz,4877,8192,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:52.377560+00:00,0,
-u-nested-writers-20261008.tar.gz,3860,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:06.578579+00:00,0,
-u-null-record-writes-20261008.tar.gz,2025,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:57.001659+00:00,0,
-u-numeric-writer-reads-20261008.tar.gz,1967,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:27.930322+00:00,0,
-u-percpu-selection-20261008.tar.gz,1057,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:36.926229+00:00,0,
-u-record-transfers-20261008.tar.gz,1159,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:10.538664+00:00,0,
-u-record-writes-20261008.tar.gz,3482,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:10.549664+00:00,0,
-u-scalar-storage-20261008.tar.gz,2591,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:03.158506+00:00,0,
-u-scalar-union-writes-20261008.tar.gz,3227,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:34.649466+00:00,0,
-u-self-records-20261008.tar.gz,1298,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:37.179235+00:00,0,
-u-slot-inductions-20261008.tar.gz,1019,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:36.937229+00:00,0,
-u-stack-20261008.tar.gz,44271,45056,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:06.569579+00:00,0,
-u-storage-shapes-20261008.tar.gz,2582,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:06.549579+00:00,0,
-u-store-remaining-20261008.tar.gz,1239,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:07.552885+00:00,0,
-u-varargs-gp-20261008.tar.gz,1182,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:04.098811+00:00,0,
-u-wk-image-20261008.tar.gz,348,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:19.850149+00:00,0,
-u-writer-footprints-20261008.tar.gz,1041,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:34.641466+00:00,0,
-u-writer-guards-20261008.tar.gz,2966,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:25:36.888228+00:00,0,
-u-writer-joins-20261008.tar.gz,1646,4096,2026-10-08,name,U,,,retained archive,,2026-10-09T13:26:07.581886+00:00,0,
+u-address-writers-20261008.tar.gz,998,4096,2026-10-08,name,U,docs/history/data/u-address-writers-20261008.tar.gz.md,docs/history/data/u-address-writers-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:34.543464+00:00,0,2026-10-08T22:16:49+00:00
+u-coalesced-contracts-20261008.tar.gz,1159,4096,2026-10-08,name,U,docs/history/data/u-coalesced-contracts-20261008.tar.gz.md,docs/history/data/u-coalesced-contracts-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:19.858149+00:00,0,2026-10-08T16:59:31+00:00
+u-coalesced-writes-20261008.tar.gz,1402,4096,2026-10-08,name,U,docs/history/data/u-coalesced-writes-20261008.tar.gz.md,docs/history/data/u-coalesced-writes-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:18.445833+00:00,0,2026-10-08T16:09:31+00:00
+u-fixed-record-fills-20261008.tar.gz,1241,4096,2026-10-08,name,U,docs/history/data/u-fixed-record-fills-20261008.tar.gz.md,docs/history/data/u-fixed-record-fills-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:12.942001+00:00,0,2026-10-08T17:21:50+00:00
+u-frame-address-20261008.tar.gz,429235,430080,2026-10-08,name,U,docs/history/data/u-frame-address-20261008.tar.gz.md,docs/history/data/u-frame-address-20261008.tar.gz.001.csv;docs/history/data/u-frame-address-20261008.tar.gz.002.csv;docs/history/data/u-frame-address-20261008.tar.gz.003.csv;docs/history/data/u-frame-address-20261008.tar.gz.004.csv,retained archive,,2026-10-09T13:26:34.606465+00:00,0,2026-10-08T18:36:44+00:00
+u-gs-local-20261008.tar.gz,1077,4096,2026-10-08,name,U,docs/history/data/u-gs-local-20261008.tar.gz.md,docs/history/data/u-gs-local-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:10.561665+00:00,0,2026-10-08T05:22:28+00:00
+u-local-cmp-20261008.tar.gz,1345,4096,2026-10-08,name,U,docs/history/data/u-local-cmp-20261008.tar.gz.md,docs/history/data/u-local-cmp-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:10.532664+00:00,0,2026-10-08T07:38:03+00:00
+u-local-xadd-20261008.tar.gz,1260,4096,2026-10-08,name,U,docs/history/data/u-local-xadd-20261008.tar.gz.md,docs/history/data/u-local-xadd-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:14.592751+00:00,0,2026-10-08T06:29:12+00:00
+u-mixed-padding-20261008.tar.gz,4877,8192,2026-10-08,name,U,docs/history/data/u-mixed-padding-20261008.tar.gz.md,docs/history/data/u-mixed-padding-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:52.377560+00:00,0,2026-10-08T20:54:47+00:00
+u-nested-writers-20261008.tar.gz,3860,4096,2026-10-08,name,U,docs/history/data/u-nested-writers-20261008.tar.gz.md,docs/history/data/u-nested-writers-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:06.578579+00:00,0,2026-10-08T20:10:07+00:00
+u-null-record-writes-20261008.tar.gz,2025,4096,2026-10-08,name,U,docs/history/data/u-null-record-writes-20261008.tar.gz.md,docs/history/data/u-null-record-writes-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:57.001659+00:00,0,2026-10-08T14:32:55+00:00
+u-numeric-writer-reads-20261008.tar.gz,1967,4096,2026-10-08,name,U,docs/history/data/u-numeric-writer-reads-20261008.tar.gz.md,docs/history/data/u-numeric-writer-reads-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:27.930322+00:00,0,2026-10-08T13:48:50+00:00
+u-percpu-selection-20261008.tar.gz,1057,4096,2026-10-08,name,U,docs/history/data/u-percpu-selection-20261008.tar.gz.md,docs/history/data/u-percpu-selection-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:36.926229+00:00,0,2026-10-08T04:07:20+00:00
+u-record-transfers-20261008.tar.gz,1159,4096,2026-10-08,name,U,docs/history/data/u-record-transfers-20261008.tar.gz.md,docs/history/data/u-record-transfers-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:10.538664+00:00,0,2026-10-08T17:41:50+00:00
+u-record-writes-20261008.tar.gz,3482,4096,2026-10-08,name,U,docs/history/data/u-record-writes-20261008.tar.gz.md,docs/history/data/u-record-writes-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:10.549664+00:00,0,2026-10-08T11:41:14+00:00
+u-scalar-storage-20261008.tar.gz,2591,4096,2026-10-08,name,U,docs/history/data/u-scalar-storage-20261008.tar.gz.md,docs/history/data/u-scalar-storage-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:03.158506+00:00,0,2026-10-08T19:17:26+00:00
+u-scalar-union-writes-20261008.tar.gz,3227,4096,2026-10-08,name,U,docs/history/data/u-scalar-union-writes-20261008.tar.gz.md,docs/history/data/u-scalar-union-writes-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:34.649466+00:00,0,2026-10-08T12:34:41+00:00
+u-self-records-20261008.tar.gz,1298,4096,2026-10-08,name,U,docs/history/data/u-self-records-20261008.tar.gz.md,docs/history/data/u-self-records-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:37.179235+00:00,0,2026-10-08T18:34:32+00:00
+u-slot-inductions-20261008.tar.gz,1019,4096,2026-10-08,name,U,docs/history/data/u-slot-inductions-20261008.tar.gz.md,docs/history/data/u-slot-inductions-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:36.937229+00:00,0,2026-10-08T21:59:45+00:00
+u-stack-20261008.tar.gz,44271,45056,2026-10-08,name,U,docs/history/data/u-stack-20261008.tar.gz.md,docs/history/data/u-stack-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:06.569579+00:00,0,2026-10-08T06:32:33+00:00
+u-storage-shapes-20261008.tar.gz,2582,4096,2026-10-08,name,U,docs/history/data/u-storage-shapes-20261008.tar.gz.md,docs/history/data/u-storage-shapes-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:06.549579+00:00,0,2026-10-08T23:40:06+00:00
+u-store-remaining-20261008.tar.gz,1239,4096,2026-10-08,name,U,docs/history/data/u-store-remaining-20261008.tar.gz.md,docs/history/data/u-store-remaining-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:07.552885+00:00,0,2026-10-08T18:01:59+00:00
+u-varargs-gp-20261008.tar.gz,1182,4096,2026-10-08,name,U,docs/history/data/u-varargs-gp-20261008.tar.gz.md,docs/history/data/u-varargs-gp-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:04.098811+00:00,0,2026-10-08T06:55:41+00:00
+u-wk-image-20261008.tar.gz,348,4096,2026-10-08,name,U,docs/history/data/u-wk-image-20261008.tar.gz.md,docs/history/data/u-wk-image-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:19.850149+00:00,0,2026-10-08T05:55:05+00:00
+u-writer-footprints-20261008.tar.gz,1041,4096,2026-10-08,name,U,docs/history/data/u-writer-footprints-20261008.tar.gz.md,docs/history/data/u-writer-footprints-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:34.641466+00:00,0,2026-10-08T23:03:41+00:00
+u-writer-guards-20261008.tar.gz,2966,4096,2026-10-08,name,U,docs/history/data/u-writer-guards-20261008.tar.gz.md,docs/history/data/u-writer-guards-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:25:36.888228+00:00,0,2026-10-09T00:15:43+00:00
+u-writer-joins-20261008.tar.gz,1646,4096,2026-10-08,name,U,docs/history/data/u-writer-joins-20261008.tar.gz.md,docs/history/data/u-writer-joins-20261008.tar.gz.001.csv,retained archive,,2026-10-09T13:26:07.581886+00:00,0,2026-10-08T21:30:56+00:00
 v-abi-isolation-20261008.tar.gz,259776,262144,2026-10-08,name,V,docs/history/data/v-abi-isolation-20261008.tar.gz.md,docs/history/data/v-abi-isolation-20261008.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-08T04:11:08.984667+00:00,0,2026-10-08T04:11:08+00:00
 v-address-equality-20261008.tar.gz,317187,319488,2026-10-08,name,V,docs/history/data/v-address-equality-20261008.tar.gz.md,docs/history/data/v-address-equality-20261008.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-08T09:33:09.821907+00:00,0,2026-10-08T09:32:53+00:00
 v-bounded-writer-indices-20261008.tar.gz,5105312,5107712,2026-10-08,name,V,docs/history/data/v-bounded-writer-indices-20261008.tar.gz.md,docs/history/data/v-bounded-writer-indices-20261008.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),docs/history/2026-10-10-v-verifier-rounds.md,2026-10-08T19:12:05.888868+00:00,0,2026-10-08T19:11:37+00:00
@@ -1999,25 +1999,3 @@ sc-hub-binding-effects-20261009.tar.gz,26499248,26501120,2026-10-09,name,SC,,,re
 sc-hub-key-uses-20261009.commit.json,212,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T21:52:48.460715+00:00,0,
 sc-hub-key-uses-20261009.tar.audit.json,236,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T21:51:24.975780+00:00,0,
 sc-hub-key-uses-20261009.tar.gz,11253219,11255808,2026-10-09,name,SC,,,retained archive,,2026-10-09T21:51:24.103760+00:00,0,
-sc-indexed-field-effects-20261009-archive-audit.json,338,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T13:29:11.826841+00:00,0,
-sc-indexed-field-effects-20261009-commit.json,163,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T13:31:25.402714+00:00,0,
-sc-indexed-field-effects-20261009.tar.gz,47410764,47411200,2026-10-09,name,SC,,,retained archive,,2026-10-09T13:29:09.408789+00:00,0,
-sc-integer-source-effects-20261009-archive-audit.json,2086,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T12:08:54.052097+00:00,0,
-sc-integer-source-effects-20261009.tar.gz,20370914,20377600,2026-10-09,name,SC,,,retained archive,,2026-10-09T12:08:52.931075+00:00,0,
-sc-merge-flow-effects-20261009-archive-audit.json,2803,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:48:24.654184+00:00,0,
-sc-merge-flow-effects-20261009-commit.json,852,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T11:51:52.050788+00:00,0,
-sc-merge-flow-effects-20261009.tar.gz,22375698,22380544,2026-10-09,name,SC,,,retained archive,,2026-10-09T11:48:23.418157+00:00,0,
-sc-merged-storage-effects-20261009.tar.audit.json,327,4096,2026-10-09,name,SC,docs/history/data/sc-merged-storage-effects-20261009.tar.audit.json.md,docs/history/data/sc-merged-storage-effects-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:05:31.409940+00:00,0,2026-10-09T05:05:31+00:00
-sc-merged-storage-effects-20261009.tar.gz,22816185,22822912,2026-10-09,name,SC,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.md,docs/history/data/sc-merged-storage-effects-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T05:05:30.396918+00:00,0,2026-10-09T05:05:26+00:00
-sc-native-source-contracts-20261009.tar.audit.json,308,4096,2026-10-09,name,SC,docs/history/data/sc-native-source-contracts-20261009.tar.audit.json.md,docs/history/data/sc-native-source-contracts-20261009.tar.audit.json.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:11:08.744674+00:00,0,2026-10-09T04:11:08+00:00
-sc-native-source-contracts-20261009.tar.gz,19432106,19439616,2026-10-09,name,SC,docs/history/data/sc-native-source-contracts-20261009.tar.gz.md,docs/history/data/sc-native-source-contracts-20261009.tar.gz.key.csv,retained archive; M2 reviewed (further review retained),,2026-10-09T04:11:07.608653+00:00,0,2026-10-09T04:10:32+00:00
-sc-native-view-effects-20261009-archive-audit.json,3369,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T08:56:08.577186+00:00,0,
-sc-native-view-effects-20261009.tar.gz,20208118,20213760,2026-10-09,name,SC,,,retained archive,,2026-10-09T08:56:07.453161+00:00,0,
-sc-optimized-local-storage-20261009.commit.json,532,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:52:06.204169+00:00,0,
-sc-optimized-local-storage-20261009.tar.audit.json,331,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:50:29.824094+00:00,0,
-sc-optimized-local-storage-20261009.tar.gz,20035871,20041728,2026-10-09,name,SC,,,retained archive,,2026-10-09T17:50:28.609068+00:00,0,
-sc-optimized-local-storage-site-counts-20261009.commit.json,367,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:55:01.467932+00:00,0,
-sc-optimized-local-storage-site-counts-20261009.tar.audit.json,692,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T17:54:30.269263+00:00,0,
-sc-optimized-local-storage-site-counts-20261009.tar.gz,64390,65536,2026-10-09,name,SC,,,retained archive,,2026-10-09T17:54:30.261262+00:00,0,
-sc-paired-source-updates-20261009.commit.json,704,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T20:04:02.434892+00:00,0,
-sc-paired-source-updates-20261009.tar.audit.json,313,4096,2026-10-09,name,SC,,,retained file,,2026-10-09T20:02:04.531415+00:00,0,
