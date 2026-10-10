@@ -1,34 +1,15 @@
-# proto-bpf-private-continuation-argument-cycles-20261010
+# Equal stock counters do not predict argument-order execution cost
 
-Recorded 2026-10-10 from `results/proto-bpf-private-continuation-argument-cycles-20261010`. Run date 2026-10-10 (name); lane PROTO. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/proto-bpf-private-continuation-argument-cycles-20261010/`. LLVM 18.1.3/BPF v3 builds pointer-first and pointer-last private steps at one/four/sixteen visits. A C++ libbpf harness runs one-vCPU/4-GiB KVM on canonical Linux 7.1.8 #10 SMP PREEMPT, AMD EPYC 7R12. Captured end, cursor-only return, caller index-before-sum reads, private stack continuation, static dispatch and global recurrences remain paired. There is no forty-visit attempt or stock budget change.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is proto bpf private continuation argument cycles 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [admission and work](proto-bpf-private-continuation-argument-cycles-20261010.admission.csv) show all forms and the empty control admitted with equal work within each real pair. The [single-invocation checks](proto-bpf-private-continuation-argument-cycles-20261010.checks.csv) match the oracle across counts, command patterns, distributions and recurrence cohorts. The [run scope](proto-bpf-private-continuation-argument-cycles-20261010.run-scope.csv) records harness completion separately.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The [complete timing samples](proto-bpf-private-continuation-argument-cycles-20261010.samples.csv) and [controls](proto-bpf-private-continuation-argument-cycles-20261010.baselines.csv) retain every measured window and outlier. Hardware perf cycles include user/kernel and exclude hypervisor; enabled/running equality shows no multiplexing. TSC ticks stay separate. Rotating rounds, warmups and repeated invocations use native empty-function and BPF empty-attached-getpid controls respectively. Final timed snapshots agree; intermediate repetitions are unobserved. Clocksource output is empty and its identity remains unknown.
 
-Observed results (source statements, including failed attempts):
+The [timing distributions](proto-bpf-private-continuation-argument-cycles-20261010.timings.csv), [paired argument-order differences](proto-bpf-private-continuation-argument-cycles-20261010.paired-cycles.csv) and [native gaps](proto-bpf-private-continuation-argument-cycles-20261010.native-gap.csv) show workload- and step-dependent signs. Cheap BPF/native gaps stay positive in their middle halves; heavy workloads include both signs and overlaps with zero. Same-kind controls cancel within paired differences; separate-kind controls and uncontrolled code placement/host activity prevent isolating a register, spill, predictor or call cost.
 
-- `proto-bpf-private-continuation-argument-cycles-20261010/results.json.gz`: record.admitted=7
-- `proto-bpf-private-continuation-argument-cycles-20261010/results.json.gz`: verification.first1[0].total_states=2766
-- `proto-bpf-private-continuation-argument-cycles-20261010/results.json.gz`: verification.last1[0].total_states=2766
-- `proto-bpf-private-continuation-argument-cycles-20261010/btf-functions.csv.gz`: numeric.arg_count.min=1.0
-- `proto-bpf-private-continuation-argument-cycles-20261010/btf-functions.csv.gz`: numeric.arg_count.max=5.0
-- `proto-bpf-private-continuation-argument-cycles-20261010/btf-functions.csv.gz`: numeric.arg_count.sum=59.0
+Current assessment: the [producer report](../../../experiments/proto/bpf-private-continuation-argument-cycles/README.md) and [timing lesson](../../lessons/px2-argument-order-cycles-vary-with-work.md) support measuring execution as well as admission. There is no universal order or native/BPF ratio, Linux volatile-history proof, fault/concurrency/lock/IRQ/RCU guarantee, product rule or WK gain.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+Storage, date and raw status are in the [index](INDEX.md). Raw is younger than a day and remains retained. No compiler or guest was run in this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 255 regular files and read 4 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [proto-bpf-private-continuation-argument-cycles-20261010.001.csv](proto-bpf-private-continuation-argument-cycles-20261010.001.csv).
+Reader inspection version: 9. Table format revision: 2. Key-data format revision: 2.
