@@ -95,8 +95,8 @@ Reading completed: [coverage analysis and 940-path register](before-2026-10-read
 - **07-27:** [Disabled hook state still enlarged ordinary lookup code](../lessons/inactive-hook-inlined-stack-footprint.md) — Historical inactive code shape repaired; current compiled-kernel performance remains **open**.
 - **07-27:** [Most lookup cost remained before the BPF decision](../lessons/negative-dispatch-cost-before-bpf.md) — Historical negative filtering improved in directional KVM diagnostics; general costs unproved.
 - **07-27:** [Redirect treated a positive VFS hash return as failure](../lessons/vfs-hash-negative-error-convention.md) — Source return convention repaired in the retired redirect implementation.
-- **07-27:** [Sequence publication needed a non-sleeping writer on PREEMPT_RT](../lessons/rcu-sequence-writer-preemption.md) — Review hazard repaired; PREEMPT_RT stress execution not established.
-- **07-27:** [A registry counter error could bypass required dispatch](../lessons/negative-filter-counter-fail-open.md) — Conservative counter handling repaired; exceptional arithmetic execution remains unestablished.
+- **07-27:** [Sequence publication needed a non-sleeping writer on PREEMPT_RT](../lessons/rcu-sequence-writer-preemption.md) — Review hazard repaired by short raw-lock publication; PREEMPT_RT guest stress remains open historical evidence.
+- **07-27:** [A registry counter error could bypass required dispatch](../lessons/negative-filter-counter-fail-open.md) — Saturation and conservative publication repaired; exceptional arithmetic and OOM-purge controls remain open historical evidence.
 - **07-27:** [Inherited execution did not make the child the policy owner](../lessons/cgroup-registration-owner-order.md) — Fixed in the recorded scope.
 - **07-28:** [A context field address was not an allowed map-key pointer](../lessons/context-field-as-helper-key.md) — Fixed in the recorded scope.
 - **07-28:** [A passing unchanged-mapping test missed DMTCP’s restart scan bug](../lessons/dmtcp-restart-buffer-scan.md) — Fixed in the recorded scope.
