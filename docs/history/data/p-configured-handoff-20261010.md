@@ -1,25 +1,11 @@
-# p-configured-handoff-20261010
+# Configured image and assembly handoff remain host preparation
 
-Recorded 2026-10-10 from `results/p-configured-handoff-20261010`. Run date 2026-10-10 (name); lane P. Storage and raw availability are recorded in the [inventory](INDEX.md).
+Recorded from `results/p-configured-handoff-20261010/`. C++ LLVM 18 build commands prepare the batch tool and existing binding/assembly passes from parent `62a9dd83`, kernel `070ca0e24090c5b801ef2430b8fe1a87b7a513c2`. The [configuration delta](p-configured-handoff-20261010.configuration.csv) compares canonical stock and L1 configurations, including network/descriptor settings, no LTO in the latter and different pahole versions. The source snapshot describes unchanged product rules with existing descriptors made visible by configuration. This claim is preparation context, not stock admission.
 
-No committed document mentioning this exact run was found. The entry was inspected as a retained experiment artifact; its named subject is p configured handoff 20261010. The commands, tables and diagnostics below define the recoverable scope.
+The [saved compiler stages](p-configured-handoff-20261010.compiler-stages.csv) name pass sequences and tool dependencies, without establishing their completion on the configured image. The [host observations](p-configured-handoff-20261010.host-observations.csv) retain catalog/input preparation and any saved scoped lowering outcome, separately from the `olddefconfig`/`bzImage` build commands. The catalog references canonical linker-map and earlier assembly-census data in place; no IR/BTF/image bytes were copied by this review.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+Current assessment: the raw image build log is still growing and its latest compiler warnings have no terminal successful image/admission/guest record. Empty plugin build logs do not alone prove completed compilation. Raw remains held for the producing lane's final handoff and assessment. This host preparation runs no eBPF kernel, verifier experiment, bootstrap handoff, Linux closure or BusyBox workload and supplies no WK credit.
 
-No admission or execution outcome was recoverable from the selected retained text. The extract records the available input/storage facts; it cannot support a successful experiment claim.
+Storage, date and raw status are in the [index](INDEX.md). Young raw remains retained. No compiler or guest ran for this data review.
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
-
-Inspection listed 70 regular files and read 14 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
-
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 11.
-
-Table format revision: 2.
-
-CSV extracts: [p-configured-handoff-20261010.001.csv](p-configured-handoff-20261010.001.csv).
+Reader inspection version: 11. Table format revision: 2. Key-data format revision: 2.

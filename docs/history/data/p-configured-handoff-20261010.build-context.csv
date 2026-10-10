@@ -1,0 +1,3 @@
+source,parent,kernel,product_rule,commands
+source-snapshot.json,62a9dd830589a07aeae0f1dc13ccf1b4210ea06e,070ca0e24090c5b801ef2430b8fe1a87b7a513c2,unchanged; configured BTF exposes existing descriptors,
+image-build-commands.json,,,,"[[""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/p-canonical-kops-20261010"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/scripts/pahole-globals.sh"", ""olddefconfig""], [""make"", ""-C"", ""/workspaces/repository/kernel"", ""O=/workspaces/repository/.build/p-canonical-kops-20261010"", ""LLVM=-18"", ""PAHOLE=/workspaces/repository/scripts/pahole-globals.sh"", ""-j6"", ""bzImage""]]"

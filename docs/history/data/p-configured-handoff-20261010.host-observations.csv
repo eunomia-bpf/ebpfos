@@ -1,0 +1,29 @@
+source,line,observation
+catalog.log,1,restore source objects: /workspaces/repository/results/p-string-ports-20261010.tar.gz objects=29
+catalog.log,2,clang++-18 /workspaces/repository/experiments/p-asm-files/rebind-objects.cpp -I/usr/lib/llvm-18/include -std=c++17 -fno-exceptions -funwind-tables -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -L/usr/lib/llvm-18/lib -lLLVM-18 -std=c++17 -O2 -o results/p-configured-handoff-20261010/assembly-input-tools/rebind-objects
+catalog.log,3,matched-source-functions=66
+canonical-lift.log,1,KOperation bindings: 25 matching image descriptors
+canonical-lift.log,2,U_GS_LOCAL_ARITHMETIC sites=0
+canonical-lift.log,3,U_LOCAL_BITS sites=0
+canonical-lift.log,4,U_FRAME_ADDRESSES sites=0
+image-config.log,1,make: Entering directory '/workspaces/repository/kernel'
+image-config.log,2,make[1]: Entering directory '/workspaces/repository/.build/p-canonical-kops-20261010'
+image-config.log,3,  UPD     /workspaces/repository/.build/p-canonical-kops-20261010/Makefile
+image-config.log,4,  HOSTCC  scripts/basic/fixdep
+image-config.log,5,  HOSTCC  scripts/kconfig/conf.o
+image-config.log,6,  HOSTCC  scripts/kconfig/confdata.o
+image-config.log,7,  HOSTCC  scripts/kconfig/expr.o
+image-config.log,8,  LEX     scripts/kconfig/lexer.lex.c
+image-config.log,9,  YACC    scripts/kconfig/parser.tab.[ch]
+image-config.log,10,  HOSTCC  scripts/kconfig/lexer.lex.o
+image-config.log,11,  HOSTCC  scripts/kconfig/menu.o
+image-config.log,12,  HOSTCC  scripts/kconfig/parser.tab.o
+image-config.log,13,  HOSTCC  scripts/kconfig/preprocess.o
+image-config.log,14,  HOSTCC  scripts/kconfig/symbol.o
+image-config.log,15,  HOSTCC  scripts/kconfig/util.o
+image-config.log,16,  HOSTLD  scripts/kconfig/conf
+image-config.log,17,#
+image-config.log,18,# No change to .config
+image-config.log,19,#
+image-config.log,20,make[1]: Leaving directory '/workspaces/repository/.build/p-canonical-kops-20261010'
+image-config.log,21,make: Leaving directory '/workspaces/repository/kernel'
