@@ -14,6 +14,8 @@ The hook sees the destination type/offset/width, not the stored-value register o
 current subprogram. A field table alone cannot establish the design's typed
 memory safety; U owns the model decision, and stock semantics remain required.
 
+The same destination-only gap recurred in U's 2026-10-10 [84fbdb97 control](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97): allowed-field scalar `7` admitted in six processed instructions, while missing/wrong-field controls rejected. All writes were load-only and the unsafe program was never executed. The candidate hook lacked both the value register and current subprogram, refused multi-function writers, and was reversed from the shared kernel tree. Walked BTF destinations also lacked a proved lifetime. See [the report](../../tests/typed-kernel-memory/README.md) and `results/u-typed-memory-20261010.tar.gz`. Four of five distinct real bodies admitted in this diagnostic supplies zero landed WK gain.
+
 ## Root cause
 
 The prototype hook did not receive the stored-value register or current subprogram. A matching destination-field table therefore failed to establish the value contract. The admitted calibration was not executed.
