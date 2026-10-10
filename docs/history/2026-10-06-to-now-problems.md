@@ -8,6 +8,8 @@ The [entry, proof and restart follow-up](2026-10-10-lessons-entry-and-proof-foll
 extends the review through `051ba581`, again keeping the earlier scope fixed.
 The [registration/storage follow-up](2026-10-10-lessons-registration-and-storage-followup.md)
 continues through `92a1b225` without expanding the earlier reports' claims.
+The [ownership/reporting follow-up](2026-10-10-lessons-ownership-and-reporting-followup.md)
+continues through source `aed5879e`, keeping earlier evidence boundaries fixed.
 H1 owns [the pre-October collection](before-2026-10-problems.md); H2 owns
 [October 1–6](2026-10-01-to-06-problems.md). October 6 overlaps deliberately:
 H2 records the abandoned routes, while this review follows the end-state
