@@ -16,7 +16,8 @@ Recorded command/input/tool observations:
 
 - `u-register-feedback-20261004/control891/guest-6/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
 - `u-register-feedback-20261004/control891/guest-5/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
-- `u-register-feedback-20261004/control891/guest-3/guest.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
+- `u-register-feedback-20261004/control891/guest-3/guest.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 22:24:01 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
@@ -45,7 +46,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-register-feedback-20261004/candidate-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-register-feedback-20261004/control-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review

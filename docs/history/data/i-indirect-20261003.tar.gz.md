@@ -13,7 +13,8 @@ From [docs/history/m2-busybox-set-999-cohort.md](../../../docs/history/m2-busybo
 
 Recorded command/input/tool observations:
 
-- `i-indirect-20261003/fixture-full-kvm/guest.log`: Booting from ROM...[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026
+- `i-indirect-20261003/fixture-full-kvm/guest.log`: Booting from ROM...
+[    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026
 - `i-indirect-20261003/fixture-extracted-query-kvm/guest.log`: [    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026
 - `i-indirect-20261003/fixture-nested-kvm/guest.log`: [    0.000000] Linux version 7.1.8-00253-ge2aef8187f19-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #85 SMP PREEMPT_DYNAMIC Sat Oct  3 20:06:34 UTC 2026
 
@@ -44,7 +45,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - i-indirect-20261003/incomplete-step6-full-catalog/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - i-indirect-20261003/step5/native-addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review

@@ -32,7 +32,8 @@ From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](
 Recorded command/input/tool observations:
 
 - `lk-scope-binding-20261005/canonical/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
-- `lk-scope-binding-20261005/canonical/console.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Mon Oct  5 20:19:09 UTC 2026
+- `lk-scope-binding-20261005/canonical/console.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Mon Oct  5 20:19:09 UTC 2026
 - `lk-scope-binding-20261005/canonical/guest-command.txt`: qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 3G -kernel /workspaces/canonical/20261005-09ec4fd40/image.bzImage -initrd /workspaces/repository/.build/lk-component-linker/component-admission/initramfs.gz -append 'console=ttyS0 panic=-1 kunit.enable=0' -nographic -no-reboot
 
 Observed results (source statements, including failed attempts):
@@ -62,7 +63,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - lk-scope-binding-20261005/dispatch/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - lk-scope-binding-20261005/execution/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review

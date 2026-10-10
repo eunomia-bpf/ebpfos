@@ -40,7 +40,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-asm-lifter-20261003/xadd-full/unlifted-opcodes.tsv: 11 rows disagree with the table header
 - p-asm-lifter-20261003/memory-mov-full/unlifted-opcodes.tsv: 11 rows disagree with the table header

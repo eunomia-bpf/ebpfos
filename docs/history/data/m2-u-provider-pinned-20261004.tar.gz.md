@@ -55,7 +55,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m2-u-provider-pinned-20261004/candidate/whole-forms.tsv: 1 rows disagree with the table header
 

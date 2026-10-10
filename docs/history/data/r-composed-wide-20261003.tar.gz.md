@@ -10,8 +10,10 @@ From [docs/history/runtime-before-end-state/composed-abi-check.md](../../../docs
 
 Recorded command/input/tool observations:
 
-- `r-composed-wide-20261003/admitted11/console.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026
-- `r-composed-wide-20261003/llvm-seven-stubs/console.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Sat Oct  3 18:55:33 UTC 2026
+- `r-composed-wide-20261003/admitted11/console.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #15 SMP PREEMPT Sat Oct  3 19:25:43 UTC 2026
+- `r-composed-wide-20261003/llvm-seven-stubs/console.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Sat Oct  3 18:55:33 UTC 2026
 - `r-composed-wide-20261003/debug/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #6 SMP PREEMPT Sat Oct  3 18:44:43 UTC 2026
 
 Observed results (source statements, including failed attempts):
@@ -39,7 +41,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - r-composed-wide-20261003/kop-current.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

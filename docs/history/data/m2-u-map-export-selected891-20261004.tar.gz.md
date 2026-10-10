@@ -42,7 +42,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m2-u-map-export-selected891-20261004/q-pinned-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

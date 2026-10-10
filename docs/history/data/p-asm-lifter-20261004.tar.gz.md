@@ -54,7 +54,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-asm-lifter-20261004/gs-unary/probe-before.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-asm-lifter-20261004/gs-unary/unlifted-opcodes.tsv: 12 rows disagree with the table header

@@ -61,7 +61,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - lk-shared-retained-20261005/execution-full-kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - lk-shared-retained-20261005/execution-kvm/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review

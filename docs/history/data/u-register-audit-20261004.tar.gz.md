@@ -49,7 +49,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-register-audit-20261004/lto-control-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-register-audit-20261004/lto-candidate-kop-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review

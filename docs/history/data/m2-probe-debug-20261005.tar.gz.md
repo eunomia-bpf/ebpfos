@@ -45,7 +45,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m2-probe-debug-20261005/minimal-output.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m2-probe-debug-20261005/image-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review

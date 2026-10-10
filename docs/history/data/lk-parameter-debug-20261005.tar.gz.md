@@ -60,7 +60,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - lk-parameter-debug-20261005/current-only/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - lk-parameter-debug-20261005/execution/test-returns.tsv: no unambiguous named header; cells retained by position, column meanings need review

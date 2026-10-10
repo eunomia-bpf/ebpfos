@@ -19,7 +19,8 @@ From [docs/history/toolchain-before-end-state/lk-native-routes/COORDINATION.md](
 
 Recorded command/input/tool observations:
 
-- `lk-cpp-slots-20261005/kvm-final/console.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #43 SMP PREEMPT Mon Oct  5 04:44:33 UTC 2026
+- `lk-cpp-slots-20261005/kvm-final/console.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #43 SMP PREEMPT Mon Oct  5 04:44:33 UTC 2026
 - `lk-cpp-slots-20261005/kvm-final/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
 - `lk-cpp-slots-20261005/kvm-reload/console.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #43 SMP PREEMPT Mon Oct  5 04:44:33 UTC 2026
 
@@ -50,7 +51,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - lk-cpp-slots-20261005/unit-regression/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

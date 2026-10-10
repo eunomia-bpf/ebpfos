@@ -41,7 +41,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-dynamic-key-audit-20261002/summary.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

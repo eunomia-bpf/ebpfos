@@ -47,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - m3-exact-forwarding-20261004/views/callback-registrations.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - m3-exact-forwarding-20261004/views/unresolved-imports.tsv: no unambiguous named header; cells retained by position, column meanings need review

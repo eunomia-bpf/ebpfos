@@ -17,7 +17,8 @@ From [docs/history/toolchain-before-end-state/orphaned-bindings/p-entry-root/ir-
 Recorded command/input/tool observations:
 
 - `p-ir-debug-linkage-20261002/timer-build/guest.log`: [    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026
-- `p-ir-debug-linkage-20261002/xfrm-build/guest.log`: Booting from ROM...[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026
+- `p-ir-debug-linkage-20261002/xfrm-build/guest.log`: Booting from ROM...
+[    0.000000] Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-nr66j) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT_DYNAMIC Fri Oct  2 04:42:15 UTC 2026
 
 Observed results (source statements, including failed attempts):
 
@@ -46,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - p-ir-debug-linkage-20261002/xfrm-btf-linkage.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - p-ir-debug-linkage-20261002/entry-btf-linkage.tsv: no unambiguous named header; cells retained by position, column meanings need review

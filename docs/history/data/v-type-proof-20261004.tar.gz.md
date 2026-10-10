@@ -47,7 +47,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - v-type-proof-20261004/btf-var-pilot/data-uses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

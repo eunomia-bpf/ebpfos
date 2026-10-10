@@ -42,7 +42,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - i-route-compiler-20261005/candidates.json: JSON parsing failed; preserved diagnostic lines only
 

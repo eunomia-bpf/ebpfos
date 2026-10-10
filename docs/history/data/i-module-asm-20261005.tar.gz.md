@@ -45,7 +45,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - i-module-asm-20261005/base-candidate-sites.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - i-module-asm-20261005/candidate_host-candidate-sites.tsv: no unambiguous named header; cells retained by position, column meanings need review

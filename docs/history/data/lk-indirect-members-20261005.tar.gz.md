@@ -60,7 +60,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - lk-indirect-members-20261005/entry-unit-control/addresses.tsv: no unambiguous named header; cells retained by position, column meanings need review
 

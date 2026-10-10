@@ -24,7 +24,7 @@ Current assessment: the observed outputs remain historical facts for this source
 
 Inspection listed 0 regular files and read 1 selected text members. Images, IR, BTF and objects were not copied. Log extracts use bounded head/tail previews; the CSV coordinates refer to those previews. They preserve key observations rather than large raw logs.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - No regular raw files available in this entry; link targets were not followed.
 

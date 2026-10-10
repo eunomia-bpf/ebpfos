@@ -44,7 +44,7 @@ Reader inspection version: 9.
 
 Table format revision: 2.
 
-Extraction limitations; raw is retained for further review:
+Extraction limitations (current raw availability is recorded in the inventory):
 
 - u-owned-fields-20261004/declarations-with-writers.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - u-owned-fields-20261004/declarations-m3.tsv: no unambiguous named header; cells retained by position, column meanings need review
