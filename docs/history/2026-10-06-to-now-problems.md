@@ -1,5 +1,7 @@
 # October 6–10 problems and lessons
 
+The [machine-extents, record-fields and loop-work follow-up](2026-10-10-lessons-word-and-record-followup.md) continues through source `556ebcd4`: two new traps, five completed records (two selected later-publication supplements) and three related updates. Five existing-file index omissions were restored by hand; its adjacent CSV and compressed checks preserve source, publication and execution boundaries.
+
 The [compiler rewrites, fault reentry and verifier-work follow-up](2026-10-10-lessons-relay-and-reentry-followup.md) continues through source `4f9da7aa`: three new traps, four completed records (two selected later-publication supplements) and three related updates. Seven existing-file index omissions were restored by hand; its adjacent CSV and compressed checks preserve source, publication and execution boundaries.
 
 The [call-effects, guarded-counts and continuing-owners follow-up](2026-10-10-lessons-domains-and-permissions-followup.md) continues through source `73f21d6e`: three new traps, four completed records (one selected later-publication supplement) and three related updates. Four existing-file index lines were restored by hand; the adjacent CSV and compressed checks retain source, publication and execution boundaries.
