@@ -21,6 +21,24 @@ host clocks, not a whole-rerun speedup or new verdicts.
 
 ## Root cause
 
+The later [complete saved-evidence audit and CSV](../history/wk-runs/wk-20261010T132432Z-stream-audit-control.md)
+compares all 42,069 raw members/14,023 stock loads from completed `110731`.
+The production audit previously decompressed each archive for its footer,
+then again for its records and retained the complete decoded archive's logs.
+Streaming complete triplets through `gzip.GzipFile+r|` and draining the footer
+once preserves all member bytes, full audit dictionaries and named deltas.
+Peak process RSS is 6,879,800 versus 4,655,080 KiB; full instrumented clocks
+are 82.483 versus 83.064 seconds, so this establishes a memory reduction,
+not a speedup or changed-rule latency. Interleaved/incomplete records and
+truncated/corrupt trailing footers remain covered in the 53 batch tests.
+Raw: `results/wk-20261010T132432Z/stream-audit-control/`.
+The first comparison recorder relied on `TarFile.name`, which is empty when
+a file object is supplied. Its streaming audit/deltas matched, but it captured
+zero member hashes and failed the member comparison. The failed source/result
+is retained; the corrected recorder tracks the actual open input and reruns
+the streaming arm. Its first clock is diagnostic only. This toolchain fact
+concerns host instrumentation; it grants no compiler or KVM credit.
+
 Inference: materializing the archive repeated compression already performed
 by the cache. ZIP deflate and gzip can retain the same compressed deflate
 bytes; the decoded member and its CRC/size remain unchanged. The new reader

@@ -32,6 +32,28 @@ def previous_value(previous, name, table=False):
     raise FileNotFoundError(path)
 
 
+def load_records(path):
+    """Decode each raw triplet once, including concatenated gzip members."""
+    pending = defaultdict(dict)
+    # gzip.GzipFile supports the cache writer's concatenated members;
+    # tarfile's internal r|gz decoder does not. Stream the decoded tar.
+    with gzip.open(path, 'rb') as stream, tarfile.open(fileobj=stream, mode='r|') as archive:
+        for member in archive:
+            if not member.isfile(): continue
+            name = member.name.removeprefix('./')
+            if '.' not in name: continue
+            index, kind = name.rsplit('.', 1)
+            if not index.isdigit() or kind not in {'json', 'verifier', 'libbpf'}: continue
+            index = int(index)
+            pending[index][kind] = archive.extractfile(member).read()
+            if {'json', 'verifier', 'libbpf'} <= pending[index].keys():
+                yield index, pending.pop(index)
+        # Tar iteration can stop before gzip's footer. Retain the existing
+        # full-stream integrity check, without a second decompression pass.
+        while stream.read(1 << 20): pass
+    yield from pending.items()
+
+
 def audit(run):
     run = Path(run).resolve()
 
@@ -94,22 +116,7 @@ def audit(run):
     archives = rejected = retained = 0
     incomplete_records = []
     for path in sorted((run / 'kvm').glob('*.tar.gz')):
-        # Tar iteration can stop before gzip's footer in an interrupted stream.
-        with gzip.open(path, 'rb') as stream:
-            while stream.read(1 << 20):
-                pass
-        logs = defaultdict(dict)
-        with tarfile.open(path) as archive:
-            for member in archive:
-                if not member.isfile():
-                    continue
-                name = member.name.removeprefix('./')
-                if '.' not in name:
-                    continue
-                index, kind = name.rsplit('.', 1)
-                if index.isdigit() and kind in {'json', 'verifier', 'libbpf'}:
-                    logs[int(index)][kind] = archive.extractfile(member).read()
-        for index, log in logs.items():
+        for index, log in load_records(path):
             if not {'json', 'verifier', 'libbpf'} <= log.keys():
                 assert index in byid and b'Killed' in log.get('libbpf', b'')
                 incomplete_records.append(dict(archive=path.name, load_id=index,

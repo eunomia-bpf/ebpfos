@@ -23,6 +23,31 @@ from retention import RawDirectory, bundle_raw, prune
 from report import compiler_cause, dependency_rank, compiled_binding_rank, previous_reports, comparison_inputs, enrich_compiler_failures, gradient_delta
 
 
+class RawAuditReader(unittest.TestCase):
+    def archive(self,items):
+        stream=io.BytesIO()
+        with tarfile.open(fileobj=stream,mode='w') as archive:
+            for name,data in items:
+                entry=tarfile.TarInfo(name);entry.size=len(data);archive.addfile(entry,io.BytesIO(data))
+        return stream.getvalue()
+    def test_interleaved_triplets_and_incomplete_killed_record(self):
+        items=[('./1.json',b'{"rc":0}'),('./2.verifier',b'reject'),('./1.verifier',b'safe'),('./3.libbpf',b'Killed\n'),('./2.json',b'{"rc":-13}'),('./1.libbpf',b'load'),('./2.libbpf',b'error')]
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'raw.tar.gz';p.write_bytes(gzip.compress(self.archive(items)))
+            self.assertEqual(dict(batch_audit.load_records(p)),{1:dict(json=b'{"rc":0}',verifier=b'safe',libbpf=b'load'),2:dict(json=b'{"rc":-13}',verifier=b'reject',libbpf=b'error'),3:dict(libbpf=b'Killed\n')})
+    def test_concatenated_gzip_members_split_tar_headers_and_bodies(self):
+        decoded=self.archive([('1.json',b'{}'),('1.verifier',b'safe'*700),('1.libbpf',b'load')])
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'packed.tar.gz';p.write_bytes(b''.join(gzip.compress(decoded[i:i+137]) for i in range(0,len(decoded),137)))
+            self.assertEqual(dict(batch_audit.load_records(p)),{1:dict(json=b'{}',verifier=b'safe'*700,libbpf=b'load')})
+    def test_footer_damage_after_tar_end_is_not_silently_accepted(self):
+        encoded=gzip.compress(self.archive([('1.json',b'{}'),('1.verifier',b'safe'),('1.libbpf',b'load')]))
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'bad.tar.gz'
+            for damaged in [encoded[:-4],encoded[:-8]+b'\x00'*8,encoded+gzip.compress(b'trailing stream')[:-4]]:
+                p.write_bytes(damaged)
+                with self.assertRaises((EOFError,gzip.BadGzipFile)):list(batch_audit.load_records(p))
+
 class Results(unittest.TestCase):
     def test_partial_compilation_keeps_completed_success_and_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

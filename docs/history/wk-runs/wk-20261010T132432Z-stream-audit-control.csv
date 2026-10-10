@@ -1,0 +1,96 @@
+scope,name,value,unit,raw
+baseline,full saved-evidence audit,82.48289864789695,seconds,result-baseline.json.gz
+baseline,peak RSS,6879800,KiB,result-baseline.json.gz
+baseline,auxiliary,328,count,comparison.json.gz
+baseline,blocking_callee_rank,1,count,comparison.json.gz
+baseline,cached_load_records,13074,count,comparison.json.gz
+baseline,closure_complete,2659,count,comparison.json.gz
+baseline,closure_fixed_point_rounds,6,count,comparison.json.gz
+baseline,cluster_partition_and_rank,1,count,comparison.json.gz
+baseline,compiled,13896,count,comparison.json.gz
+baseline,compiled_binding_rank,1,count,comparison.json.gz
+baseline,compiler_failures_matching_raw_logs,7196,count,comparison.json.gz
+baseline,failed_body_evidence,1089,count,comparison.json.gz
+baseline,failed_loads_retaining_global_success,209,count,comparison.json.gz
+baseline,first_image_baseline,0,count,comparison.json.gz
+baseline,kvm_archives,9,count,comparison.json.gz
+baseline,kvm_loads,14023,count,comparison.json.gz
+baseline,original,20965,count,comparison.json.gz
+baseline,own_body_admitted,2866,count,comparison.json.gz
+baseline,0.tar.gz bytes,102890369,bytes,members-baseline.json.gz
+baseline,0.tar.gz members,384,count,members-baseline.json.gz
+baseline,1.tar.gz bytes,42670610,bytes,members-baseline.json.gz
+baseline,1.tar.gz members,384,count,members-baseline.json.gz
+baseline,2.tar.gz bytes,380781,bytes,members-baseline.json.gz
+baseline,2.tar.gz members,384,count,members-baseline.json.gz
+baseline,3.tar.gz bytes,201176040,bytes,members-baseline.json.gz
+baseline,3.tar.gz members,384,count,members-baseline.json.gz
+baseline,4.tar.gz bytes,155235184,bytes,members-baseline.json.gz
+baseline,4.tar.gz members,384,count,members-baseline.json.gz
+baseline,5.tar.gz bytes,76737787,bytes,members-baseline.json.gz
+baseline,5.tar.gz members,384,count,members-baseline.json.gz
+baseline,6.tar.gz bytes,105857452,bytes,members-baseline.json.gz
+baseline,6.tar.gz members,384,count,members-baseline.json.gz
+baseline,7.tar.gz bytes,20370428,bytes,members-baseline.json.gz
+baseline,7.tar.gz members,159,count,members-baseline.json.gz
+baseline,cached.tar.gz bytes,2253321804,bytes,members-baseline.json.gz
+baseline,cached.tar.gz members,39222,count,members-baseline.json.gz
+streaming,full saved-evidence audit,83.06402102857828,seconds,result-candidate.json.gz
+streaming,peak RSS,4655080,KiB,result-candidate.json.gz
+streaming,auxiliary,328,count,comparison.json.gz
+streaming,blocking_callee_rank,1,count,comparison.json.gz
+streaming,cached_load_records,13074,count,comparison.json.gz
+streaming,closure_complete,2659,count,comparison.json.gz
+streaming,closure_fixed_point_rounds,6,count,comparison.json.gz
+streaming,cluster_partition_and_rank,1,count,comparison.json.gz
+streaming,compiled,13896,count,comparison.json.gz
+streaming,compiled_binding_rank,1,count,comparison.json.gz
+streaming,compiler_failures_matching_raw_logs,7196,count,comparison.json.gz
+streaming,failed_body_evidence,1089,count,comparison.json.gz
+streaming,failed_loads_retaining_global_success,209,count,comparison.json.gz
+streaming,first_image_baseline,0,count,comparison.json.gz
+streaming,kvm_archives,9,count,comparison.json.gz
+streaming,kvm_loads,14023,count,comparison.json.gz
+streaming,original,20965,count,comparison.json.gz
+streaming,own_body_admitted,2866,count,comparison.json.gz
+streaming,0.tar.gz bytes,102890369,bytes,members-candidate.json.gz
+streaming,0.tar.gz members,384,count,members-candidate.json.gz
+streaming,1.tar.gz bytes,42670610,bytes,members-candidate.json.gz
+streaming,1.tar.gz members,384,count,members-candidate.json.gz
+streaming,2.tar.gz bytes,380781,bytes,members-candidate.json.gz
+streaming,2.tar.gz members,384,count,members-candidate.json.gz
+streaming,3.tar.gz bytes,201176040,bytes,members-candidate.json.gz
+streaming,3.tar.gz members,384,count,members-candidate.json.gz
+streaming,4.tar.gz bytes,155235184,bytes,members-candidate.json.gz
+streaming,4.tar.gz members,384,count,members-candidate.json.gz
+streaming,5.tar.gz bytes,76737787,bytes,members-candidate.json.gz
+streaming,5.tar.gz members,384,count,members-candidate.json.gz
+streaming,6.tar.gz bytes,105857452,bytes,members-candidate.json.gz
+streaming,6.tar.gz members,384,count,members-candidate.json.gz
+streaming,7.tar.gz bytes,20370428,bytes,members-candidate.json.gz
+streaming,7.tar.gz members,159,count,members-candidate.json.gz
+streaming,cached.tar.gz bytes,2253321804,bytes,members-candidate.json.gz
+streaming,cached.tar.gz members,39222,count,members-candidate.json.gz
+comparison,audit_equal,1,count,comparison.json.gz
+comparison,delta_equal,1,count,comparison.json.gz
+comparison,all_member_bytes_equal,1,count,comparison.json.gz
+same completed baseline delta,admitted gained,10,count,comparison.json.gz
+same completed baseline delta,admitted lost,0,count,comparison.json.gz
+same completed baseline delta,admitted net,10,count,comparison.json.gz
+same completed baseline delta,closure_complete gained,9,count,comparison.json.gz
+same completed baseline delta,closure_complete lost,0,count,comparison.json.gz
+same completed baseline delta,closure_complete net,9,count,comparison.json.gz
+same completed baseline delta,compiled gained,14,count,comparison.json.gz
+same completed baseline delta,compiled lost,3,count,comparison.json.gz
+same completed baseline delta,compiled net,11,count,comparison.json.gz
+diagnostic first streaming arm,member recorder captured,0,members,first-result-candidate.json.gz
+verification,batch test exit,0,exit status,tests.json.gz
+verification,batch tests,53,tests,tests.json.gz
+operations,compiler calls,0,count,comparison.json.gz
+operations,new KVM calls,0,count,comparison.json.gz
+source completed run,original functions,20965,count,comparison.json.gz
+source completed run,auxiliary functions,328,count,comparison.json.gz
+source completed run,stock load records,14023,count,comparison.json.gz
+source completed run,raw member bytes,2958640455,bytes,comparison.json.gz
+source,canonical current,experiments/wk-whole-kernel/audit.py,path,comparison.json.gz
+source,candidate recorded,results/wk-20261010T132432Z/stream-audit-control/audit-candidate.py.gz,path,comparison.json.gz
