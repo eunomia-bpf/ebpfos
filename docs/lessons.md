@@ -224,6 +224,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A finite model was not a compiled switching proof](lessons/switching-proof-scope.md) — Conditional models exposed obligations before any complete subsystem executed.
 - [Copying matching fields did not preserve their state meaning](lessons/state-layout-versus-meaning.md) — Equal-layout counter reversal passed copying and loading but failed the FIFO invariant.
 - [Rollback from a stale snapshot lost completed work](lessons/switching-rollback-state.md) — Abort must preserve post-drain state and new arrivals.
+- [Clearing drain state suppressed the final reader’s wakeup](lessons/gate-abort-final-wakeup.md) — An aborted drain retained a sleeping waiter after its admission flag cleared.
 - [Unregistering callbacks did not retire every code reference](lessons/effect-ledger-retirement.md) — Queued, executing and rearming effects needed separate holders and inverses.
 - [Opaque pointers hid incompatible source layouts](lessons/stale-pointee-layouts.md) — Equal entry ABIs and equal record sizes did not make linked callers compatible.
 - [Separate LLVM identities falsely rejected equivalent unit types](lessons/llvm-unit-type-identity.md) — Structural ABI and constant mapping distinguished equivalence from compiler object identity.
@@ -377,6 +378,8 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An unknown workload generated an empty passing comparison](lessons/empty-workload-oracle.md) — Warning with status zero let a misspelled kind compare two empty traces.
 - [Background packets contaminated a deterministic network oracle](lessons/network-background-counters.md) — Device counters included ARP and IPv6 frames outside the submitted trace.
 - [Call-shape and noisy timings did not establish product speed](lessons/performance-attribution.md) — Clock selection, baseline compilation and workload windows affected comparisons.
+- [Four CPU workers did not necessarily execute concurrently](lessons/concurrent-worker-overlap.md) — Independently launched pinned processes lacked a common execution interval.
+- [Dividing a wrapped checksum lost the function’s return bits](lessons/wrapped-checksum-return-oracle.md) — A modular sum could not recover an arbitrary full-width return by division.
 - [Resident copies of one BPF object reversed the timing comparison](lessons/px2-resident-jit-timing-spread.md) — Narrow timing spreads within each unchanged code copy missed a larger variation between loaded copies.
 - [Experiment caches had to retain the actual stock evidence](lessons/offline-cache-validity.md) — Unchanged source labels were insufficient for safe verdict reuse.
 - [Direct binding and retirement are different performance questions](lessons/px1-direct-binding-retirement-cost.md) — cheap ordinary direct dispatch and expensive patch/drain work are separate performance properties.
