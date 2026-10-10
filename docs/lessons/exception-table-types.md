@@ -8,6 +8,20 @@ The starting lessons cites [7ebc90da](https://github.com/eunomia-bpf/ebpfos/comm
 
 ## Root cause
 
+SC's 2026-10-10 source-effect check found that a register-only opcode is not
+enough to exclude a callback-storage write. Unchecked MSR types 8/9 execute
+logging and stack reporting in `arch/x86/mm/extable.c:ex_handler_msr`; safe
+types 10/11 update saved register outputs and the continuation instead.
+The C++ MC effect analysis validates the packed type/register data, matching
+instruction and continuation boundaries before excluding the safe forms.
+It retains unchecked/MCE handlers and real writes. In a scoped canonical
+comparison, two of 27 sites changed, with all source calls preserved.
+Host controls and the product build passed; KVM and WK acceptance are pending.
+Evidence: [SC analysis and CSV](../../experiments/sc-static-calls/safe-msr-effects.md),
+`results/sc-safe-msr-effects-20261010.tar.gz` (`checks.json`, paired effects,
+native handler excerpt and compiler-control logs). This classifies effects;
+it does not implement instruction execution or fault recovery.
+
 Inference: common metadata syntax encouraged a common fixup interpretation, although the kernel headers assign distinct semantics.
 
 The 2026-10-10 scoped `sized_strscpy` check separates descriptor availability from recovery implementation. Canonical BTF binds 25 descriptors and lacks `fault_mov64`; the existing L1 `fa4111f7e` binds 59, supplies it, and the same extracted body compiles. Stock KVM on that matching L1 then rejects the named body at instruction 21: `R2 pointer arithmetic on mem_or_null prohibited, null-check it first`. The remaining failure is pointer typing, not a missing MOV rule. Evidence: `results/p-regression-routing-20261010.tar.gz` (`summary.json`, `matching-l1.json`, `sized-verdict.json`, raw KVM records). This is a load-only result, with zero new admissions; the alternate image is not the canonical WK headline.

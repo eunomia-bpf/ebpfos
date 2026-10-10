@@ -36,7 +36,7 @@ struct AssemblyControlStreamer final : llvm::MCStreamer {
   void changeSection(llvm::MCSection *section,const llvm::MCExpr *subsection) override {
     auto name=section->getName();
     valid &= !subsection && (name==".text" || name==".altinstr_replacement" || name==".altinstr_aux" ||
-      name==".altinstructions" || name==".discard.annotate_data");
+      name==".altinstructions" || name==".discard.annotate_data" || name=="__ex_table");
   }
   void emitBytes(llvm::StringRef) override {literalExecutable |= executable();}
   void emitValueImpl(const llvm::MCExpr *,unsigned,llvm::SMLoc) override {valid &= !executable();}
@@ -87,6 +87,18 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
   auto records=asm_lifter::readLinuxSections(object);
   if(!records){consumeError(records.takeError());return false;}
   if(records->empty() && !exitLabels && !streamer.literalExecutable)return false;
+  // Linux's safe MSR handlers only change the saved register results and
+  // continuation (arch/x86/mm/extable.c: ex_handler_msr, safe=true).
+  // Unchecked and MCE handlers can log or invoke other code: retain their
+  // unknown memory effects. The packed record's register selector is the
+  // only permitted extra data; flags and immediates are different semantics.
+  std::map<std::pair<object::SectionRef,uint64_t>,unsigned> safeMsrSites;
+  for(auto &record:*records)if(record.kind=="__ex_table") {
+    unsigned type=record.data&0xff,reg=(record.data>>8)&15;
+    if((type!=10 && type!=11) || (record.data&~0x0fffU) || reg==4 ||
+       !safeMsrSites.emplace(std::make_pair(record.original.section,record.original.offset),type).second)
+      return false;
+  }
   struct Instruction {object::SectionRef section;uint64_t offset,size;MCInst code;};
   std::vector<Instruction> instructions;
   std::map<object::SectionRef,std::set<uint64_t>> boundaries;
@@ -103,7 +115,11 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
         MCInst code;uint64_t size=0;
         if(!decoder.decode(bytes.drop_front(offset),offset,code,size) || size>bytes.size()-offset)return false;
         auto &desc=decoder.opcodes->get(code.getOpcode());auto opcode=decoder.opcodes->getName(code.getOpcode());
-        bool state=assemblyAddresslessState(opcode) || opcode=="TRAP";
+        auto fault=safeMsrSites.find({section,offset});
+        bool safeMsr=fault!=safeMsrSites.end() &&
+          opcode==(fault->second==10 ? "WRMSR" : "RDMSR");
+        if(fault!=safeMsrSites.end() && !safeMsr)return false;
+        bool state=assemblyAddresslessState(opcode) || opcode=="TRAP" || safeMsr;
         if(desc.isCall() || desc.isReturn() || desc.isIndirectBranch() ||
            ((desc.hasUnmodeledSideEffects() || desc.isTrap() || desc.mayStore()) && !state))return false;
         reads|=!state && desc.mayLoad();
@@ -114,6 +130,8 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
     } else if(*name==".discard.annotate_data") {
       if((flags & (ELF::SHF_ALLOC|ELF::SHF_WRITE|ELF::SHF_EXECINSTR)) || section.getSize()%8)return false;
       annotationSection=section;
+    } else if(*name=="__ex_table") {
+      if((flags & (ELF::SHF_WRITE|ELF::SHF_EXECINSTR)) || !section.getSize() || section.getSize()%12)return false;
     } else if(section.getSize() && (flags & (ELF::SHF_ALLOC|ELF::SHF_EXECINSTR)))return false;
   }
   if(!textSection)return false;
@@ -127,6 +145,12 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
     return found!=boundaries.end() && found->second.count(location.offset);
   };
   for(auto &record:*records) {
+    if(record.kind=="__ex_table") {
+      if(record.original.section!=*textSection || record.replacement.section!=*textSection ||
+         !boundary(record.original) || !boundary(record.replacement) ||
+         record.original.offset==textSection->getSize())return false;
+      continue;
+    }
     if(record.kind!=".altinstructions" || record.original.section!=*textSection ||
        cantFail(record.replacement.section.getName())!=".altinstr_replacement" ||
        (record.data>>16)&~1U ||
@@ -147,6 +171,8 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
        target.offset<record.original.offset+record.originalLength)return false;
     return true;
   };
+  for(auto &record:*records)if(record.kind=="__ex_table" &&
+      (!safeDestination(record.original) || !safeDestination(record.replacement)))return false;
   if(annotationSection)for(uint64_t offset=0;offset<annotationSection->getSize();offset+=8) {
     auto target=asm_lifter::relativeSectionField(object,*annotationSection,offset,4);
     if(!target){consumeError(target.takeError());return false;}
@@ -158,9 +184,10 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
     for(auto relocation:section.relocations()) {
       if(*relocated==object.section_end())return false;
       auto target=**relocated;auto name=cantFail(target.getName());auto offset=relocation.getOffset();
-      if(name==".altinstructions" || name==".discard.annotate_data") {
-        unsigned stride=name==".altinstructions"?14:8;
-        if(relocation.getType()!=ELF::R_X86_64_PC32 || (offset%stride!=0 && !(stride==14 && offset%stride==4)))return false;
+      if(name==".altinstructions" || name==".discard.annotate_data" || name=="__ex_table") {
+        unsigned stride=name==".altinstructions"?14:name=="__ex_table"?12:8;
+        if(relocation.getType()!=ELF::R_X86_64_PC32 ||
+           (offset%stride!=0 && !((stride==14 || stride==12) && offset%stride==4)))return false;
       } else if(!boundaries.count(target) ||
                 !relocations.emplace(std::make_pair(target,offset),relocation).second)return false;
     }

@@ -53,6 +53,35 @@ int main() {
   auto portMemory=portCall->getMemoryEffects();auto portAttributes=portCall->getAttributes();
   assert(ebpfos::assemblyMemoryEffects(*portCall) && portCall->getMemoryEffects()==portMemory &&
     portCall->getAttributes()==portAttributes && cast<InlineAsm>(portCall->getCalledOperand())->hasSideEffects());
+  auto msrRecord=[](StringRef instruction,unsigned data,StringRef origin="1b",StringRef resume="2b") {
+    return (Twine("1: ")+instruction+"; xorl %ebx,%ebx\n2:\n"
+      ".pushsection __ex_table,\"aM\",@progbits,12\n.balign 4\n.long ("+origin+") - .\n.long ("+
+      resume+") - .\n.long "+Twine(data)+"\n.popsection\n").str();
+  };
+  // Include the actual fault continuation, not just the register opcode.
+  // Safe handlers change saved outputs only; unchecked/MCE handlers may log.
+  for(unsigned reg=0;reg<16;++reg)if(reg!=4)for(auto type:{10U,11U}) {
+    auto value=effects(msrRecord(type==10 ? "wrmsr" : "rdmsr",type|(reg<<8)));
+    assert(value && !value->reads && !value->writes && !value->unknownReads && !value->unknownWrites);
+  }
+  for(unsigned type:{8U,9U,12U,13U,1U,7U,20U,0U,255U})
+    assert(!effects(msrRecord(type==8 || type==12 ? "wrmsr" : "rdmsr",type)));
+  for(unsigned data:{10U|(4U<<8),11U|(4U<<8),11U|(1U<<12),10U|(1U<<16)})
+    assert(!effects(msrRecord((data&255)==10 ? "wrmsr" : "rdmsr",data)));
+  for(auto text:{msrRecord("rdmsr",10),msrRecord("wrmsr",11),msrRecord("nop",11),
+      msrRecord("rdmsr",11,"1b+1"),msrRecord("rdmsr",11,"2b"),
+      msrRecord("rdmsr",11,"1b","1b+1"),msrRecord("rdmsr",11,"1b","unavailable"),
+      msrRecord("rdmsr; movq %rax,(%rbx)",11),msrRecord("rdmsr; callq target",11),
+      msrRecord("rdmsr; rdmsr",11),msrRecord("rdmsr",11)+".pushsection __ex_table,\"aM\",@progbits,12\n.byte 0\n.popsection\n"})
+    assert(!effects(text));
+  assert(!effects("rdmsr") && !effects("wrmsr"));
+  // Reads remain effects even when both MSR success and fault are data-only.
+  auto safeRead=effects(msrRecord("rdmsr; movq (%rax),%rbx",11));
+  assert(safeRead && safeRead->reads && safeRead->unknownReads && !safeRead->writes);
+  auto *safeMsrCall=builder.CreateCall(InlineAsm::get(signature,msrRecord("rdmsr",11),"~{memory}",true));
+  auto safeMemory=safeMsrCall->getMemoryEffects();auto safeAttributes=safeMsrCall->getAttributes();
+  assert(ebpfos::assemblyMemoryEffects(*safeMsrCall) && safeMsrCall->getMemoryEffects()==safeMemory &&
+    safeMsrCall->getAttributes()==safeAttributes && cast<InlineAsm>(safeMsrCall->getCalledOperand())->hasSideEffects());
   for(StringRef text:{"cpuid; movq %rax, (%rbx)","rdtscp; movq %rax, (%rcx)",
       "rdpmc; movq %rdx, (%rax)"}) {
     auto value=effects(text);
