@@ -1,7 +1,47 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Generic controls: immutable integer cells and pointers to real mutable data.
 typedef unsigned long word;
-#ifdef NARROW_ARGUMENT_TABLES
+#ifdef NESTED_POINTER_TABLES
+static const word nested_a[8] = {11, 23, 37, 41, 59, 61, 73, 89};
+static const word nested_b[8] = {101, 103, 107, 109, 113, 127, 131, 137};
+static const word nested_c[8] = {149, 151, 157, 163, 167, 173, 179, 181};
+static const word *const nested_small[3][4] = {
+  {0, nested_a, nested_b, 0},
+  {nested_c, nested_b, 0, nested_a},
+  {nested_b, 0, nested_c, nested_a},
+};
+static const word *const nested_large[32][4] = {
+  [0] = {0, nested_a, nested_b, 0},
+  [2] = {nested_c, nested_b, 0, nested_a},
+  [7] = {nested_b, 0, nested_c, nested_a},
+  [11] = {nested_a, nested_b, nested_c, 0},
+  [16] = {nested_b, nested_b, nested_b, nested_b},
+  [23] = {nested_c, nested_c, nested_c, nested_c},
+  [31] = {nested_a, nested_b, nested_c, nested_a},
+};
+__attribute__((noinline)) word nested_lookup_small(word row, word column, word index) {
+  const word *p = nested_small[row][column];
+  return p ? p[index & 7] : 0;
+}
+__attribute__((noinline)) word nested_lookup_large(word row, word column, word index) {
+  const word *p = nested_large[row][column];
+  return p ? p[index & 7] : 0;
+}
+__attribute__((noinline)) word nested_row_first(word row, word index) {
+  const word *p = nested_large[row][0];
+  return p ? p[index & 7] : 0;
+}
+struct request { word input[5], result; };
+__attribute__((section("syscall"), used)) int __v_scalar_driver(struct request *request) {
+  word a = nested_lookup_small(request->input[0] % 3, request->input[1] & 3, request->input[2]);
+  word b = nested_lookup_large(request->input[3] & 31, request->input[4] & 3, request->input[2]);
+  word c = nested_row_first(request->input[0] & 31, request->input[1]);
+  request->input[3] = a;
+  request->input[4] = b;
+  request->result = a + 17*b + 31*c;
+  return 0;
+}
+#elif defined(NARROW_ARGUMENT_TABLES)
 static const word argument_table[256] = {
   15395015496443279235UL, 5445252989485370262UL, 16845967800252387241UL, 1080996038342198204UL,
   12500853346511046615UL, 14029686561584897002UL, 6983622182922117117UL, 9665359310387663632UL,

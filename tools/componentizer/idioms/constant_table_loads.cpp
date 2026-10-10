@@ -6,6 +6,7 @@
 #include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Operator.h"
+#include "llvm/IR/ValueHandle.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/JSON.h"
@@ -34,34 +35,65 @@ struct Table {
   uint64_t stride;
   SmallVector<Constant *, 32> values;
   SmallVector<bool, 32> reachable;
+  SmallVector<std::pair<WeakTrackingVH, uint64_t>, 4> terms;
+  bool nested = false;
 };
 std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
   if (load.isVolatile() || load.isAtomic() || load.getPointerAddressSpace() != 0)
     return std::nullopt;
   auto *address = dyn_cast<GEPOperator>(load.getPointerOperand());
-  if (!address || address->getNumIndices() != 2) return std::nullopt;
+  if (!address || address->getNumIndices() < 2) return std::nullopt;
   auto *global = dyn_cast<GlobalVariable>(address->getPointerOperand());
   auto *array = global ? dyn_cast<ArrayType>(global->getValueType()) : nullptr;
   auto *first = dyn_cast<ConstantInt>(address->getOperand(1));
   if (!array || !global->isConstant() || !global->hasDefinitiveInitializer() ||
       global->isThreadLocal() || global->getAddressSpace() != 0 ||
       address->getSourceElementType() != array || !first || !first->isZero() ||
-      !array->getNumElements() ||
-      load.getType() != array->getElementType()) return std::nullopt;
+      !array->getNumElements()) return std::nullopt;
   auto *type = load.getType();
   if (!((type->isIntegerTy() && type->getIntegerBitWidth() <= 64) ||
         (type->isPointerTy() && type->getPointerAddressSpace() == 0))) return std::nullopt;
-  // Narrow integer cells fit several logical values in one scalar word.
-  // Keep the existing 32-word selection budget; pointer tables are unchanged.
+  // Flatten only arrays of the exact loaded scalar type. A load at a row
+  // address reads its first scalar cell; it need not spell trailing zeroes.
+  SmallVector<ArrayType *, 4> dimensions;
+  Type *leaf = array;
+  uint64_t count = 1;
+  while (auto *dimension = dyn_cast<ArrayType>(leaf)) {
+    if (!dimension->getNumElements() || dimension->getNumElements() > 2048 / count)
+      return std::nullopt;
+    count *= dimension->getNumElements();
+    dimensions.push_back(dimension);
+    leaf = dimension->getElementType();
+  }
+  if (leaf != type || address->getNumIndices() > dimensions.size() + 1)
+    return std::nullopt;
+  // Scalar words keep their existing budget. Nested pointer tables have at
+  // most 128 cells, with adjacent equal cells sharing one branch. All results
+  // remain original constant data addresses; no memory contract is introduced.
   unsigned cells = type->isIntegerTy() && isPowerOf2_64(type->getIntegerBitWidth()) ?
       64 / type->getIntegerBitWidth() : 1;
-  if (divideCeil(array->getNumElements(), uint64_t(cells)) > 32) return std::nullopt;
+  bool nested = dimensions.size() > 1;
+  unsigned limit = nested && type->isPointerTy() ? 128 : 32;
+  if (divideCeil(count, uint64_t(cells)) > limit) return std::nullopt;
   auto stride = layout.getTypeAllocSize(type);
   if (stride.isScalable() || !isPowerOf2_64(stride.getFixedValue()) ||
       stride.getFixedValue() > 8) return std::nullopt;
-  Table result{address->getOperand(2), stride.getFixedValue(), {}, {}};
-  for (unsigned i = 0; i < array->getNumElements(); ++i) {
-    Constant *value = global->getInitializer()->getAggregateElement(i);
+  Table result{nullptr, stride.getFixedValue(), {}, {}, {}, nested};
+  uint64_t scale = count;
+  for (unsigned i = 0; i < address->getNumIndices() - 1; ++i) {
+    scale /= dimensions[i]->getNumElements();
+    result.terms.emplace_back(address->getOperand(i + 2), scale);
+  }
+  if (result.terms.size() == 1 && result.terms[0].second == 1)
+    result.index = result.terms[0].first;
+  for (unsigned i = 0; i < count; ++i) {
+    Constant *value = global->getInitializer();
+    uint64_t remaining = i, divisor = count;
+    for (ArrayType *dimension : dimensions) {
+      divisor /= dimension->getNumElements();
+      value = value ? value->getAggregateElement(unsigned(remaining / divisor)) : nullptr;
+      remaining %= divisor;
+    }
     if (!value || value->getType() != type ||
         (type->isIntegerTy() && !isa<ConstantInt>(value))) return std::nullopt;
     if (type->isPointerTy()) {
@@ -77,6 +109,9 @@ std::optional<Table> table(LoadInst &load, const DataLayout &layout) {
   // than the GEP multiplication period can wrap onto an element: do not
   // discard such an alternative from a comparison with the unwrapped index.
   Value *key = result.index;
+  // Multi-index address arithmetic is normalized as one modular byte offset.
+  // Do not assume each separate source index stays inside its row.
+  if (!key) return result;
   bool signedIndex = true; // GEP sign-extends its index.
   if (auto *extend = dyn_cast<CastInst>(key)) {
     if (isa<ZExtInst>(extend) || isa<SExtInst>(extend)) {
@@ -119,7 +154,10 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
       for (auto &[load, sourceValue] : loads) {
         Table *source = &sourceValue;
         IRBuilder<> builder(load); builder.SetCurrentDebugLocation(load->getDebugLoc());
-        Value *index = builder.CreateSExtOrTrunc(source->index, builder.getInt64Ty());
+        Value *index = builder.getInt64(0);
+        for (auto [term, scale] : source->terms)
+          index = builder.CreateAdd(index, builder.CreateMul(
+              builder.CreateSExtOrTrunc(term, builder.getInt64Ty()), builder.getInt64(scale)));
         // GEP multiplication wraps at the index width when it is not inbounds.
         // Huge indices can therefore name a real element. Normalize that
         // arithmetic, rather than assuming the source index is in range.
@@ -181,12 +219,21 @@ struct ConstantTables : PassInfoMixin<ConstantTables> {
           BasicBlock *next = before;
           for (unsigned i = 0; i < source->values.size(); ++i) {
             if (!source->reachable[i]) continue;
+            unsigned end = i + 1;
+            if (source->nested) {
+              if (source->values[i] == fallback) continue;
+              while (end < source->values.size() && source->reachable[end] &&
+                  source->values[end] == source->values[i]) ++end;
+            }
             auto *yes = BasicBlock::Create(module.getContext(), "table.element", &function, after);
             auto *no = BasicBlock::Create(module.getContext(), "table.next", &function, after);
             builder.SetInsertPoint(next);
-            builder.CreateCondBr(builder.CreateICmpEQ(index, builder.getInt64(i)), yes, no);
+            Value *condition = end == i + 1 ? builder.CreateICmpEQ(index, builder.getInt64(i)) :
+                builder.CreateICmpULT(builder.CreateSub(index, builder.getInt64(i)), builder.getInt64(end - i));
+            builder.CreateCondBr(condition, yes, no);
             builder.SetInsertPoint(yes); builder.CreateBr(after);
             phi->addIncoming(source->values[i], yes); next = no;
+            i = end - 1;
           }
           builder.SetInsertPoint(next); builder.CreateBr(after);
           phi->addIncoming(cast<Constant>(result), next); result = phi; ++pointers;
