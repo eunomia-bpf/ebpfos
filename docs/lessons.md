@@ -53,6 +53,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Kernel module flags misaligned the separate userspace oracle](lessons/native-oracle-module-stack-alignment.md) — The kernel’s eight-byte stack override was incompatible with the wrapper’s libc calls.
 - [Weak alignment split a full-width per-CPU read](lessons/source-load-width-and-alignment.md) — Alignment one changed a source eight-byte GS read into byte loads.
 - [LLVM inbounds did not bound a native array member](lessons/array-member-bounds-versus-allocation.md) — A variable address could reach an adjacent callback while remaining inside its allocation.
+- [The generated global’s unnamed parameter invalidated program BTF](lessons/unnamed-btf-function-parameters.md) — A wrapper’s missing parameter metadata caused libbpf to discard the typed-contract experiment.
 
 
 ## Verification model
@@ -159,6 +160,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [An unused post-destroy lookup had disabled the baseline’s normal cache](lessons/sandboxfs-baseline-cache-ttl.md) — Immediate disappearance was outside the Bazel workload but forced sandboxfs metadata caching off.
 - [The FUSE baseline cached more than the focal policy objects](lessons/fuse-cache-scope-confound.md) — Alternating boots could not remove a systematic lower-filesystem and page-fault asymmetry.
 - [Recording teardown did not establish when it happened](lessons/continuation-teardown-event-order.md) — The descriptor-continuation oracle needed teardown between directory open and the first relative operation.
+- [A typed helper result did not prove single-instruction emission](lessons/typed-helper-versus-instruction-emission.md) — The per-CPU control’s JIT still called a native selector despite accepted pointer typing.
 
 
 ## Infrastructure
@@ -204,6 +206,7 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [A PTY put the VM launcher into a stopped process group](lessons/pty-background-guest-launch.md) — The timeout expired without guest execution because QEMU inherited a controlling terminal.
 - [The guest root did not provide a writable mountpoint parent](lessons/guest-mountpoint-parent.md) — The portal preflight failed before either controller when it tried to create a directory under /mnt.
 - [A raw BTF fixture did not tell libbpf its pointer width](lessons/raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
+- [An L1 image from another configuration had different source layouts](lessons/configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
 
 
 ## Process

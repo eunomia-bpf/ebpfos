@@ -18,27 +18,9 @@ pointer updates or per-function authority. Deprecated walked BTF pointers
 also do not establish destination lifetime. Keep this as an open model problem,
 not a new narrow contract or a union of functions' permissions.
 
-The same raw archive preserves setup traps and their corrections:
+The control's setup and emission findings have their own files: [configuration/layout cohort](configured-btf-layout-cohort.md), [named BTF parameters](unnamed-btf-function-parameters.md), [userspace oracle stack alignment](native-oracle-module-stack-alignment.md), [source read width/alignment](source-load-width-and-alignment.md), and [typed helpers versus emitted instructions](typed-helper-versus-instruction-emission.md). The unsafe admitted pointer-store recurrence is recorded with the [field-value safety lesson](px2-field-authority-value-type.md).
 
-- Reusing a NET-enabled L1 build for the NET-disabled canonical cohort changed
-  BTF layouts. The final configuration hashes are identical; early missing
-  field descriptions are not model verdicts.
-- A generated global entry without a named BTF parameter made BTF loading
-  fail. Libbpf silently retried without BTF, so load success did not prove
-  global typed arguments. The corrected entry names `ctx`, and the diagnostic
-  refuses a load whose BTF was discarded.
-- Kernel IR's `override-stack-alignment=8` misaligned the native oracle's libc
-  call and produced SIGSEGV before its first output. Removing that module flag
-  for the separate userspace wrapper restored SysV alignment and 64 matching
-  KVM outputs; source function instructions/layouts remain unchanged.
-- Alignment one split an original GS eight-byte read into byte loads. Retaining
-  the source object's alignment restored the full-width read. Exported JIT
-  still calls the stock selector helper: helper typing is not evidence of a
-  single-instruction KOperation.
-
-Evidence: `results/u-typed-memory-20261010.tar.gz` (failed attempts, corrected
-serial/verifier logs, configuration identity, full-width final BPF code and JIT
-exports), retained `results/u-typed-memory-20261010/summary.json`.
+Evidence: [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97), `results/u-typed-memory-20261010.tar.gz` (failed attempts, corrected serial/verifier logs, configuration identity, BPF and JIT exports), retained `results/u-typed-memory-20261010/summary.json`.
 
 ## Root cause
 

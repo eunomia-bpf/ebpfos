@@ -1,0 +1,27 @@
+# The generated global’s unnamed parameter invalidated program BTF
+
+A generated global entry can have usable LLVM argument types yet fail program-BTF validation when the required parameter description is missing. Successful fallback loading then tests a different verification mode.
+
+## What happened
+
+On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) records typed-memory global wrappers without a named BTF parameter failing BTF load. Libbpf retried without BTF. Naming the parameter `ctx` in [LLVM debug metadata](../../tests/typed-kernel-memory/prepare.cpp) fixed the description; the corrected diagnostic rejects any load with discarded BTF. Evidence: failed/corrected logs in `results/u-typed-memory-20261010.tar.gz` and [the report](../../tests/typed-kernel-memory/README.md). The independently checked globals are distinct from the earlier fallback loads.
+
+## Root cause
+
+The wrapper emitted the function prototype without the parameter metadata needed for this global definition. Optional BTF fallback concealed that prerequisite if only the final load status was inspected.
+
+## Options and trade-offs
+
+Emitting the actual named parameter through LLVM APIs is small compiler-API work and preserves the wrapper’s semantics. Removing BTF can support ordinary caller-context programs but changes the independent-global question. Requiring intact BTF in this diagnostic catches the observed bug without granting authority or adding a product admission policy. It fits P2/P3/P4; no speedup follows.
+
+## Decision and rule location
+
+The [diagnostic preparer](../../tests/typed-kernel-memory/prepare.cpp) owns complete wrapper metadata. [Design Verification](../design.md) owns typed contracts; the [fallback lesson](px2-optional-program-btf.md) owns interpretation of fallback evidence.
+
+## Notice it early
+
+Validate the emitted FUNC/FUNC_PROTO argument names and inspect libbpf’s original BTF error before counting global admission.
+
+## Related lessons
+
+[px2 optional program btf](px2-optional-program-btf.md), [global verification attribution](global-verification-attribution.md), [debug type recovery](debug-type-recovery.md).
