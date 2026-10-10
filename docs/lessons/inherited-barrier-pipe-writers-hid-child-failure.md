@@ -21,3 +21,27 @@ The historical controller closed unused ends. [AGENTS.md Execution evidence](../
 ## Notice it early
 
 Make one child fail before signaling ready. Verify the parent sees EOF or the specific error promptly, and list every process retaining a writer.
+
+## A native observer also kept a writer alive
+
+The later [pipe growth/restore prototype](../../experiments/proto/pipe-growth-restore/analysis.md)
+records an actual timeout with the same hidden-writer lifetime problem.
+`results/px1-pipe-growth-restore-20261010b/` built successfully, then reached
+the 120-second KVM deadline without a case record or guest exit. The observer
+kept an `fget` reference to the writer file until `FINISH`, while the client
+called `FINISH` only after closing its descriptor and draining to EOF.
+That retained file reference prevented final writer release. The blocked
+stage is source-derived; the failed console supplies no snapshot counters.
+
+The corrected observer releases its writer reference immediately after the
+worker has actually joined. Its reader reference still permits later
+snapshots without keeping the write end open. The unchanged client then
+passes all 36 cases and observes 36 EOFs in the third run. The original
+module/client, actual timeout exception and both consoles remain compressed,
+with failure and case data in the adjacent 41-record CSV.
+
+An observation reference can change the event being observed. Keep a writer
+reference through an entered write when its lifetime requires it, then release
+it before using EOF to establish final writer release. A numeric close call
+alone is insufficient. This private probe repair changes no native pipe
+fields and supplies no compiled switching or retirement proof.
