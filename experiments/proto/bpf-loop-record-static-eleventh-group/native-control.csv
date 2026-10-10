@@ -1,0 +1,5 @@
+shape,prior_shape,prior_raw,common_domain_max,native_cases,new_only_cases,equal_common_domain_results_and_unchanged_flags
+s41,s40,results/proto-bpf-loop-record-pointer-argument-20261010,40,656,16,1
+s42,s40,results/proto-bpf-loop-record-pointer-argument-20261010,40,656,32,1
+s43,s40,results/proto-bpf-loop-record-pointer-argument-20261010,40,656,48,1
+s44,s40,results/proto-bpf-loop-record-pointer-argument-20261010,40,656,64,1

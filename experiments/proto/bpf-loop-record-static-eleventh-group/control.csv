@@ -1,0 +1,5 @@
+entry,prior_entry,prior_raw,current_admitted,prior_admitted,current_text_bytes,prior_text_bytes,equal_entry_relocations,differing_byte_offsets,equal_dispatch_bytes,equal_dispatch_relocations,prior_processed,current_processed
+s41_guard_inline,s40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,1,1,1200,1200,1,76;84,1,1,889951,889951
+s42_guard_inline,s40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,1,1,1200,1200,1,76;84,1,1,889951,889951
+s43_guard_inline,s40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,1,1,1200,1200,1,76;84,1,1,889951,889951
+s44_guard_inline,s40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,0,1,1200,1200,1,76;84,1,1,889951,1000001

@@ -1,0 +1,6 @@
+bound,entry,raw,admitted,processed,limit,max_states_per_insn,total_states,peak_states,mark_read,translated_slots,jit_bytes
+40,s40_guard_inline,results/proto-bpf-loop-record-pointer-argument-20261010,1,889951,1000000,60,42774,1741,0,770,4388
+41,s41_guard_inline,results/proto-bpf-loop-record-static-eleventh-group-20261010,1,889951,1000000,60,42774,1741,0,770,4388
+42,s42_guard_inline,results/proto-bpf-loop-record-static-eleventh-group-20261010,1,889951,1000000,60,42774,1741,0,770,4388
+43,s43_guard_inline,results/proto-bpf-loop-record-static-eleventh-group-20261010,1,889951,1000000,60,42774,1741,0,770,4388
+44,s44_guard_inline,results/proto-bpf-loop-record-static-eleventh-group-20261010,0,1000001,1000000,67,47539,1701,0,,

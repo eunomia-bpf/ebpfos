@@ -1,0 +1,4 @@
+entry,bytes,conditional_branches,direct_calls,pushes,pops,leaves
+s41_guard_inline,708,13,7,5,4,1
+s42_guard_inline,708,13,7,5,4,1
+s43_guard_inline,708,13,7,5,4,1

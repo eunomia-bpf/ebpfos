@@ -1,0 +1,5 @@
+name,optimized_ir_arg_count,optimized_ir_definition,btf_arg_count,btf_arg0_kind,btf_arg0_tags
+s41_record,1,define internal fastcc i64 @s41_record(ptr noundef %0) unnamed_addr #1 !dbg !169 {,1,2,
+s42_record,1,define internal fastcc i64 @s42_record(ptr noundef %0) unnamed_addr #1 !dbg !169 {,1,2,
+s43_record,1,define internal fastcc i64 @s43_record(ptr noundef %0) unnamed_addr #1 !dbg !169 {,1,2,
+s44_record,1,define internal fastcc i64 @s44_record(ptr noundef %0) unnamed_addr #1 !dbg !169 {,1,2,

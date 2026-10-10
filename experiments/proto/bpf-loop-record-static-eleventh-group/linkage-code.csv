@@ -1,0 +1,7 @@
+role,left,right,left_bytes,right_bytes,equal_instruction_bytes,equal_relocations,differing_byte_offsets
+entry,s42_guard_inline-entry-disassembly,s41_guard_inline-entry-disassembly,1200,1200,0,1,76;84
+dispatch,s42-dispatch-disassembly,s41-dispatch-disassembly,224,224,1,1,
+entry,s43_guard_inline-entry-disassembly,s42_guard_inline-entry-disassembly,1200,1200,0,1,76;84
+dispatch,s43-dispatch-disassembly,s42-dispatch-disassembly,224,224,1,1,
+entry,s44_guard_inline-entry-disassembly,s43_guard_inline-entry-disassembly,1200,1200,0,1,76;84
+dispatch,s44-dispatch-disassembly,s43-dispatch-disassembly,224,224,1,1,
