@@ -1,0 +1,11 @@
+run,metric,value,scope
+results/wk-20261010T110731Z,observed_utc,2026-10-10T11:22:00.017910+00:00,incomplete checkpoint
+results/wk-20261010T110731Z,source_key,f3a806f0b796ab9d7e79f55a6d8414fde227c3fbc80ac9c820171c99f4dc81e2,incomplete checkpoint
+results/wk-20261010T110731Z,llvm,Ubuntu LLVM version 18.1.3,incomplete checkpoint
+results/wk-20261010T110731Z,kernel_build,,incomplete checkpoint
+results/wk-20261010T110731Z,attempts_observed,5438,incomplete checkpoint
+results/wk-20261010T110731Z,compiled_observed,3306,incomplete checkpoint
+results/wk-20261010T110731Z,completed_load_archives_observed,0,incomplete checkpoint
+results/wk-20261010T110731Z,completed_summary,False,incomplete checkpoint
+results/wk-20261010T110731Z,whole_run_audit,False,incomplete checkpoint
+results/wk-20261010T110731Z,scope,"incomplete canonical watcher run; counters are a changing checkpoint, no admission or closure claim",incomplete checkpoint
