@@ -1,0 +1,69 @@
+member,line_in_preview,record,key,value
+m3-cpp-migration-20261005/kvm/qemu-exit-code.txt,1,observation,text,1
+m3-cpp-migration-20261005/kvm/versions.json,0,json,added.length,1
+m3-cpp-migration-20261005/kvm/versions.json,0,json,added[0].length,3
+m3-cpp-migration-20261005/kvm/versions.json,0,json,added[0][0],component_epoch
+m3-cpp-migration-20261005/kvm/versions.json,0,json,added[0][1],40
+m3-cpp-migration-20261005/kvm/versions.json,0,json,added[0][2],8
+m3-cpp-migration-20261005/kvm/versions.json,0,json,component,struct:pipe_buffer
+m3-cpp-migration-20261005/kvm/versions.json,0,json,copied,6
+m3-cpp-migration-20261005/kvm/versions.json,0,json,from,1ab5bdeb29dcad44c671d4da8cc3be55bcdca1364b576e74d89d205163b03a77
+m3-cpp-migration-20261005/kvm/versions.json,0,json,new_size,48
+m3-cpp-migration-20261005/kvm/versions.json,0,json,new_type,pipe_buffer
+m3-cpp-migration-20261005/kvm/versions.json,0,json,observed.name,len
+m3-cpp-migration-20261005/kvm/versions.json,0,json,observed.new_offset,12
+m3-cpp-migration-20261005/kvm/versions.json,0,json,observed.old_offset,12
+m3-cpp-migration-20261005/kvm/versions.json,0,json,observed.size,4
+m3-cpp-migration-20261005/kvm/versions.json,0,json,old_size,40
+m3-cpp-migration-20261005/kvm/versions.json,0,json,old_type,pipe_buffer
+m3-cpp-migration-20261005/kvm/versions.json,0,json,owner.field,bufs
+m3-cpp-migration-20261005/kvm/versions.json,0,json,owner.offset,152
+m3-cpp-migration-20261005/kvm/versions.json,0,json,owner.type,pipe_inode_info
+m3-cpp-migration-20261005/kvm/versions.json,0,json,to,5d4d802a0eb472b9732a3a4d43112e99d89b76728d42dc8a2f710a8c3a51a706
+m3-cpp-migration-20261005/kvm/guest.log,9,observation,text,"[    0.000000] Linux version 7.1.8-00274-g94ef8c32f3d5-dirty (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #100 SMP PREEMPT_DYNAMIC Sun Oct  4 08:47:45 UTC 2026"
+m3-cpp-migration-20261005/kvm/guest.log,358,observation,text,"[    1.318653] i2c i2c-0: Memory type 0x07 not supported yet, not instantiating SPD"
+m3-cpp-migration-20261005/kvm/guest.log,387,observation,text,"[    1.715943] x86/mm: Checked W+X mappings: passed, no W+X pages found."
+m3-cpp-migration-20261005/kvm/guest.log,389,observation,text,[    1.721305] busybox (82) used greatest stack depth: 13848 bytes left
+m3-cpp-migration-20261005/kvm/guest.log,395,observation,text,[    1.747340] busybox (86) used greatest stack depth: 13376 bytes left
+m3-cpp-migration-20261005/kvm/guest.log,398,observation,text,G_ORACLE_OK even[    1.754718] g-workload (87) used greatest stack depth: 13312 bytes left
+m3-cpp-migration-20261005/kvm/guest.log,402,observation,text,[    1.862784] G_IMPORT_FAULT type=eventfd_ctx arena_bytes=56 error=-12 allocations=1
+m3-cpp-migration-20261005/kvm/guest.log,402,field,type,eventfd_ctx
+m3-cpp-migration-20261005/kvm/guest.log,402,field,arena_bytes,56
+m3-cpp-migration-20261005/kvm/guest.log,402,field,error,-12
+m3-cpp-migration-20261005/kvm/guest.log,402,field,allocations,1
+m3-cpp-migration-20261005/kvm/guest.log,410,observation,text,[    1.978585] G_IMPORT_FAULT type=pipe_inode_info arena_bytes=816 error=-12 allocations=2
+m3-cpp-migration-20261005/kvm/guest.log,410,field,type,pipe_inode_info
+m3-cpp-migration-20261005/kvm/guest.log,410,field,arena_bytes,816
+m3-cpp-migration-20261005/kvm/guest.log,410,field,error,-12
+m3-cpp-migration-20261005/kvm/guest.log,410,field,allocations,2
+m3-cpp-migration-20261005/kvm/guest.log,417,observation,text,G_ARENA_PROBE retval=3765760256 expected=3765760256
+m3-cpp-migration-20261005/kvm/guest.log,417,field,retval,3765760256
+m3-cpp-migration-20261005/kvm/guest.log,417,field,expected,3765760256
+m3-cpp-migration-20261005/kvm/guest.log,418,observation,text,G_LIVE_ARENA_PASS native_retained=1
+m3-cpp-migration-20261005/kvm/guest.log,418,field,native_retained,1
+m3-cpp-migration-20261005/kvm/guest.log,419,observation,text,[    2.034434] g-arena (92) used greatest stack depth: 13016 bytes left
+m3-cpp-migration-20261005/kvm/guest.log,422,observation,text,G_PIPE_VERSION_PUBLISHED_OLD retval=13 expected=13 epoch=1
+m3-cpp-migration-20261005/kvm/guest.log,422,field,retval,13
+m3-cpp-migration-20261005/kvm/guest.log,422,field,expected,13
+m3-cpp-migration-20261005/kvm/guest.log,422,field,epoch,1
+m3-cpp-migration-20261005/kvm/guest.log,423,observation,text,G_PIPE_VERSION_PROBE retval=305419893 expected=305419893 epoch=2
+m3-cpp-migration-20261005/kvm/guest.log,423,field,retval,305419893
+m3-cpp-migration-20261005/kvm/guest.log,423,field,expected,305419893
+m3-cpp-migration-20261005/kvm/guest.log,423,field,epoch,2
+m3-cpp-migration-20261005/kvm/guest.log,424,observation,text,G_PIPE_VERSION_MUTATE retval=305419895 expected=305419895 epoch=2
+m3-cpp-migration-20261005/kvm/guest.log,424,field,retval,305419895
+m3-cpp-migration-20261005/kvm/guest.log,424,field,expected,305419895
+m3-cpp-migration-20261005/kvm/guest.log,424,field,epoch,2
+m3-cpp-migration-20261005/kvm/guest.log,425,observation,text,G_PIPE_VERSION_DIRTY retval=305419895 expected=305419895 epoch=2
+m3-cpp-migration-20261005/kvm/guest.log,425,field,retval,305419895
+m3-cpp-migration-20261005/kvm/guest.log,425,field,expected,305419895
+m3-cpp-migration-20261005/kvm/guest.log,425,field,epoch,2
+m3-cpp-migration-20261005/kvm/guest.log,426,observation,text,G_PIPE_VERSION_PUBLISHED_ROLLBACK retval=13 expected=13 epoch=3
+m3-cpp-migration-20261005/kvm/guest.log,426,field,retval,13
+m3-cpp-migration-20261005/kvm/guest.log,426,field,expected,13
+m3-cpp-migration-20261005/kvm/guest.log,426,field,epoch,3
+m3-cpp-migration-20261005/kvm/guest.log,430,observation,text,[    2.197502] g-pipe-version (94) used greatest stack depth: 12904 bytes left
+m3-cpp-migration-20261005/kvm/guest.log,433,observation,text,G_PIPE_VERSION_FAULT migrated=8 error=EINVAL
+m3-cpp-migration-20261005/kvm/guest.log,433,field,migrated,8
+m3-cpp-migration-20261005/kvm/guest.log,433,field,error,EINVAL
+m3-cpp-migration-20261005/kvm/bpf-compiler.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)

@@ -1,0 +1,369 @@
+member,line_in_preview,record,key,value
+m3-census-09ec-20261005/audit.json,0,json,measured_functions,1008
+m3-census-09ec-20261005/audit.json,0,json,measured_names_match_manifest,true
+m3-census-09ec-20261005/audit.json,0,json,components,1608
+m3-census-09ec-20261005/audit.json,0,json,field_rows,9740
+m3-census-09ec-20261005/audit.json,0,json,ambiguous_rows_with_owner,0
+m3-census-09ec-20261005/audit.json,0,json,changed_layout_version_names.length,2
+m3-census-09ec-20261005/audit.json,0,json,changed_layout_version_names[0],ebpfos_executor_root_bundle
+m3-census-09ec-20261005/audit.json,0,json,changed_layout_version_names[1],ebpfos_executor_root_role
+m3-census-09ec-20261005/audit.json,0,json,changed_type_binding_names,3362
+m3-census-09ec-20261005/audit.json,0,json,changed_component_records,1608
+m3-census-09ec-20261005/busybox.tsv,0,json,rows,1008
+m3-census-09ec-20261005/busybox.tsv,0,json,columns.length,6
+m3-census-09ec-20261005/busybox.tsv,0,json,columns[0],function
+m3-census-09ec-20261005/busybox.tsv,0,json,columns[1],events
+m3-census-09ec-20261005/busybox.tsv,0,json,columns[2],source
+m3-census-09ec-20261005/busybox.tsv,0,json,columns[3],subsystem
+m3-census-09ec-20261005/busybox.tsv,0,json,columns[4],first_failure
+m3-census-09ec-20261005/busybox.tsv,0,json,columns[5],join
+m3-census-09ec-20261005/busybox.tsv,0,json,malformed_rows,0
+m3-census-09ec-20261005/busybox.tsv,0,json,header_recognized,true
+m3-census-09ec-20261005/busybox.tsv,0,json,schema_known,true
+m3-census-09ec-20261005/busybox.tsv,0,json,schema_source,named header
+m3-census-09ec-20261005/busybox.tsv,0,json,counts.first_failure.,1008
+m3-census-09ec-20261005/busybox.tsv,0,json,outcomes.length,1008
+m3-census-09ec-20261005/busybox.tsv,0,json,small_rows.length,0
+m3-census-09ec-20261005/canonical.json,0,json,cohort,20261005-09ec4fd40
+m3-census-09ec-20261005/canonical.json,0,json,functions,busybox.tsv
+m3-census-09ec-20261005/canonical.json,0,json,count,1008
+m3-census-09ec-20261005/canonical.json,0,json,trace_events,107116
+m3-census-09ec-20261005/canonical.json,0,json,trace,/workspaces/canonical/20261005-09ec4fd40/trace.txt
+m3-census-09ec-20261005/canonical.json,0,json,kernel_gitlink,09ec4fd40f614adb65cbc81cbcaf1ebb00695c9d
+m3-census-09ec-20261005/canonical.json,0,json,clang,Ubuntu clang version 18.1.3 (1ubuntu1)
+m3-census-09ec-20261005/canonical.json,0,json,image,/workspaces/canonical/20261005-09ec4fd40/image.bzImage
+m3-census-09ec-20261005/canonical.json,0,json,image_sha256,ff8b34365e7fd70d80f91bef107bd89c498350fdb9c80420bdbb3e9aae776439
+m3-census-09ec-20261005/canonical.json,0,json,ir,/workspaces/canonical/20261005-09ec4fd40/linked-ir.bc
+m3-census-09ec-20261005/canonical.json,0,json,ir_sha256,17f26bbce19cf447faea2a36b3cd74f0d4151d94d13e582fdf0bc90d488592b3
+m3-census-09ec-20261005/canonical.json,0,json,vmlinux,/workspaces/canonical/20261005-09ec4fd40/vmlinux
+m3-census-09ec-20261005/canonical.json,0,json,vmlinux_sha256,8e3376c6be05902fa162694e591e503ebd9230d07121c759f3d385a421105af9
+m3-census-09ec-20261005/canonical.json,0,json,system_map,/workspaces/canonical/20261005-09ec4fd40/System.map
+m3-census-09ec-20261005/canonical.json,0,json,system_map_sha256,540210ab80dbee3e6b22eea33d26e97a321d8d3710f3ea4f4a93ba3077194f7c
+m3-census-09ec-20261005/canonical.json,0,json,linker_map,/workspaces/canonical/20261005-09ec4fd40/linker.map
+m3-census-09ec-20261005/canonical.json,0,json,linker_map_sha256,132c543e63c4c0a7b7fff25f3fa39b5a1dc36bd15ed8198caed12b2782e1e589
+m3-census-09ec-20261005/canonical.json,0,json,btf,/workspaces/canonical/20261005-09ec4fd40/vmlinux.btf
+m3-census-09ec-20261005/canonical.json,0,json,btf_sha256,3a9443f8d1866cc74e65b1035d595a1c2683672ff8f41571766db04ede409353
+m3-census-09ec-20261005/canonical.json,0,json,config,/workspaces/canonical/20261005-09ec4fd40/kernel.config
+m3-census-09ec-20261005/canonical.json,0,json,config_sha256,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+m3-census-09ec-20261005/canonical.json,0,json,feature_bits,/workspaces/canonical/20261005-09ec4fd40/feature-bits.tsv
+m3-census-09ec-20261005/canonical.json,0,json,feature_bits_sha256,7167b531fc8dd07aeb50736238e742c9fe0faca9566a8dfa176f3d1806598185
+m3-census-09ec-20261005/canonical.json,0,json,native_addresses,/workspaces/canonical/20261005-09ec4fd40/native-symbols.tsv
+m3-census-09ec-20261005/canonical.json,0,json,native_addresses_sha256,7f605ba1e0d2dfbedcfebbb1155231c564ec441b8810a4f3299be5a9b880ee21
+m3-census-09ec-20261005/canonical.json,0,json,koperation_ids,/workspaces/canonical/20261005-09ec4fd40/koperation-ids.tsv
+m3-census-09ec-20261005/canonical.json,0,json,koperation_ids_sha256,629e58e001c40ed89906cddbc3317447ab1ea512f9ad6db7a0c4882785537a2b
+m3-census-09ec-20261005/canonical.json,0,json,libbpf_static,/workspaces/canonical/20261005-09ec4fd40/libbpf-current-cc0b.a
+m3-census-09ec-20261005/canonical.json,0,json,libbpf_static_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+m3-census-09ec-20261005/canonical.json,0,json,compiler_rule_table,/workspaces/canonical/20261005-09ec4fd40/p-source-table.tsv
+m3-census-09ec-20261005/canonical.json,0,json,compiler_rule_table_sha256,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+m3-census-09ec-20261005/canonical.json,0,json,libbpf_sha256,cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b
+m3-census-09ec-20261005/discovery.log,0,limitation,unread_bytes,oversized single log line
+m3-census-09ec-20261005/field-summary.json,0,json,ambiguous,2406
+m3-census-09ec-20261005/field-summary.json,0,json,ambiguous_reasons.ambiguous_source_type,291
+m3-census-09ec-20261005/field-summary.json,0,json,ambiguous_reasons.multiple_writer_sources,1878
+m3-census-09ec-20261005/field-summary.json,0,json,ambiguous_reasons.overlapping_btf_members,4
+m3-census-09ec-20261005/field-summary.json,0,json,ambiguous_reasons.unresolved_btf_field,233
+m3-census-09ec-20261005/field-summary.json,0,json,no_writer,874
+m3-census-09ec-20261005/field-summary.json,0,json,pointer_size,8
+m3-census-09ec-20261005/field-summary.json,0,json,rows,9740
+m3-census-09ec-20261005/field-summary.json,0,json,single_source_candidate,6460
+m3-census-09ec-20261005/layout-delta.json,0,json,.length,2
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].type,ebpfos_executor_root_role
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old.length,1
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].btf_id,38814
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types.length,9
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[0],struct ebpfos_executor_root_role_snapshot layout=f110f7d37691521a016d215ba2ce85b9c27c87f35c6b6a18ff53d067a41c7455
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[1],ptr(struct ebpfos_binding)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[2],ptr(struct ebpfos_admission)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[3],"ptr([""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(const(void))"",""ptr(const (anon)(struct bpf_insn))""]])"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[4],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[5],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[6],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[7],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].canonical_field_types[8],ptr(struct bpf_map)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields.length,9
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[0].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[0][0],snapshot
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[0][1],struct ebpfos_executor_root_role_snapshot layout=4d9a70508ab2d3bef324018a2dbffda0b5ebb168beb0300a2cbab6a393343722
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[0][2],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[0][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[1].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[1][0],binding
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[1][1],ptr(struct ebpfos_binding)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[1][2],128
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[1][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[2].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[2][0],grant
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[2][1],ptr(struct ebpfos_admission)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[2][2],192
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[2][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[3].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[3][0],entry
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[3][1],"typedef bpf_func_t(ptr([""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(const(void))"",""ptr(const (anon)(struct bpf_insn))""]]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[3][2],256
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[3][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[4].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[4][0],typed_entry
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[4][1],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[4][2],320
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[4][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[5].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[5][0],null_args
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[5][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[5][2],384
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[5][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[6].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[6][0],context_image
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[6][1],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[6][2],448
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[6][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[7].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[7][0],needs_steps
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[7][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[7][2],512
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[7][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[8].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[8][0],pointer_result
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[8][1],ptr(struct bpf_map)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[8][2],576
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].fields[8][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].size,80
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].old[0].version,01d483d6a78b10d415a66bab5a39578e09d80cf5ba8f9986b6a8b7b28dfdacf6
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new.length,1
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].btf_id,38813
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types.length,10
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[0],struct ebpfos_executor_root_role_snapshot layout=f110f7d37691521a016d215ba2ce85b9c27c87f35c6b6a18ff53d067a41c7455
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[1],ptr(struct ebpfos_binding)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[2],ptr(struct ebpfos_admission)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[3],"ptr([""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(const(void))"",""ptr(const (anon)(struct bpf_insn))""]])"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[4],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[5],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[6],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[7],"[""INT"",""_Bool"",1,""BOOL"",0,8]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[8],ptr(struct bpf_map)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].canonical_field_types[9],ptr(type_tag percpu(void))
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields.length,10
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[0].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[0][0],snapshot
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[0][1],struct ebpfos_executor_root_role_snapshot layout=4d9a70508ab2d3bef324018a2dbffda0b5ebb168beb0300a2cbab6a393343722
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[0][2],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[0][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[1].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[1][0],binding
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[1][1],ptr(struct ebpfos_binding)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[1][2],128
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[1][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[2].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[2][0],grant
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[2][1],ptr(struct ebpfos_admission)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[2][2],192
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[2][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[3].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[3][0],entry
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[3][1],"typedef bpf_func_t(ptr([""fn"",""[\""INT\"",\""unsigned int\"",4,\""(none)\"",0,32]"",[""ptr(const(void))"",""ptr(const (anon)(struct bpf_insn))""]]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[3][2],256
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[3][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[4].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[4][0],typed_entry
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[4][1],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[4][2],320
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[4][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[5].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[5][0],null_args
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[5][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[5][2],384
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[5][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[6].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[6][0],context_image
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[6][1],ptr(void)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[6][2],448
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[6][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[7].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[7][0],needs_steps
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[7][1],"typedef bool([""INT"",""_Bool"",1,""BOOL"",0,8])"
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[7][2],512
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[7][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[8].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[8][0],pointer_result
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[8][1],ptr(struct bpf_map)
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[8][2],576
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[8][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[9].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[9][0],pointer_value_percpu
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[9][1],ptr(type_tag percpu(void))
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[9][2],640
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].fields[9][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].size,88
+m3-census-09ec-20261005/layout-delta.json,0,json,[0].new[0].version,32bf9cf5e81e3f06d5dab241d55103ef4dc8bd558b0ff6dd2f351ac9d0e1d729
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].type,ebpfos_executor_root_bundle
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old.length,1
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].btf_id,38797
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types.length,6
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types[0],struct callback_head layout=9f830f8768c05df58150a6e2ac80592fb001bb7d5074e542c3e862c398582e67
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types[1],struct work_struct layout=2f2221eef93237fb6ee3692c8cffd6c8de9083841e18619a1227f73f0893e9dd
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types[2],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types[3],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types[4],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].canonical_field_types[5],array[0](struct ebpfos_executor_root_role layout=a3299a53d9034c1e1cafdc59e9e18ce1704e17e736865997415940119ebcc0d4)
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields.length,6
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[0].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[0][0],rcu
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[0][1],struct callback_head layout=9f830f8768c05df58150a6e2ac80592fb001bb7d5074e542c3e862c398582e67
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[0][2],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[0][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[1].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[1][0],retire_work
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[1][1],struct work_struct layout=ef1a1dbacd38f36449604d165bb4adfcd1e7fbeb0d07252bc56c5d6f958f9c5b
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[1][2],128
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[1][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[2].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[2][0],object_id
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[2][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[2][2],384
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[2][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[3].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[3][0],epoch
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[3][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[3][2],448
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[3][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[4].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[4][0],role_count
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[4][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[4][2],512
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[4][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[5].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[5][0],roles
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[5][1],array[0](struct ebpfos_executor_root_role layout=350ce06feac7b2205fe54c37e2f6cf83173a200d81b423e77ffb6d5c58b05c7b)
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[5][2],576
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].fields[5][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].size,72
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].old[0].version,016ee0c85d6ab1727e791ddc3bd8ac1dad3db2b8572498edc249e41abe5eb728
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new.length,1
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].btf_id,38796
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types.length,6
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types[0],struct callback_head layout=9f830f8768c05df58150a6e2ac80592fb001bb7d5074e542c3e862c398582e67
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types[1],struct work_struct layout=2f2221eef93237fb6ee3692c8cffd6c8de9083841e18619a1227f73f0893e9dd
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types[2],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types[3],"[""INT"",""unsigned long long"",8,""(none)"",0,64]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types[4],"[""INT"",""unsigned int"",4,""(none)"",0,32]"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].canonical_field_types[5],array[0](struct ebpfos_executor_root_role layout=a7bf9bb6fca276a1840c4df2f6c31146b6f0dce0fdaaf49d3c53958f201c52e8)
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields.length,6
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[0].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[0][0],rcu
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[0][1],struct callback_head layout=9f830f8768c05df58150a6e2ac80592fb001bb7d5074e542c3e862c398582e67
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[0][2],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[0][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[1].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[1][0],retire_work
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[1][1],struct work_struct layout=ef1a1dbacd38f36449604d165bb4adfcd1e7fbeb0d07252bc56c5d6f958f9c5b
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[1][2],128
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[1][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[2].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[2][0],object_id
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[2][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[2][2],384
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[2][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[3].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[3][0],epoch
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[3][1],"typedef u64(typedef __u64([""INT"",""unsigned long long"",8,""(none)"",0,64]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[3][2],448
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[3][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[4].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[4][0],role_count
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[4][1],"typedef u32(typedef __u32([""INT"",""unsigned int"",4,""(none)"",0,32]))"
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[4][2],512
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[4][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[5].length,4
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[5][0],roles
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[5][1],array[0](struct ebpfos_executor_root_role layout=0a469e494bf2dec4251c50b1ecbebd5f30df80cca1160c9e56fc2929c845eeb9)
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[5][2],576
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].fields[5][3],0
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].size,72
+m3-census-09ec-20261005/layout-delta.json,0,json,[1].new[0].version,68317c15ce05c1d673c8166e1706e748503c381ebf261f95e75e9c15e0545bba
+m3-census-09ec-20261005/summary.json,0,json,cohort,20261005-09ec4fd40
+m3-census-09ec-20261005/summary.json,0,json,kernel_gitlink,09ec4fd40f614adb65cbc81cbcaf1ebb00695c9d
+m3-census-09ec-20261005/summary.json,0,json,ir,/workspaces/canonical/20261005-09ec4fd40/linked-ir.bc
+m3-census-09ec-20261005/summary.json,0,json,btf,/workspaces/canonical/20261005-09ec4fd40/vmlinux.btf
+m3-census-09ec-20261005/summary.json,0,json,elf,/workspaces/canonical/20261005-09ec4fd40/vmlinux
+m3-census-09ec-20261005/summary.json,0,json,raw,results/m3-census-09ec-20261005
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_binding_evidence,994
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_btf_type,990
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_callback_field_owner,11
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_direct_store,144
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_nominal_slot_type,206
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_static_binding,851
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_static_store,533
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_typed_descriptor_owner,220
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_typed_initializer_owner,528
+m3-census-09ec-20261005/summary.json,0,json,summary.assigned_tables_with_typed_store_owner,98
+m3-census-09ec-20261005/summary.json,0,json,summary.bulk_field_access_functions,1633
+m3-census-09ec-20261005/summary.json,0,json,summary.bulk_field_access_records,12418
+m3-census-09ec-20261005/summary.json,0,json,summary.busybox_functions,1008
+m3-census-09ec-20261005/summary.json,0,json,summary.busybox_in_multiple_components,253
+m3-census-09ec-20261005/summary.json,0,json,summary.busybox_in_one_or_more_components,578
+m3-census-09ec-20261005/summary.json,0,json,summary.callback_registration_sites,103
+m3-census-09ec-20261005/summary.json,0,json,summary.component_candidates,1608
+m3-census-09ec-20261005/summary.json,0,json,summary.cross_component_callback_registration_sites,7
+m3-census-09ec-20261005/summary.json,0,json,summary.cross_component_import_edges,17130
+m3-census-09ec-20261005/summary.json,0,json,summary.distinct_callback_registrations,91
+m3-census-09ec-20261005/summary.json,0,json,summary.external_slot_component_links,1
+m3-census-09ec-20261005/summary.json,0,json,summary.external_slot_functions,1
+m3-census-09ec-20261005/summary.json,0,json,summary.fields_with_ambiguous_source_type,300
+m3-census-09ec-20261005/summary.json,0,json,summary.out_of_bounds_offset_accesses,100
+m3-census-09ec-20261005/summary.json,0,json,summary.resolved_named_offset_accesses,69
+m3-census-09ec-20261005/summary.json,0,json,summary.single_source_candidates,1114
+m3-census-09ec-20261005/summary.json,0,json,summary.table_only_candidates,10
+m3-census-09ec-20261005/summary.json,0,json,summary.tables_with_compiler_retention_only,266
+m3-census-09ec-20261005/summary.json,0,json,summary.tables_without_binding_evidence,785
+m3-census-09ec-20261005/summary.json,0,json,summary.typed_callback_registration_sites,61
+m3-census-09ec-20261005/summary.json,0,json,summary.typed_direct_store_field_writes,126
+m3-census-09ec-20261005/summary.json,0,json,summary.typedef_struct_aliases,131
+m3-census-09ec-20261005/summary.json,0,json,summary.unassigned_ops_tables,1633
+m3-census-09ec-20261005/summary.json,0,json,summary.unresolved_cross_component_import_edges,190
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.ambiguous,2406
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.ambiguous_reasons.ambiguous_source_type,291
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.ambiguous_reasons.multiple_writer_sources,1878
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.ambiguous_reasons.overlapping_btf_members,4
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.ambiguous_reasons.unresolved_btf_field,233
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.no_writer,874
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.pointer_size,8
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.rows,9740
+m3-census-09ec-20261005/summary.json,0,json,field_ownership.single_source_candidate,6460
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_binding_evidence,994
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_btf_type,990
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_callback_field_owner,11
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_direct_store,144
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_nominal_slot_type,206
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_static_binding,851
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_static_store,533
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_typed_descriptor_owner,220
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_typed_initializer_owner,528
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.assigned_tables_with_typed_store_owner,98
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.bulk_field_access_functions,1633
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.bulk_field_access_records,12418
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.busybox_functions,990
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.busybox_in_multiple_components,243
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.busybox_in_one_or_more_components,567
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.callback_registration_sites,103
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.component_candidates,1608
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.cross_component_callback_registration_sites,7
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.cross_component_import_edges,17130
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.distinct_callback_registrations,91
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.external_slot_component_links,1
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.external_slot_functions,1
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.fields_with_ambiguous_source_type,300
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.out_of_bounds_offset_accesses,99
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.resolved_named_offset_accesses,69
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.single_source_candidates,1114
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.table_only_candidates,10
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.tables_with_compiler_retention_only,266
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.tables_without_binding_evidence,785
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.typed_callback_registration_sites,61
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.typed_direct_store_field_writes,126
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.typedef_struct_aliases,131
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.unassigned_ops_tables,1633
+m3-census-09ec-20261005/summary.json,0,json,previous_summary.unresolved_cross_component_import_edges,190
+m3-census-09ec-20261005/summary.json,0,json,count_delta.busybox_functions,18
+m3-census-09ec-20261005/summary.json,0,json,count_delta.busybox_in_multiple_components,10
+m3-census-09ec-20261005/summary.json,0,json,count_delta.busybox_in_one_or_more_components,11
+m3-census-09ec-20261005/summary.json,0,json,count_delta.out_of_bounds_offset_accesses,1
+m3-census-09ec-20261005/summary.json,0,json,note,Static census; deltas can reflect a changed image/cohort. No composed running gain measured.

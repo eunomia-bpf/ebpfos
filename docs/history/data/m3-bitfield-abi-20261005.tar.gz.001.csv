@@ -1,0 +1,140 @@
+member,line_in_preview,record,key,value
+m3-bitfield-abi-20261005/prepared.json,0,json,.length,1
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].id,2507
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].function,choose_new_asid
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].source,kernel-src/arch/x86/mm/tlb.c
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].internal_calls,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].internal_callees,
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].donor_calls,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].indirect_calls,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].asm_sites,13
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].closure_defs,6
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].native_imports,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].missing_btf_fallbacks,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].compiled_exports,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].constant_callback_args,0
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].unit,.build/r-f696-route/unified/units/units/2507.bc
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].stage,prepared
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].reason,
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].contracts.output,null
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].contracts.identity,null
+m3-bitfield-abi-20261005/prepared.json,0,json,[0].contracts.field,null
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,3,observation,text,LLVM ERROR: Not supported instr: <MCInst 26>
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,6,observation,text,0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/.build/m3-unified-btf/functions/2507/final.bc -o /workspaces/repository/.build/m3-unified-btf/objects/choose_new_asid.o
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,6,field,mtriple,bpf
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,6,field,mcpu,v3
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,6,field,filetype,obj
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,7,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/.build/m3-unified-btf/functions/2507/final.bc'.
+m3-bitfield-abi-20261005/choose_new_asid-codegen.log,8,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@choose_new_asid'
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,rows,1031
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,columns.length,4
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,columns[0],id
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,columns[1],function
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,columns[2],stage
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,columns[3],reason
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,malformed_rows,0
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,header_recognized,true
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,schema_known,true
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,schema_source,named header
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.stage.btf_signature,19
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.stage.prepared,984
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.stage.real_entry,26
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.stage.lowering,2
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.__x64_sys_rt_sigreturn: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.BTF type 40731 is a by-value STRUCT,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.flush_sigqueue_mask: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.__x64_sys_getppid: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.__sched_fork: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.cpu_util: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.timekeeping_update_from_shadow: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.__timekeeping_advance: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.shmem_get_folio_gfp: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.unsupported BTF type 232: ARRAY,2
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.va_alloc: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.__get_pfnblock_flags_mask: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.__free_slab: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.slab_alloc_node: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.set_root.14189: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.unsupported BTF type 11421: FUNC_PROTO,2
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,"counts.reason.file_tty_write: expected one BTF FUNC, found 0",1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.,984
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.mm_init: BTF has 3 arguments; lowered source has 1,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.__dequeue_signal: BTF argument 1 ptr disagrees with source i64,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.do_sigaltstack: BTF has 4 arguments; lowered source has 3,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.finish_task_switch: BTF return ptr disagrees with source void,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.entity_lag: BTF has 3 arguments; lowered source has 4,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.sched_use_asym_prio: BTF argument 0 ptr disagrees with source i32,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.hrtimer_reprogram: BTF has 2 arguments; lowered source has 1,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.pcpu_block_refresh_hint: BTF has 2 arguments; lowered source has 3,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.map_anon_folio_pte_pf: BTF has 5 arguments; lowered source has 4,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.__tlb_remove_folio_pages_size: BTF has 5 arguments; lowered source has 4,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.__tlb_gather_mmu: BTF has 3 arguments; lowered source has 2,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.insert_vmap_area_augment: BTF has 4 arguments; lowered source has 2,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.slab_free: BTF has 4 arguments; lowered source has 3,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.free_to_pcs: BTF has 3 arguments; lowered source has 2,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.free_to_partial_list: BTF has 6 arguments; lowered source has 5,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.free_slab: BTF argument 0 ptr disagrees with source i32,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.alloc_from_pcs: BTF has 3 arguments; lowered source has 1,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.___slab_alloc: BTF has 5 arguments; lowered source has 3,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.init_file: BTF return i32 disagrees with source void,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.count: BTF has 2 arguments; lowered source has 1,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.do_getname: BTF has 3 arguments; lowered source has 2,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.lookup_open: BTF argument 2 ptr disagrees with source i32,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.sane_fdtable_size: BTF has 2 arguments; lowered source has 3,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.proc_pid_make_base_inode: BTF has 3 arguments; lowered source has 2,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.extract_entropy: BTF has 2 arguments; lowered source has 1,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,counts.reason.crng_fast_key_erasure: BTF has 4 arguments; lowered source has 3,1
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,outcomes.length,1031
+m3-bitfield-abi-20261005/unified-build-snapshot.tsv,0,json,small_rows.length,0
+m3-bitfield-abi-20261005/before.json,0,json,.length,1031
+m3-bitfield-abi-20261005/before-bitfield-tests.log,3,observation,text,ERROR: test_native_bitfield_register_and_real_source_agree (__main__.BTFBitfieldTest.test_native_bitfield_register_and_real_source_agree)
+m3-bitfield-abi-20261005/before-bitfield-tests.log,9,observation,text,AttributeError: 'dict' object has no attribute 'bitfields'
+m3-bitfield-abi-20261005/before-bitfield-tests.log,12,observation,text,ERROR: test_typedef_members_and_naturally_aligned_integer_fields (__main__.BTFBitfieldTest.test_typedef_members_and_naturally_aligned_integer_fields)
+m3-bitfield-abi-20261005/before-bitfield-tests.log,23,observation,text,ValueError: BTF type 2 is a by-value STRUCT
+m3-bitfield-abi-20261005/before-bitfield-tests.log,28,observation,text,FAILED (errors=2)
+m3-bitfield-abi-20261005/before-bitfield-tests.log,28,field,errors,2)
+m3-bitfield-abi-20261005/codegen.json,0,json,.length,1
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].id,2507
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].function,choose_new_asid
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].source,kernel-src/arch/x86/mm/tlb.c
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].internal_calls,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].internal_callees,
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].donor_calls,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].indirect_calls,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].asm_sites,13
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].closure_defs,6
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].native_imports,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].missing_btf_fallbacks,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].compiled_exports,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].constant_callback_args,0
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].unit,.build/r-f696-route/unified/units/units/2507.bc
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].stage,built
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].reason,
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].contracts.output,null
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].contracts.identity,null
+m3-bitfield-abi-20261005/codegen.json,0,json,[0].contracts.field,null
+m3-bitfield-abi-20261005/after.json,0,json,.length,1031
+m3-bitfield-abi-20261005/inputs.json,0,json,config.cohort,/workspaces/repository/experiments/m2-busybox-set/canonical-executed.tsv
+m3-bitfield-abi-20261005/inputs.json,0,json,config.bpftool,/workspaces/repository/.build/tools/s-bpftool/bpftool
+m3-bitfield-abi-20261005/inputs.json,0,json,config.vmlinux,/workspaces/repository/.build/r-f696-route/build/vmlinux
+m3-bitfield-abi-20261005/inputs.json,0,json,config.system_map,/workspaces/repository/.build/r-f696-route/build/System.map
+m3-bitfield-abi-20261005/inputs.json,0,json,config.features,/workspaces/repository/.build/r-f696-route/global-identity/feature-bits.tsv
+m3-bitfield-abi-20261005/inputs.json,0,json,config.x86_table,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+m3-bitfield-abi-20261005/inputs.json,0,json,config.section_plugin,/workspaces/repository/.build/r-f696-route/section-entry/sections.so
+m3-bitfield-abi-20261005/inputs.json,0,json,config.machine_plugin,/workspaces/repository/.build/r-f696-route/tooling/machine.so
+m3-bitfield-abi-20261005/inputs.json,0,json,config.x86_plugin,/workspaces/repository/.build/r-f696-route/section-entry/p.so
+m3-bitfield-abi-20261005/inputs.json,0,json,config.address_plugin,/workspaces/repository/.build/r-f696-route/address-entry/address.so
+m3-bitfield-abi-20261005/inputs.json,0,json,config.indirect_plugin,/workspaces/repository/.build/r-f696-route/callback-entry/indirect.so
+m3-bitfield-abi-20261005/inputs.json,0,json,config.abi_plugin,/workspaces/repository/.build/r-f696-route/normal-entry/abi.so
+m3-bitfield-abi-20261005/inputs.json,0,json,config.native_import_plugin,/workspaces/repository/.build/r-f696-route/unified/native-imports.so
+m3-bitfield-abi-20261005/inputs.json,0,json,llvm,Ubuntu LLVM version 18.1.3
+m3-bitfield-abi-20261005/inputs.json,0,json,generator.path,/workspaces/repository/tools/componentizer/function_route/generate.py
+m3-bitfield-abi-20261005/inputs.json,0,json,generator.sha256,447d8771cd57492b5d71714c17e748ee0eb47671b6ec1b7d29ee6dd15eb39f6b
+m3-bitfield-abi-20261005/inputs.json,0,json,pipeline.path,/workspaces/repository/runtime/unified_cohort.py
+m3-bitfield-abi-20261005/inputs.json,0,json,pipeline.sha256,b8eba778c477bb2c95d3e4a3f5b91b52b8f00152afcf5c44c862755a7e98f0bd
+m3-bitfield-abi-20261005/inputs.json,0,json,manifest.path,/workspaces/repository/experiments/m3-components/manifest.json.gz
+m3-bitfield-abi-20261005/inputs.json,0,json,manifest.sha256,ce7dec37ccbadf7818b221b76e4db7ea55e780be735864ae5501c878a40bc4bd
+m3-bitfield-abi-20261005/inputs.json,0,json,elf.path,/workspaces/repository/.build/r-f696-route/build/vmlinux
+m3-bitfield-abi-20261005/inputs.json,0,json,elf.sha256,2009a3845c8846d4fbf2e2f769cd54ed958fdaad3bc4f7f5a7e69534f179c2cf

@@ -1,0 +1,686 @@
+member,line_in_preview,record,key,value
+m2-unified-iterator-timestamp-20261005/qemu-exit-code.txt,1,observation,text,0
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_mode,slot
+m2-unified-iterator-timestamp-20261005/config.json,0,json,input,/workspaces/canonical/20261004-f696333e3/linked-ir.bc
+m2-unified-iterator-timestamp-20261005/config.json,0,json,btf,/workspaces/canonical/20261004-f696333e3/vmlinux
+m2-unified-iterator-timestamp-20261005/config.json,0,json,cohort,/workspaces/repository/experiments/m2-busybox-set/canonical-executed.tsv
+m2-unified-iterator-timestamp-20261005/config.json,0,json,jobs,2
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_plugin,/workspaces/repository/.build/m2-unified/compiler-9c/route_entry.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,native_abi_plugin,/workspaces/repository/.build/m2-unified/compiler-9c/route_native_abi.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,splitter,/workspaces/repository/.build/m2-unified/compiler-btf/cut-splitter
+m2-unified-iterator-timestamp-20261005/config.json,0,json,native_addresses,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+m2-unified-iterator-timestamp-20261005/config.json,0,json,native_btf_functions,/workspaces/repository/.build/r-f696-route/unified/native-btf-functions.txt
+m2-unified-iterator-timestamp-20261005/config.json,0,json,kop_ids,/workspaces/canonical/20261004-f696333e3/koperation-ids-complete.tsv
+m2-unified-iterator-timestamp-20261005/config.json,0,json,env.P_X86_TABLE,/workspaces/canonical/20261004-f696333e3/p-source-table.tsv
+m2-unified-iterator-timestamp-20261005/config.json,0,json,env.U_SECTION_FEATURES,/workspaces/canonical/20261004-f696333e3/feature-bits.tsv
+m2-unified-iterator-timestamp-20261005/config.json,0,json,env.EBPFOS_NATIVE_ADDRESSES,/workspaces/canonical/20261004-f696333e3/native-addresses.tsv
+m2-unified-iterator-timestamp-20261005/config.json,0,json,env.EBPFOS_TYPE_BTF,/workspaces/canonical/20261004-f696333e3/vmlinux
+m2-unified-iterator-timestamp-20261005/config.json,0,json,lowering.sections,/workspaces/repository/.build/m2-unified/compiler-9c/sections.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,lowering.machine,/workspaces/repository/.build/m2-unified/compiler-9c/machine.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,lowering.lifter,/workspaces/repository/.build/m2-unified/compiler-9c/lifter.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,whole_steps.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,whole_steps[0].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,whole_steps[0].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/indirect.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,whole_steps[0].passes,"ebpfos-indirect-candidates,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,pre_entry_steps.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,pre_entry_steps[0].stage,lower
+m2-unified-iterator-timestamp-20261005/config.json,0,json,pre_entry_steps[0].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,pre_entry_steps[0].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/btf_types.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,pre_entry_steps[0].passes,"ebpfos-btf-types,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps.length,4
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[0].stage,lower
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[0].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[0].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/loops.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[0].passes,"p-loop-iterators,p-loop-steps,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[1].stage,link
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[1].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[1].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/indirect.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[1].passes,"ebpfos-indirect-dispatch,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[1].args.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[1].args[0],-mtriple=bpf
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[2].stage,lower
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[2].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[2].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/btf_types.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[2].passes,"ebpfos-btf-types,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[3].stage,lower
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[3].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[3].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/abi.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[3].passes,"ebpfos-pack-defined-return,ebpfos-pack-defined-abi,ebpfos-lower-wide-mul-compare,ebpfos-lower-wide-mul-shift,ebpfos-lower-const-tables,internalize,globaldce,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[3].args.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,steps[3].args[0],"-internalize-public-api-list=ebpfos_function_entry,i_native_calls"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,program_type,RAW_TRACEPOINT
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_steps.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_steps[0].plugins.length,1
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_steps[0].plugins[0],/workspaces/repository/.build/m2-unified/compiler-9c/route_slot.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_steps[0].passes,"ebpfos-route-slot-program,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_steps[0].report,true
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_validation.plugin,/workspaces/repository/.build/m2-unified/compiler-9c/route_slot.so
+m2-unified-iterator-timestamp-20261005/config.json,0,json,entry_validation.passes,"ebpfos-route-validate-slot,verify"
+m2-unified-iterator-timestamp-20261005/config.json,0,json,cut_authority,/workspaces/repository/.build/m2-unified/compiler-btf/cut-authority
+m2-unified-iterator-timestamp-20261005/guest.log,22,repeated_observation,occurrences,6
+m2-unified-iterator-timestamp-20261005/guest.log,22,repeated_observation,last_source_line,208
+m2-unified-iterator-timestamp-20261005/guest.log,36,repeated_observation,occurrences,5
+m2-unified-iterator-timestamp-20261005/guest.log,36,repeated_observation,last_source_line,207
+m2-unified-iterator-timestamp-20261005/guest.log,72,repeated_observation,occurrences,6
+m2-unified-iterator-timestamp-20261005/guest.log,72,repeated_observation,last_source_line,302
+m2-unified-iterator-timestamp-20261005/guest.log,73,repeated_observation,occurrences,6
+m2-unified-iterator-timestamp-20261005/guest.log,73,repeated_observation,last_source_line,303
+m2-unified-iterator-timestamp-20261005/guest.log,106,repeated_observation,occurrences,6
+m2-unified-iterator-timestamp-20261005/guest.log,106,repeated_observation,last_source_line,330
+m2-unified-iterator-timestamp-20261005/guest.log,107,repeated_observation,occurrences,6
+m2-unified-iterator-timestamp-20261005/guest.log,107,repeated_observation,last_source_line,331
+m2-unified-iterator-timestamp-20261005/guest.log,128,repeated_observation,occurrences,2
+m2-unified-iterator-timestamp-20261005/guest.log,128,repeated_observation,last_source_line,157
+m2-unified-iterator-timestamp-20261005/guest.log,18,observation,text,processed 3289 insns (limit 1000000) max_states_per_insn 4 total_states 375 peak_states 205 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,21,observation,text,PROGRAM ebpfos_function_entry PASS fd=5
+m2-unified-iterator-timestamp-20261005/guest.log,21,field,fd,5
+m2-unified-iterator-timestamp-20261005/guest.log,22,observation,text,LOAD_RESULT 0
+m2-unified-iterator-timestamp-20261005/guest.log,33,observation,text,processed 4 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,36,observation,text,PROGRAM ebpfos_function_entry PASS fd=4
+m2-unified-iterator-timestamp-20261005/guest.log,36,field,fd,4
+m2-unified-iterator-timestamp-20261005/guest.log,46,observation,text,libbpf: failed to find BTF for extern 'jiffies': -2
+m2-unified-iterator-timestamp-20261005/guest.log,47,observation,text,OPEN_FAIL -2
+m2-unified-iterator-timestamp-20261005/guest.log,48,observation,text,LOAD_RESULT 1
+m2-unified-iterator-timestamp-20261005/guest.log,59,observation,text,processed 17 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,72,observation,text,libbpf: prog 'ebpfos_function_entry': BPF program load failed: -EACCES
+m2-unified-iterator-timestamp-20261005/guest.log,73,observation,text,libbpf: prog 'ebpfos_function_entry': failed to load: -EACCES
+m2-unified-iterator-timestamp-20261005/guest.log,74,observation,text,libbpf: failed to load object '/objects/13438__unit__closure.o'
+m2-unified-iterator-timestamp-20261005/guest.log,103,observation,text,processed 18 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,106,observation,text,PROGRAM ebpfos_function_entry FAIL fd=-2
+m2-unified-iterator-timestamp-20261005/guest.log,106,field,fd,-2
+m2-unified-iterator-timestamp-20261005/guest.log,107,observation,text,LOAD_RESULT -13
+m2-unified-iterator-timestamp-20261005/guest.log,118,observation,text,libbpf: failed to load object '/objects/3003__unit__closure.o'
+m2-unified-iterator-timestamp-20261005/guest.log,128,observation,text,processed 7 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,143,observation,text,processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,172,observation,text,libbpf: failed to load object '/objects/12218__unit__closure.o'
+m2-unified-iterator-timestamp-20261005/guest.log,190,observation,text,processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,204,observation,text,processed 22 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,219,observation,text,libbpf: failed to load object '/objects/3162__unit__closure.o'
+m2-unified-iterator-timestamp-20261005/guest.log,258,observation,text,calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
+m2-unified-iterator-timestamp-20261005/guest.log,259,observation,text,processed 24 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,274,observation,text,libbpf: failed to load object '/objects/747__unit__closure.o'
+m2-unified-iterator-timestamp-20261005/guest.log,288,observation,text,calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+m2-unified-iterator-timestamp-20261005/guest.log,289,observation,text,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,304,observation,text,libbpf: failed to load object '/objects/10733__unit__closure.o'
+m2-unified-iterator-timestamp-20261005/guest.log,327,observation,text,processed 14 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+m2-unified-iterator-timestamp-20261005/guest.log,336,observation,text,"Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026"
+m2-unified-iterator-timestamp-20261005/guest.log,501,observation,text,"ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
+m2-unified-iterator-timestamp-20261005/guest.log,503,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-unified-iterator-timestamp-20261005/comparison.log,1,observation,text,"PASS: 1,031 unique canonical roots; 13 -> 13 compiler candidates; 6 -> 6 complete stock loads (+0); all first outcomes unchanged; running and execution delta null. 843 extract /168 entry /7 codegen /7 load rejections /6 pending substitution."
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,rows,0
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,columns.length,2
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,columns[0],path
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,columns[1],role
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/python-final/restored.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,inspected_revision,46662a6d0f2045e84f2b2c115363a07775658022
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,removed_python_paths,82
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,present,0
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,implementation_paths,0
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,test_paths,0
+m2-unified-iterator-timestamp-20261005/python-final/summary.json,0,json,note,Filesystem snapshot only; presence does not establish runtime use.
+m2-unified-iterator-timestamp-20261005/report.log,6,observation,text,| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+m2-unified-iterator-timestamp-20261005/report.log,7,observation,text,| codegen | register_constraint_output:{rsp} (4); <inline asm>:1:2: error: invalid register/token name (3) | 7 |
+m2-unified-iterator-timestamp-20261005/report.log,24,observation,text,"Full classes and per-function outcomes: `results/m2-unified-iterator-timestamp-20261005/report/summary.json`, `results/m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv`."
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,rows,13
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,columns.length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,columns[0],id
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,columns[1],function
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows.length,13
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[0].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[0][0],4609
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[0][1],__accumulate_pelt_segments
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[1].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[1][0],4556
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[1][1],arch_cpu_idle_exit
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[2].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[2][0],4883
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[2][1],calc_global_load
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[3].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[3][0],2422
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[3][1],fault_in_kernel_space
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[4].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[4][0],13438
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[4][1],get_next_ino
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[5].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[5][0],3003
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[5][1],irq_enter_rcu
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[6].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[6][0],1347
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[6][1],irq_fpu_usable
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[7].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[7][0],3001
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[7][1],ksoftirqd_should_run
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[8].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[8][0],12218
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[8][1],memalloc_apply_gfp_scope
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[9].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[9][0],5812
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[9][1],rcu_is_cpu_rrupt_from_idle
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[10].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[10][0],3162
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[10][1],recalc_sigpending
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[11].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[11][0],747
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[11][1],set_personality_64bit
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[12].length,2
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[12][0],10733
+m2-unified-iterator-timestamp-20261005/coverage.tsv,0,json,small_rows[12][1],uprobe_deny_signal
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,rows,20895
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns.length,15
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[0],id
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[1],function
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[2],source
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[3],internal_calls
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[4],internal_callees
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[5],donor_calls
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[6],indirect_calls
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[7],asm_sites
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[8],closure_defs
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[9],native_imports
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[10],missing_btf_fallbacks
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[11],compiled_exports
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[12],constant_callback_args
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[13],unavailable_native_imports
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,columns[14],unit
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.internal_calls.count,20895
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.internal_calls.min,0.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.internal_calls.max,355.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.internal_calls.sum,60199.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.donor_calls.count,20895
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.donor_calls.min,0.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.donor_calls.max,4.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.donor_calls.sum,48.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.indirect_calls.count,20895
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.indirect_calls.min,0.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.indirect_calls.max,85.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,numeric.indirect_calls.sum,4029.0
+m2-unified-iterator-timestamp-20261005/functions.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,1,observation,text,Ubuntu clang version 18.1.3 (1ubuntu1)
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,2,observation,text,Target: x86_64-pc-linux-gnu
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,3,observation,text,Thread model: posix
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,4,observation,text,InstalledDir: /usr/bin
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,5,observation,text,Ubuntu LLVM version 18.1.3
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,6,observation,text,Optimized build.
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,7,observation,text,Default target: x86_64-pc-linux-gnu
+m2-unified-iterator-timestamp-20261005/compiler-versions.txt,8,observation,text,Host CPU: znver2
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,rows,13
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,columns.length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,columns[0],function
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,columns[1],accepted
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,columns[2],failure
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,columns[3],detail
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,counts.failure.,6
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,counts.failure.missing_extern_btf,1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,counts.failure.native_readonly_access,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,counts.failure.native_kfunc_permission,2
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes.length,13
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[0].function,__accumulate_pelt_segments
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[0].failure,
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[1].function,arch_cpu_idle_exit
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[1].failure,
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[2].function,calc_global_load
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[2].failure,missing_extern_btf
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[3].function,fault_in_kernel_space
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[3].failure,
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[4].function,get_next_ino
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[4].failure,native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[5].function,irq_enter_rcu
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[5].failure,native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[6].function,irq_fpu_usable
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[6].failure,
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[7].function,ksoftirqd_should_run
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[7].failure,
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[8].function,memalloc_apply_gfp_scope
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[8].failure,native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[9].function,rcu_is_cpu_rrupt_from_idle
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[9].failure,
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[10].function,recalc_sigpending
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[10].failure,native_kfunc_permission
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[11].function,set_personality_64bit
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[11].failure,native_kfunc_permission
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[12].function,uprobe_deny_signal
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,outcomes[12].failure,native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows.length,13
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[0].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[0][0],__accumulate_pelt_segments
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[0][1],1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[0][2],
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[0][3],VERIFIER_LOG_BEGIN
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[1].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[1][0],arch_cpu_idle_exit
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[1][1],1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[1][2],
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[1][3],Func#1 ('arch_cpu_idle_exit') is safe for any args that match its prototype
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[2].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[2][0],calc_global_load
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[2][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[2][2],missing_extern_btf
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[2][3],libbpf: failed to find BTF for extern 'jiffies': -2
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[3].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[3][0],fault_in_kernel_space
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[3][1],1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[3][2],
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[3][3],Func#1 ('fault_in_kernel_space') is safe for any args that match its prototype
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[4].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[4][0],get_next_ino
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[4][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[4][2],native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[4][3],R0 cannot write into rdonly_mem
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[5].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[5][0],irq_enter_rcu
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[5][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[5][2],native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[5][3],R0 cannot write into rdonly_mem
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[6].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[6][0],irq_fpu_usable
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[6][1],1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[6][2],
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[6][3],Func#1 ('irq_fpu_usable') is safe for any args that match its prototype
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[7].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[7][0],ksoftirqd_should_run
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[7][1],1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[7][2],
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[7][3],VERIFIER_LOG_BEGIN
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[8].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[8][0],memalloc_apply_gfp_scope
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[8][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[8][2],native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[8][3],only read is supported
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[9].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[9][0],rcu_is_cpu_rrupt_from_idle
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[9][1],1
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[9][2],
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[9][3],VERIFIER_LOG_BEGIN
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[10].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[10][0],recalc_sigpending
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[10][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[10][2],native_kfunc_permission
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[10][3],calling kernel function bpf_ebpfos_effect_atomic_or8 is not allowed
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[11].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[11][0],set_personality_64bit
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[11][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[11][2],native_kfunc_permission
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[11][3],calling kernel function bpf_ebpfos_effect_atomic_and8 is not allowed
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[12].length,4
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[12][0],uprobe_deny_signal
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[12][1],0
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[12][2],native_readonly_access
+m2-unified-iterator-timestamp-20261005/stock-loads.tsv,0,json,small_rows[12][3],only read is supported
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,rows,1031
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,columns.length,5
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,columns[0],function
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,columns[1],first_failure_stage
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,columns[2],first_failure
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,columns[3],detail
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,columns[4],pending_stage
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.extract,843
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.entry,168
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.,6
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.codegen,7
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.load,7
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.unavailable_native_import,843
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: ___d_drop: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.,6
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __anon_vma_interval_tree_augment_rotate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __d_instantiate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __d_lookup_unhash: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __d_rehash: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __file_ref_put: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_btf_function_count_0,7
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __hrtimer_get_next_event: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __hrtimer_setup: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158856457,3
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __lookup_mnt: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __mod_zone_page_state: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __ns_ref_active_get: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __ns_ref_active_put: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __put_unused_fd: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __remove_hrtimer: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __task_pid_nr_ns: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_argument_count,5
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __vfs_getxattr: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __x64_sys_rseq: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: __zone_watermark_ok: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: _raw_read_unlock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: _raw_spin_trylock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: _raw_spin_unlock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: _raw_spin_unlock_irq: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: _raw_spin_unlock_irqrestore: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: _raw_write_unlock_irq: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: account_process_tick: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: account_system_time: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: assign_work: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: atime_needs_update: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: avg_vruntime: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: bprm_stack_limits: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.missing_extern_btf,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: calc_global_load_tick: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: calc_wheel_index: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: can_vma_merge_left: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: can_vma_merge_right: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: chacha_block_generic: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: chacha_permute: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: check_vma_flags: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: choose_idle_cpu: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: choose_new_asid: slot_result_btf_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: copy_from_kernel_nofault_allowed: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: count_mounts: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: cp_new_stat: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,3
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: current_time: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: d_flags_for_inode: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: d_op_flags: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: down_read_trylock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: exact_lock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: exact_match: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: fast_mix: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: file_close_fd_locked: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: file_init_path: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: find_filesystem: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: find_mergeable_anon_vma: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: find_submount: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: find_task_by_pid_ns: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: folio_add_new_anon_rmap: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: fpstate_reset: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: free_vmap_area_rb_augment_cb_rotate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_readonly_access,4
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: get_pid_task: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: get_task_pid: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: get_vfs_caps_from_disk: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: get_work_pool: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: hrtimer_active: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: hrtimer_update_next_event: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: in_group_p: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_return_type,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: inode_init_always_gfp: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: inode_init_owner: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: inode_just_drop: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: insert_vmap_area: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: io_serial_in: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: io_serial_out: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: is_mergeable_anon_vma: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: is_valid_gup_args: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: kernel_init_pages: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: kernfs_active: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: ktime_expiry_to_cycles: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: ktime_get: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: ktime_get_coarse_real_ts64_mg: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: ktime_get_update_offsets_now: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: ktime_get_with_offset: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: lapic_next_deadline: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: lookup_constant: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: make_visible: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: memfd_check_seals_mmap: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: min_vruntime_cb_rotate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mmap_action_prepare: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mnt_add_to_ns: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mnt_get_write_access: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mnt_put_write_access: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mod_node_page_state: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: move_linked_works: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mprotect_folio_pte_batch: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: mutex_trylock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: name_to_int: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_alloc_area: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_block_update: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_block_update_hint_alloc: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_chunk_refresh_hint: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_chunk_relocate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_find_block_fit: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_free_area: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_next_fit_region: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pcpu_next_md_free_region: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pid_child_should_wake: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pid_delete_dentry: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: pid_vnr: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: place_entity: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: post_init_entity_util_avg: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prep_compound_page: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prep_new_page: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prepend: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: prepend_name: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rcu_gpnum_ovf: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rcu_segcblist_accelerate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rcu_segcblist_advance: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rcu_segcblist_extract_done_cbs: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rcu_watching_snap_save: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: read_hpet: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_kfunc_permission,2
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: recalc_sigpending_tsk: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: reusable_anon_vma: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: rw_verify_area: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: save_fpregs_to_fpstate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_parameter_type,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: set_dumpable: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: set_next_task_idle: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: set_normalized_timespec64: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: set_task_max_allowed_capacity: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: set_tracefs_inode_owner: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: shmem_file_open: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: shmem_init_inode: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: sigaction_compat_abi: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: sighand_ctor: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: simple_read_from_buffer: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: special_mapping_close: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: special_mapping_fault: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: splice_folio_into_pipe: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: task_fork_fair: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: timestamp_truncate: slot_native_argument_count,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: tracefs_d_revalidate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: try_grab_folio: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: try_release_thread_stack_to_cache: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: unmapped_area_topdown: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: update_deadline: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: update_rq_clock: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: update_vsyscall: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vdso_fault: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vm_stat_account: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vma_interval_tree_augment_rotate: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vma_set_page_prot: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vma_wants_writenotify: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: vruntime_eligible: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: workingset_activation: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: wq_worker_running: slot_argument_not_scalar,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: scalar slot lowering: xattr_resolve_name: slot_result_not_u32_or_void,1
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.pending_stage.,1025
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,counts.pending_stage.substitute,6
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,outcomes.length,1031
+m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,rows,0
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,columns.length,2
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,columns[0],path
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,columns[1],role
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/report/python/restored.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,inspected_revision,fbf1d53a5fadcd613a25a144ff95c3b09d5670aa
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,removed_python_paths,82
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,present,0
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,implementation_paths,0
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,test_paths,0
+m2-unified-iterator-timestamp-20261005/report/python/summary.json,0,json,note,Filesystem snapshot only; presence does not establish runtime use.
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,rows,0
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,columns.length,5
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,columns[0],function
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,columns[1],before_stage
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,columns[2],before_failure
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,columns[3],after_stage
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,columns[4],after_failure
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/report/changes.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,running,null
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,cohort_size,1031
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,pending_build,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,pending_guest,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters.length,14
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[0].stage,extract
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[0].failure,unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[0].functions,843
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[1].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[1].failure,slot_argument_not_scalar
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[1].functions,126
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[2].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[2].failure,slot_result_not_u32_or_void
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[2].functions,26
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[3].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[3].failure,native_btf_function_count_0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[3].functions,7
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[4].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[4].failure,native_argument_count
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[4].functions,5
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[5].stage,codegen
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[5].failure,register_constraint_output:{rsp}
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[5].functions,4
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[6].stage,load
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[6].failure,native_readonly_access
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[6].functions,4
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[7].stage,codegen
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[7].failure,<inline asm>:1:2: error: invalid register/token name
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[7].functions,3
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[8].stage,load
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[8].failure,native_kfunc_permission
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[8].functions,2
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[9].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[9].failure,native_parameter_type
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[9].functions,1
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[10].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[10].failure,native_return_type
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[10].functions,1
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[11].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[11].failure,slot_native_argument_count
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[11].functions,1
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[12].stage,entry
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[12].failure,slot_result_btf_not_scalar
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[12].functions,1
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[13].stage,load
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[13].failure,missing_extern_btf
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,clusters[13].functions,1
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,stock_loaded,6
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,pending_substitution,6
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,stock_guest_log,/workspaces/repository/results/m2-unified-iterator-timestamp-20261005/guest.log
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,revision,9c2be1e39124b96ab4a46a6af48fbf42cfcf58cf
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,guest_log,null
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs.length,3
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[0].callee,write_ibpb
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[0].functions,839
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[0].failure,unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[1].callee,asm_load_gs_index
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[1].functions,2
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[1].failure,unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[2].callee,blake2s_compress_avx512
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[2].functions,2
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,import_hubs[2].failure,unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.changed_functions,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.compared_functions,1031
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.pending_comparison,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.compiler_candidates_before,13
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.compiler_candidates_after,13
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.compiler_gained.length,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.compiler_lost.length,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.running_before,null
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.running_after,null
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.running_delta,null
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.stock_loaded_before,6
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.stock_loaded_after,6
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,movement.stock_loaded_delta,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,previous_report,results/m2-unified-typed-measurement-20261005/report
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.inspected_revision,fbf1d53a5fadcd613a25a144ff95c3b09d5670aa
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.removed_python_paths,82
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.present,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.implementation_paths,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.test_paths,0
+m2-unified-iterator-timestamp-20261005/report/summary.json,0,json,python_restoration.note,Filesystem snapshot only; presence does not establish runtime use.
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,rows,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,columns.length,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,columns[0],callee
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,columns[1],functions
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,columns[2],failure
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,counts.failure.unavailable_native_import,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows.length,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[0].length,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[0][0],write_ibpb
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[0][1],839
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[0][2],unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[1].length,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[1][0],asm_load_gs_index
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[1][1],2
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[1][2],unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[2].length,3
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[2][0],blake2s_compress_avx512
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[2][1],2
+m2-unified-iterator-timestamp-20261005/report/import-hubs.tsv,0,json,small_rows[2][2],unavailable_native_import
+m2-unified-iterator-timestamp-20261005/report/round.md,6,observation,text,| entry | slot_argument_not_scalar (126); slot_result_not_u32_or_void (26); native_btf_function_count_0 (7); … | 168 |
+m2-unified-iterator-timestamp-20261005/report/round.md,7,observation,text,| codegen | register_constraint_output:{rsp} (4); <inline asm>:1:2: error: invalid register/token name (3) | 7 |
+m2-unified-iterator-timestamp-20261005/report/round.md,24,observation,text,"Full classes and per-function outcomes: `results/m2-unified-iterator-timestamp-20261005/report/summary.json`, `results/m2-unified-iterator-timestamp-20261005/report/end-to-end.tsv`."
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,rows,277981
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,columns.length,4
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,columns[0],id
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,columns[1],callee
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,columns[2],binding
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,columns[3],native_address
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/bindings.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/harness-status.json,0,json,returncode,0
+m2-unified-iterator-timestamp-20261005/harness-status.json,0,json,guest_end,true
+m2-unified-iterator-timestamp-20261005/harness-status.json,0,json,monitor,terminates only this QEMU after F_GUEST_END; pinned poweroff does not exit it
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,rows,0
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,columns.length,2
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,columns[0],path
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,columns[1],role
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,malformed_rows,0
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,header_recognized,true
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,schema_known,true
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,schema_source,named header
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,outcomes.length,0
+m2-unified-iterator-timestamp-20261005/python-start/restored.tsv,0,json,small_rows.length,0
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,inspected_revision,9c2be1e39124b96ab4a46a6af48fbf42cfcf58cf
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,removed_python_paths,82
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,present,0
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,implementation_paths,0
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,test_paths,0
+m2-unified-iterator-timestamp-20261005/python-start/summary.json,0,json,note,Filesystem snapshot only; presence does not establish runtime use.

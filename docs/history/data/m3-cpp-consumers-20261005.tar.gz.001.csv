@@ -1,0 +1,11 @@
+member,line_in_preview,record,key,value
+m3-cpp-consumers-20261005/comparison.json,0,json,layout_entries,3520
+m3-cpp-consumers-20261005/comparison.json,0,json,btf_function_names,20536
+m3-cpp-consumers-20261005/comparison.json,0,json,interface_symbols_compared,11752
+m3-cpp-consumers-20261005/comparison.json,0,json,component_candidates,1605
+m3-cpp-consumers-20261005/comparison.json,0,json,busybox_assigned,584
+m3-cpp-consumers-20261005/comparison.json,0,json,busybox_total,1031
+m3-cpp-consumers-20261005/comparison.json,0,json,field_rows,9708
+m3-cpp-consumers-20261005/comparison.json,0,json,ambiguous_rows,2390
+m3-cpp-consumers-20261005/comparison.json,0,json,all_types_and_interfaces_equal,true
+m3-cpp-consumers-20261005/comparison.json,0,json,metric_delta,0

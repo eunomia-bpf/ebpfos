@@ -1,0 +1,377 @@
+member,line_in_preview,record,key,value
+m2-unified-restoration-20261005/python/restored.tsv,0,json,rows,0
+m2-unified-restoration-20261005/python/restored.tsv,0,json,columns.length,2
+m2-unified-restoration-20261005/python/restored.tsv,0,json,columns[0],path
+m2-unified-restoration-20261005/python/restored.tsv,0,json,columns[1],role
+m2-unified-restoration-20261005/python/restored.tsv,0,json,malformed_rows,0
+m2-unified-restoration-20261005/python/restored.tsv,0,json,header_recognized,true
+m2-unified-restoration-20261005/python/restored.tsv,0,json,schema_known,true
+m2-unified-restoration-20261005/python/restored.tsv,0,json,schema_source,named header
+m2-unified-restoration-20261005/python/restored.tsv,0,json,outcomes.length,0
+m2-unified-restoration-20261005/python/restored.tsv,0,json,small_rows.length,0
+m2-unified-restoration-20261005/python/summary.json,0,json,cleanup_commit,bf36c00535c90ae25e584fe26f4ba5d869a3af70
+m2-unified-restoration-20261005/python/summary.json,0,json,inspected_revision,ce362c672ea39ce6b8b8acf19786a56632deed5a
+m2-unified-restoration-20261005/python/summary.json,0,json,removed_python_paths,82
+m2-unified-restoration-20261005/python/summary.json,0,json,present,0
+m2-unified-restoration-20261005/python/summary.json,0,json,implementation_paths,0
+m2-unified-restoration-20261005/python/summary.json,0,json,test_paths,0
+m2-unified-restoration-20261005/python/summary.json,0,json,note,Filesystem snapshot only; presence does not establish runtime use.
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,rows,1031
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,columns.length,5
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,columns[0],function
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,columns[1],first_failure_stage
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,columns[2],first_failure
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,columns[3],detail
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,columns[4],pending_stage
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,malformed_rows,0
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,header_recognized,true
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,schema_known,true
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,schema_source,named header
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.link,524
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.codegen,464
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.entry,42
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure_stage.,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: indirect fault entry must return integer status,524
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: Not supported instr: <MCInst 26>,386
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_argument_count,16
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_parameter_type,4
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_btf_function_count_0,18
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.[other values],27
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5a507a04e8e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x560f484dde90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5089044,11
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{@cce}' at line 2148234315,2
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x62e83db5c2a0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x61b1053c3590: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.native_return_type,2
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x5e8815db8330: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{ax}' at line 2151299292,3
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x558e9e978520: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x6400e938e480: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x596e53240fb0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.<inline asm>:1:2: error: invalid register/token name,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5ca17234fd30: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x6353464c3f30: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.first_failure.LLVM ERROR: unimplemented opcode: 22,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x56c1237a1e60: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,"counts.first_failure.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x559843f3ab10: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.pending_stage.,1030
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,counts.pending_stage.load,1
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,outcomes.length,1031
+m2-unified-restoration-20261005/report/end-to-end.tsv,0,json,small_rows.length,0
+m2-unified-restoration-20261005/report/summary.json,0,json,running,null
+m2-unified-restoration-20261005/report/summary.json,0,json,cohort_size,1031
+m2-unified-restoration-20261005/report/summary.json,0,json,pending_build,0
+m2-unified-restoration-20261005/report/summary.json,0,json,pending_guest,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters.length,72
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[0].stage,link
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[0].failure,LLVM ERROR: indirect fault entry must return integer status
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[0].functions,524
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[1].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[1].failure,LLVM ERROR: Not supported instr: <MCInst 26>
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[1].functions,386
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[2].stage,entry
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[2].failure,native_btf_function_count_0
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[2].functions,18
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[3].stage,entry
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[3].failure,native_argument_count
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[3].functions,16
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[4].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[4].failure,error: couldn't allocate output register for constraint '{cx}' at line 5089044
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[4].functions,11
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[5].stage,entry
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[5].failure,native_parameter_type
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[5].functions,4
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[6].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[6].failure,error: couldn't allocate output register for constraint '{ax}' at line 2151299292
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[6].functions,3
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[7].stage,entry
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[7].failure,native_return_type
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[7].functions,2
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[8].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[8].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_timer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[8].functions,2
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[9].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[9].failure,error: couldn't allocate output register for constraint '{@cce}' at line 2148234315
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[9].functions,2
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[10].stage,entry
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[10].failure,opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[10].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[11].stage,entry
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[11].failure,opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3')
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[11].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[12].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[12].failure,<inline asm>:1:2: error: invalid register/token name
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[12].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[13].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[13].failure,LLVM ERROR: unimplemented opcode: 22
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[13].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[14].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[14].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/arch/x86/kernel/fpu/signal.c:0:0: in function __SCT__tp_func_hrtimer_cancel void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[14].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[15].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[15].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/sched/build_policy.c:0:0: in function __SCT__tp_func_sched_util_est_cfs_tp void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[15].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[16].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[16].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_bpf_trace_printk void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[16].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[17].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[17].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_cpu_frequency_limits void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[17].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[18].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[18].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_hrtimer_expire_exit void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[18].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[19].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[19].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_initcall_level void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[19].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[20].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[20].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_mm_filemap_add_to_page_cache void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[20].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[21].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[21].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_sched_wakeup_new void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[21].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[22].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[22].failure,"error: /workspaces/repository/.build/m2-canonical-build-current/kernel-src/kernel/trace/trace.c:0:0: in function __SCT__tp_func_workqueue_activate_work void (ptr, ptr, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[22].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[23].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[23].failure,error: couldn't allocate input reg for constraint '{ax}' at line 2158922357
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[23].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[24].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[24].failure,error: couldn't allocate input reg for constraint '{cx}' at line 1746640
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[24].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[25].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[25].failure,error: couldn't allocate input reg for constraint '{cx}' at line 3823723
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[25].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[26].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[26].failure,error: couldn't allocate output register for constraint '{@cce}' at line 2149599163
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[26].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[27].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[27].failure,error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[27].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[28].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[28].failure,error: couldn't allocate output register for constraint '{cx}' at line 2158715819
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[28].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[29].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[29].failure,error: couldn't allocate output register for constraint '{cx}' at line 5861966
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[29].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[30].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[30].failure,error: couldn't allocate output register for constraint '{rsp}' at line 2158881549
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[30].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[31].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[31].failure,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:239:9: in function arch_get_unmapped_area_topdown void (ptr): 0x561b5de06d30: i64 = GlobalAddress<ptr @arch_get_unmapped_area> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:239:9 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[31].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[32].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[32].failure,"error: kernel-src/arch/x86/kernel/sys_x86_64.c:89:9: in function __x64_sys_mmap void (ptr, ptr): 0x5bbab13a46f0: i64 = GlobalAddress<ptr @ksys_mmap_pgoff> 0, kernel-src/arch/x86/kernel/sys_x86_64.c:89:9 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 @[ kernel-src/arch/x86/kernel/sys_x86_64.c:82:1 ] ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[32].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[33].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[33].failure,"error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[33].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[34].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[34].failure,"error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[34].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[35].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[35].failure,"error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[35].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[36].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[36].failure,"error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x558e9e978520: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[36].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[37].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[37].failure,"error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[37].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[38].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[38].failure,"error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[38].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[39].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[39].failure,"error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5ca17234fd30: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[39].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[40].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[40].failure,"error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[40].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[41].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[41].failure,"error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[41].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[42].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[42].failure,"error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[42].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[43].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[43].failure,"error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[43].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[44].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[44].failure,"error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x6353464c3f30: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[44].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[45].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[45].failure,"error: kernel-src/fs/splice.c:1228:9: in function do_sendfile void (ptr): 0x5e87f08eb0d0: i64 = GlobalAddress<ptr @do_splice_direct_actor> 0, kernel-src/fs/splice.c:1228:9 @[ kernel-src/fs/read_write.c:1372:12 ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[45].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[46].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[46].failure,"error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5a507a04e8e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[46].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[47].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[47].failure,"error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[47].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[48].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[48].failure,"error: kernel-src/include/linux/mm.h:4153:9: in function check_brk_limits void (i64, i64, ptr): 0x602c0f072df0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/mm/mmap.c:107:16 ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[48].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[49].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[49].failure,"error: kernel-src/include/linux/mm.h:4153:9: in function map_vdso void (ptr, i64, ptr): 0x59052f7752a0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/include/linux/mm.h:4153:9 @[ kernel-src/arch/x86/entry/vdso/vma.c:139:9 ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[49].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[50].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[50].failure,"error: kernel-src/kernel/events/uprobes.c:347:2: in function uprobe_mmap void (ptr, ptr): 0x58013c94bdd0: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/kernel/events/uprobes.c:347:2 @[ kernel-src/kernel/events/uprobes.c:1581:4 @[ kernel-src/kernel/events/uprobes.c:1609:3 ] ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[50].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[51].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[51].failure,"error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[51].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[52].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[52].failure,"error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[52].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[53].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[53].failure,"error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[53].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[54].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[54].failure,"error: kernel-src/mm/gup.c:1692:9: in function get_user_pages_remote void (ptr): 0x60f32d28ba20: i64 = GlobalAddress<ptr @__get_user_pages> 0, kernel-src/mm/gup.c:1692:9 @[ kernel-src/mm/gup.c:2614:9 ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[54].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[55].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[55].failure,"error: kernel-src/mm/mmap.c:1067:9: in function mmap_action_complete void (ptr, ptr, i1, ptr): 0x5ae803c19750: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1067:9 @[ kernel-src/mm/util.c:1417:2 @[ kernel-src/mm/util.c:1488:9 ] ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[55].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[56].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[56].failure,"error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x56c1237a1e60: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[56].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[57].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[57].failure,"error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x6400e938e480: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[57].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[58].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[58].failure,"error: kernel-src/mm/mmap.c:174:7: in function __x64_sys_brk void (ptr, ptr): 0x61cf086cd080: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/mmap.c:174:7 @[ kernel-src/mm/mmap.c:116:1 @[ kernel-src/mm/mmap.c:116:1 ] ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[58].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[59].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[59].failure,"error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x62e83db5c2a0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[59].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[60].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[60].failure,"error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x5e8815db8330: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[60].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[61].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[61].failure,"error: kernel-src/mm/mmap.c:807:10: in function mm_get_unmapped_area_vmflags void (ptr): 0x5b91394e9810: i64 = GlobalAddress<ptr @arch_get_unmapped_area_topdown> 0, kernel-src/mm/mmap.c:807:10 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[61].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[62].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[62].failure,"error: kernel-src/mm/mmap.c:852:10: in function __get_unmapped_area void (ptr): 0x5ae3f89b36c0: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:852:10 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[62].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[63].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[63].failure,"error: kernel-src/mm/mmap.c:871:9: in function shmem_get_unmapped_area void (ptr): 0x654bd85d3250: i64 = GlobalAddress<ptr @mm_get_unmapped_area_vmflags> 0, kernel-src/mm/mmap.c:871:9 @[ kernel-src/mm/shmem.c:2788:9 ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[63].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[64].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[64].failure,"error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x596e53240fb0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[64].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[65].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[65].failure,"error: kernel-src/mm/mprotect.c:967:11: in function do_mprotect_pkey void (i64, i64, i64, i32, ptr): 0x55648af69b10: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/mm/mprotect.c:967:11 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[65].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[66].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[66].failure,"error: kernel-src/mm/shmem.c:4092:10: in function shmem_symlink void (ptr, ptr, ptr, ptr, ptr): 0x59abcc0d9d90: i64 = GlobalAddress<ptr @shmem_get_inode> 0, kernel-src/mm/shmem.c:4092:10 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[66].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[67].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[67].failure,"error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x559843f3ab10: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[67].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[68].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[68].failure,"error: kernel-src/mm/util.c:617:9: in function elf_load void (ptr): 0x5cc9ed54f520: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/util.c:617:9 @[ kernel-src/fs/binfmt_elf.c:396:14 @[ kernel-src/fs/binfmt_elf.c:423:14 ] ] too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[68].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[69].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[69].failure,"error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x61b1053c3590: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[69].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[70].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[70].failure,"error: kernel-src/mm/vma.c:2836:32: in function mmap_region void (ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[70].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[71].stage,codegen
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[71].failure,"error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x560f484dde90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments"
+m2-unified-restoration-20261005/report/summary.json,0,json,clusters[71].functions,1
+m2-unified-restoration-20261005/report/summary.json,0,json,revision,ce362c672ea39ce6b8b8acf19786a56632deed5a
+m2-unified-restoration-20261005/report/summary.json,0,json,guest_log,null
+m2-unified-restoration-20261005/report/round.md,5,observation,text,| link | LLVM ERROR: indirect fault entry must return integer status (524) | 524 |
+m2-unified-restoration-20261005/report/round.md,6,observation,text,| codegen | LLVM ERROR: Not supported instr: <MCInst 26> (386); error: couldn't allocate output register for constraint '{cx}' at line 5089044 (11); error: couldn't allocate output register for constraint '{ax}' at line 2151299292 (3); … | 464 |
+m2-unified-restoration-20261005/report/round.md,11,observation,text,"Full classes and per-function outcomes: `results/m2-unified-restoration-20261005/report/summary.json`, `results/m2-unified-restoration-20261005/report/end-to-end.tsv`."
+m2-unified-restoration-20261005/build.tsv,0,json,rows,1031
+m2-unified-restoration-20261005/build.tsv,0,json,columns.length,6
+m2-unified-restoration-20261005/build.tsv,0,json,columns[0],id
+m2-unified-restoration-20261005/build.tsv,0,json,columns[1],function
+m2-unified-restoration-20261005/build.tsv,0,json,columns[2],stage
+m2-unified-restoration-20261005/build.tsv,0,json,columns[3],reason
+m2-unified-restoration-20261005/build.tsv,0,json,columns[4],entry
+m2-unified-restoration-20261005/build.tsv,0,json,columns[5],object
+m2-unified-restoration-20261005/build.tsv,0,json,malformed_rows,0
+m2-unified-restoration-20261005/build.tsv,0,json,header_recognized,true
+m2-unified-restoration-20261005/build.tsv,0,json,schema_known,true
+m2-unified-restoration-20261005/build.tsv,0,json,schema_source,named header
+m2-unified-restoration-20261005/build.tsv,0,json,counts.stage.link,524
+m2-unified-restoration-20261005/build.tsv,0,json,counts.stage.codegen,464
+m2-unified-restoration-20261005/build.tsv,0,json,counts.stage.entry,42
+m2-unified-restoration-20261005/build.tsv,0,json,counts.stage.built,1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: indirect fault entry must return integer status,524
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: Not supported instr: <MCInst 26>,386
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.native_argument_count,16
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.native_parameter_type,4
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11112.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.native_btf_function_count_0,18
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.[other values],27
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/xattr.c:446:9: in function __vfs_getxattr void (ptr): 0x5a507a04e8e0: i64 = GlobalAddress<ptr @pidfs_xattr_get> 0, kernel-src/fs/xattr.c:446:9 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/vma.c:3285:8: in function __vm_munmap void (i64, i64, i1, ptr): 0x560f484dde90: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/vma.c:3285:8 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5089044,11
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/sys.c:2612:3: in function __x64_sys_prctl void (ptr, ptr): A call to built-in function 'memset' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2236:8: in function atime_needs_update void (ptr, ptr, ptr): only small returns supported",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 1746640,1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2148234315,2
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function copy_page_range void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/kernel/fork.c:1667:2: in function copy_sighand void (i64, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/include/linux/highmem.h:553:2: in function copy_string_kernel void (ptr, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:2125:25: in function create_pipe_files void (ptr, i32, ptr): only small returns supported",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 2158715819,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:408:9: in function do_mmap void (ptr): 0x62e83db5c2a0: i64 = GlobalAddress<ptr @__get_unmapped_area> 0, kernel-src/mm/mmap.c:408:9 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{rsp}' at line 2158881549,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/vma.c:1652:9: in function do_vmi_munmap void (ptr): 0x61b1053c3590: i64 = GlobalAddress<ptr @do_vmi_align_munmap> 0, kernel-src/mm/vma.c:1652:9 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/file.c:149:2: in function expand_files void (ptr, i32, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.native_return_type,2
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{cx}' at line 5861966,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/arch/x86/lib/copy_mc.c:79:2: in function handle_mm_fault void (ptr, i64, i32, ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{@ccs}' at line 2148294847,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/inode.c:2106:26: in function inode_update_time void (ptr, i32, i32, ptr): only small returns supported",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:606:11: in function ksys_mmap_pgoff void (ptr): 0x5e8815db8330: i64 = GlobalAddress<ptr @vm_mmap_pgoff> 0, kernel-src/mm/mmap.c:606:11 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{ax}' at line 2151299292,3
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.,1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{cx}' at line 3823723,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/binfmt_elf.c:1162:18: in function load_elf_binary void (ptr, ptr): 0x558e9e978520: i64 = GlobalAddress<ptr @elf_load> 0, kernel-src/fs/binfmt_elf.c:1162:18 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.opt: /workspaces/repository/.build/r-f696-route/unified/units/units/11120.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3'),1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1346:3: in function may_expand_vm void (ptr, ptr, i64, ptr): 0x6400e938e480: i64 = GlobalAddress<ptr @_printk> 0, kernel-src/mm/mmap.c:1346:3 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mprotect.c:789:8: in function mprotect_fixup void (ptr): 0x596e53240fb0: i64 = GlobalAddress<ptr @vma_modify_flags> 0, kernel-src/mm/mprotect.c:789:8 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/attr.c:465:8: in function notify_change void (ptr, ptr, ptr, ptr, ptr): only small returns supported",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.<inline asm>:1:2: error: invalid register/token name,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/d_path.c:51:3: in function prepend void (ptr, ptr, i32, ptr): A call to built-in function 'memset' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate input reg for constraint '{ax}' at line 2158922357,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:670:8: in function setup_arg_pages void (ptr, i64, i32, ptr): 0x5ca17234fd30: i64 = GlobalAddress<ptr @mprotect_fixup> 0, kernel-src/fs/exec.c:670:8 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/libfs.c:297:8: in function simple_offset_add void (ptr, ptr, ptr): 0x6353464c3f30: i64 = GlobalAddress<ptr @mtree_alloc_cyclic> 0, kernel-src/fs/libfs.c:297:8 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.error: couldn't allocate output register for constraint '{@cce}' at line 2149599163,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/lib/kfifo.c:105:2: in function uart_write void (ptr, ptr, i64, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/fs/exec.c:1060:3: in function unshare_sighand void (ptr, ptr): A call to built-in function 'memcpy' is not supported.",1
+m2-unified-restoration-20261005/build.tsv,0,json,counts.reason.LLVM ERROR: unimplemented opcode: 22,1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/mmap.c:1230:8: in function vm_brk_flags void (i64, i64, i1, ptr): 0x56c1237a1e60: i64 = GlobalAddress<ptr @do_vmi_munmap> 0, kernel-src/mm/mmap.c:1230:8 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,"counts.reason.error: kernel-src/mm/util.c:581:9: in function vm_mmap_pgoff void (ptr): 0x559843f3ab10: i64 = GlobalAddress<ptr @do_mmap> 0, kernel-src/mm/util.c:581:9 too many arguments",1
+m2-unified-restoration-20261005/build.tsv,0,json,outcomes.length,1031
+m2-unified-restoration-20261005/build.tsv,0,json,small_rows.length,0
