@@ -257,6 +257,11 @@ def inspect(names):
                             header = ["btf_id", "offset_bytes", "size_bytes"]
                             schema_known = True
                             schema_source = "072b381e:tools/componentizer/imports/cut_authority.cpp: emit_fields per-program field declaration output (retired route)"
+                        elif (not has_header and base in {"field-declaration.tsv", "wrong-declaration.tsv"}
+                              and len(first) == 3 and all(cell.isdigit() for cell in first)):
+                            header = ["btf_id", "offset_bytes", "size_bytes"]
+                            schema_known = True
+                            schema_source = "072b381e:experiments/u-imports/raw_field_load.c: read_declarations (retired native-field load-only probe)"
                         elif not has_header and first and first[0] == "PPLAN":
                             header = ["marker", "record_kind", "module", "subject"]
                             schema_known = True
