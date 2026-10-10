@@ -14,7 +14,7 @@ facts establish a 64-byte initial allocation and a 24-byte copy plus eight-byte
 NULL terminator. The terminator remains attributed to erased
 `struct tracepoint_func.func` callback storage; it is not excluded as data.
 Two other sentinel spans remain unresolved.
-[Analysis and 34-row CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+[Analysis and 33-record CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 
 The selected four-function source check retains 30 stores/memory intrinsics,
 unchanged 28 summaries and identical printed IR. Leading APIC/clock bindings
