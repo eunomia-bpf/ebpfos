@@ -6,7 +6,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Compilation and lifting
 
-- [Seeing a callee did not remove its call-boundary spills](lessons/px2-visible-callee-call-boundary.md) — Retained calls kept spills; ordinary inlining removed them in the measured fixture.
 - [Moving the verifier frontier did not compile Linux](lessons/successor-verifier-frontier.md) — The execve successor accumulated bytecode repairs and verifier changes without passing BusyBox.
 - [Product generators reappeared after removal](lessons/product-generators.md) — Python and regex code generation needed replacement by LLVM and BTF compiler passes.
 - [Assembly spelling is not an instruction semantics](lessons/exact-text-assembly.md) — Exact-text rules gave tiny gains and failed to cover operand, flag and section behavior.
@@ -60,8 +59,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Verification model
 
-- [A user-copy helper lost the native prefix and byte count](lessons/user-copy-partial-prefix.md) — Seven partial reads retained native bytes that the stock helper cleared.
-- [A valid user mapping still failed a nofault read](lessons/user-memory-residency-and-sleeping.md) — Faulting reads populated an untouched page; nofault reads failed without doing so.
 - [L1/L2/L3 compatibility layers changed the proof goal](lessons/compatibility-layering.md) — Arena-isolated compatibility components preserved an intermediate architecture rather than typed static safety.
 - [Runtime fallback did not supply static admission](lessons/native-fallback.md) — Checked entry and native fallback transferred unresolved compiler obligations to execution.
 - [Per-variable CPU arrays changed Linux addresses](lessons/percpu-instance-arrays.md) — A verifier-friendly representation broke the in-place per-CPU design.
@@ -94,8 +91,6 @@ Add a new finding with its implementation commit; update the existing lesson whe
 
 ## Components and switching
 
-- [A recreated timeout did not retain its original expiry](lessons/px1-timer-deadline-state.md) — Restarting the interval shifted the deadline; skipping overdue notification lost delivery.
-- [One periodic notification contained several expiries](lessons/px1-periodic-expiry-count.md) — Preserving phase without the returned count still lost elapsed periods.
 - [Donor publication did not establish a zero-C kernel](lessons/zero-c-donor-handoff.md) — Root publication and bounded continuation left hardware and compiler dependencies open.
 - [Native imports made compilation appear closure-complete](lessons/native-imports.md) — Registered native callees and D_L accounting measured a transitional route rather than an eBPF kernel.
 - [Native entries and argument slots solved the wrong ABI](lessons/native-caller-bridges.md) — Native marshalling machinery did not establish compiled component callers.
@@ -132,6 +127,9 @@ Add a new finding with its implementation commit; update the existing lesson whe
 - [Inherited execution did not make the child the policy owner](lessons/cgroup-registration-owner-order.md) — Exact-parent registration needed the attached program and registry to share an owner.
 - [Re-adding an exclusive wait entry changed the next resource recipient](lessons/px1-exclusive-wait-order.md) — Preserving membership and exclusivity did not preserve the entry’s queue position.
 - [Default wait-entry flags changed how many tasks a wake released](lessons/px1-exclusive-wait-flags.md) — An initializer cleared exclusivity, so the first wake did not spend the exclusive budget.
+- [A recreated timer timeout did not retain its original expiry](lessons/px1-timer-deadline-state.md) — Restarting the full duration after migration shifted an outstanding one-shot deadline.
+- [A passed deadline was still an outstanding notification](lessons/px1-overdue-timer-notification.md) — Skipping the overdue rearm lost the event even though its payload and expiry were retained.
+- [One periodic timer notification contained several expiries](lessons/px1-periodic-expiry-count.md) — Restoring phase still lost progress when the reader counted readiness instead of Linux’s expiry count.
 
 
 ## Measurement

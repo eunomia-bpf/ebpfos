@@ -1,39 +1,27 @@
 # One periodic timer notification contained several expiries
 
-The native KVM [periodic-timer-count prototype](../../experiments/proto/periodic-timer-count/README.md)
-used Linux timerfds with identical 100 ms phases. It retained the component's
-first count, replaced that timer across a 350 ms pause, and compared progress
-with an unread native reference. Restoring the phase produced a read count
-of three; adding all three matched the reference total of four in eight
-cases. Counting just one notification reported two and lost two expiries
-in eight negative controls. Evidence:
-`results/px1-periodic-timer-count-20261010a/console.log.gz`.
+Periodic timer readiness is not a count of elapsed periods. A replacement can restore phase while still losing the progress encoded by the next read’s expiry count.
 
-## Cause and trade-off
+## What happened
 
-Linux's `timerfd_read_iter` forwards a periodic timer past the current time
-and includes missed periods in the returned expiry count. Readiness indicates
-that a read can progress, not that exactly one period has expired. The source
-behavior therefore survives this replacement only when the elapsed-period
-count is retained along with the phase. Rearming one interval from now instead
-reported two versus the reference's five and shifted phase by 50.36–50.80 ms
-in eight other negative controls. This extends the
-[one-shot deadline finding](px1-timer-deadline-state.md) with periodic progress.
+On 2026-10-10 [eab7c143](https://github.com/eunomia-bpf/ebpfos/commit/eab7c143) compared recreated timerfds with a separate unread native Linux reference in four-vCPU KVM. After retaining one expiry and pausing 350 ms over three 100 ms deadlines, phase-preserving reads returned three. Adding all three matched reference total four in eight cases; treating readiness as one reported two and lost two expiries in eight controls. Restarting from now separately reported two versus reference five and shifted phase. All 32 expected cases passed; reads were bracketed within the same original period. Evidence: [the report](../../experiments/proto/periodic-timer-count/README.md), `results/px1-periodic-timer-count-20261010a/console.log.gz`.
 
-Comparisons bracketed the resumed and reference reads within one original
-period. The reference was a real Linux timerfd, not just a count calculated
-by the prototype. One final serial record was split by a kernel stack-depth
-notice; both fragments remain in the compressed console and the analysis
-records its exact parsing repair, following the existing
-[guest-output lesson](guest-output-attribution.md).
+## Root cause
 
-State transfer was manual and callbacks remained Linux's own timerfd code.
-All descriptors were closed after each case. This establishes neither code
-retirement nor a rule to replay every missed timer callback: different source
-timers may coalesce, discard, signal or account for missed periods differently.
+Linux timerfd advances a periodic expiry past current time and includes missed periods in the read count. A readiness notification only promises read progress.
 
-## Existing rule
+## Options and trade-offs
 
-[Design Safety](../design.md) owns abstract-state preservation and effect
-rebinding. This supplies native periodic accounting evidence for that rule;
-it adds no product runtime or admission rule. LS owns the lesson index.
+Retaining phase, period and accumulated/returned counts preserved this timerfd behavior with modest state-transfer work. Restarting the interval changes phase; counting one readiness undercounts progress. Replaying every missed kernel callback would be a different, potentially wrong policy for timers that coalesce or discard work. P4/P5 need source-specific semantics, and stock-admitted compiled runtime work remains open. This native process control replaced no kernel code and supplies no call-cost or retirement proof.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns abstract-state and effect preservation. The serial split by a kernel notice was repaired in analysis with both raw fragments retained, following [guest-output attribution](guest-output-attribution.md).
+
+## Notice it early
+
+Compare against a real unread source timer, retain exact returned counts, and bracket observations to exclude an extra period. Distinguish notification, elapsed expiry and callback multiplicity.
+
+## Related lessons
+
+[px1 timer deadline state](px1-timer-deadline-state.md), [px1 overdue timer notification](px1-overdue-timer-notification.md), [px1 work enqueue not request](px1-work-enqueue-not-request.md).

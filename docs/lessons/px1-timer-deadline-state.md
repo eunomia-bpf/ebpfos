@@ -1,40 +1,27 @@
 # A recreated timer timeout did not retain its original expiry
 
-The native KVM [timer-deadline-migration prototype](../../experiments/proto/timer-deadline-migration/README.md)
-canceled a pending one-shot timer, transferred its payload into a new layout,
-and rearmed a new callback. Restarting the original 200 ms timeout moved
-the deadline 51.21–52.17 ms in eight cases. Keeping the original absolute
-expiry retained it in eight future-deadline cases. In eight cases whose
-forced migration pause crossed the deadline, rearming the past expiry
-delivered exactly one callback 24.75–48.68 microseconds later, necessarily
-late relative to the original deadline. Evidence:
-`results/px1-timer-deadline-20261010a/console.log.gz`.
+A timer’s live state includes its outstanding deadline, not just callback type and original timeout duration. Recreating the duration from a new arm time changes the event’s expiry.
 
-## Cause and trade-off
+## What happened
 
-A relative timeout recreates duration from the new arm time, not the original
-expiry. The absolute expiry describes the outstanding event more accurately
-for this one-shot source behavior. Passing that expiry during replacement
-does not erase the event: eight deliberate skip controls left no new timer
-active and produced no callback during 20.85–21.02 ms observation windows.
-An explicit repair arm at the saved expiry delivered each event once.
+On 2026-10-10 [a8b6af07](https://github.com/eunomia-bpf/ebpfos/commit/a8b6af07) ran a four-vCPU native KVM hrtimer control with a 200 ms monotonic one-shot. Canceling pending work, manually moving payload fields and restarting the full relative timeout shifted expiry 51.21–52.17 ms in eight cases. Saving/rearming the absolute future expiry preserved it in eight cases. The forty-case report includes separate overdue/skip controls; all eventual callbacks and payload/default checks passed. Evidence: [the report](../../experiments/proto/timer-deadline-migration/README.md), `results/px1-timer-deadline-20261010a/console.log.gz`. Both native bodies stayed mapped; no concurrent producer or active old callback existed.
 
-Retaining fields and the callback's type therefore did not by itself retain
-the registration's timing state. Canceling prevented an old callback from
-running during this manual field transfer; cancellation through rearm
-included a forced 20 or 200 ms pause. No protocol can deliver on the original
-deadline while this setup has deliberately removed its only timer. Retaining
-an overdue notification restores delivery here, not timely delivery or a
-general liveness bound.
+## Root cause
 
-This control uses native high-resolution monotonic one-shot timers, no
-concurrent producers, no active old callback, and both code bodies remain
-mapped. It does not establish periodic missed-expiry handling, wall-clock
-changes, automatic BTF migration, rollback or individual code unloading.
+A relative timeout measures from the new arm time. The saved absolute expiry describes the already outstanding event, so duration alone is insufficient registration state.
 
-## Existing rule
+## Options and trade-offs
 
-[Design Safety](../design.md) owns abstract-state preservation and effect
-rebinding. This adds timer timing evidence alongside the earlier
-[in-flight callback version control](px1-callback-entry-snapshot.md);
-it adds no product runtime or admission rule. LS owns the lesson index.
+Retaining absolute expiry preserves the future phase with small state-transfer effort. Restarting duration is simple but changes the tested Linux timing behavior. Keeping a registration live while changing its callback might avoid cancellation delay but needs additional ownership/concurrency proof and was untested. P4/P5 require faithful state/effects and compiled stock-admitted switching. Forced migration pauses dominate timings; they establish no latency bound or ordinary-call price.
+
+## Decision and rule location
+
+[Design Safety](../design.md) owns abstract-state preservation and effect rebinding. The diagnostic uses manual migration and adds no product runtime or admission rule.
+
+## Notice it early
+
+Compare the actual arm expiry before/after replacement, not just the configured timeout. Test future and already-passed deadlines separately.
+
+## Related lessons
+
+[px1 overdue timer notification](px1-overdue-timer-notification.md), [px1 callback entry snapshot](px1-callback-entry-snapshot.md), [px1 periodic expiry count](px1-periodic-expiry-count.md).
