@@ -1,42 +1,26 @@
-# v-seq-cursor-regression-20261009.tar.gz
+# Sequence cursor caller: historical regression repair
 
-Recorded 2026-10-10 from `results/v-seq-cursor-regression-20261009.tar.gz`. Run date 2026-10-09 (name); lane V; stored allocation 25,280,512 bytes.
+Raw: `results/v-seq-cursor-regression-20261009.tar.gz`.
+[Key CSV](v-seq-cursor-regression-20261009.tar.gz.001.csv) retains the exact saved recipe, commands, identities, complete stage logs, summary and previous technical observations. M2 launched no compiler, verifier or guest.
 
-The existing committed analysis describes the experiment and its inputs:
+| Rule | Functions newly admitted | Differential test / saved result |
+| --- | --- | --- |
+| Preserve required memory null exclusion through constant offsets and pointer joins; retain bounds | Historical WK `181325` restores `seq_put_decimal_ull`; no isolated rule delta or new admission here | Shared cursor control: 4,096 native/eBPF KVM pairs, zero differences; not another experiment |
 
-From [docs/history/2026-10-10-v-verifier-rounds.md](../../../docs/history/2026-10-10-v-verifier-rounds.md):
+## Current result and open problems
 
-> Second cursor regression raw: `results/v-seq-cursor-regression-20261009.tar.gz`
-> (exact WK recipe, baseline failure and repaired object; existing `480d7d97` rule).
-> Uses the same differential evidence and compiler retained in the cursor-member archive.
+The archived recipe links `seq_put_decimal_ull` with WK `151459`'s real dependencies and frozen stage order. Baseline rejects the types stage: `put_dec` calls `put_dec_full8` through `buffer + 8`, and the checker cannot prove a non-null object. The repaired pipeline reaches ordinary BPF codegen. Compilation is not stock admission.
 
-No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
+The summary labels the existing repair `480d7d97`; its actual recipe takes the repaired subprograms plugin from the cursor-member archive and links other WK binaries. Both recipe and recorded compiler identity are preserved rather than assuming the label describes every binary.
 
-Observed results (source statements, including failed attempts):
+The archived summary's pending admission is superseded by the [V history](../2026-10-10-v-verifier-rounds.md): completed WK `181325` restores this caller body, but a separate callee, `seq_put_decimal_ull_width`, still rejects nullable memory. No closure gain or core execution follows.
 
-- `v-seq-cursor-regression-20261009/graph.tsv`: rows=7
-- `v-seq-cursor-regression-20261009/graph.tsv`: counts.kind.compiled_direct=7
-- `v-seq-cursor-regression-20261009/wk-identity.json`: compiler.loop-counts.so=e79f5ef1a95ba64c45f82095db1ef1e1d6559cdb837b98838714b6952880c056
-- `v-seq-cursor-regression-20261009.tar.gz:artifact-counts`: regular_files=30
-- `v-seq-cursor-regression-20261009.tar.gz:artifact-counts`: member_bytes=57134808
-- `v-seq-cursor-regression-20261009.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=1
+Shared [cursor analysis/source CSV](v-cursor-member-regression-20261009.tar.gz.md) preserves the actual completed paired guest control and its rejected variants, compiler context and out-of-object negative. Its raw has been retired after publication. This sequence archive has no new execution; the shared pair is counted once. Boot/BusyBox, general concurrency and semantic equivalence remain unproved.
 
-The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+## Reader correction
 
-Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
+`logs/types.gz` and other compressed stage logs have no inner `.log` suffix. The old reader skipped them and the summary retained only the final stack-dump tail; neither implied a missing invocation. Reader version 10 recognizes this saved log layout. The corrected single-archive inspection recovers the original command/exit records and root diagnostic. Every stage log is preserved in the CSV with original coordinates. Earlier selected repetition counts do not preserve full repetition order.
 
-Inspection listed 30 regular files and read 8 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+## Retention
 
-Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
-
-Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
-
-Key-data format revision: 2.
-
-Reader inspection version: 9.
-
-Table format revision: 2.
-
-This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
-
-CSV extracts: [v-seq-cursor-regression-20261009.tar.gz.001.csv](v-seq-cursor-regression-20261009.tar.gz.001.csv).
+Raw remains until this short analysis and its CSV are pushed and the actual 24-hour cutoff passes: 2026-10-10 16:54:27 UTC. The [INDEX](INDEX.md) records retention.

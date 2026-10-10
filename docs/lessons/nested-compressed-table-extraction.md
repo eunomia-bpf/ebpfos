@@ -25,3 +25,19 @@ Compare compressed and uncompressed representations of a table using the same sc
 ## Related lessons
 
 [Header recognition](headerless-result-tables.md), [outcome columns](result-outcome-column-selection.md), [streamed archive adapters](streaming-tar-text-wrapper.md), [bounded previews](bounded-log-previews.md), [disk pressure](disk-pressure.md).
+
+## Stage logs without an inner log suffix
+
+The [sequence-cursor record](../history/data/v-seq-cursor-regression-20261009.tar.gz.md)
+and adjacent CSV supplied a related routing omission: saved WK stage files
+are named `logs/types.gz`, not `types.log.gz`. After removing `.gz`, the
+reader's text-extension filter skipped them. The archived summary retained
+only the final stack-dump tail, and its report said no invocation was
+recovered, despite saved command/exit JSON and the root non-null-call
+failure inside those logs. Reader version 10 treats extensionless gzip
+members immediately under `logs/` as logs. A single retained-archive
+inspection recovers every saved stage log, the baseline root failure and
+repaired codegen exit; the CSV additionally retains their complete lines.
+No compiler or guest is rerun. This fixes selection for the observed layout,
+not all possible compressed names; the source recipe and recorded binary
+identity remain distinct from the summary's repair label.

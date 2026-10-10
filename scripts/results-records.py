@@ -232,6 +232,10 @@ def inspect(names):
                 compressed = base.endswith(".gz")
                 if compressed:
                     base = base[:-3]
+                # WK stage logs use logs/types.gz, without an inner .log suffix.
+                # Keep their command/exit record and root compiler diagnostic.
+                if compressed and Path(member_name).parent.name == "logs" and "." not in base:
+                    base += ".log"
                 if not base.endswith((".txt", ".log", ".json", ".csv", ".tsv", ".md", ".jsonl")):
                     return
                 if any(part in {"build", "node_modules", ".git", "include", "src", "source", "pinned-source", "pyelftools"}
@@ -469,7 +473,7 @@ def inspect(names):
                                "extensions": dict(collections.Counter(Path(member).suffix or "[no suffix]" for member, size in members)),
                                "elf_headers": dict(elf_headers)}
             observations.append((name + ":artifact-counts", "artifact_summary", json.dumps(artifact_counts)))
-        output.write_text(json.dumps({"run": name, "inspection_version": 9, "table_format_revision": 2, "members": members, "observations": observations,
+        output.write_text(json.dumps({"run": name, "inspection_version": 10, "table_format_revision": 2, "members": members, "observations": observations,
                                       "newest_member_mtime": newest, "raw_mtime": path.lstat().st_mtime}, indent=2))
         print(name, len(members), "members;", len(observations), "text observations;", output, flush=True)
 
