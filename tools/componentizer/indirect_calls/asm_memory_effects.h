@@ -90,6 +90,7 @@ inline std::optional<std::string> assemblyMemoryEffectsSource(llvm::CallBase &ca
   return expanded;
 }
 inline unsigned assemblyMemoryWidth(llvm::StringRef opcode) {
+  if(assemblyDescriptorRead(opcode))return 10;
   // These MC opcode families access exactly one scalar word. Bit-string,
   // vector, string and implicit-stack accesses require their own footprints.
   for(unsigned bits:{8U,16U,32U,64U}) {
@@ -290,6 +291,7 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
     // These architectural state/order operations have no addressable data
     // access. Keep their source instructions and LLVM ordering attributes.
     bool stateOnly=assemblyAddresslessState(opcode);
+    bool descriptorRead=assemblyDescriptorRead(opcode);
     // A decoded undefined-instruction trap has no addressable memory
     // effect. Preserve the source trap and its control/ordering semantics.
     bool trapOnly=opcode=="TRAP"; // LLVM X86's MC opcode for UD2.
@@ -305,14 +307,19 @@ inline std::optional<AssemblyMemoryEffects> assemblyMemoryEffectsFromSource(llvm
       flagsOnStack=true;temporaryStack=true;
     }
     if(temporaryStack)effects.requiresNoRedZone=true;
-    if((description.hasUnmodeledSideEffects() && !stateOnly && !temporaryStack && !trapOnly) ||
+    if((description.hasUnmodeledSideEffects() && !stateOnly && !descriptorRead && !temporaryStack && !trapOnly) ||
        description.isBranch() || description.isCall() || description.isReturn() ||
        (description.isTrap() && !trapOnly))return {};
     // LLVM also marks fences/hints as memory effects to retain ordering.
     // Their architectural effect has no data address; do not copy that
     // conservative marker into the callback-storage write set.
-    bool reads=!stateOnly && !trapOnly && description.mayLoad(),writes=!stateOnly && !trapOnly && description.mayStore();
+    bool reads=descriptorRead || (!stateOnly && !trapOnly && description.mayLoad());
+    bool writes=!stateOnly && !descriptorRead && !trapOnly && description.mayStore();
     effects.reads|=reads;effects.writes|=writes;
+    // The descriptor publishes a table address to architectural state.
+    // Retain opaque reads: its bounded descriptor footprint cannot authorize
+    // encoding function values in storage subsequently observed by the CPU.
+    effects.unknownReads |= descriptorRead;
     bool attributed=temporaryStack;
     unsigned width=assemblyMemoryWidth(opcode);
     unsigned bitWidth=assemblyBitStringWidth(opcode);

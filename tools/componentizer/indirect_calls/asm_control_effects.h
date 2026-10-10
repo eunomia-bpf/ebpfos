@@ -16,7 +16,14 @@ inline bool assemblyAddresslessState(llvm::StringRef opcode) {
   }
   return opcode=="CLI" || opcode=="STI" || opcode=="STAC" || opcode=="CLAC" ||
     opcode=="PAUSE" || opcode=="LFENCE" || opcode=="MFENCE" || opcode=="SFENCE" ||
-    opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="RDPMC" || opcode=="RDPKRUr" || opcode=="WRPKRUr";
+    opcode=="CPUID" || opcode=="RDTSC" || opcode=="RDTSCP" || opcode=="RDPMC" || opcode=="RDPKRUr" || opcode=="WRPKRUr" ||
+    opcode=="MOV64rc"; // Read a control register into a general register.
+}
+
+inline bool assemblyDescriptorRead(llvm::StringRef opcode) {
+  // In 64-bit mode these load a 10-byte descriptor into CPU state. They
+  // read source storage; the reversed SIDT/SGDT instructions write it.
+  return opcode=="LIDT64m" || opcode=="LGDT64m";
 }
 
 // Instructions and layout directives have different meanings. An executable
@@ -120,9 +127,10 @@ inline bool assemblyControlReadOnly(llvm::StringRef source,unsigned exitLabels,b
           opcode==(fault->second==10 ? "WRMSR" : "RDMSR");
         if(fault!=safeMsrSites.end() && !safeMsr)return false;
         bool state=assemblyAddresslessState(opcode) || opcode=="TRAP" || safeMsr;
+        bool descriptorRead=assemblyDescriptorRead(opcode);
         if(desc.isCall() || desc.isReturn() || desc.isIndirectBranch() ||
-           ((desc.hasUnmodeledSideEffects() || desc.isTrap() || desc.mayStore()) && !state))return false;
-        reads|=!state && desc.mayLoad();
+           ((desc.hasUnmodeledSideEffects() || desc.isTrap() || desc.mayStore()) && !state && !descriptorRead))return false;
+        reads|=descriptorRead || (!state && desc.mayLoad());
         boundaries[section].insert(offset);instructions.push_back({section,offset,size,code});offset+=size;
       }
     } else if(*name==".altinstructions") {

@@ -26,6 +26,35 @@ int main() {
     assert(value && !value->reads && !value->writes && !value->pointerRead &&
       !value->unknownReads && !value->unknownWrites && !value->requiresNoRedZone);
   }
+  for(StringRef text:{"movq %cr0, %rax","movq %cr2, %rbx","movq %cr3, %rcx",
+      "movq %cr4, %rdx","movq %cr8, %r8"}) {
+    auto value=effects(text);
+    assert(value && !value->reads && !value->writes && value->accesses.empty() &&
+      !value->unknownReads && !value->unknownWrites && !value->pointerRead);
+  }
+  for(StringRef text:{"lidt (%rax)","lgdt 8(%rbx)"}) {
+    auto value=effects(text);
+    assert(value && value->reads && !value->writes && value->unknownReads &&
+      !value->unknownWrites && !value->pointerRead && value->accesses.size()==1 &&
+      value->accesses[0].bytes==10 && value->accesses[0].reads && !value->accesses[0].writes);
+  }
+  for(StringRef text:{"movq %rax, %cr4","sidt (%rax)","sgdt (%rax)"}) {
+    auto value=effects(text);
+    assert(!value || value->writes || value->unknownWrites);
+  }
+  auto controlAddress=effects("movq %cr4, %rax; movq %rbx, (%rax)");
+  assert(controlAddress && controlAddress->writes && controlAddress->unknownWrites &&
+    controlAddress->accesses.empty());
+  auto descriptorAndWrite=effects("lidt (%rax); movq %rax, (%rbx)");
+  assert(descriptorAndWrite && descriptorAndWrite->reads && descriptorAndWrite->writes &&
+    !descriptorAndWrite->unknownWrites && descriptorAndWrite->accesses.size()==2);
+  auto descriptorAddress=effects("movq %cr3, %rax; lidt (%rax)");
+  assert(descriptorAddress && descriptorAddress->reads && descriptorAddress->unknownReads &&
+    !descriptorAddress->writes && descriptorAddress->accesses.empty());
+  auto literalControlRead=effects(".byte 0x0f,0x20,0xe0");
+  assert(literalControlRead && !literalControlRead->reads && !literalControlRead->writes);
+  for(StringRef text:{".byte 0x0f,0x22,0xe0",".byte 0x0f,0x20,0xe0; movq %rax,(%rbx)"})
+    assert(!effects(text));
   for(StringRef text:{"inb %dx, %al","inw %dx, %ax","inl %dx, %eax",
       "inb $$4, %al","inw $$4, %ax","inl $$4, %eax",
       "outb %al, %dx","outw %ax, %dx","outl %eax, %dx",

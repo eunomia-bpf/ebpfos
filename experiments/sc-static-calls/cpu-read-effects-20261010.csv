@@ -1,0 +1,9 @@
+scope,site_or_metric,before,after,count,verdict
+source effects,setup_arch:12,1,0,1,writer removed
+source effects,setup_arch:111,1,0,1,writer removed
+source effects,other assembly sites,unchanged,unchanged,93,paired equal
+source calls,attributes and memory effects,unchanged,unchanged,95,all preserved
+host MC controls,new CPU-read cases,,,16,pass
+product compiler,existing indirect-call control,,,10,lowered; LLVM verify passes
+WK acceptance,own-body admission,,,0,pending; no immediate gain predicted
+execution,native/eBPF differential,,,0,not executed
