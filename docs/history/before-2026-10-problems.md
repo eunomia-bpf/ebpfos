@@ -138,6 +138,9 @@ Source records: [June–September phases](2026-06-to-09-phases.md), [successor r
 - **07-28:** [Publishing configuration did not validate the consumer configuration](../lessons/publication-versus-service-validation.md) — Corrected in the plan; service publication and nginx validation remain distinct obligations.
 - **07-28:** [A fixed denylist did not establish a declared-input sandbox](../lessons/denylist-versus-declared-input-sandbox.md) — Historical policy repaired; complete sandbox and compiled Linux coverage remain open.
 - **07-28:** [Terminal summaries reported planned counts after early failure](../lessons/planned-counts-reported-as-completed-work.md) — Source-task summary repaired; failed service counts remain incomplete.
+- **07-28:** [An analyzer failure rewrote completed collection as failed](../lessons/analysis-failure-versus-collected-run.md) — Historical lifecycle repaired; failed analysis still supplies no performance verdict.
+- **07-28:** [Invalid target errors depended on pathname walk mode](../lessons/zero-target-error-walk-mode.md) — Historical resolver and cold/warm oracle repaired; no stock-compiler completion claim.
+- **07-28:** [A virtual PID did not identify a fresh checkpoint restart](../lessons/virtual-pid-versus-restart-instance.md) — Plan oracle corrected; general restored continuation remains open.
 - **07-29:** [Root reads did not test ConfigMap’s permission behavior](../lessons/configmap-consumer-credentials.md) — Fixed in the recorded scope.
 - **07-29:** [The oracle parser required a JUnit attribute pytest did not emit](../lessons/optional-junit-file-attribute.md) — Fixed in the recorded scope.
 - **07-29:** [Readdir policy invocations exceeded the names returned](../lessons/readdir-candidate-retries.md) — Fixed in the recorded scope.

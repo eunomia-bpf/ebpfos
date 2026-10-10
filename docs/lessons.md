@@ -122,6 +122,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Verification model
 
+- [Invalid target errors depended on pathname walk mode](lessons/zero-target-error-walk-mode.md) — Validation placed after a pathname fast-path branch can give one malformed request different errors depending on cache and RCU state.
 - [A fixed denylist did not establish a declared-input sandbox](lessons/denylist-versus-declared-input-sandbox.md) — Hiding one known private file does not establish that a build action can access only its declared inputs.
 - [A registry counter error could bypass required dispatch](lessons/negative-filter-counter-fail-open.md) — A zero counter can enable a fast-path rejection only when it faithfully means no applicable registry entries.
 - [Sequence publication needed a non-sleeping writer on PREEMPT_RT](lessons/rcu-sequence-writer-preemption.md) — An RCU reader that retries a sequence can fail to make progress if the publication writer can be preempted in the wrong context.
@@ -288,6 +289,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Measurement
 
+- [A virtual PID did not identify a fresh checkpoint restart](lessons/virtual-pid-versus-restart-instance.md) — Checkpoint software can preserve the application-visible process ID across restart.
 - [A directory error was mistaken for an absent entry](lessons/directory-open-error-versus-hidden-entry.md) — A failed directory read cannot establish that a policy hid a particular entry.
 - [Terminal summaries reported planned counts after early failure](lessons/planned-counts-reported-as-completed-work.md) — A constant planned event count can appear in a failed terminal summary even when the runner stopped before those events.
 - [A selected current directory did not retain the lookup spelling](lessons/selected-cwd-object-versus-logical-spelling.md) — A pathname lookup may select a lower directory object whose reconstructed current-directory path differs from the original logical spelling.
@@ -429,6 +431,7 @@ The [ownership and reporting review](history/2026-10-10-lessons-ownership-and-re
 
 ## Infrastructure
 
+- [An analyzer failure rewrote completed collection as failed](lessons/analysis-failure-versus-collected-run.md) — Expensive guest collection and repeatable analysis have separate failure boundaries.
 - [The service runner depended on a disabled proc interface](lessons/proc-children-runtime-dependency.md) — A workload runner can time out before its advertised readiness probe when an earlier process-observation step requires a kernel configuration option that the guest lacks.
 - [The first IR definition was not consistently the measured function](lessons/ir-function-order-reporting.md) — Linkage changed definition order, so the report needed the named recurrence rather than the first body.
 - [A path was written into JSON without escaping](lessons/unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
