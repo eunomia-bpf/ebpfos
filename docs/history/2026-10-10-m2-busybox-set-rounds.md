@@ -11461,3 +11461,124 @@ Moved from the implementation-plan row; claims retain the completed WK and publi
 ## M2 maintenance detail before 2026-10-10 13:08 UTC
 
 | M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `073245`; switching frozen. Oct 7+ data: retire covered aged raw, then newly aged runs, then extraction holds. Queue checked 2026-10-10 12:52 UTC | [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md): 2,856 admitted / 2,650 closure-complete of 20,965. [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 72 admitted / 58 closure-complete of 1,928. Diagnostic `103220` and scoped `110731` stay separate; its published early stock CSV restores `init_scattered_cpuid_features` admission/leaf closure, with twelve ready gains unchecked at dependencies. [Data index](data/INDEX.md): previous eligible raw retired after all pages were pushed; [SC register-state](data/sc-register-state-effects-20261009.tar.gz.md) and [ADD/SUB](data/p-addsub-kop-20261009.tar.gz.md) records condensed and aged raw retired. [Atomic inventory pages](../lessons/inventory-page-rewrite-exposed-partial-row.md) repair an observed partial-row read; host failure/concurrency controls pass. [LOCK](data/p-locked-bits-kop-20261009.tar.gz.md)/[unlocked BTS/BTR](data/p-local-bits-kop-20261009.tar.gz.md) records condensed and all CSVs pushed; aged LOCK guest raw retired, later cutoffs retained. Active WK/tool inputs and V schema holds retained. [Maintenance history](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1235-utc) preserves prior details. No M2 compiler/KVM run or uncovered aged data. |
+
+## CORE and STATUS before completed WK 110731 join
+
+Superseded reports below preserve their recorded scope; pending statements describe that earlier snapshot.
+
+# Common core — 2026-10-10
+
+**WK's current full batch (`073245`) preparation graph has a minimal lock-dependent set of 2,051
+nodes: 1,928 image functions and 123 other nodes. Every member is reached by
+14,345/21,462 image roots (66.84%).** This is a dependency priority, not admission.
+
+Input: `results/wk-20261010T073245Z/functions.tsv.gz` (21,320 prepared bodies).
+The reader also streams compressed WK batches without extraction.
+Canonical LLVM 18.1.3 IR stays at `/workspaces/canonical/20261006-2d3e88d9f/`.
+Saved image membership supplies 21,462 roots, including bodies absent from WK.
+Each root counts once, including itself, through cycles and repeated paths.
+No new census or IR/BTF/image copy. Admission is reported separately in STATUS.
+
+| Function / group | Known image closures reaching it |
+| --- | ---: |
+| `native_sched_clock` | 14,348 (66.85%) |
+| `sched_clock` | 14,345 |
+| `strcmp` / `strlen` | 14,461 / 14,443 |
+| `xas_start` / `xas_load` | 14,357 / 14,355 |
+| `bpf_trace_run2` / `bpf_trace_run1` | 14,345 / 14,345 |
+| `_raw_spin_unlock` / `_raw_spin_unlock_irqrestore` | 14,345 / 14,345 |
+| `_raw_spin_lock` / `_raw_spin_lock_irqsave` | 14,345 each |
+| `schedule` / `__schedule` | 14,345 each |
+| `_printk` / `vprintk_emit` | 14,345 each |
+| `__kmalloc_noprof` / `kmem_cache_alloc_noprof` | 14,345 each |
+
+The last four families share a 1,501-function dependency cycle. Closing its
+recorded dependencies requires the whole 2,051-node set. Its 1,928 image members
+are exactly the image functions with majority (>50%) reach. A highly reached
+leaf alone is insufficient to admit callers with other rejected dependencies.
+
+**Open obligations:** 335 core bodies have unresolved indirect sites and 1,202
+have recorded assembly sites (overlapping). Of the core nodes, 103 lack bodies
+in WK's graph, including binding entries and `copy_mc_enhanced_fast_string` /
+`__switch_to_asm`; no historical binding targets are injected. Assembly-site
+presence is not a lowering failure. Missing targets can enlarge the closure.
+These counts are neither BusyBox call frequency nor predicted admission gains.
+
+[Raw ranking](../../results/m2-core-wk-073245-20261010.tar.gz): full `ranked-functions.tsv` (22,126
+names), `majority-core.tsv`, `common-core.tsv`, summary and report script.
+[Previous snapshot](2026-10-10-m2-busybox-set-rounds.md#core-before-completed-wk-073245-join).
+SCC bitsets agree with independent traversal of 31 actual image roots.
+Common-core membership, reach and obstruction fields are unchanged from the prior completed batch; the full ranking now uses WK's new preparation graph. Admission is joined separately in STATUS. This is not a compiler rule or an admission gain.
+Graph ranking does not establish admission or source equivalence.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | ---: | --- |
+| Completed WK graph ranking; no compiler change | 0 | Report traversal checks; no execution claimed |
+
+[Committed core CSV](../../experiments/m2-busybox-set/CORE-073245.csv) lists each common-core member with its reach and obstruction counts.
+
+# BusyBox kernel: whole-image measurement
+
+**Stock own-body admitted 2,856/20,965 (13.62%);
+closure-complete 2,650/20,965 (12.64%)
+over WK's current full-batch graph.** All-eBPF boot/BusyBox untested.
+
+
+| Metric | Current WK full batch (`wk-20261010T073245Z`) |
+| --- | ---: |
+| Original IR functions measured / compiled | 20,965 / 13,885 |
+| Own-body admitted / closure-complete | 2856 / 2650 |
+| Auxiliary measured / compiled / admitted | 355 / 226 / 11 |
+| Common-core measured / compiled / admitted / closure-complete (of 1928) | 1926 / 777 / 72 / 58 |
+
+Compiler: `Ubuntu LLVM version 18.1.3`. Stock verifier on guest image SHA256 `b068d04e3e74`, BTF `2148e80a7b61`; unchanged limits.
+Guest build: `/workspaces/canonical/20261006-2d3e88d9f`.
+Source IR/BTF: `/workspaces/canonical/20261006-2d3e88d9f/`;
+[WK report](../../experiments/wk-whole-kernel/STATUS.md) carries active partial results;
+they do not replace these completed stock verdicts.
+Frozen configured image: 21,462 ELF functions (497 lack original IR);
+closure-complete 2,658/21,462 (12.38%),
+including auxiliaries. 20,994 image names measured; other bodies
+remain unmeasured. The changed persistent ELF is not recounted.
+
+## Main failure stages
+
+| Failure stage | Functions | Leading classes |
+| --- | ---: | --- |
+| libbpf_failure | 9,490 | unresolved_symbol: 9,472; elf_section: 18 |
+| assembly-requirements | 4,624 | assembly: typed CPU/context storage binding required: 3,711 |
+| types | 2,168 | LLVM ERROR: unresolved indirect call target set before BPF code generation: 2,168 |
+| verifier_failure | 1,086 | pointer_provenance: 373 |
+| not_checked | 388 | load_entry: 388 |
+| codegen | 288 | unimplemented opcode: 106 |
+| link_failure | 64 | linked_types: 64 |
+| not_global | 1 | global_linkage: 1 |
+
+Loads require compiled callees. Classes are diagnostic observations.
+Stock checks a named global body even if a later callee rejects its load.
+Unchecked bodies add no admission. Load entries are never executed;
+source equivalence remains untested.
+
+## Core and closure join
+
+[CORE.md](../../experiments/m2-busybox-set/CORE.md) tracks this completed graph's dependencies; this batch uses 1,928 core functions.
+Coverage conjoins all reachable source and auxiliary bodies through cycles;
+missing bodies and open targets block callers.
+WK/M2 closure count agreement: True. Historical fixtures add no coverage.
+
+| Rule | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| M2 results join; no compiler change | 0 | Report arithmetic / saved KVM verdict comparison; no new execution |
+| Whole-batch change | 17 gained, 1 lost; net +16. No per-rule attribution. | Owner's representative native/BPF KVM test required |
+| WK earlier `loop-counts.so`, diagnostic comparison `103220` | Six own-body gains; `tk_xtime_add` loses admission and closure. No closure gains. Canonical headline remains `073245`. | Saved stock loads; entries not executed. [Named results/CSV](wk-runs/wk-20261010T103220Z-comparison.md) |
+| WK active checkpoint `110731`; no per-rule attribution | Scoped stock: `init_scattered_cpuid_features` regains named admission and leaf closure; twelve ready compilation gains unchecked at dependencies. Full admission/closure pending; headline remains `073245`. Compilation gains 14 originals and loses 3. | [Compiler results/CSV](wk-runs/wk-20261010T110731Z-compiler-checkpoint.md); [early stock results/CSV](wk-runs/wk-20261010T110731Z-early-ready-stock.md). Entries never executed. |
+
+Raw WK rows/graph/KVM logs:`results/wk-20261010T073245Z`; [M2 join](../../results/m2-wk-joined-073245-20261010.tar.gz).
+Rerun:`python3 experiments/m2-busybox-set/join_wk.py --run results/wk-20261010T073245Z --out results/m2-wk-joined-073245-20261010 --publish`.
+[Previous reports](2026-10-10-m2-busybox-set-rounds.md) and
+[historical fixture results](m2-closure-measurement-rounds.md)
+are excluded. [IDIOMS.md](../../experiments/m2-busybox-set/IDIOMS.md) is frozen. [Switching](../idioms/component-switching.md)
+remains obligations only; P10/VIEWS/model extensions are deferred under the
+[current phase](../implementation.md#current-phase-whole-image-batch-failures-fixed-by-cluster).
+
+[Counts CSV](../../experiments/m2-busybox-set/STATUS-073245-counts.csv); [changed functions CSV](../../experiments/m2-busybox-set/STATUS-073245-changes.csv).
