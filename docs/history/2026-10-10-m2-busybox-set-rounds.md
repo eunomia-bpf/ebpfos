@@ -11609,3 +11609,24 @@ remains obligations only; P10/VIEWS/model extensions are deferred under the
 | Lane | Agent | Work | Current result / next |
 | --- | --- | --- | --- |
 | M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: published raw retirement first, newly aged next, extraction holds last. | [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md): 2,866 admitted / 2,659 closure-complete of 20,965; no per-rule attribution. [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 72 admitted / 58 closure-complete of 1,923 image members. Active WK `132432` is not the completed headline. [Data index](data/INDEX.md): thirteen prior V/P archives retired; DA has also retired the newly aged goto and varargs records. Their five analyses are condensed with previous technical content retained in CSV. [Bounded-writer record/CSVs](data/v-bounded-writer-loops-20261009.tar.gz.md) resolves all six schema holds; the raw awaits its actual one-day timestamp. Its [table lesson](../lessons/headerless-result-tables.md) distinguishes terminal debug-type size from writable extent. [Goto oracle lesson](../lessons/asm-goto-native-flag-output.md) preserves the initial native flag-output failure separately from the revised SETC comparison. No uncovered or eligible unheld aged raw at this step; other documented holds and active WK/tool inputs remain. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1428-utc) preserves prior retirements, nested-guest evidence and the current-graph reader repair. No M2 compiler/KVM run. |
+
+
+<a id="m2-maintenance-detail-before-2026-10-10-1458-utc"></a>
+
+## M2 maintenance detail before 2026-10-10 14:58 UTC
+
+| Lane | Agent | Work | Current result / next |
+| --- | --- | --- | --- |
+| M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: published raw retirement first, newly aged next, extraction holds last. | [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md) and [CORE/CSV](../../experiments/m2-busybox-set/CORE.md) retain the completed WK join; active `132432` is not the headline. [Data index](data/INDEX.md): four further P archives retired after source/schema recovery and publication of every companion CSV. [Byte-region analysis/CSVs](data/p-byte-regions-20261009.tar.gz.md) retain two nested attempts and the saved native-alias limitation; [oracle lesson](../lessons/native-word-array-alias-oracle.md) and [nested-reader lesson](../lessons/nested-guest-log-archives.md) are published. Both are indexed after the concurrent lesson publication. [Ambiguous-declaration analysis/CSVs](data/sc-ambiguous-storage-effects-20261009.tar.gz.md) and its audit/publication reports are condensed ahead of aging. [Bounded-writer record/CSVs](data/v-bounded-writer-loops-20261009.tar.gz.md) is retired after its analysis/extracts were pushed and its actual timestamps aged one day. Other documented holds and active WK/tool inputs remain. [Earlier detail](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1442-utc) preserves prior retirement, oracle and graph records. No M2 compiler/KVM run or per-rule admission credit. |
+
+## Data support: 2026-10-10 14:59 UTC
+
+[INDEX](data/INDEX.md) links every analysis and companion extract. Eight further V archives are retired after named schemas were recovered for both historical snapshots: entry tags, type/read-address ABI, argument-read graphs, chained addresses, pointer returns, by-value arguments and promoted pointer fields. DA retired three after publication; this lane retired five. The three newly aged SC ambiguous-effects archive/audit/publication records are retired after actual timestamp checks and publication.
+
+| Rule / record | Functions newly admitted | Differential test |
+| --- | --- | --- |
+| V table/source recovery | Unmeasured; no Linux/WK credit | Saved representative KVM comparisons remain in each linked analysis/CSV, with their exclusions and missing identities. |
+| SC ambiguous-declaration effects | 0 credited; pending WK | Saved host builds/suites only; no KVM comparison. |
+| [Cursor-result record](data/v-cursor-offset-results-20261009.tar.gz.md) | Unmeasured; no Linux/WK credit | Saved final 4096-pair comparison has zero differences; initial rejection remains separate. |
+
+Cursor raw is retained until its actual 15:05 UTC cutoff. No uncovered aged record or eligible unheld raw remained at this check; other documented holds and active WK/tool inputs stay retained. CORE/STATUS remain joined to completed WK `110731`; active `132432` is pending. This step launched no compiler, verifier or guest and created no raw run.
