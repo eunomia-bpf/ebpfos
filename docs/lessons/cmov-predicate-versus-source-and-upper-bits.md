@@ -6,7 +6,7 @@ is accessed regardless of the predicate; a successful false 32-bit CMOV in
 
 ## What happened
 
-The [native CMOV control](../../experiments/proto/cmov-predicate-effects/README.md)
+On 2026-10-10 [cd956d33](https://github.com/eunomia-bpf/ebpfos/commit/cd956d33a0508a3e0cc2f53e49766a32e6abe1d3), the [native CMOV control](../../experiments/proto/cmov-predicate-effects/README.md)
 compared literal memory CMOVNZ and an explicit branch around MOV, with two
 widths, two source mappings and both predicates in task and actual hard-timer
 contexts. Its four-vCPU KVM run completed 1,024 cases / 512 hard interrupts,
@@ -49,6 +49,8 @@ native obligation; a stock memory proof must authorize that unconditional
 access. This prototype implements no compiler solution or verifier rule.
 Its timings include clocks and the fault observer, with an 86.450 µs outlier;
 no isolated instruction cost, compiled speedup or speculative behavior follows.
+
+Explicit width and fault sequencing costs lifter analysis and control coverage while preserving Linux's machine effects under [Design P2/P3/P4](../design.md). Proving only the taken-path address is insufficient for stock admission of the unconditional source access. Additional source loads cannot be introduced casually either: the control supplies no MMIO equivalence or lifetime rule. No implemented lowering or performance comparison follows from these options.
 
 ## Decision and rule location
 

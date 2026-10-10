@@ -6,7 +6,7 @@ word, while the register-operand form wraps within the register.
 
 ## What happened
 
-The [native bit-index control](../../experiments/proto/bit-index-page-boundary/README.md)
+On 2026-10-10 [3aaab03e](https://github.com/eunomia-bpf/ebpfos/commit/3aaab03e50f6d4b6540544d1ee94c39da532f3cd), the [native bit-index control](../../experiments/proto/bit-index-page-boundary/README.md)
 ran 576 cases in a four-vCPU KVM guest: register BTQ, memory BTQ and unlocked
 memory BTSQ, with six register indices in task and actual hard-timer
 contexts. The base word occupied the last eight bytes of a mapped page,
@@ -53,6 +53,8 @@ updates would change the source operation and were not tested. Existing
 compiler bit-string handling is not audited or repaired by this prototype.
 The measured native costs include clocks and a fault observer; they establish
 no compiled performance or concurrency result.
+
+Preserving the full indexed span adds address/range and exception analysis to the C++ lifter; using the named base-word extent is cheaper but cannot authorize these neighboring accesses. That effort belongs to [Design P2/P3/P4](../design.md), without weakening stock checks. The separate [serial transport lesson](interleaved-serial-records.md) retains the recovered archive insertion; transport repair is not an instruction-semantic fix.
 
 ## Decision and rule location
 
