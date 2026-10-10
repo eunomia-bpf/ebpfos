@@ -1,0 +1,15 @@
+source,source_line,scope,observation
+lk-cpp-slots-20261005/kvm-final/host-control.log,3,saved host diagnostic,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/kvm-reload/host-control.log,3,saved host diagnostic,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/kvm-epochs/host-control.log,3,saved host diagnostic,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/kvm/host-control.log,3,saved host diagnostic,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"
+lk-cpp-slots-20261005/unit-regression/controls.log,1,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-9vkgd7sk/source.c -o /tmp/lk-cpp-units-9vkgd7sk/source.bc
+lk-cpp-slots-20261005/unit-regression/controls.log,3,saved host diagnostic,COMMAND clang -g -O1 -c /tmp/lk-cpp-units-9vkgd7sk/source.c -o /tmp/lk-cpp-units-9vkgd7sk/image.o
+lk-cpp-slots-20261005/unit-regression/controls.log,146,saved host diagnostic,COMMAND clang -shared -fPIC /tmp/lk-cpp-units-9vkgd7sk/linked.bc -o /tmp/lk-cpp-units-9vkgd7sk/linked.so
+lk-cpp-slots-20261005/unit-regression/controls.log,164,saved host diagnostic,component member address identity mismatch or unavailable: shared
+lk-cpp-slots-20261005/unit-regression/controls.log,167,saved host diagnostic,component member address identity mismatch or unavailable: shared
+lk-cpp-slots-20261005/unit-regression/controls.log,169,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-9vkgd7sk/bad.c -o /tmp/lk-cpp-units-9vkgd7sk/bad.bc
+lk-cpp-slots-20261005/unit-regression/controls.log,172,saved host diagnostic,component unit ABI mismatch: shared
+lk-cpp-slots-20261005/unit-regression/controls.log,174,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -c /tmp/lk-cpp-units-9vkgd7sk/state.c -o /tmp/lk-cpp-units-9vkgd7sk/state.bc
+lk-cpp-slots-20261005/unit-regression/controls.log,181,saved host diagnostic,COMMAND clang -g -O1 -emit-llvm -S /tmp/lk-cpp-units-9vkgd7sk/context.c -o /tmp/lk-cpp-units-9vkgd7sk/context.ll
+lk-cpp-slots-20261005/kvm-fixed/host-control.log,3,saved host diagnostic,"LK_CPP_SLOTS_HOST_PASS two real context entries, GPL license, one member set; no KVM admission claim"

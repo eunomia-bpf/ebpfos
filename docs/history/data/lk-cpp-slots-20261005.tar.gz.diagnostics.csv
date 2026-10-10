@@ -1,0 +1,31 @@
+source,source_line,diagnostic
+lk-cpp-slots-20261005/kvm-final/console.log,205,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-final/console.log,210,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-final/console.log,322,LK_SLOT_FAIL publish errno=114
+lk-cpp-slots-20261005/kvm-reload/console.log,213,verification time 163 usec
+lk-cpp-slots-20261005/kvm-reload/console.log,215,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,220,verification time 136 usec
+lk-cpp-slots-20261005/kvm-reload/console.log,222,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,338,verification time 143 usec
+lk-cpp-slots-20261005/kvm-reload/console.log,340,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,345,verification time 137 usec
+lk-cpp-slots-20261005/kvm-reload/console.log,347,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,355,verification time 153 usec
+lk-cpp-slots-20261005/kvm-reload/console.log,357,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-reload/console.log,362,verification time 117 usec
+lk-cpp-slots-20261005/kvm-reload/console.log,364,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-epochs/console.log,210,verification time 118 usec
+lk-cpp-slots-20261005/kvm-epochs/console.log,212,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-epochs/console.log,217,verification time 115 usec
+lk-cpp-slots-20261005/kvm-epochs/console.log,219,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+lk-cpp-slots-20261005/kvm-epochs/console.log,331,LK_SLOT_FAIL fresh seal errno=114
+lk-cpp-slots-20261005/kvm/console.log,204,libbpf: BTF loading error: -EINVAL
+lk-cpp-slots-20261005/kvm/console.log,229,[8] FUNC ebpfos_entry_2a44c3a98004 type_id=5 Invalid arg#1
+lk-cpp-slots-20261005/kvm/console.log,234,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm/console.log,238,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm/console.log,242,LK_SLOT_FAIL function info errno=14
+lk-cpp-slots-20261005/kvm-fixed/console.log,203,libbpf: BTF loading error: -EINVAL
+lk-cpp-slots-20261005/kvm-fixed/console.log,228,[8] FUNC ebpfos_entry_2a44c3a98004 type_id=5 Invalid arg#1
+lk-cpp-slots-20261005/kvm-fixed/console.log,233,processed 15 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm-fixed/console.log,237,processed 16 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+lk-cpp-slots-20261005/kvm-fixed/console.log,241,LK_SLOT_FAIL kernel accepted member BTF errno=22
