@@ -1,0 +1,2 @@
+kvm_runs,timing_samples,bpf_samples,native_samples,timed_invocations,baseline_windows,warmups_per_window,repetitions,trials,workloads,window_orders,negative_cycles,negative_ticks,multiplexed,baseline_multiplexed,perf_type,config,task,exclude_hv,tsc_ticks,clocksource,warmups
+1,5952,2976,2976,380928,992,4,64,31,8,2,0,0,0,0,hardware,cpu_cycles,user_kernel,1,separate,,4
