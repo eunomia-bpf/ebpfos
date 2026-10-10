@@ -108,3 +108,12 @@ FROZEN_IDENTITY,,compiler/assembly.so,e04c6d00e0920266a71bf7377d1e11fa5889eb475c
 FROZEN_IDENTITY,,compiler/identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3,,identity.json.gz
 FROZEN_IDENTITY,,compiler/sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f,,identity.json.gz
 FROZEN_IDENTITY,,compiler/scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39,,identity.json.gz
+CLEANUP,,published_commit,75353b402004df94e62e0f8337b3faed34b3c0b5,,cleanup.json.gz
+CLEANUP,,generated_files,6,,cleanup.json.gz
+CLEANUP,,generated_bytes,48748,,cleanup.json.gz
+CLEANUP,,scratch_files,7,,cleanup.json.gz
+CLEANUP,,scratch_bytes,52166,,cleanup.json.gz
+CLEANUP,,parent_active_inputs_removed,False,,cleanup.json.gz
+CLEANUP,,canonical_inputs_copied,False,,cleanup.json.gz
+CLEANUP,,stock_triplets_retained,True,,cleanup.json.gz
+CLEANUP,,all_scratch_sources_compressed_byte_equal,True,,cleanup.json.gz
