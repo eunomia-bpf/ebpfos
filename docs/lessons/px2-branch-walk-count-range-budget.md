@@ -1,5 +1,14 @@
 # A single count-mask byte changed stock verification work by orders of magnitude
 
+An emitted program's instruction count and layout can remain fixed while a
+wider source count range makes stock verification exhaust its work budget.
+The count range is part of the proof obligation, not a free admission knob.
+
+## What happened
+
+On 2026-10-10, [1b3c0eec](https://github.com/eunomia-bpf/ebpfos/commit/1b3c0eec)
+published six stock verdicts and separate native/BPF checks for this fixture.
+
 The [PX2 branch count-range prototype](../../experiments/proto/bpf-loop-branch-count-range/README.md)
 uses a circular record walk starting at zero. Each visit dispatches to one
 of eight shared recurrence functions, then reads a command choosing a
@@ -38,6 +47,8 @@ unchanged. Rejected counters are budget-stopped observations, not completed
 costs. There is no public loaded/JIT measurement or BPF execution for them.
 Different stopped state counts do not establish cheaper completed proofs.
 
+## Root cause
+
 The largest admitted tested mask is 31, consuming 97.6418% of the unchanged
 1,000,000-instruction budget. The smallest rejected tested mask is 63;
 intermediate bounds 32–62 are unmeasured. These samples do not prove an
@@ -68,3 +79,44 @@ records the byte comparison, and
 [execution.csv](../../experiments/proto/bpf-loop-branch-count-range/execution.csv)
 records the executed scope. Seven executed sources and the separate
 post-run inspection script have matching raw snapshots.
+
+## Options and trade-offs
+
+- Narrow the source mask. It lowers measured verification work here at little
+  effort, but changes the allowed traversal and therefore cannot faithfully
+  compile a Linux loop with a wider contract. Static and admitted JIT sizes
+  match; no timings establish a runtime speed benefit.
+- Preserve the wider source contract and reform the arithmetic or control
+  flow. The [preceding arithmetic fixture](px2-changing-direction-hits-verifier-budget.md)
+  gives one admitted example. A product rule needs source-width, order and
+  effects arguments plus complete-closure admission; its benefit is not
+  established by these count-mask comparisons.
+- Study bounded-step re-entry while preserving all visits and continuation
+  state. That could spread verification work at additional compiler/runtime
+  effort and possible dispatch cost. It is an unimplemented option, with no
+  stock result or Linux equivalence claim here.
+- Raise the budget or patch bytecode to hide structure. This violates
+  [AGENTS.md](../../AGENTS.md); [P3/P4/P6](../design.md) requires faithful
+  compilation and the approved verifier model.
+
+## Decision and rule location
+
+Keep the masks as separate diagnostic source ranges, not caps on Linux work.
+The [prototype analysis](../../experiments/proto/bpf-loop-branch-count-range/README.md)
+owns the six observations; [AGENTS.md](../../AGENTS.md) and
+[design P3/P4/P6](../design.md) own unchanged verifier semantics and fidelity.
+No product lowering, WK gain, exact threshold or pruning mechanism follows.
+
+## Notice it early
+
+Compare actual emitted bytes and relocations when varying source bounds, then
+load each complete closure. Report both admitted work and budget-stopped
+counters. Keep untested intermediate bounds explicit and separate static
+code, verifier work and runtime measurements.
+
+## Related lessons
+
+[Per-visit direction and proof work](px2-changing-direction-hits-verifier-budget.md),
+[proof work versus state counts](px2-loop-exit-proof-work-versus-states.md),
+[independent counts for zero stride](px2-zero-stride-counted-traversal.md),
+[performance attribution](performance-attribution.md).
