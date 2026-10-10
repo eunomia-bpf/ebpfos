@@ -20,6 +20,8 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
+The now-published [experiment analysis](../../../experiments/proto/invlpg-completion-order/README.md) and [measurements](../../../experiments/proto/invlpg-completion-order/measurements.csv) compare native old-page store visibility when INVLPG precedes or follows streaming stores and when SFENCE is explicit. Stores followed by INVLPG publish clean observations in this control; moving INVLPG before those stores exposes stale observations, as does unfenced publication. Both pages remain allocated throughout. This is native KVM evidence about instruction ordering on the measured machine, not BPF admission, page reclamation or a universal ordering proof.
+
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 
 Inspection listed 14 regular files and read 10 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
