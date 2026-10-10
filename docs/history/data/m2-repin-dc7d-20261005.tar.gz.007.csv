@@ -1,4 +1,8 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][3],"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][4],1
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849].length,5
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849][0],splice_from_pipe_next
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849][1],load
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849][2],other_verifier_or_interleaved
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849][3],too many different kernel function calls
@@ -9867,8 +9871,3 @@ m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[296][5],/wor
 m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297].length,6
 m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][0],748
 m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][1],do_arch_prctl_64
-m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][2],extract
-m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][3],unavailable_native_import
-m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][4],
-m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][5],
-m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[298].length,6

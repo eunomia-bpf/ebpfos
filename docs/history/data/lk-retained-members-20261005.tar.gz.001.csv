@@ -2593,3 +2593,16 @@ lk-retained-members-20261005/units-final/units.tsv,0,json,small_rows[2][0],secon
 lk-retained-members-20261005/units-final/units.tsv,0,json,small_rows[2][1],second.bc
 lk-retained-members-20261005/units-final.log,1,observation,text,"LK_CPP_UNITS_HOST_PASS actual per-function U/R units; 3 members, 2 entries, one shared ELF body; native ABI preserved; stale identity/ABI/state refused"
 lk-retained-members-20261005/units.log,1,observation,text,"LK_CPP_UNITS_HOST_PASS actual per-function U/R units; 3 members, 2 entries, one shared ELF body; native ABI preserved; stale identity/ABI/state refused"
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,regular_files,256
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,member_bytes,323775
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,76
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..ll,10
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..log,65
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..json,29
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..o,20
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..txt,9
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..c,11
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,32
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,4
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,17
+lk-retained-members-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,3

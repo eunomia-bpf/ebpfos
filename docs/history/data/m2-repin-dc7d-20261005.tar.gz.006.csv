@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[157].first_failure,scalar_dereference
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[157].compiler_emitted,1
+m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[158].function,add_wait_queue
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[158].first_failure_stage,load
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[158].first_failure,other_verifier_or_interleaved
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[158].compiler_emitted,1
@@ -8435,7 +8438,3 @@ m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][0],splice_folio_into_pipe
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][1],load
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][2],typed_container_offset
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][3],"R8 is ptr_pipe_buffer invalid variable offset: off=24, var_off=(0x0; 0x3ffffffff8)"
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[848][4],1
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849].length,5
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,small_rows[849][0],splice_from_pipe_next

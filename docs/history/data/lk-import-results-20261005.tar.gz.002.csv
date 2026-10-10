@@ -5601,3 +5601,14 @@ lk-import-results-20261005/collection/local-member-plan.json,0,json,summary.sele
 lk-import-results-20261005/collection/local-member-plan.json,0,json,summary.unassigned,0
 lk-import-results-20261005/collection/local-member-plan.json,0,json,summary.uniquely_assigned,0
 lk-import-results-20261005/collection/local-member-plan.json,0,json,unassigned_members.length,0
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,regular_files,113
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,member_bytes,10711844
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..json,29
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..log,22
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,27
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..c,13
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..o,18
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,2
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,14
+lk-import-results-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,4

@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][2],kernel-src/arch/x86/entry/vdso/vma.c
+m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][3],syscall entry
+m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][4],
+m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][5],exact
+m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[584].length,6
 m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[584][0],may_create_dentry
 m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[584][1],270
 m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[584][2],kernel-src/fs/namei.c
@@ -11229,8 +11234,3 @@ m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][0],5361
 m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][1],handle_irq_event_percpu
 m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][2],built
 m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][3],
-m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][4],ebpfos_program
-m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][5],/workspaces/repository/.build/r-6dff-route/unified/objects/5361.o
-m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474].length,6
-m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][0],11989
-m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][1],handle_mm_fault

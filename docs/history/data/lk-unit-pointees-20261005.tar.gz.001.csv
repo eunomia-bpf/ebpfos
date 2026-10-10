@@ -908,3 +908,14 @@ lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[2].length,2
 lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[2][0],second
 lk-unit-pointees-20261005/units/units.tsv,0,json,small_rows[2][1],second.bc
 lk-unit-pointees-20261005/units.log,1,observation,text,"LK_CPP_UNITS_HOST_PASS actual per-function U/R units; 3 members, 2 entries, one shared ELF body; native ABI preserved; stale identity/ABI/state refused"
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,regular_files,69
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,member_bytes,162870
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..log,17
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..c,13
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..json,9
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,18
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..ll,5
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..o,5
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4
+lk-unit-pointees-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1

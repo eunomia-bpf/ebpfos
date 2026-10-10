@@ -2697,3 +2697,16 @@ lk-shared-retained-20261005/unmarked-calls.tsv,0,json,small_rows[0].length,3
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,small_rows[0][0],root
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,small_rows[0][1],helper
 lk-shared-retained-20261005/unmarked-calls.tsv,0,json,small_rows[0][2],import_boundary
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,regular_files,219
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,member_bytes,317694
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,51
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..o,17
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..log,56
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..c,17
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..json,30
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..txt,6
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,6
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..ll,10
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,26
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,16
+lk-shared-retained-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1

@@ -2443,6 +2443,8 @@ m2-probe-debug-20261005/full-output.tsv,0,json,small_rows[579].length,3
 m2-probe-debug-20261005/full-output.tsv,0,json,small_rows[579][0],966
 m2-probe-debug-20261005/full-output.tsv,0,json,small_rows[579][1],no
 m2-probe-debug-20261005/full-output.tsv,0,json,small_rows[579][2],
+m2-probe-debug-20261005/test-mc-probe-debug.log,3,observation,text,Ran 1 test in 7.470s
+m2-probe-debug-20261005/test-mc-probe-debug.log,5,observation,text,OK
 m2-probe-debug-20261005/cut/ready-koperations/classes.tsv,0,json,rows,59
 m2-probe-debug-20261005/cut/ready-koperations/classes.tsv,0,json,columns.length,3
 m2-probe-debug-20261005/cut/ready-koperations/classes.tsv,0,json,columns[0],semantic_class
@@ -9829,5 +9831,3 @@ m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_ro
 m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][4],
 m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][5],
 m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][6],1
-m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][7],module
-m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][8],1

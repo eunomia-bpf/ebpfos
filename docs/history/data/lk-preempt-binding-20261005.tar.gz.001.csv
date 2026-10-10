@@ -1636,9 +1636,12 @@ lk-preempt-binding-20261005/percpu-controls/commands.log,29,observation,text,<in
 lk-preempt-binding-20261005/percpu-controls/commands.log,30,observation,text,"movq %gs:(r1 + 0), r0"
 lk-preempt-binding-20261005/percpu-controls/commands.log,31,observation,text,^
 lk-preempt-binding-20261005/percpu-controls/commands.log,32,observation,text,note: !srcloc = 132
+lk-preempt-binding-20261005/prepare-tests-corrected.log,3,observation,text,Ran 2 tests in 0.800s
+lk-preempt-binding-20261005/prepare-tests-corrected.log,5,observation,text,OK
 lk-preempt-binding-20261005/prepare-tests.log,3,observation,text,ERROR: test_unified_pin (unittest.loader._FailedTest.test_unified_pin)
 lk-preempt-binding-20261005/prepare-tests.log,5,observation,text,ImportError: Failed to import test module: test_unified_pin
 lk-preempt-binding-20261005/prepare-tests.log,12,observation,text,ModuleNotFoundError: No module named 'prepare_unified'
+lk-preempt-binding-20261005/prepare-tests.log,16,observation,text,Ran 1 test in 0.000s
 lk-preempt-binding-20261005/prepare-tests.log,18,observation,text,FAILED (errors=1)
 lk-preempt-binding-20261005/prepare-tests.log,18,field,errors,1)
 lk-preempt-binding-20261005/scope-policy-controls/commands.log,2,repeated_observation,occurrences,8
@@ -2001,3 +2004,17 @@ lk-preempt-binding-20261005/summary.json,0,json,flags,0
 lk-preempt-binding-20261005/summary.json,0,json,raw_kvm,kvm/console.log
 lk-preempt-binding-20261005/summary.json,0,json,recorded_manifest,lk-compiled-cut-20261005.tar.gz
 lk-preempt-binding-20261005/summary.json,0,json,initial_setup_and_import_failures_retained,true
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,regular_files,134
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,member_bytes,294811
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..json,12
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,39
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..log,42
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..o,4
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..c,2
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,2
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..stdout,26
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,2
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..patch,2
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,extensions..h,1
+lk-preempt-binding-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,4

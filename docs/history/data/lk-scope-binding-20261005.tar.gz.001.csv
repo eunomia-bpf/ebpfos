@@ -1826,12 +1826,12 @@ lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,small_rows[5].length,1
 lk-scope-binding-20261005/dispatch/inventory.tsv,0,json,small_rows[5][0],lk_rcu_use
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,rows,4
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns.length,2
-lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns[0],column_1
-lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns[1],column_2
+lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns[0],symbol
+lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,columns[1],native_address_hex
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,malformed_rows,0
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,header_recognized,false
-lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,schema_known,false
-lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,schema_source,unknown
+lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,schema_known,true
+lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,schema_source,072b381e:tools/componentizer/indirect/native_identity.cpp input address reader (retired native route)
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,outcomes.length,0
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,small_rows.length,4
 lk-scope-binding-20261005/dispatch/native-addresses.tsv,0,json,small_rows[0].length,2
@@ -3757,3 +3757,16 @@ lk-scope-binding-20261005/summary.json,0,json,limitations[3],"Initial direct cod
 lk-scope-binding-20261005/summary.json,0,json,limitations[4],"Initial counter reader assumes PERCPU_ARRAY, while actual ARRAY causes harness refusal after 48 comparisons; fixed diagnostic supports actual map type"
 lk-scope-binding-20261005/summary.json,0,json,limitations[5],Guest TSC watchdog warnings retained; no timing improvement claim
 lk-scope-binding-20261005/summary.json,0,json,limitations[6],Fixtures are not Linux bodies or native BusyBox substitutions; no L1 cross-component binding measured
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,regular_files,163
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,member_bytes,399320
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,11
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..txt,13
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..log,23
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..c,9
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..o,14
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..json,13
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,69
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..ll,5
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,extensions..bc,6
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,13
+lk-scope-binding-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1

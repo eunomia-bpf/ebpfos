@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62248,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	gov_attr_set_put	native_import
 m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62249,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	guid_parse	native_import
 m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62250,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	hid_bus_match	native_import
 m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62251,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	hid_generic_probe	native_import
@@ -5840,4 +5841,3 @@ m2-probe-debug-20261005/cut/work/12218/codegen.log,4,field,mtriple,bpf
 m2-probe-debug-20261005/cut/work/12218/codegen.log,4,field,mcpu,v3
 m2-probe-debug-20261005/cut/work/12218/codegen.log,4,field,filetype,obj
 m2-probe-debug-20261005/cut/work/12218/codegen.log,5,observation,text,1.	Running pass 'Function Pass Manager' on module '/workspaces/repository/results/m2-probe-debug-20261005/cut/work/12218/optimized.bc'.
-m2-probe-debug-20261005/cut/work/12218/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@memalloc_apply_gfp_scope'

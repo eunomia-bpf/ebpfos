@@ -2131,3 +2131,15 @@ lk-indirect-members-20261005/unsupported-test-run/guest-command.txt,1,observatio
 lk-indirect-members-20261005/unsupported-test-run/guest-command.txt,1,field,console,ttyS0
 lk-indirect-members-20261005/unsupported-test-run/guest-command.txt,1,field,panic,-1
 lk-indirect-members-20261005/unsupported-test-run/guest-command.txt,1,field,kunit.enable,0'
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,regular_files,145
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,member_bytes,321422
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..log,40
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..c,12
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..o,18
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..json,15
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..txt,6
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..ll,11
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,39
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,4
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,16
+lk-indirect-members-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,2

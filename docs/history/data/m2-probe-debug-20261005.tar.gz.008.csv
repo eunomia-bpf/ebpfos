@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][4],PXIsKm0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
 m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][5],aTE2IChwdHIp
 m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][6],0
 m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][7],call
@@ -12070,4 +12071,3 @@ m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][0],vmlinux
 m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][1],10714
 m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][2],uprobe_start_dup_mmap
 m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][3],kernel-src/kernel/events/uprobes.c
-m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][4],1

@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][4],1
 m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][5],
 m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][6],0
 m2-probe-debug-20261005/cut/coverage.tsv,0,json,small_rows[402][7],0
@@ -11342,4 +11343,3 @@ m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[98].length,12
 m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[98][0],99
 m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[98][1],asm
 m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[98][2],others
-m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[98][3],NDA2OiBub3AKCS5wdXNoc2VjdGlvbiAuZGlzY2FyZC5hbm5vdGF0ZV9pbnNuLCAiTSIsIEBwcm9nYml0cywgODsgLmxvbmcgNDA2YiAtIC4sIDQ7IC5wb3BzZWN0aW9u

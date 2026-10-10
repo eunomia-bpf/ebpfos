@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/work/12218/codegen.log,6,observation,text,2.	Running pass 'BPF Assembly Printer' on function '@memalloc_apply_gfp_scope'
 m2-probe-debug-20261005/cut/work/3579/codegen.log,2,observation,text,"!23486 = distinct !DICompileUnit(language: DW_LANG_C11, file: !3, producer: ""Ubuntu clang version 18.1.3 (1ubuntu1)"", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug, enums: !23487, retainedTypes: !23488, globals: !23494, splitDebugInlining: false, nameTableKind: None)"
 m2-probe-debug-20261005/cut/work/3579/codegen.log,3,observation,text,warning: ignoring invalid debug info in /workspaces/repository/results/m2-probe-debug-20261005/cut/work/3579/optimized.bc
 m2-probe-debug-20261005/cut/work/3579/forms.tsv,0,json,rows,8
@@ -11185,4 +11186,3 @@ m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][0],857
 m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][1],asm
 m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][2],percpu
 m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][3],bW92dyAlZ3M6JDEsICQw
-m2-probe-debug-20261005/cut/p-table.tsv,0,json,small_rows[856][4],PXIsKm0sfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9

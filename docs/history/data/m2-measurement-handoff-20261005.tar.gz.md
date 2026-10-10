@@ -21,22 +21,26 @@ Observed results (source statements, including failed attempts):
 - `m2-measurement-handoff-20261005/build-checkpoint.tsv`: rows=177
 - `m2-measurement-handoff-20261005/build-checkpoint.tsv`: counts.stage.built=117
 - `m2-measurement-handoff-20261005/build-checkpoint.tsv`: counts.stage.codegen=48
-- `m2-measurement-handoff-20261005/fresh-build/round.md`: | codegen | <inline asm>:1:2: error: invalid register/token name (8); call_argument_limit (7); native_entry_stack_arguments (7); … | 48 |
-- `m2-measurement-handoff-20261005/fresh-build/round.md`: | lower | opt: /workspaces/repository/.build/r-de109-route/unified/units/units/11160.bc: error: Invalid no_cfi record (Producer: 'LLVM18.1.3' Reader: 'LLVM 18.1.3') (1) | 1 |
 - `m2-measurement-handoff-20261005/fresh-build/round.md`: Full classes and per-function outcomes: `results/m2-measurement-handoff-20261005/fresh-build/summary.json`, `results/m2-measurement-handoff-20261005/fresh-build/end-to-end.tsv`.
+- `m2-measurement-handoff-20261005.tar.gz:artifact-counts`: regular_files=30
+- `m2-measurement-handoff-20261005.tar.gz:artifact-counts`: member_bytes=1699697
 
-The extract contains 6,177 observation/field/table rows from 20 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
+The extract contains 16,336 observation/field/table rows from 21 parsed structured files. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
 Current assessment: the observed outputs remain historical facts for this source/tool/image combination. Native/eBPF coexistence, native imports, bytecode rewriting and changed verifier semantics from this era are retired by [the current design](../../design.md). A result using those mechanisms is not current compiler admission or an eBPF kernel boot. No fresh execution or current-version equivalence is inferred here.
 
-Inspection listed 30 regular files and read 29 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
+Inspection listed 30 regular files and read 30 selected text members. Images, IR, BTF and objects were not copied. Logs were streamed in full and selected key lines retain their source line numbers. They preserve key observations rather than large raw logs.
 
 Identical selected lines within one log are stored once with occurrence count and first/last source-line coordinates. Repeated compiler diagnostics are not separate executions. The extract does not preserve the ordering of identical repetitions.
 
-Reader inspection version: 8.
+Stored artifact counts and ELF header classifications are build/input diagnostics. They do not establish stock admission or guest execution; missing invocation and outcome logs remain missing. No object instructions, images or canonical input bytes were copied.
+
+Reader inspection version: 9.
 
 Extraction limitations; raw is retained for further review:
 
 - m2-measurement-handoff-20261005/symbols/native-symbols.tsv: no unambiguous named header; cells retained by position, column meanings need review
 
-CSV extracts: [m2-measurement-handoff-20261005.tar.gz.001.csv](m2-measurement-handoff-20261005.tar.gz.001.csv).
+This review streamed the retained raw again after the reader correction. It replaces the earlier bounded extract; the earlier report remains in Git history. Any adjacent header-audit CSV records the correction to that earlier extract, not a loss of the raw reread performed here.
+
+CSV extracts: [m2-measurement-handoff-20261005.tar.gz.001.csv](m2-measurement-handoff-20261005.tar.gz.001.csv), [m2-measurement-handoff-20261005.tar.gz.002.csv](m2-measurement-handoff-20261005.tar.gz.002.csv).

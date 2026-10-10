@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[897][1],asm
+m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[897][2],others
 m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[897][3],CjE6CW1vdncgJDEsJDAKIC5wdXNoc2VjdGlvbiBfX2V4X3RhYmxlLCAiYU0iLCBAcHJvZ2JpdHMsIDEyCiAuYmFsaWduIDQKIC5sb25nICgxYikgLSAuCiAubG9uZyAoJHsyOmx9KSAtIC4KIC5sb25nIDMgCiAucG9wc2VjdGlvbgo=
 m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[897][4],PXIsKm0sIWksfntkaXJmbGFnfSx+e2Zwc3J9LH57ZmxhZ3N9
 m2-probe-debug-20261005/cut/machine-table.tsv,0,json,small_rows[897][5],aTE2IChwdHIp
@@ -10864,5 +10866,3 @@ m2-probe-debug-20261005/cut/source-p-table.tsv,0,json,small_rows[523][6],1
 m2-probe-debug-20261005/cut/source-p-table.tsv,0,json,small_rows[523][7],module
 m2-probe-debug-20261005/cut/source-p-table.tsv,0,json,small_rows[523][8],1
 m2-probe-debug-20261005/cut/source-p-table.tsv,0,json,small_rows[523][9],1
-m2-probe-debug-20261005/cut/source-p-table.tsv,0,json,small_rows[523][10],3
-m2-probe-debug-20261005/cut/source-p-table.tsv,0,json,small_rows[523][11],module_export_metadata

@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][7],module
+m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][8],1
 m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][9],1
 m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][10],1
 m2-probe-debug-20261005/cut/ready-koperations/lowering-table.tsv,0,json,small_rows[454][11],module_export_metadata
@@ -9326,6 +9328,3 @@ m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[437].length,4
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[437][0],3002
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[437][1],3002
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[437][2],run_ksoftirqd
-m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[437][3],
-m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438].length,4
-m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438][0],3005

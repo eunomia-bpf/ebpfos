@@ -681,8 +681,12 @@ m2-repin-4a73-20261005/features/feature-bits.tsv,0,json,small_rows[770].length,3
 m2-repin-4a73-20261005/features/feature-bits.tsv,0,json,small_rows[770][0],767
 m2-repin-4a73-20261005/features/feature-bits.tsv,0,json,small_rows[770][1],0
 m2-repin-4a73-20261005/features/feature-bits.tsv,0,json,small_rows[770][2],guest
+m2-repin-4a73-20261005/tests-final.log,3,observation,text,Ran 38 tests in 0.024s
+m2-repin-4a73-20261005/tests-final.log,5,observation,text,OK
 m2-repin-4a73-20261005/RECIPE.md,35,observation,text,986 compiler outcomes / 756 emitted / seven admitted / six pending roots.
 m2-repin-4a73-20261005/RECIPE.md,41,observation,text,legacy frozen object directory. Complete raw logs/summary/outcomes retained
+m2-repin-4a73-20261005/tests.log,3,observation,text,Ran 38 tests in 0.022s
+m2-repin-4a73-20261005/tests.log,5,observation,text,OK
 m2-repin-4a73-20261005/build.log,427,observation,text,Kernel: arch/x86/boot/bzImage is ready  (#4)
 m2-repin-4a73-20261005/python/restored.tsv,0,json,rows,0
 m2-repin-4a73-20261005/python/restored.tsv,0,json,columns.length,2
@@ -8357,5 +8361,3 @@ m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_row
 m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][0],irq_can_handle_pm
 m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][1],resolve
 m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][2],missing_extern_variable_btf
-m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][3],libbpf: extern (var ksym) 'irq_poll_cpu': not found in kernel BTF
-m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][4],1

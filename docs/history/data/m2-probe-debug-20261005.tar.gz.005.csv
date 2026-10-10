@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61994,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_power_up_if_adr_present	native_import
 m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61995,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_processor_add	native_import
 m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61996,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_processor_container_attach	native_import
 m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61997,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_processor_get_psd	native_import
@@ -5823,4 +5824,3 @@ m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62244,observation,text,indir
 m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62245,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	get_tree_single	native_import
 m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62246,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	getkeycode_helper	native_import
 m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62247,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	gid_cmp	native_import
-m2-probe-debug-20261005/cut/work/6335/arena_abi.log,62248,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	gov_attr_set_put	native_import

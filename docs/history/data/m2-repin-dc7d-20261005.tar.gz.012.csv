@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[724][5],exact
+m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725].length,6
+m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][0],put_task_stack
+m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][1],7
+m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][2],kernel-src/kernel/fork.c
 m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][3],process/exec
 m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][4],
 m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][5],exact
@@ -1924,3 +1929,15 @@ m2-repin-dc7d-20261005/native/map-link-command.txt,1,field,build-id,sha1
 m2-repin-dc7d-20261005/native/map-link-command.txt,1,field,orphan-handling,warn
 m2-repin-dc7d-20261005/native/map-link-command.txt,1,field,script,/workspaces/repository/.build/m2-canonical-de109/build/arch/x86/kernel/vmlinux.lds
 m2-repin-dc7d-20261005/native/map-link-command.txt,1,field,Map,/workspaces/canonical/20261005-dc7d3232d/linker.map
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,regular_files,114
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,member_bytes,41152143
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,24
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..json,22
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..md,3
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..log,38
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..txt,16
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,4
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..py,2
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..diff,1
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..patch,3
+m2-repin-dc7d-20261005.tar.gz:artifact-counts,0,json,extensions..cpp,1

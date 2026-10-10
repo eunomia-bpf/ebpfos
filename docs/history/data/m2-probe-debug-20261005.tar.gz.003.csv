@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[437][3],
+m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438].length,4
+m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438][0],3005
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438][1],3005
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438][2],irq_exit_rcu
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[438][3],
@@ -2774,12 +2777,12 @@ m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[992][2],copy_user_fl
 m2-probe-debug-20261005/cut/preflight.tsv,0,json,small_rows[992][3],
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,rows,16
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,columns.length,2
-m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,columns[0],column_1
-m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,columns[1],column_2
+m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,columns[0],operation
+m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,columns[1],btf_id
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,malformed_rows,0
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,header_recognized,false
-m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,schema_known,false
-m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,schema_source,unknown
+m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,schema_known,true
+m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,schema_source,072b381e:tools/componentizer/plan/koperation_image_ids.sh printf output (historical operation descriptors)
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,outcomes.length,0
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,small_rows.length,16
 m2-probe-debug-20261005/cut/koperation-ids.tsv,0,json,small_rows[0].length,2
@@ -7692,4 +7695,3 @@ m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2824,observation,text,indire
 m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2825,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_file_tr	native_import
 m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2826,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_generic	native_import
 m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2827,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_generic_tr	native_import
-m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2828,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_options	native_import

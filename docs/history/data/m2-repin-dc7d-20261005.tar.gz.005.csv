@@ -1,4 +1,7 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][0],ktime_get_update_offsets_now
+m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][1],load
+m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][2],scalar_dereference
 m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][3],load
 m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][4],koperation_permission
 m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[39].length,5
@@ -9313,6 +9316,3 @@ m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[15
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[156].compiler_emitted,1
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[157].function,add_interrupt_randomness
 m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[157].first_failure_stage,load
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[157].first_failure,scalar_dereference
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[157].compiler_emitted,1
-m2-repin-dc7d-20261005/producer-current/report/end-to-end.tsv,0,json,outcomes[158].function,add_wait_queue

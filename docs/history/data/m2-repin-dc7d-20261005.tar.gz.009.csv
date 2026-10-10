@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][4],
+m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][5],exact
+m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420].length,6
+m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][0],fpu_flush_thread
+m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][1],7
 m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][2],kernel-src/arch/x86/kernel/fpu/core.c
 m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][3],other
 m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][4],
@@ -10178,8 +10183,3 @@ m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[582][5],e
 m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583].length,6
 m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][0],map_vdso
 m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][1],7
-m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][2],kernel-src/arch/x86/entry/vdso/vma.c
-m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][3],syscall entry
-m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][4],
-m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[583][5],exact
-m2-repin-dc7d-20261005/inputs/canonical-executed.tsv,0,json,small_rows[584].length,6

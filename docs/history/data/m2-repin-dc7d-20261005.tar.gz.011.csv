@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][4],ebpfos_program
+m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[473][5],/workspaces/repository/.build/r-6dff-route/unified/objects/5361.o
+m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474].length,6
+m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][0],11989
+m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][1],handle_mm_fault
 m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][2],extract
 m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][3],unavailable_native_import
 m2-repin-dc7d-20261005/inputs/build.tsv,0,json,small_rows[474][4],
@@ -10752,8 +10757,3 @@ m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[724][1],1
 m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[724][2],kernel-src/kernel/sched/idle.c
 m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[724][3],sched/time
 m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[724][4],
-m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[724][5],exact
-m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725].length,6
-m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][0],put_task_stack
-m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][1],7
-m2-repin-dc7d-20261005/cohort/canonical-executed.tsv,0,json,small_rows[725][2],kernel-src/kernel/fork.c

@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/current/load/build.tsv,0,json,outcomes[703].function,proc_pid_make_base_inode
+m2-repin-dc7d-20261005/current/load/build.tsv,0,json,outcomes[703].stage,entry
 m2-repin-dc7d-20261005/current/load/build.tsv,0,json,outcomes[703].reason,native_argument_count
 m2-repin-dc7d-20261005/current/load/build.tsv,0,json,outcomes[703].entry,
 m2-repin-dc7d-20261005/current/load/build.tsv,0,json,outcomes[704].id,14538
@@ -10224,5 +10226,3 @@ m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[428].first_
 m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[428].compiler_emitted,1
 m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[429].function,free_percpu
 m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[429].first_failure_stage,resolve
-m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[429].first_failure,missing_extern_variable_btf
-m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[429].compiler_emitted,1

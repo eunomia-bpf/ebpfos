@@ -1,4 +1,9 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][2],extract
+m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][3],unavailable_native_import
+m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][4],
+m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[297][5],
+m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[298].length,6
 m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[298][0],12415
 m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[298][1],do_brk_flags
 m2-repin-dc7d-20261005/producer-current/build.tsv,0,json,small_rows[298][2],built
@@ -9830,8 +9835,3 @@ m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[4
 m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][1],7
 m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][2],kernel-src/arch/x86/kernel/fpu/core.c
 m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][3],other
-m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][4],
-m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[419][5],exact
-m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420].length,6
-m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][0],fpu_flush_thread
-m2-repin-dc7d-20261005/producer-current/canonical-cohort.tsv,0,json,small_rows[420][1],7

@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[429].first_failure,missing_extern_variable_btf
+m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[429].compiler_emitted,1
 m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[430].function,free_pgd_range
 m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[430].first_failure_stage,load
 m2-repin-dc7d-20261005/current/report/end-to-end.tsv,0,json,outcomes[430].first_failure,unsupported_call_abi
@@ -9504,6 +9506,3 @@ m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[37][2],scala
 m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[37][3],load
 m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[37][4],koperation_permission
 m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38].length,5
-m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][0],ktime_get_update_offsets_now
-m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][1],load
-m2-repin-dc7d-20261005/current/report/changes.tsv,0,json,small_rows[38][2],scalar_dereference

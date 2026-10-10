@@ -3468,41 +3468,51 @@ m2-repin-260-20261005/python-start/summary.json,0,json,present,0
 m2-repin-260-20261005/python-start/summary.json,0,json,implementation_paths,0
 m2-repin-260-20261005/python-start/summary.json,0,json,test_paths,0
 m2-repin-260-20261005/python-start/summary.json,0,json,note,Filesystem snapshot only; presence does not establish runtime use.
+m2-repin-260-20261005/report-tests-final.log,3,observation,text,Ran 49 tests in 0.029s
+m2-repin-260-20261005/report-tests-final.log,5,observation,text,OK
 m2-repin-260-20261005/report-tests.log,3,observation,text,ERROR: test_rcu_printk_inside_payload_keeps_verdict_and_warning (test_unified_round.UnifiedReportTest.test_rcu_printk_inside_payload_keeps_verdict_and_warning)
 m2-repin-260-20261005/report-tests.log,7,observation,text,"self.assertEqual(summary[""clusters""], [])"
 m2-repin-260-20261005/report-tests.log,9,observation,text,NameError: name 'summary' is not defined
+m2-repin-260-20261005/report-tests.log,12,observation,text,Ran 49 tests in 0.030s
 m2-repin-260-20261005/report-tests.log,14,observation,text,FAILED (errors=1)
 m2-repin-260-20261005/report-tests.log,14,field,errors,1)
-m2-repin-260-20261005/services.tsv,0,json,rows,7
+m2-repin-260-20261005/services.tsv,0,json,rows,6
 m2-repin-260-20261005/services.tsv,0,json,columns.length,2
-m2-repin-260-20261005/services.tsv,0,json,columns[0],column_1
-m2-repin-260-20261005/services.tsv,0,json,columns[1],column_2
+m2-repin-260-20261005/services.tsv,0,json,columns[0],service
+m2-repin-260-20261005/services.tsv,0,json,columns[1],btf_id
 m2-repin-260-20261005/services.tsv,0,json,malformed_rows,0
-m2-repin-260-20261005/services.tsv,0,json,header_recognized,false
-m2-repin-260-20261005/services.tsv,0,json,schema_known,false
-m2-repin-260-20261005/services.tsv,0,json,schema_source,unknown
+m2-repin-260-20261005/services.tsv,0,json,header_recognized,true
+m2-repin-260-20261005/services.tsv,0,json,schema_known,true
+m2-repin-260-20261005/services.tsv,0,json,schema_source,named header
 m2-repin-260-20261005/services.tsv,0,json,outcomes.length,0
-m2-repin-260-20261005/services.tsv,0,json,small_rows.length,7
+m2-repin-260-20261005/services.tsv,0,json,small_rows.length,6
 m2-repin-260-20261005/services.tsv,0,json,small_rows[0].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[0][0],service
-m2-repin-260-20261005/services.tsv,0,json,small_rows[0][1],btf_id
+m2-repin-260-20261005/services.tsv,0,json,small_rows[0][0],bpf_ebpfos_component_fault
+m2-repin-260-20261005/services.tsv,0,json,small_rows[0][1],32866
 m2-repin-260-20261005/services.tsv,0,json,small_rows[1].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[1][0],bpf_ebpfos_component_fault
-m2-repin-260-20261005/services.tsv,0,json,small_rows[1][1],32866
+m2-repin-260-20261005/services.tsv,0,json,small_rows[1][0],ebpfos_component_typed_enter
+m2-repin-260-20261005/services.tsv,0,json,small_rows[1][1],38547
 m2-repin-260-20261005/services.tsv,0,json,small_rows[2].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[2][0],ebpfos_component_typed_enter
-m2-repin-260-20261005/services.tsv,0,json,small_rows[2][1],38547
+m2-repin-260-20261005/services.tsv,0,json,small_rows[2][0],ebpfos_component_typed_exit
+m2-repin-260-20261005/services.tsv,0,json,small_rows[2][1],38549
 m2-repin-260-20261005/services.tsv,0,json,small_rows[3].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[3][0],ebpfos_component_typed_exit
-m2-repin-260-20261005/services.tsv,0,json,small_rows[3][1],38549
+m2-repin-260-20261005/services.tsv,0,json,small_rows[3][0],ebpfos_component_context_export
+m2-repin-260-20261005/services.tsv,0,json,small_rows[3][1],38531
 m2-repin-260-20261005/services.tsv,0,json,small_rows[4].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[4][0],ebpfos_component_context_export
-m2-repin-260-20261005/services.tsv,0,json,small_rows[4][1],38531
+m2-repin-260-20261005/services.tsv,0,json,small_rows[4][0],ebpfos_component_context_free
+m2-repin-260-20261005/services.tsv,0,json,small_rows[4][1],38532
 m2-repin-260-20261005/services.tsv,0,json,small_rows[5].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[5][0],ebpfos_component_context_free
-m2-repin-260-20261005/services.tsv,0,json,small_rows[5][1],38532
-m2-repin-260-20261005/services.tsv,0,json,small_rows[6].length,2
-m2-repin-260-20261005/services.tsv,0,json,small_rows[6][0],bpf_ebpfos_component_pointer_result
-m2-repin-260-20261005/services.tsv,0,json,small_rows[6][1],32867
+m2-repin-260-20261005/services.tsv,0,json,small_rows[5][0],bpf_ebpfos_component_pointer_result
+m2-repin-260-20261005/services.tsv,0,json,small_rows[5][1],32867
 m2-repin-260-20261005/trace/console.log,8,observation,text,"Booting from ROM...ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)"
 m2-repin-260-20261005/trace/console.log,10,observation,text,ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,regular_files,71
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,member_bytes,22056424
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..json,15
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..log,20
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..txt,9
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,15
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..sha256,4
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..md,2
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..py,4
+m2-repin-260-20261005.tar.gz:artifact-counts,0,json,extensions..sh,2

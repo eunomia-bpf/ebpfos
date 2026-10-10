@@ -1,4 +1,6 @@
 member,line_in_preview,record,key,value
+m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][3],libbpf: extern (var ksym) 'irq_poll_cpu': not found in kernel BTF
+m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][4],1
 m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[507][5],
 m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[508].length,6
 m2-repin-4a73-20261005/projection-r-de109/report/end-to-end.tsv,0,json,small_rows[508][0],irq_chip_ack_parent
@@ -8993,6 +8995,3 @@ m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[534].functio
 m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[534].stage,built
 m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[534].reason,
 m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[534].entry,ebpfos_program
-m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[535].id,18843
-m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[535].function,kobj_lookup
-m2-repin-4a73-20261005/projection-r-de109/build.tsv,0,json,outcomes[535].stage,built

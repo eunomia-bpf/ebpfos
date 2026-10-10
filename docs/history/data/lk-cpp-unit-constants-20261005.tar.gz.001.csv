@@ -1123,3 +1123,15 @@ lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,schema_known,true
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,schema_source,named header
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,outcomes.length,0
 lk-cpp-unit-constants-20261005/final/calls.tsv,0,json,small_rows.length,0
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,regular_files,79
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,member_bytes,262303
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..tsv,27
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..c,4
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..json,3
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..o,9
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..ll,12
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..txt,2
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..log,21
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,extensions..md,1
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_247_type_1,8
+lk-cpp-unit-constants-20261005.tar.gz:artifact-counts,0,json,elf_headers.class_2_machine_62_type_1,1

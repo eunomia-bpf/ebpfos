@@ -1,4 +1,5 @@
 member,line_in_preview,record,key,value
+m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2828,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_options	native_import
 m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2829,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_open_pipe	native_import
 m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2830,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_poll_pipe	native_import
 m2-probe-debug-20261005/cut/work/1359/arena_abi.log,2831,observation,text,indirect_target	__SCT__tp_func_bpf_xdp_link_attach_failed	tracing_release	native_import
@@ -5640,4 +5641,3 @@ m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61990,observation,text,indi
 m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61991,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_passive_trip_temp	native_import
 m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61992,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_platform_resource_count	native_import
 m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61993,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_pnp_attach	native_import
-m2-probe-debug-20261005/cut/work/13026/arena_abi.log,61994,observation,text,indirect_target	__SCT__tp_func_x86_fpu_xstate_check_failed	acpi_power_up_if_adr_present	native_import
