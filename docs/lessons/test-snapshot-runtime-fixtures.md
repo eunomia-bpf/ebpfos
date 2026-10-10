@@ -13,9 +13,13 @@ The different U invocation failure is recorded in
 
 On October 6 [e131bc8d](https://github.com/eunomia-bpf/ebpfos/commit/e131bc8d) repaired a separate missing runtime-input class: cold M2 snapshots had to retain C++ entry-role JSON reports for later composition. The [complete round](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/m2-busybox-set/REPIN.md) retains 790 reports beside the exact object archive, frozen compiler and cut tables; raw `results/m2-unified-6531-follow-20261006.tar.gz`. The helper previously retained object/build/stock tables without those reports; the commit adds their archive-directory copy. The report documents the required dependency and repair, without attributing an admission loss or claiming a failed composition count. Freezing only ELF bytes misses the consumer’s source-role inputs. Retaining these small generated reports costs much less disk than copying canonical IR/BTF/images and preserves actual entry selection; rebuilding them from a changing checkout mixes recipes. This is snapshot orchestration, with no source-semantic, stock-verifier or measured runtime change. Exercise the intended cold consumer against the frozen inputs before deleting disposable expanded outputs. [AGENTS.md](../../AGENTS.md) owns preservation of shared work; [design linking and measurement](../design.md) own actual compiled interfaces and honest scope.
 
+The earlier era also exposed runtime inputs hidden by disk cleanup. The October 3 [c26e5167 whole dispatch record](https://github.com/eunomia-bpf/ebpfos/blob/c26e5167/experiments/i-indirect/STATUS.md) excludes `invalid-bindings/`, which used a path repository cleanup had compressed, from its canonical comparison. On October 4 the [1fa79546 entry/member regression](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) stopped before KVM because its old export directory had been compressed. The retry extracted only the object and two metadata tables into the owned cache, retained the setup diagnostic, and then completed the recorded dynamic regression. Raw: `results/i-indirect-20261003/` and `results/lk-entries-20261004/dynamic-regression/`. Neither missing-path attempt is a stock rejection or a guest execution result; this review performed no extraction or rerun.
+
 ## Root cause
 
 The snapshot followed selected source bodies or compile-time dependencies and missed module globals or runtime file reads performed by orchestration. [September fixture repair](https://github.com/eunomia-bpf/ebpfos/commit/b7330f9232711b6aed93a9dbec53a3244c2fd09e); [October snapshot repair](https://github.com/eunomia-bpf/ebpfos/commit/c981adb4).
+
+The [dispatch setup](https://github.com/eunomia-bpf/ebpfos/blob/c26e5167/experiments/i-indirect/STATUS.md) and [linker regression](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) explicitly identify compressed input paths. Inference: the diagnostic still depended on an expanded directory after retention changed its storage form. The evidence survived; the runnable environment lacked the inputs at the expected path.
 
 ## Options and trade-offs
 
@@ -23,13 +27,19 @@ Running directly in a changing shared tree avoids snapshot work but mixes recipe
 
 For an isolated Python fixture, loading the normal module preserves its imports but can pull in unrelated orchestration requirements. Extracting a small function reduces that setup cost, provided the fixture supplies the actual globals the function reads. Testing a separately rewritten copy is easier to isolate but can miss changes to the production scan. The [September repair](https://github.com/eunomia-bpf/ebpfos/commit/b7330f9232711b6aed93a9dbec53a3244c2fd09e) chose explicit dependencies. This affects host diagnostic validity only: it neither repairs generated Linux code nor changes stock admission or runtime performance.
 
+Keeping old exports expanded avoids archive lookup but consumes shared disk. Rebuilding from the current tree can change the compiler recipe and invalidate a paired regression. The [recorded linker retry](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) restored the small measured object and its two required tables, preserving the historical source artifact without copying canonical IR/BTF/images. Archive-aware orchestration or bounded extraction adds input-handling effort while retaining compression. This changes neither Linux semantics nor stock verification and supplies no performance gain. Today's [compiled linking](../design.md) needs complete actual runtime inputs, and [AGENTS.md](../../AGENTS.md) owns shared-disk and execution-evidence retention; compression does not justify deleting unpublished evidence.
+
 ## Decision and rule location
 
 [AGENTS.md](../../AGENTS.md) owns honest raw failures and shared-disk discipline; the test runner owns its runtime fixture dependencies. [Design P2](../design.md) keeps Python on orchestration rather than the product path.
 
+The [October 4 repair record](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members) retained the pre-KVM failure and restored only the regression's small inputs. [AGENTS.md](../../AGENTS.md) owns retention and honest execution claims. Historical native-route regressions remain historical; the lesson concerns complete diagnostic dependencies.
+
 ## Notice it early
 
 Run the intended test entrypoint against the isolated small snapshot and inspect missing-global and file-open failures before interpreting the result as compiler behavior.
+
+Resolve the intended object's and metadata tables' actual retained locations before starting a guest. Exercise the archived input path or bounded restoration, and keep a missing-file attempt separate from compiler, verifier and execution verdicts. [Both setup records](https://github.com/eunomia-bpf/ebpfos/blob/c26e5167/experiments/i-indirect/STATUS.md), [linker restoration](https://github.com/eunomia-bpf/ebpfos/blob/1fa79546/experiments/lk-component-linker/STATUS.md#entries-separated-from-internal-members).
 
 ## Related lessons
 
