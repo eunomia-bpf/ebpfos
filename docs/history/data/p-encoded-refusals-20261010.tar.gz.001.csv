@@ -1,0 +1,193 @@
+member,line_in_preview,record,key,value
+p-encoded-refusals-20261010/check.log,1,observation,text,sha256_blocks_phe False error: unlowered x86 assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256 in sha256_blocks_phe at line 5204825
+p-encoded-refusals-20261010/check.log,1,field,opcode,XSHA256;
+p-encoded-refusals-20261010/check.log,2,observation,text,delay_halt_tpause False error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100
+p-encoded-refusals-20261010/check.log,2,field,opcode,TPAUSE;
+p-encoded-refusals-20261010/controls.log,3,observation,text,Ran 7 tests in 1.821s
+p-encoded-refusals-20261010/controls.log,5,observation,text,OK
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,rows,2
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,columns.length,5
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,columns[0],id
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,columns[1],function
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,columns[2],callees
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,columns[3],indirect
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,columns[4],assembly
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,malformed_rows,0
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,header_recognized,true
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,preface.length,0
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,schema_known,true
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,schema_source,named header
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,outcomes.length,0
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows.length,2
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[0].length,5
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[0][0],15484
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[0][1],sha256_blocks_phe
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[0][2],
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[0][3],0
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[0][4],1
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[1].length,5
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[1][0],20913
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[1][1],delay_halt_tpause
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[1][2],
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[1][3],0
+p-encoded-refusals-20261010/corrected-selection.tsv,0,json,small_rows[1][4],1
+p-encoded-refusals-20261010/identity.json,0,json,compiler,Ubuntu LLVM version 18.1.3
+p-encoded-refusals-20261010/identity.json,0,json,wk_stages,wk-20261010T110731Z
+p-encoded-refusals-20261010/identity.json,0,json,canonical,/workspaces/canonical/20261006-2d3e88d9f
+p-encoded-refusals-20261010/identity.json,0,json,mc_source_base,6ffc41e91
+p-encoded-refusals-20261010/identity.json,0,json,whole_image_batch,false
+p-encoded-refusals-20261010/identity.json,0,json,kvm,false
+p-encoded-refusals-20261010/identity.json,0,json,instruction_semantics_changed,false
+p-encoded-refusals-20261010/initial-index-scope.log,5,observation,text,"{'arm': 'baseline', 'id': 20913, 'function': 'delay_halt_tpause', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: MC instruction parse failed in delay_halt_tpause at line 3748100', 'whole_image_batch': False, 'intermediate_hashes': {'assembly-requirements.bc': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'idioms.bc': '0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7', 'optimize.bc': 'c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda', 'assembly.bc': '47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b', 'types.bc': '35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42'}}"
+p-encoded-refusals-20261010/initial-index-scope.log,7,observation,text,"{'arm': 'candidate', 'id': 20913, 'function': 'delay_halt_tpause', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100', 'whole_image_batch': False, 'intermediate_hashes': {'assembly-requirements.bc': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'idioms.bc': '0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7', 'optimize.bc': 'c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda', 'assembly.bc': '47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b', 'types.bc': '35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42'}}"
+p-encoded-refusals-20261010/initial-index-scope.log,7,field,opcode,TPAUSE;
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,.length,4
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].arm,baseline
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].id,15487
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].function,sha256_blocks_phe
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].compiled,true
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].stage,compiled
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].message,
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].whole_image_batch,false
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].intermediate_hashes.assembly-requirements.bc,69a170064938cfbfdcab336929d85ec6fb139cd3bf6df1ce086109f5b97a834e
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].intermediate_hashes.idioms.bc,f7c2aa8d2800299f64cb74cba7b0ed2c6b8f3fa666bb8edcdd7ff08386b0d258
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].intermediate_hashes.optimize.bc,63ded4eeb0dee5cf9b8fa0b1e17daa6ef87bccb3db5aa3ea09cbfc0135cf664d
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].intermediate_hashes.assembly.bc,40c45073540289ffa6644509f35cdee6b031ef57cecbb5a59fff67a8e979a47a
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[0].intermediate_hashes.types.bc,69a170064938cfbfdcab336929d85ec6fb139cd3bf6df1ce086109f5b97a834e
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].arm,baseline
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].id,20913
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].function,delay_halt_tpause
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].compiled,false
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].stage,assembly-requirements
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].message,error: unlowered x86 assembly: MC instruction parse failed in delay_halt_tpause at line 3748100
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].whole_image_batch,false
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].intermediate_hashes.assembly-requirements.bc,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].intermediate_hashes.idioms.bc,0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].intermediate_hashes.optimize.bc,c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].intermediate_hashes.assembly.bc,47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[1].intermediate_hashes.types.bc,35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].arm,candidate
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].id,15487
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].function,sha256_blocks_phe
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].compiled,true
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].stage,compiled
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].message,
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].whole_image_batch,false
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].intermediate_hashes.assembly-requirements.bc,69a170064938cfbfdcab336929d85ec6fb139cd3bf6df1ce086109f5b97a834e
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].intermediate_hashes.idioms.bc,f7c2aa8d2800299f64cb74cba7b0ed2c6b8f3fa666bb8edcdd7ff08386b0d258
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].intermediate_hashes.optimize.bc,63ded4eeb0dee5cf9b8fa0b1e17daa6ef87bccb3db5aa3ea09cbfc0135cf664d
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].intermediate_hashes.assembly.bc,40c45073540289ffa6644509f35cdee6b031ef57cecbb5a59fff67a8e979a47a
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[2].intermediate_hashes.types.bc,69a170064938cfbfdcab336929d85ec6fb139cd3bf6df1ce086109f5b97a834e
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].arm,candidate
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].id,20913
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].function,delay_halt_tpause
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].compiled,false
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].stage,assembly-requirements
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].message,error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].whole_image_batch,false
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].intermediate_hashes.assembly-requirements.bc,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].intermediate_hashes.idioms.bc,0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].intermediate_hashes.optimize.bc,c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].intermediate_hashes.assembly.bc,47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b
+p-encoded-refusals-20261010/initial-index-summary.json,0,json,[3].intermediate_hashes.types.bc,35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,rows,2
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,columns.length,5
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,columns[0],id
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,columns[1],function
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,columns[2],callees
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,columns[3],indirect
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,columns[4],assembly
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,malformed_rows,0
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,header_recognized,true
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,preface.length,0
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,schema_known,true
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,schema_source,named header
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,outcomes.length,0
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows.length,2
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[0].length,5
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[0][0],15487
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[0][1],sha256_blocks_ssse3
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[0][2],"irq_fpu_usable,kernel_fpu_begin_mask,kernel_fpu_end,sha256_blocks_generic,sha256_transform_ssse3"
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[0][3],0
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[0][4],0
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[1].length,5
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[1][0],20913
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[1][1],delay_halt_tpause
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[1][2],
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[1][3],0
+p-encoded-refusals-20261010/initial-selection.tsv,0,json,small_rows[1][4],1
+p-encoded-refusals-20261010/scope.log,5,observation,text,"{'arm': 'baseline', 'id': 15484, 'function': 'sha256_blocks_phe', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: MC instruction parse failed in sha256_blocks_phe at line 5204825', 'whole_image_batch': False, 'intermediate_hashes': {'assembly-requirements.bc': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'idioms.bc': 'cb6f38d63f076f074ef2d2b80a85c3f6bd965d9c4be46efbf425e1090b8ba7d2', 'optimize.bc': '3e481766dd23e9f96807743dcfaf12759fb2a519204b8e84fb65536286522efb', 'assembly.bc': 'bc21e884f16988c446c9443b5c31e5285d7080a307b7027d493fbcfc96d2fea3', 'types.bc': '5a5c5f1333088c9a6f65321e53746a00ac678f379561d4d79f4429908704d6f7'}}"
+p-encoded-refusals-20261010/scope.log,6,observation,text,"{'arm': 'baseline', 'id': 20913, 'function': 'delay_halt_tpause', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: MC instruction parse failed in delay_halt_tpause at line 3748100', 'whole_image_batch': False, 'intermediate_hashes': {'assembly-requirements.bc': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'idioms.bc': '0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7', 'optimize.bc': 'c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda', 'assembly.bc': '47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b', 'types.bc': '35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42'}}"
+p-encoded-refusals-20261010/scope.log,7,observation,text,"{'arm': 'candidate', 'id': 15484, 'function': 'sha256_blocks_phe', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256 in sha256_blocks_phe at line 5204825', 'whole_image_batch': False, 'intermediate_hashes': {'assembly-requirements.bc': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'idioms.bc': 'cb6f38d63f076f074ef2d2b80a85c3f6bd965d9c4be46efbf425e1090b8ba7d2', 'optimize.bc': '3e481766dd23e9f96807743dcfaf12759fb2a519204b8e84fb65536286522efb', 'assembly.bc': 'bc21e884f16988c446c9443b5c31e5285d7080a307b7027d493fbcfc96d2fea3', 'types.bc': '5a5c5f1333088c9a6f65321e53746a00ac678f379561d4d79f4429908704d6f7'}}"
+p-encoded-refusals-20261010/scope.log,7,field,opcode,XSHA256;
+p-encoded-refusals-20261010/scope.log,8,observation,text,"{'arm': 'candidate', 'id': 20913, 'function': 'delay_halt_tpause', 'compiled': False, 'stage': 'assembly-requirements', 'message': 'error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100', 'whole_image_batch': False, 'intermediate_hashes': {'assembly-requirements.bc': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'idioms.bc': '0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7', 'optimize.bc': 'c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda', 'assembly.bc': '47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b', 'types.bc': '35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42'}}"
+p-encoded-refusals-20261010/scope.log,8,field,opcode,TPAUSE;
+p-encoded-refusals-20261010/selection.json,0,json,.length,2
+p-encoded-refusals-20261010/selection.json,0,json,[0].id,15484
+p-encoded-refusals-20261010/selection.json,0,json,[0].function,sha256_blocks_phe
+p-encoded-refusals-20261010/selection.json,0,json,[0].callees,
+p-encoded-refusals-20261010/selection.json,0,json,[0].indirect,0
+p-encoded-refusals-20261010/selection.json,0,json,[0].assembly,1
+p-encoded-refusals-20261010/selection.json,0,json,[1].id,20913
+p-encoded-refusals-20261010/selection.json,0,json,[1].function,delay_halt_tpause
+p-encoded-refusals-20261010/selection.json,0,json,[1].callees,
+p-encoded-refusals-20261010/selection.json,0,json,[1].indirect,0
+p-encoded-refusals-20261010/selection.json,0,json,[1].assembly,1
+p-encoded-refusals-20261010/summary.json,0,json,.length,4
+p-encoded-refusals-20261010/summary.json,0,json,[0].arm,baseline
+p-encoded-refusals-20261010/summary.json,0,json,[0].id,15484
+p-encoded-refusals-20261010/summary.json,0,json,[0].function,sha256_blocks_phe
+p-encoded-refusals-20261010/summary.json,0,json,[0].compiled,false
+p-encoded-refusals-20261010/summary.json,0,json,[0].stage,assembly-requirements
+p-encoded-refusals-20261010/summary.json,0,json,[0].message,error: unlowered x86 assembly: MC instruction parse failed in sha256_blocks_phe at line 5204825
+p-encoded-refusals-20261010/summary.json,0,json,[0].whole_image_batch,false
+p-encoded-refusals-20261010/summary.json,0,json,[0].intermediate_hashes.assembly-requirements.bc,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p-encoded-refusals-20261010/summary.json,0,json,[0].intermediate_hashes.idioms.bc,cb6f38d63f076f074ef2d2b80a85c3f6bd965d9c4be46efbf425e1090b8ba7d2
+p-encoded-refusals-20261010/summary.json,0,json,[0].intermediate_hashes.optimize.bc,3e481766dd23e9f96807743dcfaf12759fb2a519204b8e84fb65536286522efb
+p-encoded-refusals-20261010/summary.json,0,json,[0].intermediate_hashes.assembly.bc,bc21e884f16988c446c9443b5c31e5285d7080a307b7027d493fbcfc96d2fea3
+p-encoded-refusals-20261010/summary.json,0,json,[0].intermediate_hashes.types.bc,5a5c5f1333088c9a6f65321e53746a00ac678f379561d4d79f4429908704d6f7
+p-encoded-refusals-20261010/summary.json,0,json,[1].arm,baseline
+p-encoded-refusals-20261010/summary.json,0,json,[1].id,20913
+p-encoded-refusals-20261010/summary.json,0,json,[1].function,delay_halt_tpause
+p-encoded-refusals-20261010/summary.json,0,json,[1].compiled,false
+p-encoded-refusals-20261010/summary.json,0,json,[1].stage,assembly-requirements
+p-encoded-refusals-20261010/summary.json,0,json,[1].message,error: unlowered x86 assembly: MC instruction parse failed in delay_halt_tpause at line 3748100
+p-encoded-refusals-20261010/summary.json,0,json,[1].whole_image_batch,false
+p-encoded-refusals-20261010/summary.json,0,json,[1].intermediate_hashes.assembly-requirements.bc,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p-encoded-refusals-20261010/summary.json,0,json,[1].intermediate_hashes.idioms.bc,0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7
+p-encoded-refusals-20261010/summary.json,0,json,[1].intermediate_hashes.optimize.bc,c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda
+p-encoded-refusals-20261010/summary.json,0,json,[1].intermediate_hashes.assembly.bc,47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b
+p-encoded-refusals-20261010/summary.json,0,json,[1].intermediate_hashes.types.bc,35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42
+p-encoded-refusals-20261010/summary.json,0,json,[2].arm,candidate
+p-encoded-refusals-20261010/summary.json,0,json,[2].id,15484
+p-encoded-refusals-20261010/summary.json,0,json,[2].function,sha256_blocks_phe
+p-encoded-refusals-20261010/summary.json,0,json,[2].compiled,false
+p-encoded-refusals-20261010/summary.json,0,json,[2].stage,assembly-requirements
+p-encoded-refusals-20261010/summary.json,0,json,[2].message,error: unlowered x86 assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256 in sha256_blocks_phe at line 5204825
+p-encoded-refusals-20261010/summary.json,0,json,[2].whole_image_batch,false
+p-encoded-refusals-20261010/summary.json,0,json,[2].intermediate_hashes.assembly-requirements.bc,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p-encoded-refusals-20261010/summary.json,0,json,[2].intermediate_hashes.idioms.bc,cb6f38d63f076f074ef2d2b80a85c3f6bd965d9c4be46efbf425e1090b8ba7d2
+p-encoded-refusals-20261010/summary.json,0,json,[2].intermediate_hashes.optimize.bc,3e481766dd23e9f96807743dcfaf12759fb2a519204b8e84fb65536286522efb
+p-encoded-refusals-20261010/summary.json,0,json,[2].intermediate_hashes.assembly.bc,bc21e884f16988c446c9443b5c31e5285d7080a307b7027d493fbcfc96d2fea3
+p-encoded-refusals-20261010/summary.json,0,json,[2].intermediate_hashes.types.bc,5a5c5f1333088c9a6f65321e53746a00ac678f379561d4d79f4429908704d6f7
+p-encoded-refusals-20261010/summary.json,0,json,[3].arm,candidate
+p-encoded-refusals-20261010/summary.json,0,json,[3].id,20913
+p-encoded-refusals-20261010/summary.json,0,json,[3].function,delay_halt_tpause
+p-encoded-refusals-20261010/summary.json,0,json,[3].compiled,false
+p-encoded-refusals-20261010/summary.json,0,json,[3].stage,assembly-requirements
+p-encoded-refusals-20261010/summary.json,0,json,[3].message,error: unlowered x86 assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE in delay_halt_tpause at line 3748100
+p-encoded-refusals-20261010/summary.json,0,json,[3].whole_image_batch,false
+p-encoded-refusals-20261010/summary.json,0,json,[3].intermediate_hashes.assembly-requirements.bc,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p-encoded-refusals-20261010/summary.json,0,json,[3].intermediate_hashes.idioms.bc,0122df559117b57919417f9fce94e00fd57caf7fcca34e895e866e67562d11b7
+p-encoded-refusals-20261010/summary.json,0,json,[3].intermediate_hashes.optimize.bc,c8ac610abd261422a83413721e57113c04ea6f428be9d05b45669414cc593cda
+p-encoded-refusals-20261010/summary.json,0,json,[3].intermediate_hashes.assembly.bc,47711157d71b13578c5bfc5993ea1426ac07e2e437e21c1e5383889426e7441b
+p-encoded-refusals-20261010/summary.json,0,json,[3].intermediate_hashes.types.bc,35ec0947150092faab48596722f12dfaea85a003eb39967aec1f6502f20f3d42
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,regular_files,66
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,member_bytes,9791122
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..gz,43
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..ll,8
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..log,5
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..patch,1
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..py,3
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..tsv,2
+p-encoded-refusals-20261010.tar.gz:artifact-counts,0,json,extensions..json,4
