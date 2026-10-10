@@ -342,3 +342,11 @@ selected,263,open_unit,loaded_elf_sha256,20e0ab57df351560059003351c4f9ea18c63162
 audit,,,warm_output_files_readback,5760
 audit,,,fallback_payload_files_readback,15
 tests,,,passed,124
+cleanup,,,publication_commit,969efa4bb
+cleanup,,,load_object_files,1158
+cleanup,,,load_object_bytes,44047948
+cleanup,,,compiler_symlinks_removed,30
+cleanup,,,scratch_files,8
+cleanup,,,scratch_bytes,91361
+cleanup,,,parent_inputs_untouched,True
+cleanup,,,raw_logs_rows_controls_retained,True
