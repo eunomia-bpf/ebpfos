@@ -364,7 +364,7 @@ normalized cause,verifier_limit: BPF program is too large. Processed # insn,68,f
 normalized cause,linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,66,functions,summary.json.gz
 normalized cause,assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,61,functions,summary.json.gz
 normalized cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,60,functions,summary.json.gz
-normalized cause,return_abi: At subprogram exit the register # is not a scalar value (map_value),60,functions,summary.json.gz
+normalized cause,codegen: unimplemented opcode,0,functions,summary.json.gz
 blocking callee (overlapping sets),_copy_from_user,9373,functions,summary.json.gz
 blocking callee (overlapping sets),copy_from_kernel_nofault,9346,functions,summary.json.gz
 blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,9345,functions,summary.json.gz
@@ -392,3 +392,5 @@ cache operation,link/codegen_executed,13373,operations,summary.json.gz
 cache operation,link/source_executed,1094,operations,summary.json.gz
 cache operation,stock_load_executed,14389,operations,summary.json.gz
 before report/audit,elapsed,7623.813008391298,seconds,summary.json.gz
+completed batch cache clock,elapsed,8073.5088885668665,seconds,completed-clock.json.gz
+completed batch cache clock,scope,through first report/audit/publication and payload retention; before cache pruning,scope,completed-clock.json.gz
