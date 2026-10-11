@@ -35,3 +35,41 @@ Enumerate every entry that shares the source lock, including kernel-side signal 
 ## Related lessons
 
 [percpu delta](percpu-delta.md), [llvm fence](llvm-fence.md), [global scope effects](global-scope-effects.md).
+
+## Bounded compiled work at actual NMI entry (2026-10-11)
+
+The [NMI context prototype](../../experiments/proto/nmi-context-contract/README.md)
+executes a small compiled body during 256 real APIC NMIs, with 256 native body
+calls on four KVM vCPUs. Sixteen local words, trusted current-task PID reads,
+CPU/time helper results and completion counts match. All handlers observe NMI
+context and disabled IRQs, and preserve measured preemption/RCU state; there
+are zero recursion misses. The positive program has 243 translated
+instructions and 1,280 JIT bytes, with an unchanged verifier work limit.
+
+An initial expectation that the sleepable flag would reject the raw program
+at load was wrong: this image admits the two-instruction empty program. Its
+actual attachment to the ordinary non-faultable tracepoint rejects with
+EINVAL. Separately, a non-sleepable program's user-copy helper rejects during
+verification. Both controls remain unexecuted. The frozen kernel source
+permits sleepable raw programs in `can_be_sleepable()` and checks tracepoint
+faultability in `bpf_raw_tp_link_attach()`. Program admission and the actual
+entry therefore establish different facts; a load-only entry test can miss
+that distinction.
+
+The [analysis and adjacent CSV](../../experiments/proto/nmi-context-contract/analysis.md)
+cite all four raw attempts: incomplete header preparation, GCC indentation
+errors, the failed load expectation with successful body execution, and the
+corrected final control. Final raw is
+`results/px3-nmi-context-contract-20261011-04/`; all attempts stay compressed.
+Guest Linux 7.1.8-00269-gb809cfaaf37b-dirty #63, GCC 13.3.0, Clang 18.1.3 and
+QEMU 8.2.2. No whole-image run or verifier/JIT change.
+
+Inference: the trusted task pointer establishes the tested memory access,
+while entry eligibility and non-sleeping helpers do not establish safety for
+arbitrary NMI callees. The source closure still needs interrupted lock
+ownership, reentrant storage, CPU stability and permitted fault/RCU behavior.
+The carrier's mutex is never acquired by the NMI body. There is no active
+outer BPF instance; the earlier [same-program work suppression](private-stack-nmi-work-suppression.md)
+remains a separate measured limitation. NMI nesting and full compiled
+entry/return remain open. The existing Design execution-context rule owns
+these obligations; this control proposes no new verifier extension.

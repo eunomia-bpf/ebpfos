@@ -78,7 +78,7 @@ raw outputs compressed.
 
 ## PX3 prototypes
 
-One hundred and sixteen controls measured and published individually on 2026-10-10. Native code
+One hundred and seventeen controls measured and published individually through 2026-10-11. Native code
 and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
@@ -202,11 +202,12 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [XSAVEOPT after page replacement](../experiments/proto/xsaveopt-page-replacement/README.md) | 384 native task pairs / 768 studied saves, zero state/mapping/register/flag/context failures. A fixed vmap address switches between frames 8895/8892 with PTE writes and MFENCE/INVLPG; markers confirm selection. All 48 standard replacement cases without reload retain overwritten payload, as do 48 same-page controls; 96 standard equal-reload and 192 compacted cases refresh selected words. Original state/PTE and unselected-page checks pass. Initial rejected logging-format build retained; existing lesson extended, no BPF/boot claim. |
 | [Task stack/register handover](../experiments/proto/task-switch-handover/README.md) | Two native suspended tasks: 2,048 checked handovers preserve six registers, locals/interior pointers and previous-task returns; 880,000 timed handovers give 28.361/28.490 virtual TSC ticks direct/split, no resolved added cost. Stock local-frame and saved-SP scalar reads admit; R10 reassignment and scalar-SP dereference reject. C++ typed preparation is native, no stock switch admission. Initial IR-command failure retained; new suspended-frame lesson. Coordinator stops the XSAVE/XRSTOR series. |
 | [Typed PTE store and TLB flush](../experiments/proto/page-table-typed-update/README.md) | 1,024 native updates, zero checks: 512 fenced/unflushed loads and stores retain the old page, all 512 INVLPG cases select the replacement. U landed image admits three authorized scalar PTE stores including unproved PFN zero; missing authority and bounds reject. Existing INVLPG service rejects at fentry, admits scalar address in syscall context. Four admit / three reject, load-only; no compiled MM or mapping proof. Initial volatile-struct host error retained; new PTE mapping lesson. |
+| [Compiled NMI context](../experiments/proto/nmi-context-contract/README.md) | 512 real NMIs on four vCPUs, 256 native / 256 compiled calls, zero storage, identity or context errors and recursion misses. Trusted task PID read and non-sleeping CPU/time helpers admit (243 instructions / 1,280 JIT bytes). Sleepable raw program loads but cannot attach; non-sleepable user-copy helper rejects. Initial incomplete run, host build errors and mistaken load expectation retained. Existing execution-context lesson extended; no general NMI closure proof. |
 
-Next coordinator prototypes, one each: NMI context and the operations a compiled
-function may perform there; per-CPU
-base as a typed KOperation result under U's landed rule. Stack/register handover and page-table controls above are published. Remaining XSAVE/XRSTOR
-questions are left unrun at the coordinator's request.
+Remaining coordinator prototype for PX2: per-CPU base as a typed KOperation
+result under U's landed rule. Stack/register handover, page-table and NMI context controls
+above are published. Remaining XSAVE/XRSTOR questions are left unrun at the
+coordinator's request.
 
 Earlier questions are deferred: a smaller bootstrap initialization closure than
 the measured Linux prefix; earlier pointer-taking/sleepable registration;
