@@ -442,15 +442,23 @@ def failure_clusters(rows, auxiliary=()):
 
 def page_clusters(clusters):
     required=[]
-    for match in [lambda c:c['cause']=='dependency not compiled',
-                  lambda c:c['cause'].startswith('assembly: '),
-                  lambda c:c['cause']=='codegen: unimplemented opcode']:
+    absent=[]
+    for match, empty in [
+            (lambda c:c['cause']=='dependency not compiled',
+             dict(cause='dependency not compiled',functions=0,owner='P/U/V/SC (callees)')),
+            (lambda c:c['cause'].startswith('assembly: '),
+             dict(cause='assembly: inline asm',functions=0,owner='P/U')),
+            (lambda c:c['cause']=='codegen: unimplemented opcode',
+             dict(cause='codegen: unimplemented opcode',functions=0,owner='U'))]:
         found=next((c for c in clusters if match(c)),None)
-        if found is not None:required.append(found)
-    selected=required+[c for c in clusters if c not in required][:20-len(required)]
+        if found is not None: required.append(found)
+        else: absent.append(empty)
+    selected=required+[c for c in clusters if c not in required][:20-len(required)-len(absent)]
     # Keep the full normalized-cause ranking's order, including any mandatory
     # row selected below the page cutoff. Breakdowns remain in summary.json.gz.
-    return [c for c in clusters if c in selected]
+    # Explicit zero display rows document resolved mandatory categories without
+    # inventing failures in the complete cluster table or changing its ranking.
+    return [c for c in clusters if c in selected]+absent
 
 
 def publish(run, rows, inventory, limit, auxiliary=()):

@@ -2,11 +2,11 @@
 
 Last completed run: compiled **14198/20,965**; own-body admitted **2958/20,965**; closure-complete **2737/20,965**. All-eBPF boot/BusyBox untested.
 
-Delta from previous full run on the same IR/BTF/guest image: compiled -29 (0 gained/29 lost); own-body admitted +11 (11 gained/0 lost); closure-complete +9 (9 gained/0 lost). No per-rule attribution.
+Delta from previous full run on the same IR/BTF/guest image: compiled -29 (0 gained/29 lost); own-body admitted +11 (11 gained/0 lost); closure-complete +9 (9 gained/0 lost). Compile losses: 16 indirect-call type errors, 9 CPU/context bindings, 4 TRAP lowerings. Three artifacts changed; no per-rule attribution. [Named delta and CSV](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md).
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `2c01257669ea` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Content-addressed rerun: 5729.7s before reporting/audit; 14111 reused stock loads, 243 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Content-addressed rerun: **103.63 minutes completed**, 14111 reused verdicts, 243 new KVM loads; the earlier single-plugin timing was 25.34 minutes. Few-minute target unmet. Frozen-compiler paired stock→L1: **+263 compiled / +25 own-body / +17 closed**, with 34 own-body gains/9 losses and 18 closure gains/1 loss; configuration and limits unchanged. This is an image/BTF delta including other L1 changes. Both arms and literal losses are in the linked analysis/CSV. Sole watcher running `wk-20261011T002309Z` on L1.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -29,7 +29,7 @@ Content-addressed rerun: 5729.7s before reporting/audit; 14111 reused stock load
 | linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 66 | V |
 | inline assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding | 61 | U |
 | inline assembly: opcode=CLI; effect instruction requires its lowering: CLI | 60 | P |
-| return_abi: At subprogram exit the register # is not a scalar value (map_value) | 60 | V |
+| codegen: unimplemented opcode | 0 | U |
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `_copy_from_user` 9342 (not compiled, P); `copy_from_kernel_nofault` 9315 (not compiled, U); `__ebpfos_bound_apic_call_read` 9314 (unavailable body or binding, SC); `__ebpfos_bound_apic_call_write` 9313 (unavailable body or binding, SC); `_prb_read_valid` 9312 (not compiled, U). Unresolved extern bindings to compiled functions (SC): `strlen` 1.
 

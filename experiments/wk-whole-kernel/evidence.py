@@ -93,7 +93,8 @@ def render(name, data):
         for name,change in comparison.get('configuration_delta',{}).items():
             row('kernel configuration difference',name,
                 change['stock']+' -> '+change['l1'],'config','kernel-comparison.json.gz')
-    for cluster in summary.get('clusters',[])[:20]:row('normalized cause',cluster['cause'],cluster['functions'])
+    from report import page_clusters
+    for cluster in page_clusters(summary.get('clusters',[])):row('normalized cause',cluster['cause'],cluster['functions'])
     for callee in summary.get('blocking_callees',[])[:10]:row('blocking callee (overlapping sets)',callee['callee'],callee['functions'])
     for metric,value in summary.get('incremental',{}).get('operations',{}).items():row('cache operation',metric,value,'operations')
     incremental = summary.get('incremental',{})

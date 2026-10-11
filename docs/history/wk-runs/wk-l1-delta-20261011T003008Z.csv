@@ -1,0 +1,506 @@
+scope,metric,value,unit
+wk-20261010T201109Z,compiled,14227,functions
+wk-20261010T201109Z,admitted,2947,functions
+wk-20261010T201109Z,closure_complete,2728,functions
+wk-20261010T222602Z,compiled,14198,functions
+wk-20261010T222602Z,admitted,2958,functions
+wk-20261010T222602Z,closure_complete,2737,functions
+latest L1 delta,compiled net,-29,functions
+latest L1 delta,compiled gained count,0,functions
+latest L1 delta,compiled lost count,29,functions
+latest L1 delta compiled lost,__synchronize_srcu,1,functions
+latest L1 delta compiled lost,bpf_seq_printf_btf,1,functions
+latest L1 delta compiled lost,bpf_snprintf_btf,1,functions
+latest L1 delta compiled lost,bpf_struct_ops_map_seq_show_elem,1,functions
+latest L1 delta compiled lost,btf_struct_show,1,functions
+latest L1 delta compiled lost,btf_type_seq_show,1,functions
+latest L1 delta compiled lost,btf_type_seq_show_flags,1,functions
+latest L1 delta compiled lost,btf_type_snprintf_show,1,functions
+latest L1 delta compiled lost,ftrace_run_stop_machine,1,functions
+latest L1 delta compiled lost,kthread_flush_work,1,functions
+latest L1 delta compiled lost,kthread_flush_worker,1,functions
+latest L1 delta compiled lost,list_lru_walk_node,1,functions
+latest L1 delta compiled lost,list_lru_walk_one,1,functions
+latest L1 delta compiled lost,list_lru_walk_one_irq,1,functions
+latest L1 delta compiled lost,prune_dcache_sb,1,functions
+latest L1 delta compiled lost,prune_icache_sb,1,functions
+latest L1 delta compiled lost,redirected_tty_write,1,functions
+latest L1 delta compiled lost,scan_shadow_nodes,1,functions
+latest L1 delta compiled lost,shrink_dcache_sb,1,functions
+latest L1 delta compiled lost,smp_call_on_cpu,1,functions
+latest L1 delta compiled lost,sort,1,functions
+latest L1 delta compiled lost,sort_nonatomic,1,functions
+latest L1 delta compiled lost,stop_core_cpuslocked,1,functions
+latest L1 delta compiled lost,stop_one_cpu,1,functions
+latest L1 delta compiled lost,tty_write,1,functions
+latest L1 delta compiled lost,update_wall_time,1,functions
+latest L1 delta compiled lost,walk_zones_in_node,1,functions
+latest L1 delta compiled lost,work_on_cpu_key,1,functions
+latest L1 delta compiled lost,workqueue_softirq_dead,1,functions
+latest L1 delta,admitted net,11,functions
+latest L1 delta,admitted gained count,11,functions
+latest L1 delta admitted gained,acpi_ps_get_opcode_name,1,functions
+latest L1 delta admitted gained,cache_ap_offline,1,functions
+latest L1 delta admitted gained,cpuidle_governor_latency_req,1,functions
+latest L1 delta admitted gained,get_idle_time,1,functions
+latest L1 delta admitted gained,ntp_adjtimex,1,functions
+latest L1 delta admitted gained,ntp_clear,1,functions
+latest L1 delta admitted gained,regs_query_register_offset,1,functions
+latest L1 delta admitted gained,set_cpu_online,1,functions
+latest L1 delta admitted gained,set_cpu_possible,1,functions
+latest L1 delta admitted gained,sysctl_is_alias,1,functions
+latest L1 delta admitted gained,test_taint,1,functions
+latest L1 delta,admitted lost count,0,functions
+latest L1 delta,closure_complete net,9,functions
+latest L1 delta,closure_complete gained count,9,functions
+latest L1 delta closure_complete gained,acpi_ps_get_opcode_name,1,functions
+latest L1 delta closure_complete gained,cache_ap_offline,1,functions
+latest L1 delta closure_complete gained,cpuidle_governor_latency_req,1,functions
+latest L1 delta closure_complete gained,get_idle_time,1,functions
+latest L1 delta closure_complete gained,ntp_adjtimex,1,functions
+latest L1 delta closure_complete gained,ntp_clear,1,functions
+latest L1 delta closure_complete gained,set_cpu_online,1,functions
+latest L1 delta closure_complete gained,set_cpu_possible,1,functions
+latest L1 delta closure_complete gained,test_taint,1,functions
+latest L1 delta,closure_complete lost count,0,functions
+paired L1 minus stock,compiled net,263,functions
+paired L1 minus stock,compiled gained count,263,functions
+paired L1 minus stock compiled gained,__d_lookup_rcu,1,functions
+paired L1 minus stock compiled gained,__devres_alloc_node,1,functions
+paired L1 minus stock compiled gained,__hsiphash_unaligned,1,functions
+paired L1 minus stock compiled gained,__i8042_command,1,functions
+paired L1 minus stock compiled gained,__icl_update_topdown_event,1,functions
+paired L1 minus stock compiled gained,__initstub__kmod_i8237__162_80_i8237A_init_ops6,1,functions
+paired L1 minus stock compiled gained,__ioread64_hi_lo,1,functions
+paired L1 minus stock compiled gained,__ioread64_lo_hi,1,functions
+paired L1 minus stock compiled gained,__ioread64be_hi_lo,1,functions
+paired L1 minus stock compiled gained,__ioread64be_lo_hi,1,functions
+paired L1 minus stock compiled gained,__iowrite64_hi_lo,1,functions
+paired L1 minus stock compiled gained,__iowrite64_lo_hi,1,functions
+paired L1 minus stock compiled gained,__iowrite64be_hi_lo,1,functions
+paired L1 minus stock compiled gained,__iowrite64be_lo_hi,1,functions
+paired L1 minus stock compiled gained,__kmalloc_cache_node_noprof,1,functions
+paired L1 minus stock compiled gained,__kmalloc_cache_noprof,1,functions
+paired L1 minus stock compiled gained,__kmalloc_large_node_noprof,1,functions
+paired L1 minus stock compiled gained,__kmalloc_large_noprof,1,functions
+paired L1 minus stock compiled gained,__kmalloc_node_noprof,1,functions
+paired L1 minus stock compiled gained,__kmalloc_noprof,1,functions
+paired L1 minus stock compiled gained,__kvmalloc_node_noprof,1,functions
+paired L1 minus stock compiled gained,__memblock_reserve,1,functions
+paired L1 minus stock compiled gained,__memcpy_flushcache,1,functions
+paired L1 minus stock compiled gained,__p4_pmu_enable_event,1,functions
+paired L1 minus stock compiled gained,__rdmsr_safe_on_cpu,1,functions
+paired L1 minus stock compiled gained,__register_btf_kfunc_id_set,1,functions
+paired L1 minus stock compiled gained,__siphash_unaligned,1,functions
+paired L1 minus stock compiled gained,__vcalloc_noprof,1,functions
+paired L1 minus stock compiled gained,__vmalloc_array_noprof,1,functions
+paired L1 minus stock compiled gained,__vmalloc_noprof,1,functions
+paired L1 minus stock compiled gained,__wrmsr_safe_on_cpu,1,functions
+paired L1 minus stock compiled gained,_load_microcode_amd,1,functions
+paired L1 minus stock compiled gained,acpi_cmos_rtc_space_handler,1,functions
+paired L1 minus stock compiled gained,acpi_cppc_processor_probe,1,functions
+paired L1 minus stock compiled gained,acpi_hw_gpe_read,1,functions
+paired L1 minus stock compiled gained,acpi_hw_gpe_write,1,functions
+paired L1 minus stock compiled gained,acpi_hw_read_port,1,functions
+paired L1 minus stock compiled gained,acpi_hw_write_port,1,functions
+paired L1 minus stock compiled gained,acpi_idle_bm_check,1,functions
+paired L1 minus stock compiled gained,acpi_init_lpit,1,functions
+paired L1 minus stock compiled gained,acpi_ns_execute_table,1,functions
+paired L1 minus stock compiled gained,acpi_os_read_port,1,functions
+paired L1 minus stock compiled gained,acpi_os_write_port,1,functions
+paired L1 minus stock compiled gained,acpi_pic_sci_set_trigger,1,functions
+paired L1 minus stock compiled gained,acpi_pm_read,1,functions
+paired L1 minus stock compiled gained,acpi_pm_read_verified,1,functions
+paired L1 minus stock compiled gained,acpi_processor_claim_cst_control,1,functions
+paired L1 minus stock compiled gained,acpi_processor_notify_smm,1,functions
+paired L1 minus stock compiled gained,acpi_processor_pstate_control,1,functions
+paired L1 minus stock compiled gained,acpi_processor_register_idle_driver,1,functions
+paired L1 minus stock compiled gained,acpi_reset,1,functions
+paired L1 minus stock compiled gained,add_event_to_ctx,1,functions
+paired L1 minus stock compiled gained,advance_transaction,1,functions
+paired L1 minus stock compiled gained,alloc_bulk,1,functions
+paired L1 minus stock compiled gained,apic_is_x2apic_enabled,1,functions
+paired L1 minus stock compiled gained,append_filter_err,1,functions
+paired L1 minus stock compiled gained,arch_cpuhp_cleanup_kick_cpu,1,functions
+paired L1 minus stock compiled gained,arch_memremap_wb,1,functions
+paired L1 minus stock compiled gained,async_schedule_dev_nocall,1,functions
+paired L1 minus stock compiled gained,bpf_arch_text_poke,1,functions
+paired L1 minus stock compiled gained,bpf_dup_insn_aux_data,1,functions
+paired L1 minus stock compiled gained,bpf_ebpfos_effect_io_port_read8,1,functions
+paired L1 minus stock compiled gained,bpf_ebpfos_effect_io_port_write8,1,functions
+paired L1 minus stock compiled gained,bpf_jit_blind_constants,1,functions
+paired L1 minus stock compiled gained,bpf_prog_alloc_no_stats,1,functions
+paired L1 minus stock compiled gained,bpf_prog_calc_tag,1,functions
+paired L1 minus stock compiled gained,bpf_prog_ctx_arg_info_init,1,functions
+paired L1 minus stock compiled gained,bpf_prog_realloc,1,functions
+paired L1 minus stock compiled gained,btf_record_dup,1,functions
+paired L1 minus stock compiled gained,check_x2apic,1,functions
+paired L1 minus stock compiled gained,class_create,1,functions
+paired L1 minus stock compiled gained,clockevent_i8253_disable,1,functions
+paired L1 minus stock compiled gained,construct_default_ioirq_mptable,1,functions
+paired L1 minus stock compiled gained,copy_mnt_idmap,1,functions
+paired L1 minus stock compiled gained,core_set_max_freq_ratio,1,functions
+paired L1 minus stock compiled gained,cpc_read,1,functions
+paired L1 minus stock compiled gained,cpc_write,1,functions
+paired L1 minus stock compiled gained,cpu_clock_event_update,1,functions
+paired L1 minus stock compiled gained,csi_DEC_hl,1,functions
+paired L1 minus stock compiled gained,csum_partial,1,functions
+paired L1 minus stock compiled gained,default_get_nmi_reason,1,functions
+paired L1 minus stock compiled gained,destroy_mem_alloc,1,functions
+paired L1 minus stock compiled gained,devm_kmalloc,1,functions
+paired L1 minus stock compiled gained,devpts_kill_sb,1,functions
+paired L1 minus stock compiled gained,do_clear_cpu_cap,1,functions
+paired L1 minus stock compiled gained,do_getname_kernel,1,functions
+paired L1 minus stock compiled gained,dup_iter,1,functions
+paired L1 minus stock compiled gained,execmem_alloc,1,functions
+paired L1 minus stock compiled gained,execmem_vmap,1,functions
+paired L1 minus stock compiled gained,extract_entropy,1,functions
+paired L1 minus stock compiled gained,full_name_hash,1,functions
+paired L1 minus stock compiled gained,get_vm_area,1,functions
+paired L1 minus stock compiled gained,hashlen_string,1,functions
+paired L1 minus stock compiled gained,hid_parse_report,1,functions
+paired L1 minus stock compiled gained,hid_set_group,1,functions
+paired L1 minus stock compiled gained,hpet_enable,1,functions
+paired L1 minus stock compiled gained,hub6_serial_in,1,functions
+paired L1 minus stock compiled gained,hub6_serial_out,1,functions
+paired L1 minus stock compiled gained,i8042_aux_test_irq,1,functions
+paired L1 minus stock compiled gained,i8042_flush,1,functions
+paired L1 minus stock compiled gained,i8042_kbd_write,1,functions
+paired L1 minus stock compiled gained,i8042_panic_blink,1,functions
+paired L1 minus stock compiled gained,i8042_probe,1,functions
+paired L1 minus stock compiled gained,i8042_wait_write,1,functions
+paired L1 minus stock compiled gained,i8237A_resume,1,functions
+paired L1 minus stock compiled gained,i8259A_irq_pending,1,functions
+paired L1 minus stock compiled gained,i8259A_resume,1,functions
+paired L1 minus stock compiled gained,i8259A_shutdown,1,functions
+paired L1 minus stock compiled gained,i8259A_suspend,1,functions
+paired L1 minus stock compiled gained,init_8259A,1,functions
+paired L1 minus stock compiled gained,input_handle_event,1,functions
+paired L1 minus stock compiled gained,intel_pstate_no_acpi_pss,1,functions
+paired L1 minus stock compiled gained,io_idle,1,functions
+paired L1 minus stock compiled gained,io_serial_in,1,functions
+paired L1 minus stock compiled gained,io_serial_out,1,functions
+paired L1 minus stock compiled gained,ioread16,1,functions
+paired L1 minus stock compiled gained,ioread16_rep,1,functions
+paired L1 minus stock compiled gained,ioread16be,1,functions
+paired L1 minus stock compiled gained,ioread32,1,functions
+paired L1 minus stock compiled gained,ioread32_rep,1,functions
+paired L1 minus stock compiled gained,ioread32be,1,functions
+paired L1 minus stock compiled gained,ioread8,1,functions
+paired L1 minus stock compiled gained,ioread8_rep,1,functions
+paired L1 minus stock compiled gained,ioremap,1,functions
+paired L1 minus stock compiled gained,ioremap_cache,1,functions
+paired L1 minus stock compiled gained,ioremap_encrypted,1,functions
+paired L1 minus stock compiled gained,ioremap_prot,1,functions
+paired L1 minus stock compiled gained,ioremap_uc,1,functions
+paired L1 minus stock compiled gained,ioremap_wc,1,functions
+paired L1 minus stock compiled gained,ioremap_wt,1,functions
+paired L1 minus stock compiled gained,iowrite16,1,functions
+paired L1 minus stock compiled gained,iowrite16_rep,1,functions
+paired L1 minus stock compiled gained,iowrite16be,1,functions
+paired L1 minus stock compiled gained,iowrite32,1,functions
+paired L1 minus stock compiled gained,iowrite32_rep,1,functions
+paired L1 minus stock compiled gained,iowrite32be,1,functions
+paired L1 minus stock compiled gained,iowrite8,1,functions
+paired L1 minus stock compiled gained,iowrite8_rep,1,functions
+paired L1 minus stock compiled gained,is_endbr,1,functions
+paired L1 minus stock compiled gained,kernel_read_file,1,functions
+paired L1 minus stock compiled gained,kfree,1,functions
+paired L1 minus stock compiled gained,kmem_cache_alloc_from_sheaf_noprof,1,functions
+paired L1 minus stock compiled gained,kmem_cache_alloc_lru_noprof,1,functions
+paired L1 minus stock compiled gained,kmem_cache_alloc_node_noprof,1,functions
+paired L1 minus stock compiled gained,kmem_cache_alloc_noprof,1,functions
+paired L1 minus stock compiled gained,kmem_cache_free,1,functions
+paired L1 minus stock compiled gained,kmemdup_array,1,functions
+paired L1 minus stock compiled gained,kmemdup_noprof,1,functions
+paired L1 minus stock compiled gained,kmemdup_nul,1,functions
+paired L1 minus stock compiled gained,knc_pmu_disable_event,1,functions
+paired L1 minus stock compiled gained,knc_pmu_enable_event,1,functions
+paired L1 minus stock compiled gained,knl_set_max_freq_ratio,1,functions
+paired L1 minus stock compiled gained,krealloc_node_align_noprof,1,functions
+paired L1 minus stock compiled gained,kstrdup,1,functions
+paired L1 minus stock compiled gained,kstrndup,1,functions
+paired L1 minus stock compiled gained,kvasprintf,1,functions
+paired L1 minus stock compiled gained,lpit_read_residency_counter_us,1,functions
+paired L1 minus stock compiled gained,mask_8259A,1,functions
+paired L1 minus stock compiled gained,mask_8259A_irq,1,functions
+paired L1 minus stock compiled gained,mask_and_ack_8259A,1,functions
+paired L1 minus stock compiled gained,match_strdup,1,functions
+paired L1 minus stock compiled gained,mc146818_get_time_callback,1,functions
+paired L1 minus stock compiled gained,mc146818_set_time,1,functions
+paired L1 minus stock compiled gained,mem32be_serial_in,1,functions
+paired L1 minus stock compiled gained,mem32be_serial_out,1,functions
+paired L1 minus stock compiled gained,memblock_add,1,functions
+paired L1 minus stock compiled gained,memblock_add_node,1,functions
+paired L1 minus stock compiled gained,memblock_alloc_exact_nid_raw,1,functions
+paired L1 minus stock compiled gained,memblock_alloc_try_nid,1,functions
+paired L1 minus stock compiled gained,memblock_alloc_try_nid_raw,1,functions
+paired L1 minus stock compiled gained,memblock_phys_alloc_range,1,functions
+paired L1 minus stock compiled gained,memblock_phys_free,1,functions
+paired L1 minus stock compiled gained,memblock_remove,1,functions
+paired L1 minus stock compiled gained,memdup_user,1,functions
+paired L1 minus stock compiled gained,memdup_user_nul,1,functions
+paired L1 minus stock compiled gained,msr_clear_bit,1,functions
+paired L1 minus stock compiled gained,msr_set_bit,1,functions
+paired L1 minus stock compiled gained,native_calibrate_cpu_early,1,functions
+paired L1 minus stock compiled gained,p4_pmu_disable_event,1,functions
+paired L1 minus stock compiled gained,p6_pmu_disable_event,1,functions
+paired L1 minus stock compiled gained,p6_pmu_enable_event,1,functions
+paired L1 minus stock compiled gained,pcc_chan_acknowledge,1,functions
+paired L1 minus stock compiled gained,pcc_chan_reg_init,1,functions
+paired L1 minus stock compiled gained,pcc_mbox_request_channel,1,functions
+paired L1 minus stock compiled gained,pci_map_biosrom,1,functions
+paired L1 minus stock compiled gained,pcpu_mem_zalloc,1,functions
+paired L1 minus stock compiled gained,perf_swevent_event,1,functions
+paired L1 minus stock compiled gained,perf_swevent_set_period,1,functions
+paired L1 minus stock compiled gained,pit_hpet_ptimer_calibrate_cpu,1,functions
+paired L1 minus stock compiled gained,pit_next_event,1,functions
+paired L1 minus stock compiled gained,pit_set_oneshot,1,functions
+paired L1 minus stock compiled gained,pit_set_periodic,1,functions
+paired L1 minus stock compiled gained,platform_device_add_data,1,functions
+paired L1 minus stock compiled gained,platform_device_add_resources,1,functions
+paired L1 minus stock compiled gained,populate_cand_cache,1,functions
+paired L1 minus stock compiled gained,print_PIC,1,functions
+paired L1 minus stock compiled gained,print_s5_reset_status_mmio,1,functions
+paired L1 minus stock compiled gained,probe_8259A,1,functions
+paired L1 minus stock compiled gained,proc_symlink,1,functions
+paired L1 minus stock compiled gained,pt_update_head,1,functions
+paired L1 minus stock compiled gained,random_init_early,1,functions
+paired L1 minus stock compiled gained,rb_allocate_cpu_buffer,1,functions
+paired L1 minus stock compiled gained,rb_commit,1,functions
+paired L1 minus stock compiled gained,rb_move_tail,1,functions
+paired L1 minus stock compiled gained,register_pidns_sysctls,1,functions
+paired L1 minus stock compiled gained,ring_buffer_read_page,1,functions
+paired L1 minus stock compiled gained,rtc_cmos_read,1,functions
+paired L1 minus stock compiled gained,rtc_cmos_write,1,functions
+paired L1 minus stock compiled gained,sbf_read,1,functions
+paired L1 minus stock compiled gained,sbf_write,1,functions
+paired L1 minus stock compiled gained,serial8250_early_in,1,functions
+paired L1 minus stock compiled gained,serial8250_early_out,1,functions
+paired L1 minus stock compiled gained,serial8250_request_std_resource,1,functions
+paired L1 minus stock compiled gained,setup_userns_sysctls,1,functions
+paired L1 minus stock compiled gained,sized_strscpy,1,functions
+paired L1 minus stock compiled gained,skx_set_max_freq_ratio,1,functions
+paired L1 minus stock compiled gained,slv_set_max_freq_ratio,1,functions
+paired L1 minus stock compiled gained,stage_microcode,1,functions
+paired L1 minus stock compiled gained,start_bunzip,1,functions
+paired L1 minus stock compiled gained,stop_one_cpu,1,functions
+paired L1 minus stock compiled gained,stop_one_cpu_nowait,1,functions
+paired L1 minus stock compiled gained,sysfs_warn_dup,1,functions
+paired L1 minus stock compiled gained,task_clock_event_update,1,functions
+paired L1 minus stock compiled gained,traceprobe_parse_probe_arg,1,functions
+paired L1 minus stock compiled gained,turbo_disabled,1,functions
+paired L1 minus stock compiled gained,unit_alloc,1,functions
+paired L1 minus stock compiled gained,unit_free,1,functions
+paired L1 minus stock compiled gained,unit_free_rcu,1,functions
+paired L1 minus stock compiled gained,unmask_8259A,1,functions
+paired L1 minus stock compiled gained,unmask_8259A_irq,1,functions
+paired L1 minus stock compiled gained,vc_uniscr_alloc,1,functions
+paired L1 minus stock compiled gained,vcalloc_noprof,1,functions
+paired L1 minus stock compiled gained,vfs_parse_fs_qstr,1,functions
+paired L1 minus stock compiled gained,vga_set_mem_top,1,functions
+paired L1 minus stock compiled gained,vga_set_palette,1,functions
+paired L1 minus stock compiled gained,vgacon_adjust_height,1,functions
+paired L1 minus stock compiled gained,vgacon_blank,1,functions
+paired L1 minus stock compiled gained,vgacon_cursor,1,functions
+paired L1 minus stock compiled gained,vgacon_deinit,1,functions
+paired L1 minus stock compiled gained,vgacon_do_font_op,1,functions
+paired L1 minus stock compiled gained,vgacon_doresize,1,functions
+paired L1 minus stock compiled gained,vgacon_scrolldelta,1,functions
+paired L1 minus stock compiled gained,vgacon_set_cursor_size,1,functions
+paired L1 minus stock compiled gained,vgacon_set_origin,1,functions
+paired L1 minus stock compiled gained,vgacon_startup,1,functions
+paired L1 minus stock compiled gained,vmalloc_32_noprof,1,functions
+paired L1 minus stock compiled gained,vmalloc_32_user_noprof,1,functions
+paired L1 minus stock compiled gained,vmalloc_array_noprof,1,functions
+paired L1 minus stock compiled gained,vmalloc_huge_node_noprof,1,functions
+paired L1 minus stock compiled gained,vmalloc_node_noprof,1,functions
+paired L1 minus stock compiled gained,vmalloc_noprof,1,functions
+paired L1 minus stock compiled gained,vmalloc_user_noprof,1,functions
+paired L1 minus stock compiled gained,vmap,1,functions
+paired L1 minus stock compiled gained,vrealloc_node_align_noprof,1,functions
+paired L1 minus stock compiled gained,vt_kdskbsent,1,functions
+paired L1 minus stock compiled gained,vzalloc_node_noprof,1,functions
+paired L1 minus stock compiled gained,vzalloc_noprof,1,functions
+paired L1 minus stock compiled gained,x86_init_rdrand,1,functions
+paired L1 minus stock compiled gained,xas_clear_mark,1,functions
+paired L1 minus stock compiled gained,xas_set_mark,1,functions
+paired L1 minus stock compiled gained,xstateregs_set,1,functions
+paired L1 minus stock compiled gained,xz_dec_lzma2_create,1,functions
+paired L1 minus stock compiled gained,xz_dec_lzma2_reset,1,functions
+paired L1 minus stock,compiled lost count,0,functions
+paired L1 minus stock,admitted net,25,functions
+paired L1 minus stock,admitted gained count,34,functions
+paired L1 minus stock admitted gained,__icl_update_topdown_event,1,functions
+paired L1 minus stock admitted gained,__xa_clear_mark,1,functions
+paired L1 minus stock admitted gained,__xa_set_mark,1,functions
+paired L1 minus stock admitted gained,acpi_backlight,1,functions
+paired L1 minus stock admitted gained,acpi_os_read_port,1,functions
+paired L1 minus stock admitted gained,acpi_os_write_port,1,functions
+paired L1 minus stock admitted gained,acpi_pm_read,1,functions
+paired L1 minus stock admitted gained,acpi_processor_claim_cst_control,1,functions
+paired L1 minus stock admitted gained,acpi_processor_notify_smm,1,functions
+paired L1 minus stock admitted gained,acpi_processor_pstate_control,1,functions
+paired L1 minus stock admitted gained,add_preferred_console,1,functions
+paired L1 minus stock admitted gained,bpf_ebpfos_effect_io_port_read8,1,functions
+paired L1 minus stock admitted gained,bpf_ebpfos_effect_io_port_write8,1,functions
+paired L1 minus stock admitted gained,default_get_nmi_reason,1,functions
+paired L1 minus stock admitted gained,ftrace_traceoff_count,1,functions
+paired L1 minus stock admitted gained,ftrace_traceon_count,1,functions
+paired L1 minus stock admitted gained,hub6_serial_in,1,functions
+paired L1 minus stock admitted gained,hub6_serial_out,1,functions
+paired L1 minus stock admitted gained,i8259A_shutdown,1,functions
+paired L1 minus stock admitted gained,io_idle,1,functions
+paired L1 minus stock admitted gained,io_serial_in,1,functions
+paired L1 minus stock admitted gained,io_serial_out,1,functions
+paired L1 minus stock admitted gained,power_supply_charge_types_parse,1,functions
+paired L1 minus stock admitted gained,root_dev_setup,1,functions
+paired L1 minus stock admitted gained,rtc_cmos_read,1,functions
+paired L1 minus stock admitted gained,rtc_cmos_write,1,functions
+paired L1 minus stock admitted gained,set_cmdline_ftrace,1,functions
+paired L1 minus stock admitted gained,set_ftrace_filter,1,functions
+paired L1 minus stock admitted gained,set_ftrace_notrace,1,functions
+paired L1 minus stock admitted gained,set_graph_function,1,functions
+paired L1 minus stock admitted gained,set_graph_notrace_function,1,functions
+paired L1 minus stock admitted gained,set_trace_boot_clock,1,functions
+paired L1 minus stock admitted gained,set_trace_boot_options,1,functions
+paired L1 minus stock admitted gained,tsc_read_refs,1,functions
+paired L1 minus stock,admitted lost count,9,functions
+paired L1 minus stock admitted lost,find_pid_ns,1,functions
+paired L1 minus stock admitted lost,find_task_by_pid_ns,1,functions
+paired L1 minus stock admitted lost,incomplete_read_marks,1,functions
+paired L1 minus stock admitted lost,pagemap_scan_pte_hole,1,functions
+paired L1 minus stock admitted lost,rt_mutex_init_proxy_locked,1,functions
+paired L1 minus stock admitted lost,trace_ctxwake_bin,1,functions
+paired L1 minus stock admitted lost,trace_fn_bin,1,functions
+paired L1 minus stock admitted lost,trace_fn_hex,1,functions
+paired L1 minus stock admitted lost,trace_print_printk_msg_only,1,functions
+paired L1 minus stock,closure_complete net,17,functions
+paired L1 minus stock,closure_complete gained count,18,functions
+paired L1 minus stock closure_complete gained,__icl_update_topdown_event,1,functions
+paired L1 minus stock closure_complete gained,acpi_os_read_port,1,functions
+paired L1 minus stock closure_complete gained,acpi_os_write_port,1,functions
+paired L1 minus stock closure_complete gained,acpi_pm_read,1,functions
+paired L1 minus stock closure_complete gained,acpi_processor_claim_cst_control,1,functions
+paired L1 minus stock closure_complete gained,acpi_processor_notify_smm,1,functions
+paired L1 minus stock closure_complete gained,acpi_processor_pstate_control,1,functions
+paired L1 minus stock closure_complete gained,bpf_ebpfos_effect_io_port_read8,1,functions
+paired L1 minus stock closure_complete gained,bpf_ebpfos_effect_io_port_write8,1,functions
+paired L1 minus stock closure_complete gained,default_get_nmi_reason,1,functions
+paired L1 minus stock closure_complete gained,hub6_serial_in,1,functions
+paired L1 minus stock closure_complete gained,hub6_serial_out,1,functions
+paired L1 minus stock closure_complete gained,i8259A_shutdown,1,functions
+paired L1 minus stock closure_complete gained,io_idle,1,functions
+paired L1 minus stock closure_complete gained,io_serial_in,1,functions
+paired L1 minus stock closure_complete gained,io_serial_out,1,functions
+paired L1 minus stock closure_complete gained,rtc_cmos_read,1,functions
+paired L1 minus stock closure_complete gained,rtc_cmos_write,1,functions
+paired L1 minus stock,closure_complete lost count,1,functions
+paired L1 minus stock closure_complete lost,rt_mutex_init_proxy_locked,1,functions
+actual changed artifact,bindings.so,1,artifacts
+actual changed artifact,offsets.so,1,artifacts
+actual changed artifact,tables.so,1,artifacts
+latest compiled loss cause,assembly: typed CPU/context storage binding required,9,functions
+latest compiled loss cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,16,functions
+latest compiled loss cause,assembly: opcode=TRAP; memory instruction requires its lowering: TRAP,4,functions
+normalized cause (zero mandatory categories displayed),dependency not compiled,9607,functions
+normalized cause (zero mandatory categories displayed),assembly: typed CPU/context storage binding required,3705,functions
+normalized cause (zero mandatory categories displayed),types: LLVM ERROR: unresolved indirect call target set before BPF code generation,2204,functions
+normalized cause (zero mandatory categories displayed),pointer_provenance: # invalid mem access 'mem_or_null',298,functions
+normalized cause (zero mandatory categories displayed),assembly: opcode=TRAP; memory instruction requires its lowering: TRAP,255,functions
+normalized cause (zero mandatory categories displayed),verifier_limit: The sequence of # jumps is too complex.,222,functions
+normalized cause (zero mandatory categories displayed),loop_bound: infinite loop detected at insn #,193,functions
+normalized cause (zero mandatory categories displayed),btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,121,functions
+normalized cause (zero mandatory categories displayed),pointer_provenance: # invalid mem access 'scalar',119,functions
+normalized cause (zero mandatory categories displayed),offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,98,functions
+normalized cause (zero mandatory categories displayed),"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",93,functions
+normalized cause (zero mandatory categories displayed),no_diagnostic_store,91,functions
+normalized cause (zero mandatory categories displayed),assembly: opcode=STAC; effect instruction requires its lowering: STAC,89,functions
+normalized cause (zero mandatory categories displayed),codegen: unsupported argument ABI,77,functions
+normalized cause (zero mandatory categories displayed),"assembly: Linux exception recovery (RDMSR, type 9)",68,functions
+normalized cause (zero mandatory categories displayed),verifier_limit: BPF program is too large. Processed # insn,68,functions
+normalized cause (zero mandatory categories displayed),linked_types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,66,functions
+normalized cause (zero mandatory categories displayed),assembly: locked opcode=OR8mi; atomic memory update requires typed storage or instruction-result binding,61,functions
+normalized cause (zero mandatory categories displayed),assembly: opcode=CLI; effect instruction requires its lowering: CLI,60,functions
+normalized cause (zero mandatory categories displayed),codegen: unimplemented opcode,0,functions
+blocking callee (overlapping sets),_copy_from_user,9342,functions
+blocking callee (overlapping sets),copy_from_kernel_nofault,9315,functions
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_read,9314,functions
+blocking callee (overlapping sets),__ebpfos_bound_apic_call_write,9313,functions
+blocking callee (overlapping sets),_prb_read_valid,9312,functions
+blocking callee (overlapping sets),__mod_zone_page_state,9311,functions
+blocking callee (overlapping sets),fwnode_property_read_int_array,9310,functions
+blocking callee (overlapping sets),ktime_get_with_offset,9310,functions
+blocking callee (overlapping sets),mod_node_page_state,9308,functions
+blocking callee (overlapping sets),ktime_get_real_ts64,9306,functions
+latest cache operations,build/subprograms.so_executed,1,operations
+latest cache operations,build/abi.so_executed,1,operations
+latest cache operations,build/arg-packets.so_executed,1,operations
+latest cache operations,build/cttz.so_executed,1,operations
+latest cache operations,build/induction.so_executed,1,operations
+latest cache operations,build/returns.so_executed,1,operations
+latest cache operations,build/sections.so_executed,1,operations
+latest cache operations,build/bounds.so_executed,1,operations
+latest cache operations,build/memory.so_executed,1,operations
+latest cache operations,build/loop-counts.so_executed,1,operations
+latest cache operations,build/types.so_executed,1,operations
+latest cache operations,build/clamp.so_executed,1,operations
+latest cache operations,build/fences.so_executed,1,operations
+latest cache operations,build/assembly.so_executed,1,operations
+latest cache operations,build/kop-bindings.so_executed,1,operations
+latest cache operations,build/bindings.so_executed,1,operations
+latest cache operations,build/offsets.so_executed,1,operations
+latest cache operations,build/scaled.so_executed,1,operations
+latest cache operations,build/rounded.so_executed,1,operations
+latest cache operations,build/identities.so_executed,1,operations
+latest cache operations,build/roundtrips.so_executed,1,operations
+latest cache operations,build/tables.so_executed,1,operations
+latest cache operations,build/scalar-switches.so_executed,1,operations
+latest cache operations,build/wide-integers.so_executed,1,operations
+latest cache operations,build/asm-files.so_executed,1,operations
+latest cache operations,build/units_executed,1,operations
+latest cache operations,build/driver_executed,1,operations
+latest cache operations,build/loader_executed,1,operations
+latest cache operations,build/result-codec_executed,1,operations
+latest cache operations,build/linker_executed,1,operations
+latest cache operations,image/assembly_executed,1,operations
+latest cache operations,image/bindings_executed,1,operations
+latest cache operations,image/prepare_executed,1,operations
+latest cache operations,function_result_executed,21330,operations
+latest cache operations,lower/idioms_reused,21179,operations
+latest cache operations,lower/assembly_reused,21179,operations
+latest cache operations,lower/optimize_executed,22431,operations
+latest cache operations,lower/types_reused,20583,operations
+latest cache operations,lower/assembly-requirements_reused,18462,operations
+latest cache operations,lower/codegen_reused,14340,operations
+latest cache operations,lower/types_executed,1848,operations
+latest cache operations,lower/assembly-requirements_executed,1639,operations
+latest cache operations,lower/codegen_executed,1236,operations
+latest cache operations,lower/idioms_executed,1252,operations
+latest cache operations,lower/assembly_executed,1252,operations
+latest cache operations,extraction_executed,1,operations
+latest cache operations,preparation_result_reused,13141,operations
+latest cache operations,preparation_result_executed,1291,operations
+latest cache operations,link/source_executed,1101,operations
+latest cache operations,link/driver_executed,1291,operations
+latest cache operations,link/codegen_executed,189,operations
+latest cache operations,link/codegen_reused,1,operations
+latest cache operations,stock_load_reused,14111,operations
+latest cache operations,stock_load_executed,243,operations
+latest cache operations,stock_load_limited_reused,265,operations
+host clocks,latest_complete_seconds,6217.766635368578,seconds
+host clocks,first_l1_complete_seconds,8073.5088885668665,seconds
+host clocks,readback_seconds,31.130466024391353,seconds
+host clocks,tests_seconds,0.021575707010924816,seconds
+host diagnostics,tests_passed,6,tests
+paired controls,configuration differences,0,settings
+paired controls,exact compiler artifacts and passes,True,boolean
+paired own admission loss diagnostic,find_pid_ns,R3 invalid mem access 'mem_or_null',raw error
+paired own admission loss diagnostic,find_task_by_pid_ns,R3 invalid mem access 'mem_or_null',raw error
+paired own admission loss diagnostic,rt_mutex_init_proxy_locked,R2 bitwise operator |= on pointer prohibited,raw error
+paired own admission loss diagnostic,trace_print_printk_msg_only,R6 invalid mem access 'mem_or_null',raw error
+paired own admission loss diagnostic,trace_ctxwake_bin,R6 invalid mem access 'mem_or_null',raw error
+paired own admission loss diagnostic,trace_fn_hex,R6 invalid mem access 'mem_or_null',raw error
+paired own admission loss diagnostic,trace_fn_bin,R6 invalid mem access 'mem_or_null',raw error
+paired own admission loss diagnostic,incomplete_read_marks,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first",raw error
+paired own admission loss diagnostic,pagemap_scan_pte_hole,R4 invalid mem access 'mem_or_null',raw error

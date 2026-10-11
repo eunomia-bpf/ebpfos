@@ -28,6 +28,18 @@ changing Linux execution or stock verifier semantics, and serves
 
 ## Root cause
 
+The October 11 [completed L1 delta and CSV](../history/wk-runs/wk-l1-delta-20261011T003008Z.md)
+exposes a display recurrence: the full `222602` failure partition contains no
+unimplemented-opcode failures, so selecting only existing mandatory categories
+removed the user's required opcode row entirely. The page and small CSV now
+show a zero-count opcode row while leaving the complete observed partition
+unchanged. Six focused host tests preserve normalized rank, low-frequency
+mandatory causes and resolved zero categories; the whole suite passes 128
+host tests, including orchestration mocks. This presentation change claims no
+new compiler or verifier success. The same readback separates all 29 newly
+uncompiled bodies into 16 indirect-call type errors, nine CPU/context bindings
+and four TRAP lowerings, rather than attributing their net count to one rule.
+
 Inference: a source pattern annotation was used as part of the causal key although the actual first failure already identified a common compiler barrier.
 
 ## Options and trade-offs

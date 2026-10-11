@@ -421,6 +421,21 @@ processed 12 insns (limit 1000000)
         self.assertEqual([c['functions'] for c in selected],sorted((c['functions'] for c in selected),reverse=True))
         self.assertEqual(selected[:17],clusters[:17])
 
+    def test_page_displays_resolved_opcode_without_inventing_failures(self):
+        clusters=[dict(cause='dependency not compiled',functions=100),
+                  dict(cause='assembly: CPU binding',functions=90)]
+        clusters.extend(dict(cause=f'other {n}',functions=80-n) for n in range(24))
+        original=[dict(c) for c in clusters]
+        selected=report.page_clusters(clusters)
+        self.assertEqual(len(selected),20)
+        self.assertEqual(selected[:-1],clusters[:19])
+        self.assertEqual(selected[-1],dict(cause='codegen: unimplemented opcode',functions=0,owner='U'))
+        self.assertEqual(clusters,original)
+        self.assertEqual([c['functions'] for c in selected],sorted((c['functions'] for c in selected),reverse=True))
+        empty=report.page_clusters([])
+        self.assertEqual(len(empty),3)
+        self.assertTrue(all(c['functions']==0 for c in empty))
+
     def test_mc_assembly_requirements_keep_fault_and_cpu_causes_distinct(self):
         row=dict(compiled=False,compiler_stage='assembly-requirements')
         for opcode,kind in [('MOV8rm',3),('MOV16rm',3),('MOV32rm',3),('MOV64rm',3),('MOV64rm',20)]:
