@@ -278,3 +278,37 @@ implementation, a proposed product per-call charge or a general lifetime rule.
 Replay, record reuse, owner death, overflow, source lock/RCU discipline, generated
 continuations, whole-call drain and retirement remain open. Design replacement
 safety retains the requirement; no product or verifier rule changes.
+
+## A cancelled entry claimed the next continuation's reservation
+
+[Migration access reuse](../../experiments/proto/migration-access-reuse/README.md)
+holds an old continuation before its running claim, after it saves pending,
+increment and field offset. Cancellation releases the old reservation; copying
+moves the counter; a second parent reuses the record with a new reservation.
+All 16 phase-only reused claims per separate native/stock-JIT KVM guest then
+succeed, use the first increment at the first offset, update the marker and
+consume the second parent's reservation. The new continuation sees done and
+rejects with 125, leaving its counter update missing. Reservation and release
+totals still balance.
+
+All 16 controls include the attempt in the saved comparison word. The old claim
+sees the second attempt, returns 125 without changing its record or reservation,
+and the fresh continuation completes the new counter update. All 16 controls
+that join the old entry before reuse preserve the new work too. Native/JIT
+match 96 trials, 1,248 snapshots and 192 actor reports; all 48 stock loads admit
+with unchanged budgets. Each guest executes 528 entries, 144 reservations and
+releases, and 48 held old entries. First builds, guests and extraction succeed;
+timeouts, recursion misses and unexpected errors are zero. Both guests report
+TSC instability; no timing claim is made. Compressed evidence remains retained.
+
+Claiming running excluded cancellation in the preceding measurement, but the
+pre-claim path can remain active after cancellation. Reusing pending restores
+its comparison value and lets the old entry claim unrelated new work. A current
+phase and balanced counts do not associate its saved address with the new
+reservation. This repeats the comparison-value trap measured for migration undo
+and now demonstrates the lost normal continuation and wrong-field write.
+Retaining the saved attempt or joining before reuse covers this ordered case.
+Only two attempts and stable operand sampling are measured; wrap, arbitrary
+record writers, owner death, source lock/RCU discipline, real workqueues,
+generated continuations, general quiescence and retirement remain open.
+Replacement safety remains in design.md; no product or verifier rule changes.

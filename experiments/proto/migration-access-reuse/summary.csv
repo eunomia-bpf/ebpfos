@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,parent_returns,cancellations_won,migrations,held_old_entries,old_claims_won,old_entries_rejected,new_entries_completed,new_entries_rejected,reservations,releases,changed_markers,missing_new_counter_updates,timeouts,unexpected_errors
+proto-migration-access-reuse-20261011-01,native,phase_only_reuse,16,176,32,16,16,16,16,0,0,16,48,48,16,16,0,0
+proto-migration-access-reuse-20261011-01,native,saved_attempt_reuse,16,176,32,16,16,16,0,16,16,0,48,48,0,0,0,0
+proto-migration-access-reuse-20261011-01,native,return_before_reuse,16,176,32,16,16,16,0,16,16,0,48,48,0,0,0,0
+proto-migration-access-reuse-20261011-01,compiled,phase_only_reuse,16,176,32,16,16,16,16,0,0,16,48,48,16,16,0,0
+proto-migration-access-reuse-20261011-01,compiled,saved_attempt_reuse,16,176,32,16,16,16,0,16,16,0,48,48,0,0,0,0
+proto-migration-access-reuse-20261011-01,compiled,return_before_reuse,16,176,32,16,16,16,0,16,16,0,48,48,0,0,0,0
