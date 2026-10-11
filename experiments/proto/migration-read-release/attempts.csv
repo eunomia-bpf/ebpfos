@@ -1,0 +1,3 @@
+run,mode,status,controller_rc,trials,shared_snapshots,actor_reports,source_entries,successful_loads,writes,single_field_reads,pair_reads,migration_claims,migrations,access_claims,access_releases,held_pair_reads,wrong_held_pairs,wrong_final_counters,timeouts,recursion_misses,errors
+proto-migration-read-release-20261011-01,native,completed_and_extracted,0,64,640,128,432,0,64,64,128,64,48,192,192,64,16,0,0,0,0
+proto-migration-read-release-20261011-01,compiled,completed_and_extracted,0,64,640,128,432,64,64,64,128,64,48,192,192,64,16,0,0,0,0

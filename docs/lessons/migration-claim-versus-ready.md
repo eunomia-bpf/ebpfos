@@ -118,3 +118,33 @@ count overflow, owner death, arbitrary readers/writers, source locks/RCU,
 automatic lowering, relative performance, general access quiescence and code
 retirement remain open. Design replacement safety and AGENTS.md retain the
 requirements; no new product or verifier rule is added.
+
+## Releasing a read between field loads changed its result
+
+[Migration read release](../../experiments/proto/migration-read-release/README.md)
+reserves original-layout access and reads the counter, then holds before
+loading the marker through its already selected field address. All 16 releases
+before the second load per separate native/stock-JIT KVM guest permit migration
+between the loads. The reader gets the original counter twice and returns the
+wrong weighted result. It never changes the data; all later reads, writes,
+fresh pairs and final logical states match the unchanged cohort. Final-state
+comparison alone misses the incorrect read in flight.
+
+All 16 controls retain access through both loads, making the first migration
+claim observe the reservation and fail. Migration after reader return preserves
+the pair and every return. All 16 return-before-claim controls also preserve
+the history. Native and JIT match 128 trials, 1,280 shared snapshots and
+256 actor reports; all 64 stock loads admit. Each guest completes 432 entries,
+192 successful access reservations/releases and 64 held pair reads, with zero
+diagnostic timeouts, recursion misses or unexpected execution errors. First
+builds, guests and independent extraction succeed; compressed evidence remains.
+
+The reservation must cover the remaining field loads if migration uses it to
+decide when field meanings may change. Holding it through both loads protects
+this measured boundary with the same shared record. It establishes no snapshot
+against ordinary concurrent writers; none runs between the held pair's loads.
+Only one reader and one migration are measured. Arbitrary readers/writers,
+count overflow, owner death, source locks/RCU, automatic lowering, relative
+performance, general quiescence and code retirement remain open. Design
+replacement safety and AGENTS.md retain the requirements; no new product or
+verifier rule is added.

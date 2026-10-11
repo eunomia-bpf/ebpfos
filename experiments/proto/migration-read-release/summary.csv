@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,writes,single_field_reads,pair_reads,migration_claims,migrations,held_pair_reads,access_claims,access_releases,releases_before_second_load,migrations_between_pair_loads,claims_blocked_by_read_reservation,wrong_held_pairs,wrong_held_returns,wrong_following_reads,wrong_following_writes,wrong_final_pairs,wrong_final_counters,wrong_final_markers,final_states_matching_baseline,timeouts,errors
+proto-migration-read-release-20261011-01,native,no_migration,16,80,16,16,32,0,0,16,48,48,0,0,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,native,release_before_second,16,112,16,16,32,16,16,16,48,48,16,16,0,16,16,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,native,reserve_through_second,16,128,16,16,32,32,16,16,48,48,0,0,16,0,0,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,native,return_before_claim,16,112,16,16,32,16,16,16,48,48,16,0,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,compiled,no_migration,16,80,16,16,32,0,0,16,48,48,0,0,0,0,0,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,compiled,release_before_second,16,112,16,16,32,16,16,16,48,48,16,16,0,16,16,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,compiled,reserve_through_second,16,128,16,16,32,32,16,16,48,48,0,0,16,0,0,0,0,0,0,0,16,0,0
+proto-migration-read-release-20261011-01,compiled,return_before_claim,16,112,16,16,32,16,16,16,48,48,16,0,0,0,0,0,0,0,0,0,16,0,0
