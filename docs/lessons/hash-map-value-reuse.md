@@ -60,3 +60,31 @@ cancellation, owner death, generated continuations, actual workqueue drain,
 whole-call quiescence and retirement remain open. The current safety and source
 semantics requirements remain in [design.md](../design.md); this adds no rule,
 verifier extension, budget increase or product implementation.
+
+## Separate binding and payload slots (2026-10-11)
+
+[Separate payload storage](../../experiments/proto/migration-access-payload-slots/README.md)
+replaces only a scalar HASH binding while entries retain ARRAY payload pointers.
+CPU 2 claims slot 0 and holds before its reads; CPU 1 publishes and completes
+slot 1, then publishes to slot 0, completed slot 1, or distinct slot 2. All
+contributions remain counted. Reusing held slot 0 changes its increment and
+finishes four above the accepted sum in all sixteen trials per guest. Reusing
+completed slot 1 or using distinct slot 2 preserves it in all thirty-two controls
+per guest. Count zero, balanced access release and an intact marker hide the bad
+sum. Inactive means claimed, not finished; it cannot authorize storage reuse.
+
+The separate native guest now retains direct pointers to shared C slots rather
+than independent entry copies. It observes the same unsafe overwrite as the
+stock JIT. All 96 cases / 1,440 snapshots / 192 reports / 1,344 entries match,
+including the negative policy; all 48 loads admit at unchanged budgets. First
+builds, guests and extraction pass; timeouts and unexpected errors are zero.
+This closes the earlier oracle gap for this finite storage arrangement.
+
+A current binding and payload lifetime are different concerns. Rebinding a key
+can preserve a running entry's fields only if its chosen storage is not written
+again before its last use. The completed-slot control reuses storage only after
+that entry returns; it is not a general allocator, reclamation or generation
+proof. Preserving actual shared mutations in a native oracle is necessary to
+observe these errors. Simultaneous publication, cancellation, allocation
+failure, generated continuations and general source lifetime protocols remain
+open; the existing architecture and rules are unchanged.

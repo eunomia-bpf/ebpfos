@@ -1,0 +1,3 @@
+run,mode,controller_rc,trials,stage_rows,actor_reports,source_entries,successful_loads,count_reservations,successful_publications,binding_replacements_while_old_held,continuations_completed,reservations,releases,migrations,copy_attempts,copies_refused,changed_old_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,recursion_misses,unexpected_errors
+proto-migration-access-payload-slots-20261011-01,native,0,48,720,96,672,0,96,144,96,144,48,48,48,240,192,16,16,0,0,0,0,0
+proto-migration-access-payload-slots-20261011-01,compiled,0,48,720,96,672,48,96,144,96,144,48,48,48,240,192,16,16,0,0,0,0,0

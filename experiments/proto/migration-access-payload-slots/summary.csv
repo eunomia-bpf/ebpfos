@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,count_reservations,successful_publications,binding_replacements_while_old_held,continuations_completed,reservations,releases,migrations,copies_refused,changed_old_delta,wrong_counter_sums,count_underflows,changed_markers,timeouts,unexpected_errors
+proto-migration-access-payload-slots-20261011-01,native,reuse_claimed_slot,16,224,32,48,32,48,16,16,16,64,16,16,0,0,0,0
+proto-migration-access-payload-slots-20261011-01,native,reuse_completed_slot,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0
+proto-migration-access-payload-slots-20261011-01,native,distinct_slots,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0
+proto-migration-access-payload-slots-20261011-01,compiled,reuse_claimed_slot,16,224,32,48,32,48,16,16,16,64,16,16,0,0,0,0
+proto-migration-access-payload-slots-20261011-01,compiled,reuse_completed_slot,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0
+proto-migration-access-payload-slots-20261011-01,compiled,distinct_slots,16,224,32,48,32,48,16,16,16,64,0,0,0,0,0,0
