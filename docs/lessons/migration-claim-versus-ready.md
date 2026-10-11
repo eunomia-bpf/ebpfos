@@ -720,3 +720,46 @@ continuations, Linux workqueue drain, whole-call quiescence and retirement
 remain open. Counts are diagnostic, not a product per-call charge. This extends
 the existing cleanup/access trap; no compiler, kernel or verifier rule changes.
 Safety remains in design.md.
+
+## Failed publication cleanup checked the state from before its claim
+
+[Migration access publication-claim failure](../../experiments/proto/migration-access-publication-claim-failure/README.md)
+measures failure after a producer claims publication ownership. A parent takes
+one reservation, publishes key 0 in a capacity-one kernel HASH map, increments
+the counter and returns. CPU 2 reserves another pending contribution 1→2,
+claims submission ownership 1→2 and holds before key 1 publication. Cancellation
+receives state two and refuses 125 under every policy. In completion-first
+cases, CPU 1 completes key 0 and subtracts pending 2→1, retaining access.
+Key 0 remains in the actual map, inactive but still occupying its slot. All 48
+second publications per separate native/stock-JIT KVM guest fail -E2BIG=-7
+after successful ownership claims. Both guests use actual kernel maps.
+
+All 16 old-state cleanup comparisons expect cancellable state one and receive
+publisher-owned state two. They skip subtraction and leave submission ownership
+two, pending one, group ownership one and version five after the only stored
+continuation finishes. Both post-cleanup copying attempts and the read reject
+16. These are finite refusals, not an infinite-hang claim. All 16 cleanup
+comparisons against publisher-owned state two succeed, clear it, subtract
+pending 1→0 and release access; copying/read preserve the successful updates.
+All 16 failure-before-completion controls clear the same state and subtract
+2→1, retaining access until key 0 later completes 1→0. Every policy preserves
+counter and marker; no missing published update or count underflow occurs.
+
+Native/JIT match 96 trials / 1,344 snapshots / 192 reports / 1,152 entries.
+Each guest takes 48 reservations, releases 32 and retains sixteen in the
+intentional stale-cleanup cases. All 48 stock loads admit at unchanged budgets;
+first builds, guests and extraction pass with zero timeouts, recursion misses
+or unexpected errors. Both boots report unstable tracing clocks and switch
+to the global clock; no timing claim. Compressed raw evidence remains retained.
+
+The successful publication test's claim transfers cleanup responsibility to
+the publisher-owned state. On failure, cleanup must discharge that current
+state rather than compare the old cancellable phase, then remove its own
+contribution from the current count. Returning the actual publication error
+and correctly refusing cancellation do not establish that access was released.
+Only these schedules and capacity failures are measured. Other allocation
+failures, retries, simultaneous submissions, group/ownership-word reuse, owner
+death, source lock/RCU discipline, generated continuations, Linux workqueue
+drain, whole-call quiescence and retirement remain open. Counts are diagnostic,
+not a product per-call charge. This extends the existing cleanup/access trap;
+no compiler, kernel or verifier rule changes. Safety remains in design.md.
