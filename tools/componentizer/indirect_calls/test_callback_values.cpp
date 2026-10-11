@@ -146,7 +146,7 @@ static void checkPrivateSelectorControls(const char *btf) {
   }
 }
 static void checkLocalRecordControls(const char *path,const char *btf) {
-  for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","unmaterialized","mutation"}) {
+  for(StringRef mode:{"control","mismatch","caller-optnone","contract","bundle","external","unmaterialized","assembly","mutation"}) {
     LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(path,diagnostic,context);
     assert(module);auto *carrier=module->getFunction("local_carrier");
     auto *middle=module->getFunction("local_middle");assert(carrier && middle);
@@ -167,6 +167,11 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
       auto *call=CallInst::Create(forward->getFunctionType(),forward->getCalledOperand(),arguments,{bundle},"",forward);
       call->setCallingConv(forward->getCallingConv());call->setAttributes(forward->getAttributes());
       call->setDebugLoc(forward->getDebugLoc());forward->replaceAllUsesWith(call);forward->eraseFromParent();
+    }
+    if(mode=="assembly") {
+      IRBuilder<> builder(&*middle->getEntryBlock().getFirstInsertionPt());
+      builder.CreateCall(InlineAsm::get(FunctionType::get(builder.getVoidTy(),{},false),
+        "nop","~{memory}",true),{});
     }
     if(mode=="mutation") {
       middle->setMemoryEffects(MemoryEffects::unknown());middle->removeParamAttr(0,Attribute::ReadOnly);
@@ -197,6 +202,13 @@ static void checkLocalRecordControls(const char *path,const char *btf) {
       for(auto &instruction:instructions(open))if(auto *call=dyn_cast<CallBase>(&instruction))
         openPreserved |= function(call->getCalledOperand())==carrier;
       assert(targetCalled && openPreserved);
+    } else if(mode=="assembly") {
+      bool dependency=false,assembly=false;
+      for(auto &instruction:instructions(carrier))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+        dependency |= function(call->getCalledOperand())==middle;
+        assembly |= call->isInlineAsm();
+      }
+      assert(dependency && !assembly);
     } else if(mode=="mutation") {
       bool writer=false,load=false;
       for(auto &instruction:instructions(carrier)) {
@@ -315,6 +327,6 @@ int main(int argc,char **argv) {
   }
   outs()<<json::Value(json::Object{{"code_pointer_stores",stores},{"null_pointer_stores",nullStores},
     {"code_address_observations",observations},{"source_loaded_callback",sourceLoads},
-    {"local_record_controls",8},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8}})<<'\n';
+    {"local_record_controls",9},{"private_callback_controls",12},{"private_selector_controls",2},{"literal_switch_controls",8}})<<'\n';
   return stores && nullStores && observations && sourceLoads ? 0 : 1;
 }

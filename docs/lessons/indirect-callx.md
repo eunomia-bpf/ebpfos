@@ -39,6 +39,15 @@ pass; WK and KVM differential acceptance remain pending. Inlining moves a
 callee's obligations into its caller; a matching callback type alone cannot
 justify that expansion for an open interface.
 
+The [record/assembly boundary repair](../../experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md)
+checks the nine WK CPU/context compilation losses, including the sole frozen
+CORE loss, `kthread_flush_work` (9,301 blocked compiled closures). Refusing
+both inlining routes when a helper contains assembly retains every real
+helper edge and removes 47 helper-introduced assembly sites from those caller
+graphs. Callback record identity does not justify importing unrelated machine
+effects. Source assembly and callee obligations remain; compilation recovery,
+WK admission and KVM differential acceptance are pending.
+
 The [local-record continuation](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
 found closed callback values hidden behind private helpers receiving a stack
 record. Inlining alone left eight indirect calls in `sort_extable`; forwarding

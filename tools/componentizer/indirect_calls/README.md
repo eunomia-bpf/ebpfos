@@ -3,7 +3,8 @@
 Private IR helpers whose callback bodies have no recoverable native prototype
 can inline at ordinary direct calls before callback specialization when their
 actual callback inputs have complete value flows. Unknown inputs retain the
-helper dependency, and helpers with assembly are excluded from this route.
+helper dependency. Helpers with assembly remain direct dependencies in both
+the record and missing-prototype inlining routes.
 A lazy definition must have its actual IR body available before inlining. Their
 actual instructions and guards supply the behavior; no replacement prototype
 is invented. Cleanup removes switch cases outside a complete finite flow of

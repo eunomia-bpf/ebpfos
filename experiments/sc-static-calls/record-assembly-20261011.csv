@@ -1,0 +1,81 @@
+scope,function,metric,baseline_or_value,candidate_or_status,evidence
+caller,__synchronize_srcu,assembly sites,17,1,baseline.jsonl;candidate.jsonl
+caller,__synchronize_srcu,source assembly sites,1,1,candidate.jsonl
+caller,__synchronize_srcu,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,__synchronize_srcu,retained helpers,,srcu_gp_start_if_needed;wait_for_common,baseline.jsonl;candidate.jsonl
+priority,__synchronize_srcu,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,__synchronize_srcu,compiled closures blocked,9301,not compiled,wk-selected-barriers.json
+completed WK 222602,__synchronize_srcu,first compilation barrier,error: unlowered x86 assembly: segmented opcode=INC64m; typed CPU/context storage binding required in __synchronize_srcu,uncompiled,wk-diagnostics/5756/assembly-requirements
+caller,ftrace_run_stop_machine,assembly sites,8,4,baseline.jsonl;candidate.jsonl
+caller,ftrace_run_stop_machine,source assembly sites,4,4,candidate.jsonl
+caller,ftrace_run_stop_machine,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,ftrace_run_stop_machine,retained helpers,,stop_cpus,baseline.jsonl;candidate.jsonl
+priority,ftrace_run_stop_machine,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,ftrace_run_stop_machine,compiled closures blocked,0,absent from compiled-caller ranking,wk-selected-barriers.json
+completed WK 222602,ftrace_run_stop_machine,first compilation barrier,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in ftrace_run_stop_machine,uncompiled,wk-diagnostics/6934/assembly-requirements
+caller,kthread_flush_work,assembly sites,1,0,baseline.jsonl;candidate.jsonl
+caller,kthread_flush_work,source assembly sites,0,0,candidate.jsonl
+caller,kthread_flush_work,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,kthread_flush_work,retained helpers,,wait_for_common,baseline.jsonl;candidate.jsonl
+priority,kthread_flush_work,frozen CORE member,True,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,kthread_flush_work,compiled closures blocked,9301,not compiled,wk-selected-barriers.json
+completed WK 222602,kthread_flush_work,first compilation barrier,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in kthread_flush_work,uncompiled,wk-diagnostics/3685/assembly-requirements
+caller,kthread_flush_worker,assembly sites,1,0,baseline.jsonl;candidate.jsonl
+caller,kthread_flush_worker,source assembly sites,0,0,candidate.jsonl
+caller,kthread_flush_worker,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,kthread_flush_worker,retained helpers,,wait_for_common,baseline.jsonl;candidate.jsonl
+priority,kthread_flush_worker,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,kthread_flush_worker,compiled closures blocked,50,not compiled,wk-selected-barriers.json
+completed WK 222602,kthread_flush_worker,first compilation barrier,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in kthread_flush_worker,uncompiled,wk-diagnostics/3683/assembly-requirements
+caller,smp_call_on_cpu,assembly sites,2,1,baseline.jsonl;candidate.jsonl
+caller,smp_call_on_cpu,source assembly sites,1,1,candidate.jsonl
+caller,smp_call_on_cpu,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,smp_call_on_cpu,retained helpers,,wait_for_common,baseline.jsonl;candidate.jsonl
+priority,smp_call_on_cpu,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,smp_call_on_cpu,compiled closures blocked,0,absent from compiled-caller ranking,wk-selected-barriers.json
+completed WK 222602,smp_call_on_cpu,first compilation barrier,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in smp_call_on_cpu,uncompiled,wk-diagnostics/6733/assembly-requirements
+caller,stop_core_cpuslocked,assembly sites,6,2,baseline.jsonl;candidate.jsonl
+caller,stop_core_cpuslocked,source assembly sites,2,2,candidate.jsonl
+caller,stop_core_cpuslocked,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,stop_core_cpuslocked,retained helpers,,stop_cpus,baseline.jsonl;candidate.jsonl
+priority,stop_core_cpuslocked,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,stop_core_cpuslocked,compiled closures blocked,0,absent from compiled-caller ranking,wk-selected-barriers.json
+completed WK 222602,stop_core_cpuslocked,first compilation barrier,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in stop_core_cpuslocked,uncompiled,wk-diagnostics/6799/assembly-requirements
+caller,stop_one_cpu,assembly sites,6,0,baseline.jsonl;candidate.jsonl
+caller,stop_one_cpu,source assembly sites,0,0,candidate.jsonl
+caller,stop_one_cpu,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,stop_one_cpu,retained helpers,,cpu_stop_queue_work,baseline.jsonl;candidate.jsonl
+priority,stop_one_cpu,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,stop_one_cpu,compiled closures blocked,9301,not compiled,wk-selected-barriers.json
+completed WK 222602,stop_one_cpu,first compilation barrier,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in stop_one_cpu,uncompiled,wk-diagnostics/6807/assembly-requirements
+caller,work_on_cpu_key,assembly sites,13,0,baseline.jsonl;candidate.jsonl
+caller,work_on_cpu_key,source assembly sites,0,0,candidate.jsonl
+caller,work_on_cpu_key,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,work_on_cpu_key,retained helpers,,__flush_work,baseline.jsonl;candidate.jsonl
+priority,work_on_cpu_key,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,work_on_cpu_key,compiled closures blocked,18,not compiled,wk-selected-barriers.json
+completed WK 222602,work_on_cpu_key,first compilation barrier,error: unlowered x86 assembly: segmented opcode=INC32m; typed CPU/context storage binding required in work_on_cpu_key,uncompiled,wk-diagnostics/3442/assembly-requirements
+caller,workqueue_softirq_dead,assembly sites,1,0,baseline.jsonl;candidate.jsonl
+caller,workqueue_softirq_dead,source assembly sites,0,0,candidate.jsonl
+caller,workqueue_softirq_dead,indirect calls,0,0,baseline.jsonl;candidate.jsonl
+caller,workqueue_softirq_dead,retained helpers,,wait_for_common,baseline.jsonl;candidate.jsonl
+priority,workqueue_softirq_dead,frozen CORE member,False,,CORE-132432.csv;STATUS-222602-changes.csv
+priority,workqueue_softirq_dead,compiled closures blocked,1,not compiled,wk-selected-barriers.json
+completed WK 222602,workqueue_softirq_dead,first compilation barrier,error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in workqueue_softirq_dead,uncompiled,wk-diagnostics/3516/assembly-requirements
+compiler controls,callback values,code_address_observations,1,pass,controls.json
+compiler controls,callback values,code_pointer_stores,2,pass,controls.json
+compiler controls,callback values,literal_switch_controls,8,pass,controls.json
+compiler controls,callback values,local_record_controls,9,pass,controls.json
+compiler controls,callback values,null_pointer_stores,1,pass,controls.json
+compiler controls,callback values,private_callback_controls,12,pass,controls.json
+compiler controls,callback values,private_selector_controls,2,pass,controls.json
+compiler controls,callback values,source_loaded_callback,1,pass,controls.json
+host scope,record assembly,selected callers,9,host only,summary.json;commands.md
+host scope,record assembly,changed callers,9,host only,summary.json;commands.md
+host scope,record assembly,removed added assembly,47,host only,summary.json;commands.md
+host scope,record assembly,new indirect calls,0,host only,summary.json;commands.md
+host scope,record assembly,baseline query exit,0,host only,summary.json;commands.md
+host scope,record assembly,candidate query exit,0,host only,summary.json;commands.md
+host scope,record assembly,static suite exit,0,host only,summary.json;commands.md
+host scope,record assembly,indirect suite exit,0,host only,summary.json;commands.md
+host scope,record assembly,plugin build exit,0,host only,summary.json;commands.md

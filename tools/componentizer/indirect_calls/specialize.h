@@ -131,6 +131,13 @@ struct CallbackSpecialize {
              call->isMustTailCall() || call->hasOperandBundles() ||
              call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=callee->getCallingConv() ||
              processed.count({&caller,callee}) || !isInlineViable(*callee).isSuccess())continue;
+          // A callback record is not a reason to import machine effects
+          // into this caller. Preserve the typed direct helper dependency;
+          // its actual assembly remains a separate compilation obligation.
+          if(llvm::any_of(instructions(callee),[](auto &operation) {
+            auto *invoke=dyn_cast<CallBase>(&operation);
+            return invoke && invoke->isInlineAsm();
+          }))continue;
           bool selected=false;
           for(auto &argument:call->args())
             if(localCallbackRecord(dyn_cast<AllocaInst>(getUnderlyingObject(argument)),source)) {

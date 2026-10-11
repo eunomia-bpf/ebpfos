@@ -59,6 +59,13 @@ is pending WK, and eighteen record-route callers remain unchanged. APIC read
 blocks **9,314** compiled closures and clock read **9,310**. These overlap;
 the CORE table above retains its saved graph scope. Both sets remain open.
 
+Regression first: `kthread_flush_work` is the sole frozen CORE compilation
+loss and blocks **9,301** compiled closures in `222602`. The
+[record/assembly boundary repair](RECORD-ASSEMBLY-20261011.md) retains helper
+calls in all nine CPU/context compile-loss callers, removing their 47 added
+assembly sites. No new indirect call appears; WK recovery and admission are
+pending. APIC/clock keep the priorities and unresolved effects above.
+
 Raw: `results/sc-code-dependencies-20261010.tar.gz` (`priority.json`,
 `rank_saved.py`), reading WK `132432` in place and
 [CORE-132432.csv](../m2-busybox-set/CORE-132432.csv). Earlier
