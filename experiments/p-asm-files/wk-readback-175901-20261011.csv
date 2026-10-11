@@ -1,0 +1,68 @@
+scope,function,id,before_compiled,compiled,before_own_verdict,own_verdict,load_verification,archive,barrier
+MC definition,__memcpy,792,True,True,not_checked,not_checked,verifier_failure,kvm/4.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,nop_func,1174,True,True,admitted,admitted,admitted,kvm/7.tar.gz,
+MC definition,int3_selftest_callee,1202,True,True,admitted,admitted,admitted,kvm/7.tar.gz,
+MC definition,__static_call_return,1287,True,True,admitted,admitted,admitted,kvm/7.tar.gz,
+MC definition,rdmsr_safe_regs,1713,True,True,admitted,admitted,admitted,kvm/10.tar.gz,
+MC definition,wrmsr_safe_regs,1714,True,True,admitted,admitted,admitted,kvm/10.tar.gz,
+MC definition,__fentry__,2263,True,True,admitted,admitted,admitted,kvm/14.tar.gz,
+exchange/XOR,queued_spin_lock_slowpath,5062,True,True,not_checked,not_checked,libbpf_failure,kvm/32.tar.gz,libbpf: failed to find BTF for extern '__do_trace_contention_end.5501': -2
+core,_prb_read_valid,5300,True,True,not_checked,not_checked,link_failure,,error: unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in _prb_read_valid at line 2156437681
+MC definition,ftrace_stub,6831,True,True,admitted,admitted,admitted,kvm/44.tar.gz,
+MC definition,ftrace_stub_graph,7672,True,True,admitted,admitted,admitted,kvm/48.tar.gz,
+exchange/XOR,resilient_queued_spin_lock_slowpath,9808,True,True,not_checked,not_checked,libbpf_failure,kvm/58.tar.gz,libbpf: failed to find BTF for extern 'check_deadlock_AA' [26] section: -2
+exchange/XOR,__filemap_get_folio_mpol,10857,True,True,not_checked,not_checked,libbpf_failure,kvm/68.tar.gz,libbpf: failed to find BTF for extern 'filemap_get_entry' [56] section: -2
+exchange/XOR,filemap_fault,10888,True,True,not_checked,not_checked,libbpf_failure,kvm/69.tar.gz,libbpf: failed to find BTF for extern '__do_trace_mm_filemap_fault' [73] section: -2
+exchange/XOR,folio_unlock,10908,True,True,not_checked,not_checked,libbpf_failure,kvm/70.tar.gz,libbpf: failed to find BTF for extern 'folio_wake_bit' [118] section: -2
+exchange/XOR,folio_end_read,10912,True,True,not_checked,not_checked,libbpf_failure,kvm/65.tar.gz,libbpf: failed to find BTF for extern 'folio_wake_bit' [120] section: -2
+core,copy_from_kernel_nofault,11038,False,False,not_compiled,not_compiled,not_compiled,,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+exchange/XOR,folio_mark_dirty_lock,11059,True,True,not_checked,not_checked,libbpf_failure,kvm/67.tar.gz,libbpf: failed to find BTF for extern 'folio_wait_bit_common' [121] section: -2
+exchange/XOR,unlock_page,11104,True,True,not_checked,not_checked,libbpf_failure,kvm/66.tar.gz,libbpf: failed to find BTF for extern 'folio_wake_bit' [94] section: -2
+exchange/XOR,truncate_inode_pages_range,11198,False,False,not_compiled,not_compiled,not_compiled,,"error: kernel-src/mm/truncate.c:388:6: in function truncate_inode_pages_range void (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+exchange/XOR,mapping_try_invalidate,11206,False,False,not_compiled,not_compiled,not_compiled,,"error: kernel-src/mm/truncate.c:0:0: in function mapping_try_invalidate i64 (ptr, i64, i64, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+exchange/XOR,invalidate_inode_pages2_range,11209,False,False,not_compiled,not_compiled,not_compiled,,"error: kernel-src/mm/truncate.c:691:8: in function invalidate_inode_pages2_range i32 (ptr, i64, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+exchange/XOR,shmem_undo_range,11364,False,False,not_compiled,not_compiled,not_compiled,,"error: kernel-src/mm/shmem.c:0:0: in function shmem_undo_range void (ptr, i64, i64, i1): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+exchange/XOR,shmem_get_partial_folio,11366,True,True,not_checked,not_checked,libbpf_failure,kvm/73.tar.gz,libbpf: failed to find BTF for extern 'filemap_get_entry' [106] section: -2
+exchange/XOR,shmem_get_folio_gfp,11370,True,True,not_checked,not_checked,libbpf_failure,kvm/71.tar.gz,libbpf: failed to find BTF for extern 'filemap_get_entry' [149] section: -2
+exchange/XOR,shmem_read_folio_gfp,11377,True,True,not_checked,not_checked,libbpf_failure,kvm/74.tar.gz,libbpf: failed to find BTF for extern 'shmem_get_folio_gfp' [172] section: -2
+exchange/XOR,shmem_file_read_iter,11383,True,True,not_checked,not_checked,libbpf_failure,kvm/71.tar.gz,libbpf: failed to find BTF for extern 'shmem_get_folio_gfp' [179] section: -2
+exchange/XOR,shmem_file_splice_read,11387,True,True,not_checked,not_checked,libbpf_failure,kvm/72.tar.gz,libbpf: failed to find BTF for extern 'shmem_get_folio_gfp' [228] section: -2
+exchange/XOR,shmem_symlink,11402,True,True,not_checked,not_checked,libbpf_failure,kvm/71.tar.gz,libbpf: failed to find BTF for extern 'strlen' [152] section: -2
+exchange/XOR,shmem_get_link,11410,True,True,not_checked,not_checked,libbpf_failure,kvm/74.tar.gz,libbpf: failed to find BTF for extern '__filemap_get_folio_mpol' [151] section: -2
+MC definition,copy_page,11476,True,True,not_checked,not_checked,verifier_failure,kvm/71.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+exchange/XOR,fault_dirty_shared_page,11988,True,True,not_checked,not_checked,libbpf_failure,kvm/75.tar.gz,libbpf: failed to find BTF for extern 'folio_mark_dirty' [89] section: -2
+exchange/XOR,page_cache_pipe_buf_try_steal,14180,True,True,not_checked,not_checked,libbpf_failure,kvm/90.tar.gz,libbpf: failed to find BTF for extern 'folio_wait_bit_common' [72] section: -2
+exchange/XOR,vfs_dedupe_file_range_compare,14347,True,True,not_checked,not_checked,libbpf_failure,kvm/92.tar.gz,libbpf: failed to find BTF for extern 'do_read_cache_folio' [195] section: -2
+MC definition,copy_to_nontemporal,15232,True,True,not_checked,not_checked,verifier_failure,kvm/93.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+core,_copy_from_user,15345,False,False,not_compiled,not_compiled,not_compiled,,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user
+MC definition,blake2s_compress_avx512,15434,True,True,rejected,rejected,verifier_failure,kvm/98.tar.gz,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+MC definition,blake2s_compress_ssse3,15435,True,True,rejected,rejected,verifier_failure,kvm/99.tar.gz,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+MC definition,sha256_transform_ssse3,15474,True,True,rejected,rejected,verifier_failure,kvm/101.tar.gz,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+MC definition,sha256_transform_avx,15475,True,True,rejected,rejected,verifier_failure,kvm/96.tar.gz,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+MC definition,sha256_transform_rorx,15476,False,False,not_compiled,not_compiled,not_compiled,,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-avx2-asm.S:525:0: in function sha256_transform_rorx void (ptr, ptr, i64): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+MC definition,sha256_ni_transform,15477,True,True,rejected,rejected,verifier_failure,kvm/98.tar.gz,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+core,sized_strscpy,20749,True,True,rejected,rejected,verifier_failure,kvm/136.tar.gz,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+MC definition,csum_partial_copy_generic,20887,True,True,not_checked,not_checked,verifier_failure,kvm/134.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,memcpy,20948,True,True,not_checked,not_checked,verifier_failure,kvm/134.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,memmove,20949,True,True,not_checked,not_checked,verifier_failure,kvm/135.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,memset,20950,True,True,not_checked,not_checked,verifier_failure,kvm/136.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2,20951,True,True,not_checked,not_checked,verifier_failure,kvm/134.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_0_1001,20952,True,True,not_checked,not_checked,verifier_failure,kvm/135.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1000_1001,20953,True,True,not_checked,not_checked,verifier_failure,kvm/135.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__ebpfos_asm_call_copy_mc_enhanced_fast_string_zh_2_ar_2_32_1_1001,20954,True,True,not_checked,not_checked,verifier_failure,kvm/134.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,memcpy_orig,20955,True,True,not_checked,not_checked,verifier_failure,kvm/136.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,copy_page_regs,20956,True,True,not_checked,not_checked,verifier_failure,kvm/136.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,memset_orig,20957,True,True,not_checked,not_checked,verifier_failure,kvm/138.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__ebpfos_mc_sha256rnds2,20958,True,True,admitted,admitted,admitted,kvm/137.tar.gz,
+MC definition,__ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001,20959,False,False,not_compiled,not_compiled,not_compiled,,"error: /workspaces/repository/kernel/lib/crypto/x86/sha256-ni-asm.S:280:0: in function __ebpfos_asm_call_sha256_ni_finup2x_zh_3_ar_3_32_40_10001 void (ptr, ptr, ptr, i32, ptr): Looks like the BPF stack limit is exceeded. Please move large on stack variables into BPF per-cpu array map. For non-kernel uses, the stack can be increased using -mllvm -bpf-stack-size."
+MC definition,__clear_pages_unrolled,20960,True,True,not_checked,not_checked,verifier_failure,kvm/131.tar.gz,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__memmove,20961,True,True,not_checked,not_checked,verifier_failure,kvm/136.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__memset,20962,True,True,not_checked,not_checked,verifier_failure,kvm/137.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__pi_memcpy,20963,True,True,not_checked,not_checked,verifier_failure,kvm/132.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__pi_memset,20964,True,True,not_checked,not_checked,verifier_failure,kvm/134.tar.gz,arg#0 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,__sw_hweight32,20965,True,True,admitted,admitted,admitted,kvm/135.tar.gz,
+MC definition,__sw_hweight64,20966,True,True,admitted,admitted,admitted,kvm/136.tar.gz,
+MC definition,preempt_schedule_notrace_thunk,20967,True,True,not_checked,not_checked,libbpf_failure,kvm/134.tar.gz,libbpf: failed to find BTF for extern 'preempt_schedule_notrace' [4] section: -2
+MC definition,preempt_schedule_thunk,20968,True,True,not_checked,not_checked,libbpf_failure,kvm/135.tar.gz,libbpf: failed to find BTF for extern 'preempt_schedule' [4] section: -2
+MC definition,rep_movs_alternative,20969,True,True,not_checked,not_checked,verifier_failure,kvm/135.tar.gz,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+MC definition,rep_stos_alternative,20970,True,True,not_checked,not_checked,verifier_failure,kvm/134.tar.gz,arg#2 reference type('UNKNOWN ') size cannot be determined: -22

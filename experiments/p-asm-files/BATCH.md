@@ -6,11 +6,18 @@
 | [V: share late register outputs with memory-input addresses](../v-verifier/LATE-OUTPUT-ABI-20261011.md) | No original admission claimed; `copy_from_kernel_nofault` newly compiles to 89 BPF slots. Containing WK run pending | 8,192/8,192 separate-native/eBPF KVM pairs across four bounded load widths; arbitrary-address faults untested |
 
 Matching all-120 coverage remains **35 lifted / 47 aliases / 38 unavailable**.
-`sized_strscpy` compiles to 99 slots; its WK verdict remains pending.
+`sized_strscpy` compiles to 99 slots; completed WK rejects nullable-pointer arithmetic.
 `_prb_read_valid` compiles to 205 slots, but linked preparation stops at a
 GS-relative `MOV32rm` (U owns per-CPU semantics). `_copy_from_user` still needs
 the STAC/user-fault execution context. Frozen WK `175901` predates both table
 repairs; its old failures cannot measure their effect.
+
+[Completed matching-library WK results/CSV](wk-readback-175901-20261011.md):
+**17,638 compiled / 3,012 admitted / 2,784 closure-complete**, zero original
+losses. P's existing 67-name cohort has zero compile/admission gains or losses;
+all 11 MC admissions remain. All 58 saved triplets agree with the completed
+rows. `sized_strscpy` rejects nullable-pointer arithmetic; the other core
+barriers remain. This frozen snapshot predates the queued MUL/nofault repairs.
 
 [Completed repaired-image WK results/CSV](wk-readback-145603-20261011.md):
 **17,625 compiled / 2,978 admitted / 2,753 closure-complete**. The existing

@@ -8,6 +8,17 @@ On 2026-10-10 [883d2b1d8](https://github.com/eunomia-bpf/ebpfos/commit/883d2b1d8
 
 The retained three-member diagnostic reproduced the `r|gz` failure in 114.741284 seconds; ordinary `r:gz` and `gzip.GzipFile+r|` recovered identical first-triplet names, sizes and bytes in 0.007372/0.000936 seconds. These small readback clocks are distinct from the full successful audit and the checkpoint's 162.755055-second partial control. [The report](../history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md) retains each scope separately.
 
+P's [completed `175901` readback/CSV](../../experiments/p-asm-files/wk-readback-175901-20261011.md)
+repeats this trap: `r|gz` raises `unexpected end of data` on the eight-receipt
+cached archive. `gzip.open` plus tar `r|` reads it correctly, and all 58 selected
+triplets reproduce the completed WK verdicts. Cached IDs must also be removed
+before mapping pending IDs to numeric guest batches; the initial mapping missed
+`copy_to_nontemporal` at a batch boundary. Compile/preparation failures have no
+load-stage field, while real libbpf failures may have stage `open`; select actual
+measurement IDs from the saved load inventory. Failed reader sources/logs and
+the corrected result remain in `results/p-wk-175901-20261011.tar.gz`. No new
+compiler or KVM call, body loss or compiler rule follows from these reader errors.
+
 ## Root cause
 
 The concatenated gzip archive needed decoding across compressed-member boundaries before sequential tar interpretation. The failed `r|gz` adapter did not complete that task; the corrected two-layer reader did. This is the observed reader distinction, not evidence that archived tar members or cached verdicts were corrupted. The writer, ordinary production reader, object keys and original stock verdicts remained unchanged in [the checkpoint](../history/wk-runs/wk-20261010T132432Z-ready-stock-checkpoint.md).
