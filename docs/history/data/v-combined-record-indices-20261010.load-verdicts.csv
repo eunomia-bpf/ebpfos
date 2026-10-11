@@ -1,0 +1,52 @@
+id,function,variant,slots,rc,error,named_safe,terminal,processed,errno,stage,load_instructions,global_functions,libbpf_log,limit,errno_scope
+64650,ntp_clear,before,31,-13,,False,"s=104,smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8)) R2=scalar(smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8))
+13: (b7) r2 = 0                       ; R2=0
+14: (7b) *(u64 *)(r1 +80) = r2
+R1 unbounded memory access, make sure to bounds check any such access
+processed 12 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",12,13,load,37,0,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/64650.o'
+",1000000,meaningful only if rc is negative
+64651,ntp_clear,after,26,0,,True,"2=scalar(smin=0,smax=umax=0x10624dd2f1a9fbe,var_off=(0x0; 0x1ffffffffffffff))
+;  @ ntp.c:344
+31: (7b) *(u64 *)(r1 +8) = r2         ; R1=map_value(ks=4,vs=104) R2=scalar(smin=0,smax=umax=0x10624dd2f1a9fbe,var_off=(0x0; 0x1ffffffffffffff))
+;  @ ntp.c:359
+32: (95) exit
+Func#1 ('__wk_btf_6e74705f636c656172') is safe for any args that match its prototype
+processed 29 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",29,22,load,33,2,"libbpf: elf: skipping unrecognized data section(24) .eh_frame
+libbpf: elf: skipping relo section(25) .rel.eh_frame for section(24) .eh_frame
+",1000000,meaningful only if rc is negative
+64710,ntp_adjtimex,before,470,-13,,False,"ull(id=1,sz=8) R10=fp0
+mark_precise: frame0: last_idx -1 first_idx 15 subseq_idx 15 
+36: R1=scalar(smin=0,smax=umax=0x67ffffff98,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8)) R2=map_value(ks=4,vs=104,smin=umin=80,smax=umax=0x67ffffffe8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7ffffffff8))
+;  @ ntp.c:781
+36: (79) r0 = *(u64 *)(r6 +8)         ; R0=scalar() R6=mem(sz=208)
+37: (7b) *(u64 *)(r2 +0) = r0
+R2 unbounded memory access, make sure to bounds check any such access
+processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0
+",32,13,load,487,0,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EACCES
+libbpf: prog '__wk_load_test': failed to load: -EACCES
+libbpf: failed to load object '/objects/64710.o'
+",1000000,meaningful only if rc is negative
+64711,ntp_adjtimex,after,428,0,,True,"0x7fffffff))
+317: (bf) r1 = r4
+318: safe
+
+from 315 to 318: safe
+Func#1 ('__wk_btf_6e74705f61646a74696d6578') is safe for any args that match its prototype
+Validating __wk_btf_5f5f656270666f735f726561645f36345f6138() func#2...
+444: R1=rdonly_untrusted_mem(sz=0) R10=fp0
+;  @ readonly-chain-loads:1
+444: (79) r0 = *(u64 *)(r1 +0)        ; R0=scalar() R1=rdonly_untrusted_mem(sz=0)
+445: (95) exit
+Func#2 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype
+processed 823 insns (limit 1000000) max_states_per_insn 2 total_states 45 peak_states 45 mark_read 0
+",823,22,load,449,3,"libbpf: elf: skipping unrecognized data section(25) .eh_frame
+libbpf: elf: skipping relo section(26) .rel.eh_frame for section(25) .eh_frame
+",1000000,meaningful only if rc is negative

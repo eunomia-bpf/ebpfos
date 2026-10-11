@@ -1,0 +1,4 @@
+attempt,complete,observed_case_lines,partial_last_line,outcome
+differential-vector-rejected,False,0,,unbounded memory access
+differential-interrupted,False,5720,CASE 5719 0000000000000001 0000000004000001 0000000004000000 000000103c000011 0000000040,interrupted; no completed comparison
+differential,True,8192,CASE 8191 0000000000000001 0000000000000101 0000000000000019 00000000000067a3 0000020800000111 00008818000020d0,complete paired comparison
