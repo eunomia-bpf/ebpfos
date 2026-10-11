@@ -1542,3 +1542,9 @@ sole compilation regression,source_parameter_types,"[""ptr"", ""ptr"", ""ptr"", 
 sole compilation regression,owner,"""V""",value,compiler-checkpoint/compilation-regression.json.gz
 sole compilation regression,new_compiler_calls,0,value,compiler-checkpoint/compilation-regression.json.gz
 sole compilation regression,new_KVM_calls,0,value,compiler-checkpoint/compilation-regression.json.gz
+load preparation snapshot,observed_unix,1791687164.7966046,unix seconds,compiler-checkpoint/load-preparation-progress.json.gz
+load preparation snapshot,controller_pid,2549854,process,compiler-checkpoint/load-preparation-progress.json.gz
+load preparation snapshot,reported_prepared_inventory,2500,inventory entries,compiler-checkpoint/load-preparation-progress.json.gz
+load preparation snapshot,total_inventory,21360,inventory entries,compiler-checkpoint/load-preparation-progress.json.gz
+load preparation snapshot,new_observer_compiler_calls,0,calls,compiler-checkpoint/load-preparation-progress.json.gz
+load preparation snapshot,new_observer_KVM_calls,0,calls,compiler-checkpoint/load-preparation-progress.json.gz
