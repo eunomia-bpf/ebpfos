@@ -80,7 +80,7 @@ int main(int argc,char **argv) {
     for(unsigned n=0;n<256;++n) {
       alignas(8) unsigned char io[64];
       for(unsigned j=0;j<64;++j)io[j]=static_cast<unsigned char>(j*17+n*13+cpu*19);
-#if defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL)
+#if defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(XADD_CONTROL)
       if((n&15)<3) {
         uint64_t full=(n&15)==0 ? 0 : (n&15)==1 ? 0x7fffffffffffffffULL : ~0ULL;
         uint64_t before=(n&15)==0 ? 1 : full;
@@ -98,7 +98,14 @@ int main(int argc,char **argv) {
       memcpy(io,frame+176,64);
 #endif
       unsigned char expected[32];memcpy(expected,io,32);
-#ifdef LOCKED_BITS_CONTROL
+#ifdef XADD_CONTROL
+      uint64_t before,full;uint32_t word;
+      memcpy(&before,io,8);memcpy(&full,io+16,8);memcpy(&word,io+12,4);
+      uint64_t amount=before^full;
+      unsigned expectedAnswer=word^unsigned(full)^unsigned(full>>32);
+      word+=static_cast<uint32_t>(amount);full+=amount;
+      memcpy(expected+12,&word,4);memcpy(expected+16,&full,8);
+#elif defined(LOCKED_BITS_CONTROL)
       expected[8]=(expected[8]|8)&~16;
       uint64_t set,clear;uint16_t half;
       memcpy(&set,io,8);set^=0x55;memcpy(&clear,io+16,8);memcpy(&half,io+10,2);

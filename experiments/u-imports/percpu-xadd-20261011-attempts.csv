@@ -1,0 +1,6 @@
+attempt,result,executed,raw
+duplicate registration,xadd_register returned -7 (E2BIG),0,results/u-percpu-xadd-20261011/first/initcall-debug.log.gz
+GS source-choice old traversal,opt stalled; terminated SIGTERM before snapshot fix,0,results/u-percpu-xadd-20261011/host-before-cfg-fix
+canonical prebuilt libbpf,field authority missing func#1 type23361 off142000 size8; processed48,0,results/u-percpu-xadd-20261011/preload-library/candidate/source.verifier.gz
+matching libbpf global source,Func#1 independently safe; processed128; 1024 matching pairs,1,results/u-percpu-xadd-20261011/candidate/source.verifier.gz
+host JIT reporter,"file/symbol name false matches; rechecked saved records, 2 GS XADD mnemonics",0,results/u-percpu-xadd-20261011/jit-disassembly.log.gz

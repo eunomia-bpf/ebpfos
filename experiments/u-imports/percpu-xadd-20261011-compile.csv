@@ -1,0 +1,5 @@
+function,stage,diagnostic,raw
+store_test,compiled,,results/u-percpu-xadd-20261011
+__pcpu_freelist_push,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __pcpu_freelist_push,results/u-percpu-xadd-20261011
+__pcpu_freelist_pop,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in __pcpu_freelist_pop,results/u-percpu-xadd-20261011
+queue_stack_map_push_elem,assembly-requirements,error: unlowered x86 assembly: segmented opcode=MOV64mr; typed CPU/context storage binding required in queue_stack_map_push_elem,results/u-percpu-xadd-20261011

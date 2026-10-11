@@ -1,0 +1,9 @@
+case,operations,expected,llvm_verified
+word,1,1,True
+full,1,1,True
+source_choice,2,2,True
+unchecked_index,0,0,True
+fs,0,0,True
+locked,0,0,True
+loaded,1,1,True
+scalar_address,0,0,True

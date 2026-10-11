@@ -126,3 +126,7 @@ All 50 host controls pass. The real four-vCPU KVM attempts stop before the
 verifier on the missing static-call extern, so neither proves admission or
 execution. Raw: `results/u-srcu-authority-20261011/`. Declaration recovery is
 separate from runtime pointer validity, writer authority binding and closure.
+
+## Stale static libbpf drops field metadata, 2026-10-11
+
+The canonical prebuilt libbpf archive accepted the callback structure but omitted the new field-access fields from BPF_PROG_LOAD. The callback printed all seven fields; the verifier still rejected the source global at instruction 48 with `field authority missing for func#1`. Rebuilding libbpf from the pinned kernel source delivers the metadata: the global independently admits in 128 instructions and 1,024 records match separate native execution. Direct-syscall matrix controls alone cannot exercise this transport. WK image refresh must carry the matching library as well as fresh BTF and field tables. [Analysis and CSVs](../../experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.

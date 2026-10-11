@@ -1,0 +1,2 @@
+operation,instructions,locked,source_widths,raw
+native GS XADD,2,0,32;64,results/u-percpu-xadd-20261011

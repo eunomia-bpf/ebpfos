@@ -1,0 +1,15 @@
+path,sha256
+/workspaces/repository/.build/u-gs-xadd/kernel/arch/x86/boot/bzImage,3e165cbc282be1ae6de2be72c4892773a1e7af1df0ad9e681ed1c6d04365bd49
+/workspaces/repository/.build/u-gs-xadd/kernel/vmlinux,fab0baecb532c8fcc640b0160ee6c8f678e045a7b9214f4dcd56a707ce0c8e60
+/workspaces/repository/.build/u-gs-xadd/kernel/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+/workspaces/repository/.build/u-gs-xadd/tools/kop-bindings.so,9851d8b9edf09988871d79f0458cba0e5466653cc60d4188f14db603aa6c5ac8
+/workspaces/repository/.build/u-gs-xadd/tools/assembly.so,53d04a927d33f6f8b51257392f018f48550e98c2770be08d726dc2467ec2ee94
+/workspaces/repository/.build/u-gs-xadd/tools/field-tool,61ec03a184b28b5174ccc7aeee72a784191f9a380ce7e73b5f3a9c538c881d1c
+/workspaces/repository/.build/u-gs-xadd/source.bc,94d9a4ddc2346b44adbbfa8443169decbe41d87295fcd35011bba614e7df1dc3
+/workspaces/repository/.build/u-gs-xadd/source.o,1a1ff89c565e85375b415ea6e50946dada0a0b134dc3089e9a1498ba30cab120
+/workspaces/repository/.build/u-gs-xadd/source.fields,6101c2007073b0b54ffa29f0877b6fba0ec396531a4cc9e88947d63132ae9b99
+/workspaces/repository/.build/u-gs-xadd/matrix,481ee0b3850337c54a82b0d461c84e7ae123fbb652e6105018f7584dd7adbe1b
+/workspaces/repository/.build/u-gs-xadd/bpf,04b6fd06c8d6ecd2b22839726c789cae7b761eabb22e54b34621301a0b38efd6
+/workspaces/repository/.build/u-gs-xadd/native,a234ddae5bca5c8c2aec6febc7b0586c9464850b1c2b722ed2623b76bd2e3207
+/workspaces/repository/.build/u-gs-xadd/kernel-source/tools/lib/bpf/libbpf.a,b1ef087c2471348519e3779ceafe1d0ded2d924ffabbecefa2d2bfc4ea90cf8c

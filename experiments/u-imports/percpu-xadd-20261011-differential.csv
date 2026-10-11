@@ -1,0 +1,2 @@
+rule,pairs,cpus,bytes_compared,old_values_checked,differences,annotations_added,raw
+unlocked GS XADD32/64,1024,4,64,2,0,0,results/u-percpu-xadd-20261011

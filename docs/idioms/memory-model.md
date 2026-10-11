@@ -174,6 +174,8 @@ before verification on the static-call extern; no admission or execution is prov
 The core zone index and remote scalar-delta regressions remain open. Keep those
 as required proofs, with no inserted source checks, new annotations or promotions.
 
+[GS exchange-add control/CSVs](../../experiments/u-imports/percpu-xadd-20261011.md): 80 load controls pass (62 admit/18 reject), the source global independently admits, and 1,024 separate-native records match both old values and complete effects. Missing/other-global authority and invalid templates still reject; annotations +0. Indexed core lock-array stores remain unproved. Matching libbpf is required to deliver the pre-load authority table.
+
 Typed JIT reads can yield zero where native Linux faults or exception recovery
 retains a sentinel. Valid-object differentials do not resolve that semantic
 difference. WK `001808Z` screened 4,216/20,965 potentially relevant first failures

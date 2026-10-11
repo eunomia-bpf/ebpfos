@@ -39,6 +39,7 @@ static bool load(const std::string &name,std::vector<bpf_insn> code,btf *types,
   if(other) {code.push_back(I(BPF_ALU64|BPF_MOV|BPF_K,0));code.push_back(I(BPF_JMP|BPF_EXIT));}
   bpf_func_info info[2]={{0,fn},{second,fn+2}};bpf_attr a={};
   a.prog_type=BPF_PROG_TYPE_SYSCALL;a.prog_flags=BPF_F_SLEEPABLE|BPF_F_EBPFOS_COMPONENT;
+  if(name=="unmarked_raw_entry") {a.prog_type=BPF_PROG_TYPE_RAW_TRACEPOINT;a.prog_flags=0;}
   a.prog_btf_fd=btf__fd(types);a.func_info=(unsigned long)info;
   a.func_info_cnt=other?2:1;a.func_info_rec_size=sizeof(info[0]);
   a.ebpfos_field_accesses=(unsigned long)fields.data();a.ebpfos_field_access_cnt=fields.size();
@@ -115,6 +116,15 @@ int main() {
     if(width==64&&name=="add64")add64=descriptor;
   }
   unsigned off=sampleOffset+member(b,sampleType,"word");
+#ifdef XADD_CONTROL
+  add32=btf__find_by_name_kind(b,(prefix+"xadd32").c_str(),BTF_KIND_FUNC);
+  add64=btf__find_by_name_kind(b,(prefix+"xadd64").c_str(),BTF_KIND_FUNC);
+  if (!add32 || !add64)return 5;
+  test("xadd32_old_value",symbol(sample),add32,off,{{type,off,4,0}},true);
+  unsigned full=sampleOffset+member(b,sampleType,"full");
+  test("xadd64_old_value",symbol(sample),add64,full,{{type,full,8,0}},true);
+  test("unmarked_raw_entry",symbol(sample),add32,off,{{type,off,4,0}},false);
+#endif
   test("missing_authority",symbol(sample),add32,off,{},false);
   test("another_function_authority",symbol(sample),add32,off,{{type,off,4,1}},false);
   test("scalar_template",{I(BPF_ALU64|BPF_MOV|BPF_K,1,0,0,7)},add32,off,{{type,off,4,0}},false);

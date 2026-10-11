@@ -40,3 +40,7 @@ retry loops in KVM. The independent source family matches 1,024 native records.
 cite `results/u-percpu-read-choices-20261011/final/preliminary-selector-traversal.tar.gz`
 and the final compressed compiler/guest logs. This repairs compiler traversal,
 not loop admission or pointer validity.
+
+## GS exchange-add source-choice recurrence, 2026-10-11
+
+The first two-address XADD control stalled the per-block traversal after its helper split the block; opt was terminated with SIGTERM. Moving this block-splitting rewrite into the existing source-call snapshot passes all eight host controls with LLVM verification, including two emitted source alternatives. The executed global matches 1,024 native records. [Analysis and CSVs](../../experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.

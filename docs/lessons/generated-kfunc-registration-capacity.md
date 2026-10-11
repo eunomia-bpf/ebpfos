@@ -75,3 +75,7 @@ also matches 1,024 separate-native records on the current image. The old WK
 stops are pre-body registration errors, not destination/type failures.
 Unchanged limits and ID-scoped context permissions remain. This focused result
 awaits WK's next containing full run; it cannot supply a whole-image delta.
+
+## GS exchange-add recurrence, 2026-10-11
+
+The initial XADD image returned `xadd_register=-7` (E2BIG): duplicate syscall/raw registrations prevented both new descriptors from being found. Registering the active inventory ABI once in the common hook, with an ID-scoped filter retaining syscall/marked non-sleeping raw contexts, passes all 80 load controls including unmarked raw rejection. No capacity or permissions increase. [Analysis and CSVs](../../experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.

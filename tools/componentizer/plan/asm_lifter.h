@@ -1211,6 +1211,22 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
           instruction.getOperand(6).getReg())) != "GS")
     return false;
   if (memory->getType()->getPointerAddressSpace()) return false;
+  if (gs && local) {
+    if (requirement) return false;
+    // Selection must happen at the original GS instruction. Splitting it
+    // into this_cpu_ptr plus a later ordinary XADD permits CPU migration.
+    // The KOperation itself retains the source memory clobber.
+    auto *old = x86_effects::cpuNativeArithmetic(*cast<CallInst>(call), memory,
+                                               bits, delta, "xadd", 0);
+    if (!old) return false;
+    IRBuilder<> builder(call);
+    old = builder.CreateTruncOrBitCast(old, call->getType());
+    if (liftedOpcode)
+      *liftedOpcode = instructionInfo->getName(instruction.getOpcode()).str();
+    call->replaceAllUsesWith(old);
+    call->eraseFromParent();
+    return true;
+  }
   // Native XADD permits unaligned words. Ordinary BPF atomics require a
   // source alignment fact. Otherwise the exact opcode descriptor can carry
   // the operation without inventing an LLVM alignment contract; its proof

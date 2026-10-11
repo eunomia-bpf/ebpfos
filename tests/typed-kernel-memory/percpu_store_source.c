@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(IMMEDIATE_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL) || defined(AREA_CONTROL) || defined(XADD_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,12 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef READ_CHOICE_CONTROL
+#ifdef XADD_CONTROL
+  unsigned long old64=io->input.before ^ io->input.full;
+  unsigned old32=(unsigned)old64;
+  asm volatile("xaddl %0,%%gs:%1":"+r"(old32),"+m"(ebpfos_percpu_store_sample.word): :"memory","cc");
+  asm volatile("xaddq %0,%%gs:%1":"+r"(old64),"+m"(ebpfos_percpu_store_sample.full): :"memory","cc");
+#elif defined(READ_CHOICE_CONTROL)
   unsigned long choice=io->input.before&1,read;
   // Two source addresses in the original object; the GS access itself
   // chooses the CPU, independently of the earlier initialization selection.
@@ -96,7 +101,9 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.word=observe->word;
   io->output.full=observe->full;
   io->output.after=observe->after;
-#ifdef READ_CHOICE_CONTROL
+#ifdef XADD_CONTROL
+  return old32 ^ (unsigned)old64 ^ (unsigned)(old64>>32);
+#elif defined(READ_CHOICE_CONTROL)
   io->output.full=read;
   return (unsigned)read;
 #elif defined(LOGICAL_CONTROL)
