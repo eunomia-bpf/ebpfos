@@ -6,8 +6,13 @@
 struct request {unsigned function,seed;};
 struct answer {int result;unsigned untouched;unsigned long values[4];};
 struct answer closure_answer SEC(".bss.answer");
+#ifdef CMOV_NONVOLATILE_DRIVER
+#define CMOV_ASM asm
+#else
+#define CMOV_ASM asm volatile
+#endif
 #define ONE(CC,N,S,M,SOURCE,CONSTRAINT) case N: \
- asm volatile("cmp" S " %" M "[right],%" M "[left]; cmov" #CC S " " SOURCE ",%" M "[out]" \
+ CMOV_ASM("cmp" S " %" M "[right],%" M "[left]; cmov" #CC S " " SOURCE ",%" M "[out]" \
    : [out] "+r" (result),[flag] "=@cc" #CC (flag) \
    : [left] "r" (left),[right] "r" (right),[input] CONSTRAINT (input) : "memory"); break;
 #define CONDITIONS(S,M,SOURCE,CONSTRAINT) \
@@ -22,6 +27,14 @@ struct answer closure_answer SEC(".bss.answer");
 #define REG(TYPE,S,M) {unsigned long input=source;switch(code) {CONDITIONS(S,M,"%" M "[input]","r")}}
 #define MEM(TYPE,S,M) {TYPE input=(TYPE)source;switch(code) {CONDITIONS(S,M,"%[input]","m")}}
 SEC("syscall") int write_closure_driver(const struct request *request) {
+#ifdef CMOV_ADDRESS_CONTROL
+ unsigned long value=request->seed;
+ void *source=(void *)(unsigned long)(request->seed&31);
+ asm("cmpq %2,%2; cmovneq (%1),%0"
+     : "=r"(value) : "r"(source),"r"(0UL),"0"(value) : "cc");
+ closure_answer.values[0]=value;
+ return 0;
+#else
  unsigned seed=request->seed&511,code=(seed/3)&15,bits=seed%3==0?16:seed%3==1?32:64;
  unsigned long mask=~0UL>>(64-bits),sign=1UL<<(bits-1);
  unsigned long old=(seed*0x9e3779b97f4a7c15UL)^0xa5f00f5adeadbeefUL;
@@ -57,6 +70,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  closure_answer.values[0]=old;closure_answer.values[1]=source;
  closure_answer.values[2]=result;closure_answer.values[3]=flag|(bits<<8)|(code<<16);
  return 0;
+#endif
 }
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license")="GPL";

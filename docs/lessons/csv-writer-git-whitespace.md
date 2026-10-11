@@ -29,6 +29,12 @@ re-emitting the committed CSV with the default writer reproduces the CRLF
 form. Parsed fields are identical across both forms; only record terminators
 change. No new compiler rule, stock load or execution is claimed.
 
+The October 11 [CMOV-access extract](../../experiments/p-asm-files/BATCH.md)
+repeated the default on fourteen physical lines. The failed staged check
+stopped publication; LF normalization preserves all parsed fields. Raw
+`results/p-cmov-access-20261011.tar.gz` retains `initial-key-data.csv` and
+`publication-check.json`; the separate compiler and KVM results are unchanged.
+
 ## Root cause
 
 The SC [private writing-helper extract](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)

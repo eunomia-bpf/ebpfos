@@ -648,8 +648,9 @@ public:
     SmallVector<WeakVH> memoryWords;
     struct RepeatedFootprint {WeakTrackingVH count;unsigned bytes;};
     SmallVector<RepeatedFootprint> repeatedFootprints;
-    auto loadWord=[&](unsigned bits,Value *pointer)->Value * {
-      auto *load=builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),volatileMemoryAccesses);
+    auto loadWord=[&](unsigned bits,Value *pointer,bool preserveAccess=false)->Value * {
+      auto *load=builder.CreateAlignedLoad(builder.getIntNTy(bits),pointer,Align(1),
+          volatileMemoryAccesses || preserveAccess);
       // A decoded memory read supplies one stable machine word. LLVM undef
       // bytes must not become independently chosen values at its later uses.
       // This also keeps unaligned load/store legalization from carrying every
@@ -1429,10 +1430,13 @@ public:
             Value *previous=read(inst.getOperand(1).getReg()),*source=nullptr;
             if (conditionalMemory) {
               // CMOV reads its memory source even when the condition is false.
-              // Keep that access outside the select and retain source volatility.
+              // Keep that access outside the select, including when LLVM
+              // proves the predicate false or the selected values equal.
+              // An ordinary load would then be dead and lose the native
+              // fault/access obligation before the verifier sees it.
               Value *address=memoryAddress(inst,2,bits/8,true);
               if (!address) return fail(error);
-              source=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()));
+              source=loadWord(bits,builder.CreateIntToPtr(address,builder.getPtrTy()),true);
             } else source=read(inst.getOperand(2).getReg());
             Value *test=condition(inst.getOperand(conditionIndex).getImm());
             if (!previous || !source || !test ||

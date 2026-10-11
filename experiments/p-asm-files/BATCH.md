@@ -14,6 +14,7 @@ input, raw result, compiler rule or admission count changed.
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
+| Preserve the unconditional memory source of CMOV16/32/64 through LLVM optimization | **No image gain claimed; WK pending.** The old compiler deleted a false-predicate source read, allowing the resulting control to admit; the corrected control rejects its scalar address | **1,024/1,024 separate native/BPF KVM pairs**, all sixteen conditions, register/memory sources and full destination results; three CMOV host methods pass. Invalid source is load-only, never executed |
 | Respect incoming constraint widths in the register fast path; only decoded 32-bit definitions clear high halves | **No image gain claimed; WK pending.** Six controls previously invented zero high bits. Unknown inputs now retain their MC refusal; native-proved inputs still lift | **1,024/1,024 separate native/BPF KVM pairs**, MOV32/64, ADD32, masked-zero SHR32 and full NOT64 results. Four host methods pass; valid family objects identical in both compiler arms |
 | Diagnose the configured opcode and actual exception-lifting refusal | **0.** `_copy_from_user`'s selected CALL was reported as the original MOVSB; executable IR is unchanged | Nine host refusal controls, three REP controls and one legacy diagnostic control pass; no new KVM or differential execution |
 | Select focused source units by function name in the C++ reader | **0.** Fixes observed wrong-body extraction from prepared-module IDs; three named IRQ units match corrected numeric units byte for byte | Two host selection controls pass across changed ordering and text/bitcode; no new KVM or differential execution |
@@ -32,6 +33,24 @@ input, raw result, compiler rule or admission count changed.
 | Withheld VPSHUFB trials: shared IR helper; constant-mask byte selection/BSWAP | **0 gains.** SHA RORX still exceeds 512 bytes; spills 66 → 106/97/95. All-120 MC counts unchanged: 29 definitions/47 aliases/44 unavailable | No execution or retained rule; scoped scheduling checks also fail (65–67 spills) |
 | Withheld SIMD representation trials: packed XOR/OR; paired memory words | **0 compiled or admitted gains.** SHA RORX still exceeds the 512-byte stack limit; spill slots 66 → 78 and 66 → 72. Both all-120 MC runs retain 29 definitions/47 aliases/44 unavailable, no lost definitions | No execution: neither trial is published as a product rule |
 | Residual diagnostics retain the object decoder's refusal when assembler byte directives produce no recording-parser instructions | **0.** Two original failures now name `TPAUSE` and `XSHA256`; their instruction effects still need lowerings. The TPAUSE hub blocks 8,565 compiled closures in WK `110731` (overlapping count) | Diagnostic-only: seven host methods pass, including encoded opcodes, truncated bytes and unknown entry state. Both originals' intermediate IR is byte-identical; no new instruction semantics or KVM execution |
+
+[CMOV-access CSV](cmov-access-20261011.csv), raw
+`results/p-cmov-access-20261011.tar.gz`: LLVM 18.1.3; frozen compiler
+snapshots differ only in `asm_function_lifter.h`. Non-sideeffect CMOV's
+ordinary source load disappeared after a false predicate folded at O2.
+The shared MC emitter now marks every memory CMOV source load volatile,
+preserving that read independently of destination selection. Five baseline
+controls fail; three candidate CMOV methods and four register-width methods
+pass. The existing CMOV family runs without `asm volatile`: 1,024 separate
+native Linux #10/BPF Linux #1 pairs match, including independent value/flag
+checks. WK's configured L1 image `094d11884` admits the valid family
+(49,529 processed instructions, limits unchanged). The scalar-source control
+admits after the old compiler removes its load (5 processed instructions),
+and rejects with the candidate's retained load (4 processed instructions).
+Both controls are load-only; no fault recovery or original-body admission
+is claimed. Raw also retains the initial CSV CRLF publication refusal and
+equal-record LF repair. WK alone supplies image deltas; core context failures
+stay open.
 
 [Register-width CSV](register-widths-20261011.csv), raw
 `results/p-register-width-20261011.tar.gz`: LLVM 18.1.3; two frozen compiler

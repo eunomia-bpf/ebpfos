@@ -68,6 +68,36 @@ separately from unchanged values; a successful selected source may equal the
 old destination. Context checks do not turn IRQ disable into page-fault
 disable. No MMIO, user access, NMI, concurrent writer or reclamation was tested.
 
+## Compiler recurrence, 2026-10-11
+
+The [MC lowering repair and CSV](../../experiments/p-asm-files/BATCH.md)
+found the same obligation lost during LLVM optimization: a non-sideeffect
+memory CMOV became an ordinary load followed by a select. When its predicate
+folded false, O2 deleted the load. The frozen baseline's optimized control
+contains only the old destination return; it even gains `memory(none)`.
+Its invalid scalar-source BPF control admits because the emitted program
+contains no source read. This is a compiler defect, not a verifier defect.
+
+The shared MC emitter preserves memory CMOV16/32/64 reads with volatile LLVM
+loads before selecting the destination. Three candidate host methods pass;
+the baseline fails five subcontrols. The existing family, now also tested
+without `asm volatile`, matches 1,024/1,024 separate native/BPF KVM cases,
+all sixteen predicates and full destination widths. The load-only scalar
+control rejects at the preserved read; it is never executed. Four existing
+register-width controls still pass. Raw
+`results/p-cmov-access-20261011.tar.gz` retains the two frozen compilers,
+optimized IR, BPF disassembly and actual guest/verifier logs; its adjacent
+[13-row CSV](../../experiments/p-asm-files/cmov-access-20261011.csv) keeps
+those results separate from unmeasured original-body and WK gains.
+
+Keeping the instruction's required read constrains dead-load elimination;
+it does not introduce a second read, guard the read with the predicate,
+authorize an unsafe address, or implement fault recovery. A volatile source
+test alone masked this compiler trap: include a non-sideeffect source and
+inspect optimized IR as well as destination values. The native fault
+prototype above supplies the separately measured false-path obligation.
+No new fault execution, MMIO equivalence or context contract follows.
+
 ## Related lessons
 
 [Fault status before a later store](fault-status-store-effects.md),
