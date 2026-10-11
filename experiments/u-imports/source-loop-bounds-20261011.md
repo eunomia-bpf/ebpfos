@@ -3,7 +3,7 @@
 Raw: `results/u-source-loop-bounds-20261011/` (compressed, retained).
 [Key data](source-loop-bounds-20261011.csv): 79 rows / 7,890 bytes.
 Four loads in four-vCPU KVM, canonical-config L1 `3fde97bea`, LLVM 18.1.3.
-The same 32 compiler products differ only in `loop-counts.so`; limits and
+The same 33 compiler products differ only in `loop-counts.so`; limits and
 load protocol are unchanged. No whole-image run or source execution.
 
 | Rule | Functions newly admitted | Differential test |

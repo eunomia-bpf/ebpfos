@@ -13,6 +13,9 @@ The candidate and its passing host comparisons are retained in compressed
 Check every remaining loop in the actual original body before treating a
 local termination proof as an admission repair. No memory fact follows from
 that proof, and no rejected program was executed.
+CSV readback counts 33 paired products, including both field-authority
+objects; the report's initial count of 32 was corrected. Only
+`loop-counts.so` differs between the actual product sets.
 
 ## What happened
 
