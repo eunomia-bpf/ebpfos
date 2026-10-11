@@ -1,0 +1,20 @@
+kind,function,original_id,prepared_id,outcome,detail
+WK compilation checkpoint,_copy_from_user,15361,15372,not compiled,error: unlowered x86 assembly: opcode=STAC; effect instruction requires its lowering: STAC in _copy_from_user
+WK compilation checkpoint,copy_from_kernel_nofault,11053,11062,not compiled,error: unlowered x86 assembly: function reads incoming state not bound by its caller ABI: unbound.register.8 in copy_from_kernel_nofault
+WK compilation checkpoint,_prb_read_valid,5301,5308,compiled,no admission verdict read
+WK compilation checkpoint,sized_strscpy,20764,20781,pending,no admission verdict read
+WK compilation checkpoint,get_segment_selector,20929,20944,pending,no admission verdict read
+WK compilation checkpoint,genregs_set,1428,1432,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in genregs_set at line 2158606349
+WK compilation checkpoint,is_prefetch,2435,2442,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in is_prefetch at line 2160090236
+WK compilation checkpoint,__x64_sys_getgroups,4112,4119,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_getgroups at line 2157703866
+WK compilation checkpoint,__x64_sys_setgroups,4114,4121,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_setgroups at line 2157704867
+WK compilation checkpoint,futex_unlock_pi,6688,6695,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in futex_unlock_pi
+WK compilation checkpoint,copy_strings,13073,13083,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in copy_strings at line 2160167834
+WK compilation checkpoint,__x64_sys_mount,13741,13751,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in __x64_sys_mount at line 2158790373
+WK compilation checkpoint,con_set_trans_old,18108,18125,not compiled,error: unlowered x86 assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag in con_set_trans_old at line 2155924282
+rejected inventory lookup,genregs_set,1428,1432,wrong function,ptrace_get_debugreg
+WK assembly batch,selected,,,120,existing WK run; no new batch
+WK assembly batch,lifted,,,35,existing WK run; no new batch
+WK assembly batch,assembly_aliases,,,47,existing WK run; no new batch
+WK assembly batch,unavailable,,,38,existing WK run; no new batch
+scope,new compiler/KVM calls,,,0/0,saved WK rows only; full admission pending

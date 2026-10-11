@@ -186,6 +186,17 @@ spaces must remain one argument. The existing host controls catch the observed
 reporting bug before any new guest claim. They do not establish a paired
 verifier result. [Image/report control and CSV](../history/wk-runs/wk-typed-store-image-094d11884.md).
 
+On October 11, a [thirteen-function P readback](../../experiments/p-asm-files/BATCH.md)
+of running WK `052645` initially used original-inventory IDs for prepared
+compiler rows: original `genregs_set` 1428 instead read the compiled
+`ptrace_get_debugreg`. The prepared inventory assigns `genregs_set` 1432,
+which retains its CALL refusal. The corrected lookup checks the row's function
+against that inventory. Its [CSV](../../experiments/p-asm-files/wk-052645-scoped-20261011.csv)
+and `results/p-wk-scope-20261011.tar.gz` retain both mappings, the wrong row and
+the selected actual rows. Eleven compiler outcomes and two pending slots are
+not admission results; no new compiler or KVM call occurred. Function IDs are
+local to the extraction/preparation that produced them, even within one run.
+
 ## Related lessons
 
 WK's October 11 [preparation checkpoint and CSV](../history/wk-runs/wk-20261011T020934Z-preparation-checkpoint.md), raw `results/wk-20261011T020934Z/preparation-checkpoint/`, found 12,711 identical complete original load objects against `002309`, while the same image/BTF used a changed loader and a newly recorded field-authority protocol. Those earlier verdicts cannot skip the new store checks merely because their ELF bytes match. The cache correctly requires the checking context as well as the complete callee payload. Its 15,616 `stock_load_executed` misses are scheduled fresh loads at lookup, not completed KVM calls or admitted bodies. The 127.93-minute pre-KVM clock spans several changed compiler artifacts and host preparation; it is not the frozen-context single-plugin latency. Retaining both actual input maps and the incomplete-clock label avoids weakening checks to manufacture cache speed or assigning preparation cost to one rule.

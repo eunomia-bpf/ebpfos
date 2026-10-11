@@ -8,6 +8,18 @@ original IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
+[Current WK scoped CSV](wk-052645-scoped-20261011.csv) cites
+`results/p-wk-scope-20261011/` (compressed as `results/p-wk-scope-20261011.tar.gz`).
+Saved compilation rows only; no new compilation or KVM call, and no admission verdict.
+
+| Rule | Functions newly admitted | Differential test |
+|---|---:|---|
+| Existing MC batch in running WK `052645`; match rows through its prepared inventory | Pending. All-120 remains 35 lifted / 47 aliases / 38 unavailable. `_prb_read_valid` now compiles; user-copy STAC, nofault incoming state and eight CALL failures remain | No new execution; thirteen named rows retained, eleven completed and two pending at capture |
+
+The initial lookup used original-inventory IDs: `genregs_set` 1428 read
+`ptrace_get_debugreg`. Prepared ID 1432 retains its CALL refusal. The correction
+preceded any admission claim or compiler edit; the existing identity lesson records it.
+
 [Core output readback CSV](callbr-output-readback-20261011.csv) cites
 [`results/p-callbr-outputs-20261011.tar.gz`](../../results/p-callbr-outputs-20261011.tar.gz)
 (expanded `results/p-callbr-outputs-20261011/`). One original compilation
