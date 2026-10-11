@@ -1,0 +1,75 @@
+scope,metric,value,unit,raw_source
+scoped do_check,baseline-prepare,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-extract,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-idioms,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-assembly,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-optimize,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-memory-lowering,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-refine,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-types,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-assembly-requirements,0,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline-codegen,1,host return code,verifier-reviewed-commands.json
+scoped do_check,baseline emitted,0,compiler object,verifier-reviewed-baseline-codegen.log
+scoped do_check,candidate-prepare,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-extract,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-idioms,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-assembly,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-optimize,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-memory-lowering,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-refine,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-types,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-assembly-requirements,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate-codegen,0,host return code,verifier-reviewed-commands.json
+scoped do_check,candidate emitted,1,compiler object,verifier-reviewed-candidate-codegen.log
+scoped do_check,direct verbose calls cloned,33,source calls,verifier-reviewed-candidate-prepare.log
+WK next containing full run,new own-body admissions,pending,original functions,WK table not yet available for this rule
+WK 052645 init_scattered_cpuid_features,compiled,True,bool,wk-selection.json
+WK 052645 init_scattered_cpuid_features,own-body admitted,True,bool,wk-selection.json
+WK 052645 update_iter,compiled,False,bool,wk-selection.json
+WK 052645 update_iter,own-body admitted,False,bool,wk-selection.json
+WK 052645 verbose,compiled,True,bool,wk-selection.json
+WK 052645 verbose,own-body admitted,False,bool,wk-selection.json
+WK 052645 do_check,compiled,False,bool,wk-selection.json
+WK 052645 do_check,own-body admitted,False,bool,wk-selection.json
+WK 052645 regsafe,compiled,True,bool,wk-selection.json
+WK 052645 regsafe,own-body admitted,True,bool,wk-selection.json
+WK 052645 regs_exact,compiled,True,bool,wk-selection.json
+WK 052645 regs_exact,own-body admitted,True,bool,wk-selection.json
+WK 052645 inat_get_avx_attribute,compiled,True,bool,wk-selection.json
+WK 052645 inat_get_avx_attribute,own-body admitted,True,bool,wk-selection.json
+host,eligibility profiles,9,profiles,host-boundary/summary.json
+host variadic_control,paired cases,1032,pairs,host-boundary/summary.json
+host variadic_control,differences,0,pairs,host-boundary/summary.json
+host escaped_variadic_control,paired cases,1032,pairs,host-boundary/summary.json
+host escaped_variadic_control,differences,0,pairs,host-boundary/summary.json
+separate native/eBPF KVM,paired_cases,8192,count or SHA256,differential/comparison.json
+separate native/eBPF KVM,differences,0,count or SHA256,differential/comparison.json
+separate native/eBPF KVM,vcpus,4,count or SHA256,differential/comparison.json
+separate native/eBPF KVM,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,count or SHA256,differential/comparison.json
+separate native/eBPF KVM,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,count or SHA256,differential/comparison.json
+separate native/eBPF KVM,distinct returns,8000,values,differential/comparison.json
+successful KVM control,independently safe globals,1,functions,differential/stock-verifier.log
+successful KVM control,processed instructions,619,instructions,differential/stock-verifier.log
+failed externalized-helper control,terminal rejection,R3 invalid mem access 'scalar',verifier diagnostic,differential-externalized-helper/stock-verifier.log
+initial scoped extraction,missing byval callee description,pass by value not supported,compiler diagnostic,verifier-candidate-codegen.log
+initial final emission,missing matching environment,EBPFOS_TYPE_BTF absent,host diagnostic,final-emission/bpf-argument-types.log
+final re-emission,byte-identical guest object,True,bool,final-emission-reviewed/comparison.json
+artifact,tools/units sha256,d5d40112f275ec4cd0cde0c42950b75de78d37040929e2329d88a7e93a6650d9,SHA256,tools/units
+artifact,tools/units bytes,693832,bytes,tools/units
+artifact,tools/baseline-units sha256,5c4781e2474cade73dcdb766199ea1dff61aacb34180f3f7a9547332766e677f,SHA256,tools/baseline-units
+artifact,tools/baseline-units bytes,689320,bytes,tools/baseline-units
+artifact,tools/fences.so sha256,9c7555bd2be7875ad982b59226a7f487a181e43f9e35d33709728505abfdf7c6,SHA256,tools/fences.so
+artifact,tools/fences.so bytes,232872,bytes,tools/fences.so
+artifact,control-source-linkage.bc sha256,4f89201158dfe87a861b9a59f49e775a85822b659469e1e6ec7929a0f369fa95,SHA256,control-source-linkage.bc
+artifact,control-source-linkage.bc bytes,9700,bytes,control-source-linkage.bc
+artifact,derived-build/differential/program.o sha256,0ece2e75ea35cc447d4e7bf087f7094f38b60dd2a6929bb1c182b224f25aadff,SHA256,derived-build/differential/program.o
+artifact,derived-build/differential/program.o bytes,14824,bytes,derived-build/differential/program.o
+artifact,candidate-verifier-reviewed-lower/body.bpf.o sha256,a2915f219db813dd8ae107b38f884a1d45db5bec00b37c07f9f6e83b3aeed9ea,SHA256,candidate-verifier-reviewed-lower/body.bpf.o
+artifact,candidate-verifier-reviewed-lower/body.bpf.o bytes,768936,bytes,candidate-verifier-reviewed-lower/body.bpf.o
+host boundary,separate direct units link,True,bool,host-boundary/direct-unit-link.log
+WK 081925 compiler checkpoint,compiled originals,17217,functions,../../docs/history/wk-runs/wk-20261011T081925Z-compiler-delta.md
+WK 081925 compiler checkpoint,compiled delta,1188,functions; changed descriptor and compiler; not isolated rule credit,../../docs/history/wk-runs/wk-20261011T081925Z-compiler-delta.csv
+WK 081925 compiler checkpoint,compiled losses,0,functions; admission pending,../../docs/history/wk-runs/wk-20261011T081925Z-compiler-delta.csv
+WK 081925 do_check,terminal ABI barrier,verbose: too many arguments,compiler failure,wk-latest-do-check-codegen.gz
+retained raw,archive sha256,7466fb90e1e245844f679ae520f2a6dd4c2e8c794c703588821bfd47ff42faa1,SHA256,results/v-varargs-calls-20261011.tar.gz
+retained raw,archive bytes,67515017,bytes,results/v-varargs-calls-20261011.tar.gz

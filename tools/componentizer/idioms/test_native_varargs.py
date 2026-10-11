@@ -15,6 +15,7 @@ def main():
     p = argparse.ArgumentParser(__doc__)
     for name in ('plugin', 'linker', 'out'):
         p.add_argument('--' + name, type=Path, required=True)
+    p.add_argument('--units', type=Path)
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -185,6 +186,89 @@ define void @root(ptr %source) {
             data = Input((ctypes.c_uint64 * 5)(*words), 0)
             lib.__v_scalar_driver(ctypes.byref(data)); results.append(bytes(data))
         assert results[0] == results[1], words
+    direct_cases = {}
+    if a.units:
+        # This is the existing generic transport control with a real escaped
+        # callback path, not a fixture for a selected Linux closure.
+        run('escaped-source', ['clang-18', '-O2', '-g', '-DESCAPED_VARARGS_CONTROL',
+            '-emit-llvm', '-c', HERE / 'fixtures/native_varargs.c', '-o', a.out / 'escaped-source.bc'])
+        run('escaped-prepare', [a.units.resolve(), '--prepare', '--input', a.out / 'escaped-source.bc',
+            '--out', a.out / 'escaped-prepared'])
+        prepared = a.out / 'escaped-prepared/linked.bc'
+        escaped_ir = run('escaped-ir', ['llvm-dis-18', prepared, '-o', '-'])
+        assert '@saved_collect = internal global ptr @collect' in escaped_ir
+        assert 'define internal i64 @collect(i64' in escaped_ir
+        assert escaped_ir.count('call i64 (i64, ...) @__ebpfos_direct_varargs_collect(') == 4
+        assert 'call i64 (i64, ...) %' in escaped_ir  # Original callback path remains.
+        run('escaped-repeat', [a.units.resolve(), '--prepare', '--input', prepared,
+            '--out', a.out / 'escaped-repeat'])
+        repeat = run('escaped-repeat-ir', ['llvm-dis-18', a.out / 'escaped-repeat/linked.bc', '-o', '-'])
+        assert escaped_ir.splitlines()[1:] == repeat.splitlines()[1:]
+        run('escaped-lower', [*opt, prepared, '-o', a.out / 'escaped-lowered.bc'])
+        lowered = run('escaped-lowered-ir', ['llvm-dis-18', a.out / 'escaped-lowered.bc', '-o', '-'])
+        assert 'define internal i64 @collect(i64' in lowered and '...)' in next(
+            x for x in lowered.splitlines() if x.startswith('define') and '@collect(' in x)
+        assert '@__ebpfos_direct_varargs_collect(i64' in lowered and 'va_state' in lowered
+        # Exercise the actual preparation/extraction boundary: the direct
+        # declaration and separately exported clone retain one logical source
+        # prototype and choose the same physical argument-save ABI.
+        exports = ('variadic_control', '__ebpfos_direct_varargs_collect')
+        unit_lines = ['function\tunit']
+        for entry in exports:
+            directory = a.out / ('separate-' + entry)
+            run(entry + '-extract', [a.units.resolve(), '--input', prepared,
+                '--select-function=' + entry, '--out', directory])
+            source = next(directory.glob('*.bc'))
+            run(entry + '-lower', [*opt, source, '-o', directory / 'lowered.bc'])
+            run(entry + '-bpf-target', ['opt-18', '-mtriple=bpf', '-passes=verify',
+                directory / 'lowered.bc', '-o', a.out / (entry + '-unit.bc')])
+            unit_lines.append(entry + '\t' + entry + '-unit.bc')
+        (a.out / 'direct-members').write_text('\n'.join(exports) + '\n')
+        (a.out / 'direct-units.tsv').write_text('\n'.join(unit_lines) + '\n')
+        run('direct-unit-link', [a.linker.resolve(), '--members', (a.out / 'direct-members').resolve(),
+            '--units', (a.out / 'direct-units.tsv').resolve(), '--out', (a.out / 'direct-linked.bc').resolve(),
+            '--graph', (a.out / 'direct-graph.tsv').resolve()])
+        direct_libraries = []
+        for label, bc in [('escaped-native', 'escaped-source.bc'), ('escaped-transport', 'escaped-lowered.bc')]:
+            run(label, ['clang-18', '-O2', '-shared', '-fPIC', a.out / bc, '-o', a.out / (label + '.so')])
+            direct_libraries.append(ctypes.CDLL(str((a.out / (label + '.so')).resolve())))
+        for entry in ('variadic_control', 'escaped_variadic_control'):
+            for lib in direct_libraries:
+                getattr(lib, entry).argtypes = [ctypes.c_uint64] * 5
+                getattr(lib, entry).restype = ctypes.c_uint64
+            for words in vectors:
+                assert getattr(direct_libraries[0], entry)(*words) == getattr(direct_libraries[1], entry)(*words)
+            direct_cases[entry] = len(vectors)
+        for name, linkage, suffix, actual, wanted in (
+            ('ordinary', 'dso_local', '', 'i64 7', True),
+            ('stored-address', 'dso_local', '', 'i64 7', True),
+            ('self-address', 'dso_local', '', 'i64 7', True),
+            ('mixed-profile', 'dso_local', '', 'i64 7', True),
+            ('weak', 'weak dso_local', '', 'i64 7', False),
+            ('interposable', '', '', 'i64 7', False),
+            ('binding', 'dso_local', ', !ebpfos.binding !0', 'i64 7', False),
+            ('floating-profile', 'dso_local', '', 'double 1.0', False),
+            ('wide-profile', 'dso_local', '', 'i128 1', False),
+        ):
+            source = a.out / ('direct-' + name + '.ll')
+            saved = 'null' if name == 'stored-address' else '@f'
+            store = 'store ptr @f, ptr @escape\n' if name == 'stored-address' else ''
+            extra = '%fp = call i64 (i64, ...) @f(i64 %x, double 1.0)\n' if name == 'mixed-profile' else ''
+            body = 'store ptr @f, ptr @last\n' if name == 'self-address' else ''
+            state = '@last = global ptr null\n' if name == 'self-address' else ''
+            source.write_text(prefix + state + '@escape = global ptr ' + saved + '\n' +
+                'define ' + linkage + ' i64 @f(i64 %x, ...) { ' + body + 'ret i64 %x }\n' +
+                'define dso_local i64 @root(i64 %x) { ' + store + extra + '%n = call i64 (i64, ...) @f(i64 %x, ' + actual + ')' + suffix +
+                '\nret i64 %n }\n!0 = !{}\n')
+            out = a.out / ('direct-' + name)
+            run('direct-' + name, [a.units.resolve(), '--prepare', '--input', source, '--out', out])
+            ir = run('direct-' + name + '-ir', ['llvm-dis-18', out / 'linked.bc', '-o', '-'])
+            assert ('@__ebpfos_direct_varargs_f(' in ir) == wanted, name
+            assert '@escape = global ptr ' + saved in ir
+            if name == 'self-address': assert ir.count('store ptr @f, ptr @last') == 2
+            if name == 'stored-address': assert 'store ptr @f, ptr @escape' in ir
+            if name == 'mixed-profile': assert 'call i64 (i64, ...) @f(i64 %x, double 1.000000e+00)' in ir
+            direct_cases[name] = {'specialized': wanted, 'original_retained': True}
     summary = {'mixed_integer_widths': True, 'pointer_slots_preserved': True,
         'pointer_results_and_logical_prototypes_retained': True,
         'pointer_result_host_pairs': len(vectors), 'pointer_result_differences': 0,
@@ -193,6 +277,7 @@ define void @root(ptr %source) {
         'idempotent': True, 'unsupported_profiles_unchanged': True,
         'separate_nonvariadic_copy_consumer': True, 'typed_linker_checks_varargs_abi': True,
         'uniqued_declaration_scope': True, 'unrelated_partial_volatile_copies_untouched': True,
+        'direct_retained_interface_controls': direct_cases,
         'stock_admission_claim': False}
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

@@ -62,6 +62,16 @@ u64 collect(u64 salt, ...) {
   va_end(ap);
   return result;
 }
+#ifdef ESCAPED_VARARGS_CONTROL
+// Address users retain the native callback interface. The direct path below
+// still exercises register and overflow arguments, pointer slots and va_copy.
+static u64 (*volatile saved_collect)(u64, ...) = collect;
+__attribute__((noinline))
+u64 escaped_variadic_control(u64 a, u64 b, u64 c, u64 d, u64 e) {
+  u64 value = e ^ (a << 32);
+  return saved_collect(e, (int)a, b, (int)c, d, &value, &value);
+}
+#endif
 __attribute__((noinline))
 u64 variadic_control(u64 a, u64 b, u64 c, u64 d, u64 e) {
   u64 value = e ^ (a << 32);

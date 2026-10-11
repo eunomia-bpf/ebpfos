@@ -14,6 +14,7 @@
 #include "../idioms/scalar_source_bits.h"
 #include "../idioms/checked_pointer_reads.h"
 #include "../idioms/constant_pointer_arguments.h"
+#include "../idioms/native_varargs.h"
 #include "../idioms/byval_arguments.h"
 #include "../idioms/writable_scalar_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
@@ -209,6 +210,8 @@ int main(int argc, char **argv) {
     // Preserve ordinary calls, effects and source scopes while removing
     // private aggregate-return call ABIs before callees become declarations.
     component_link::inlineRegisterResults(*source);
+    errs() << "DIRECT_NATIVE_VARARGS_SPECIALIZATIONS functions="
+           << ebpfos::specializeDirectNativeVarargs(*source) << '\n';
     unsigned projections = 0, fragments = 0;
     component_link::PointerSourceDescriptions pointers(*source);
     for (Function &function : *source)

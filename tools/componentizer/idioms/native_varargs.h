@@ -11,9 +11,99 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/TargetParser/Triple.h"
+#include "llvm/Transforms/Utils/Cloning.h"
 #include <algorithm>
 
 namespace ebpfos {
+inline bool nativeVarargsWord(llvm::Type *type) {
+  return (type->isIntegerTy() && type->getIntegerBitWidth() <= 64) ||
+      (type->isPointerTy() && type->getPointerAddressSpace() == 0);
+}
+inline bool nativeVarargsCall(llvm::CallInst *call, llvm::Function &function) {
+  using namespace llvm;
+  if (!call || call->getCalledFunction() != &function ||
+      call->getFunctionType() != function.getFunctionType() ||
+      call->getCallingConv() != CallingConv::C || call->isMustTailCall() ||
+      call->hasOperandBundles()) return false;
+  for (unsigned i = 0; i < call->arg_size(); ++i) {
+    if (!nativeVarargsWord(call->getArgOperand(i)->getType())) return false;
+    for (auto kind : {Attribute::ByVal, Attribute::InAlloca, Attribute::Preallocated,
+                      Attribute::StructRet, Attribute::Nest, Attribute::SwiftSelf,
+                      Attribute::SwiftError})
+      if (call->paramHasAttr(i, kind)) return false;
+  }
+  return true;
+}
+// An escaped variadic address retains its original source interface. Give
+// supported direct calls their own real body before per-function extraction;
+// the ordinary varargs pass can then lower its definition and declarations
+// consistently. Unsupported calls and all address users still name the source
+// function, with no new pointer or callback contract.
+inline unsigned specializeDirectNativeVarargs(llvm::Module &module) {
+  using namespace llvm;
+  Triple target(module.getTargetTriple());
+  if (target.getArch() != Triple::x86_64 || !target.isOSLinux() ||
+      !module.getDataLayout().isLittleEndian() ||
+      module.getDataLayout().getPointerSizeInBits(0) != 64) return 0;
+  SmallVector<Function *> candidates;
+  for (Function &function : module) if (function.isVarArg() && !function.isIntrinsic())
+    candidates.push_back(&function);
+  unsigned changed = 0;
+  for (Function *function : candidates) {
+    if (function->isDeclaration() || function->isInterposable() ||
+        !(function->hasLocalLinkage() || function->isDSOLocal()) ||
+        function->getCallingConv() != CallingConv::C ||
+        function->hasFnAttribute(Attribute::Naked) ||
+        function->hasFnAttribute(Attribute::AllocSize)) continue;
+    bool supported = function->getReturnType()->isVoidTy() || nativeVarargsWord(function->getReturnType());
+    for (Argument &argument : function->args()) {
+      supported &= nativeVarargsWord(argument.getType());
+      for (auto kind : {Attribute::ByVal, Attribute::InAlloca, Attribute::Preallocated,
+                        Attribute::StructRet, Attribute::Nest, Attribute::SwiftSelf,
+                        Attribute::SwiftError})
+        supported &= !function->hasParamAttribute(argument.getArgNo(), kind);
+    }
+    for (Instruction &instruction : instructions(*function)) {
+      supported &= !isa<VAArgInst>(instruction) && !instruction.getType()->isFPOrFPVectorTy();
+      for (Value *operand : instruction.operands()) supported &= !operand->getType()->isFPOrFPVectorTy();
+    }
+    if (!supported) continue;
+    bool retained = false;
+    SmallVector<CallInst *> calls;
+    for (User *user : function->users()) {
+      auto *call = dyn_cast<CallInst>(user);
+      if (nativeVarargsCall(call, *function) && !call->getMetadata("ebpfos.binding")) calls.push_back(call);
+      else retained = true;
+    }
+    if (!retained || calls.empty()) continue;
+    ValueToValueMapTy values;
+    Function *copy = CloneFunction(function, values);
+    copy->setName("__ebpfos_direct_varargs_" + function->getName());
+    copy->setLinkage(GlobalValue::InternalLinkage);
+    copy->setComdat(nullptr);
+    if (auto *scope = copy->getSubprogram()) {
+      auto *named = DISubprogram::getDistinct(module.getContext(), scope->getScope(),
+          copy->getName(), copy->getName(), scope->getFile(), scope->getLine(), scope->getType(),
+          scope->getScopeLine(), scope->getContainingType(), scope->getVirtualIndex(),
+          scope->getThisAdjustment(), scope->getFlags(),
+          scope->getSPFlags() | DISubprogram::SPFlagLocalToUnit, scope->getUnit(),
+          scope->getTemplateParams(), scope->getDeclaration(), nullptr,
+          scope->getThrownTypes(), scope->getAnnotations(), scope->getTargetFuncName());
+      rebaseDebugSubprogram(*copy, named);
+      if (!copy->getMetadata("ebpfos.source.value-abi") && named->getType())
+        copy->setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {named->getType()}));
+    }
+    for (Instruction &instruction : instructions(*copy))
+      if (auto *call = dyn_cast<CallInst>(&instruction);
+          nativeVarargsCall(call, *function) && !call->getMetadata("ebpfos.binding"))
+        call->setCalledFunction(copy);
+    for (CallInst *call : calls) call->setCalledFunction(copy);
+    errs() << "DIRECT_NATIVE_VARARGS " << function->getName() << " -> " << copy->getName()
+           << " calls=" << calls.size() << '\n';
+    ++changed;
+  }
+  return changed;
+}
 // A wide memcpy load of the two offset fields loses the verifier's facts
 // after a source va_arg updates only gp_offset. Keep the actual field widths
 // in the final BPF IR; this copies exactly the same 24 bytes.
@@ -85,10 +175,7 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
   if (target.getArch() != Triple::x86_64 || !target.isOSLinux() ||
       !layout.isLittleEndian() || layout.getPointerSizeInBits(0) != 64)
     return 0;
-  auto word = [](Type *type) {
-    return (type->isIntegerTy() && type->getIntegerBitWidth() <= 64) ||
-        (type->isPointerTy() && type->getPointerAddressSpace() == 0);
-  };
+  auto word = nativeVarargsWord;
   struct Plan {
     Function *old, *next = nullptr;
     unsigned fixed;
@@ -113,17 +200,7 @@ inline unsigned lowerNativeVarargs(llvm::Module &module) {
     Plan plan{&function, nullptr, unsigned(function.arg_size()), {}, {}, {}};
     for (User *user : function.users()) {
       auto *call = dyn_cast<CallInst>(user);
-      if (!call || call->getCalledFunction() != &function ||
-          call->getFunctionType() != function.getFunctionType() ||
-          call->getCallingConv() != CallingConv::C || call->isMustTailCall() ||
-          call->hasOperandBundles()) { supported = false; break; }
-      for (unsigned i = 0; i < call->arg_size(); ++i) {
-        supported &= word(call->getArgOperand(i)->getType());
-        for (auto kind : {Attribute::ByVal, Attribute::InAlloca, Attribute::Preallocated,
-                          Attribute::StructRet, Attribute::Nest, Attribute::SwiftSelf,
-                          Attribute::SwiftError})
-          supported &= !call->paramHasAttr(i, kind);
-      }
+      if (!nativeVarargsCall(call, function)) { supported = false; break; }
       plan.calls.push_back(call);
     }
     for (unsigned i = 0; i < function.arg_size(); ++i)

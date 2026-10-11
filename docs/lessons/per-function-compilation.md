@@ -72,3 +72,20 @@ For a proposed verifier cause, check that the affected objects actually reached 
 ## Related lessons
 
 [native imports](native-imports.md), [global verification attribution](global-verification-attribution.md), [whole image course correction](whole-image-course-correction.md).
+
+## Escaped varargs and diagnostic extraction, 2026-10-11
+
+[Direct-varargs analysis/CSVs](../../experiments/v-verifier/DIRECT-VARARGS-20261011.md)
+records `do_check` storing `verbose` as a callback while also calling it
+directly. The original interface cannot be globally rewritten: a separate
+source-body clone lets the existing ABI lower the supported direct calls.
+Scoped extraction initially dropped a by-value callee's debug scope, creating
+a false additional ABI barrier; retaining the actual callee restored the
+existing copy lowering. `llvm-extract` also externalized a source-static
+control helper, and its independent KVM check rejected a pointer-chain read.
+Restoring the source linkage completes 8,192 matching native/eBPF pairs;
+that is caller-context verification, not global varargs admission. Raw
+`results/v-varargs-calls-20261011.tar.gz` retains both failures and repairs,
+plus the missing-BTF-environment emission attempt. Keep source descriptions,
+linkage and matching environment in scoped diagnostics; neither a tool-induced
+rejection nor corrected generic execution establishes a Linux admission.
