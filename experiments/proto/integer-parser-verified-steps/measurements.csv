@@ -1,0 +1,5 @@
+quantum,load_rc,instructions,jit_bytes,record_bytes,processed,limit,max_states_per_insn,total_states,peak_states,independently_verified_group,cases,pending,calls,errors,rejection,raw
+0,-7,0,0,0,70500,1000000,5,834,834,0,0,0,0,0,8193 pending jumps,results/proto-integer-parser-verified-steps-20261011-03
+1,0,174,969,264,217,1000000,0,11,11,0,544,21820,23452,0,,results/proto-integer-parser-verified-steps-20261011-03
+4,0,189,1050,264,963,1000000,2,47,47,1,544,5369,7001,0,,results/proto-integer-parser-verified-steps-20261011-03
+16,0,237,1254,264,3783,1000000,3,179,179,1,544,1302,2934,0,,results/proto-integer-parser-verified-steps-20261011-03

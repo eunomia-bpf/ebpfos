@@ -205,6 +205,14 @@ raw path. Raw logs are compressed; inputs and images were read in place.
 | [Typed PTE store and TLB flush](../experiments/proto/page-table-typed-update/README.md) | 1,024 native updates, zero checks: 512 fenced/unflushed loads and stores retain the old page, all 512 INVLPG cases select the replacement. U landed image admits three authorized scalar PTE stores including unproved PFN zero; missing authority and bounds reject. Existing INVLPG service rejects at fentry, admits scalar address in syscall context. Four admit / three reject, load-only; no compiled MM or mapping proof. Initial volatile-struct host error retained; new PTE mapping lesson. |
 | [Compiled NMI context](../experiments/proto/nmi-context-contract/README.md) | 512 real NMIs on four vCPUs, 256 native / 256 compiled calls, zero storage, identity or context errors and recursion misses. Trusted task PID read and non-sleeping CPU/time helpers admit (243 instructions / 1,280 JIT bytes). Sleepable raw program loads but cannot attach; non-sleepable user-copy helper rejects. Initial incomplete run, host build errors and mistaken load expectation retained. Existing execution-context lesson extended; no general NMI closure proof. |
 
+PX2's [integer-parser steps](../experiments/proto/integer-parser-verified-steps/README.md)
+publish retained separate native/stock-JIT KVM: the original rejects at 8,193
+pending jumps; one-/four-/sixteen-call steps load and all 1,632 completed
+comparisons match. Four-/sixteen-call groups verify independently. A 264-byte
+record retains source progress; diagnostic nofault reads and userspace re-entry
+leave typed pointer and compiled-runtime admission open. Next: the next ranked
+unmeasured core loop, `strcmp`; no whole-image gain claimed.
+
 The [per-CPU GS-origin prototype](../experiments/proto/percpu-gs-origin/README.md)
 records 64 native KVM cases: GS base is the relocation delta, and GS-prefixed
 LEA does not select the object. Eight landed-rule load controls admit two and
