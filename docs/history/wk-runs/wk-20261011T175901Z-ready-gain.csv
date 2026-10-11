@@ -1,0 +1,80 @@
+scope,metric,value,raw_source
+selected KVM only,selected_compiled,1,ready-gain-175901/result.json.gz
+selected KVM only,selected_own_body_admitted,1,ready-gain-175901/result.json.gz
+selected KVM only,selected_closure_complete,1,ready-gain-175901/result.json.gz
+selected KVM only,selection_denominator,13,ready-gain-175901/result.json.gz
+selected KVM only,compiler_calls,0,ready-gain-175901/result.json.gz
+selected KVM only,fresh_kvm_loads,1,ready-gain-175901/result.json.gz
+selected KVM only,reused_verdicts,0,ready-gain-175901/result.json.gz
+selected KVM only,load_phase_seconds,8.405355333350599,ready-gain-175901/result.json.gz
+selected KVM only,control_seconds,10.547902958467603,ready-gain-175901/result.json.gz
+selected KVM only,verdict_key,44bda3ae632ffac05bd6fe896532db8e1aad54eda74135814027e08ea0409df3,ready-gain-175901/result.json.gz
+selected KVM only,object_sha256,62fb712404243dd16c41f1efd01d8cee5333ab8d7df191392c948e3bd11a7070,ready-gain-175901/result.json.gz
+selected KVM only,image,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,ready-gain-175901/result.json.gz
+selected KVM only,btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,ready-gain-175901/result.json.gz
+selected KVM only,loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,ready-gain-175901/result.json.gz
+selected KVM only,normalized_cause,,ready-gain-175901/result.json.gz
+selected KVM only,entries_executed,False,ready-gain-175901/result.json.gz
+selected KVM only,whole_parent_rows_changed,False,ready-gain-175901/result.json.gz
+gain selection,dependency not compiled,12,ready-gain-175901/result.json.gz
+gain selection,ready complete source graph,1,ready-gain-175901/result.json.gz
+named gain selection,__ftrace_trace_stack,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,__lapic_update_tsc_freq,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,acpi_processor_get_throttling_ptc,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,acpi_processor_set_throttling_ptc,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,amd_fill_cpuid4_info,ready complete source graph,ready-gain-175901/selection.json.gz
+named gain selection,bpf_event_output,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,bpf_get_stack_raw_tp,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,bpf_get_stackid_raw_tp,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,bpf_perf_event_output,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,bpf_perf_event_output_raw_tp,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,bpf_perf_event_output_tp,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,bpf_try_get_buffers,dependency not compiled,ready-gain-175901/selection.json.gz
+named gain selection,trace_event_buffer_lock_reserve,dependency not compiled,ready-gain-175901/selection.json.gz
+named selected amd_fill_cpuid4_info,rc,0,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,errno,22,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,stage,load,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,own_body_verdict,admitted,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,verification,admitted,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,load_verification,admitted,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,verifier_class,,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,verifier_message,,ready-gain-175901/per-function.jsonl.gz
+named selected amd_fill_cpuid4_info,failed_subprogram,,ready-gain-175901/per-function.jsonl.gz
+named subprogram 1,amd_fill_cpuid4_info,admitted,ready-gain-175901/per-function.jsonl.gz
+actual load protocol,verifier_log_level,2,ready-gain-175901/result.json.gz
+actual load protocol,section_layout,ordinary BPF sections,ready-gain-175901/result.json.gz
+actual load protocol,guest_sysfs,mounted before loading,ready-gain-175901/result.json.gz
+actual load protocol,field_authority_sha256,62687c96e5262fd187c901ed0ef41bd755445d08bd37d47622625bfd6baff63b,ready-gain-175901/result.json.gz
+actual successful whole load,global_functions,2,ready-gain-175901/per-function.jsonl.gz
+actual successful whole load,load_instructions,268,ready-gain-175901/per-function.jsonl.gz
+selected failure cause display,inline assembly,0,ready-gain-175901/result.json.gz
+selected failure cause display,codegen: unimplemented opcode,0,ready-gain-175901/result.json.gz
+selected failure cause display,dependency not compiled,0,ready-gain-175901/result.json.gz
+selected real body,instruction_bytes,2232,ready-gain-175901/audit.json.gz
+selected real body,compiled_instruction_bytes_identical,True,ready-gain-175901/audit.json.gz
+selected real body,ELF_global_binding,1,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__WARN_trap,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,___ratelimit,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,___slab_alloc,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__access_remote_vm,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__apply_microcode,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__apply_microcode_amd,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__apply_relocation,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__bpf_free_used_maps,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__cancel_work,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__change_page_attr_set_clr,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__clocksource_unstable,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__console_rewind_all,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__const_udelay,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__d_alloc,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__d_lookup_rcu_op_compare,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__d_move,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__d_unalias,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__dec_node_state,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__dentry_kill,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__device_attach_driver,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__disable_irq_nosync,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__do_fault,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__do_trace_devres_log,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__early_set_fixmap,12,ready-gain-175901/audit.json.gz
+excluded gains overlapping blocker,__ebpfos_bound_apic_call_eoi,12,ready-gain-175901/audit.json.gz
