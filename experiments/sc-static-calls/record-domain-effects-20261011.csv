@@ -1,0 +1,51 @@
+kind,name,before,after,saved_CORE_member,saved_image_roots,evidence
+body,_prb_commit,1,0,yes,14350,canonical source IR unchanged; LLVM verifyFunction passed
+body,desc_make_final,1,0,yes,14349,canonical source IR unchanged; LLVM verifyFunction passed
+body,data_push_tail,1,0,yes,14349,canonical source IR unchanged; LLVM verifyFunction passed
+body,prb_reserve,5,1,yes,14347,canonical source IR unchanged; LLVM verifyFunction passed
+body,vprintk_store,3,1,yes,14345,canonical source IR unchanged; LLVM verifyFunction passed
+body,prb_reserve_in_last,8,3,yes,14345,canonical source IR unchanged; LLVM verifyFunction passed
+site,_prb_commit:45,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,desc_make_final:40,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,data_push_tail:112,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,prb_reserve:121,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,prb_reserve:252,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,prb_reserve:306,1,0,yes,,store; complete native data domains; field identity remains unproven
+site,prb_reserve:310,1,0,yes,,store; complete native data domains; field identity remains unproven
+site,vprintk_store:274,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,vprintk_store:425,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,prb_reserve_in_last:87,1,0,yes,,assembly; complete native data domains; field identity remains unproven
+site,prb_reserve_in_last:157,1,0,yes,,store; complete native data domains; field identity remains unproven
+site,prb_reserve_in_last:176,1,0,yes,,store; complete native data domains; field identity remains unproven
+site,prb_reserve_in_last:223,1,0,yes,,store; complete native data domains; field identity remains unproven
+site,prb_reserve_in_last:395,1,0,yes,,store; complete native data domains; field identity remains unproven
+total,unattributed write sites in six selected bodies,19,5,6,overlapping,not a whole-image run or target-set closure claim
+identity,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,,,referenced in place; no canonical copy
+identity,/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf,,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,,,referenced in place; no canonical copy
+identity,discarded canonical ELF embedded BTF,,33d4b0b76e3f22c8270c9fc677b3144689aa7dad20d0b2adf17021fae9226b7e,,,candidate-final.json discarded; final pair uses native vmlinux.btf
+identity,frozen parent,,0bfd63b39ee962936a7a1cc2ce38a15a2b94cc58,,,source-manifest.json; final-source-manifest.json records candidate
+toolchain,LLVM,,18.1.3,,,Ubuntu clang version 18.1.3 (1ubuntu1)
+control,wrapped field-position refusal,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,complete access width and alignment cell,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,physical/native stride agreement,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,overlapping callback union,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,callback outside initial child span,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,whole data parent,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,erased-code record,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,typed callback formal through integer encoding,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,literal function in assembly output,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+control,assembly instruction displacement,,pass,,,object-controls-complete-domains.log; host compiler diagnostic
+WK,latest completed own-body admitted,,2962,,,111520; unchanged binding artifact; no SC-owned admission loss
+WK,latest completed closure-complete,,2734,,,111520; tk_xtime_add loop loss owned by U
+WK,unresolved indirect target sets,,2186,,,111520; whole-image acceptance of this rule pending
+rank,APIC read blocked compiled closures,,12131,,,latest completed WK; overlaps APIC write and clock
+rank,clock blocked compiled closures,,12126,,,latest completed WK; saved CORE field rank 1491 roots / 14389 image roots
+execution,native/eBPF differential,,not run,,,no KVM run or per-closure fixture created
+artifact,bindings.so,,fdbbf88badb2c9dddbc17777fda0bf697ad65fe30f74947953345053faeb45b1,,,retained in cited raw archive
+artifact,baseline-query,,2eb85b89ed1b794d10697e9ad9845246270b59f663a978a849496e8365e582a8,,,retained in cited raw archive
+artifact,candidate-query,,96bdf17e2a6346e60836e35757b872ccb356fa8d4458679343e7ee03dd7f4871,,,retained in cited raw archive
+artifact,source-manifest.json,,3d3a4773a4e7eed79b7eb55ea9f797ea97cb5637847aa116269d392f587b0e3b,,,retained in cited raw archive
+artifact,final-source-manifest.json,,25474772e69f8d098bd1caa6daa144b139c42191cbfb857df46baafa3c91a52b,,,retained in cited raw archive
+suite,static-controls-published.log,,11,,,exit 0; host compiler groups; group populations overlap
+suite,indirect-controls-published.log,,55,,,exit 0; host compiler groups; group populations overlap
+suite,object-controls-complete-domains.log,,51,,,exit 0; host compiler groups; group populations overlap

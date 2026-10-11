@@ -193,3 +193,12 @@ admission gain. WK acceptance and differential execution remain pending.
 core timer's literal callback and five scheduler NULL entries after template
 exposure. Ten unknown writes remain identical; APIC/clock stay open. Compiler
 controls pass; acceptance and differential execution remain with WK/KVM.
+
+The [core printk record-domain rule](RECORD-DOMAIN-EFFECTS-20261011.md)
+removes 14 false unresolved writers across six saved CORE bodies (eight
+assembly accesses, six stores). Those bodies reach 14,345–14,350 overlapping
+image roots in the saved `132432` graph. Every enclosing native domain must
+contain data, including members outside the initial child span; field identity
+for wrapping indices remains unresolved. This reduces a shared prerequisite
+of the leading APIC/clock target sets; other unknown writers keep them open.
+No own-body or closure gain is claimed before WK's next full run.

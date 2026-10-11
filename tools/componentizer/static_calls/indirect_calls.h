@@ -61,9 +61,11 @@ struct IndirectAnalysis {
   std::set<Argument *> spanArguments;
   std::set<Value *> spanMerges;
   std::set<Value *> spanInstances;
+  std::set<Value *> wrappedDataAddresses;
   std::vector<Instruction *> spanSourceUses;
   std::set<Field> erasedCodeFields;
   std::set<Value *> erasedCodeObjects;
+  std::set<unsigned> erasedCodeRecords;
   struct RangeContext {
     AssumptionCache assumptions;
     DominatorTree dominators;
@@ -241,7 +243,7 @@ struct IndirectAnalysis {
     return result.intersectWith(sourceRange(value,use),
       signedRange ? ConstantRange::Signed : ConstantRange::Unsigned);
   }
-  static bool codeValue(Value *value) {
+  template<class SourceCode> static bool codeValueFlow(Value *value,SourceCode sourceCode) {
     // A stored source function remains code transport after SSA selection or
     // integer encoding. This is a may-contain effect, not a closed target set:
     // retain every input, including a function beside an unknown input, and
@@ -253,7 +255,7 @@ struct IndirectAnalysis {
       // Exhausting an analysis work limit must protect storage, not declare
       // the remaining source graph free of code values.
       if(seen.size()>512)return true;
-      if(isa<Function>(input))return true;
+      if(isa<Function>(input) || sourceCode(input))return true;
       if(auto *phi=dyn_cast<PHINode>(input)) {
         for(auto &incoming:phi->incoming_values())pending.push_back(incoming);
       } else if(auto *select=dyn_cast<SelectInst>(input)) {
@@ -266,6 +268,19 @@ struct IndirectAnalysis {
       }
     }
     return false;
+  }
+  static bool codeValue(Value *value) {
+    return codeValueFlow(value,[](Value *){return false;});
+  }
+  bool sourceCodeValue(Value *value) {
+    // Native callable formals, loads and returns protect erased storage even
+    // when no literal function is visible. This grants neither targets nor
+    // an address-field identity; every source input remains in the flow.
+    return codeValueFlow(value,[&](Value *input) {
+      if(!input->getType()->isPointerTy())return false;
+      auto *type=a.btf.type(a.objectType(input));
+      return type && btf_is_func_proto(type);
+    });
   }
   explicit IndirectAnalysis(Analysis &analysis,const ebpfos::BTF *operations=nullptr):a(analysis),operationImage(operations) {
     // Descriptor IDs belong to the execution image; native source fields
@@ -301,15 +316,23 @@ struct IndirectAnalysis {
             a.effectFlow(cast->getOperand(0),nullptr,&loads);
         }
       if(auto *call=dyn_cast<CallBase>(&i))if(auto memory=loweredMemory(call))
-        for(auto &argument:call->args())if(codeValue(argument))
+        for(auto &argument:call->args())if(sourceCodeValue(argument))
           markErasedCode(memory->first,call);
+      if(auto *call=dyn_cast<CallBase>(&i);call && call->isInlineAsm() &&
+         llvm::any_of(call->args(),[&](auto &argument){return sourceCodeValue(argument);}))
+        if(auto summary=resolvedAssembly(call))for(auto &span:summary->accesses)
+          if(span.resolved && span.writes)
+            // A code operand can reach any part of this wrapped record,
+            // including an instruction displacement. Protect the complete
+            // native domain rather than projecting the nominal operand.
+            if(unsigned type=wrappedRecordType(span.address))erasedCodeRecords.insert(type);
       if(auto *call=dyn_cast<CallBase>(&i))if(auto memory=loweredCpuMemory(call))
-        if(memory->second && codeValue(memory->second))markErasedCode(memory->first,call);
+        if(memory->second && sourceCodeValue(memory->second))markErasedCode(memory->first,call);
       Value *value=nullptr,*address=nullptr;
       if(auto *store=dyn_cast<StoreInst>(&i)){value=store->getValueOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicRMWInst>(&i)){value=store->getValOperand();address=store->getPointerOperand();}
       if(auto *store=dyn_cast<AtomicCmpXchgInst>(&i)){value=store->getNewValOperand();address=store->getPointerOperand();}
-      if(value && codeValue(value))markErasedCode(address,&i);
+      if(value && sourceCodeValue(value))markErasedCode(address,&i);
     }
   }
   void erasedInitializer(GlobalVariable *object,Constant *value,Type *type,uint64_t offset) {
@@ -336,8 +359,25 @@ struct IndirectAnalysis {
         erasedInitializer(object,element,array->getElementType(),offset+i*bytes.getFixedValue());
     }
   }
+  unsigned wrappedRecordType(Value *address) {
+    int64_t offset=0;auto &layout=a.m.getDataLayout();
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,layout);
+    auto *gep=dyn_cast<GEPOperator>(base);
+    if(!gep || gep->getPointerAddressSpace() || layout.isNonIntegralPointerType(gep->getType()) ||
+       !isa<StructType>(gep->getSourceElementType()) || isa<ConstantInt>(gep->idx_begin()->get()) ||
+       layout.getIndexTypeSizeInBits(gep->getType())!=64)return 0;
+    auto extent=layout.getTypeAllocSize(gep->getSourceElementType());
+    if(extent.isScalable() || !extent.getFixedValue() || extent.getFixedValue()>INT64_MAX)return 0;
+    unsigned type=a.objectType(gep->getPointerOperand());auto *native=a.btf.type(type);
+    if(!native || !btf_is_struct(native) || native->size!=extent.getFixedValue())return 0;
+    if(!a.sourceTypes)a.sourceTypes=std::make_unique<ImageTypes>(a.btfPath.c_str(),layout);
+    return matchesStorage(*a.sourceTypes,gep->getSourceElementType(),type) ? type : 0;
+  }
   void markErasedCode(Value *address,Instruction *use=nullptr) {
     if(markErasedCode(a.addressField(address,0,use)))return;
+    // Unknown modular field positions can carry code into any member of
+    // their native record. Protect the whole domain, not a guessed slot.
+    if(unsigned type=wrappedRecordType(address)) {erasedCodeRecords.insert(type);return;}
     int64_t offset=0;
     auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(use) {
@@ -839,7 +879,7 @@ struct IndirectAnalysis {
   }
   bool containsCodeStorage(unsigned type,unsigned depth=0) {
     if(depth>24)return true;
-    type=a.btf.strip(type);auto *t=a.btf.type(type);if(!t)return true;
+    type=a.btf.strip(type);auto *t=a.btf.type(type);if(!t || erasedCodeRecords.count(type))return true;
     if(btf_is_ptr(t))return bool(codePrototype(type));
     if(btf_is_array(t))return containsCodeStorage(btf_array(t)->type,depth+1);
     if(btf_is_struct(t) || btf_is_union(t)) {
@@ -853,7 +893,7 @@ struct IndirectAnalysis {
     if(depth>24)return false;
     type=a.btf.strip(type);auto *t=a.btf.type(type);
     auto size=t ? btf__resolve_size(a.btf.data,type) : -1;
-    if(size<=0 || offset>uint64_t(size) || bytes>uint64_t(size)-offset)return false;
+    if(size<=0 || offset>uint64_t(size) || bytes>uint64_t(size)-offset || erasedCodeRecords.count(type))return false;
     if(!bytes)return true;
     if(btf_is_ptr(t))return !codePrototype(type);
     if(btf_is_array(t)) {
@@ -1515,9 +1555,56 @@ struct IndirectAnalysis {
     // pointer authority or bounds to generated code.
     return result;
   }
+  bool wrappedRecordDataSpan(Value *address,uint64_t bytes,int64_t displacement,Instruction *use) {
+    // A wrapped record index cannot name its original member. It can still
+    // exclude code storage when every reachable byte belongs to data in the
+    // complete native record. Do not project a field or change an address.
+    int64_t offset=0;auto &layout=a.m.getDataLayout();
+    auto *base=GetPointerBaseWithConstantOffset(address,offset,layout);
+    auto *gep=dyn_cast<GEPOperator>(base);
+    if(!gep || gep->getPointerAddressSpace() || layout.isNonIntegralPointerType(gep->getType()) ||
+       !isa<StructType>(gep->getSourceElementType()) ||
+       isa<ConstantInt>(gep->idx_begin()->get()) || layout.getIndexTypeSizeInBits(gep->getType())!=64 ||
+       wrappedDataAddresses.size()>=24 || !wrappedDataAddresses.insert(base).second)return false;
+    auto leave=make_scope_exit([&]{wrappedDataAddresses.erase(base);});
+    auto extent=layout.getTypeAllocSize(gep->getSourceElementType());
+    if(extent.isScalable() || !extent.getFixedValue() || extent.getFixedValue()>INT64_MAX ||
+       isPowerOf2_64(extent.getFixedValue()))return false;
+    MapVector<Value *,APInt> indices;APInt constant(64,0);
+    if(!gep->collectOffset(layout,64,indices,constant) || indices.size()!=1 ||
+       indices.front().first!=gep->idx_begin()->get() ||
+       indices.front().second!=APInt(64,extent.getFixedValue()))return false;
+    // gcd(stride,2^64) fixes the alignment of every possible wrapped
+    // member. Refuse accesses that cross that alignment cell (and hence
+    // possibly the end of a record); never infer an allocation bound.
+    uint64_t cell=extent.getFixedValue() & -extent.getFixedValue();
+    auto residue=(constant+APInt(64,offset)+APInt(64,displacement)).getZExtValue() & (cell-1);
+    if(!bytes || bytes>cell-residue)return false;
+    auto *seed=gep->getPointerOperand();unsigned type=a.objectType(seed);
+    auto *native=a.btf.type(type);
+    if(!native || !btf_is_struct(native) || native->size!=extent.getFixedValue() ||
+       !dataSpan(type,0,extent.getFixedValue()))return false;
+    if(wrappedRecordType(address)!=type)return false;
+    // A cast/parent view on the derived pointer cannot select a different
+    // domain. The complete seed span below retains all enclosing overlays,
+    // source input alternatives and actual erased-code storage marks.
+    for(auto *views:{&a.sourceViews,&a.effectSourceViews}) {
+      auto found=views->find(base);if(found==views->end())continue;
+      for(auto &view:found->second)if(spanViewApplies(view,use))
+        if(view.record!=type || view.offset)return false;
+    }
+    return visitSpanDomains(seed,extent.getFixedValue(),0,use,
+      [&](unsigned domain,int64_t at,uint64_t width) {
+        auto size=btf__resolve_size(a.btf.data,domain);
+        // A wrapped index can leave its initial child span. Every retained
+        // enclosing domain must be entirely data, including other members.
+        return size>0 && at>=0 && dataSpan(domain,at,width) && dataSpan(domain,0,size);
+      });
+  }
   bool nonCodeSpan(Value *address,uint64_t bytes,int64_t displacement=0,Instruction *use=nullptr) {
     if(a.conflictingLocal(address) || mayHaveErasedStorageOrigin(address))return false;
-    if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))return false;
+    if(!a.recordAddressSafe(address,[&](Value *index){return integerRange(index,true,use);},bytes,displacement))
+      return wrappedRecordDataSpan(address,bytes,displacement,use);
     int64_t offset=0;auto *base=GetPointerBaseWithConstantOffset(address,offset,a.m.getDataLayout());
     if(__builtin_add_overflow(offset,displacement,&offset))return false;
     if(erasedCodeObjects.count(base))return false;

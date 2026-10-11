@@ -13,12 +13,14 @@ The call-binding artifact is unchanged; all 2,186 unresolved-call bodies and
 leading APIC/clock ranks remain. Its sole lost admission, `tk_xtime_add`, is
 a loop rejection (U). `a805c24de` postdates that replay and remains pending.
 The next attempt `114649` stopped at a missing source-object archive;
-WK owns recovery. [SC readback and CSV](WK-READBACK-111520-20261011.md).
+WK repaired its durable input and is running `115921`. This record-domain
+effect rule also awaits that lane's next full run. [SC readback and CSV](WK-READBACK-111520-20261011.md).
 
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Preserve whole native data domains across wrapping record indices while retaining callback/erased-code producers and every enclosing view | Pending WK; [14 false writers removed in six core printk bodies](RECORD-DOMAIN-EFFECTS-20261011.md), APIC/clock remain open | Six actual bodies LLVM-verified with identical IR; existing compiler suites and safety boundary controls pass; no KVM |
 | Decode operand-independent MC effects and retain complete indirect output spills for all register/memory alternatives | Pending WK; [eight false writers removed in seven timekeeping bodies](CLOCK-CONSTRAINT-EFFECTS-20261011.md), including four CORE sites; APIC/clock remain open | Seven actual bodies LLVM-verified with unchanged IR; existing compiler controls; no KVM |
 | Preserve complete per-CPU read effects | 0 claimed; [candidate withheld](CPU-READ-STAGE-20261011.md): nine later MC writers removed, zero changed sites in five saved WK binding inputs | Five actual CORE bodies LLVM-verified; 11 static/53 indirect compiler groups pass; no KVM |
 | Retain original source variables on per-CPU area operations and validate their exact member offsets before callback-effect discovery | Pending WK; [43 false writers removed across four CORE bodies](CPU-AREA-SOURCE-20261011.md), APIC/clock remain open | Five actual bodies LLVM-verified; source-effect metadata is the only IR difference; compiler controls pass; no KVM |

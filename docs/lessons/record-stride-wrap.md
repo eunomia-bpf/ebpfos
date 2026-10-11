@@ -31,6 +31,17 @@ native-view and span checks. This is field-position preservation, not a proof
 of allocation extent. [Key data](../../experiments/sc-static-calls/record-effect-wrap-20261010.csv)
 records host compiler diagnostics; KVM and WK acceptance remain pending.
 
+SC's 2026-10-11 [core record-domain check](../../experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md)
+keeps that field-position refusal. A whole data-only record can exclude a
+callback effect without selecting its nominal member: the complete access
+must fit a gcd(stride, 2^64) alignment cell, the physical/native layouts must
+agree, and every retained enclosing domain must contain no code. Checking
+only the initial child span misses a callback in another parent member;
+controls retain that refusal, overlapping unions, encoded callable parameters,
+assembly displacements and actual function values. No address, instruction,
+allocation bound or generated pointer permission changes. Scoped discovery
+counts are compiler diagnostics; closed bindings and WK admission stay pending.
+
 ## Notice it early
 
 Test a padded or mixed record with a non-power-of-two stride, then choose a large non-inbounds index that wraps to a different valid field. Compare byte addresses and loaded values through updates. A dimension-by-dimension range check misses the counterexample retained in `dbee6e03`.

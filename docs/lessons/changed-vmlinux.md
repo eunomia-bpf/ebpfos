@@ -8,6 +8,14 @@ The [M2 2026-10-10 archive](../history/2026-10-10-m2-busybox-set-rounds.md) repe
 
 The October 1 [whole tmpfs record](https://github.com/eunomia-bpf/ebpfos/blob/f85cc0c8/components/clean/tmpfs-file/README.md) identifies `results/tmpfs-clean-kvm-20261001T091934Z/` as a pre-boot failure: a concurrent kernel build replaced vmlinux during BTF extraction. The next run, `...T092049Z/`, used a complete image and retained provider-load and routed Linux-mode read/append observations. This earlier record attributes its own race to concurrent construction; it does not identify the cause of the separate October 10 discrepancy.
 
+SC hit the same discrepancy in the 2026-10-11
+[record-domain check](../../experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md):
+the shared ELF's embedded BTF hashes to `33d4b0b76e3f`, while saved native
+`vmlinux.btf` hashes to `2148e80a7b61`. The ELF query is retained as a discarded
+diagnostic; the final paired query uses the saved native BTF in place. The
+CSV records both identities. No canonical input was copied and no changed
+ELF result supplies a compiler delta or new denominator.
+
 ## Root cause
 
 Inference: a stable path was confused with immutable bytes. The cause of the October 10 discrepancy is unknown; do not assign it to a lane.

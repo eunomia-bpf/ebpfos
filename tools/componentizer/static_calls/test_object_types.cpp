@@ -2605,6 +2605,19 @@ int main(int argc,char **argv) {
   if(strideCallbacks<0 || btf__add_field(types.data,"prefix",word,0,0)<0 ||
      btf__add_field(types.data,"first",stridePointer,64,0)<0 ||
      btf__add_field(types.data,"second",stridePointer,128,0)<0)return 2;
+  int dataStride=btf__add_struct(types.data,"whole_data_stride",24);
+  if(dataStride<0 || btf__add_field(types.data,"first",word,0,0)<0 ||
+     btf__add_field(types.data,"second",word,64,0)<0 ||
+     btf__add_field(types.data,"third",word,128,0)<0)return 2;
+  int dataStrideOverlay=btf__add_union(types.data,"whole_data_stride_overlay",24);
+  if(dataStrideOverlay<0 || btf__add_field(types.data,"data",dataStride,0,0)<0 ||
+     btf__add_field(types.data,"code",stridePointer,0,0)<0)return 2;
+  int dataStrideParent=btf__add_struct(types.data,"whole_data_stride_parent",32);
+  if(dataStrideParent<0 || btf__add_field(types.data,"data",dataStride,0,0)<0 ||
+     btf__add_field(types.data,"tail",word,192,0)<0)return 2;
+  int dataStrideCodeParent=btf__add_struct(types.data,"whole_data_stride_code_parent",32);
+  if(dataStrideCodeParent<0 || btf__add_field(types.data,"data",dataStride,0,0)<0 ||
+     btf__add_field(types.data,"tail",stridePointer,192,0)<0)return 2;
   uint32_t instanceBTFSize=0;auto *instanceBTF=btf__raw_data(types.data,&instanceBTFSize);
   if(!instanceBTF)return 2;
   auto instancePath=std::string(argv[2])+".instances.btf";
@@ -2655,6 +2668,48 @@ int main(int argc,char **argv) {
     errs()<<"unbounded native record stride erased a wrapped callback write (field identity)\n";return 1;
   }
   errs()<<"record_address_wrap_controls unbounded_field=0 bounded_member=8 exact_wrapped_member=16\n";
+  auto *dataStrideLayout=StructType::get(builder.getInt64Ty(),builder.getInt64Ty(),builder.getInt64Ty());
+  auto *dataStrideObject=new GlobalVariable(*module,dataStrideLayout,false,GlobalValue::InternalLinkage,
+    ConstantAggregateZero::get(dataStrideLayout),"whole_data_stride_object");
+  recovered.sourceStorage[dataStrideObject]={unsigned(dataStride),0};
+  auto *dataStrideUnknown=instanceBuilder.CreateGEP(dataStrideLayout,dataStrideObject,
+    {identityFunction->getArg(3),builder.getInt32(0)});
+  auto *dataStrideMember=instanceBuilder.CreateGEP(dataStrideLayout,dataStrideObject,
+    {identityFunction->getArg(3),builder.getInt32(1)});
+  auto *dataStrideWrong=instanceBuilder.CreateGEP(StructType::get(builder.getInt64Ty(),builder.getInt64Ty()),
+    dataStrideObject,{identityFunction->getArg(3),builder.getInt32(0)});
+  if(!identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite) ||
+     !identityEffects.nonCodeSpan(dataStrideMember,4,0,identityWrite) ||
+     identityEffects.nonCodeSpan(dataStrideUnknown,9,0,identityWrite) ||
+     identityEffects.nonCodeSpan(dataStrideUnknown,8,1,identityWrite) ||
+     identityEffects.nonCodeSpan(dataStrideWrong,8,0,identityWrite) ||
+     identityEffects.nonCodeSpan(strideUnknown,8,0,identityWrite) ||
+     recovered.addressField(dataStrideUnknown,0,identityWrite).first) {
+    errs()<<"complete wrapped data record effect or retained field refusal failed\n";return 1;
+  }
+  recovered.effectSourceViews[dataStrideObject].push_back({dataStrideObject,0,unsigned(dataStrideOverlay),{identityPhi}});
+  if(identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite)) {
+    errs()<<"wrapped data record discarded its callback overlay\n";return 1;
+  }
+  recovered.effectSourceViews[dataStrideObject].pop_back();
+  recovered.sourceViews[dataStrideObject].push_back({dataStrideObject,0,unsigned(dataStrideParent),{identityPhi}});
+  if(!identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite))return 1;
+  recovered.sourceViews[dataStrideObject].pop_back();
+  recovered.sourceViews[dataStrideObject].push_back({dataStrideObject,0,unsigned(dataStrideCodeParent),{identityPhi}});
+  if(identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite)) {
+    errs()<<"wrapped index discarded a callback outside its initial child span\n";return 1;
+  }
+  recovered.sourceViews[dataStrideObject].pop_back();
+  identityEffects.erasedCodeObjects.insert(dataStrideObject);
+  if(identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite))return 1;
+  identityEffects.erasedCodeObjects.erase(dataStrideObject);
+  identityEffects.markErasedCode(dataStrideUnknown,identityWrite);
+  if(!identityEffects.erasedCodeRecords.count(dataStride) ||
+     identityEffects.nonCodeSpan(dataStrideUnknown,8,0,identityWrite) ||
+     identityEffects.dataSpan(dataStride,8,8)) {
+    errs()<<"wrapped code transport did not protect its complete native record\n";return 1;
+  }
+  outs()<<"Wrapped data-only records retain all native views, complete access widths, erased code and field identity refusals: pass\n";
   auto *instanceIndex=instanceBuilder.CreateAnd(identityFunction->getArg(3),builder.getInt64(1));
   auto *instanceData=instanceBuilder.CreateGEP(instanceLayout,identityPhi,
     {instanceIndex,builder.getInt32(0)});
@@ -3517,6 +3572,75 @@ int main(int argc,char **argv) {
     missing->eraseFromParent();outputs.CreateRetVoid();
     if(verifyModule(constraints,&errs()))return 1;
     outs()<<"Unused mixed operands retain complete output spills: data/decoded NOP accepted; callbacks, overruns, missing widths, operand references and implicit memory remain protected; IR unchanged: pass\n";
+  }
+
+  {
+    Module carriers("wrapped_code_carriers",context);
+    carriers.setDataLayout(module->getDataLayout());
+    carriers.setTargetTriple("x86_64-pc-linux-gnu");
+    auto *signature=FunctionType::get(Type::getVoidTy(context),
+      {PointerType::get(context,0),Type::getInt64Ty(context)},false);
+    auto *writer=Function::Create(signature,GlobalValue::ExternalLinkage,"wrapped_callback_source",carriers);
+    IRBuilder<> build(BasicBlock::Create(context,"entry",writer));
+    auto *layout=StructType::get(build.getInt64Ty(),build.getInt64Ty(),build.getInt64Ty());
+    auto *object=new GlobalVariable(carriers,layout,false,GlobalValue::InternalLinkage,
+      ConstantAggregateZero::get(layout),"wrapped_callback_destination");
+    auto *address=build.CreateGEP(layout,object,{writer->getArg(1),build.getInt32(0)});
+    auto *encoded=build.CreatePtrToInt(writer->getArg(0),build.getInt64Ty());
+    auto *stored=build.CreateStore(encoded,address);auto *end=build.CreateRetVoid();
+    Analysis native(carriers,argv[2],false);
+    int word=btf__add_int(native.btf.data,"wrapped_carrier_word",8,0);
+    int record=btf__add_struct(native.btf.data,"wrapped_carrier_record",24);
+    if(word<0 || record<0 || btf__add_field(native.btf.data,"a",word,0,0)<0 ||
+       btf__add_field(native.btf.data,"b",word,64,0)<0 ||
+       btf__add_field(native.btf.data,"c",word,128,0)<0)return 2;
+    int callbackProto=btf__add_func_proto(native.btf.data,0);
+    int callbackPointer=btf__add_ptr(native.btf.data,callbackProto);
+    int writerProto=btf__add_func_proto(native.btf.data,0);
+    if(callbackProto<0 || callbackPointer<0 || writerProto<0 ||
+       btf__add_func_param(native.btf.data,"callback",callbackPointer)<0 ||
+       btf__add_func_param(native.btf.data,"index",word)<0)return 2;
+    int writerFunction=btf__add_func(native.btf.data,"wrapped_callback_source",BTF_FUNC_GLOBAL,writerProto);
+    if(writerFunction<0)return 2;
+    native.btf.index[{BTF_KIND_FUNC,"wrapped_callback_source"}].push_back(writerFunction);
+    uint32_t bytes=0;auto *raw=btf__raw_data(native.btf.data,&bytes);if(!raw)return 2;
+    std::error_code error;auto path=std::string(argv[2])+".wrapped-carriers.btf";
+    raw_fd_ostream output(path,error);if(error)return 2;
+    output.write(static_cast<const char *>(raw),bytes);output.close();
+    native.sourceTypes=std::make_unique<ImageTypes>(path.c_str(),carriers.getDataLayout());
+    native.sourceStorage[object]={unsigned(record),0};
+    native.prototypes.clear();
+    if(native.objectType(writer->getArg(0))!=unsigned(callbackProto) ||
+       IndirectAnalysis::codeValue(encoded)){errs()<<"wrapped callable source identity failed\n";return 1;}
+    IndirectAnalysis storeEffects(native);
+    if(!storeEffects.sourceCodeValue(encoded) || !storeEffects.erasedCodeRecords.count(record) ||
+       storeEffects.nonCodeSpan(address,8,0,stored)){errs()<<"wrapped callable store protection failed\n";return 1;}
+    stored->eraseFromParent();build.SetInsertPoint(end);
+    auto *assembly=InlineAsm::get(FunctionType::get(build.getVoidTy(),
+      {build.getPtrTy(),build.getInt64Ty()},false),"movq $1,$0","=*m,r,~{memory}",true);
+    auto *call=build.CreateCall(assembly,{address,encoded});
+    call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,build.getInt64Ty()));
+    IndirectAnalysis assemblyEffects(native);
+    auto span=assemblyEffects.resolvedAssembly(call);
+    if(!span || span->accesses.size()!=1 || !span->accesses[0].resolved ||
+       !span->accesses[0].writes || span->accesses[0].bytes!=8 ||
+       !assemblyEffects.erasedCodeRecords.count(record) ||
+       assemblyEffects.nonCodeSpan(address,8,0,call) ||
+       !assemblyEffects.callEffects(call).writes || verifyModule(carriers,&errs())){errs()<<"wrapped callable assembly protection failed: "<<bool(span)<<" "<<(span?span->accesses.size():0)<<" "<<assemblyEffects.erasedCodeRecords.count(record)<<"\n";return 1;}
+    // A literal encoded function is protected by the same assembly rule.
+    call->setArgOperand(1,build.CreatePtrToInt(writer,build.getInt64Ty()));
+    IndirectAnalysis literalEffects(native);
+    if(!literalEffects.erasedCodeRecords.count(record) ||
+       !literalEffects.callEffects(call).writes || verifyModule(carriers,&errs())){errs()<<"wrapped literal assembly protection failed\n";return 1;}
+    call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
+      "movq $1,8($0)","=*m,r,~{memory}",true));
+    IndirectAnalysis displacedEffects(native);auto displaced=displacedEffects.resolvedAssembly(call);
+    if(!displaced || displaced->accesses.size()!=1 || displaced->accesses[0].offset!=8 ||
+       !displacedEffects.erasedCodeRecords.count(record) ||
+       !displacedEffects.callEffects(call).writes || verifyModule(carriers,&errs())) {
+      errs()<<"wrapped displaced assembly code protection failed\n";return 1;
+    }
+    outs()<<"Wrapped erased stores and assembly outputs retain native callback formals, literal code values and instruction displacements: pass\n";
   }
 
 }

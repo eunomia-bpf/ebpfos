@@ -364,3 +364,14 @@ execution-image area member against the actual destination footprint before
 projecting the write back to source fields. The loading table still uses the
 area root and original operands. Missing or inconsistent mappings retain
 unknown effects; callback overlaps and erased code values remain code storage.
+
+A non-power-of-two native record stride can wrap onto another member, so
+unknown wide indices still supply no field identity. Discovery can exclude
+callback writes only when the complete physical/native record and every
+applicable source/parent view contain data, and the complete access fits an
+alignment cell of gcd(stride, 2^64). Callback overlays and actual code
+transport protect the whole record. Native callable parameters, loads and
+returns remain code through SSA and integer encoding, including decoded
+assembly outputs with displacements. This is a storage-effect classification;
+source addresses, allocation bounds and generated instructions are unchanged.
+[Scoped core evidence](../../../experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md).
