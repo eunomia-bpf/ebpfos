@@ -2,6 +2,16 @@
 
 A selected subset can provide useful stock-verifier feedback while the complete batch is still running. Its admitted fraction and gained/lost functions cannot replace the whole-image result or isolate the effect of one compiler rule.
 
+The [completed U readback/CSV](../../experiments/u-imports/wk-175901-readback-20261011.md)
+checks 27 named bodies in completed WK `145603Z` and `175901Z`: four halving
+searches newly admit and close, but their preceding own bodies were **not
+checked** after a complexity stop. They are not four recovered own-body
+rejections. Two GS writers and `bpf_preempt_disable` also gain admission and
+closure with corrected authority transport; multiple artifacts/image changes
+prevent isolated total attribution. Twelve recovered U regressions remain
+admitted; both remote CPU-delta regressions remain rejected. Snapshot ancestry
+keeps the four later U rules pending, even though their focused controls pass.
+
 For current work, the completed [162136 report and CSV](../history/wk-runs/wk-20261010T162136Z.md) supersede that batch's pending headline: **13,964 compiled / 2,910 own-body admitted / 2,699 closure-complete**, of 20,965 originals, net **+32 / +6 / +3** against [132432](../history/wk-runs/wk-20261010T132432Z.md). Multiple artifacts changed; the entries were loaded, never executed. Its 6,571.791795-second pre-report cache clock excludes reporting, audit and publication; no complete single-plugin clock was measured for this batch. The earlier 1,520.383-second one-plugin replay belongs to 132432, not this result.
 
 The later [audited 162136 delta/CSV](../history/wk-runs/wk-20261010T162136Z-delta.md),

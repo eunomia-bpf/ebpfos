@@ -148,8 +148,10 @@ L1 **`36cb76d35`**: compiler symbol bindings and exact write tables now use
 one native section root plus source offsets, including scalar CPU fields.
 All 77 instruction controls pass; five families match **5,120/5,120** private
 record effects against separate original Linux. Canonical `bpf_preempt_disable`
-independently admits (9 instructions, two globals); WK whole-image gain is
-pending. `_prb_read_valid` emits but has unresolved callees;
+independently admits (9 instructions, two globals); completed WK `175901Z`
+now admits and closes it after corrected authority transport
+([readback/CSV](../../experiments/u-imports/wk-175901-readback-20261011.md)).
+`_prb_read_valid` emits but has unresolved callees;
 `copy_from_kernel_nofault` still stops at an incoming-register barrier.
 Cmpxchg, dynamic/remote/allocation producers and phase proofs remain open. The
 earlier GCC qualifier matrix used a removed metadata fixture; the canonical

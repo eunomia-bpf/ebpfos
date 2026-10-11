@@ -1,0 +1,78 @@
+kind,run,function,value,compiled,closure_complete,instruction,message,evidence
+function,wk-20261011T145603Z,account_guest_time,rejected,True,False,31,pointer store: field authority missing for func#1 type=23359 off=149416 size=8,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,account_system_time,not_compiled,False,False,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,account_user_time,rejected,True,False,21,pointer store: field authority missing for func#1 type=23359 off=149416 size=8,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,bpf_map_sum_elem_count,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,bpf_preempt_disable,rejected,True,False,11,pointer store: field authority missing for func#1 type=23359 off=81964 size=4,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,bpf_prog_get_stats,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,btf_get,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,btf_record_find,not_checked,True,False,,The sequence of 8193 jumps is too complex.,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,cp_in_range16,not_checked,True,False,,The sequence of 8193 jumps is too complex.,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,cp_in_range32,not_checked,True,False,,The sequence of 8193 jumps is too complex.,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,event_file_get,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,gcd,rejected,True,False,210,infinite loop detected at insn 211,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,get_total_entries,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,init_cea_offsets,rejected,True,False,139,math between map_value pointer and register with unbounded min value is not allowed,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,init_setup,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,int_sqrt,not_checked,True,False,,BPF program is too large. Processed 1000001 insn,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,mnt_get_count,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,mnt_get_writers,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,nr_processes,rejected,True,False,140,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,percpu_is_read_locked,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,rdinit_setup,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,ring_buffer_entries,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,ring_buffer_overruns,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,rootwait_setup,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,search_extable,not_checked,True,False,,The sequence of 8193 jumps is too complex.,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,srcu_readers_active,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+function,wk-20261011T145603Z,zone_reclaimable_pages,admitted,True,True,,,results/wk-20261011T145603Z/per-function.jsonl.gz
+identity,wk-20261011T145603Z,git,14488d6300b35a565b58542303e406ef00e80421,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,source_key,38795c7250b9c88f02bac4c50c66b4bad7e8261c52c82ebe5655a2fb0830f832,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,input/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,input/source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,input/vmlinux.btf,a44cfd41888bada2c96fc496422f415b7be0a21deb191ff8b4f816f6e70f75cb,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,input/image.bzImage,750abad6919b553f298197f0fa4ce35362e7ad268b8957472342c1198fd3e89c,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,compiler/loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,compiler/assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51,,,,,results/wk-20261011T145603Z/identity.json.gz
+identity,wk-20261011T145603Z,compiler/loader,a0c3a1241da90f396f2a8dcc2fe281286b0823d511422cc6d6a29d46aa191680,,,,,results/wk-20261011T145603Z/identity.json.gz
+function,wk-20261011T175901Z,account_guest_time,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,account_system_time,not_compiled,False,False,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,account_user_time,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,bpf_map_sum_elem_count,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,bpf_preempt_disable,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,bpf_prog_get_stats,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,btf_get,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,btf_record_find,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,cp_in_range16,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,cp_in_range32,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,event_file_get,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,gcd,rejected,True,False,210,infinite loop detected at insn 211,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,get_total_entries,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,init_cea_offsets,rejected,True,False,139,math between map_value pointer and register with unbounded min value is not allowed,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,init_setup,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,int_sqrt,not_checked,True,False,,BPF program is too large. Processed 1000001 insn,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,mnt_get_count,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,mnt_get_writers,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,nr_processes,rejected,True,False,140,math between percpu_ptr_ pointer and register with unbounded min value is not allowed,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,percpu_is_read_locked,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,rdinit_setup,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,ring_buffer_entries,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,ring_buffer_overruns,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,rootwait_setup,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,search_extable,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,srcu_readers_active,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+function,wk-20261011T175901Z,zone_reclaimable_pages,admitted,True,True,,,results/wk-20261011T175901Z/per-function.jsonl.gz
+identity,wk-20261011T175901Z,git,f8da74f50a1715aa37422986fa012f94b5dc6014,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,source_key,dcdfbba6e0ef029ed48e704b7618d3e00ca152d718a35dcf087852235bd76e30,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,input/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,input/source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,input/vmlinux.btf,f1a04c50800327f51d1561e35b6e0b0c2bf3bda99b15324f5c9020d8d17e3491,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,input/image.bzImage,2cb639d4f87177aae21a23d5a59b6914f900fe6633362b2c9a5e0aac74823bb1,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,compiler/loop-counts.so,4b3f56f1209d7ab93dde09e48b35d285e0dd787455d29f3d7347609e8b699e22,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,compiler/assembly.so,14f924ec257f3b06a1314f3b10847204ba937a5f814cb7a8167debad44018a51,,,,,results/wk-20261011T175901Z/identity.json.gz
+identity,wk-20261011T175901Z,compiler/loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea,,,,,results/wk-20261011T175901Z/identity.json.gz
+snapshot,wk-20261011T175901Z,halving,included,,,,83e05a85d34d5a839d18177c953d68532360e7dd,results/wk-20261011T175901Z/identity.json.gz; git ancestry
+snapshot,wk-20261011T175901Z,scalar-shifts,later than snapshot,,,,8c86ea2c0257be51c603efc3f6ac614b67fe7b09,results/wk-20261011T175901Z/identity.json.gz; git ancestry
+snapshot,wk-20261011T175901Z,finite-cpu,later than snapshot,,,,ae92506da9e2d7a82cdf8bb12469b88a4c8050d3,results/wk-20261011T175901Z/identity.json.gz; git ancestry
+snapshot,wk-20261011T175901Z,unsigned-pairs,later than snapshot,,,,7f02afd1f201cc88907eeb0246ea7bdf099aee3a,results/wk-20261011T175901Z/identity.json.gz; git ancestry
+snapshot,wk-20261011T175901Z,native-template-addresses,later than snapshot,,,,278bb9012f7efa067f502892c2c00e3bcf271412,results/wk-20261011T175901Z/identity.json.gz; git ancestry
