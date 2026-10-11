@@ -6,7 +6,7 @@ Compiler/image-context delta versus `wk-20261011T081925Z`: compiled +31 (31 gain
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `5249affa16bb` KVM, limits unchanged. Known unsafe qualified-global admissions on this image; [controls/CSV](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md). Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial context-cache population: 169.93 minutes before report/audit; final clock **176.25 minutes** through first reporting/publication and payload retention, before cache pruning. All 17321 fresh KVM loads audited in 263 archives; 0 reused. The memory-panic batch's 128 missing loads recovered individually under unchanged limits. [P9 query control/CSV](../../docs/history/wk-runs/wk-20261011T145603Z-leaf-symbol-context.md) and [direct preparation control/CSV](../../docs/history/wk-runs/wk-20261011T145603Z-direct-preparation-context.md): unchanged consumed inputs survive guest changes; load-verdict keys unchanged. 217 host controls pass; next-boundary adoption, no whole-run speedup claimed.
+Context population: 169.93 minutes before report/audit; **176.25 minutes** through first publication/retention, before cache pruning. 17321 fresh KVM loads/263 archives audited; 0 reused. 128 panic-interrupted loads recovered individually; limits unchanged. [P9 query control/CSV](../../docs/history/wk-runs/wk-20261011T145603Z-leaf-symbol-context.md) and [direct preparation control/CSV](../../docs/history/wk-runs/wk-20261011T145603Z-direct-preparation-context.md): unchanged consumed inputs survive guest changes; load-verdict keys unchanged. 217 host controls pass; next-boundary adoption, no whole-run speedup claimed. Store diagnostics: 110→82 unwritable destinations/26 missing field authority/2 silent stops; counts unchanged ([readback/CSV](../../docs/history/wk-runs/wk-20261011T115921Z-store-diagnostic-readback.md)).
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -20,10 +20,10 @@ Initial context-cache population: 169.93 minutes before report/audit; final cloc
 | inline assembly: opcode=STAC; effect instruction requires its lowering: STAC | 150 | P |
 | pointer_provenance: # invalid mem access 'scalar' | 125 | V |
 | btf_prototype: arg## reference type('<symbol>') size cannot be determined: -# | 115 | V |
-| verifier stopped at memory store without diagnostic | 110 | U |
 | inline assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2 | 97 | P |
 | pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first | 92 | V |
 | inline assembly: opcode=CLI; effect instruction requires its lowering: CLI | 86 | P |
+| other: pointer store: destination is not writable | 82 | V |
 | types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object | 76 | V |
 | inline assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI | 70 | V |
 | verifier_limit: BPF program is too large. Processed # insn | 69 | U |
