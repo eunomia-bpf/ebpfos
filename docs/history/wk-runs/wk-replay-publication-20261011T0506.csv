@@ -1,0 +1,7 @@
+scope,metric,value,unit,raw_source
+host invocation,wrong unittest class,1,error,before.txt.gz
+mocked reporting before repair,latest annotation retained,False,boolean,before-reproduction.txt.gz
+mocked reporting after repair,latest annotation retained,True,boolean,after.txt.gz
+host WK suite,tests passed,154,tests,suite.txt.gz
+host WK suite,elapsed,3.202,seconds,suite.txt.gz
+this reporting control,fresh KVM loads,0,loads,mocked guest boundary

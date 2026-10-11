@@ -184,12 +184,16 @@ def pending(args, runner=None):
     run.packed(run.ROOT/'results/wk-cache/single-pass-timing.json.gz',json.dumps(data).encode())
     from evidence import publish
     publish(run.ROOT/'results',[measured])
-    text=timed_status(baseline_status,data)
+    # The sole whole-image controller keeps production counts on this page
+    # while the diagnostic replay runs. Keep annotations published during
+    # that interval instead of replacing them with the captured old page.
+    current_status=run.ROOT/'experiments/wk-whole-kernel/STATUS.md'
+    text=timed_status(current_status.read_text() if current_status.is_file() else baseline_status,data)
     if len(text.split())>800 or len(text.splitlines())>40:
         raise RuntimeError('benchmark completed; one-page timing publication needs report compaction')
     if baseline.exists():run.packed(baseline/'STATUS.md.gz',text.encode())
     # Keep the replay's own measured counts in STATUS.md.gz. Publish the
-    # captured canonical report even if concurrent raw retention moved it.
+    # canonical report even if concurrent raw retention moved its raw copy.
     publication=measured/'canonical-publication'
     run.packed(publication/'STATUS.md.gz',text.encode())
     run.publish_status(publication)

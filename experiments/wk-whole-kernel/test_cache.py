@@ -379,6 +379,10 @@ class Caching(unittest.TestCase):
         marker.parent.mkdir(parents=True);marker.write_text(json.dumps(dict(plugin='loop-counts.so',replacement=str(replacement))))
         def replay(args):
             shutil.rmtree(baseline)
+            latest=self.root/'experiments/wk-whole-kernel/STATUS.md'
+            latest.parent.mkdir(parents=True)
+            latest.write_text('canonical counts\n\nNamed losses: 393 map-ownership stops; '
+                              'verified replacement image queued.\n')
             run.CACHE=SimpleNamespace(run=measured)
             (measured/'cache-metrics.json.gz').write_bytes(gzip.compress(json.dumps(dict(operations={})).encode()))
             (measured/'summary.json.gz').write_bytes(gzip.compress(json.dumps(dict(
@@ -398,6 +402,8 @@ class Caching(unittest.TestCase):
         self.assertFalse(baseline.exists())
         self.assertEqual(gzip.decompress((measured/'STATUS.md.gz').read_bytes()),b'replay counts\n')
         self.assertIn(b'canonical counts',gzip.decompress((measured/'canonical-publication/STATUS.md.gz').read_bytes()))
+        self.assertIn(b'Named losses: 393 map-ownership stops; verified replacement image queued.',
+                      gzip.decompress((measured/'canonical-publication/STATUS.md.gz').read_bytes()))
 
     def test_cli_benchmark_uses_live_main_cache_instead_of_second_import(self):
         from single_pass_benchmark import pending

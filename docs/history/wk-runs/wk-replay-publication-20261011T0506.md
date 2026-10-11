@@ -1,0 +1,9 @@
+# Preserve report annotations during an incremental replay
+
+Raw: `results/wk-replay-publication-20261011T0506/`. [CSV extract](wk-replay-publication-20261011T0506.csv). This is a host reporting control with mocked compiler, KVM, publisher and descriptor transition; it establishes no new admission, execution or replay latency.
+
+The single-plugin publisher captured the baseline page before compilation, then restored that old page when timing completed. During the actual running `wk-20261011T045218Z` replay, the canonical page gained the completed baseline clock, the named 393 map-ownership loss partition and the queued, independently read-back `9aa2fda47` image. The old publication code would discard those annotations. A controlled report edit during a mocked replay reproduces the loss, including after its baseline raw directory is removed.
+
+The publisher now reads the current canonical workspace page when timing finishes, retaining the captured page as a fallback if it is absent. It leaves the diagnostic replay's own raw count page intact. The same control now retains both canonical counts and the added loss/image annotation; all 154 WK host tests pass in 3.202 seconds. The initially mistyped unittest class name produced an invocation error, retained separately as `before.txt.gz`; it did not exercise the defect. `before-reproduction.txt.gz` is the actual failing assertion, followed by `after.txt.gz` and `suite.txt.gz`.
+
+The running replay has already imported the old publisher, so this source repair applies to later controller boundaries. Its final page still needs reconciliation after completed timing publication. It changes no compile/verdict cache key, prepared callee body, loader flag, field authority, kernel image or verifier budget. The active replay's [partial analysis and CSV](wk-20261011T045218Z.md) remain separate from the completed baseline and this reporting diagnostic. All compressed evidence is retained after publication.
