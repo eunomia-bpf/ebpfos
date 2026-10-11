@@ -120,3 +120,33 @@ ownership states and abort can wait indefinitely for a stuck owner. No
 performance, owner-death recovery, phase reuse or simultaneous normal-access
 protocol is established. This extends the existing recovery lesson; design
 replacement safety and AGENTS.md retain the rules.
+
+## Two recovery calls consumed the same valid journal
+
+[Migration undo ownership](../../experiments/proto/migration-undo-ownership/README.md)
+starts recovery only after the forward migrator returns. The first undo reads
+a valid saved counter and holds before applying it. Without reserving recovery
+ownership, a second undo reads the same counter, restores it and reopens normal
+access. All 16 shared-undo trials per separate native/stock-JIT KVM guest then
+complete a normal write before the held first undo restores over that update.
+Final reads and counter state are wrong although normal write returns, sum,
+call count and the cleared journal match the original-access history.
+
+All 16 exclusive-undo controls atomically reserve aborting=5 from stores-done=6.
+Their competing abort returns EBUSY=16 and normal access defers until the first
+undo returns. All 16 return-first controls instead delay the competing abort,
+which sees original=0 and does nothing. Both preserve original-access results
+and final state. Native and JIT match 128 trials, 1,408 shared snapshots and
+256 actor reports; all 64 stock loads admit. Each guest completes 528 entries
+and 48 held undos with zero timeouts, unexpected errors or recursion misses.
+The first builds, guests and extraction succeed; compressed raw is retained.
+
+A validity flag describes the available undo data, not the right of every
+reader to apply it. Clearing that flag cannot revoke a value already read by
+a running recovery call. Recovery itself needs ownership through restoration
+and reopening, even when the forward migration has completely returned.
+The measured reservation uses the existing phase word and an atomic transition,
+with deferred competitors; no extra journal storage or performance claim.
+Owner death, phase reuse and general retirement remain open. This extends the
+existing recovery lesson rather than adding a separate rule; design replacement
+safety and AGENTS.md retain the requirements.

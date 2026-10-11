@@ -1,0 +1,3 @@
+run,mode,status,trials,shared_snapshots,actor_reports,source_entries,write_attempts,applied_writes,reads,claims,prefix_failures,abort_calls,aborts_deferred,aborts_without_effect,valid_undos,held_undos,release_calls,wrong_final_reads,timeouts,controller_rc,errors
+proto-migration-undo-ownership-20261011-01,native,completed_and_extracted,64,704,128,528,144,128,144,48,48,96,16,16,64,48,48,16,0,0,0
+proto-migration-undo-ownership-20261011-01,compiled,completed_and_extracted,64,704,128,528,144,128,144,48,48,96,16,16,64,48,48,16,0,0,0

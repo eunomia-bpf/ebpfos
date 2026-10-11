@@ -1,0 +1,9 @@
+run,mode,policy,trials,source_entries,write_attempts,applied_writes,reads,deferred_reads,deferred_writes,claims,prefixes,prefix_failures,abort_calls,aborts_deferred,aborts_without_effect,valid_undos,held_undos,competing_undos_while_first_active,following_writes_while_first_undo_active,release_calls,wrong_final_reads,final_states_matching_baseline,unchanged_sum_and_call_count,timeouts,errors
+proto-migration-undo-ownership-20261011-01,native,no_migration,16,64,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,16,0,0
+proto-migration-undo-ownership-20261011-01,native,shared_undo,16,144,32,32,32,0,0,16,16,16,32,0,0,32,16,16,16,16,16,0,16,0,0
+proto-migration-undo-ownership-20261011-01,native,exclusive_undo,16,176,48,32,48,16,16,16,16,16,32,16,0,16,16,0,0,16,0,16,16,0,0
+proto-migration-undo-ownership-20261011-01,native,return_first,16,144,32,32,32,0,0,16,16,16,32,0,16,16,16,0,0,16,0,16,16,0,0
+proto-migration-undo-ownership-20261011-01,compiled,no_migration,16,64,32,32,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,16,0,0
+proto-migration-undo-ownership-20261011-01,compiled,shared_undo,16,144,32,32,32,0,0,16,16,16,32,0,0,32,16,16,16,16,16,0,16,0,0
+proto-migration-undo-ownership-20261011-01,compiled,exclusive_undo,16,176,48,32,48,16,16,16,16,16,32,16,0,16,16,0,0,16,0,16,16,0,0
+proto-migration-undo-ownership-20261011-01,compiled,return_first,16,144,32,32,32,0,0,16,16,16,32,0,16,16,16,0,0,16,0,16,16,0,0
