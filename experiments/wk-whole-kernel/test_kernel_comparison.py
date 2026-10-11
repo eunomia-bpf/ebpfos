@@ -104,5 +104,17 @@ class KernelComparison(unittest.TestCase):
         self.assertIn('L1 gained admitted,b,1',csv)
         self.assertLess(len(csv.encode()),1_000_000)
 
+    def test_paired_publication_replaces_context_delta_without_growing_page(self):
+        status=('# Whole-image batch\n\nLast completed run.\n\n'
+                'Compiler/image-context delta versus `previous`: host fixture.\n\n'
+                '| Normalized cause | Functions |\n|---|---:|\n'
+                '| dependency not compiled | 1 |\n')
+        run.packed(self.l1/'STATUS.md.gz',status.encode())
+        comparison.publish(self.stock,self.l1,SimpleNamespace(packed=run.packed,HERE=self.l1))
+        text=(self.l1/'STATUS.md').read_text()
+        self.assertNotIn('Compiler/image-context delta versus ',text)
+        self.assertIn('Stock/L1 comparison',text)
+        self.assertEqual(len(text.splitlines()),len(status.splitlines()))
+
 
 if __name__ == '__main__':unittest.main()

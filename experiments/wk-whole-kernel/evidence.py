@@ -104,6 +104,13 @@ def render(name, data):
         if value is not None: row('original functions',metric,value)
     for metric,value in summary.get('auxiliary',{}).items():row('auxiliary functions',metric,value)
     for metric,value in summary.get('delta',{}).items():row('delta versus '+summary.get('previous','recorded prior'),metric,value)
+    transition = summary.get('input_transition')
+    if transition:
+        section = 'compiler/image-context delta versus '+transition['previous']
+        for metric, change in transition['gradient_delta'].items():
+            for direction, value in change.items():row(section, metric+' '+direction, value)
+        for arm in ('previous','current'):
+            row('compiler/image-context comparison', arm+'_image', transition[arm+'_image'], 'image')
     if comparison:
         for arm in ('stock','l1'):
             for metric,value in comparison[arm+'_counts'].items():
@@ -182,6 +189,13 @@ def render(name, data):
             text += 'This compares a frozen compiler snapshot with a changed plugin artifact; it does not isolate every heuristic inside that plugin.\n\n'
         else:
             text += 'Multiple compiler changes prevent per-rule attribution.\n\n'
+    if transition:
+        text += f'Compiler/image-context delta versus `{transition["previous"]}`: '+', '.join(
+            f'{metric} {change["net"]:+d} ({change["gained"]} gained/{change["lost"]} lost)'
+            for metric,change in transition['gradient_delta'].items())+'. '
+        text += ('Canonical IR/source BTF match, but verifier context changed and compiler artifacts may also differ. '
+                 'This is not an isolated compiler-rule or kernel-effect measurement. '
+                 'The CSV retains both image identities and gained/lost counts; full named verdicts remain in the compressed tables.\n\n')
     if incremental:
         text += f'The recorded pre-report cache clock is {incremental.get("pre_report_seconds")} seconds; '
         text += 'it excludes later report/audit/publication work and is not a single-rule end-to-end timing.\n\n'

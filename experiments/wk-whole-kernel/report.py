@@ -359,6 +359,13 @@ def comparison_inputs(identity):
             for name in ('linked-ir.bc', 'vmlinux.btf', 'image.bzImage')}
 
 
+def canonical_source_inputs(identity):
+    inputs = identity['input']
+    if 'source_btf' not in inputs:
+        return None
+    return {name: inputs[name] for name in ('linked-ir.bc', 'source_btf')}
+
+
 def history_archives(results):
     """Stream compact comparison archives, including externally bundled history."""
     results = Path(results); present = set()
@@ -407,6 +414,31 @@ def previous_reports(results, before, inputs=None):
         if not data['diagnostic'] and not data.get('benchmark'): reports[path.parent.name] = data
     return [reports[name] for name in sorted(reports)
             if inputs is None or reports[name].get('comparison_inputs') == inputs]
+
+
+def previous_source_report(results, before, canonical):
+    """Find the latest production context without scanning every archived table."""
+    for data in reversed(previous_reports(results, before)):
+        if 'canonical_source_inputs' not in data:
+            path = Path(results)/Path(data['raw']).name/'identity.json.gz'
+            identity = None
+            if path.exists():
+                with gzip.open(path, 'rt') as stream: identity = json.load(stream)
+            else:
+                for name, archive in history_archives(results):
+                    if name != Path(data['raw']).name: continue
+                    for member in archive:
+                        if member.name == 'identity.json.gz':
+                            with gzip.open(archive.extractfile(member), 'rt') as stream:
+                                identity = json.load(stream)
+                            break
+                    break
+            if identity is None: continue
+            data['canonical_source_inputs'] = canonical_source_inputs(identity)
+            data['comparison_inputs'] = comparison_inputs(identity)
+        if data['canonical_source_inputs'] == canonical:
+            return data
+    return None
 
 
 def gradient_sets(rows, names=None):
@@ -546,6 +578,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     summary['own_body_statuses'] = dict(Counter(r['own_body_verdict'] for r in rows))
     with gzip.open(run/'identity.json.gz','rt') as stream: identity = json.load(stream)
     summary['comparison_inputs'] = comparison_inputs(identity)
+    summary['canonical_source_inputs'] = canonical_source_inputs(identity)
     summary['measurement_protocol'] = identity.get('measurement_protocol',dict(verifier_log_level=1,section_layout='native labels retained'))
     repair = run/'measurement-driver-repair.json.gz'
     if repair.exists():
@@ -569,6 +602,13 @@ def publish(run, rows, inventory, limit, auxiliary=()):
             if summary['measurement_protocol']['section_layout'] != old_protocol['section_layout']:
                 changes.append('ordinary BPF sections let libbpf link native init/function/data sections')
             summary['measurement_repair'] = '; '.join(changes)+'. Source bodies and prototypes are unchanged'
+    elif not limit and summary['canonical_source_inputs']:
+        old = previous_source_report(ROOT/'results', run.name, summary['canonical_source_inputs'])
+        if old:
+            summary['input_transition'] = dict(previous=old['raw'],
+                gradient_delta=gradient_delta(rows, ROOT/old['raw']),
+                previous_image=old['comparison_inputs']['image.bzImage'],
+                current_image=summary['comparison_inputs']['image.bzImage'])
     if prior_report and prior_report.get('measurement') != 'per-subprogram':
         summary['attribution_delta'] = {key:summary[key]-prior_report[key]
                                        for key in ['admitted','closure_complete']}
@@ -590,6 +630,12 @@ def publish(run, rows, inventory, limit, auxiliary=()):
         header += 'Delta from previous full run on the same IR/BTF/guest image: '+ '; '.join(
             f'{labels[key]} {value["net"]:+d} ({value["gained"]} gained/{value["lost"]} lost)'
             for key,value in summary['gradient_delta'].items())+'. No per-rule attribution.\n\n'
+    elif 'input_transition' in summary:
+        transition = summary['input_transition']
+        labels = dict(compiled='compiled', admitted='own-body admitted', closure_complete='closure-complete')
+        header += 'Compiler/image-context delta versus `'+Path(transition['previous']).name+'`: '+ '; '.join(
+            f'{labels[key]} {value["net"]:+d} ({value["gained"]} gained/{value["lost"]} lost)'
+            for key,value in transition['gradient_delta'].items())+'. Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.\n\n'
     elif not limit:
         header += 'First full run on this IR/BTF/guest image; no comparable prior delta.\n\n'
     if 'measurement_repair' in summary:

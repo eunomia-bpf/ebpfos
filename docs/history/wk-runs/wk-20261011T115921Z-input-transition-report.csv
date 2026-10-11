@@ -1,0 +1,18 @@
+scope,metric,value,raw_source
+host reporting readback,scope,"""host metadata readback only; current compilation/KVM counts remain pending""",input-transition-report/readback.json.gz
+host reporting readback,current_run,"""wk-20261011T115921Z""",input-transition-report/readback.json.gz
+host reporting readback,current_source,"{""linked-ir.bc"": ""d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea"", ""source_btf"": ""2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798""}",input-transition-report/readback.json.gz
+host reporting readback,current_image,"""5249affa16bb2b5be23864d6b51ab0e0a46ea502af1b1058550bf12f4bc42570""",input-transition-report/readback.json.gz
+host reporting readback,same_image_prior_count,0,input-transition-report/readback.json.gz
+host reporting readback,selected_production_prior,"""results/wk-20261011T081925Z""",input-transition-report/readback.json.gz
+host reporting readback,prior_source,"{""linked-ir.bc"": ""d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea"", ""source_btf"": ""2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798""}",input-transition-report/readback.json.gz
+host reporting readback,prior_image,"""29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58""",input-transition-report/readback.json.gz
+host reporting readback,prior_counts,"{""admitted"": 2957, ""closure_complete"": 2735, ""compiled"": 17217}",input-transition-report/readback.json.gz
+host reporting readback,selection_seconds,19.125085187144578,input-transition-report/readback.json.gz
+host reporting readback,host_tests,201,input-transition-report/readback.json.gz
+host reporting readback,host_tests_seconds,3.177,input-transition-report/readback.json.gz
+host reporting readback,focused_tests,11,input-transition-report/readback.json.gz
+host reporting readback,focused_tests_seconds,0.04,input-transition-report/readback.json.gz
+host reporting readback,old_control_expected_missing_transition,true,input-transition-report/readback.json.gz
+prior reporter host control,expected omission,input_transition absent,input-transition-report/prior-reporter-control.log.gz
+initial old-function host control,actual failure,copied globals bypass mocks; census archive absent,input-transition-report/prior-reporter-control-before.log.gz

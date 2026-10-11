@@ -1,0 +1,122 @@
+"""Host reporting controls; these fixtures are not execution evidence."""
+import csv
+import gzip
+import io
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from evidence import render
+import report
+from retention import preserve_metadata
+
+
+class InputTransitions(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.results = self.root/'results'
+        self.results.mkdir()
+        self.identity = dict(input={'linked-ir.bc':'canonical-ir', 'source_btf':'source-types',
+            'vmlinux.btf':'descriptor-old', 'image.bzImage':'image-old'},
+            measurement_protocol=dict(verifier_log_level=2, section_layout='ordinary BPF sections'))
+        self.before = [self.row(0, 'keep'), self.row(1, 'gain', compiled=False), self.row(2, 'loss')]
+        self.after = [self.row(0, 'keep'), self.row(1, 'gain'), self.row(2, 'loss', admitted=False)]
+
+    def row(self, index, name, compiled=True, admitted=True):
+        admitted = compiled and admitted
+        return dict(id=index, function=name, compiled=compiled, admitted=admitted,
+            closure_complete=admitted, own_body_verdict='admitted' if admitted else 'not_checked',
+            verification='admitted' if admitted else 'not_checked', shared_state_external=True)
+
+    def write(self, folder, name, value):
+        (folder/name).write_bytes(gzip.compress(json.dumps(value).encode()))
+
+    def baseline(self, stamp='000001', identity=None, **extra):
+        folder=self.results/('wk-20261009T'+stamp+'Z'); folder.mkdir()
+        self.write(folder, 'identity.json.gz', identity or self.identity)
+        self.write(folder, 'summary.json.gz', dict(diagnostic=False, raw=str(folder.relative_to(self.root)),
+            compiled=2, admitted=2, closure_complete=2, **extra))
+        with gzip.open(folder/'per-function.jsonl.gz', 'wt') as stream:
+            for row in self.before: stream.write(json.dumps(row)+'\n')
+        return folder
+
+    def publish(self, identity, limit=0):
+        folder=self.results/'wk-20261009T000010Z'; folder.mkdir()
+        self.write(folder, 'identity.json.gz', identity)
+        inventory=[dict(id=str(row['id']), function=row['function'], callees='', indirect='0')
+                   for row in self.after]
+        with patch.object(report, 'ROOT', self.root), patch.object(report, 'HERE', self.root), \
+             patch.object(report, 'idioms', return_value={}), \
+             patch.object(report, 'refresh_failure_diagnostics'), \
+             patch.object(report, 'enrich_compiler_failures'), \
+             patch.object(report, 'failure_clusters', return_value=[]):
+            summary=report.publish(folder, self.after, inventory, limit)
+        with gzip.open(folder/'STATUS.md.gz', 'rt') as stream: page=stream.read()
+        return summary, page
+
+    def test_changed_image_retains_positive_and_negative_gradients_separately(self):
+        self.baseline()
+        # A newer benchmark is not the production baseline.
+        self.baseline('000002', benchmark=True)
+        identity=dict(self.identity, kernel_build='new-l1', input=dict(self.identity['input'],
+            **{'image.bzImage':'image-new', 'vmlinux.btf':'descriptor-new'}))
+        summary, page=self.publish(identity)
+        self.assertNotIn('delta', summary)
+        transition=summary['input_transition']
+        self.assertEqual(transition['previous'], 'results/wk-20261009T000001Z')
+        self.assertEqual(transition['gradient_delta'], {
+            'compiled':dict(net=1, gained=1, lost=0),
+            'admitted':dict(net=0, gained=1, lost=1),
+            'closure_complete':dict(net=0, gained=1, lost=1)})
+        self.assertIn('verifier context changed', page)
+        self.assertIn('No isolated compiler-rule or kernel-effect attribution', page)
+        self.assertNotIn('on the same IR/BTF/guest image:', page)
+        self.assertLessEqual(len(page.splitlines()), 40)
+        self.assertLessEqual(len(page.split()), 800)
+        analysis, table=render('host-fixture', {'summary.json.gz':summary, 'identity.json.gz':identity})
+        records=list(csv.DictReader(io.StringIO(table)))
+        self.assertTrue(any(row['metric']=='admitted lost' and row['value']=='1' for row in records))
+        self.assertTrue(any(row['metric']=='previous_image' and row['value']=='image-old' for row in records))
+        self.assertTrue(any(row['metric']=='current_image' and row['value']=='image-new' for row in records))
+        self.assertIn('not an isolated compiler-rule or kernel-effect measurement', analysis)
+        self.assertLessEqual(len(table.encode()), 1_000_000)
+
+    def test_same_image_retains_existing_comparable_delta(self):
+        self.baseline()
+        summary, page=self.publish(self.identity)
+        self.assertEqual(summary['delta'],dict(compiled=1, admitted=0, closure_complete=0))
+        self.assertNotIn('input_transition', summary)
+        self.assertIn('on the same IR/BTF/guest image:', page)
+
+    def test_unknown_or_changed_canonical_source_is_excluded_after_archival(self):
+        before=self.baseline()
+        history=self.results/'wk-history'; history.mkdir()
+        preserve_metadata(before, history)
+        shutil.rmtree(before)
+        canonical=report.canonical_source_inputs(self.identity)
+        selected=report.previous_source_report(self.results, 'wk-20261009T000010Z', canonical)
+        self.assertEqual(selected['raw'], 'results/wk-20261009T000001Z')
+        for key in ('linked-ir.bc', 'source_btf'):
+            with self.subTest(key=key):
+                self.assertIsNone(report.previous_source_report(self.results,
+                    'wk-20261009T000010Z', dict(canonical, **{key:'changed'})))
+        missing=dict(input={k:v for k,v in self.identity['input'].items() if k!='source_btf'})
+        self.assertIsNone(report.canonical_source_inputs(missing))
+        self.baseline('000002', identity=missing)
+        self.assertEqual(report.previous_source_report(self.results,
+            'wk-20261009T000010Z', canonical)['raw'], 'results/wk-20261009T000001Z')
+
+    def test_diagnostic_prefix_gets_no_context_delta(self):
+        self.baseline()
+        identity=dict(self.identity, input=dict(self.identity['input'], **{'image.bzImage':'new'}))
+        summary, page=self.publish(identity, limit=3)
+        self.assertNotIn('input_transition', summary)
+        self.assertIn('Diagnostic prefix only', page)
+
+
+if __name__ == '__main__': unittest.main()

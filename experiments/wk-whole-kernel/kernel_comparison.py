@@ -114,7 +114,8 @@ def publish(stock, l1, runner):
     paragraphs = status.split('\n\n')
     for n, paragraph in enumerate(paragraphs):
         if paragraph.startswith(('First full run on this IR/BTF/guest image;',
-                                 'Delta from previous full run on the same IR/BTF/guest image:')):
+                                 'Delta from previous full run on the same IR/BTF/guest image:',
+                                 'Compiler/image-context delta versus ')):
             paragraphs[n] = line
             break
     else:

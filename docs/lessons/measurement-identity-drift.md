@@ -228,3 +228,19 @@ reader streams the published compact archive through its complete gzip footer,
 retaining only eleven selected rows, counts and named deltas. Raw
 `results/p-wk-readback-111520-20261011.tar.gz` retains the failed-read observation
 and passing reader. No guest rerun or runtime check was added.
+
+## Prepared-unit recurrence, 2026-10-11
+
+P's [core compiler readback/CSV](../../experiments/p-asm-files/wk-core-compiler-115921-20261011.md)
+reads 22 prior exchange/XOR failures from WK's current compilation. Eighteen
+now compile, but every prepared input IR hash differs from `081925Z`.
+The retained identities and rows therefore support observed compilation
+progress, not an isolated rule delta; all 22 verifier results remain pending.
+No second compiler batch or guest was run.
+
+
+## Reporting across descriptor changes, 2026-10-11
+
+The [WK input-transition report/CSV](../history/wk-runs/wk-20261011T115921Z-input-transition-report.md) retains an observed reporting gap: the new descriptor/image has no same-image baseline, so the old function omitted its prior-production gradient. A separate comparison can retain matching canonical IR/source BTF and named gained/lost counts, provided its changed compiler/verifier context is explicit and it receives no isolated rule or kernel-effect credit. Same-image deltas remain distinct; unknown source context and changed canonical inputs remain excluded. The 201-test host suite passes; current new-image KVM verdicts are pending.
+
+Its initial old/new host control also changed the mocked context accidentally: a copied globals dictionary retained unpatched functions while tests patched the live module. The result was an absent census-archive error rather than the intended old-report omission. The failed recipe/log are preserved; using the live globals reproduces the missing transition and the new reporter passes. Hold the control's mocked context fixed before drawing an old/new conclusion. These are reporting diagnostics, not compiler or KVM failures.
