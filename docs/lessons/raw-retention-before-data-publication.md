@@ -48,6 +48,19 @@ raw recipes remain live. No original observation or published CSV is changed.
 
 ## Root cause
 
+The October 11 [interrupted focused regression recovery and CSV](../history/wk-runs/wk-early-regressions-20261011T002447Z.md)
+records an actual recurrence outside the full-run publisher. Its unfinished
+`results/wk-20261010T181917Z/early-regressions-stock/` child disappeared when
+two-full-run retention retired the published parent. Dedicated diagnostic
+analysis/CSV had not been pushed; original cache-preflight records were lost.
+Surviving preparation contains only a 299-byte BIOS console and zero verdict
+triplets, with no recovered exit status or established process-loss cause.
+The later completed stock table independently admits the three intended
+objects, whose exact verdict keys match; that does not make the interrupted
+guest successful. Focused diagnostics now use independent results roots,
+publish their own analysis/CSV, and retire generated payloads only afterwards.
+Publishing a parent run does not publish unfinished child diagnostics.
+
 The September runner gave disposable binaries/initramfs and irreplaceable attempt output one cleanup lifetime. Its unconditional trap owns the log even after a failed verdict; printing that log is only a possible external capture channel. This is a source-derived risk, unlike an identified missing raw archive. [Whole runner](https://github.com/eunomia-bpf/ebpfos/blob/a33e42c6b7ef6ee12c9dd89b0c9a058b9ac98117/tests/source-state-component/run-kvm.sh).
 
 The successful run's status-publication path and the automatic raw-retention path did not implement the analysis/CSV ordering that the manual interrupted-trial cleanup used. Raw availability could therefore change without the required committed data record. The source repair and refused-publication host control support this diagnosis; this lesson does not claim that an unrecorded KVM run was replayed.
