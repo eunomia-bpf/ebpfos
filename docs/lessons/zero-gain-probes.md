@@ -4,6 +4,18 @@ A probe may be semantically useful yet have no chance of increasing admission in
 
 ## What happened
 
+P's [IRQ context screen/CSV](../../experiments/p-asm-files/irq-context-screen-20261011.md)
+inspects the 133 first CLI/STI failures from WK `081925`. Eleven original
+units distinguish local scope-proof failures from saved flags passed through
+callees or stored in reserved-entry fields. The frozen optimizer retains
+`wake_up_if_idle`'s address-zero exit without a restore; the source contains
+no proved non-null address fact permitting that edge to be discarded.
+Frequency-control restore arms contain computation after STI, but also
+unsafe MSR exception recovery. P withholds a matcher relaxation: it supplies
+neither the missing proof nor the cross-call execution context. Raw host
+diagnostics are `results/p-irq-context-screen-20261011/`; there is no new
+KVM, admission or compiler rule. This recurs within the expected-gain trap.
+
 P's [current all-120 handoff/CSV](../../experiments/p-asm-files/batch-handoff-20261011.md)
 retains eight read-only original source DF probes in
 `results/p-source-df-transfer-20261011/`. Their reported CALL failures occur

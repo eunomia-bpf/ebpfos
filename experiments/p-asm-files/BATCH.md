@@ -5,6 +5,10 @@ bodies / 47 aliases / 38 unavailable, plus five caller variants; no changed
 body statuses or new admission claim. Remaining core assembly requires
 execution/user-access contexts. WK alone supplies whole-image verification.
 
+[IRQ context screen/CSV](irq-context-screen-20261011.md): the 133 first
+CLI/STI failures retain source context or scope-proof requirements. No
+lowering ships; saved flags passed through callees/data fields remain P7.
+
 Current step: [narrow exchange contracts and CSVs](narrow-exchange-contract-20261011.md).
 The two core spin-lock slowpaths now compile; unresolved callees keep both
 unadmitted. All 1,024 native/eBPF KVM family pairs match; two safety controls reject.
