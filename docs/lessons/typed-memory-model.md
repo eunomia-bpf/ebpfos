@@ -154,3 +154,30 @@ the proof. [Native cases and coverage](../history/data/proto-list-tree-writer-ph
 [loaded pointer is scalar](loaded-pointer-is-scalar.md), [percpu delta](percpu-delta.md), [function type safety units](function-type-safety-units.md).
 
 [9dd339fb](https://github.com/eunomia-bpf/ebpfos/commit/9dd339fb)'s 2026-10-10 update integrates the published fault-status and dependent-store observations into the model options; it executes no new test and authorizes no verifier change. The later-in-this-review [warmed-PTE control](pte-fence-versus-tlb-invalidation.md) supplies a separate native distinction: PTE bytes, memory ordering and effective translation are different facts. Type/layout bounds alone establish neither current physical destination nor complete object lifetime. That control tests no compiled KOperation or pointer-store contract and therefore does not select a model option.
+
+## Red-black membership and reuse, 2026-10-11
+
+The [rb-node reuse prototype](../../experiments/proto/rb-node-reuse-phases/analysis.md)
+adds native field-phase observations, not a store-rule implementation. One
+KVM guest completes 732 private, exclusively owned tree cases (seven sizes,
+three insertion orders, every victim, erase/replace), with 2,928 topology,
+parent/color and black-height checks and zero failures. All objects stay live.
+Erase and replacement leave every victim's parent/color and child fields
+unchanged, and all victims still report `RB_EMPTY_NODE == false`. Zeroed
+allocations also report false, despite NULL parent and children.
+
+`RB_CLEAR_NODE` writes the self encoding in all 732 cases; it changes no child
+field. 348 cleared nodes retain at least one child, including 342 with two.
+The source marker test makes both cleared-node walkers return NULL. Reuse
+through `rb_link_node` resets both children to NULL before rebalancing in all
+cases. Selected linked roots have NULL parents in 42 cases; cleared parents
+are self in all cases. `__rb_parent_color` remains an integer encoding.
+
+Membership, the marker, child initialization and readable live tree relations
+are separate facts. Neither detachment nor a self marker grants a fresh-record
+contract, reader exclusion or a typed parent from a nonzero integer. A child
+non-null annotation would conflict with actual link initialization and leaves.
+This extends the earlier phase counterexamples; U owns checked phase inference.
+No universal field fact, BPF admission, concurrent-reader reuse or WK gain.
+[Cases and grouped counts](../../experiments/proto/rb-node-reuse-phases/README.md),
+raw `results/proto-rb-node-reuse-phases-20261011/corrected/`.

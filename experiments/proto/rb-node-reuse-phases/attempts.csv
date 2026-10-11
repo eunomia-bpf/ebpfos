@@ -1,0 +1,3 @@
+attempt,stage,rc,kvm_runs,cases,raw
+initial,module-build,2,0,0,results/proto-rb-node-reuse-phases-20261011/module-build.log.gz
+final,native-guest,0,1,732,results/proto-rb-node-reuse-phases-20261011/corrected/native-serial.log.gz

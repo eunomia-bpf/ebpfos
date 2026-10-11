@@ -82,3 +82,16 @@ build log, failure metadata and runner traceback; the successful guest is
 [50-record CSV](../../experiments/proto/exit-rcu-descendants/measurements.csv)
 keeps the complete diagnostics separate from execution results. This
 recurrence adds no naming rule or verifier claim.
+
+## Private tree membership mask, 2026-10-11
+
+The [red-black reuse prototype](../../experiments/proto/rb-node-reuse-phases/analysis.md)
+repeats the exact `current` collision for a private integer membership mask.
+Its first native Kbuild reports a strict-prototype error, initialization of
+`get_current` as a variable and a non-lvalue assignment; make returns 2 before
+KVM. Renaming the fixture-local mask to `live_mask`, retaining Linux's macro,
+builds successfully. The following one-vCPU native KVM run passes 732 cases
+and 2,928 tree checks. This repair changes no source helper or verifier rule.
+[Attempt CSV](../../experiments/proto/rb-node-reuse-phases/attempts.csv), raw
+`results/proto-rb-node-reuse-phases-20261011/module-build.log.gz` and
+`corrected/`; both attempted source snapshots remain compressed.

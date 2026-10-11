@@ -1,0 +1,7 @@
+operation,order,cases,zero_reports_empty,detached_reports_empty,detached_parent_color_equal,detached_children_equal,cleared_self,cleared_children_equal,cleared_any_child,cleared_two_children,linked_null_parent,replacement_copy,link_leaf_null,link_null_parent,topology_checks,failures
+erase,ascending,122,0,0,122,122,122,122,58,57,7,0,122,1,488,0
+erase,descending,122,0,0,122,122,122,122,58,57,7,0,122,1,488,0
+erase,median_first,122,0,0,122,122,122,122,58,57,7,0,122,1,488,0
+replace,ascending,122,0,0,122,122,122,122,58,57,7,122,122,1,488,0
+replace,descending,122,0,0,122,122,122,122,58,57,7,122,122,1,488,0
+replace,median_first,122,0,0,122,122,122,122,58,57,7,122,122,1,488,0
