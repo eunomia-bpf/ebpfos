@@ -47,3 +47,17 @@ Before adding a spelling rule, enumerate the opcode family, operand widths, flag
 ## Related lessons
 
 [assembly backend residue](assembly-backend-residue.md), [explicit relocations](explicit-relocations.md), [machine flags and atomicity](machine-flags-and-atomicity.md).
+
+## Unused constraints and output spills, 2026-10-11
+
+SC's [timekeeping analysis/CSV](../../experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md)
+retains the actual LLVM constraint inspector in
+`results/sc-clock-constraint-effects-20261011/constraints.log` (later archived).
+LLVM 18 parses `=*rm` as separate `[r][m]` codes; the first candidate looked
+for `[rm]` and left all eight writers unchanged. The corrected MC analysis
+requires operand-independent expansion and a complete memory-free stream,
+then retains complete `elementtype` loads/output spills for either backend
+choice. An empty template alone does not justify discarding its output
+storage. Seven actual timekeeping bodies lose eight false callback writers
+with identical IR; callback, overrun and incomplete-width controls retain
+unknown effects. This is host effect analysis, with no KVM or admission credit.

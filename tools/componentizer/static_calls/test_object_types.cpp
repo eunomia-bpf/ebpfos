@@ -3464,4 +3464,59 @@ int main(int argc,char **argv) {
      verifyModule(intervalModule,&errs()))return 1;
   outs()<<"Closed private scalar inputs and guarded unit induction retain bounded native effects; public, address-taken, unknown inputs, endpoint seeds, skipped endpoints and callback crossings refused: pass\n";
 
+  {
+    Module constraints("unused_operand_effects",context);
+    constraints.setDataLayout(module->getDataLayout());
+    constraints.setTargetTriple("x86_64-pc-linux-gnu");
+    auto *word=Type::getInt64Ty(context);
+    auto *pointer=PointerType::getUnqual(context);
+    auto *physical=StructType::get(word,pointer);
+    auto *object=new GlobalVariable(constraints,physical,false,GlobalValue::InternalLinkage,
+      ConstantAggregateZero::get(physical),"constraint_storage");
+    auto *owner=Function::Create(FunctionType::get(Type::getVoidTy(context),false),
+      GlobalValue::InternalLinkage,"constraint_effects",constraints);
+    IRBuilder<> outputs(BasicBlock::Create(context,"entry",owner));
+    Analysis native(constraints,argv[2],false);
+    int integer=btf__add_int(native.btf.data,"constraint_word",8,0);
+    int prototype=btf__add_func_proto(native.btf.data,integer);
+    int callback=btf__add_ptr(native.btf.data,prototype);
+    int record=btf__add_struct(native.btf.data,"constraint_record",16);
+    if(integer<0 || prototype<0 || callback<0 || record<0 ||
+       btf__add_field(native.btf.data,"data",integer,0,0)<0 ||
+       btf__add_field(native.btf.data,"callback",callback,64,0)<0)return 2;
+    native.objectAssumptions[object]=record;
+    IndirectAnalysis effect(native);
+    auto emit=[&](StringRef code,Value *destination,bool element=true) {
+      auto *assembly=InlineAsm::get(FunctionType::get(outputs.getVoidTy(),{pointer,word},false),
+        code,"=*rm,0,~{memory},~{dirflag},~{fpsr},~{flags}",true);
+      auto *call=outputs.CreateCall(assembly,{destination,outputs.getInt64(0)});
+      if(element)call->addParamAttr(0,Attribute::get(context,Attribute::ElementType,word));
+      return call;
+    };
+    auto *data=outputs.CreateStructGEP(physical,object,0);
+    auto *slot=outputs.CreateStructGEP(physical,object,1);
+    auto *empty=emit("",data),*nop=emit("nop",data),*code=emit("",slot);
+    auto *missing=emit("",data,false);
+    auto *referenced=emit("movq $1, $0",data);
+    auto *implicit=emit("movq %rax, (%rbx)",data);
+    auto *past=emit("",outputs.CreateGEP(outputs.getInt8Ty(),object,outputs.getInt64(16)));
+    auto before=std::string();raw_string_ostream beforeStream(before);constraints.print(beforeStream,nullptr);
+    if(effect.callEffects(empty).writes || effect.callEffects(nop).writes ||
+       !effect.callEffects(code).writes || !effect.callEffects(past).writes ||
+       effect.unusedOperandAssembly(missing) || effect.unusedOperandAssembly(referenced) ||
+       effect.unusedOperandAssembly(implicit))return 1;
+    auto footprint=effect.unusedOperandAssembly(code);
+    if(!footprint || footprint->accesses.size()!=1 || footprint->accesses[0].address!=slot ||
+       footprint->accesses[0].bytes!=8 || !footprint->accesses[0].writes)return 1;
+    json::Object codeWrite,overrunWrite;
+    if(!effect.scopeAssemblyWrite(code,codeWrite) || effect.scopeAssemblyWrite(past,overrunWrite) ||
+       !effect.fields.count({unsigned(record),1}) ||
+       !effect.fields.at({unsigned(record),1}).unknown.count("unresolved_field_write"))return 1;
+    auto after=std::string();raw_string_ostream afterStream(after);constraints.print(afterStream,nullptr);
+    if(before!=after)return 1;
+    missing->eraseFromParent();outputs.CreateRetVoid();
+    if(verifyModule(constraints,&errs()))return 1;
+    outs()<<"Unused mixed operands retain complete output spills: data/decoded NOP accepted; callbacks, overruns, missing widths, operand references and implicit memory remain protected; IR unchanged: pass\n";
+  }
+
 }

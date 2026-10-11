@@ -538,8 +538,50 @@ struct IndirectAnalysis {
        btf_vlen(prototype) || !abiType(a.btf,callee->getReturnType(),prototype->type))return refuse();
     assemblyBodyCalls.emplace(call,callee);return callee;
   }
+  std::optional<ResolvedAssembly> unusedOperandAssembly(CallBase *call) {
+    auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+    if(!assembly || !isa<CallInst>(call) || call->hasOperandBundles() ||
+       assembly->canThrow() || assembly->isAlignStack() || assembly->getDialect()!=InlineAsm::AD_ATT ||
+       Triple(a.m.getTargetTriple()).getArch()!=Triple::x86_64)return {};
+    // Expand with no operand bindings: every reference to an operand must
+    // refuse, rather than selecting one register/memory alternative. Decode
+    // the complete stream through MC; constraint spelling is not a machine
+    // effect. Backend loads/stores for indirect operands are accounted below.
+    std::string source;
+    if(!asm_lifter::expand(assembly->getAsmString(),{},source,true))return {};
+    auto key=std::make_pair(source,0U);auto found=assemblySources.find(key);
+    if(found==assemblySources.end())found=assemblySources.emplace(
+      key,ebpfos::assemblyMemoryEffectsFromSource(source)).first;
+    if(!found->second)return {};
+    auto &machine=*found->second;
+    if(machine.reads || machine.writes || machine.unknownReads || machine.unknownWrites ||
+       machine.requiresNoRedZone || !machine.accesses.empty())return {};
+    ResolvedAssembly result{false,false,{}};unsigned argument=0;
+    for(auto &constraint:assembly->ParseConstraints()) {
+      if(constraint.isMultipleAlternative || constraint.Type==InlineAsm::isLabel)return {};
+      if(!constraint.hasArg())continue;
+      if(argument>=call->arg_size())return {};
+      unsigned index=argument++;auto *value=call->getArgOperand(index);
+      if(!constraint.isIndirect)continue;
+      // An unused output can still be assigned through a backend register
+      // and spilled to its source slot. Retain the complete element width
+      // for every legal choice, including mixed register/memory constraints.
+      for(StringRef code:constraint.Codes)
+        if(code!="m" && code!="o" && code!="V" && code!="r" && code!="q" && code!="R" && code!="l")return {};
+      auto *element=call->getParamElementType(index);
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+         !element || !element->isSized())return {};
+      auto bytes=a.m.getDataLayout().getTypeStoreSize(element);
+      if(bytes.isScalable() || !bytes.getFixedValue())return {};
+      bool writes=constraint.Type==InlineAsm::isOutput;
+      result.accesses.push_back({value,bytes.getFixedValue(),0,!writes,writes,true});
+    }
+    if(argument!=call->arg_size())return {};
+    return result;
+  }
   std::optional<ResolvedAssembly> resolvedAssembly(CallBase *call) {
-    if(!call->isInlineAsm() || !ebpfos::assemblyMemoryEffectsEligible(*call))return {};
+    if(!call->isInlineAsm())return {};
+    if(!ebpfos::assemblyMemoryEffectsEligible(*call))return unusedOperandAssembly(call);
     auto found=assemblyEffects.find(call);
     if(found==assemblyEffects.end()) {
       std::optional<ebpfos::AssemblyMemoryEffects> summary;
@@ -736,7 +778,7 @@ struct IndirectAnalysis {
                 !nonCodeSpan(copy->getRawDest(),bytes,0,copy),{}};
       }
     }
-    if(call->isInlineAsm() && ebpfos::assemblyMemoryEffectsEligible(*call)) {
+    if(call->isInlineAsm()) {
       auto summary=resolvedAssembly(call);
       // The full-image scan already records every effect of a known body.
       // Do not add a second, unknown writer for the CALL instruction itself.
@@ -750,8 +792,8 @@ struct IndirectAnalysis {
           }
         return relevant;
       }
-      auto &encoded=assemblyEffects.at(call);
-      if(encoded)return {encoded->reads,encoded->writes,{}};
+      if(auto found=assemblyEffects.find(call);found!=assemblyEffects.end() && found->second)
+        return {found->second->reads,found->second->writes,{}};
     }
     if(!call->isInlineAsm() && !call->hasOperandBundles()) {
       // Inaccessible memory is disjoint from source callback storage even

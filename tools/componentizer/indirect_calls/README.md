@@ -32,6 +32,15 @@ Unknown parameters, encoded addresses and incomplete registration effects
 also remain open. No set becomes closed merely because its observed members
 are finite. These obligations apply to tracepoint probe storage as well.
 
+When template expansion proves that no operand is referenced, a complete MC
+stream with no memory effects can still have backend loads or output spills
+from indirect constraints. The analysis retains each such operand's full
+`elementtype` width, including register/memory alternatives. Only native
+data spans exclude callback writes; callback slots remain unknown writers.
+Missing widths, operand references, implicit machine memory and overruns
+stay unresolved. This changes effect attribution, preserving the call and
+its ordering attributes.
+
 A fixed local data object can be passed to a private writing helper when its
 complete address uses stay within the actual remaining object extent and its
 stored scalar values derive only from that object's scalar reads or constants.

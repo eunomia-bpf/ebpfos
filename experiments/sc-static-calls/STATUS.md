@@ -1,16 +1,18 @@
 # SC: whole-image call target sets
 
 Latest completed WK `081925`: **17,217 compiled / 2,957 own-body / 2,735
-closure-complete** out of 20,965. First admission cohort on this descriptor
-image; no comparable prior admission delta or per-rule attribution. APIC
+closure-complete** out of 20,965. The completed mixed-input delta is +9
+own-body / +6 closure, with four losses assigned to U's unregistered `locked_or8`; no isolated SC credit. APIC
 read/write remain open, blocking **12,131 / 12,130** overlapping compiled
 closures; clock and firmware-property calls each block **12,126**. Unresolved
-indirect target sets stop **2,186** bodies. [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md).
+indirect target sets stop **2,186** bodies. [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md);
+[named mixed-input delta](../../docs/history/wk-runs/wk-20261011T081925Z-full-delta.md).
 
 Rule ledger (rule → functions newly admitted → differential test):
 
 | Rule | Functions newly admitted | Differential test |
 | --- | --- | --- |
+| Decode operand-independent MC effects and retain complete indirect output spills for all register/memory alternatives | Pending WK; [eight false writers removed in seven timekeeping bodies](CLOCK-CONSTRAINT-EFFECTS-20261011.md), including four CORE sites; APIC/clock remain open | Seven actual bodies LLVM-verified with unchanged IR; existing compiler controls; no KVM |
 | Preserve complete per-CPU read effects | 0 claimed; [candidate withheld](CPU-READ-STAGE-20261011.md): nine later MC writers removed, zero changed sites in five saved WK binding inputs | Five actual CORE bodies LLVM-verified; 11 static/53 indirect compiler groups pass; no KVM |
 | Retain original source variables on per-CPU area operations and validate their exact member offsets before callback-effect discovery | Pending WK; [43 false writers removed across four CORE bodies](CPU-AREA-SOURCE-20261011.md), APIC/clock remain open | Five actual bodies LLVM-verified; source-effect metadata is the only IR difference; compiler controls pass; no KVM |
 | Validate enclosing views and recover source-private caller inputs after hidden-global promotion | 0; [both candidates withheld](CORE-SOURCE-SPANS-20261011.md), all 47 scoped unmatched stores unchanged | Five actual CORE/hub bodies LLVM-verified; no KVM |

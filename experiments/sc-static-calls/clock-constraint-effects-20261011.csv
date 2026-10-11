@@ -1,0 +1,23 @@
+kind,name,before,after,saved_CORE_member,saved_image_roots,evidence
+body,set_normalized_timespec64,2,0,yes,14352,IR unchanged; LLVM verified
+body,ktime_get_ts64,2,1,no,,IR unchanged; LLVM verified
+body,ktime_get_real_ts64,2,1,yes,14352,IR unchanged; LLVM verified
+body,ktime_get_raw_ts64,2,1,no,,IR unchanged; LLVM verified
+body,ktime_get_real_ts64_mg,2,1,yes,14347,IR unchanged; LLVM verified
+body,update_vsyscall,1,0,no,,IR unchanged; LLVM verified
+body,iter_div_u64_rem,2,1,no,,IR unchanged; LLVM verified
+site,set_normalized_timespec64:14,1,0,yes,,full indirect-output width retained; native data span
+site,set_normalized_timespec64:34,1,0,yes,,full indirect-output width retained; native data span
+site,ktime_get_ts64:137,1,0,no,,full indirect-output width retained; native data span
+site,ktime_get_real_ts64:125,1,0,yes,,full indirect-output width retained; native data span
+site,ktime_get_raw_ts64:125,1,0,no,,full indirect-output width retained; native data span
+site,ktime_get_real_ts64_mg:162,1,0,yes,,full indirect-output width retained; native data span
+site,update_vsyscall:79,1,0,no,,full indirect-output width retained; native data span
+site,iter_div_u64_rem:20,1,0,no,,full indirect-output width retained; native data span
+control,initial parsed-constraint candidate,8,8,,,zero sites changed; corrected after constraints.log
+control,static compiler groups,,11,,,pass; host only
+control,indirect compiler groups,,53,,,pass; host only
+WK,081925 own-body,,2957,,,completed WK; no isolated SC credit
+WK,081925 closure-complete,,2735,,,completed WK; new rule pending
+WK,SC-owned admission losses,,0,,,four completed mixed-input losses owned by U
+execution,new KVM or separate-native differential,,0,,,not run; source effect analysis only
