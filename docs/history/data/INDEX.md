@@ -1,6 +1,6 @@
 # Retained result records
 
-Inventory updated 2026-10-11T03:58:16.991616+00:00. 3233 entries.
+Inventory updated 2026-10-11T03:58:27.451077+00:00. 3233 entries.
 
 Recorded retained storage: 26,840,072,192 allocated bytes (24.997 GiB). Raw storage freed and recorded in this inventory: 65,613,893,632 allocated bytes (61.108 GiB).
 
@@ -3242,4 +3242,4 @@ One row per top-level results/ entry, oldest named run first. Dates come from na
 | wk-blob-decode-20261011T030958Z | 3,317,760 | 2026-10-11T03:09:58Z | WK: wk-blob-decode-20261011T030958Z | [wk-blob-decode-20261011T030958Z.md](../../../docs/history/data/wk-blob-decode-20261011T030958Z.md) | [wk-blob-decode-20261011T030958Z.001.csv](../../../docs/history/data/wk-blob-decode-20261011T030958Z.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-typed-store-image-600dcfda3 | 5,730,304 | 2026-10-11T03:56:30.851091+00:00 | WK: wk-typed-store-image-600dcfda3 | [wk-typed-store-image-600dcfda3.md](../../../docs/history/data/wk-typed-store-image-600dcfda3.md) | [wk-typed-store-image-600dcfda3.001.csv](../../../docs/history/data/wk-typed-store-image-600dcfda3.001.csv) | retained WK (excluded from cleanup) (further review retained) |
 | wk-cache | 3,434,196,992 | 2026-10-11T03:57:49.414864+00:00 | WK: wk-cache | [wk-cache.md](../../../docs/history/data/wk-cache.md) | [wk-cache.001.csv](../../../docs/history/data/wk-cache.001.csv) | retained WK (excluded from cleanup) (further review retained) |
-| wk-typed-store-image-10cd39cd2 | 20,480 | 2026-10-11T03:58:01.730141+00:00 | WK: wk-typed-store-image-10cd39cd2 |  |  | retained WK (excluded from cleanup) |
+| wk-typed-store-image-10cd39cd2 | 20,480 | 2026-10-11T03:58:01.730141+00:00 | WK: wk-typed-store-image-10cd39cd2 | [wk-typed-store-image-10cd39cd2.md](../../../docs/history/data/wk-typed-store-image-10cd39cd2.md) | [wk-typed-store-image-10cd39cd2.001.csv](../../../docs/history/data/wk-typed-store-image-10cd39cd2.001.csv) | retained WK (excluded from cleanup) (further review retained) |
