@@ -1,10 +1,11 @@
 # SC: whole-image call target sets
 
-Latest completed WK `052645`: **16,029 compiled / 2,948 own-body / 2,729
-closure-complete** out of 20,965. No per-rule attribution; the published loss
-partition names no SC-owned regression. APIC read/write and clock remain open,
-blocking **10,918 / 10,917 / 10,913** overlapping compiled closures.
-[Complete WK delta](../../docs/history/wk-runs/wk-20261011T052645Z-descriptor-delta.md).
+Latest completed WK `081925`: **17,217 compiled / 2,957 own-body / 2,735
+closure-complete** out of 20,965. First admission cohort on this descriptor
+image; no comparable prior admission delta or per-rule attribution. APIC
+read/write remain open, blocking **12,131 / 12,130** overlapping compiled
+closures; clock and firmware-property calls each block **12,126**. Unresolved
+indirect target sets stop **2,186** bodies. [WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md).
 
 Rule ledger (rule → functions newly admitted → differential test):
 

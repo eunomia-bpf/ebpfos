@@ -30,6 +30,16 @@ not close the set. APIC and clock retain unknown updates/writes. No SC-owned
 admission losses. The completed headline is **2,904 own-body / 2,696
 closure-complete** (+38/+37 overall); gains are not attributed to SC rules.
 
+Latest completed WK `081925`: **17,217 compiled / 2,957 own-body / 2,735
+closure-complete**. APIC read/write block **12,131 / 12,130** overlapping
+compiled roots. Clock (`ktime_get_with_offset`) and firmware properties
+(`fwnode_property_read_int_array`) each block **12,126**; their own failure is
+an unresolved target set. The barrier table contains **2,186** such bodies.
+The CORE/image table above remains the saved `132432` graph; these newer
+compiled-root counts do not replace its population. First admission cohort
+on this descriptor image: no comparable admission-loss partition or isolated
+SC credit. [WK analysis and counts/ranks CSV](../../docs/history/wk-runs/wk-20261011T081925Z.md).
+
 Completed WK `162136` now has **2,910 own-body / 2,699 closure-complete**
 (+6/+3, no losses). Its compiled-closure ranking puts APIC read at **9,146**,
 `do_swap` at **9,146**, `__sort_r` at **9,144** and clock read at **9,142**.

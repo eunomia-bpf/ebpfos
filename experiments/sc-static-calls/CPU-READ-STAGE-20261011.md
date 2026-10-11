@@ -9,8 +9,9 @@ removes nine false writers after that lowering (five in `__schedule`, four in
 `trace_buffer_unlock_commit_regs`), but changes none of the five saved WK
 inputs. `ktime_get_with_offset` has no matching lowered read in either input;
 the pointer-read extension also has zero coverage. Product code is restored.
-APIC/clock remain open; the completed headline stays **2,948 own-body / 2,729
-closure-complete**. No new full run, admission or execution is claimed.
+APIC/clock remain open. The check's completed baseline, WK `052645`, recorded
+**2,948 own-body / 2,729 closure-complete**. No new full run, admission or
+execution is claimed by this check.
 
 [Stage counts](cpu-read-stage-20261011.csv). Raw
 `results/sc-cpu-read-effects-20261011/`, compressed after publication as

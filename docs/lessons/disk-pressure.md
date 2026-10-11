@@ -59,3 +59,14 @@ Check free space and largest owned outputs before expensive work. Compress or pr
 ## Related lessons
 
 [canonical inputs tmp](canonical-inputs-tmp.md), [duplicate image batches](duplicate-image-batches.md), [stale output files](stale-output-files.md).
+
+## Compressed archive verification, 2026-10-11
+
+The [SC read-stage check/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+first enumerated a gzip tar and extracted members in manifest order; that
+random-access integrity scan was interrupted without a verdict. Iterating
+`tarfile` in `r|gz` mode verified all 3,499 files and two links in 1.702 seconds
+in one pass. The old attempt and streaming observation are retained in
+`results/sc-cpu-read-effects-20261011.tar.gz`. Compressed evidence can be
+checked sequentially against the same hashes without repeated decompression;
+raw retirement still waits for pushed analysis/CSV and complete verification.
