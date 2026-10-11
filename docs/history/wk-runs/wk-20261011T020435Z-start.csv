@@ -35,3 +35,11 @@ subsequent controller absence,successor_pgid,2549853,observation,controller-disa
 subsequent controller absence,successor_stdin,/dev/null,observation,controller-disappearance.json.gz
 subsequent controller absence,sequential_request_pending,True,observation,controller-disappearance.json.gz
 subsequent controller absence,old_attempt_abandoned,True,observation,controller-disappearance.json.gz
+abandoned build retirement,scope,abandoned pre-compilation build retirement after analysis/CSV push,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,removed_build,.build/wk-whole-kernel/20261011T020435Z,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,regular_files,39,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,regular_bytes,166523421,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,elapsed_seconds,0.037983158603310585,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,partial_raw_retained,True,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,successor_build_untouched,True,observation,abandoned-build-retirement.json.gz
+abandoned build retirement,canonical_inputs_untouched,True,observation,abandoned-build-retirement.json.gz
