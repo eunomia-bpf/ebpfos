@@ -63,7 +63,8 @@ def guests():
  print(out['matrix.log'].decode(),flush=True);print(out['execution.log'].decode()[-3000:],flush=True)
  rows=[]
  for name,admit,error in re.findall(r'ARITH_CASE name=(\S+) admitted=(\d+) errno=(\d+)',out['matrix.log'].decode()):
-  log=out[name+'.verifier'].decode();messages='; '.join(l for l in log.splitlines() if any(x in l for x in ['processed ','invalid ','authority','pointer store:','permission','not a BTF','outside','R1 type=','expected=','prohibited','unbounded','off=','unsupported']))
+  log=out[name+'.verifier'].decode();messages='; '.join(l for l in log.splitlines() if any(x in l for x in ['processed ','invalid ','authority','pointer store:','permission','not a BTF','outside','R1 type=','expected=','prohibited','unbounded','off=','unsupported','cannot ','disallowed']))
+  if not log.strip():messages='empty verifier log; load errno '+error
   rows.append(dict(scope='load-only matrix',function=name,stage='verifier',admitted=int(admit),errno=int(error),executed=0,message=messages,raw=str(RAW.relative_to(R))))
  for r in selected:
   n=byname[r['function']];v=json.loads(out[n+'.json']);log=out[n+'.verifier'].decode();messages='; '.join(l for l in log.splitlines() if any(x in l for x in ['processed ','invalid ','authority','pointer store:','not registered','safe for any','unbounded']))
@@ -71,6 +72,9 @@ def guests():
   names=[bytes.fromhex(name[9:]).decode() if name.startswith('__wk_btf_') else name for name in re.findall(r"^Func#\d+ \('([^']+)'\) is safe for any args that match its prototype",log,re.M)]
   own=r['function'] in names
   rows.append(dict(scope='canonical focused named body',function=r['function'],stage=v['stage'],admitted=int(own),errno=v.get('errno',0),executed=0,message=messages,raw=str(RAW.relative_to(R))))
+ log=out['source.verifier'].decode()
+ messages='; '.join(l for l in log.splitlines() if 'safe for any args' in l or 'processed ' in l)
+ rows.append(dict(scope='original instruction-family source global',function='store_test',stage='verifier',admitted=int(out['execution.rc'].strip()==b'0'),errno=0,executed=int(out['execution.rc'].strip()==b'0'),message=messages,raw=str(RAW.relative_to(R))))
  table('verdicts',rows)
  assert out['matrix.rc'].strip()==b'0' and out['execution.rc'].strip()==b'0',(out['matrix.log'],out['execution.log'])
  native=h.guest('native',C/'image.bzImage','/native > /output/effects.csv 2> /output/execution.log\necho $? > /output/execution.rc',[(B/'native','native')])
