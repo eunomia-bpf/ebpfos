@@ -1,0 +1,584 @@
+member,line_in_preview,record,key,value
+v-dynptr-unused-20261011/commands.json,0,json,.length,4
+v-dynptr-unused-20261011/commands.json,0,json,[0].label,baseline-driver
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv.length,9
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[0],/workspaces/repository/.build/v-dynptr-unused-20261011/driver
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[1],--input
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[2],/workspaces/repository/.build/v-dynptr-unused-20261011/baseline/types.bc
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[3],--entry
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[4],bpf_dynptr_from_skb_rdonly
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[5],--btf
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[7],--out
+v-dynptr-unused-20261011/commands.json,0,json,[0].argv[8],/workspaces/repository/.build/v-dynptr-unused-20261011/baseline/driver.bc
+v-dynptr-unused-20261011/commands.json,0,json,[0].rc,0
+v-dynptr-unused-20261011/commands.json,0,json,[1].label,baseline-object
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv.length,7
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[0],llc-18
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[1],-mtriple=bpf
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[2],-mcpu=v3
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[3],-filetype=obj
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[4],/workspaces/repository/.build/v-dynptr-unused-20261011/baseline/driver.bc
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[5],-o
+v-dynptr-unused-20261011/commands.json,0,json,[1].argv[6],/workspaces/repository/.build/v-dynptr-unused-20261011/baseline/load.o
+v-dynptr-unused-20261011/commands.json,0,json,[1].rc,0
+v-dynptr-unused-20261011/commands.json,0,json,[2].label,candidate-driver
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv.length,9
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[0],/workspaces/repository/.build/v-dynptr-unused-20261011/driver
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[1],--input
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/types.bc
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[3],--entry
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[4],bpf_dynptr_from_skb_rdonly
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[5],--btf
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[6],/workspaces/canonical/20261006-2d3e88d9f/vmlinux.btf
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[7],--out
+v-dynptr-unused-20261011/commands.json,0,json,[2].argv[8],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/driver.bc
+v-dynptr-unused-20261011/commands.json,0,json,[2].rc,0
+v-dynptr-unused-20261011/commands.json,0,json,[3].label,candidate-object
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv.length,7
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[0],llc-18
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[2],-mcpu=v3
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[3],-filetype=obj
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[4],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/driver.bc
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[5],-o
+v-dynptr-unused-20261011/commands.json,0,json,[3].argv[6],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/load.o
+v-dynptr-unused-20261011/commands.json,0,json,[3].rc,0
+v-dynptr-unused-20261011/wk-identity.json,0,json,source_key,707a85dd1a3d15903337573b7356c01cdaa10e1958a0ca6b32065eec7de70786
+v-dynptr-unused-20261011/wk-identity.json,0,json,input.linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+v-dynptr-unused-20261011/wk-identity.json,0,json,input.vmlinux.btf,e13e42b7c001378deba22f098e7eebb65dafe11b3553434631d55e79017c8caf
+v-dynptr-unused-20261011/wk-identity.json,0,json,input.image.bzImage,2c01257669eaa8e031f08b74790628626bd6a1b57a1f5248620a2f4911e3ca58
+v-dynptr-unused-20261011/wk-identity.json,0,json,input.p-source-table.tsv,4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f
+v-dynptr-unused-20261011/wk-identity.json,0,json,input.linker.map,d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7
+v-dynptr-unused-20261011/wk-identity.json,0,json,input.source_btf,2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.clamp.so,84c43162518acf8f43c856d2850eb8a5101c33cbc79be535a3241df32a49fd49
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.roundtrips.so,78bbd0893fddb8404f1cda47acc6d2b46c7710d4b08baaaef9352f097f64f47c
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.tables.so,6b93db6e9d11feda03c42af04118dad35e5f03fb515af3f83cec2ae37b4e4d6e
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.types.so,dcda3175d93e943f390b9fc2a8df6dbf1d752cfd531e9da87fe927560db9b258
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.memory.so,0199bababd227f70013d6f06f2c2b946bc7e83c14b7148b0cb67cdf194860b93
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.returns.so,87a5ab519d6e5146352e1ac8b5be6bb820303f0fb306c221ccfaff9bdf12937c
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.scalar-switches.so,64b6b872b9f8d3ed0fbb78323facf12c58700f263296e3d33d8b267f9ce1568a
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.fences.so,b97e8f36e7e295de1fbac8809c424ff81b1f8a9e11d1413e85e7fa5cc1ae6a23
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.kop-bindings.so,f0fd9cb711fecd83195969093cdf0a56e0930efc1fe7ee9aa87e140dec27daf9
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.loader,9458bae607de450fc70208e9bef8a1545916a91344da22e7a3fc1e876f1330e4
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.linker,35e8539bc005a836dab681b985dccd125737abc75c4dda9782f8981f0dc9b970
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.asm-files.so,3da790638d71ff3880f51b2fa3c6699c78e3768b3390f1f0fdba0e137e4c9fc0
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.field_authority_load.o,3205938cd7152bd9fef255f21d9d79fc7562a8f0cee48c524381515e777d8e30
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.wide-integers.so,f206a350cbc5cb8251e023deb06069676b9af4ce03e8789205027530a0b2e784
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.loop-counts.so,fcdfd7aa2c4b9b276eff11a330984bfa65d2b701e06ada0ade92c848f1b9fc7a
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.cttz.so,bb763a84bab88aab597b7950349d1d3bd1aeff2e015ae4942b83cedddcb61650
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.bindings.so,fffe160611b70f955bb2832cf1e2d1a47199eb38ce0870ab7cbe87cb0eba6838
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.arg-packets.so,050ba67b6d4ecd8cc0ec1580584027904fa488e2aeda29475037a9a5806e593e
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.subprograms.so,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.offsets.so,e822c249e275e2fa914fac375fe428241c54230cb9329a9f2a826f047fce4aae
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.abi.so,ef68b99dc052a90dbbb3c1976e3b7b10153d896426e992d591ebe97fd3ffe1ca
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.induction.so,69035171dceb93bc9f9896b3a732755cd30541dee17842636e135302a1f6248f
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.field_authority.o,4f437d25ef7f6b5d91687850bcf8a77cb5ebb266d8f747dc4114fb8a4494af70
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.result-codec,e93c344b4ef1f1ea662f9b1a6811f5af59a1f10605b72ee6bda470e2aa21bb55
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.units,884e5a75856985ead9403933531f440fb0cbb0037fb166811a10f3005e6fd7cd
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.driver,e0d773e70ad77c73ac4f0e7a8209688eb3c58ac61387e1caa85500928a0e12f6
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.rounded.so,cc780dad1332030ad71e535a4cd3cf5411722b000fcb993190e673a52b4bab47
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.bounds.so,4978e0d0b0ce38e02c08f88a3c13204aeee188bcd24f4b27b1fdedf187accef6
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.assembly.so,f526809a5a53d78255fda8d42a722c614d4f90f8414d5b96c8d22b6081a10565
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.identities.so,2f7e1364d0868c6a6362468fbe13070096635b9b0d91a766528fb8c18d5a93f3
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.field-tool,af0fd86c04f27644fc1a373792dec8fca83173019f68c2d6051265ffe9c22707
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.sections.so,9242f575ad126e11c280495e60c0dceabf657db02dc63a125ea6584cd0c2520f
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler.scaled.so,25f28d25f351c94f1fa9b2df5d4324ce9e802d68a241a11a6980a676e0dc1a39
+v-dynptr-unused-20261011/wk-identity.json,0,json,kernel_build,/workspaces/repository/.build/wk-typed-store-094d11884/image
+v-dynptr-unused-20261011/wk-identity.json,0,json,llvm,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-dynptr-unused-20261011/wk-identity.json,0,json,git,7fef4444871fba1bca0d7227544dbb182bedd96d
+v-dynptr-unused-20261011/wk-identity.json,0,json,measurement_protocol.verifier_log_level,2
+v-dynptr-unused-20261011/wk-identity.json,0,json,measurement_protocol.section_layout,ordinary BPF sections
+v-dynptr-unused-20261011/wk-identity.json,0,json,compiler_snapshot,null
+v-dynptr-unused-20261011/wk-identity.json,0,json,stock_baseline,null
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages.length,7
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0][0],idioms
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0][1].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0][1][0],sections
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0][1][1],clamp
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0][1][2],fences
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[0][2],"u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify"
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[1].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[1][0],assembly
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[1][1].length,2
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[1][1][0],kop-bindings
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[1][1][1],assembly
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[1][2],"ebpfos-koperation-bindings,p-x86-lower,verify"
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][0],optimize
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][1].length,5
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][1][0],memory
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][1][1],bounds
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][1][2],cttz
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][1][3],returns
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][1][4],offsets
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[2][2],"ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>"
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[3].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[3][0],memory-lowering
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[3][1].length,1
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[3][1][0],assembly
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[3][2],p-x86-memory-lower
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][0],refine
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1].length,8
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][0],induction
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][1],loop-counts
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][2],scaled
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][3],rounded
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][4],identities
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][5],roundtrips
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][6],tables
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][1][7],scalar-switches
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[4][2],"function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),verify"
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][0],types
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1].length,6
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1][0],types
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1][1],abi
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1][2],arg-packets
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1][3],subprograms
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1][4],fences
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][1][5],wide-integers
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[5][2],"ebpfos-bpf-fences,ebpfos-wide-integers,ebpfos-btf-object-types,ebpfos-abi-debug,ebpfos-scalar-arg-packets,ebpfos-component-subprograms,verify"
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[6].length,3
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[6][0],assembly-requirements
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[6][1].length,1
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[6][1][0],assembly
+v-dynptr-unused-20261011/wk-identity.json,0,json,lowering_stages[6][2],"p-x86-require-lowered,verify"
+v-dynptr-unused-20261011/wk-row.json,0,json,run,20261011T020934Z
+v-dynptr-unused-20261011/wk-row.json,0,json,id,8643
+v-dynptr-unused-20261011/wk-row.json,0,json,function,bpf_dynptr_from_skb_rdonly
+v-dynptr-unused-20261011/wk-row.json,0,json,compiled,True
+v-dynptr-unused-20261011/wk-row.json,0,json,admitted,False
+v-dynptr-unused-20261011/wk-row.json,0,json,closure_complete,False
+v-dynptr-unused-20261011/wk-row.json,0,json,own_body_verdict,not_checked
+v-dynptr-unused-20261011/wk-row.json,0,json,cause,btf_prototype: arg## has invalid combination of tags
+v-dynptr-unused-20261011/wk-row.json,0,json,owner,V
+v-dynptr-unused-20261011/wk-row.json,0,json,lost,True
+v-dynptr-unused-20261011/wk-row.json,0,json,input_ir_hash,8af57371c1788d6b5964ed19826fddded3f48559885993301f6abe5f18696635
+v-dynptr-unused-20261011/wk-row.json,0,json,instructions,2
+v-dynptr-unused-20261011/wk-row.json,0,json,load_instructions,11
+v-dynptr-unused-20261011/wk-row.json,0,json,stock_verifier_attempted,True
+v-dynptr-unused-20261011/wk-row.json,0,json,verifier_message,arg#2 has invalid combination of tags
+v-dynptr-unused-20261011/failed-static-build.log,2,observation,text,/usr/bin/ld: failed to set dynamic section sizes: bad value
+v-dynptr-unused-20261011/failed-static-build.log,3,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+v-dynptr-unused-20261011/failed-library-alias-build.log,2,observation,text,clang++-18: error: linker command failed with exit code 1 (use -v to see invocation)
+v-dynptr-unused-20261011/scoped.json,0,json,.length,2
+v-dynptr-unused-20261011/scoped.json,0,json,[0].label,baseline
+v-dynptr-unused-20261011/scoped.json,0,json,[0].stage,compiled
+v-dynptr-unused-20261011/scoped.json,0,json,[0].diagnostic,
+v-dynptr-unused-20261011/scoped.json,0,json,[1].label,candidate
+v-dynptr-unused-20261011/scoped.json,0,json,[1].stage,compiled
+v-dynptr-unused-20261011/scoped.json,0,json,[1].diagnostic,
+v-dynptr-unused-20261011/named-loads.json,0,json,0.rc,-22
+v-dynptr-unused-20261011/named-loads.json,0,json,0.errno,22
+v-dynptr-unused-20261011/named-loads.json,0,json,0.stage,load
+v-dynptr-unused-20261011/named-loads.json,0,json,0.load_instructions,11
+v-dynptr-unused-20261011/named-loads.json,0,json,0.global_functions,0
+v-dynptr-unused-20261011/named-loads.json,0,json,0.verifier_log,"arg#2 has invalid combination of tags
+Caller passes invalid args into func#1 ('__wk_btf_6270665f64796e7074725f66726f6d5f736b625f72646f6e6c79')
+processed 5 insns (limit 1000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+v-dynptr-unused-20261011/named-loads.json,0,json,0.libbpf_log,"libbpf: elf: skipping unrecognized data section(20) .eh_frame
+libbpf: elf: skipping relo section(21) .rel.eh_frame for section(20) .eh_frame
+libbpf: prog '__wk_load_test': BPF program load failed: -EINVAL
+libbpf: prog '__wk_load_test': failed to load: -EINVAL
+libbpf: failed to load object '/objects/0.o'
+"
+v-dynptr-unused-20261011/named-loads.json,0,json,1.rc,0
+v-dynptr-unused-20261011/named-loads.json,0,json,1.errno,22
+v-dynptr-unused-20261011/named-loads.json,0,json,1.stage,load
+v-dynptr-unused-20261011/named-loads.json,0,json,1.load_instructions,13
+v-dynptr-unused-20261011/named-loads.json,0,json,1.global_functions,2
+v-dynptr-unused-20261011/named-loads.json,0,json,1.verifier_log,processed 10 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+v-dynptr-unused-20261011/named-loads.json,0,json,1.libbpf_log,"libbpf: elf: skipping unrecognized data section(20) .eh_frame
+libbpf: elf: skipping relo section(21) .rel.eh_frame for section(20) .eh_frame
+"
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,base,6b54bf11b5c3933c62bcd806728c5a0079af2eb2
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv.length,24
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[0],clang++-18
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[1],-O2
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[2],-shared
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[3],-fPIC
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[4],-I/usr/lib/llvm-18/include
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[5],-std=c++17
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[6],-fno-exceptions
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[7],-funwind-tables
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[8],-D_GNU_SOURCE
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[9],-D__STDC_CONSTANT_MACROS
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[10],-D__STDC_FORMAT_MACROS
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[11],-D__STDC_LIMIT_MACROS
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[12],-L/usr/lib/llvm-18/lib
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[13],-lLLVM-18
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[14],-std=c++17
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[15],-I
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[16],kernel/tools/lib
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[17],.build/v-dynptr-unused-20261011/compiler/tools/componentizer/btf_type_pass.cpp
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[18],-lbpf
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[19],-lelf
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[20],-lz
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[21],-lzstd
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[22],-o
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,argv[23],.build/v-dynptr-unused-20261011/candidate/types.so
+v-dynptr-unused-20261011/failed-library-alias-build.json,0,json,rc,1
+v-dynptr-unused-20261011/failed-static-build.json,0,json,base,6b54bf11b5c3933c62bcd806728c5a0079af2eb2
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv.length,24
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[0],clang++-18
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[1],-O2
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[2],-shared
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[3],-fPIC
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[4],-I/usr/lib/llvm-18/include
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[5],-std=c++17
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[6],-fno-exceptions
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[7],-funwind-tables
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[8],-D_GNU_SOURCE
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[9],-D__STDC_CONSTANT_MACROS
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[10],-D__STDC_FORMAT_MACROS
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[11],-D__STDC_LIMIT_MACROS
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[12],-L/usr/lib/llvm-18/lib
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[13],-lLLVM-18
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[14],-std=c++17
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[15],-I
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[16],kernel/tools/lib
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[17],.build/v-dynptr-unused-20261011/compiler/tools/componentizer/btf_type_pass.cpp
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[18],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[19],-lelf
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[20],-lz
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[21],-lzstd
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[22],-o
+v-dynptr-unused-20261011/failed-static-build.json,0,json,argv[23],.build/v-dynptr-unused-20261011/candidate/types.so
+v-dynptr-unused-20261011/failed-static-build.json,0,json,rc,1
+v-dynptr-unused-20261011/build.json,0,json,base,6b54bf11b5c3933c62bcd806728c5a0079af2eb2
+v-dynptr-unused-20261011/build.json,0,json,argv.length,24
+v-dynptr-unused-20261011/build.json,0,json,argv[0],clang++-18
+v-dynptr-unused-20261011/build.json,0,json,argv[1],-O2
+v-dynptr-unused-20261011/build.json,0,json,argv[2],-shared
+v-dynptr-unused-20261011/build.json,0,json,argv[3],-fPIC
+v-dynptr-unused-20261011/build.json,0,json,argv[4],-I/usr/lib/llvm-18/include
+v-dynptr-unused-20261011/build.json,0,json,argv[5],-std=c++17
+v-dynptr-unused-20261011/build.json,0,json,argv[6],-fno-exceptions
+v-dynptr-unused-20261011/build.json,0,json,argv[7],-funwind-tables
+v-dynptr-unused-20261011/build.json,0,json,argv[8],-D_GNU_SOURCE
+v-dynptr-unused-20261011/build.json,0,json,argv[9],-D__STDC_CONSTANT_MACROS
+v-dynptr-unused-20261011/build.json,0,json,argv[10],-D__STDC_FORMAT_MACROS
+v-dynptr-unused-20261011/build.json,0,json,argv[11],-D__STDC_LIMIT_MACROS
+v-dynptr-unused-20261011/build.json,0,json,argv[12],-L/usr/lib/llvm-18/lib
+v-dynptr-unused-20261011/build.json,0,json,argv[13],-lLLVM-18
+v-dynptr-unused-20261011/build.json,0,json,argv[14],-std=c++17
+v-dynptr-unused-20261011/build.json,0,json,argv[15],-I
+v-dynptr-unused-20261011/build.json,0,json,argv[16],kernel/tools/lib
+v-dynptr-unused-20261011/build.json,0,json,argv[17],.build/v-dynptr-unused-20261011/compiler/tools/componentizer/btf_type_pass.cpp
+v-dynptr-unused-20261011/build.json,0,json,argv[18],-l:libbpf.so.1
+v-dynptr-unused-20261011/build.json,0,json,argv[19],-lelf
+v-dynptr-unused-20261011/build.json,0,json,argv[20],-lz
+v-dynptr-unused-20261011/build.json,0,json,argv[21],-lzstd
+v-dynptr-unused-20261011/build.json,0,json,argv[22],-o
+v-dynptr-unused-20261011/build.json,0,json,argv[23],.build/v-dynptr-unused-20261011/candidate/types.so
+v-dynptr-unused-20261011/build.json,0,json,rc,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,observation,text,"{""call_parameters"":6,""container_relations"":0,""field_accesses"":0,""fixed_memory_equalities"":0,""forward_enums"":0,""global_storage_roots"":0,""import_prototypes"":0,""integer_pointer_values"":0,""koperation_pointer_results"":0,""loop_pointer_values"":0,""pointer_exchanges"":0,""pointer_values"":0,""prototypes"":0,""read_chain_loads"":0,""same_object_pointer_differences"":0,""typed_object_parameters"":0,""unused_pointer_operands"":1,""user_address_copies"":0}"
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,call_parameters,6
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,container_relations,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,field_accesses,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,fixed_memory_equalities,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,forward_enums,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,global_storage_roots,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,import_prototypes,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,integer_pointer_values,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,koperation_pointer_results,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,loop_pointer_values,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,pointer_exchanges,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,pointer_values,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,prototypes,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,read_chain_loads,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,same_object_pointer_differences,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,typed_object_parameters,0
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,unused_pointer_operands,1
+v-dynptr-unused-20261011/differential/bpf-argument-types.log,1,json_log_field,user_address_copies,0
+v-dynptr-unused-20261011/differential/bpf-kvm.log,10,observation,text,ADMITTED btf=13 functions=5 globals=5 instructions=90
+v-dynptr-unused-20261011/differential/bpf-kvm.log,10,field,btf,13
+v-dynptr-unused-20261011/differential/bpf-kvm.log,10,field,functions,5
+v-dynptr-unused-20261011/differential/bpf-kvm.log,10,field,globals,5
+v-dynptr-unused-20261011/differential/bpf-kvm.log,10,field,instructions,90
+v-dynptr-unused-20261011/differential/commands.json,0,json,.length,11
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].label,native-source
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv.length,8
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[0],clang-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[1],-O2
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[2],-g
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[3],-emit-llvm
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[4],-c
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[5],/workspaces/repository/experiments/v-verifier/unused_object_arguments.c
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[6],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].argv[7],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/native.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[0].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].label,bpf-source
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv.length,10
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[0],clang-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[1],-target
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[2],bpf
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[3],-O2
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[4],-g
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[5],-emit-llvm
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[6],-c
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[7],/workspaces/repository/experiments/v-verifier/unused_object_arguments.c
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[8],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].argv[9],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/bpf.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[1].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].label,bpf-argument-types
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv.length,7
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[0],opt-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[1],-load-pass-plugin
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[2],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/types.so
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[3],"-passes=ebpfos-btf-types,verify"
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[4],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/bpf.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[5],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].argv[6],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/argument-types.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[2].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].label,bpf-register-abi
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv.length,8
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[0],opt-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[1],-mtriple=bpf
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[2],-load-pass-plugin
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[3],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/abi.so
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[4],"-passes=ebpfos-abi-debug,verify"
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[5],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/argument-types.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[6],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].argv[7],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/register-abi.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[3].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].label,bpf-scalar-packets
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv.length,7
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[0],opt-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[1],-load-pass-plugin
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[2],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/arg-packets.so
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[3],"-passes=ebpfos-scalar-arg-packets,verify"
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[4],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/register-abi.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[5],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].argv[6],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/packets.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[4].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].label,bpf-export-linkage
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv.length,8
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[0],opt-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[1],-mtriple=bpf
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[2],-load-pass-plugin
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[3],/workspaces/repository/.build/v-dynptr-unused-20261011/candidate/subprograms.so
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[4],"-passes=ebpfos-component-subprograms,verify"
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[5],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/packets.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[6],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].argv[7],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/fixed.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[5].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].label,bpf-object
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv.length,7
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[0],llc-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[1],-mtriple=bpf
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[2],-mcpu=v3
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[3],-filetype=obj
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[4],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/fixed.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[5],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].argv[6],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/program.o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[6].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].label,native-runner
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv.length,8
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[0],clang-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[1],-O2
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[2],-static
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[3],-DNATIVE_ORACLE
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[4],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[5],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/native.bc
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[6],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].argv[7],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/native
+v-dynptr-unused-20261011/differential/commands.json,0,json,[7].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].label,bpf-runner
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv.length,14
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[0],clang-18
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[1],-O2
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[2],-static
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[3],/workspaces/repository/experiments/v-verifier/scalar_differential_runner.c
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[4],-I
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[5],/workspaces/repository/kernel/tools/lib
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[6],-I
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[7],/workspaces/repository/kernel/tools/include
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[8],/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[9],-lelf
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[10],-lz
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[11],-lzstd
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[12],-o
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].argv[13],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/bpf
+v-dynptr-unused-20261011/differential/commands.json,0,json,[8].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].label,native-kvm
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv.length,16
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[0],qemu-system-x86_64
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[1],-enable-kvm
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[2],-cpu
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[3],host
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[4],-smp
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[5],4
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[6],-m
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[7],1024
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[8],-kernel
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[9],/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[10],-initrd
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[11],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/native-initramfs.gz
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[12],-append
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[14],-nographic
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].argv[15],-no-reboot
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[9].stopped_after_marker,true
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].label,bpf-kvm
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv.length,16
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[0],qemu-system-x86_64
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[1],-enable-kvm
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[2],-cpu
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[3],host
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[4],-smp
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[5],4
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[6],-m
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[7],1024
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[8],-kernel
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[9],/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[10],-initrd
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[11],/workspaces/repository/.build/v-dynptr-unused-20261011/differential/bpf-initramfs.gz
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[12],-append
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[13],console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[14],-nographic
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].argv[15],-no-reboot
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].returncode,0
+v-dynptr-unused-20261011/differential/commands.json,0,json,[10].stopped_after_marker,true
+v-dynptr-unused-20261011/differential/comparison.json,0,json,entry,object_ignore
+v-dynptr-unused-20261011/differential/comparison.json,0,json,paired_cases,8192
+v-dynptr-unused-20261011/differential/comparison.json,0,json,differences,0
+v-dynptr-unused-20261011/differential/comparison.json,0,json,writer_address_input_mask,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,scalar_input_limit,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,scalar_argument_masks.length,0
+v-dynptr-unused-20261011/differential/comparison.json,0,json,percpu_scalar_storage,false
+v-dynptr-unused-20261011/differential/comparison.json,0,json,observation_start,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,observation_selector,false
+v-dynptr-unused-20261011/differential/comparison.json,0,json,writer_view,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,pinned_guest_cpu,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,verifier_entry,__wk_btf_6f626a6563745f69676e6f7265
+v-dynptr-unused-20261011/differential/comparison.json,0,json,distinct_results.length,8168
+v-dynptr-unused-20261011/differential/comparison.json,0,json,first_argument_range.length,2
+v-dynptr-unused-20261011/differential/comparison.json,0,json,first_argument_range[0],0
+v-dynptr-unused-20261011/differential/comparison.json,0,json,first_argument_range[1],255
+v-dynptr-unused-20261011/differential/comparison.json,0,json,vcpus,4
+v-dynptr-unused-20261011/differential/comparison.json,0,json,input_seed_stride,257
+v-dynptr-unused-20261011/differential/comparison.json,0,json,scalar_global_words.length,0
+v-dynptr-unused-20261011/differential/comparison.json,0,json,linker_map,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,linker_map_sha256,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,native_source,/workspaces/repository/experiments/v-verifier/unused_object_arguments.c
+v-dynptr-unused-20261011/differential/comparison.json,0,json,native_control_bitcode,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,native_scalar_global_inputs.length,0
+v-dynptr-unused-20261011/differential/comparison.json,0,json,bpf_unit,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,bpf_control_bitcode,null
+v-dynptr-unused-20261011/differential/comparison.json,0,json,image,/workspaces/repository/.build/kernel-x86_64/arch/x86/boot/bzImage
+v-dynptr-unused-20261011/differential/comparison.json,0,json,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b
+v-dynptr-unused-20261011/differential/comparison.json,0,json,native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage
+v-dynptr-unused-20261011/differential/comparison.json,0,json,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+v-dynptr-unused-20261011/differential/comparison.json,0,json,compiler,"Ubuntu LLVM version 18.1.3
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver2
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+    amdgcn      - AMD GCN GPUs
+    arm         - ARM
+    arm64       - ARM64 (little endian)
+    arm64_32    - ARM64 (little endian ILP32)
+    armeb       - ARM (big endian)
+    avr         - Atmel AVR Microcontroller
+    bpf         - BPF (host endian)
+    bpfeb       - BPF (big endian)
+    bpfel       - BPF (little endian)
+    hexagon     - Hexagon
+    lanai       - Lanai
+    loongarch32 - 32-bit LoongArch
+    loongarch64 - 64-bit LoongArch
+    m68k        - Motorola 68000 family
+    mips        - MIPS (32-bit big endian)
+    mips64      - MIPS (64-bit big endian)
+    mips64el    - MIPS (64-bit little endian)
+    mipsel      - MIPS (32-bit little endian)
+    msp430      - MSP430 [experimental]
+    nvptx       - NVIDIA PTX 32-bit
+    nvptx64     - NVIDIA PTX 64-bit
+    ppc32       - PowerPC 32
+    ppc32le     - PowerPC 32 LE
+    ppc64       - PowerPC 64
+    ppc64le     - PowerPC 64 LE
+    r600        - AMD GPUs HD2XXX-HD6XXX
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+    sparc       - Sparc
+    sparcel     - Sparc LE
+    sparcv9     - Sparc V9
+    systemz     - SystemZ
+    thumb       - Thumb
+    thumbeb     - Thumb (big endian)
+    ve          - VE
+    wasm32      - WebAssembly 32-bit
+    wasm64      - WebAssembly 64-bit
+    x86         - 32-bit X86: Pentium-Pro and above
+    x86-64      - 64-bit X86: EM64T and AMD64
+    xcore       - XCore
+    xtensa      - Xtensa 32
+"
+v-dynptr-unused-20261011/differential/comparison.json,0,json,plugin_sha256,9a83140330cf68253d63a56b8612d8828c7305159e0c29f3d0612e111aed2db0
+v-dynptr-unused-20261011/differential/stock-verifier.log,444,observation,text,processed 85 insns (limit 1000000) max_states_per_insn 0 total_states 5 peak_states 5 mark_read 0
+v-dynptr-unused-20261011:artifact-counts,0,json,regular_files,49
+v-dynptr-unused-20261011:artifact-counts,0,json,member_bytes,2110957
+v-dynptr-unused-20261011:artifact-counts,0,json,extensions..json,10
+v-dynptr-unused-20261011:artifact-counts,0,json,extensions..log,19
+v-dynptr-unused-20261011:artifact-counts,0,json,extensions..gz,20
