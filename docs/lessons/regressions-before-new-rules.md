@@ -2,6 +2,18 @@
 
 A compiler that gains functions while losing previously admitted ones needs explicit regression ownership. Net improvement alone can hide a damaged common-kernel path.
 
+The [October 11 prepared loss-cohort replay/CSV](../history/wk-runs/wk-early-losses-20261011T0630.md)
+borrows every complete prepared object then available among 414 earlier
+admission losses: 140 fresh KVM loads yield 136 named internal-map recoveries
+and four remaining pointer-access rejections. It repeats no compiler or
+preparation calls. All 140 raw triplets, 221 named subprogram checks, complete
+object/protocol keys and the 113-root partial closure lower bound match an
+independent readback. This bounded feedback populates exact-object verdict
+caches while the sole whole-image controller continues; it neither establishes
+absence of other regressions nor replaces the full admission/closure delta.
+The changed guest and multiple compiler artifacts prevent isolated rule
+attribution. Raw: `results/wk-early-losses-20261011T0630/`.
+
 ## What happened
 
 The [132432 changed admitted-leaf checkpoint and CSV](../history/wk-runs/wk-20261010T132432Z-early-regression-leaves.md)
