@@ -1,0 +1,49 @@
+scope,name,data
+scoped_compilation,__mod_zone_page_state,"{""diagnostic"": ""error: unlowered x86 assembly: segmented opcode=MOV8rm; typed CPU/context storage binding required in __mod_zone_page_state\nunlowered x86 assembly: segmented opcode=MOV8mr; typed CPU/context storage binding required in __mod_zone_page_state at line 2157002496\n"", ""function"": ""__mod_zone_page_state"", ""stage"": ""assembly-requirements""}"
+scoped_compilation,_prb_read_valid,"{""diagnostic"": """", ""function"": ""_prb_read_valid"", ""stage"": ""compiled""}"
+scoped_compilation,llc_count_cores,"{""diagnostic"": """", ""function"": ""llc_count_cores"", ""stage"": ""compiled""}"
+KVM_load_only,bitmap,"{""evidence"": ""Func#1 ('__wk_btf_6c6c635f636f756e745f636f726573') is safe for any args that match its prototype; Func#2 ('__wk_btf_5f5f656270666f735f726561645f33325f6134') is safe for any args that match its prototype; Func#3 ('__wk_btf_5f5f656270666f735f726561645f36345f6138') is safe for any args that match its prototype; processed 9256 insns (limit 1000000) max_states_per_insn 16 total_states 324 peak_states 109 mark_read 0"", ""result"": {""errno"": 22, ""global_functions"": 4, ""load_instructions"": 105, ""rc"": 0, ""stage"": ""load""}}"
+KVM_load_only,prb,"{""evidence"": ""R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first; processed 32 insns (limit 1000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0"", ""result"": {""errno"": 13, ""global_functions"": 0, ""load_instructions"": 799, ""rc"": -13, ""stage"": ""load""}}"
+build_and_execution,reuse-build.json,"{""build"": ""/workspaces/repository/.build/u-core-cpu/kernel-family"", ""elapsed"": 231.0608934275806, ""fixture"": false, ""previous_private_image_recorded"": true, ""revision"": ""35c68d729""}"
+build_and_execution,configuration.json,{}
+build_and_execution,btf-summary.json,"{""private_storage_absent"": true, ""query"": ""descriptor,bpf_ebpfos_kop_percpu_area_add8,28129\ndescriptor,bpf_ebpfos_kop_percpu_area_sub8,28161\ndescriptor,bpf_ebpfos_kop_percpu_area_inc8,28141\ndescriptor,bpf_ebpfos_kop_percpu_area_dec8,28137\ndescriptor,bpf_ebpfos_kop_percpu_area_add16,28126\ndescriptor,bpf_ebpfos_kop_percpu_area_sub16,28158\ndescriptor,bpf_ebpfos_kop_percpu_area_inc16,28138\ndescriptor,bpf_ebpfos_kop_percpu_area_dec16,28134\nprivate_storage,absent,1\n""}"
+build_and_execution,differential.json,"{""differences"": 0, ""records"": 2048, ""scope"": ""bitmap source, ordered cursor trace and five packet guards""}"
+build_and_execution,cold-interruption.json,"{""pids"": [1231987, 1231986, 1226991, 1226989, 1231991, 1231990, 1230537, 1231921, 1231920, 1231142, 1231059, 1232020, 1231956, 1231359, 1226613, 1213511, 1211973, 1211972, 1211969, 1211335], ""reason"": ""reuse this lane completed native build objects; no compiler failure claim"", ""scope"": ""own cold build only""}"
+build_and_execution,previous-private-image.json,"[{""path"": ""/workspaces/repository/.build/u-core-cpu/kernel-family/vmlinux"", ""sha256"": ""ea5882d03812e1f435699259795a4cc250ae8e3996c44f9f23fea5fe0ee5539b""}, {""path"": ""/workspaces/repository/.build/u-core-cpu/kernel-family/arch/x86/boot/bzImage"", ""sha256"": ""4898535a7e661158213594cf428096dab9bbd7000453d4e8336dfae4444300a7""}, {""path"": ""/workspaces/repository/.build/u-core-cpu/kernel-family/.config"", ""sha256"": ""758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906""}]"
+identity,/workspaces/repository/.build/u-core-cpu/kernel-family/arch/x86/boot/bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+identity,/workspaces/repository/.build/u-core-cpu/kernel-family/vmlinux,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+identity,/workspaces/repository/.build/u-core-cpu/kernel-family/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,/workspaces/canonical/20261006-2d3e88d9f/kernel.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+identity,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+identity,/workspaces/repository/.build/u-cpu-image-172/products/loader,34ab875dc7d34d9f96289949a9dd13cc31667257582e1af93186641471be80ea
+identity,/workspaces/repository/.build/u-cpu-image-172/products/kop-bindings.so,51e4e6e85558b4d50c301769f018ead4b0cf9f3f4b53b3917d9ca37963ff32f2
+identity,/workspaces/repository/.build/u-cpu-image-172/products/assembly.so,19d5043f53b2e6d8307e106d8a05b23114e1e00121e8e4c67611c47cb02d3f90
+identity,/workspaces/repository/.build/u-cpu-image-172/products/cttz.so,7db4fea44583657cd4d3f3c5a5903bad7da86309d2bc97ca203d54878e5fb0e4
+identity,/workspaces/repository/.build/u-cpu-image-172/products/field-tool,3e48df05ae91d8dcf6281e0636833a653c3ecf89b374c9cf2307b42aba4aaedf
+identity,/workspaces/repository/.build/u-bitmap-regression/differential-tagged/program.o,cd961038dfaf0aa42ec7c74ad3ba321953326e0d236600c39d5a1f24fdec90eb
+identity,/workspaces/repository/.build/u-bitmap-regression/differential-tagged/bpf-executor,e1004e9086f00d1b7047e2cc696555bcaabc558c2ddf9be29d57e50763c03b10
+identity,/workspaces/repository/.build/u-bitmap-regression/differential-tagged/native-executor,6aadaf6a82ff7717b1fe80e0a6808a97955aba4b768fe434cf937085751fb6e0
+percpu_writer_compatibility_host,immediate8,"{""case"": ""immediate8"", ""passed"": true}"
+percpu_writer_compatibility_host,immediate16,"{""case"": ""immediate16"", ""passed"": true}"
+percpu_writer_compatibility_host,immediate32,"{""case"": ""immediate32"", ""passed"": true}"
+percpu_writer_compatibility_host,immediate64,"{""case"": ""immediate64"", ""passed"": true}"
+percpu_writer_compatibility_host,register8,"{""case"": ""register8"", ""passed"": true}"
+percpu_writer_compatibility_host,register16,"{""case"": ""register16"", ""passed"": true}"
+percpu_writer_compatibility_host,register32,"{""case"": ""register32"", ""passed"": true}"
+percpu_writer_compatibility_host,register64,"{""case"": ""register64"", ""passed"": true}"
+percpu_writer_compatibility_host,loaded,"{""case"": ""loaded"", ""passed"": true}"
+percpu_writer_compatibility_host,pointer,"{""case"": ""pointer"", ""passed"": true}"
+percpu_writer_compatibility_host,null_pointer,"{""case"": ""null_pointer"", ""passed"": true}"
+percpu_writer_compatibility_host,refuse-numeric,"{""case"": ""refuse-numeric"", ""passed"": true}"
+percpu_writer_compatibility_host,refuse-dynamic,"{""case"": ""refuse-dynamic"", ""passed"": true}"
+percpu_writer_compatibility_host,refuse-negative,"{""case"": ""refuse-negative"", ""passed"": true}"
+percpu_writer_compatibility_host,refuse-address_space,"{""case"": ""refuse-address_space"", ""passed"": true}"
+percpu_writer_compatibility_host,exact-formal-and-loaded-fields,"{""case"": ""exact-formal-and-loaded-fields"", ""passed"": true}"
+percpu_writer_compatibility_host,lowered-pointer-and-NULL-writers-stay-nullable,"{""case"": ""lowered-pointer-and-NULL-writers-stay-nullable"", ""passed"": true}"
+percpu_writer_compatibility_host,idempotent,"{""case"": ""idempotent"", ""passed"": true}"
+handoff,WK matching descriptor image,/workspaces/repository/.build/u-core-cpu/kernel-family
+published_image,immutable output path,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image
+published_image_identity,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/arch/x86/boot/bzImage,1d1d9af62b9402bd05f1d4c7090e6010f212f22cb5dc6531be3bd82da1efae08
+published_image_identity,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/vmlinux,ed0d1093244722eae2f26aaf92d2e758904456461aaf791fde0d62d972a895cc
+published_image_identity,/workspaces/repository/.build/u-cpu-image-172/fixture-free-image/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+handoff,sequential WK refresh,"{""existing_request_preserved"": null, ""queued"": true, ""requested"": {""kernel_build"": ""/workspaces/repository/.build/u-cpu-image-172/fixture-free-image"", ""pin"": ""35c68d729ed4398a4f3ecce1bfabdf58bb9da4e0""}}"

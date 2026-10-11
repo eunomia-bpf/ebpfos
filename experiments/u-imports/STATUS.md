@@ -75,3 +75,10 @@ Five new, twenty pointer-origin and thirty scalar-authority host controls
 pass; five actual ring/zone writer functions retain byte-identical authority
 tables. Zero admission credit or new execution; construction/publication and
 image-wide writer checks remain open. Annotations +0, total 1.
+
+[Fixture-free counter image/CSV](cpu-image-35c68d729-20261011.md): pushed
+kernel **35c68d729** contains the narrow rule and passes matching KVM checks.
+Bitmap regression remains admitted and 2,048 separate-native traces match;
+both cores retain their recorded dynamic-address/nullable-descriptor failures.
+Eight narrow descriptors present, private storage absent, configuration
+unchanged. No new canonical gain; WK containing measurement pending.
