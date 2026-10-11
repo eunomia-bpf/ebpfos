@@ -4,6 +4,18 @@ A missing /sys/kernel/btf/vmlinux path in a minimal guest can reflect filesystem
 
 ## What happened
 
+The [October 11 WK same-object control/CSV](../history/wk-runs/wk-guest-sysfs-20261011.md)
+repeats this omission in the whole-image guest helper: dev/proc are mounted,
+sysfs is not. `set_sched_topology` stays unchecked with missing kernel BTF
+and -ESRCH. Mounting sysfs before loading on the identical image, BTF,
+whole objects, loader and field table restores its named global admission;
+`cpus_equal_capacity` retains admission in the same fresh two-load KVM batch.
+The three named records, exact keys and partial closure bound pass independent
+readback. The guest mount is added to the verdict protocol so old metadata
+stops cannot remain cached after the repair; the running snapshot stays on
+its recorded old protocol until its completed boundary. Raw:
+`results/wk-guest-sysfs-20261011/`. Source entries are never executed.
+
 On 2026-10-10 the prototype lane recorded the following evidence. This lessons lane did not rerun it.
 
 The typed-memory calibration loader could not find `/sys/kernel/btf/vmlinux`

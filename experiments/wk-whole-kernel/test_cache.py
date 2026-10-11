@@ -193,7 +193,7 @@ class Caching(unittest.TestCase):
         result=self.root/'run';(result/'load-objects').mkdir(parents=True)
         obj=b'ELF including actual callee';(result/'load-objects/7.o.gz').write_bytes(gzip.compress(obj))
         self.cache.context={'image':'kernel','btf':'btf'}
-        protocol=dict(verifier_log_level=2,section_layout='ordinary BPF sections')
+        protocol=run.load_protocol(result)
         identity=verdict_key(obj,'kernel','btf',content(b'loader'),protocol)
         raw=("Validating __wk_btf_726f6f74() func#1...\n"
              "Func#1 ('__wk_btf_726f6f74') is safe for any args that match its prototype\n"

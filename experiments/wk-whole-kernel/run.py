@@ -663,6 +663,7 @@ def guest(build, run, indices, number, cpus):
     (fs/'init').write_text(f'''#!/bin/busybox sh
 /bin/busybox mount -t devtmpfs devtmpfs /dev
 /bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox uname -a
 echo WK_CPUS=$(/bin/busybox nproc)
 /bin/busybox xargs -P {cpus} -n 1 /one < /ids
@@ -765,7 +766,10 @@ def decode_results(text, codec=None):
 
 
 def load_protocol(run):
-    protocol = dict(verifier_log_level=2,section_layout='ordinary BPF sections')
+    # Sysfs exposes kernel BTF to libbpf. Old unmounted-guest metadata stops
+    # must not be reused after that prerequisite is repaired.
+    protocol = dict(verifier_log_level=2,section_layout='ordinary BPF sections',
+                    guest_sysfs='mounted before loading')
     fields = run/'field-authority.tsv.gz'
     if fields.is_file():
         protocol['field_authority_sha256'] = hashlib.sha256(gzip.decompress(fields.read_bytes())).hexdigest()

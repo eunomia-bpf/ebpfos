@@ -12,7 +12,17 @@ class AuthorityProtocol(unittest.TestCase):
     def test_absent_table_keeps_stock_protocol(self):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(run.load_protocol(Path(folder)), dict(
-                verifier_log_level=2, section_layout='ordinary BPF sections'))
+                verifier_log_level=2, section_layout='ordinary BPF sections',
+                guest_sysfs='mounted before loading'))
+
+    def test_sysfs_setup_cannot_reuse_unmounted_guest_verdict(self):
+        with tempfile.TemporaryDirectory() as folder:
+            mounted = run.load_protocol(Path(folder))
+            previous = dict(mounted)
+            previous.pop('guest_sysfs')
+            self.assertNotEqual(
+                verdict_key(b'unchanged ELF', 'image', 'btf', 'loader', previous),
+                verdict_key(b'unchanged ELF', 'image', 'btf', 'loader', mounted))
 
     def test_field_and_writer_changes_invalidate_verdict(self):
         with tempfile.TemporaryDirectory() as folder:

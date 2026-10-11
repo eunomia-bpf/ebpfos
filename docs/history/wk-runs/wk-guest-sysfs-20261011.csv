@@ -1,0 +1,47 @@
+scope,function_or_metric,before,after_or_value,unit_or_verdict,raw_source
+selected KVM,all_named_subprogram_records,,3,value,result.json.gz
+selected KVM,baseline,,"""results/wk-20261011T020934Z""",value,result.json.gz
+selected KVM,compiled,,2,value,result.json.gz
+selected KVM,control_seconds,,16.968592684715986,seconds,result.json.gz
+selected KVM,entries_executed,,false,value,result.json.gz
+selected KVM,guest_memory_mib,,4096,value,result.json.gz
+selected KVM,guest_vcpus,,4,value,result.json.gz
+selected KVM,independent_compile_calls,,0,value,result.json.gz
+selected KVM,operations,,"{""stock_load_executed"": 2}",value,result.json.gz
+selected KVM,own_body_admitted,,2,value,result.json.gz
+selected KVM,own_body_statuses,,"{""admitted"": 2}",value,result.json.gz
+selected KVM,parent,,"""results/wk-20261011T052645Z""",value,result.json.gz
+selected KVM,parent_rows_modified,,false,value,result.json.gz
+selected KVM,preparation_calls,,0,value,result.json.gz
+selected KVM,recovered_by_prior_cause,,"{""btf_metadata: libbpf: Error loading vmlinux BTF: -ESRCH"": 1, ""map_ownership: map is exclusively owned by another BPF program"": 1}",value,result.json.gz
+selected KVM,scope,,"""same-object sysfs guest setup control, bounded selected KVM feedback only; not a full-image admission or closure delta""",value,result.json.gz
+selected KVM,selected,,2,value,result.json.gz
+selected KVM,stock_phase_seconds,,4.834902061149478,seconds,result.json.gz
+partial fixed-point lower bound,selected_closed,,1,functions,result.json.gz
+independent raw audit,compared_fields,,"[""admitted"", ""own_body_verdict"", ""global_root_verified"", ""verification"", ""verifier_class"", ""verifier_message"", ""verifier_instruction"", ""failed_subprogram"", ""subprogram_verdicts"", ""load_verification""]",value,audit.json.gz
+independent raw audit,complete_loaded_object_keys_matched,,true,value,audit.json.gz
+independent raw audit,complete_raw_records,,2,value,audit.json.gz
+independent raw audit,elapsed_seconds,,2.4030310353264213,seconds,audit.json.gz
+independent raw audit,named_subprogram_records,,3,value,audit.json.gz
+independent raw audit,new_KVM_calls,,0,value,audit.json.gz
+independent raw audit,new_compiler_calls,,0,value,audit.json.gz
+independent raw audit,parent_objects_and_fields_unchanged,,true,value,audit.json.gz
+independent raw audit,partial_closure_lower_bound_matched,,true,value,audit.json.gz
+independent raw audit,scope,,"""independent complete raw-triplet, named-subprogram, whole-object/protocol and partial fixed-point readback; no new compiler/KVM calls""",value,audit.json.gz
+independent raw audit,selected,,2,value,audit.json.gz
+same-object named admission,cpus_equal_capacity,admitted,admitted,verdict,comparison.json.gz
+same-object comparison,cpus_equal_capacity:before_message,,,value,comparison.json.gz
+same-object comparison,cpus_equal_capacity:after_message,,,value,comparison.json.gz
+same-object comparison,cpus_equal_capacity:object_sha256,,a7a8431b85dacccc58808e2e76bad57e3e3e1e23c547a355dce8aeb2a6d6ad9d,value,comparison.json.gz
+same-object comparison,cpus_equal_capacity:old_verdict_key,,8a9e975e50ca461a864a2fdaa76858e48ab5e7b7ec7ae91bb6e0c6a97de68161,value,comparison.json.gz
+same-object comparison,cpus_equal_capacity:new_verdict_key,,832c51678cf9aece531a466b40e594dc5ff1e6eb19a9ec9ec6950d7f519066d0,value,comparison.json.gz
+same-object named admission,set_sched_topology,not_checked,admitted,verdict,comparison.json.gz
+same-object comparison,set_sched_topology:before_message,,libbpf: Error loading vmlinux BTF: -ESRCH,value,comparison.json.gz
+same-object comparison,set_sched_topology:after_message,,,value,comparison.json.gz
+same-object comparison,set_sched_topology:object_sha256,,d5e679f83b0b3ca0a118781fb7de825711b8edb1ec6f9cf6feacb65ab4407757,value,comparison.json.gz
+same-object comparison,set_sched_topology:old_verdict_key,,656534f73f3342da8f417d3f3625bdca323b769b544a304a5d7fdaf94aa1ba91,value,comparison.json.gz
+same-object comparison,set_sched_topology:new_verdict_key,,ef11a3262d8dd4aae101aafc7449b1af2148fe45cf84c599c0b41227200e814b,value,comparison.json.gz
+mandatory cause display,inline assembly (explicit total),,0,functions,result.json.gz
+mandatory cause display,codegen: unimplemented opcode,,0,functions,result.json.gz
+mandatory cause display,dependency not compiled,,0,functions,result.json.gz
+host tests,suite,one outdated hard-coded cache fixture failed,168 tests pass in 3.131s,diagnostic,test-final.log.gz
