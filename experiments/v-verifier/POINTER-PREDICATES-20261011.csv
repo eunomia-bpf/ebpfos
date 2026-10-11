@@ -1,0 +1,40 @@
+scope,subject,metric,value,raw_evidence
+whole_image,WK next containing full run,newly_admitted,pending,experiments/wk-whole-kernel/STATUS.md
+WK 020934,readback,compiled,15578,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+WK 020934,readback,admitted,2545,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+WK 020934,readback,closure_complete,2398,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+WK 020934,readback,compiled_net,1380,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+WK 020934,readback,admitted_net,-413,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+WK 020934,readback,original_V_repairs_still_admitted,4,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+WK 020934,readback,held_pointer_access_losses,17,wk-selected-rows.json; docs/history/wk-runs/wk-20261011T020934Z.md
+scoped KVM,bpf_prog_load_check_attach baseline,rc,-13,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach baseline,errno,13,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach baseline,stage,load,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach baseline,load_instructions,95,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach baseline,global_functions,0,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach baseline,processed,15,named-loads.json
+scoped KVM,bpf_prog_load_check_attach candidate,rc,0,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach candidate,errno,22,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach candidate,stage,load,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach candidate,load_instructions,96,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach candidate,global_functions,2,named-loads.json; kvm/0.tar.gz
+scoped KVM,bpf_prog_load_check_attach candidate,processed,171,named-loads.json
+scoped KVM,bpf_prog_load_check_attach,independent_root_safe,True,named-loads.json
+scoped,final rebuild,bitcode_unchanged,True,final-scoped.json
+scoped,final rebuild,executed_object_unchanged,True,final-scoped.json
+scoped,final rebuild,final_object_sha256,94eefb1a3c9148fae1c9a27471ab1af6ca8c1a50c9f5679b548fefbed5d64354,final-scoped.json
+differential KVM,pointer predicates,paired_cases,8192,differential-final/comparison.json
+differential KVM,pointer predicates,differences,0,differential-final/comparison.json
+differential KVM,pointer predicates,image_sha256,7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b,differential-final/comparison.json
+differential KVM,pointer predicates,native_image_sha256,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential-final/comparison.json
+differential KVM,pointer predicates,plugin_sha256,3a7b1a6ad47885f2e804ed501d084f6f31c7a3b8e730f9e6d623b7f19faf0799,differential-final/comparison.json
+differential KVM,pointer predicates,independent_exports,3,differential-final/stock-verifier.log
+differential KVM,pointer predicates,processed,149,differential-final/stock-verifier.log
+host diagnostics,pointer predicates,truth_table_checks,128,host-final/summary.json
+host diagnostics,pointer predicates,effects_retained,True,host-final/summary.json
+host diagnostics,pointer predicates,excluded_operations_retained,True,host-final/summary.json
+host diagnostics,pointer predicates,bpf_pointer_predicates_without_or,True,host-final/summary.json
+host diagnostics,pointer predicates,idempotent,True,host-final/summary.json
+host diagnostics,pointer predicates,native_unchanged,True,host-final/summary.json
+host diagnostics,pointer predicates,stock_admission_claim,False,host-final/summary.json
+attempt1 KVM,generic control,rejection,pointer selection before predicate,attempt1-differential/stock-verifier.log; artifacts/attempt1-bpf.bc

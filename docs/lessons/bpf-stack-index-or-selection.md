@@ -1,4 +1,4 @@
-# A bounded stack index became a prohibited pointer OR
+# LLVM instruction selection introduced prohibited pointer OR
 
 A numerically equivalent address calculation can use a pointer operation the stock verifier forbids. A baseline that already fails for that reason cannot identify the effect of a newly added atomic.
 
@@ -53,6 +53,19 @@ the remaining verifier work, and fixture agreement cannot substitute for it.
 
 ## Root cause
 
+The [2026-10-11 pointer-predicate regression/CSVs](../../experiments/v-verifier/POINTER-PREDICATES-20261011.md)
+extends this instruction-selection trap beyond aligned addresses. WK `020934`
+lost `bpf_prog_load_check_attach`: its IR combines two pointer-null comparisons,
+but LLVM 18.1.3 selects OR of the pointer registers. Late Boolean control-flow
+lowering, also covering zero-extended Boolean operands, independently restores
+the same Linux global in KVM (171 processed instructions). The final rebuilt
+object is byte-identical to the executed repair; 8,192 separate native/eBPF
+pairs agree and WK credit is pending. Raw
+`results/v-pointer-predicates-20261011.tar.gz` retains the original rejection,
+compiler snapshot, admitted object and generic control's initial pointer-select
+failure. Pointer selection and truth-value combination are distinct operations;
+the final control exercises NULL/alias/distinct relationships through exports.
+
 Inference: the backend's address optimization used the aligned stack base's
 zero low bits to select OR instead of addition. Numerical equivalence did not
 preserve the pointer operations the verifier permits. Moving this prototype's
@@ -68,6 +81,15 @@ would need to preserve address semantics and stock pointer provenance, under
 global control does not claim that arbitrary stack-array indexing admits.
 
 ## Options and trade-offs
+
+For pointer truth values, a late branch and Boolean PHI retain the original
+predicates without changing address operations or argument contracts. Freeze
+the new Boolean branch input so a previously unobserved poison value does not
+become immediate undefined behavior. This adds control flow; numerical ORs,
+sign extensions and non-null pointer identity comparisons remain untouched.
+No new verifier permission or memory-provenance contract is needed. IR-only
+inspection cannot catch this trap: compare the selected BPF and named body
+verdicts as well as the source truth table.
 
 Preserving the original pointer addition could retain both Linux address semantics and the operations stock checks understand, but needs a generic backend/compiler treatment and independent negative controls. Raising verifier permissions for pointer OR would change the proof model. Moving the fixture array to a global required little effort and isolated the intended atomic question, but changes storage and supplies no kernel stack-index repair. This control measures no runtime improvement.
 

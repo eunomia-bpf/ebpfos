@@ -4,6 +4,7 @@
 #include "register_results.h"
 #include "callsite_contracts.h"
 #include "memory_call_contracts.h"
+#include "../idioms/pointer_predicates.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 
@@ -21,6 +22,7 @@ struct Subprograms : llvm::PassInfoMixin<Subprograms> {
     // intrinsics. Enforce every contract that will reach emitted BTF.
     bool changed = component_link::finalizeSubprograms(module);
     component_link::checkMemoryCallContracts(module);
+    changed |= ebpfos::lowerPointerPredicates(module) != 0;
     return changed
       ? llvm::PreservedAnalyses::none() : llvm::PreservedAnalyses::all();
   }
