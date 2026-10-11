@@ -2,7 +2,7 @@
 
 Last completed run: compiled **17248/20,965**; own-body admitted **2975/20,965**; closure-complete **2753/20,965**. All-eBPF boot/BusyBox untested.
 
-Compiler/image-context delta versus `wk-20261011T081925Z`: compiled +31 (31 gained/0 lost); own-body admitted +18 (18 gained/0 lost); closure-complete +18 (18 gained/0 lost). Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.
+Compiler/image-context delta versus `wk-20261011T081925Z`: compiled +31 (31 gained/0 lost); own-body admitted +18 (18 gained/0 lost); closure-complete +18 (18 gained/0 lost). [Named gains/CSV](../../docs/history/wk-runs/wk-20261011T115921Z-completed-name-delta.md): the 18 own/closure gains match and include all four registration losses; none is a new emission. Canonical IR/source BTF match; verifier context changed. No isolated compiler-rule or kernel-effect attribution.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `5249affa16bb` KVM, limits unchanged. Known unsafe qualified-global admissions on this image; [controls/CSV](../../docs/history/wk-runs/wk-20261011T115921Z-contract-boundary-readback.md). Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
