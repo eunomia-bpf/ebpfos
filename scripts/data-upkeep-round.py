@@ -29,6 +29,12 @@ STAMP = batches.ROOT / ".git" / "omp-data-upkeep-last"
 INTERVAL = 30 * 60
 
 
+
+def staged_changes(path):
+    """Return the staged diff for path; empty means index matches HEAD."""
+    return batches.git(["diff", "--cached", "--", path])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=2)
@@ -54,8 +60,14 @@ def main():
     finally:
         batches.publish = original_publish
 
-    paths = sorted(set(collected) | set(batches.inventory_paths()))
-    if not batches.git(["status", "--porcelain", "--", *paths]).strip():
+    data_paths = set(batches.inventory_paths()) | {
+        p for p in collected if p.startswith("docs/history/data/")}
+    batches.git(["add", "--", *sorted(data_paths)])
+    # Committed index rows for runs with no record file yet count as work.
+    index_path = "docs/history/data/INDEX.md"
+    index_changed = bool(staged_changes(index_path))
+    pending = any(not p.startswith(index_path) for p in collected)
+    if not pending and index_changed:
         print("No data changes this round; no commit", flush=True)
         return
 
@@ -63,10 +75,10 @@ def main():
     if not args.force and time.time() - last < INTERVAL:
         remaining = int((INTERVAL - (time.time() - last)) / 60) + 1
         print(f"Throttled: last round commit {int((time.time() - last) / 60)} min ago; "
-              f"leaving {len(paths)} paths staged for the next commit (~{remaining} min)", flush=True)
+              f"leaving {len(data_paths)} paths staged for the next commit (~{remaining} min)", flush=True)
         return
 
-    batches.publish(paths, args.message)
+    batches.publish(sorted(data_paths), args.message)
     STAMP.parent.mkdir(parents=True, exist_ok=True)
     STAMP.write_text(str(time.time()))
 
