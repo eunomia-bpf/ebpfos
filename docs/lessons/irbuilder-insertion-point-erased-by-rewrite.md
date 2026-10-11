@@ -25,3 +25,18 @@ Before erasing an instruction, inspect builders and saved iterators that still n
 ## Related lessons
 
 [Erased saved users](llvm-rewrite-erased-saved-users.md), [self-use from dominance](dominance-self-use-control.md), [vector stack pressure](assembly-stack-and-vectors.md), [explicit SmallVector capacity](smallvector-large-record-needs-explicit-capacity.md).
+
+## October 11 GS address-choice recurrence
+
+Splitting a block at a live insertion anchor also changes its owning block.
+The initial source-selected GS read stalled `p-x86-lower` on canonical
+`__cyc2ns_read`; U terminated that process. The saved per-block end iterator
+no longer matched the moved instruction's block. Process block-splitting
+rewrites through the existing snapshot of source calls, and reset the builder
+to the surviving source instruction after the split. The corrected two clock
+bodies pass LLVM checks and compile; both still reject unbounded sequence
+retry loops in KVM. The independent source family matches 1,024 native records.
+[Analysis and CSVs](../../experiments/u-imports/percpu-read-choices-20261011.md)
+cite `results/u-percpu-read-choices-20261011/final/preliminary-selector-traversal.tar.gz`
+and the final compressed compiler/guest logs. This repairs compiler traversal,
+not loop admission or pointer validity.

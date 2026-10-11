@@ -15,7 +15,7 @@ unsigned long this_cpu_off __attribute__((section(".data..percpu")));
 #endif
 
 __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
-#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL)
+#if defined(REGISTER_STORE_CONTROL) || defined(LOCKED_BITS_CONTROL) || defined(ARITHMETIC_CONTROL) || defined(LOGICAL_CONTROL) || defined(READ_CHOICE_CONTROL)
   // The diagnostic interface accepts NULL; the source performs its check.
   if (!io) return 0;
 #endif
@@ -42,7 +42,13 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   selected->word=io->input.word;
   selected->full=io->input.full;
   selected->after=io->input.after;
-#ifdef LOGICAL_CONTROL
+#ifdef READ_CHOICE_CONTROL
+  unsigned long choice=io->input.before&1,read;
+  // Two source addresses in the original object; the GS access itself
+  // chooses the CPU, independently of the earlier initialization selection.
+  asm volatile("movq %%gs:%1,%0":"=r"(read):
+      "m"(((unsigned long *)&ebpfos_percpu_store_sample)[choice ? 2 : 0]):"memory");
+#elif defined(LOGICAL_CONTROL)
   unsigned char zero,sign,byteZero,halfSign;
   unsigned long amount=io->input.before ^ io->input.full;
   asm volatile("orb %b1,%%gs:%0":"=m"(ebpfos_percpu_store_sample.byte):"q"((unsigned)amount),"m"(ebpfos_percpu_store_sample.byte));
@@ -88,7 +94,10 @@ __attribute__((noinline)) unsigned int store_test(struct store_io *io) {
   io->output.word=observe->word;
   io->output.full=observe->full;
   io->output.after=observe->after;
-#ifdef LOGICAL_CONTROL
+#ifdef READ_CHOICE_CONTROL
+  io->output.full=read;
+  return (unsigned)read;
+#elif defined(LOGICAL_CONTROL)
   return io->output.word ^ (zero | (unsigned)sign<<1 | (unsigned)byteZero<<2 | (unsigned)halfSign<<3);
 #elif defined(ARITHMETIC_CONTROL)
   return io->output.word ^ (zero | (unsigned)sign<<1);

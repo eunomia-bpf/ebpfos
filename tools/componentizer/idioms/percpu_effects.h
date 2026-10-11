@@ -57,14 +57,69 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   if (bits!=8 && bits!=16 && bits!=32 && bits!=64)return nullptr;
   auto *module=builder.GetInsertBlock()->getModule();
   auto field=cpuFieldAddress(address,bits/8,module->getDataLayout());
-  if (!field || !field->indices.empty() || field->first>32767 ||
+  if (!field || field->last>32767 ||
       !field->global->getMetadata("ebpfos.percpu.symbol"))return nullptr;
   unsigned descriptor=koperation_data::descriptorId(*module,"percpu_read"+std::to_string(bits));
   if (!descriptor)return nullptr;
+  Value *condition=nullptr;
+  uint64_t offsets[2]={field->first,field->first};
+  if (!field->indices.empty()) {
+    if (field->indices.size()!=1)return nullptr;
+    auto [index,scale]=*field->indices.begin();
+    APInt values[2]={APInt(64,0),APInt(64,1)};
+    if (auto *select=dyn_cast<SelectInst>(index)) {
+      auto *left=dyn_cast<ConstantInt>(select->getFalseValue());
+      auto *right=dyn_cast<ConstantInt>(select->getTrueValue());
+      if (!left || !right)return nullptr;
+      values[0]=left->getValue().sextOrTrunc(64);
+      values[1]=right->getValue().sextOrTrunc(64);
+      condition=select->getCondition();
+    } else {
+      auto known=computeKnownBits(index,module->getDataLayout());
+      APInt unknown=~(known.Zero|known.One);
+      auto range=computeConstantRange(index,true).intersectWith(
+          ConstantRange::fromKnownBits(known,true),
+          ConstantRange::Signed);
+      // A source bit selector has exactly two addresses, including the
+      // signed interpretation of an i1 GEP index. This is address choice,
+      // not a synthesized bounds or NULL guard.
+      if (range.isEmptySet())return nullptr;
+      if (unknown.popcount()==1) {
+        values[0]=known.One.sextOrTrunc(64);
+        values[1]=(known.One|unknown).sextOrTrunc(64);
+      } else {
+        values[0]=range.getSignedMin().sextOrTrunc(64);
+        values[1]=range.getSignedMax().sextOrTrunc(64);
+        if (values[1]-values[0]!=APInt(64,1))return nullptr;
+      }
+    }
+    for (unsigned n=0;n<2;++n) {
+      APInt offset=field->constant+scale*values[n];
+      if (offset.isNegative() || offset.getZExtValue()<field->first ||
+          offset.getZExtValue()>field->last)return nullptr;
+      offsets[n]=offset.getZExtValue();
+    }
+    if (!condition)condition=builder.CreateICmpEQ(index,
+        ConstantInt::get(index->getType(),values[1].sextOrTrunc(index->getType()->getIntegerBitWidth())));
+  }
   exposeCpuSymbol(*field->global);
-  auto *read=koperation_data::emitKoperation(builder,descriptor,
-      (uint64_t(descriptor)<<16)|field->first,{field->global},64,true);
-  return builder.CreateTruncOrBitCast(read,builder.getIntNTy(bits));
+  auto emit=[&](IRBuilder<> &at,uint64_t offset)->Value * {
+    auto *read=koperation_data::emitKoperation(at,descriptor,
+        (uint64_t(descriptor)<<16)|offset,{field->global},64,true);
+    return at.CreateTruncOrBitCast(read,at.getIntNTy(bits));
+  };
+  if (!condition || offsets[0]==offsets[1])return emit(builder,offsets[0]);
+  Instruction *point=&*builder.GetInsertPoint(),*yes,*no;
+  SplitBlockAndInsertIfThenElse(condition,point,&yes,&no);
+  builder.SetInsertPoint(point);
+  IRBuilder<> left(no),right(yes);
+  left.SetCurrentDebugLocation(builder.getCurrentDebugLocation());
+  right.SetCurrentDebugLocation(builder.getCurrentDebugLocation());
+  auto *leftValue=emit(left,offsets[0]),*rightValue=emit(right,offsets[1]);
+  auto *result=PHINode::Create(builder.getIntNTy(bits),2,"cpu.read.choice",point);
+  result->addIncoming(leftValue,no->getParent());
+  result->addIncoming(rightValue,yes->getParent());
+  return result;
 }
 
 // A source immediate MOV keeps GS selection and the write in one instruction.

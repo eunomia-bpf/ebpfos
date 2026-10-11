@@ -1227,7 +1227,8 @@ struct Lower : PassInfoMixin<Lower> {
     unsigned reloadCr3BtfId = koperation_data::descriptorId(M, "reload_cr3");
     SmallVector<Instruction *> deadRegisterOps;
     std::set<Instruction *> pendingReloadWrites;
-    // String stores split blocks. Snapshot source calls before changing the
+    // String stores and source-selected GS reads split blocks. Snapshot
+    // source calls before changing the
     // CFG; the following per-block instruction traversal must not cross a
     // moved block's end iterator.
     SmallVector<CallInst *> stringStores;
@@ -1238,7 +1239,9 @@ struct Lower : PassInfoMixin<Lower> {
     for (CallInst *call : stringStores)
       if (asm_lifter::liftStackCall(call) ||
           asm_lifter::liftStringStore(call,
-              cast<InlineAsm>(call->getCalledOperand()))) ++changed;
+              cast<InlineAsm>(call->getCalledOperand())) ||
+          (x86Source && asm_lifter::liftMemoryLoad(call,
+              cast<InlineAsm>(call->getCalledOperand())))) ++changed;
     SmallPtrSet<const Instruction *, 16> privateBitAccesses;
     for (Function &F : M)
       for (BasicBlock &B : F)

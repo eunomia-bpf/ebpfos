@@ -1,0 +1,12 @@
+label,path,sha256
+candidate_image,/workspaces/repository/.build/u-percpu-symbols/kernel/arch/x86/boot/bzImage,7dabaf9b7d455518dd5ec4ff0296f9c32e25f24ed36a0ca6b53c7623c9af3415
+candidate_vmlinux,/workspaces/repository/.build/u-percpu-symbols/kernel/vmlinux,58cc231501768797af163c202cb9f839818823993c6b1775c3ad5f258356c402
+candidate_config,/workspaces/repository/.build/u-percpu-symbols/kernel/.config,758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906
+native_image,/workspaces/canonical/20261006-2d3e88d9f/image.bzImage,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3
+canonical_ir,/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc,d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea
+baseline_assembly,/workspaces/repository/.build/u-gs-logical/tools/assembly.so,8dd9a543152864a283b6128a5ebe48cef8d8c045d16144eea81e4c3ce83919fc
+baseline_bindings,/workspaces/repository/.build/u-gs-logical/tools/kop-bindings.so,9dce662c8e75c4d4747e78428abaa8a62ab8c73c6467518932d0366a3abefb6f
+candidate_assembly,/workspaces/repository/.build/u-cpu-read-joins/tools/assembly.so,3d2e87023b1c8e3d6435cd8656adf77e25e928e66eee69ff260da09338d1e265
+candidate_bindings,/workspaces/repository/.build/u-cpu-read-joins/tools/kop-bindings.so,9dce662c8e75c4d4747e78428abaa8a62ab8c73c6467518932d0366a3abefb6f
+driver,/workspaces/repository/.build/u-cpu-read-joins/driver,ae4a38d7646f1dded51a6c2525204fc3823128170e20c16705369515fa7c22aa
+loader,/workspaces/repository/.build/u-cpu-read-joins/loader,0e0197eeb2ab2213a42eab1168bce539368dcc726573da079f768cf64928085a

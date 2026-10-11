@@ -11,7 +11,9 @@ BTF VARs and complete storage layouts. Stock `BPF_PSEUDO_BTF_ID` supplies
 read-only scalar memory. L1 inlines selection as GS ADD. Explicit source
 selection occurs at the original GS read; reused deltas remain unresolved.
 Direct GS reads use width-specific single-instruction KOperations, proved by
-stock selection plus the same field load. Scalar slots (`preempt_count`,
+stock selection plus the same field load. A proved two-address source index
+retains its exact alternatives and chooses one GS read at the effect point.
+Scalar slots (`preempt_count`,
 `cpu_number`) remain scalars. The existing current-task typed producer emits
 one GS MOV; arbitrary pointer-field reloads remain nullable under the
 [generic memory rule](memory-model.md).
@@ -53,3 +55,6 @@ accounting globals admit. Annotation count **0**; WK gain pending.
 [Logical effects and CSVs](../../experiments/u-imports/percpu-logical-20261011.md):
 60 valid forms / 17 refusals; 1,024 native matches. Two timer bodies compile,
 but unresolved callees prevent their complete load. Scalar writes remain open.
+[Source-selected reads and CSVs](../../experiments/u-imports/percpu-read-choices-20261011.md):
+1,024 native matches; both canonical clock bodies compile, then reject their
+sequence retry loops. No new canonical admission or annotation is claimed.

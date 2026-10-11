@@ -1,0 +1,14 @@
+arm,function,stage,diagnostic,admitted,raw
+baseline,store_test,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in store_test at line 2300
+",unmeasured,results/u-percpu-read-choices-20261011/final
+baseline,__cyc2ns_read,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in __cyc2ns_read
+unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __cyc2ns_read
+unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in __cyc2ns_read at line 2155735240
+",unmeasured,results/u-percpu-read-choices-20261011/final
+baseline,native_sched_clock,assembly-requirements,"error: unlowered x86 assembly: segmented opcode=MOV64rm; typed CPU/context storage binding required in native_sched_clock
+unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in native_sched_clock
+unlowered x86 assembly: segmented opcode=MOV32rm; typed CPU/context storage binding required in native_sched_clock at line 2155735240
+",unmeasured,results/u-percpu-read-choices-20261011/final
+candidate,store_test,compiled,independent source global; 1024 separately matched records,1,results/u-percpu-read-choices-20261011/final
+candidate,__cyc2ns_read,compiled,"{""errno"": 22, ""global_functions"": 0, ""load_instructions"": 50, ""rc"": -22, ""stage"": ""load""}; arg#0 reference type('UNKNOWN ') size cannot be determined: -22; infinite loop detected at insn 9; processed 33 insns (limit 1000000) max_states_per_insn 0 total_states 3 peak_states 3 mark_read 0",0,results/u-percpu-read-choices-20261011/final
+candidate,native_sched_clock,compiled,"{""errno"": 22, ""global_functions"": 0, ""load_instructions"": 98, ""rc"": -22, ""stage"": ""load""}; arg#0 reference type('UNKNOWN ') size cannot be determined: -22; infinite loop detected at insn 8; processed 100 insns (limit 1000000) max_states_per_insn 1 total_states 8 peak_states 8 mark_read 0",0,results/u-percpu-read-choices-20261011/final
