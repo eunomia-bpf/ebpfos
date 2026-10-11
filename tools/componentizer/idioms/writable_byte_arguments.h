@@ -4,6 +4,7 @@
 #include "source_pointer_storage.h"
 #include "bounded_writer_offsets.h"
 #include "same_object_pointer_differences.h"
+#include "numeric_address_uses.h"
 #include "llvm/IR/Operator.h"
 
 namespace ebpfos {
@@ -38,6 +39,40 @@ inline bool numericSequenceStorage(llvm::DIType *source,
         !numericSequenceStorage(member->getBaseType(),active))return false;
   }
   return true;
+}
+// Relocation adjustment observes the integer difference of two addresses.
+// Close its numeric uses independently of the writable footprint: no rebuilt
+// pointer, escaping call, pointer slot or qualified destination is accepted.
+// The original subtraction and stores stay intact; each destination still
+// needs its own checked object extent at the actual BPF call.
+inline bool numericByteAddressDifference(llvm::BinaryOperator &difference) {
+  using namespace llvm;
+  if(difference.getOpcode()!=Instruction::Sub || !difference.getType()->isIntegerTy(64))return false;
+  for(Value *operand:difference.operands()) {
+    auto *bits=dyn_cast<PtrToIntInst>(operand);
+    if(!bits || !bits->getType()->isIntegerTy(64) || bits->getPointerAddressSpace())return false;
+  }
+  const auto &layout=difference.getModule()->getDataLayout();
+  return numericAddressUses(difference,[&](User &user,Value &,Use &use) {
+    auto *store=dyn_cast<StoreInst>(&user);
+    if(!store || store->isAtomic() || &use!=&store->getOperandUse(0) ||
+        !store->getValueOperand()->getType()->isIntegerTy() ||
+        store->getValueOperand()->getType()->getIntegerBitWidth()>64 ||
+        store->getPointerOperand()->getType()->getPointerAddressSpace())return false;
+    int64_t offset=0;
+    auto *destination=dyn_cast<Argument>(GetPointerBaseWithConstantOffset(
+        store->getPointerOperand(),offset,layout));
+    auto bytes=layout.getTypeStoreSize(store->getValueOperand()->getType());
+    if(!destination || destination->getParent()!=difference.getFunction() || offset<0 ||
+        bytes.isScalable() || uint64_t(offset)>UINT32_MAX-bytes.getFixedValue())return false;
+    auto *source=scalarArgumentSource(*destination,false,true);
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(mutableStorageType(source));
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getDWARFAddressSpace() || pointer->getSizeInBits()!=64)return false;
+    if(!pointer->getBaseType())return true;
+    SmallPtrSet<DIType *,16> active;
+    return numericSequenceStorage(pointer->getBaseType(),active);
+  });
 }
 // A C pointer to one scalar or integer record can name an array. Bounded integer accesses
 // establish the minimum complete writable byte range required by that ABI;
@@ -106,7 +141,8 @@ inline uint64_t writableByteExtent(llvm::Argument &argument,llvm::DIType *source
         for(User *observer:integer->users()) {
           if(isa<DbgVariableIntrinsic>(observer))continue;
           auto *difference=dyn_cast<BinaryOperator>(observer);
-          if(!difference || !sameObjectPointerDifference(*difference))return 0;
+          if(!difference || (!sameObjectPointerDifference(*difference) &&
+              !numericByteAddressDifference(*difference)))return 0;
         }
         continue;
       }

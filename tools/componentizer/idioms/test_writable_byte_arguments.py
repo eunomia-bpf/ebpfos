@@ -73,6 +73,37 @@ void invariant_loop(unsigned char *p,word n) {
  #pragma clang loop unroll(disable)
  for(word i=0;i<n;++i) {unsigned char *q=i&1 ? p:p+2;*q=(unsigned char)i;}
 }
+void address_adjust(void *a,void *b) {
+ u32 delta=(u32)((word)a-(word)b), old=*(u32 *)a;
+ *(u32 *)a=*(u32 *)b-delta;
+ *(u32 *)b=old+delta;
+ *(u32 *)((char *)a+4)^=delta;
+ *(u32 *)((char *)b+4)^=delta;
+}
+void address_rebuild(void *a,void *b) {
+ word delta=(word)a-(word)b;
+ *(u32 *)a=1; *(u32 *)delta=2;
+}
+void address_escape(void *a,void *b) {
+ word delta=(word)a-(word)b;
+ *(u32 *)a=1; external((u32 *)delta);
+}
+void address_owned(void *a,void *b,u32 *out __attribute__((btf_decl_tag("owner")))) {
+ word delta=(word)a-(word)b;
+ *(u32 *)a=1; *out=(u32)delta;
+}
+void address_const(void *a,void *b,const u32 *out) {
+ word delta=(word)a-(word)b;
+ *(u32 *)a=1; *(u32 *)out=(u32)delta;
+}
+void address_slot(void *a,void *b,void **out) {
+ word delta=(word)a-(word)b;
+ *(u32 *)a=1; *(word *)out=delta;
+}
+void address_atomic(void *a,void *b,u32 *out) {
+ word delta=(word)a-(word)b;
+ *(u32 *)a=1; __atomic_fetch_xor(out,(u32)delta,__ATOMIC_SEQ_CST);
+}
 void oversized_loop(unsigned char *p,word n) {
  #pragma clang loop unroll(disable)
  for(unsigned i=0;i<512;++i) {
@@ -104,7 +135,7 @@ def main():
  extents=[('array_outputs',20),('byte_outputs',16),('void_outputs',7),
           ('fill',40),('move',40),('copy',96),('void_fill',43),
           ('bounded_index',16),('bounded_fill',43),('joined',12),('guarded_index',16),
-          ('loop_outputs',17),('loop_result',17),('invariant_loop',3)]
+          ('loop_outputs',17),('loop_result',17),('invariant_loop',3),('address_adjust',8)]
  for name,extent in extents:
   assert (functions[name],'arg:nonnull',0) in tags,name
   proto=types[types[functions[name]]['target']]
@@ -113,9 +144,15 @@ def main():
   array=types[pointer['target']];assert array['kind']==3
   element,index,count=struct.unpack('<III',array['payload']);assert count==extent,(name,count,extent)
   assert types[element]['kind']==1 and types[element]['target']==1
+ # Both relocation inputs keep independent complete writable extents.
+ proto=types[types[functions['address_adjust']]['target']]
+ pointer=types[struct.unpack_from('<II',proto['payload'],8)[1]]
+ assert (functions['address_adjust'],'arg:nonnull',1) in tags
+ assert struct.unpack('<III',types[pointer['target']]['payload'])[2]==8
  for name in ('optional','negative','dynamic','escape','call','pointer_store','const_output','tagged','identity',
               'optional_move','negative_move','const_fill','pointer_slots','source_only','zero_only','negative_index','unguarded_join',
-              'unknown_loop','negative_loop','foreign_loop','loop_escape','oversized_loop'):
+              'unknown_loop','negative_loop','foreign_loop','loop_escape','oversized_loop',
+              'address_rebuild','address_escape','address_owned','address_const','address_slot','address_atomic'):
   assert (functions[name],'arg:nonnull',0) not in tags,name
  # Complete source records retain their existing record contract.
  proto=types[types[functions['record_output']]['target']]
@@ -167,7 +204,7 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic error;
  auto source=parseIRFile(argv[1],error,context),typed=parseIRFile(argv[2],error,context),wrong=parseIRFile(argv[3],error,context);
  if(!source || !typed || !wrong)return 1;
- for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill","bounded_index","bounded_fill","joined","guarded_index","loop_outputs","loop_result","invariant_loop"})
+ for(auto name:{"array_outputs","byte_outputs","void_outputs","fill","move","copy","void_fill","bounded_index","bounded_fill","joined","guarded_index","loop_outputs","loop_result","invariant_loop","address_adjust"})
   if(!component_link::sameUnitSourceTypes(*source->getFunction(name),*typed->getFunction(name)))return 2;
  return component_link::sameUnitSourceTypes(*wrong->getFunction("array_outputs"),*typed->getFunction("array_outputs")) ? 3 : 0;
 }
@@ -177,7 +214,8 @@ int main(int argc,char **argv) {
  run('dynamic-check',[a.out.resolve()/'dynamic-check',a.out/'dynamic-typed.bc'])
  run('build-check',['clang++-18',*flags,'-std=c++17','-I'+str(Path(__file__).resolve().parents[1]),a.out/'check.cpp','-o',a.out/'check'])
  run('source-types',[a.out.resolve()/'check',a.out/'source.bc',a.out/'typed.bc',a.out/'wrong.bc'])
- summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=23,bounded_pointer_recurrences=True,
+ summary=dict(fixed_byte_extents=[n for _,n in extents],exclusions=29,bounded_pointer_recurrences=True,
+     numeric_address_difference_extents=[8,8],pointer_reconstruction_and_qualified_outputs_excluded=True,
      bounded_returned_views_keep_existing_result_abi=True,unknown_negative_foreign_and_escaping_loops_excluded=True,
      source_types_and_instructions_retained=True,executable_bytes_unchanged=True,incompatible_source_type_rejected=True,literal_null_rejected=True,idempotent=True,llvm_nonnull_added=False,stock_admission_claim=False)
  (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary))

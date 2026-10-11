@@ -4,6 +4,13 @@ A BPF load may contain many global functions, check some successfully and then r
 
 ## What happened
 
+The [2026-10-11 byte-address ABI control](../../experiments/v-verifier/BYTE-ADDRESS-ARITHMETIC-20261011.md)
+repeats the emitted-name lookup trap: `differential-name-attempt/` retains a
+successful load and independently safe encoded `adjust_address_pair` body,
+but `MISSING_GLOBAL_ROOT` stops all eBPF execution. The corrected query uses
+the actual emitted BTF name. This attempt is not a verifier rejection or a
+completed differential; the corrected paired result is recorded separately.
+
 [9a1fbcb4](https://github.com/eunomia-bpf/ebpfos/commit/9a1fbcb4), 2026-10-07, corrected WK to count only the named root. The [WK archive](../history/2026-10-10-wk-whole-kernel-rounds.md) records canonical KVM control `results/wk-subprogram-controls-20261008/`: caller global admitted, real callee rejected scalar-to-pointer access, closure-complete withheld. Stock log level 1 could discard earlier success messages; level 2 retains named checks. Actual callee bodies remain required by BPF_PROG_LOAD.
 
 The 2026-10-10 [a028b3bf varargs control](https://github.com/eunomia-bpf/ebpfos/commit/a028b3bf5333fa8f5cfb7bcfefa9a62418ddd11b) repeats the source/emitted-name mismatch. The initial guest loads successfully but reports `MISSING_GLOBAL_ROOT` and executes zero BPF cases; 4,096 native cases remain saved. The corrected emitted-BTF-name run independently validates the scalar root and matches 4,096 separate native/BPF cases. Its missing-root attempt is not a verifier rejection or executed comparison. Both attempts remain in `results/v-varargs-results-20261010.tar.gz`, `generic/` and `generic-final/`. [Analysis/CSV](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md).

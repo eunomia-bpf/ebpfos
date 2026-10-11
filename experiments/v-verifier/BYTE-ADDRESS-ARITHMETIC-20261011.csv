@@ -1,0 +1,57 @@
+kind,name,function,argument,before,after,value,evidence
+differential,paired_cases,,,,,8192,differential/comparison.json
+differential,differences,,,,,0,differential/comparison.json
+differential,native_case_stream_sha256,,,,,e3fef65db08a13176e1d4afb1bcb7af04052dbe61a7193739a578d45c8747a78,differential/native-kvm.log
+identity,native_image_sha256,,,,,b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3,differential/native-kvm.log
+identity,native_uname,,,,,Linux (none) 7.1.8 #10 SMP PREEMPT Tue Oct  6 18:08:32 UTC 2026 x86_64 GNU/Linux,differential/native-kvm.log
+differential,distinct_six_word_outputs,,,,,384,differential/native-kvm.log
+sample,0,,,,,0000000000000001 0000000000000000 0000000000000007 00000000fffffff8 0000000000000012 00000000fffffff8,differential/native-kvm.log
+sample,1,,,,,0000000000000002 0000000000000000 000000000000001b 0000000000000000 00000000fffffffe 0000000000000000,differential/native-kvm.log
+sample,2,,,,,0000000000000024 0000000000000008 00000000fffffffb 0000000000000008 00000000fffffffd 0000000000000000,differential/native-kvm.log
+sample,3,,,,,0000000000000004 0000000000000000 000000000000001d 0000000000000000 00000000fffffffc 0000000000000000,differential/native-kvm.log
+sample,4,,,,,0000000000000005 0000000000000000 000000000000001e 0000000000000000 00000000fffffffb 0000000000000000,differential/native-kvm.log
+sample,5,,,,,0000000000000006 0000000000000000 000000000000001f 0000000000000000 00000000fffffffa 0000000000000000,differential/native-kvm.log
+sample,6,,,,,0000000000000007 0000000000000000 0000000000000020 0000000000000000 00000000fffffff9 0000000000000000,differential/native-kvm.log
+sample,7,,,,,0000000000000008 00000000fffffff0 000000000000003f 0000000000000000 00000000fffffff8 00000000fffffff0,differential/native-kvm.log
+differential,bpf_case_stream_sha256,,,,,e3fef65db08a13176e1d4afb1bcb7af04052dbe61a7193739a578d45c8747a78,differential/bpf-kvm.log
+identity,bpf_image_sha256,,,,,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58,differential/bpf-kvm.log
+identity,bpf_uname,,,,,Linux (none) 7.1.8 #1 SMP PREEMPT Sun Oct 11 07:25:12 UTC 2026 x86_64 GNU/Linux,differential/bpf-kvm.log
+differential,forward_cases,,,,,2048,control-build-commands.json; fixture source
+differential,aliased_cases,,,,,5120,control-build-commands.json; fixture source
+differential,reversed_cases,,,,,1024,control-build-commands.json; fixture source
+verifier,representative_global,adjust_address_pair,,,,safe for any args matching prototype,differential/stock-verifier.log
+verifier,processed_instructions,,,,,82,differential/stock-verifier.log
+attempt,initial_btf_name_lookup,,,,,loaded; MISSING_GLOBAL_ROOT; 0 eBPF cases,differential-name-attempt/bpf-kvm.log
+attempt,atomic_store_negative,,,,,LLVM18 BPF v3 AtomicStore selection failed,host-atomic-store-attempt/
+host,positive_extent_cases,,,,,15,host/summary.json
+host,excluded_cases,,,,,29,host/summary.json
+host,bounded_pointer_recurrences,,,,,True,host/summary.json
+host,pointer_reconstruction_and_qualified_outputs_excluded,,,,,True,host/summary.json
+host,bounded_returned_views_keep_existing_result_abi,,,,,True,host/summary.json
+host,unknown_negative_foreign_and_escaping_loops_excluded,,,,,True,host/summary.json
+host,source_types_and_instructions_retained,,,,,True,host/summary.json
+host,executable_bytes_unchanged,,,,,True,host/summary.json
+host,incompatible_source_type_rejected,,,,,True,host/summary.json
+host,literal_null_rejected,,,,,True,host/summary.json
+host,idempotent,,,,,True,host/summary.json
+host,llvm_nonnull_added,,,,,False,host/summary.json
+host,stock_admission_claim,,,,,False,host/summary.json
+prototype,pointee_bytes,static_call_site_swap,0,0,8,compiler diagnostic only,scoped-summary.json
+prototype,pointee_bytes,static_call_site_swap,1,0,8,compiler diagnostic only,scoped-summary.json
+codegen,executable_sha256,static_call_site_swap,,,,a5b0a09f4cd2adb501e50ef591877ac4ba9d6a1269decf99d93a24afe5f31682,scoped-summary.json
+admission,newly_admitted,static_call_site_swap,,,,pending containing WK run,wk-selected.json
+prototype,pointee_bytes,swap_ex,0,0,12,compiler diagnostic only,scoped-summary.json
+prototype,pointee_bytes,swap_ex,1,0,12,compiler diagnostic only,scoped-summary.json
+codegen,executable_sha256,swap_ex,,,,f7d1a63fa6223e36f4d75c11fd819d31895c6c7d5e9fb632c8467e92ca5d5af1,scoped-summary.json
+admission,newly_admitted,swap_ex,,,,pending containing WK run,wk-selected.json
+identity,tools/componentizer/idioms/writable_byte_arguments.h,,,,,4f59dc7ba16ff523bb05eca32615ab300e38d3f6af90bec34b6aee0b3c1fe624,product-identities.json
+identity,tools/componentizer/idioms/test_writable_byte_arguments.py,,,,,98004daf16396547395ed52257c1b7cfc48a46e9e171599b0ae9b1e292100ece,product-identities.json
+identity,tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c,,,,,6ab2af150b71ac8f5205baf40c242d3134184f6ba8713c52088e3f0ec539b1b0,product-identities.json
+identity,baseline-types.so,,,,,ac632346868ac47fd4335b303734103d202cab9d4074f055d7cf96eb87ef9957,baseline-types.so
+identity,baseline-packets.so,,,,,b1669fab96dc1bd077864c28b71d6a6701e3d77580aac2324699615b39c82ca0,baseline-packets.so
+identity,candidate-types.so,,,,,f3a339ca12315301eae023fb00af59e006c48f041a221c80039a3d898a45d61c,candidate-types.so
+identity,candidate-packets.so,,,,,b1669fab96dc1bd077864c28b71d6a6701e3d77580aac2324699615b39c82ca0,candidate-packets.so
+identity,v-remaining-selected.bc,,,,,f9d6ed396ad86ad47772f33685f91ab990384e1867f6c8f6d696b502c58b1da8,v-remaining-selected.bc
+identity,static_call_site_swap-input.bc,,,,,ff5f65ad8fe3e099d6e095984b55aed2a47da6f55cae9f16bdce7781d6ab84aa,static_call_site_swap-input.bc
+identity,swap_ex-input.bc,,,,,324c760e899ed4f7e9764e4b955a0775732f35a7129a52229167a592a85a365f,swap_ex-input.bc
+raw,results/v-byte-address-arithmetic-20261011.tar.gz,,,,,7520b0947d307dec3c1deddc9cb2fc1a9ff0f36071cb11fb1e26dbe8ece73295,21456005 bytes; 1688 manifest entries verified

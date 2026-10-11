@@ -149,12 +149,35 @@ __attribute__((noinline)) void store_address_value(struct address_slot *out,
 }
 #endif
 struct context { word args[5]; word result; };
+#ifdef ADDRESS_DIFFERENCE_CONTROL
+// Numeric address differences adjust fixed byte areas; no address is rebuilt.
+// The shared backing array gives both oracle guests the same relative offsets.
+__attribute__((noinline)) void adjust_address_pair(void *a,void *b) {
+  unsigned delta=(unsigned)((word)a-(word)b), old=*(unsigned *)a;
+  *(unsigned *)a=*(unsigned *)b-delta;
+  *(unsigned *)b=old+delta;
+  *(unsigned *)((char *)a+4)^=delta;
+  *(unsigned *)((char *)b+4)^=delta;
+}
+#endif
 #ifdef ADDRESS_SMALL_COPY_CONTROL
 __attribute__((optnone))
 #endif
 __attribute__((section("syscall"))) int __v_scalar_driver(struct context *ctx) {
   word p = ctx->args[2] ^ ctx->args[4], q = ctx->args[3] + ctx->args[1];
-#ifdef ADDRESS_VALUE_STORE_CONTROL
+#ifdef ADDRESS_DIFFERENCE_CONTROL
+  volatile word *words=ctx->args;
+  word seed=words[0];
+  unsigned slots[6]={(unsigned)words[0],(unsigned)(words[1]>>32),
+      (unsigned)words[2],(unsigned)(words[3]>>32),
+      (unsigned)words[4],(unsigned)(words[4]>>32)};
+  unsigned left=seed&1 ? 2:0, right=seed&2 ? 0:4;
+  if(seed&4)right=left;
+  adjust_address_pair(slots+left,slots+right);
+  for(unsigned i=0;i<5;++i)words[i]=slots[i];
+  ctx->result=slots[5];
+  return 0;
+#elif defined(ADDRESS_VALUE_STORE_CONTROL)
   volatile word *words=ctx->args;
   word seed=words[0], bits=words[1] ^ (words[2] << 17);
   struct address_slot slot={(void *)0,0};

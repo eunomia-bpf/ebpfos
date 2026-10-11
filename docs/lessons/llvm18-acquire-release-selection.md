@@ -4,6 +4,13 @@ Source acquire/release ordering can reach LLVM IR intact and still lack an instr
 
 ## What happened
 
+The [2026-10-11 byte-address ABI control](../../experiments/v-verifier/BYTE-ADDRESS-ARITHMETIC-20261011.md)
+also reaches `Cannot select ... AtomicStore` for a sequentially consistent
+store with LLVM 18 BPF v3. The retained `host-atomic-store-attempt/` is a
+backend failure, not a verifier verdict. The exclusion test uses a supported
+sequentially consistent atomic XOR instead; product ordering and instructions
+are unchanged. This does not establish direct atomic-store support.
+
 On 2026-10-10 the [message-publication prototype](../../experiments/proto/message-publication/README.md), retained by [3f9943f9](https://github.com/eunomia-bpf/ebpfos/commit/3f9943f9),
 compiled independent acquire-load and release-store controls using Clang
 18.1.3, target BPF `-mcpu=v3`. Both failed instruction selection, with
