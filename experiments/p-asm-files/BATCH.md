@@ -1,8 +1,10 @@
 # Assembly batch
 
-Completed WK `020934`: **15,578/20,965 compiled; 2,545 own-body admitted;
-2,398 closure-complete**. Assembly auxiliaries below are outside that original
-IR-body denominator; full-run changes have no per-rule attribution.
+Latest completed WK `045218`: **15,578/20,965 compiled; 2,548 own-body admitted;
+2,398 closure-complete** ([analysis and key CSV](../../docs/history/wk-runs/wk-20261011T045218Z.md)).
+Its loop-plugin replay gains three admissions and loses none; it supplies no
+selector-read rule attribution. Assembly auxiliaries below are outside that
+original IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
@@ -37,6 +39,8 @@ only seven affected original bodies are compiled and one loaded here.
 The all-120 MC pass retains **35 lifted / 47 aliases / 38 unavailable**, five
 caller variants and zero named changes. WK handoff: assembly overlay in the
 archive and matching `.build/p-segment-read-20261011/{assembly.so,kop-bindings.so,image/}`.
+WK has [built and queued its matching `7b676bf60` descriptor image](../../docs/history/wk-runs/wk-typed-store-image-7b676bf60.md)
+for the sole controller's next audited boundary; whole-image acceptance is pending.
 The separate native image contains only the private family oracle in addition
 to its frozen `9aa2fda47` base and selector descriptors; the product excludes
 that oracle. The original body is loaded, never executed. Selector values are
