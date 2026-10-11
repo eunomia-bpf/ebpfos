@@ -1,0 +1,4 @@
+run,mode,controller_rc,trials,stage_rows,actor_reports,source_entries,successful_loads,first_comparisons_refused,retry_comparisons,successful_retries,zero_retries_refused,successful_parent_publications,successful_competing_publications,successful_held_publications,failed_publications,continuations_completed,continuations_refused,reservations,releases,migrations,copy_attempts,copies_refused,final_nonzero_pending,count_underflows,changed_markers,missing_published_updates,timeouts,recursion_misses,controller_count_errors,unexpected_errors
+proto-migration-access-reservation-retry-20261011-01,native,10,48,816,96,672,0,48,32,32,16,48,48,32,0,128,16,48,48,48,192,144,0,0,16,16,0,0,48,0
+proto-migration-access-reservation-retry-20261011-02,native,0,48,816,96,672,0,48,32,32,16,48,48,32,0,128,16,48,48,48,192,144,0,0,16,16,0,0,0,0
+proto-migration-access-reservation-retry-20261011-02,compiled,0,48,816,96,672,48,48,32,32,16,48,48,32,0,128,16,48,48,48,192,144,0,0,16,16,0,0,0,0

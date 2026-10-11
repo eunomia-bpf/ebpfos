@@ -853,3 +853,49 @@ continuations, Linux workqueue drain, whole-call quiescence and retirement
 remain open. Counts are diagnostic, not a product per-call charge. This extends
 the existing cleanup/access trap; no compiler, kernel or verifier rule changes.
 Safety remains in design.md.
+
+## A count-reservation retry accepted work after the group finished
+
+[Migration access reservation retry](../../experiments/proto/migration-access-reservation-retry/README.md)
+executes one retry after a real count comparison loses to another producer.
+CPU 2 observes pending one and holds. CPU 1 reserves 1→2 and publishes key 2;
+CPU 2's first comparison expects one, receives two and adds nothing. It holds
+again before resampling for retry. All 48 first comparisons per separate
+native/stock-JIT KVM guest fail against two. Both guests use actual kernel HASH
+maps and actual atomics, with no injected comparison or publication results.
+
+All 16 zero-accepting cases first complete key 2 and key 0, reducing pending
+2→1→0, releasing access and allowing copying. The retry resamples zero, really
+compares 0→1 and publishes key 1 with its retained old field offset. Its later
+continuation updates the marker instead of the counter, then completes 1→0.
+No count underflow or second group release occurs. All 16 zero-refusing cases
+return 125 before retry CAS or publication, preserving all accepted updates.
+All 16 positive controls complete only key 2 before retrying; key 0 remains
+active and protects access. Retry compares resampled 1→2, publishes key 1 and
+both remaining continuations finish 2→1→0 before copying. This is a successful
+retry after refusal, rather than a successful first comparison. Every trial
+ends with zero pending, inactive records and one balanced reservation/release;
+those final totals and flags miss the old-offset update after migration.
+
+The first native attempt completes 48 source cases but its controller expects
+15 entries instead of the actual 14, reports 48 failures and returns 10; no
+compiled guest starts. The corrected controller expects 14 and snapshots its
+first release only after the second hold is reached (initial snapshots see
+hold one once and hold two 47 times). Extraction verifies those two controller
+changes, byte-identical native/BPF sources, objects and IR, and matching source
+case histories. The corrected native/JIT pair matches 96 trials / 1,632
+snapshots / 192 reports / 1,344 entries. Each corrected guest observes 32
+successful retries, sixteen zero-refusals and 128 actual successful
+publications, with no publication failures. All 48 stock loads admit at
+unchanged budgets. Corrected guests and first extraction pass with zero
+timeouts, recursion misses or unexpected execution errors. Both attempts'
+compressed raw and the failed controller check remain retained.
+
+A retry must reconsider whether its new expected value permits adding work;
+atomic comparison success alone does not authorize zero. The positive control
+measures one successful retry while the original group remains protected.
+Further retry contention, count/group reuse, simultaneous cancellation, capacity,
+owner death, source lock/RCU discipline, generated continuations, Linux workqueue
+drain, whole-call quiescence and retirement remain open. Counts are diagnostics,
+not a product per-call charge. This extends the existing access/enrollment trap;
+no compiler, kernel or verifier rule changes. Safety remains in design.md.

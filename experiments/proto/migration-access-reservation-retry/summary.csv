@@ -1,0 +1,7 @@
+run,mode,policy,trials,source_entries,first_comparisons_refused,retry_comparisons,successful_retries,zero_retries_refused,successful_parent_publications,successful_competing_publications,successful_held_publications,continuations_completed,continuations_refused,reservations,releases,migrations,copies_refused,final_nonzero_pending,count_underflows,changed_markers,missing_published_updates,timeouts,unexpected_errors
+proto-migration-access-reservation-retry-20261011-02,native,retry_zero,16,224,16,16,16,0,16,16,16,48,0,16,16,16,48,0,0,16,16,0,0
+proto-migration-access-reservation-retry-20261011-02,native,refuse_zero_retry,16,224,16,0,0,16,16,16,0,32,16,16,16,16,48,0,0,0,0,0,0
+proto-migration-access-reservation-retry-20261011-02,native,retry_positive,16,224,16,16,16,0,16,16,16,48,0,16,16,16,48,0,0,0,0,0,0
+proto-migration-access-reservation-retry-20261011-02,compiled,retry_zero,16,224,16,16,16,0,16,16,16,48,0,16,16,16,48,0,0,16,16,0,0
+proto-migration-access-reservation-retry-20261011-02,compiled,refuse_zero_retry,16,224,16,0,0,16,16,16,0,32,16,16,16,16,48,0,0,0,0,0,0
+proto-migration-access-reservation-retry-20261011-02,compiled,retry_positive,16,224,16,16,16,0,16,16,16,48,0,16,16,16,48,0,0,0,0,0,0
