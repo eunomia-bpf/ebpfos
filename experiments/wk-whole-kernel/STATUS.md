@@ -2,11 +2,11 @@
 
 Last completed run: compiled **17217/20,965**; own-body admitted **2957/20,965**; closure-complete **2735/20,965**. All-eBPF boot/BusyBox untested.
 
-First full run on this IR/BTF/guest image; no comparable prior delta.
+Delta versus `052645Z`: **+1188 compiled / +9 own-body / +6 closure**; gains/losses 1188/0, 13/4, 10/4. IR/source BTF match; descriptor/image and seven compiler artifacts changed, so no single-rule credit. [Named delta/CSV](../../docs/history/wk-runs/wk-20261011T081925Z-full-delta.md). Four lost bodies stop before checking at the unregistered `locked_or8` KOperation (U), with no budget rejection.
 
 Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `29ff660fa443` KVM, limits unchanged. Own-body admission is this verifier’s named global-function success, even when a later callee rejects the load. Real callee bodies remain global, except compiler-kept static helpers checked in caller context. Missing bodies/bindings and checks stopped before this body are unmeasured, not caller rejections; no placeholders. Test entries are never executed.
 
-Initial compile-cache population: 10117.3s before reporting/audit; 0 reused stock loads, 17245 new KVM loads. Cached raw logs undergo the same named-body/closure audit.
+Cold descriptor-context clock: **175.22 minutes** through initial report/audit/publication and payload retention, before cache pruning; 17,245 fresh KVM loads, zero reused verdicts. Original before-report phase: 10117.350s. Content-addressed units/reached compiler prefixes and complete loaded-object/verifier-context keys reuse unchanged results. Frozen single-plugin replay `111520Z` is running; latest completed replay **34.37 minutes**, minutes target still unmet. Saved cached logs receive the same named-body/closure audit.
 
 | Normalized cause | Functions | Owner |
 |---|---:|---|
@@ -29,10 +29,11 @@ Initial compile-cache population: 10117.3s before reporting/audit; 0 reused stoc
 | verifier_limit: BPF program is too large. Processed # insn | 69 | U |
 | codegen: unsupported argument ABI | 62 | V |
 | inline assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2 | 61 | P |
+| koperation_registration: kfunc btf_id # is not registered as a KOperation | 19 | U |
 | codegen: unimplemented opcode | 0 | U |
 
 Blocking callees and extern bindings ranked by compiled functions blocked (overlapping sets): `_copy_from_user` 12158 (not compiled, P); `copy_from_kernel_nofault` 12133 (not compiled, V); `__ebpfos_bound_apic_call_read` 12131 (unavailable body or binding, SC); `__ebpfos_bound_apic_call_write` 12130 (unavailable body or binding, SC); `__mod_zone_page_state` 12127 (not compiled, U). Unresolved extern bindings to compiled functions (SC): `strlen` 1.
 
 U effects/opcodes; V types; P inline assembly (effect semantics with U); SC call bindings/CALLX. Closure-complete conjoins own-body admissions over the recorded graph, including auxiliaries; open edges block it. Full cause, diagnostic, idiom and named-callee rankings: `results/wk-20261011T081925Z/summary.json.gz`; per-function table and subprogram verdicts alongside compressed KVM logs. Completed runs bundle compiler logs, rows and link records as ZIPs of original gzip members and discard load objects/units; only two completed raw runs remain, with historical comparison tables retained.
 
-Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-a79e8e343/image` (all cores). Single-pass loop-rule timing queued after initial cache population.
+Rerun: `python3 experiments/wk-whole-kernel/run.py --watch --kernel-build /workspaces/repository/.build/wk-typed-store-a79e8e343/image` (16 compiler/KVM workers, 6 load workers). The ready `ef7172974` image follows the replay, with fresh matching compilation and unchanged configuration/limits. [First stock/L1 paired verdicts](../../docs/history/wk-runs/wk-l1-delta-20261011T003008Z.md) remain published. Saved-log reparsing corrected 19 diagnostics; counts are unchanged; 195 host tests and the full KVM-log audit pass.

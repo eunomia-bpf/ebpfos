@@ -1,0 +1,1414 @@
+scope,metric_or_function,before,after,delta,detail,raw_source
+original totals,compiled,16029,17217,1188,1188 gained; 0 lost,per-function.jsonl.gz
+compiled gained,HUF_readDTableX1_wksp,False,True,1,call_structure: recursive call,per-function.jsonl.gz
+compiled gained,HUF_readDTableX2_wksp,False,True,1,call_structure: recursive call,per-function.jsonl.gz
+compiled gained,___d_drop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,___perf_sw_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,___task_rq_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__balance_push_cpu_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__bpf_get_stack,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__bpf_prog_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__bpf_prog_enter_lsm_cgroup,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,__bpf_prog_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__bpf_prog_exit_lsm_cgroup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__bpf_trace_sys_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__bpf_trace_sys_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__build_all_zonelists,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__console_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__create_xol_area,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__cyc2ns_read,False,True,1,loop_bound: infinite loop detected at insn #,per-function.jsonl.gz
+compiled gained,__d_instantiate,False,True,1,pointer_provenance: # invalid mem access 'mem_or_null',per-function.jsonl.gz
+compiled gained,__d_lookup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__d_lookup_unhash,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__d_obtain_alias,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__d_rehash,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__dentry_path,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__destroy_inode,False,True,1,pointer_provenance: # invalid mem access 'mem_or_null',per-function.jsonl.gz
+compiled gained,__detach_global_ctx_data,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__down_trylock_console_sem,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__fget_files,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__flush_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__folio_cancel_dirty,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__folio_mark_dirty,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__folio_put,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__fput_sync,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__free_frozen_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__ftrace_clear_event_pids,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__futex_pivot_hash,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__fw_devlink_pickup_dangling_consumers,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__inode_lru_list_add,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__irq_resolve_mapping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__kernfs_new_node,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__kernfs_remove,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__kfree_rcu_sheaf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__kthread_parkme,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__local_bh_enable_ip,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__migrate_enable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__mutex_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__mutex_unlock_slowpath,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__oom_reap_task_mm,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__page_cache_release,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__pageblock_pfn_to_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__percpu_down_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__percpu_rwsem_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__perf_event_account_interrupt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__perf_event_task_sched_in,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__perf_event_task_sched_out,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__perf_pmu_output_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__perf_sw_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__printk_deferred_enter,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,__printk_deferred_exit,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,__printk_safe_enter,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,__printk_safe_exit,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,__pte_offset_map,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__ptrace_may_access,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__queue_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__radix_tree_preload,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__raise_softirq_irqoff,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__register_sysctl_table,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__sched_clock_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__send_signal_locked,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__set_cyc2ns_scale,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__set_oom_adj,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__sprint_symbol,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__sysvec_call_function,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__sysvec_call_function_single,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__sysvec_irq_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__sysvec_thermal,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__task_pid_nr_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__tasklet_schedule_common,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__trace_array_puts,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__trace_bputs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__trace_event_discard_commit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__tty_check_change,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__update_idle_core,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__virt_addr_valid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__wait_on_freeing_inode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__wake_up_klogd,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__warn,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__ww_mutex_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_arch_prctl,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_dup2,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_getppid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_getpriority,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_getsid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_sched_getscheduler,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_setpgid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,__x64_sys_setpriority,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_copy_from_iter_flushcache,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_copy_mc_to_iter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_local_bh_enable,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,_raw_read_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_read_lock_bh,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_read_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_read_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_spin_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_spin_lock_bh,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_spin_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_spin_trylock_bh,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_spin_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_write_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_write_lock_bh,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_write_lock_nested,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_write_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_raw_write_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_task_rq_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,_vm_unmap_aliases,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,account_guest_time,False,True,1,no_diagnostic_store,per-function.jsonl.gz
+compiled gained,account_process_tick,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,account_user_time,False,True,1,no_diagnostic_store,per-function.jsonl.gz
+compiled gained,acpi_battery_init_alarm,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,acpi_battery_probe,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,acpi_ds_eval_buffer_field_operands,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,acpi_osc_handshake,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,acpi_ps_execute_table,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,acpi_run_osc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,alloc_from_pcs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,alloc_pages_bulk_noprof,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,alloc_pid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,alps_set_abs_params_mt_common,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,alps_set_abs_params_ss4_v2,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,alps_set_abs_params_v7,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,amd_pstate_profile_probe,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,apic_mem_wait_icr_idle_timeout,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,apply_range_set_cb,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,arch_perf_update_userpage,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,arch_pick_mmap_layout,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,arch_uprobe_analyze_insn,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,arch_uprobe_exception_notify,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,atomic_notifier_call_chain,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,balance_dirty_pages_ratelimited_flags,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,balance_push,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,balance_push_set,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bdi_register_va,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bh_pool_kick_highpri,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bh_pool_kick_normal,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_address_lookup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_disable_instrumentation,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_enable_instrumentation,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_enable_instrumentation.9758,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_get_kallsym,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_has_frame_pointer,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_hash_map_seq_find_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_hash_map_seq_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_iter_task_vma_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_link_prime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_local_storage_map_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_map_alloc_id,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_percpu_array_copy,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_percpu_array_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_percpu_hash_copy,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_percpu_hash_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_preempt_disable,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,bpf_preempt_enable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_prog_alloc_id,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_prog_report_arena_violation,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_put_buffers,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_put_raw_tracepoint,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_raw_tp_link_attach,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_raw_tp_link_release,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_rcu_read_lock,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,bpf_rcu_read_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_res_spin_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_struct_ops_map_link_fill_link_info,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_struct_ops_map_link_show_fdinfo,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_task_fd_query,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_task_from_pid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_task_from_vpid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_task_storage_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_task_work_irq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_task_work_schedule,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,bpf_user_rnd_u32,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,btf_alloc_id,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,btf_get_fd_by_id,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,calculate_sigpending,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cap_capget,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cap_ptrace_access_check,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cap_ptrace_traceme,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cap_safe_nice,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,check_kfunc_call,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,check_move_unevictable_folios,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,check_same_owner,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,choose_mountpoint,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,clear_refs_pte_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,clear_tasks_mm_cpumask,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,clear_ti_thread_flag,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,copy_creds,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,copy_namespaces,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,copy_oom_score_adj,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,copy_page_to_iter_nofault,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,copy_thread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cpu_curr_snapshot,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cpu_stop_queue_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cpuidle_get_driver,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cpuidle_use_deepest_state,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,current_is_single_threaded,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,current_save_fsgs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,cyc2ns_read_begin,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,cyc2ns_read_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,d_alloc_parallel,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,d_lru_add,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,d_lru_del,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,d_make_discardable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,d_parent_ino,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,d_walk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,defer_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,delay_tsc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dentry_lru_isolate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dentry_lru_isolate_shrink,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dentry_name,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,destroy_workqueue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,detach_task_ctx_data,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,device_create,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,disable_TSC,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,disable_smp,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,disable_trace_buffered_event,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,dissolve_on_fput,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dl_bw_manage,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dl_cpuset_cpumask_can_shrink,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dl_task_check_affinity,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_freezer_trap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_getpgid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_notify_parent,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_notify_parent_cldstop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_send_specific,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_swap_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,do_task_stat,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,double_rq_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_read_interruptible,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_read_killable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_read_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_write_killable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,down_write_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,downgrade_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dput,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dput_to_list,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ds_clear_cea,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ds_update_cea,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,dump_header,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,early_init_centaur,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,early_init_hygon,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,early_init_zhaoxin,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,ebpfos_executor_root_lease_begin,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ebpfos_executor_root_lease_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ebpfos_executor_root_lease_try_begin_slot,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,enable_cpuid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,enable_step,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,enable_trace_buffered_event,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,event_enable_probe,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,event_enable_trigger,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,event_filter_pid_sched_process_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,event_filter_pid_sched_process_fork,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,event_pid_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,evict_inodes,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,exit_mmap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,exit_oom_victim,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,exit_tasks_rcu_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,f_getown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,f_setown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fd_install,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fget_task_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,file_check_and_advance_wb_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_fault_recheck_pte_none,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_get_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_get_folios_contig,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_get_folios_dirty,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_get_folios_tag,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_get_read_batch,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_map_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_range_has_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,filemap_range_has_writeback,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_get_entries,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_get_pid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_get_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_get_task_by_vpid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_inode_fast,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_io_range_by_fwnode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_later_rq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_lively_task_by_vpid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_lock_entries,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_lock_task_mm,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_lowest_rq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,find_ucounts,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,finish_fault,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,finish_mkwrite_fault,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,first_valid_pfn,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,first_valid_pfn.12496,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,first_valid_pfn.13795,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,flush_rcu_sheaf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,flush_signals,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fnpid_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_add_anon_rmap_ptes,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_batch_move_lru,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_end_private_2,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_get_anon_vma,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_isolate_lru,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_lock_anon_vma_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_mark_accessed,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_referenced_one,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_wait_bit_common,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_wake_bit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folio_walk_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,folios_put_refs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,follow_pfnmap_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,follow_pfnmap_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpid_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpid_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpregs_lock_and_load,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpregs_mark_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpu_clone,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpu_flush_thread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fpu_sync_fpstate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fput,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fput_close,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fput_close_sync,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fred_sysvec_reschedule_ipi,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,free_frozen_page_commit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,free_reserved_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,free_to_partial_list,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,free_to_pcs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,free_unref_folios,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ftrace_location_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ftrace_ops_trampoline,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ftrace_pid_follow_sched_process_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ftrace_pid_follow_sched_process_fork,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,function_args_trace_call,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,function_trace_call,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_hash,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_hash_allocate_default,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_hash_prctl,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_pivot_pending,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_private_hash,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_q_lockptr_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,futex_ref_is_dead,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fw_devlink_purge_absent_suppliers,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,fwnode_connection_find_match,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_close_on_exec,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_cpu_cap,False,True,1,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,per-function.jsonl.gz
+compiled gained,get_file_active,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_mm_exe_file,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_next_ino,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_pid_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_segment_selector,False,True,1,,per-function.jsonl.gz
+compiled gained,get_sequential_mnt_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_signal,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,get_task_pid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,grab_requested_mnt_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,graph_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,group_pin_kill,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,group_send_sig_info,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,gup_fast_pud_leaf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,handle_pte_marker,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,handle_spurious_interrupt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,has_ns_capability,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,has_ns_capability_noaudit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,hrtimer_run_queues,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,htab_map_free_internal_structs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,idle_inject_timer_fn,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,idr_preload,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,init_idle,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,inode_init_always_gfp,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,inode_lru_isolate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,input_inject_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,insert_header,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,insert_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,insert_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,insert_pfn,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,int3_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,intel_pmu_lbr_add,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,intel_pmu_lbr_del,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,iov_iter_extract_xarray_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,irq_check_status_bit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,irq_enter,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,irq_enter_rcu,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,irq_get_next_irq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,irq_has_action,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,irq_thread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,irq_work_queue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,irq_work_queue_on,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,is_bpf_text_address,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,is_subdir,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,iter_xarray_get_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,iunique,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_activate_one,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_active,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_add_one,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_dop_revalidate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_drain,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_find_and_get_node_by_id,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_find_and_get_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_find_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_get_parent,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_get_parent_dentry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_iop_get_link,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_iop_getattr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_iop_lookup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_iop_permission,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_iop_setattr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_link_sibling,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_name,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_new_node,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_next_descendant_post,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_notify,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_notify_workfn,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_path_from_node,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_path_from_node_locked,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_put,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_remove,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_remove_by_name_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_remove_self,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_rename_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_root,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_root_flags,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_setattr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_should_drain_open_files,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_show,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_unlink_sibling,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_vfs_user_xattr_set,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_walk_and_get_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_xattr_get,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kernfs_xattr_set,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kick_pool,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kill_fasync,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kill_pid_info_type,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kill_pid_usb_asyncio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kill_proc_info,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kmem_cache_alloc_bulk_noprof,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kmem_cache_prefill_sheaf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kmem_cache_return_sheaf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kstat_irqs_usr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kthread_fetch_affinity,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,kthread_set_per_cpu,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,kthread_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,list_lru_count_one,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,local_clock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lock_device_hotplug_sysfs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lock_mount_exact,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lock_next_vma,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lock_task_sighand,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lock_vma_under_rcu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,logic_pio_to_hwaddr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,logic_pio_trans_cpuaddr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lookup_mnt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lru_add,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lru_add_drain,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lru_add_drain_cpu_zone,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lru_add_drain_per_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lru_note_cost_refault,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lru_note_cost_unlock_irq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,lruvec_unlock_irq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,m_start.15454,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,m_stop.15455,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,memremap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,migrate_disable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,migrate_enable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mincore_pte_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mlock_drain_local,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mlock_folio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mlock_folio_batch,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mlock_new_folio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mlock_pte_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mnt_pin_kill,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,move_folios_to_lru,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,move_page_tables,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mt_find,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mt_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mt_prev,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,mtree_load,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,munlock_folio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,n_tty_open,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,n_tty_set_termios,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,n_tty_write_wakeup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,native_sched_clock,False,True,1,loop_bound: infinite loop detected at insn #,per-function.jsonl.gz
+compiled gained,native_sched_clock_from_tsc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,nbcon_cpu_emergency_enter,False,True,1,other: # cannot write into rdonly_mem,per-function.jsonl.gz
+compiled gained,nbcon_cpu_emergency_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,nbcon_legacy_emit_next_record,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,on_each_cpu_cond_mask,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,oom_badness,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,oom_kill_process,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,oops_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,out_of_memory,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,p4_hw_config,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,p_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,page_cache_async_ra,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,page_cache_sync_ra,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,page_vma_mapped_walk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pagemap_pmd_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pagemap_scan_pmd_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pagetypeinfo_showblockcount_print,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,parse_topology_leaf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,partition_sched_domains,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,path_init,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,path_is_mountpoint,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pcpu_alloc_first_chunk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_check_permission,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_ctx_lock_nested,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_exec,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_fd_array_release,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_output,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_output_backward,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_output_forward,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_task_tick,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_event_wakeup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_ftrace_function_call,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_get_page_size,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_ibs_nmi_handler,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_iterate_sb,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_mmap_rb,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_output_begin,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_output_begin_backward,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_output_begin_forward,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_output_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_output_put_handle,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_remove_from_owner,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_sched_cb_dec,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,perf_sched_cb_inc,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,perf_tp_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_alarm_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_alloc_vmap_area,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_amd_pstate_cppc_req2,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_amd_pstate_epp_perf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_amd_pstate_perf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_balance_dirty_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_bdi_dirty_ratelimit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_bpf_trace_printk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_bpf_xdp_link_attach_failed,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cap_capable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cdev_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_console,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_contention_begin,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_contention_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpu_frequency_limits,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpu_idle_miss,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpu_latency_qos_request,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpuhp_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpuhp_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_cpuhp_multi_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_csd_function,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_csd_queue_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ctime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ctime_ns_xchg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dev_pm_qos_request,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_devres,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_alloc_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_alloc_sgt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_free_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_free_sgt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_map,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_map_sg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_map_sg_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_sync_sg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_sync_single,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_unmap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_dma_unmap_sg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_emulate_vsyscall,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_error_report_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_exceptions,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_exit_mmap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_file_check_and_advance_wb_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_filemap_set_wb_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_fill_mg_cmtime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_finish_task_reaping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_free_vmap_area_noflush,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_global_dirty_state,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_guest_halt_poll_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_hrtimer_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_hrtimer_expire_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_hrtimer_rearm,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_hrtimer_setup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_hrtimer_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_initcall_finish,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_initcall_level,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_initcall_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ipi_send_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ipi_send_cpumask,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_irq_handler_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_irq_handler_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_irq_matrix_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_irq_matrix_global,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_irq_matrix_global_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_itimer_expire,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_itimer_state,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_kfree,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_kmalloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_kmem_cache_alloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_kmem_cache_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ma_op,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ma_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_ma_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mark_victim,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mem_connect,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mem_disconnect,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_migration_pte,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_calculate_totalreserve_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_filemap_fault,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_filemap_op_page_cache,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_filemap_op_page_cache_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_lru_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_lru_insertion,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_migrate_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_migrate_pages_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_page_alloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_page_alloc_extfrag,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_page_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_page_free_batched,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_page_pcpu_drain,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_setup_per_zone_lowmem_reserve,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_setup_per_zone_wmarks,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_shrink_slab_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_shrink_slab_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_direct_reclaim_begin_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_direct_reclaim_end_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_kswapd_clear_hopeless,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_kswapd_reclaim_fail,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_kswapd_sleep,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_kswapd_wake,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_lru_isolate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_lru_shrink_active,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_lru_shrink_inactive,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_node_reclaim_begin,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_reclaim_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_throttled,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_wakeup_kswapd,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mm_vmscan_write_folio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mmap_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_mmap_lock_acquire_returned,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_msr_trace_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_nmi_handler,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_notifier_info,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_oom_score_adj_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_page_cache_ra_op,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_page_cache_ra_order,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_page_cache_ra_unbounded,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_pci_hp_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_pcie_link_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_pcie_ltssm_state_transition,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_percpu_alloc_percpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_percpu_alloc_percpu_fail,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_percpu_create_chunk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_percpu_destroy_chunk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_percpu_free_percpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_pm_qos_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_pstate_sample,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_purge_vmap_area_lazy,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_rcu_stall_warning,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_rcu_utilization,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_reclaim_retry_zone,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_rss_stat,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_kthread_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_kthread_stop_ret,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_kthread_work_execute_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_kthread_work_execute_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_kthread_work_queue_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_migrate_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_pi_setprio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_prepare_exec,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_process_exec,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_process_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_process_fork,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_process_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_process_wait,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_stat_runtime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sched_wake_idle_without_ipi,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_signal_deliver,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_signal_generate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_skip_task_reaping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_softirq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_start_task_reaping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_suspend_resume,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_swiotlb_bounced,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sys_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_sys_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_task_newtask,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_task_prctl_unknown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_task_rename,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_tasklet,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_thermal_temperature,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_thermal_zone_trip,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_timer_base_idle,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_timer_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_timer_expire_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_timer_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_tlb_flush,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_alloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_alloc_managed,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_config,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_free_moved,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_mod,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_reserve,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_setup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vector_teardown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_vm_unmapped_area,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_wake_reaper,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_wakeup_source,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_wbc_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_workqueue_activate_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_workqueue_execute_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_workqueue_execute_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_workqueue_queue_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_bdi_register,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_dirty_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_folio_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_pages_written,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_queue_io,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_sb_inodes_requeue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_single_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_work_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_writeback_write_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_x86_fpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_x86_irq_vector,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_xdp_bulk_tx,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_xdp_cpumap_enqueue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_xdp_cpumap_kthread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_xdp_devmap_xmit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_xdp_exception,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,perf_trace_xdp_redirect_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pfn_modify_allowed,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pfn_valid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pid_getattr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pid_revalidate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pidfs_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pidfs_fh_to_dentry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pidfs_file_release,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pidfs_remove_pid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,platform_profile_cycle,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,play_idle_precise,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,prctl_set_mdwe,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,prctl_set_thp_disable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,preempt_schedule_common,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,preempt_schedule_notrace,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,prepare_kswapd_sleep,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,prepend_path,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,print_cfs_rq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,print_cfs_stats,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,print_cpu_stall,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,print_local_APICs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,print_other_cpu_stall,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,print_rt_stats,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_fd_getattr,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_fd_permission,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_get_vma,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_invalidate_siblings_dcache,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_pid_lookup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_pid_status,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,proc_task_lookup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pte_offset_map_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ptrace_event_pid,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ptrace_signal,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ptrace_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ptracer_capable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pty_close,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pty_open,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,pty_unthrottle,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pull_dl_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,pull_rt_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,put_ucounts,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,putreg,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,query_matching_vma,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,queue_stop_cpus_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,radix_tree_maybe_preload,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,raise_ktimers_thread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,raise_softirq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,raise_softirq_irqoff,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ramfs_get_inode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,raw_spin_rq_lock_nested,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,raw_spin_rq_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_all_qs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_dump_cpu_stacks,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_exp_handler,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_exp_sel_wait_wake,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_fwd_progress_check,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_is_watching,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_read_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcu_sched_clock_irq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rcuwait_wake_up,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,recalc_sigpending_tsk,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,reclaim_and_purge_vmap_areas,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,reclaim_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,register_ftrace_graph,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,resched_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,resilient_tas_spin_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rest_init,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,resume_user_mode_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rhashtable_walk_start_check,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rhashtable_walk_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_consume,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_discard_commit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_get,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_lock_reserve,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_nest_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_nest_start,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,ring_buffer_resize,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_unlock_commit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ring_buffer_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rq_attach_root,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rt_mutex_postunlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rt_mutex_schedule,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rt_mutex_slowlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rt_mutex_slowunlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rt_mutex_start_proxy_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rto_push_irq_work_func,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rwsem_down_read_slowpath,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,rwsem_down_write_slowpath,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,saved_cmdlines_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,saved_cmdlines_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_clock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_clock_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_cpu_dying,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_dl_do_global,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_dl_global_validate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_getaffinity,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_setaffinity,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_show_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sched_update_asym_prefer_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,schedule,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,schedule_preempt_disabled,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,search_bpf_extables,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,select_collect2,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,select_task_rq_dl,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,select_task_rq_rt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,send_sigio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,send_signal_locked,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,send_sigurg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,send_sigurg_to_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,serport_ldisc_hangup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,serport_ldisc_open,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,serport_serio_close,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,serport_serio_open,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,set_personality_64bit,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,set_personality_ia32,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,set_task_max_allowed_capacity,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,set_tsc_mode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,setup_irq_thread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sg_miter_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sg_miter_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shmem_confirm_swap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shmem_evict_inode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shmem_get_inode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shmem_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shmem_partial_swap_usage,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shmem_reserve_inode,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,should_defer_flush,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,show_all_workqueues,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,show_freezable_workqueues,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,show_one_workqueue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,show_state_filter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shrink_dcache_tree,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,shrink_dentry_list,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,signal_wake_up_state,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,simple_xattr_get,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,simple_xattr_list,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,simple_xattr_set,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,simple_xattrs_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,smaps_pte_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,smp_call_function,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,smp_call_function_any,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,smp_call_function_single,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,smp_call_function_single_async,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,speculation_ctrl_update_current,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,srcu_expedite_current,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,stashed_dentry_get,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,stop_two_cpus,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,strict_work_handler,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,switch_fpu_return,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sync_inodes_sb,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sync_rcu_exp_select_node_cpus,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,syscall_regfunc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,syscall_unregfunc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sysfs_add_bin_file_mode_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sysfs_add_file_mode_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sysfs_file_ops,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sysfs_unbreak_active_protection,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sysrq_sched_debug_show,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,sysvec_reschedule_ipi,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,t_show_filters,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,take_dentry_name_snapshot,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,task_bp_pinned,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,task_dump_owner,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,task_seq_get_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,task_set_syscall_user_dispatch,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,task_will_free_mem,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,task_work_add,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tasklet_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,terminate_walk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_core_power_limit_count,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_core_throttle_count,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_core_throttle_max_time_ms,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_core_throttle_total_time_ms,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_package_power_limit_count,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_package_throttle_count,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_package_throttle_max_time_ms,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,therm_throt_device_show_package_throttle_total_time_ms,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,thread_group_cputime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,timerslack_ns_show,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,timerslack_ns_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,to_shrink_list,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_adjust_address,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_buffer_unlock_commit_nostack,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_buffer_unlock_commit_regs,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_buffered_event_enable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_clock_local,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_alarm_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_alloc_vmap_area,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_amd_pstate_cppc_req2,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_amd_pstate_epp_perf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_amd_pstate_perf,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_balance_dirty_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_bdi_dirty_ratelimit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_bpf_trace_printk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_bpf_xdp_link_attach_failed,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cap_capable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cdev_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_console,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_contention_begin,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_contention_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpu_frequency_limits,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpu_idle_miss,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpu_latency_qos_request,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpuhp_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpuhp_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_cpuhp_multi_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_csd_function,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_csd_queue_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ctime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ctime_ns_xchg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dev_pm_qos_request,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_devres,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_alloc_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_alloc_sgt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_free_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_free_sgt,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_map,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_map_sg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_map_sg_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_sync_sg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_sync_single,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_unmap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_dma_unmap_sg,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_emulate_vsyscall,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_error_report_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_exceptions,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_exit_mmap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_file_check_and_advance_wb_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_filemap_set_wb_err,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_fill_mg_cmtime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_finish_task_reaping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_free_vmap_area_noflush,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_global_dirty_state,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_guest_halt_poll_ns,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_hrtimer_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_hrtimer_expire_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_hrtimer_rearm,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_hrtimer_setup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_hrtimer_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_initcall_finish,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_initcall_level,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_initcall_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ipi_send_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ipi_send_cpumask,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_irq_handler_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_irq_handler_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_irq_matrix_cpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_irq_matrix_global,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_irq_matrix_global_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_itimer_expire,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_itimer_state,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_kfree,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_kmalloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_kmem_cache_alloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_kmem_cache_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ma_op,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ma_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_ma_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mark_victim,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mem_connect,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mem_disconnect,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_migration_pte,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_calculate_totalreserve_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_filemap_fault,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_filemap_op_page_cache,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_filemap_op_page_cache_range,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_lru_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_lru_insertion,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_migrate_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_migrate_pages_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_page,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_page_alloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_page_alloc_extfrag,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_page_free,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_page_free_batched,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_page_pcpu_drain,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_setup_per_zone_lowmem_reserve,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_setup_per_zone_wmarks,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_shrink_slab_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_shrink_slab_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_direct_reclaim_begin_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_direct_reclaim_end_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_kswapd_clear_hopeless,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_kswapd_reclaim_fail,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_kswapd_sleep,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_kswapd_wake,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_lru_isolate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_lru_shrink_active,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_lru_shrink_inactive,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_node_reclaim_begin,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_reclaim_pages,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_throttled,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_wakeup_kswapd,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mm_vmscan_write_folio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mmap_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_mmap_lock_acquire_returned,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_msr_trace_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_nmi_handler,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_notifier_info,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_oom_score_adj_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_page_cache_ra_op,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_page_cache_ra_order,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_page_cache_ra_unbounded,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_pci_hp_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_pcie_link_event,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_pcie_ltssm_state_transition,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_percpu_alloc_percpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_percpu_alloc_percpu_fail,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_percpu_create_chunk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_percpu_destroy_chunk,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_percpu_free_percpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_pm_qos_update,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_pstate_sample,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_purge_vmap_area_lazy,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_rcu_stall_warning,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_rcu_utilization,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_reclaim_retry_zone,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_rss_stat,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_kthread_stop,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_kthread_stop_ret,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_kthread_work_execute_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_kthread_work_execute_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_kthread_work_queue_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_migrate_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_pi_setprio,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_prepare_exec,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_process_exec,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_process_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_process_fork,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_process_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_process_wait,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_stat_runtime,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_wake_idle_without_ipi,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sched_wakeup_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_signal_deliver,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_signal_generate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_skip_task_reaping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_softirq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_start_task_reaping,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_suspend_resume,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_swiotlb_bounced,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sys_enter,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_sys_exit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_task_newtask,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_task_prctl_unknown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_task_rename,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_tasklet,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_thermal_temperature,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_thermal_zone_trip,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_timer_base_idle,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_timer_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_timer_expire_entry,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_timer_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_tlb_flush,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_alloc,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_alloc_managed,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_config,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_free_moved,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_mod,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_reserve,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_setup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vector_teardown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_vm_unmapped_area,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_wake_reaper,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_wakeup_source,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_wbc_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_workqueue_activate_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_workqueue_execute_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_workqueue_execute_start,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_workqueue_queue_work,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_bdi_register,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_dirty_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_folio_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_pages_written,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_queue_io,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_sb_inodes_requeue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_single_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_work_class,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_writeback_write_inode_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_x86_fpu,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_x86_irq_vector,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_xdp_bulk_tx,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_xdp_cpumap_enqueue,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_xdp_cpumap_kthread,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_xdp_devmap_xmit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_xdp_exception,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_raw_event_xdp_redirect_template,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_event_trigger_enable_disable,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_find_cmdline,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_function,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_last_func_repeats,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,trace_user_stack_print,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tracefs_reconfigure,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tracing_mark_raw_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tracing_saved_cmdlines_size_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tracing_saved_cmdlines_size_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,truncate_inode_pages_final,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,try_to_claim_block,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,try_to_generate_entropy,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,try_to_migrate_one,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,try_to_unlazy_next,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,try_to_unmap_one,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_kclose,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_kopen,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_ldisc_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_ldisc_release,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_ldisc_unlock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_port_close,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_port_close_end,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,tty_port_hangup,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,uart_port_activate,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,uart_shutdown,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,unbind_worker,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,unknown_nmi_error,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,unwind_deferred_cancel,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,up_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,up_write,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,update_cond_flag,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,update_process_times,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,uprobe_dup_mmap,False,True,1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+compiled gained,uprobe_munmap,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,uprobe_post_sstep_notifier,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,uprobe_pre_sstep_notifier,False,True,1,assembly: typed CPU/context storage binding required,per-function.jsonl.gz
+compiled gained,uretprobe_dispatcher,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,user_disable_single_step,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,user_proactive_reclaim,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,vma_start_read,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,vmstat_shepherd,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,vprintk_emit,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,wait_consider_task,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,wake_up_all_idle_cpus,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,wakeup_dirtytime_writeback,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,wakeup_flusher_threads,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,wakeup_flusher_threads_bdi,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,work_busy,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,worker_attach_to_pool,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,workingset_activation,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,workingset_test_recent,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,workqueue_congested,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,wq_worker_running,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,write_marker_to_buffer,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,write_raw_marker_to_buffer,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ww_mutex_lock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ww_mutex_lock_interruptible,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,ww_mutex_trylock,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,x86_pmu_handle_irq,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,xa_extract,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,xa_find,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,xa_find_after,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,xa_get_mark,False,True,1,dependency not compiled,per-function.jsonl.gz
+compiled gained,xa_load,False,True,1,dependency not compiled,per-function.jsonl.gz
+original totals,admitted,2948,2957,9,13 gained; 4 lost,per-function.jsonl.gz
+admitted gained,cpuhp_should_run,False,True,1,,per-function.jsonl.gz
+admitted gained,ct_irq_enter,False,True,1,,per-function.jsonl.gz
+admitted gained,ct_irq_exit,False,True,1,,per-function.jsonl.gz
+admitted gained,get_segment_selector,False,True,1,,per-function.jsonl.gz
+admitted gained,intel_get_arch_pebs_data_config,False,True,1,,per-function.jsonl.gz
+admitted gained,intel_perf_event_update_pmc,False,True,1,,per-function.jsonl.gz
+admitted gained,ksoftirqd_should_run,False,True,1,,per-function.jsonl.gz
+admitted gained,ktimerd_should_run,False,True,1,,per-function.jsonl.gz
+admitted gained,rcu_cpu_kthread_should_run,False,True,1,,per-function.jsonl.gz
+admitted gained,rcu_is_cpu_rrupt_from_idle,False,True,1,,per-function.jsonl.gz
+admitted gained,set_sched_topology,False,True,1,,per-function.jsonl.gz
+admitted gained,single_task_running,False,True,1,,per-function.jsonl.gz
+admitted gained,tick_is_oneshot_available,False,True,1,,per-function.jsonl.gz
+admitted lost,native_calibrate_tsc,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+admitted lost,rfds_apply_mitigation,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+admitted lost,speculation_ctrl_update_tif,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+admitted lost,tsa_apply_mitigation,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+original totals,closure_complete,2729,2735,6,10 gained; 4 lost,per-function.jsonl.gz
+closure_complete gained,cpuhp_should_run,False,True,1,,per-function.jsonl.gz
+closure_complete gained,get_segment_selector,False,True,1,,per-function.jsonl.gz
+closure_complete gained,intel_get_arch_pebs_data_config,False,True,1,,per-function.jsonl.gz
+closure_complete gained,intel_perf_event_update_pmc,False,True,1,,per-function.jsonl.gz
+closure_complete gained,ksoftirqd_should_run,False,True,1,,per-function.jsonl.gz
+closure_complete gained,ktimerd_should_run,False,True,1,,per-function.jsonl.gz
+closure_complete gained,rcu_cpu_kthread_should_run,False,True,1,,per-function.jsonl.gz
+closure_complete gained,rcu_is_cpu_rrupt_from_idle,False,True,1,,per-function.jsonl.gz
+closure_complete gained,single_task_running,False,True,1,,per-function.jsonl.gz
+closure_complete gained,tick_is_oneshot_available,False,True,1,,per-function.jsonl.gz
+closure_complete lost,native_calibrate_tsc,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+closure_complete lost,rfds_apply_mitigation,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+closure_complete lost,speculation_ctrl_update_tif,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+closure_complete lost,tsa_apply_mitigation,True,False,-1,koperation_registration: kfunc btf_id # is not registered as a KOperation,per-function.jsonl.gz
+input change,vmlinux.btf,e2bce75af19bc3c3f5614db6e28880e7da0c72183748aef5f455a2a3537abea3,e1b7de3c60a2647e43b84078cb6a4a8e21890117be3ac49aa64ce550e6a08b76,,,identity.json.gz
+input change,image.bzImage,02f0344391264e5dd7de3d15a8ed600074cfe9f6887c734bbeaa8481accb4e89,29ff660fa443c51d2c73e0d179cf8f0db222638828465e696e76088703d7be58,,,identity.json.gz
+compiler artifact change,kop-bindings.so,d78f03ee5f78d20b46161fe636721551746b9dc28c0593704b9d12d8b5918467,b1e98c984316186dd313baec9b884ba5dbdd24777f888b5309ed97f3563c41ef,,,identity.json.gz
+compiler artifact change,bindings.so,89b27a35fdd99ba316316b52b327889deb397ad56bdd6838f62aec4813d8d944,8abf446b543c590e3f3fc7e8786903b81af2f6c832ab840d627805d047768ab2,,,identity.json.gz
+compiler artifact change,subprograms.so,1b754bab9902749ca1feba7a7ac7ff3ef303e3cf3cda3c5a81fa6190d26195c1,a6e7ad877b0a6ed5c5d3c648bd93e1ebc006ad64b5ca7c03ee7f3fef5ec6527a,,,identity.json.gz
+compiler artifact change,units,dcded7fe74711944b0ac0b05ff7b2031158255b281fe4b67d605888dfa443caf,a4dcc3cdb725a342e25880cd8939ad525c46a39b4460794e5e402c2f66ebf744,,,identity.json.gz
+compiler artifact change,driver,93a5e8c66011add696baf04f9448a6577c5e230078f7acbf52a7a439e2d0244a,7817f5682f85f2b46486fde0ab804126aecfa9c28eded6136fef1702d91ac153,,,identity.json.gz
+compiler artifact change,assembly.so,a80df94b2e6319df704d7582b7cba5bbcca4a42f03b96d49267c959af957c009,37c679471a342de74f5e2b2a7caca32a8dad063a3519ddf9826fa5866710eb7f,,,identity.json.gz
+compiler artifact change,field-tool,d0f30627f1bfc8aef2ba5c82d2ffc93b4269964ce1ec62d087e445e5cead4c5b,cb8700b08d5e7ec6462fe3313fe6b8b66a03e572e4334d5a1b83fb80f7a7e4a4,,,identity.json.gz
+saved diagnostic correction,clear_ti_thread_flag,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,native_calibrate_tsc,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,speculation_ctrl_update_tif,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,rfds_apply_mitigation,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,tsa_apply_mitigation,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,early_init_centaur,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,early_init_zhaoxin,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,recalc_sigpending_tsk,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,kthread_set_per_cpu,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,task_set_syscall_user_dispatch,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,event_enable_count_probe,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,event_enable_probe,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,update_cond_flag,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,event_enable_trigger,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,uprobe_dup_mmap,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,inode_init_always_gfp,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,wb_io_lists_depopulated,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,pty_open,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+saved diagnostic correction,amd_pstate_profile_probe,verifier_limit: processed # insns (limit #) max_states_per_insn # total_states # peak_states # mark_read #,koperation_registration: kfunc btf_id # is not registered as a KOperation,0,admission and closure unchanged,full-delta/readback.json.gz
+normalized cause,dependency not compiled,,12299,,P/U/V/SC (callees),summary.json.gz
+normalized cause,types: LLVM ERROR: unresolved indirect call target set before BPF code generation,,2186,,SC,summary.json.gz
+normalized cause,assembly: typed CPU/context storage binding required,,735,,U,summary.json.gz
+normalized cause,assembly: opcode=TRAP; typed invalid-opcode exception context and compiled Linux handler required,,306,,P,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'mem_or_null',,303,,V,summary.json.gz
+normalized cause,verifier_limit: The sequence of # jumps is too complex.,,221,,U,summary.json.gz
+normalized cause,loop_bound: infinite loop detected at insn #,,192,,U,summary.json.gz
+normalized cause,assembly: opcode=STAC; effect instruction requires its lowering: STAC,,149,,P,summary.json.gz
+normalized cause,btf_prototype: arg## reference type('<symbol>') size cannot be determined: -#,,121,,V,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access 'scalar',,119,,V,summary.json.gz
+normalized cause,no_diagnostic_store,,99,,U,summary.json.gz
+normalized cause,"assembly: opcode=RDMSR; exception recovery required at offset 0: type/data 9, fixup section .text offset 2",,97,,P,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on mem_or_null prohibited, null-check it first",,94,,V,summary.json.gz
+normalized cause,assembly: opcode=CLI; effect instruction requires its lowering: CLI,,86,,P,summary.json.gz
+normalized cause,types: LLVM ERROR: nonnull memory ABI: caller must statically prove a non-null object,,75,,V,summary.json.gz
+normalized cause,assembly: opcode=CALL64pcrel32; call requires a linked scalar C register ABI,,69,,V,summary.json.gz
+normalized cause,verifier_limit: BPF program is too large. Processed # insn,,69,,U,summary.json.gz
+normalized cause,codegen: unsupported argument ABI,,62,,V,summary.json.gz
+normalized cause,"assembly: opcode=WRMSR; exception recovery required at offset 0: type/data 8, fixup section .text offset 2",,61,,P,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (map_value),,60,,V,summary.json.gz
+normalized cause,offset_bounds: math between map_value pointer and register with unbounded min value is not allowed,,53,,V,summary.json.gz
+normalized cause,offset_bounds: math between percpu_ptr_ pointer and register with unbounded min value is not allowed,,46,,V,summary.json.gz
+normalized cause,assembly: opcode=STI; effect instruction requires its lowering: STI,,43,,P,summary.json.gz
+normalized cause,pointer_provenance: # invalid mem access '<symbol>',,31,,V,summary.json.gz
+normalized cause,codegen: BPF stack limit exceeded,,28,,U,summary.json.gz
+normalized cause,call_structure: recursive call,,27,,SC,summary.json.gz
+normalized cause,assembly: opcode=POP64r; memory instruction requires its lowering: POP64r,,22,,P,summary.json.gz
+normalized cause,memory_bounds: access beyond BTF type bounds,,21,,V,summary.json.gz
+normalized cause,other: # type=scalar expected=fp,,20,,V,summary.json.gz
+normalized cause,assembly: locked opcode=XOR8mi; atomic memory update requires typed storage or instruction-result binding,,19,,U,summary.json.gz
+normalized cause,koperation_registration: kfunc btf_id # is not registered as a KOperation,,19,,U,summary.json.gz
+normalized cause,no_diagnostic,,18,,V,summary.json.gz
+normalized cause,assembly: opcode=CMPXCHG64rm; pointer exchange requires source alignment and typed pointer storage,,17,,V,summary.json.gz
+normalized cause,assembly: opcode=XCHG64rm; pointer exchange requires source alignment and typed pointer storage,,13,,V,summary.json.gz
+normalized cause,assembly: opcode=CALL64pcrel32; C call requires side effects and a proved clear direction flag,,12,,P,summary.json.gz
+normalized cause,"offset_bounds: # unbounded memory access, make sure to bounds check any such access",,12,,V,summary.json.gz
+normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=#",,11,,V,summary.json.gz
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=# size=#",,11,,V,summary.json.gz
+normalized cause,other: # cannot write into rdonly_mem,,11,,V,summary.json.gz
+normalized cause,"pointer_provenance: # pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",,11,,V,summary.json.gz
+normalized cause,assembly: opcode=MOV64cr; effect instruction requires its lowering: MOV64cr,,9,,P,summary.json.gz
+normalized cause,other: # cannot write into rdonly_untrusted_mem,,8,,V,summary.json.gz
+normalized cause,codegen: unsupported LLVM opcode,,7,,U,summary.json.gz
+normalized cause,assembly: opcode=PUSH64r; effect instruction requires its lowering: PUSH64r,,6,,P,summary.json.gz
+normalized cause,assembly: opcode=VERWm; memory instruction requires its lowering: VERWm,,6,,P,summary.json.gz
+normalized cause,"memory_bounds: invalid access to map value, value_size=# off=# size=-#",,6,,V,summary.json.gz
+normalized cause,offset_bounds: math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,,6,,V,summary.json.gz
+normalized cause,pointer_provenance: # #-bit pointer arithmetic prohibited,,6,,V,summary.json.gz
+normalized cause,assembly: opcode=LIDT64m; effect instruction requires its lowering: LIDT64m,,5,,P,summary.json.gz
+normalized cause,offset_bounds: value -# makes map_value pointer be out of bounds,,5,,V,summary.json.gz
+normalized cause,assembly: opcode=MOV64dr; effect instruction requires its lowering: MOV64dr,,4,,P,summary.json.gz
+normalized cause,assembly: opcode=MOV64rd; effect instruction requires its lowering: MOV64rd,,4,,P,summary.json.gz
+normalized cause,codegen: aggregate returns are not supported,,4,,V,summary.json.gz
+normalized cause,offset_bounds: math between mem pointer and register with unbounded min value is not allowed,,4,,V,summary.json.gz
+normalized cause,assembly: opcode=LGDT64m; effect instruction requires its lowering: LGDT64m,,3,,P,summary.json.gz
+normalized cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 5, fixup section .text offset 3",,3,,P,summary.json.gz
+normalized cause,assembly: opcode=RDPMC; effect instruction requires its lowering: RDPMC,,3,,P,summary.json.gz
+normalized cause,assembly: opcode=LEA64r; non-general-purpose memory base requires typed data binding,,2,,P,summary.json.gz
+normalized cause,assembly: opcode=SGDT64m; effect instruction requires its lowering: SGDT64m,,2,,P,summary.json.gz
+normalized cause,assembly: opcode=SWAPGS; effect instruction requires its lowering: SWAPGS,,2,,P,summary.json.gz
+normalized cause,"assembly: opcode=WAIT; exception recovery required at offset 0: type/data 1, fixup section .text offset 1",,2,,P,summary.json.gz
+normalized cause,assembly: opcode=XCHG16rm; KOperation binding missing: locked_xchg16,,2,,P,summary.json.gz
+normalized cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,2,,P,summary.json.gz
+normalized cause,assembly: opcode=XSETBV; memory instruction requires its lowering: XSETBV,,2,,P,summary.json.gz
+normalized cause,btf_prototype: Caller passes invalid args into func## ('<symbol>'),,2,,V,summary.json.gz
+normalized cause,btf_prototype: arg## has invalid combination of tags,,2,,V,summary.json.gz
+normalized cause,offset_bounds: value -# makes untrusted_ptr_ pointer be out of bounds,,2,,V,summary.json.gz
+normalized cause,"other: # is ptr_range invalid variable offset: off=#, var_off=(#; #)",,2,,V,summary.json.gz
+normalized cause,"other: # is ptr_ucounts invalid variable offset: off=#, var_off=(#; #)",,2,,V,summary.json.gz
+normalized cause,other: type_id=# offset=# size=# Invalid size,,2,,V,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (mem),,2,,V,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (mem_or_null),,2,,V,summary.json.gz
+normalized cause,stack: invalid write to stack # off=# size=#,,2,,U,summary.json.gz
+normalized cause,assembly: function reads incoming state not bound by its caller ABI: unbound.register.8,,1,,V,summary.json.gz
+normalized cause,assembly: locked opcode=XOR8mr; atomic memory update requires typed storage or instruction-result binding,,1,,U,summary.json.gz
+normalized cause,assembly: opcode=CMPXCHG16B; locked instruction requires its atomic effect lowering,,1,,P,summary.json.gz
+normalized cause,assembly: opcode=FNINIT; effect instruction requires its lowering: FNINIT,,1,,P,summary.json.gz
+normalized cause,assembly: opcode=FXSAVE; memory instruction requires its lowering: FXSAVE,,1,,P,summary.json.gz
+normalized cause,assembly: opcode=HLT; effect instruction requires its lowering: HLT,,1,,P,summary.json.gz
+normalized cause,assembly: opcode=LDMXCSR; memory instruction requires its lowering: LDMXCSR,,1,,P,summary.json.gz
+normalized cause,assembly: opcode=MONITOR64rrr; effect instruction requires its lowering: MONITOR64rrr,,1,,P,summary.json.gz
+normalized cause,assembly: opcode=MONITORX64rrr; effect instruction requires its lowering: MONITORX64rrr,,1,,P,summary.json.gz
+normalized cause,"assembly: opcode=MOV32sr; exception recovery required at offset 0: type/data 2065, fixup section .text offset 0",,1,,P,summary.json.gz
+normalized cause,assembly: opcode=OUT8ir; function reads incoming state not bound by its caller ABI: unbound.register.0,,1,,V,summary.json.gz
+normalized cause,assembly: opcode=TPAUSE; effect instruction requires its lowering: TPAUSE,,1,,P,summary.json.gz
+normalized cause,"assembly: opcode=XRSTORS64; exception recovery required at offset 0: type/data 6, fixup section .text offset 4",,1,,P,summary.json.gz
+normalized cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 15, fixup section .text offset 6",,1,,P,summary.json.gz
+normalized cause,"assembly: opcode=XSAVES64; exception recovery required at offset 0: type/data 4294051857, fixup section .text offset 7",,1,,P,summary.json.gz
+normalized cause,assembly: opcode=XSHA256; effect instruction requires its lowering: XSHA256,,1,,P,summary.json.gz
+normalized cause,dependency binding unresolved,,1,,SC,summary.json.gz
+normalized cause,memory_bounds: access beyond the end of member envp_idx (mend:#) in struct kobj_uevent_env with off # siz,,1,,V,summary.json.gz
+normalized cause,"memory_bounds: invalid access to memory, mem_size=# off=-# size=#",,1,,V,summary.json.gz
+normalized cause,offset_bounds: math between fp pointer and register with unbounded min value is not allowed,,1,,V,summary.json.gz
+normalized cause,offset_bounds: math between ptr_ pointer and register with unbounded min value is not allowed,,1,,V,summary.json.gz
+normalized cause,offset_bounds: value -# makes mem pointer be out of bounds,,1,,V,summary.json.gz
+normalized cause,offset_bounds: value -# makes ptr_ pointer be out of bounds,,1,,V,summary.json.gz
+normalized cause,"other: # is ptr_bpf_lru_list invalid variable offset: off=#, var_off=(#; #)",,1,,V,summary.json.gz
+normalized cause,"other: # is ptr_btf_field_info invalid variable offset: off=#, var_off=(#; #)",,1,,V,summary.json.gz
+normalized cause,"other: # is ptr_cpupri invalid variable offset: off=#, var_off=(#; #)",,1,,V,summary.json.gz
+normalized cause,other: # is ptr_device invalid negative access: off=-#,,1,,V,summary.json.gz
+normalized cause,other: # is ptr_device_driver invalid negative access: off=-#,,1,,V,summary.json.gz
+normalized cause,"other: # is ptr_insn invalid variable offset: off=#, var_off=(#; #)",,1,,V,summary.json.gz
+normalized cause,other: # is ptr_rb_node invalid negative access: off=-#,,1,,V,summary.json.gz
+normalized cause,"other: # is ptr_topo_scan invalid variable offset: off=#, var_off=(#; #)",,1,,V,summary.json.gz
+normalized cause,other: cannot access ptr member events with moff # in struct cpu_hw_events with off # size #,,1,,V,summary.json.gz
+normalized cause,pointer_provenance: # bitwise operator |= on pointer prohibited,,1,,V,summary.json.gz
+normalized cause,pointer_provenance: # pointer arithmetic with >>= operator prohibited,,1,,V,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (ptr_or_null_),,1,,V,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (rdonly_mem),,1,,V,summary.json.gz
+normalized cause,return_abi: At subprogram exit the register # is not a scalar value (untrusted_ptr_),,1,,V,summary.json.gz
+normalized cause,stack: invalid variable-offset read from stack # var_off=(#; #) off=# size=#,,1,,U,summary.json.gz
+normalized cause,stack: invalid variable-offset write to stack # var_off=(#; #) off=# size=#,,1,,U,summary.json.gz
+overlapping blocking callee,_copy_from_user,,12158,,P,summary.json.gz
+overlapping blocking callee,copy_from_kernel_nofault,,12133,,V,summary.json.gz
+overlapping blocking callee,__ebpfos_bound_apic_call_read,,12131,,SC,summary.json.gz
+overlapping blocking callee,__ebpfos_bound_apic_call_write,,12130,,SC,summary.json.gz
+overlapping blocking callee,__mod_zone_page_state,,12127,,U,summary.json.gz
+overlapping blocking callee,fwnode_property_read_int_array,,12126,,SC,summary.json.gz
+overlapping blocking callee,ktime_get_with_offset,,12126,,SC,summary.json.gz
+overlapping blocking callee,mod_node_page_state,,12124,,U,summary.json.gz
+overlapping blocking callee,native_write_cr4,,12124,,P,summary.json.gz
+overlapping blocking callee,strncpy_from_user,,12124,,P,summary.json.gz
+overlapping blocking callee,ktime_get_real_ts64,,12122,,SC,summary.json.gz
+overlapping blocking callee,simple_read_from_buffer,,12122,,P,summary.json.gz
+overlapping blocking callee,emulate_push_stack,,12121,,P,summary.json.gz
+overlapping blocking callee,fwnode_get_next_child_node,,12121,,SC,summary.json.gz
+overlapping blocking callee,ktime_get,,12121,,SC,summary.json.gz
+overlapping blocking callee,strnlen_user,,12121,,P,summary.json.gz
+overlapping blocking callee,__next_mem_range,,12120,,V,summary.json.gz
+overlapping blocking callee,__ns_ref_active_get,,12120,,SC,summary.json.gz
+overlapping blocking callee,__ns_ref_active_put,,12120,,SC,summary.json.gz
+overlapping blocking callee,__wake_up_common,,12120,,SC,summary.json.gz
+overlapping blocking callee,check_zeroed_user,,12120,,P,summary.json.gz
+overlapping blocking callee,return_to_handler,,12120,,SC,summary.json.gz
+overlapping blocking callee,__apply_microcode,,12119,,P,summary.json.gz
+overlapping blocking callee,__irq_disable,,12119,,SC,summary.json.gz
+overlapping blocking callee,__irq_domain_activate_irq,,12119,,SC,summary.json.gz
+independent whole-run audit,original,,20965,,,whole-run-audit.json.gz
+independent whole-run audit,auxiliary,,431,,,whole-run-audit.json.gz
+independent whole-run audit,compiled,,17217,,,whole-run-audit.json.gz
+independent whole-run audit,own_body_admitted,,2957,,,whole-run-audit.json.gz
+independent whole-run audit,closure_complete,,2735,,,whole-run-audit.json.gz
+independent whole-run audit,kvm_archives,,135,,,whole-run-audit.json.gz
+independent whole-run audit,kvm_loads,,17245,,,whole-run-audit.json.gz
+independent whole-run audit,failed_body_evidence,,1209,,,whole-run-audit.json.gz
+independent whole-run audit,compiler_failures_matching_raw_logs,,3826,,,whole-run-audit.json.gz
+independent whole-run audit,failed_loads_retaining_global_success,,224,,,whole-run-audit.json.gz
+independent whole-run audit,closure_fixed_point_rounds,,6,,,whole-run-audit.json.gz
+independent whole-run audit,cluster_partition_and_rank,,True,,,whole-run-audit.json.gz
+independent whole-run audit,blocking_callee_rank,,True,,,whole-run-audit.json.gz
+independent whole-run audit,compiled_binding_rank,,True,,,whole-run-audit.json.gz
+independent whole-run audit,first_image_baseline,,True,,,whole-run-audit.json.gz
+independent whole-run audit,cached_load_records,,0,,,whole-run-audit.json.gz
+lost own-body raw,native_calibrate_tsc,True,False,-1,kfunc btf_id 28090 is not registered as a KOperation; rc=-2; no body checked,kvm/7.tar.gz
+lost own-body raw,speculation_ctrl_update_tif,True,False,-1,kfunc btf_id 28090 is not registered as a KOperation; rc=-2; no body checked,kvm/8.tar.gz
+lost own-body raw,tsa_apply_mitigation,True,False,-1,kfunc btf_id 28090 is not registered as a KOperation; rc=-2; no body checked,kvm/9.tar.gz
+lost own-body raw,rfds_apply_mitigation,True,False,-1,kfunc btf_id 28090 is not registered as a KOperation; rc=-2; no body checked,kvm/9.tar.gz
+descriptor readback,bpf_ebpfos_kop_locked_or8,,28090,,BTF presence does not establish registration,full-delta/readback.json.gz
+completed cold context clock,elapsed_seconds,,10513.366755938157,,through first report/audit/publication and payload retention; before cache pruning,cache-metrics.json.gz
+saved-output observer,elapsed_seconds,,22.354611547663808,,0 compiler calls; 0 KVM calls,full-delta/readback.json.gz
+retained original phase clock,pre_report_seconds,,10117.349645284005,,saved reparse preserves the original phase snapshot,full-delta/timing-scope-correction.json.gz
+host regression diagnostics,tests_passed,,195,,3.268 seconds; mocks do not establish KVM execution,full-delta/host-tests-final.log.gz
+calculation interruption,admitted-row cause lookup,,TypeError,,full audit already passed; corrected continuation performs no new compile or KVM,full-delta/failed-observer.log.gz

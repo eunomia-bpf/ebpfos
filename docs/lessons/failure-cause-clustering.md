@@ -65,6 +65,26 @@ Raw: `results/wk-20261011T081925Z/linked-cause-control/`.
 
 ## Root cause
 
+The [completed October 11 descriptor/compiler delta and CSV](../history/wk-runs/wk-20261011T081925Z-full-delta.md)
+repeat the trailing-statistics trap with an allowed-call registration error.
+Four previously admitted bodies still compile but their actual KVM loads stop
+before body checking: `kfunc btf_id 28090 is not registered as a KOperation`.
+This exact image's BTF resolves the ID to `bpf_ebpfos_kop_locked_or8`; presence
+does not establish registration. The old parser skipped the explicit failure
+and reported the zero-instruction footer as a verifier limit. A generic
+diagnostic match reparses saved triplets and keeps registration separate from
+budgets and body rejections. The full independent audit and 195 host tests
+retain unchanged admission/closure totals. Raw before/after tables, lost-load
+triplets and the observer are in `results/wk-20261011T081925Z/full-delta/`.
+No additional compilation, KVM load, source execution or causal kernel fix is
+claimed; image/BTF and seven compiler artifacts changed in the full comparison.
+The first comparison helper itself failed after that audit by requesting a
+failure cause for an admitted row; retained traceback and the corrected
+continuation distinguish that reporting error from measured source failures.
+Reparsing after cache completion also read the later publication/retention
+clock into the before-report field. Keeping the original phase snapshot fixes
+that scope error; raw `timing-scope-correction.json.gz` records both clocks.
+
 The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
 found every absent body attributed to SC even when WK retained its assembly
 failure. `__switch_to_asm` blocked 10,588 compiled closures with an unbound

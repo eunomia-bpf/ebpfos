@@ -160,6 +160,7 @@ def owner(cause, candidates):
     if category == 'assembly_abi': return 'V'
     if category in {'batch_process','batch_timeout'}: return 'WK'
     if category == 'no_diagnostic_store': return 'U'
+    if category == 'koperation_registration': return 'U'
     if 'Named registers not implemented for this target' in cause: return 'P'
     if 'unimplemented opcode' in cause or 'unsupported LLVM opcode' in cause: return 'U'
     if category in {'pointer_provenance','memory_bounds','offset_bounds','btf_prototype','btf_metadata','global_linkage','btf_failure','elf_section'}: return 'V'
@@ -495,6 +496,14 @@ def page_clusters(clusters):
     return [c for c in clusters if c in selected]+absent
 
 
+def incremental_measurement(metrics, prior_report=None):
+    # A saved-log reparse is not another compiler/KVM phase. Once the cache
+    # clock includes publication/retention, retain the original phase scope.
+    if metrics.get('complete') and prior_report and 'incremental' in prior_report:
+        return prior_report['incremental']
+    return dict(pre_report_seconds=metrics['elapsed_seconds'], operations=metrics['operations'])
+
+
 def publish(run, rows, inventory, limit, auxiliary=()):
     run = run.resolve()
     prior_report = None
@@ -530,7 +539,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     metrics = run/'cache-metrics.json.gz'
     if metrics.exists():
         with gzip.open(metrics,'rt') as stream: cached=json.load(stream)
-        summary['incremental'] = dict(pre_report_seconds=cached['elapsed_seconds'],operations=cached['operations'])
+        summary['incremental'] = incremental_measurement(cached, prior_report)
     summary['unresolved_compiled_bindings'] = compiled_bindings
     summary['measurement'] = 'per-subprogram'
     summary['name_attribution'] = 'encoded LLVM names; ambiguous legacy source names withheld'

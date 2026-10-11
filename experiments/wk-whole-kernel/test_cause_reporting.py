@@ -6,7 +6,22 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from report import cause, compiler_cause, failure_clusters, owner, refresh_preparation_failures
+from report import cause, compiler_cause, failure_clusters, owner, refresh_preparation_failures, incremental_measurement
+
+
+class SavedReportClock(unittest.TestCase):
+    def test_completed_cache_clock_does_not_replace_original_phase_time(self):
+        prior = dict(incremental=dict(pre_report_seconds=10117.349645284005,
+                                     operations=dict(stock_load_executed=17245)))
+        metrics = dict(complete=True, elapsed_seconds=10513.4, operations=dict(stock_load_executed=17245))
+        saved = copy.deepcopy(prior)
+        self.assertEqual(incremental_measurement(metrics, prior), prior['incremental'])
+        self.assertEqual(prior, saved)
+
+    def test_first_publication_records_its_actual_phase_snapshot(self):
+        metrics = dict(complete=False, elapsed_seconds=42.5, operations=dict(stock_load_reused=12))
+        self.assertEqual(incremental_measurement(metrics),
+                         dict(pre_report_seconds=42.5, operations=dict(stock_load_reused=12)))
 
 
 class LinkedCompilerCauses(unittest.TestCase):

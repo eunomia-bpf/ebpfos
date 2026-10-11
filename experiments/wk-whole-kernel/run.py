@@ -929,6 +929,8 @@ def classify(text):
     if re.search(r'^libbpf:.*(?:find BTF for extern|bad .*relo|undefined symbol|failed to resolve)',text,re.I):
         return 'unresolved_symbol'
     if re.search(r'unknown opcode (?:0x)?8d\b',text,re.I): return 'unresolved_indirect_call'
+    if re.search(r'kfunc btf_id \d+ is not registered as a KOperation',text,re.I):
+        return 'koperation_registration'
     for pattern, category in [
         ('map is exclusively owned by another BPF program', 'map_ownership'),
         (r'\bR\d+ !read_ok\b', 'register_initialization'),
@@ -967,6 +969,7 @@ def verifier_failure(text):
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|"
         r"map is exclusively owned by another BPF program|"
+        r"kfunc btf_id \d+ is not registered as a KOperation|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"return value not void or scalar|\bR\d+ !read_ok\b|invalid|cannot", re.I)
     for line in lines[last_instruction_line + 1:]:

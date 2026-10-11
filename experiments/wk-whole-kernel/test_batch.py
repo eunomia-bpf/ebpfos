@@ -385,6 +385,19 @@ processed 11 insns (limit 1000000) max_states_per_insn 0 total_states 1
             self.assertEqual(verifier_failure(raw),(text,4))
             self.assertEqual(classify(text),category)
 
+    def test_unregistered_koperation_is_not_a_budget_or_body_rejection(self):
+        # Actual wk-20261011T081925Z loads 1256/1309/1606/1611.
+        diagnostic = 'kfunc btf_id 28090 is not registered as a KOperation'
+        raw = diagnostic+'\nprocessed 0 insns (limit 1000000) max_states_per_insn 0\n'
+        self.assertEqual(verifier_failure(raw), (diagnostic, None))
+        row = dict(id=1256, function='native_calibrate_tsc', compiled=True)
+        apply_verdict(row, dict(rc=-2, errno=2), raw, 'BPF program load failed: -ENOENT')
+        self.assertEqual(row['own_body_verdict'], 'not_checked')
+        self.assertFalse(row['admitted'])
+        self.assertEqual(row['load_verifier_class'], 'koperation_registration')
+        self.assertEqual(cause(row), 'koperation_registration: kfunc btf_id # is not registered as a KOperation')
+        self.assertEqual(owner(cause(row), []), 'U')
+
     def test_global_caller_success_survives_failing_callee(self):
         raw = """Validating caller() func#1...
 Func#1 ('caller') is safe for any args that match its prototype
