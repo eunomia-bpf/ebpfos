@@ -14,6 +14,22 @@ Inference: matching syntax treated the source spelling as the contract. The mach
 
 The [October 10 encoded-refusal report/CSV](../../experiments/p-asm-files/encoded-refusals-20261010.csv), raw `results/p-encoded-refusals-20261010.tar.gz` (expanded `results/p-encoded-refusals-20261010/`), records a distinct diagnostic trap. Linux writes TPAUSE and XSHA256 as byte directives. The LLVM 18 recording streamer sees data, while the assembled-object disassembler identifies both opcodes and the lifting attempt records their unsupported effects. Re-parsing the template for a residual diagnostic lost that result and reported a generic parse failure. The diagnostic now keeps the failed decoder/lifter result when the second parser reports no instructions; it matches no assembly text and grants no lowering. Seven host methods cover encoded instructions, truncated bytes, entry-state failures and existing prefix/refusal behavior. Scoped checks of both original bodies leave intermediate IR byte-identical and both uncompiled. No new KVM execution or admission follows; the instruction effects remain unresolved.
 
+On 2026-10-11 the residual exception query read original section bytes after
+the lifter had selected configured alternatives. In the exact canonical
+`_copy_from_user`, FSRM feature 580 is false: the NOT-feature alternative
+replaces MOVSB with a CALL. The decoder refused the CALL's type-3 exception
+entry, but the report named MOVSB and a missing register binding. Propagating
+the configured opcode and failed lifting attempt fixes the diagnosis; it
+does not discard that exception entry or grant call/stack semantics.
+[Analysis/CSV](../../experiments/p-asm-files/BATCH.md), raw
+`results/p-configured-refusal-20261011.tar.gz`, retain the two failing baseline
+controls, nine passing candidate controls, both feature arms and a missing
+feature, descriptor failure, three REP controls and the legacy diagnostic.
+The original unit differs only in one refusal metadata string. No new KVM,
+instruction semantics or admission gain follows. Diagnose the selected
+instruction before assigning a family repair; original section bytes are
+not necessarily the code Linux executes.
+
 ## Options and trade-offs
 
 Exact rules are cheap for one fixture but expensive across Linux and brittle under compiler or source changes. Passing x86 assembly unchanged to LLVM BPF fails at register constraints and instruction selection. MC decoding and generic IR lowering require register/flag modeling and section interpretation; they preserve native semantics and feed ordinary BPF forms or single-instruction KOperations. Admission and speed still need measurement by family and full-image impact.

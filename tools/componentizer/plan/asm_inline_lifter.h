@@ -97,7 +97,7 @@ inline bool liftInlineComputation(CallBase *call,InlineAsm *assembly,
   uint64_t bodySize=object::ELFSymbolRef(*symbol).getSize();
   if (branch && !exitsBegin) return fail("MC successor extent missing");
   if (exitsBegin) *exitsBegin-=cantFail(symbol->getAddress());
-  auto decoded=decodeObjectFunction(object,*symbol,decoder,features);
+  auto decoded=decodeObjectFunction(object,*symbol,decoder,features,refusal);
   if (!decoded) return fail(toString(decoded.takeError()));
   bool writesStack=false;
   InstructionRefusal checkedInstruction;

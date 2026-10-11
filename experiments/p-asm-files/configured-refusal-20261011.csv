@@ -1,0 +1,11 @@
+check,function_or_family,scope,count,outcome,raw_member
+extraction,_copy_from_user,host,1,selected_by_name,source/15361.bc
+artifact_role,plugin_inputs,host,1,invalid ELF header; gzip payloads are command logs,lower.log
+baseline_controls,configured_opcode_and_descriptor,host,2,two expected failures,tests-before-final.log
+candidate_controls,MC_refusal,host,9,pass,tests-final.log
+REP_controls,existing_family,host,3,pass,rep-tests.log
+legacy_controls,exception_without_lowering,host,1,pass,legacy-diagnostics.log
+configured_original,_copy_from_user,host,1,CALL64pcrel32 type/data 3; STAC/CLAC unresolved,candidate-require.log
+executable_IR,_copy_from_user,host,1,identical; one refusal metadata string changed,core.diff
+file_client,whole_function_decoder,host,1,C++ syntax build passes,file-client-build.log
+new_admissions,image,unmeasured,0,no KVM or whole-image run,scope.json

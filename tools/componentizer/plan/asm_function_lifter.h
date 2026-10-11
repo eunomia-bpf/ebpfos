@@ -42,6 +42,11 @@ struct FunctionInstruction {
   std::optional<SectionLocation> data;
 };
 
+struct InstructionRefusal {
+  std::string opcode;
+  unsigned flags=0;
+};
+
 // An alternative can put a NOP or an internal direct branch at an original
 // exception site. Neither instruction faults on a data access, so Linux never
 // consults that entry. In particular, do not make its otherwise dead fixup an
@@ -224,7 +229,8 @@ inline Expected<std::vector<FunctionInstruction>> decodeConfiguredExtent(
 inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
     const object::ObjectFile &object,SectionLocation start,uint64_t length,
     ObjectDecoder &decoder,const MachineFeatures *features=nullptr,
-    bool sharedRecovery=true) {
+    bool sharedRecovery=true,InstructionRefusal *refusal=nullptr) {
+  if (refusal) *refusal={};
   auto records=readLinuxSections(object);if (!records) return records.takeError();
   auto configured=decodeConfiguredExtent(object,start,length,decoder,*records,features);
   if (!configured) return configured.takeError();
@@ -351,12 +357,17 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
       // the explicit register transfer above. All other faulting
       // opcodes and handler data retain their explicit requirements.
       if (instruction==instructions.end() || instruction->recovery ||
-          (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !recoverableMsr))
+          (!repeatedMove && !scalarStore && !scalarLoad && !protectedPrefetch && !recoverableMsr)) {
+        // Alternatives may replace the original exception instruction. Keep
+        // the configured opcode, rather than diagnosing the unpatched bytes.
+        if (refusal && instruction!=instructions.end())
+          *refusal={opcode.str(),instruction->inst.getFlags()};
         return createStringError(inconvertibleErrorCode(),
             "exception recovery required at offset %llu: type/data %u, fixup section %s offset %llu",
             (unsigned long long)offset,record.data,
             cantFail(record.replacement.section.getName()).str().c_str(),
             (unsigned long long)record.replacement.offset);
+      }
       // Appending the shared code can invalidate the vector iterator.
       auto recovery=importRecovery(record.replacement);
       if (!recovery) return recovery.takeError();
@@ -384,13 +395,13 @@ inline Expected<std::vector<FunctionInstruction>> decodeObjectExtent(
 
 inline Expected<std::vector<FunctionInstruction>> decodeObjectFunction(
     const object::ObjectFile &object,object::SymbolRef symbol,ObjectDecoder &decoder,
-    const MachineFeatures *features=nullptr) {
+    const MachineFeatures *features=nullptr,InstructionRefusal *refusal=nullptr) {
   auto section=symbol.getSection();if (!section) return section.takeError();
   if (*section==object.section_end())
     return createStringError(inconvertibleErrorCode(),"undefined object symbol");
   return decodeObjectExtent(object,
       {**section,cantFail(symbol.getAddress())-(*section)->getAddress()},
-      object::ELFSymbolRef(symbol).getSize(),decoder,features);
+      object::ELFSymbolRef(symbol).getSize(),decoder,features,true,refusal);
 }
 
 struct MachineRegister {unsigned index=0,bits=0,shift=0;};
@@ -418,10 +429,6 @@ namespace asm_lifter {
 // x86 register/flags state is IR storage promoted to SSA after lifting.
 // Unbound incoming state is a frozen unknown. Reject it when it remains live
 // after removing dead state, before any optimization can choose a value.
-struct InstructionRefusal {
-  std::string opcode;
-  unsigned flags=0;
-};
 class FunctionEmitter {
   Function &function;
   ObjectDecoder &decoder;

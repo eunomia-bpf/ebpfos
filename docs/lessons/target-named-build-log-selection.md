@@ -10,4 +10,13 @@ The SC binding command records `rc=1`: `llvm::dwarf` lacks named `DW_TAG_*` cons
 
 ## Interpretation
 
+The 2026-10-11 P focused check repeated the artifact-role trap: decompressing
+WK `build/{assembly,kop-bindings}.so.gz` produced JSON build-command logs,
+and opt stopped with `invalid ELF header`. Using WK's actual shared libraries
+allowed the one-unit compiler diagnostic to proceed.
+[Analysis/CSV](../../experiments/p-asm-files/BATCH.md), raw
+`results/p-configured-refusal-20261011.tar.gz`, preserve the failed invocation,
+decoded logs and corrected invocation. This preparation failure precedes
+source lowering; no BPF load or KVM execution ran.
+
 The record-only reread recovers omitted fields; it does not change the generic reader or fix the compiler. Check decoded content and command-record format before calling target-named compressed payloads binaries or interpreting an empty extract as an empty run. [Missed summaries](host-test-summary-extraction.md) concerns result selection; [nested compressed tables](nested-compressed-table-extraction.md) concerns table routing. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication and honest scope; no new gate or rule is added.

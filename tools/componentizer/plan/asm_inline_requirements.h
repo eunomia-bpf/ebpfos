@@ -44,6 +44,9 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   ObjectDecoder decoder;
   for (const auto &record : *records) {
     if (record.kind != "__ex_table") continue;
+    // The lowering already decoded configured alternatives and their
+    // exception edges. The original section bytes can name another opcode.
+    if (auto refusal=decodedInlineRefusal(call)) return *refusal;
     auto contents = record.original.section.getContents();
     if (!contents) return toString(contents.takeError());
     if (record.original.offset >= contents->size()) return "exception instruction outside section";
